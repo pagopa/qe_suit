@@ -4,6 +4,7 @@ import it.pagopa.application.context.EntityStore;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.attribute.domain.Attribute;
 import it.pagopa.interop.common.attribute.domain.Attributes;
 import it.pagopa.interop.common.delegation.domain.Delegation;
@@ -29,15 +30,19 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 import java.util.stream.Stream;
 
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"spring.profiles.include=junit", "channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -72,7 +77,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 true,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -86,7 +99,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 true,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -100,7 +121,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 false,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -114,7 +143,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 false,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -128,7 +165,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 false,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -142,7 +187,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 false,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -156,7 +209,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 true,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForOtherTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForOtherTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -170,7 +231,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 true,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForOtherTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForOtherTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -184,7 +253,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 true,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForOtherTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForOtherTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -198,7 +275,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 true,
                 false
         );
-        return shouldSeeOrNotCustomThresholdsForOtherTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForOtherTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -212,7 +297,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 false,
                 true
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
     @TestFactory
@@ -226,10 +319,18 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 false,
                 true
         );
-        return shouldSeeOrNotCustomThresholdsForYourTenant(params);
+        PreparedScenario prepared = prepareCustomThresholdsForYourTenant(params);
+        EService eService = prepared.eService();
+        Tenant portalUser = prepared.portalUser();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(portalUser), portalUser)
+                .on(EServiceDetailPage.class, eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString())
+                .tests(Stream.of(prepared.scenario()));
     }
 
-    private Stream<DynamicTest> shouldSeeOrNotCustomThresholdsForYourTenant(CustomThresholdTestParams params) {
+    private PreparedScenario prepareCustomThresholdsForYourTenant(CustomThresholdTestParams params) {
         int consumerThreshold = 20;
         int totalThreshold = 40;
         int customThresholdForYourTenant = 30;
@@ -238,9 +339,10 @@ public class WebEServiceDetailsCatalogPageContractTest {
         Tenant portalUser = (params.isProducerThePortalUser) ? producer : consumer;
 
         TenantRef consumerTenantRef = TenantRef.of(consumer.getOrganizationId());
-        if (params.certifiedAttributeToConsumer) { interopJourney
-                .withProducer(producer, UserRole.ADMIN)
-                .createCertifiedAttribute();
+        Attribute consumerAttribute = null;
+        if (params.certifiedAttributeToConsumer) {
+            consumerAttribute = interopJourney.withProducer(producer, UserRole.ADMIN)
+                    .createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED");
         }
 
         EServiceCreationCommand eServiceCommand =
@@ -250,7 +352,9 @@ public class WebEServiceDetailsCatalogPageContractTest {
 
         List<Attribute> requirement = new ArrayList<>();
         if (params.customThresholdToCertifiedAttributeForConsumer) // Fruitore
-            addNthAttributeWithCustomThresholdToAttributeRequirement(-1, customThresholdForYourTenant, requirement);
+            addAttributeWithCustomThresholdToAttributeRequirement(
+                    Objects.requireNonNull(consumerAttribute, "Consumer attribute was not created"),
+                    customThresholdForYourTenant, requirement);
         Attributes attributes = Attributes.builder().certified(requirement).build();
         updateCommand.attributes(attributes);
 
@@ -259,13 +363,14 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .createEService(eServiceCommand, EServiceDescriptorState.DRAFT)
                 .updateDescriptor(updateCommand, EServiceDescriptorState.PUBLISHED);
 
-        if (params.certifiedAttributeToConsumer) interopJourney.assignCertifiedAttribute(consumerTenantRef);
+        if (params.certifiedAttributeToConsumer)
+            interopJourney.assignCertifiedAttribute(consumerTenantRef, consumerAttribute.getRef());
 
         EService eService = entityStore.getLastOrThrow(EService.class);
-        return webContractValidator
-                .as(User.getTenantAdmin(portalUser), portalUser)
-                .on(EServiceDetailPage.class, eService.getId().toString(), eService.getActiveDescriptor().getId().toString())
-                .tests(Stream.of(new WebScenario<>(
+        return new PreparedScenario(
+                portalUser,
+                eService,
+                new WebScenario<>(
                         "Should see correct values for thresholds and custom thresholds",
                         page -> {},
                         page -> {
@@ -277,15 +382,15 @@ public class WebEServiceDetailsCatalogPageContractTest {
                                 Assertions.assertThat(page.customApiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
                                 assertLabelEqualsTo(page.yourTenantDailyThreshold(), String.valueOf(customThresholdForYourTenant));
                             } else {
-                                Assertions.assertThat(page.customApiCallsThresholdTitle().get().isPresent()).isFalse();
-                                Assertions.assertThat(page.yourTenantDailyThreshold().get().isPresent()).isFalse();
-                                Assertions.assertThat(page.otherTenantDailyThreshold().get().isPresent()).isFalse();
+                                Assertions.assertThat(page.customApiCallsThresholdTitle().exists()).isFalse();
+                                Assertions.assertThat(page.yourTenantDailyThreshold().exists()).isFalse();
+                                Assertions.assertThat(page.otherTenantDailyThreshold().exists()).isFalse();
                             }
                         }
-                )));
+                ));
     }
 
-    private Stream<DynamicTest> shouldSeeOrNotCustomThresholdsForOtherTenant(CustomThresholdTestParams params) {
+    private PreparedScenario prepareCustomThresholdsForOtherTenant(CustomThresholdTestParams params) {
         int consumerThreshold = 20;
         int totalThreshold = 40;
         int customThresholdForDelegator = 35;
@@ -298,10 +403,11 @@ public class WebEServiceDetailsCatalogPageContractTest {
         TenantRef delegatorTenantRef = TenantRef.of(delegator.getOrganizationId());
         TenantRef delegateeTenantRef = TenantRef.of(delegatee.getOrganizationId());
 
-        interopJourney
-                .withProducer(producer, UserRole.ADMIN)
-                .createCertifiedAttribute()  // Per delegante
-                .createCertifiedAttribute(); // Per delegato
+        interopJourney.withProducer(producer, UserRole.ADMIN);
+        Attribute delegatorAttribute =
+                interopJourney.createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED");
+        Attribute delegateeAttribute =
+                interopJourney.createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED");
 
         EServiceCreationCommand eServiceCommand =
                 eServiceDescriptorUseCase.getDefaultEServiceCreationCommand(params.eServiceAsyncExchange);
@@ -310,9 +416,9 @@ public class WebEServiceDetailsCatalogPageContractTest {
 
         List<Attribute> requirement = new ArrayList<>();
         if (params.customThresholdToCertifiedAttributeForDelegator) // Fruitore delegante
-            addNthAttributeWithCustomThresholdToAttributeRequirement(1, customThresholdForDelegator, requirement);
+            addAttributeWithCustomThresholdToAttributeRequirement(delegatorAttribute, customThresholdForDelegator, requirement);
         if (params.customThresholdToCertifiedAttributeForConsumer)  // Fruitore delegato
-            addNthAttributeWithCustomThresholdToAttributeRequirement(-1, customThresholdForDelegatee, requirement);
+            addAttributeWithCustomThresholdToAttributeRequirement(delegateeAttribute, customThresholdForDelegatee, requirement);
         Attributes attributes = Attributes.builder().certified(requirement).build();
         updateCommand.attributes(attributes);
 
@@ -322,9 +428,9 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .updateDescriptor(updateCommand, EServiceDescriptorState.PUBLISHED);
 
         if (params.certifiedAttributeToDelegator)
-            interopJourney.assignCertifiedAttribute(delegatorTenantRef, 1);
+            interopJourney.assignCertifiedAttribute(delegatorTenantRef, delegatorAttribute.getRef());
         if (params.certifiedAttributeToConsumer)
-            interopJourney.assignCertifiedAttribute(delegateeTenantRef, -1);
+            interopJourney.assignCertifiedAttribute(delegateeTenantRef, delegateeAttribute.getRef());
 
         EService eService = entityStore.getLastOrThrow(EService.class);
         interopJourney
@@ -333,10 +439,10 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .withConsumer(delegatee, UserRole.ADMIN)
                 .approveConsumerDelegation(entityStore.getLastOrThrow(Delegation.class).getRef());
 
-        return webContractValidator
-                .as(User.getTenantAdmin(portalUser), portalUser)
-                .on(EServiceDetailPage.class, eService.getId().toString(), eService.getActiveDescriptor().getId().toString())
-                .tests(Stream.of(new WebScenario<>(
+        return new PreparedScenario(
+                portalUser,
+                eService,
+                new WebScenario<>(
                         "Should see correct values for thresholds and custom thresholds",
                         page -> {},
                         page -> {
@@ -350,25 +456,24 @@ public class WebEServiceDetailsCatalogPageContractTest {
                                 if (params.certifiedAttributeToDelegator)
                                     assertLabelEqualsTo(page.otherTenantDailyThreshold(), String.valueOf(customThresholdForDelegator));
                             } else {
-                                Assertions.assertThat(page.customApiCallsThresholdTitle().get().isPresent()).isFalse();
-                                Assertions.assertThat(page.yourTenantDailyThreshold().get().isPresent()).isFalse();
-                                Assertions.assertThat(page.otherTenantDailyThreshold().get().isPresent()).isFalse();
+                                Assertions.assertThat(page.customApiCallsThresholdTitle().exists()).isFalse();
+                                Assertions.assertThat(page.yourTenantDailyThreshold().exists()).isFalse();
+                                Assertions.assertThat(page.otherTenantDailyThreshold().exists()).isFalse();
                             }
                         }
-                )));
+                ));
     }
 
-    private void addNthAttributeWithCustomThresholdToAttributeRequirement(int nthAttribute, int customThreshold, List<Attribute> requirement) {
-        Attribute attribute;
-        if (nthAttribute == 1) {
-            attribute = entityStore.getFirstOrThrow(Attribute.class);
-        } else if (nthAttribute == -1) {
-            attribute = entityStore.getLastOrThrow(Attribute.class);
-        } else {
-            throw new IllegalArgumentException("Not supported Nth attribute value: " + nthAttribute);
-        }
-        attribute = attribute.toBuilder().dailyCallsPerConsumer(customThreshold).build();
-        requirement.add(attribute);
+    private record PreparedScenario(
+            Tenant portalUser,
+            EService eService,
+            WebScenario<EServiceDetailPage> scenario
+    ) {
+    }
+
+    private void addAttributeWithCustomThresholdToAttributeRequirement(
+            Attribute attribute, int customThreshold, List<Attribute> requirement) {
+        requirement.add(attribute.toBuilder().dailyCallsPerConsumer(customThreshold).build());
     }
 
     private void assertLabelEqualsTo(

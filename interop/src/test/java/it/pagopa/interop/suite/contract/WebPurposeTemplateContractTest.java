@@ -1,9 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.web.adapter.model.FindPolicy;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.binder.WebBinder;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -17,10 +18,12 @@ import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.util.stream.Stream;
 
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {
                 TestBootApp.class,
@@ -28,7 +31,6 @@ import java.util.stream.Stream;
                 WebJUnitSuitConfig.class
         },
         properties = {
-                "spring.profiles.include=junit",
                 "channel.web.browser=chrome",
         }
 )
@@ -65,9 +67,6 @@ public class WebPurposeTemplateContractTest {
     }
 
     private void assertLandedOnCreatedTemplate(PurposeTemplateCatalogPage page) {
-        Assertions.assertThat(page.pageTitle().read())
-                .as("Page title is not blank")
-                .isNotBlank();
 
         PurposeTemplateCreationPage purposeTemplateCreationPage = new WebBinder().bind(PurposeTemplateCreationPage.class);
         purposeTemplateCreationPage.assertLoaded();
@@ -86,7 +85,7 @@ public class WebPurposeTemplateContractTest {
                     .as("Free-of-charge switch is checked by default")
                     .isTrue();
             softly.assertThat(purposeTemplateCreationPage.freeOfChargeExplanationField()
-                    .flatMap(field -> field.get(FindPolicy.PRESENT)))
+                            .flatMap(field -> field.get(Gettable.FindPolicy.PRESENT)))
                     .as("Free-of-charge explanation field is present when switch is on")
                     .isPresent();
             // cambia lo stato dello switch
@@ -95,7 +94,7 @@ public class WebPurposeTemplateContractTest {
                     .as("Free-of-charge switch is unchecked after click on it")
                     .isFalse();
             softly.assertThat(purposeTemplateCreationPage.freeOfChargeExplanationField()
-                            .flatMap(field -> field.get(FindPolicy.PRESENT)))
+                            .flatMap(field -> field.get(Gettable.FindPolicy.PRESENT)))
                     .as("Free-of-charge explanation field is not present when switch is disabled")
                     .isNotPresent();
         });

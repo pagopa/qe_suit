@@ -17,13 +17,19 @@ import static org.instancio.Select.field;
 public class BffEServiceTemplateRequestFactory implements EServiceTemplateRequestFactory {
 
     @Override
+    public EServiceTemplateInstanceCreationCommand defaultCreationEServiceTemplateInstanceCommand() {
+        return new BffEServiceTemplateInstanceCreationCommand()
+                .instanceLabel(randomAlphanumericName("label", 6));
+    }
+
+    @Override
     public EServiceTemplateCreationCommand defaultCreationEServiceTemplateCommand() {
         return BffEServiceTemplateCreationCommand.from(creationRequest());
     }
 
     @Override
-    public UpdateEServiceTemplateCommand defaultUpdateEServiceTemplateCommand() {
-        return BffUpdateEServiceTemplateCommand.from(updateRequest());
+    public UpdateEServiceTemplateCommand defaultUpdateEServiceTemplateCommand(Boolean empty) {
+        return Boolean.TRUE.equals(empty) ? new BffUpdateEServiceTemplateCommand() : BffUpdateEServiceTemplateCommand.from(updateRequest());
     }
 
     @Override

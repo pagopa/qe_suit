@@ -3,8 +3,8 @@ package it.pagopa.send.bff.infrastructure;
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.response.Response;
 import it.pagopa.send.generated.openapi.clients.bff.api.NotificationSentApi;
-import it.pagopa.send.generated.openapi.clients.bff.model.BffPreLoadRequest;
-import it.pagopa.send.generated.openapi.clients.bff.model.BffPreLoadResponse;
+import it.pagopa.send.generated.openapi.clients.bff.model.PreLoadRequest;
+import it.pagopa.send.generated.openapi.clients.bff.model.PreLoadResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.Problem;
 import it.pagopa.send.common.legal_notification.domain.PreloadedDocument;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +30,10 @@ import java.util.function.Function;
 public class DocumentPreloadService {
 
     private static final String TEST_PDF_CLASSPATH = "documents/test-attachment.pdf";
+    private static final String PDF_CONTENT_TYPE = "application/pdf";
+    // metadati di un F24 semplificato: il BFF li vuole come JSON, non come PDF
+    private static final String F24_METADATA_CLASSPATH = "documents/f24-metadata.json";
+    private static final String JSON_CONTENT_TYPE = "application/json";
 
     private final NotificationSentApi notificationSentApi;
 
@@ -39,33 +43,42 @@ public class DocumentPreloadService {
      * restituito.
      */
     public PreloadedDocument preloadTestPdf(String preloadIdx) {
-        byte[] fileBytes = readClasspathResource(TEST_PDF_CLASSPATH);
+        return preload(preloadIdx, TEST_PDF_CLASSPATH, PDF_CONTENT_TYPE);
+    }
+
+    /** Come {@link #preloadTestPdf}, per il JSON dei metadati di un pagamento F24. */
+    public PreloadedDocument preloadF24Metadata(String preloadIdx) {
+        return preload(preloadIdx, F24_METADATA_CLASSPATH, JSON_CONTENT_TYPE);
+    }
+
+    private PreloadedDocument preload(String preloadIdx, String classpath, String contentType) {
+        byte[] fileBytes = readClasspathResource(classpath);
         String sha256Base64 = sha256Base64(fileBytes);
 
-        BffPreLoadRequest preLoadRequest = new BffPreLoadRequest()
+        PreLoadRequest preLoadRequest = new PreLoadRequest()
                 .preloadIdx(preloadIdx)
-                .contentType("application/pdf")
+                .contentType(contentType)
                 .sha256(sha256Base64);
 
-        List<BffPreLoadResponse> responses = executePreload(preLoadRequest);
+        List<PreLoadResponse> responses = executePreload(preLoadRequest);
 
-        BffPreLoadResponse response = responses.stream()
+        PreLoadResponse response = responses.stream()
                 .filter(r -> preloadIdx.equals(r.getPreloadIdx()))
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("Nessuna risposta di preload per idx " + preloadIdx));
 
-        uploadFile(response, fileBytes, sha256Base64);
+        uploadFile(response, fileBytes, sha256Base64, contentType);
 
         return new PreloadedDocument(response.getKey(), "v1", sha256Base64);
     }
 
     /**
-     * Il body di successo (200) è un array di BffPreLoadResponse, ma in caso di errore (400, 401,
+     * Il body di successo (200) è un array di PreLoadResponse, ma in caso di errore (400, 401,
      * ecc.) l'API restituisce un singolo oggetto Problem: deserializzare sempre come lista, senza
      * prima controllare lo status code, produce un MismatchedInputException che nasconde l'errore
      * reale restituito dal BFF.
      */
-    private List<BffPreLoadResponse> executePreload(BffPreLoadRequest preLoadRequest) {
+    private List<PreLoadResponse> executePreload(PreLoadRequest preLoadRequest) {
         Response rawResponse = notificationSentApi.preSignedUploadV1()
                 .body(List.of(preLoadRequest))
                 .execute(Function.identity());
@@ -79,7 +92,7 @@ public class DocumentPreloadService {
                     problem != null ? problem.getDetail() : rawResponse.asString()));
         }
 
-        return rawResponse.as(new TypeRef<List<BffPreLoadResponse>>() {});
+        return rawResponse.as(new TypeRef<List<PreLoadResponse>>() {});
     }
 
     /**
@@ -100,10 +113,10 @@ public class DocumentPreloadService {
      * si usa quindi java.net.http.HttpClient, che tratta l'URL come stringa opaca (comportamento
      * analogo a URI.create(url) + RestTemplate usato in pn-b2b-client per lo stesso upload).
      */
-    private void uploadFile(BffPreLoadResponse response, byte[] fileBytes, String sha256Base64) {
+    private void uploadFile(PreLoadResponse response, byte[] fileBytes, String sha256Base64, String contentType) {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(response.getUrl()))
-                    .header("Content-Type", "application/pdf")
+                    .header("Content-Type", contentType)
                     .header("x-amz-checksum-sha256", sha256Base64)
                     .header("x-amz-meta-secret", response.getSecret())
                     .method(response.getHttpMethod().name(), HttpRequest.BodyPublishers.ofByteArray(fileBytes))

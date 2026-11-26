@@ -2,12 +2,14 @@ package it.pagopa.send.web.infrastructure.cucumber.parameter_type;
 
 import io.cucumber.java.ParameterType;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.send.web.campaigns.infrastructure.page.CampaignsPage;
 import it.pagopa.send.web.infrastructure.page.ConfigureAddressSendPage;
 import it.pagopa.send.web.login.infrastructure.page.LogoutPage;
 import it.pagopa.send.web.login.infrastructure.page.OneIdPage;
 import it.pagopa.send.web.mittente.infrastructure.page.APIKeyPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
+import it.pagopa.send.web.partner_tecnologico.infrastructure.page.PtInstitutionsPage;
 import it.pagopa.send.web.mittente.infrastructure.page.NewAPIKeyPage;
 import it.pagopa.send.web.notification_details.infrastructure.page.MittenteNotificationDetailsPage;
 import it.pagopa.send.web.mittente.infrastructure.page.PlatformStatusPage;
@@ -41,6 +43,7 @@ public class PageType {
 
     public enum PageEnum {
         LOGIN_PAGE("LoginPage", OneIdPage.class),
+        CAMPAIGNS_PAGE("CampaignsPage", CampaignsPage.class),
         LOGOUT_PAGE("LogoutPage", LogoutPage.class),
         DASHBOARD("Dashboard", DashboardPage.class),
         NOTIFICATION_DETAILS("NotificationDetails", MittenteNotificationDetailsPage.class),
@@ -73,7 +76,8 @@ public class PageType {
         ONBOARDING_IO_PF("OnboardingIoPF", OnboardingIoPFPage.class),
         TERMS_OF_SERVICE_PF("TermsOfServicePF", TermsOfServicePFPage.class),
         SERCQ_TERMS_OF_SERVICE_PF("SercqTermsOfServicePF", SercqTermsOfServicePFPage.class),
-        CONFIGURE_ADDRESS_SEND_PAGE("ConfigureAddressSendPage",ConfigureAddressSendPage .class);
+        CONFIGURE_ADDRESS_SEND_PAGE("ConfigureAddressSendPage",ConfigureAddressSendPage .class),
+        PT_INSTITUTIONS("PtInstitutions", PtInstitutionsPage.class);
 
         private final String pageName;
         private final Class<? extends Page> pageClass;

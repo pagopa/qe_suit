@@ -3,6 +3,7 @@ package it.pagopa.interop.suite.contract;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Pagination;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -18,10 +19,12 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.util.stream.Stream;
 
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {
                 TestBootApp.class,
@@ -29,9 +32,7 @@ import java.util.stream.Stream;
                 WebJUnitSuitConfig.class
         },
         properties = {
-                "spring.profiles.include=junit",
                 "channel.web.browser=chrome",
-                "channel.web.headless=false",
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
@@ -66,14 +67,28 @@ public class WebAgreementRequestPaginationContractTest {
         return new WebScenario<>(
                 "offset = 0: la navbar di paginazione è presente",
                 page -> {
-                    createPendingAgreementRequest();
-                    page.navigateTo("10", "0");
+                   int rowPerPage = page.pageSize().getSelectedSize();
+                   int totalRows = page.table().getTotalRows();
+
+                    while (rowPerPage < totalRows) {
+                        interopJourney
+                                .withProducer(PRODUCER, UserRole.ADMIN)
+                                .createEService(EServiceDescriptorState.PUBLISHED)
+                                .withConsumer(CONSUMER, UserRole.ADMIN)
+                                .linkAgreement(AgreementState.PENDING);
+
+                        totalRows = page.table().getTotalRows();
+                    }
                 },
-                page -> Assertions.assertThat(page.pagination())
-                        .isPresent()
-                        .get()
-                        .extracting(Pagination::isUsable)
-                        .isEqualTo(true)
+                page -> {
+                    Assertions.assertThat(page.pagination().exists())
+                            .as("Pagination navbar is present")
+                            .isTrue();
+
+                    Assertions.assertThat(page.pagination().isUsable())
+                            .as("Pagination navbar is usable")
+                            .isTrue();
+                }
         );
     }
 
@@ -81,23 +96,19 @@ public class WebAgreementRequestPaginationContractTest {
         return new WebScenario<>(
                 "offset elevato mantiene la navbar visibile a fine pagina",
                 page -> {
-                    createPendingAgreementRequest();
                     page.navigateTo("10", "1000");
+                    page.assertLoaded();
                 },
-                page -> Assertions.assertThat(page.pagination())
-                        .isPresent()
-                        .get()
-                        .extracting(Pagination::isUsable)
-                        .isEqualTo(true)
-        );
-    }
+                page -> {
+                    Assertions.assertThat(page.pagination().exists())
+                            .as("Pagination navbar is present")
+                            .isTrue();
 
-    private void createPendingAgreementRequest() {
-        interopJourney
-                .withProducer(PRODUCER, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(CONSUMER, UserRole.ADMIN)
-                .linkAgreement(AgreementState.PENDING);
+                    Assertions.assertThat(page.pagination().isUsable())
+                            .as("Pagination navbar is usable")
+                            .isTrue();
+                }
+        );
     }
 }
 

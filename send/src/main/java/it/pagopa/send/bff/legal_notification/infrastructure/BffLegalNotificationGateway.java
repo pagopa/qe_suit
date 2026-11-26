@@ -1,5 +1,6 @@
 package it.pagopa.send.bff.legal_notification.infrastructure;
 
+import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationCommand;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
 import it.pagopa.send.bff.delivery.infrastructure.BffDeliveryRestClient;
@@ -8,11 +9,10 @@ import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationRequest;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
-import it.pagopa.send.generated.openapi.clients.bff.model.BffNewNotificationRequest;
-import it.pagopa.send.generated.openapi.clients.bff.model.BffNewNotificationResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffNotificationStatus;
+import it.pagopa.send.generated.openapi.clients.bff.model.NewNotificationRequestV26;
+import it.pagopa.send.generated.openapi.clients.bff.model.NewNotificationResponse;
 import it.pagopa.send.common.legal_notification.application.LegalNotificationGateway;
-import it.pagopa.send.bff.legal_notification.infrastructure.LegalNotificationRestClient;
 import it.pagopa.send.common.legal_notification.domain.RecipientSpec;
 import it.pagopa.send.common.infrastructure.IUNHelper;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.LegalNotificationRequestFactory;
@@ -46,8 +46,10 @@ public class BffLegalNotificationGateway implements LegalNotificationGateway {
     private final LegalNotificationCreationRequest request;
 
     @Override
-    public void prepareNotification(Map<String, String> data) {
-        requestFactory.applyPreliminaryData(request, data);
+    public void prepareNotification(LegalNotificationCreationCommand command) {
+        requestFactory.applyPreliminaryData(request, command);
+        requestFactory.applyDocument(request);
+        command.getRecipients().forEach(this::addRecipient);
     }
 
     @Override
@@ -59,10 +61,10 @@ public class BffLegalNotificationGateway implements LegalNotificationGateway {
     public void sendNotification(User sender, NotificationStatus targetStatus) {
         requestFactory.applySender(request, sender);
 
-        BffNewNotificationRequest bffRequest = mapper.toBffRequest(request);
+        NewNotificationRequestV26 bffRequest = mapper.toBffRequest(request);
         BffNotificationStatus bffTargetStatus = mapper.toBffStatus(targetStatus);
 
-        BffNewNotificationResponse response = restClient.create(bffRequest)
+        NewNotificationResponse response = restClient.create(bffRequest)
                 .withPolling(PollingStrategy.UNTIL_SUCCESS)
                 .get();
         String iun = IUNHelper.extractFromBffNewNotificationResponse(response);

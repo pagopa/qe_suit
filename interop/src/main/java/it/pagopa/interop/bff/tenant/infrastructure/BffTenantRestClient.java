@@ -22,15 +22,6 @@ public class BffTenantRestClient extends RestClient {
         this.tenantsApi = apiClient.tenants();
     }
 
-    public TestChain<Tenant> getTenant(@Nonnull UUID tenantId) {
-        return execute(
-                () -> tenantsApi.getTenant()
-                        .tenantIdPath(tenantId)
-                        .execute(Function.identity()),
-                Tenant.class
-        );
-    }
-
     public TestChain<Void> updateDelegatedFeatures(@Nonnull TenantDelegatedFeaturesFlagsUpdateSeed payload) {
         return execute(
                 () -> tenantsApi.updateTenantDelegatedFeatures()
@@ -49,6 +40,20 @@ public class BffTenantRestClient extends RestClient {
                         .tenantIdPath(tenantId)
                         .body(seed)
                         .execute(Function.identity()),
+                Void.class
+        );
+    }
+
+    public TestChain<Tenant> getTenant(@Nonnull UUID tenantId) {
+        return execute(
+                () -> tenantsApi.getTenant().tenantIdPath(tenantId).execute(Function.identity()),
+                Tenant.class
+        );
+    }
+
+    public TestChain<Void> updateTenantDelegatedFeatures(@Nonnull TenantDelegatedFeaturesFlagsUpdateSeed seed) {
+        return execute(
+                () -> tenantsApi.updateTenantDelegatedFeatures().body(seed).execute(Function.identity()),
                 Void.class
         );
     }
@@ -126,16 +131,15 @@ public class BffTenantRestClient extends RestClient {
     public TestChain<Void> revokeVerifiedAttribute(
             @Nonnull UUID tenantId,
             @Nonnull UUID attributeId,
-            @Nonnull RevokeVerifiedAttributeRequest request
+            @Nonnull UUID agreementId
     ) {
         return execute(
                 () -> tenantsApi.revokeVerifiedAttribute()
                         .tenantIdPath(tenantId)
                         .attributeIdPath(attributeId)
-                        .body(request)
+                        .agreementIdQuery(agreementId)
                         .execute(Function.identity()),
                 Void.class
         );
     }
 }
-

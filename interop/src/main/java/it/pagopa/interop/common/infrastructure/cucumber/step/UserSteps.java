@@ -1,22 +1,17 @@
 package it.pagopa.interop.common.infrastructure.cucumber.step;
 
 import io.cucumber.java.en.Given;
-import it.pagopa.interop.common.kernel.context.CurrentUserSession;
+import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.Tenant;
-import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.common.kernel.domain.UserRole;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class UserSteps {
 
-    private final CurrentUserSession currentUserSession;
+    private final AuthSession authSession;
 
-    @Given("un {userRole} appartenente all'erogatore {tenant}")
-    @Given("un {userRole} appartenente al fruitore {tenant}")
-    @Given("un {userRole} appartenente al delegato {tenant}")
-    public void setUser(UserRole userRole, Tenant tenant) {
-        currentUserSession.set(User.getTenantUser(tenant, userRole), tenant);
+    @Given("un admin di/del {tenant}")
+    public void setAdmin(Tenant tenant) {
+        authSession.set(tenant);
     }
-
 }

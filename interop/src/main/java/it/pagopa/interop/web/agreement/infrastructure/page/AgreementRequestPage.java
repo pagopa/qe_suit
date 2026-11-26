@@ -4,10 +4,10 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.PageSize;
 import it.pagopa.infrastructure.suit.component.Pagination;
 import it.pagopa.interop.web.agreement.infrastructure.page.component.AgreementRequestTable;
-
-import java.util.Optional;
+import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.consumer-agreement-list}?limit=${limit}&offset=${offset}")
 public interface AgreementRequestPage extends Page {
@@ -17,10 +17,17 @@ public interface AgreementRequestPage extends Page {
 
     AgreementRequestTable table();
 
-    Optional<Pagination> pagination();
+    Pagination pagination();
+
+    PageSize pageSize();
 
     @Override
     default void assertLoaded() {
-        pageTitle().readAndAssert("Richieste di fruizione inoltrate");
+        PollingUtils.pollUntil(
+                () -> pageTitle().read().equals("Richieste di fruizione inoltrate"),
+                isLoaded -> isLoaded,
+                "AgreementRequestPage not loaded"
+        );
+        table().assertLoaded();
     }
 }

@@ -45,13 +45,21 @@ url:
     persona-giuridica:
       base: https://imprese.hotfix.notifichedigitali.it
       notifiche: ${url.notifiche.persona-giuridica.base}/notifiche
+      notifiche-dettaglio: ${url.notifiche.persona-giuridica.base}/notifiche/${iun}/dettaglio
+      notifiche-dettaglio-timeline: ${url.notifiche.persona-giuridica.base}/notifiche/${iun}/dettaglio/timeline
       notifiche-delegato: ${url.notifiche.persona-giuridica.base}/notifiche-delegato
+      notifiche-delegato-dettaglio: ${url.notifiche.persona-giuridica.notifiche-delegato}/${mandateId}/${iun}/dettaglio
+      notifiche-delegato-dettaglio-timeline: ${url.notifiche.persona-giuridica.notifiche-delegato-dettaglio}/timeline
       app-status: ${url.notifiche.persona-giuridica.base}/app-status
       integrazione-api: ${url.notifiche.persona-giuridica.base}/integrazione-api
       recapiti: ${url.notifiche.persona-giuridica.base}/recapiti
       deleghe-a-carico: ${url.notifiche.persona-giuridica.base}/deleghe/a-carico
       delegati: ${url.notifiche.persona-giuridica.base}/deleghe/delegati
       add-delegati: ${url.notifiche.persona-giuridica.base}/deleghe/delegati/nuova
+      termini-di-servizio: ${url.notifiche.persona-giuridica.base}/termini-di-servizio
+      termini-di-servizio-sercq-send: ${url.notifiche.persona-giuridica.termini-di-servizio}/sercq-send
+      termini-di-servizio-b2b: ${url.notifiche.persona-giuridica.termini-di-servizio}/b2b
+      informativa-privacy: ${url.notifiche.persona-giuridica.base}/informativa-privacy
     mittente:
       base: https://selfcare.hotfix.notifichedigitali.it
       dashboard: ${url.notifiche.mittente.base}/dashboard
@@ -60,14 +68,34 @@ url:
       new-api-key: ${url.notifiche.mittente.api-keys}/nuova-api-key
       app-status: ${url.notifiche.mittente.base}/app-status
       statistics: ${url.notifiche.mittente.base}/statistiche
+      campaigns: ${url.notifiche.mittente.base}/campaigns
+    partner-tecnologico:
+      base: https://partner.hotfix.notifichedigitali.it
+    # link "Accessibilità" del footer dei portali, diverso per ambiente
+    accessibilita: https://form.agid.gov.it/view/94c974e0-9858-11f0-932b-b1f629ca861e
     supporto:
       base: https://uat.selfcare.pagopa.it
+
+# BackOffice dei Partner Tecnologici: abilita i test del portale PT in questo ambiente
+partner-tecnologico:
+  enabled: true
+
+# API di test di Selfcare per creare le deleghe PA -> PT: le deleghe di tutti gli ambienti SEND stanno sul
+# Selfcare di uat, ognuno con il suo prodotto (prod-pn-hotfix)
+selfcare:
+  delegations-test:
+    base-url: https://api.uat.selfcare.pagopa.it/external/test/v1
+    product-id: prod-pn-hotfix
+    # subscription key APIM delle API di test di Selfcare (header Ocp-Apim-Subscription-Key), nei secrets
+    subscription-key: ${pn.external.selfcare-subscription-key:REPLACE_ME}
 
 # Selettori XPath da properties
 selettore:
   login:
     pg:
       area-riservata-selettore-env: '//*[@id="root"]/div/div[2]/div[2]/main/div/div[3]/div[2]/div[8]/div/div/div/div[3]/button'
+    pa:
+      area-riservata-selettore-env: '//*[@id="forward_prod-pn-hotfix"]'
   supporto:
     area-riservata-selettore-env: '//*[@id="root"]//table//tr[4]/td[5]//button'
 
@@ -83,15 +111,24 @@ token:
     garibaldi: ${pn.external.session-token.garibaldi:REPLACE_ME}
     dantealighieri: ${pn.external.session-token.dantealighieri:REPLACE_ME}
     francescopetrarca: ${pn.external.session-token.francescopetrarca:REPLACE_ME}
+    lucioanneoseneca: ${pn.external.session-token.lucioanneoseneca:REPLACE_ME}
     grossini: ${pn.external.session-token.grossini:REPLACE_ME}
     albino63: ${pn.external.session-token.albino63:REPLACE_ME}
+    m.curie: ${pn.external.session-token.m.curie:REPLACE_ME}
+    msisti: ${pn.external.session-token.msisti:REPLACE_ME}
+
+# ============================================================================
+# WebAPI Configuration (host condiviso da BFF e client mandate)
+# ============================================================================
+webapi:
+  base-url: https://webapi.hotfix.notifichedigitali.it
 
 # ============================================================================
 # BFF API Configuration (notifiche legali via API)
 # ============================================================================
 bff:
   api:
-    base-url: https://webapi.hotfix.notifichedigitali.it
+    base-url: ${webapi.base-url}/bff
     bearer-token: ${pn.external.bearer-token.tokenBffApiHotfix:REPLACE_ME}
 
 # ============================================================================
@@ -114,8 +151,13 @@ external-registries:
 # Pn Delivery B2B API Configuration (lettura notifiche via SenderReadB2BApi)
 # ============================================================================
 delivery:
+  push:
+    base-url: ${pn.delivery.push.base-url:} # es. http://localhost:8889 con il tunnel
   api:
     base-url: https://api.hotfix.notifichedigitali.it
+  informal:
+    api:
+      base-url: https://api.hotfix.notifichedigitali.it/informal
 
 # ============================================================================
 # Pn National Registries API Configuration (verifica identita' e domicili)
