@@ -26,7 +26,7 @@ Feature: Gestione delle finalità inoltrate
       | ES-1  | Comune di Milano | E-service test |
     And l'e-service "ES-1" del Comune di Milano sottoscritto dal Comune di Pozzallo con una richiesta di fruizione attiva
     And l'e-service con una finalità in stato ACTIVE associata dal Comune di Pozzallo
-    And il fruitore aggiorna la stima di chiamate giornaliere oltre la sua soglia per la finalità
+    And un utente admin del Comune di Pozzallo aumenta la stima di chiamate giornaliere della finalità di 1 rispetto alla soglia per fruitore dell'e-service associato
     Then Comune di Milano approva la finalità che va in stato ACTIVE
 
   Scenario: [APPROVE_PURPOSE_4] Approvazione di una finalità in stato di attesa creata da template da parte di un erogatore
@@ -34,7 +34,7 @@ Feature: Gestione delle finalità inoltrate
       | alias | erogatore        | nome           |
       | ES-1  | Comune di Milano | E-service test |
     And l'e-service "ES-1" del Comune di Milano sottoscritto dal Comune di Pozzallo con una richiesta di fruizione attiva
-    And un template finalità creato dal Comune di Milano e pubblicato
+    And un template di finalità pubblicato creato da Comune di Milano
     And l'e-service con una finalità creata dal template in stato WAITING_FOR_APPROVAL associata dal Comune di Pozzallo
     Then Comune di Milano approva la finalità che va in stato ACTIVE
 
@@ -61,7 +61,7 @@ Feature: Gestione delle finalità inoltrate
       | ES-1  | Comune di Milano | E-service test |
     And l'e-service "ES-1" del Comune di Milano sottoscritto dal Comune di Pozzallo con una richiesta di fruizione attiva
     And l'e-service con una finalità in stato ACTIVE associata dal Comune di Pozzallo
-    And il fruitore aggiorna la stima di chiamate giornaliere oltre la sua soglia per la finalità
+    And un utente admin del Comune di Pozzallo aumenta la stima di chiamate giornaliere della finalità di 1 rispetto alla soglia per fruitore dell'e-service associato
     Then Comune di Milano rifiuta la finalità che va in stato REJECTED
 
   Scenario: [REJECT_PURPOSE_4] Rifiuto di una finalità in stato di attesa creata da template da parte di un erogatore
@@ -69,6 +69,6 @@ Feature: Gestione delle finalità inoltrate
       | alias | erogatore        | nome           |
       | ES-1  | Comune di Milano | E-service test |
     And l'e-service "ES-1" del Comune di Milano sottoscritto dal Comune di Pozzallo con una richiesta di fruizione attiva
-    And un template finalità creato dal Comune di Milano e pubblicato
+    And un template di finalità pubblicato creato da Comune di Milano
     And l'e-service con una finalità creata dal template in stato WAITING_FOR_APPROVAL associata dal Comune di Pozzallo
     Then Comune di Milano rifiuta la finalità che va in stato REJECTED
