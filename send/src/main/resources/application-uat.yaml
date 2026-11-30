@@ -167,4 +167,4 @@ delivery:
 # sono esposti dallo stesso gateway.
 national-registries:
   api:
-    base-url: ${delivery.api.base-url}
+    base-url: http://localhost:8886

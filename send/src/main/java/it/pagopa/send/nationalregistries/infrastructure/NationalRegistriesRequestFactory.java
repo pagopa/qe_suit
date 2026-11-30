@@ -69,7 +69,7 @@ public class NationalRegistriesRequestFactory {
     public GetAddressANPRRequestBody addressANPRRequestBody() {
         return new GetAddressANPRRequestBody().filter(new GetAddressANPRRequestBodyFilter()
                 .taxId("PRTCAE90A01D086M")
-                .referenceRequestDate(OffsetDateTime.now().toString())
+                .referenceRequestDate(OffsetDateTime.now())
                 .requestReason("contract-test")
                 .correlationId(correlationId()));
     }

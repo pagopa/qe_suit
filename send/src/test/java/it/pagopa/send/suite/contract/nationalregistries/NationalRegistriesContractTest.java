@@ -58,7 +58,8 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.ipa().ipaPec())
                 .payload(requestFactory::ipaRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -68,6 +69,7 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.agenziaEntrate().adeLegal())
                 .payload(requestFactory::adeLegalRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -77,6 +79,7 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.infoCamere().infoCamereLegal())
                 .payload(requestFactory::infoCamereLegalRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -86,6 +89,7 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.infoCamere().infoCamereLegalInstitutions())
                 .payload(requestFactory::infoCamereLegalInstitutionsRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -95,6 +99,7 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.agenziaEntrate().checkTaxId())
                 .payload(requestFactory::checkTaxIdRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -104,7 +109,8 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.addressAnpr().addressANPR())
                 .payload(requestFactory::addressANPRRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -114,7 +120,8 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.digitalAddressInad().digitalAddressINAD().recipientTypePath("PF"))
                 .payload(requestFactory::digitalAddressINADRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -124,7 +131,8 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.infoCamere().addressRegistroImprese())
                 .payload(requestFactory::addressRegistroImpreseRequestBody)
                 .targets(FuzzScenario.REMOVED, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 
@@ -155,7 +163,7 @@ public class NationalRegistriesContractTest {
                 .apiCall(() -> apiClient.infoCamere().digitalAddressIniPEC())
                 .payload(requestFactory::digitalAddressIniPECRequestBody)
                 .targets(FuzzScenario.REMOVED, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 }
