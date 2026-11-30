@@ -8,7 +8,6 @@ import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreation
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.RecipientSpec;
-import it.pagopa.send.common.legal_notification.domain.ResolvedRecipient;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.LegalNotificationRequestFactory;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.web.mittente.infrastructure.page.NotificationSuccessPage;
@@ -16,11 +15,8 @@ import it.pagopa.send.web.notification_details.infrastructure.page.MittenteNotif
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -37,11 +33,9 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
 
     private static final Duration STATUS_TIMEOUT = Duration.ofMinutes(10);
     private static final Duration STATUS_INTERVAL = Duration.ofSeconds(15);
-    // stessi file di test che il canale BFF carica con il preload: documento e avviso pagoPA, metadati dell'F24
-    private static final String TEST_DOCUMENT = "documents/test-attachment.pdf";
-    private static final String TEST_F24_METADATA = "documents/f24-metadata.json";
 
     private final CreateNotificationPage createNotificationPage;
+    private final WebNotificationPaymentsFiller paymentsFiller;
     private final WebRecipientFormMapper recipientFormMapper;
     private final NotificationSuccessPage notificationSuccessPage;
     private final MittenteNotificationDetailsPage notificationDetailsPage;
@@ -82,8 +76,8 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
             throw new UnsupportedOperationException("Lo stato REFUSED non è osservabile dal portale della PA");
         }
         createNotificationPage.continueToNextStep();
-        compilePayments();
-        createNotificationPage.attachmentsStep().fillFields(request.getSubject(), resourcePath(TEST_DOCUMENT));
+        paymentsFiller.fill(request);
+        createNotificationPage.attachmentsStep().fillFields(request.getSubject(), WebTestDocuments.document());
         createNotificationPage.continueToNextStep();
         notificationSuccessPage.assertLoaded();
 
@@ -148,34 +142,5 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
     @Override
     public boolean supports(Channel channel) {
         return channel == Channel.WEB_BROWSER;
-    }
-
-    /**
-     * "Posizione debitoria" e, se un destinatario ha dei pagamenti, "Dettaglio posizione debitoria". Con più
-     * destinatari con pagamenti si caricherebbero gli stessi file di test più volte, che il portale non accetta.
-     */
-    private void compilePayments() {
-        List<ResolvedRecipient> recipientsWithPayments = request.getRecipients().stream()
-                .filter(recipient -> !recipient.payments().isEmpty())
-                .toList();
-        if (recipientsWithPayments.size() > 1) {
-            throw new UnsupportedOperationException("Più destinatari con pagamenti non sono supportati sul canale Web:"
-                    + " il portale non accetta lo stesso file più di una volta");
-        }
-        createNotificationPage.debtPositionStep().selectPaymentModels(request.getRecipients());
-        createNotificationPage.continueToNextStep();
-        if (!recipientsWithPayments.isEmpty()) {
-            createNotificationPage.paymentDetailStep().fillFields(request.getFeePolicy(), recipientsWithPayments,
-                    resourcePath(TEST_DOCUMENT), resourcePath(TEST_F24_METADATA));
-            createNotificationPage.continueToNextStep();
-        }
-    }
-
-    private static String resourcePath(String classpathResource) {
-        try {
-            return new ClassPathResource(classpathResource).getFile().getAbsolutePath();
-        } catch (IOException e) {
-            throw new UncheckedIOException("File di test non trovato: " + classpathResource, e);
-        }
     }
 }
