@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.utils.async.PollingUtils;
 
 public interface PurposeTemplateGeneralStepPanel extends Component {
 
@@ -85,4 +86,13 @@ public interface PurposeTemplateGeneralStepPanel extends Component {
 
     @XPath(".//button[normalize-space()='Salva bozza e prosegui']")
     Button saveDraftAndContinueButton();
+
+    @Override
+    default void assertLoaded() {
+        PollingUtils.pollUntil(
+                () -> sectionTitle().readAndAssert("Informazioni sulla finalità"),
+                name -> !name.isBlank(),
+                "PurposeTemplate General Step Panel not loaded"
+        );
+    }
 }

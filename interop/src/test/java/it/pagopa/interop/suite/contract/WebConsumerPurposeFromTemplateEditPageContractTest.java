@@ -101,9 +101,6 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                                     .as("General step panel must be present")
                                     .isTrue();
 
-                            softly.assertThat(page.generalStepPanel().sectionTitle().read())
-                                    .as("General step panel title")
-                                    .isEqualTo("Informazioni sulla finalità");
                             softly.assertThat(page.generalStepPanel().sectionDescription().read())
                                     .as("General step panel description")
                                     .isEqualTo("Queste informazioni sono state precompilate da chi ha creato il template di finalità agevolata e non sono modificabili.");
@@ -188,9 +185,6 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
 
                             page.generalStepPanel().saveDraftAndContinueButton().click();
 
-                            softly.assertThat(page.riskAnalysisStepPanel().sectionTitle().read())
-                                    .as("Risk analysis section title")
-                                    .isEqualTo("Analisi del rischio");
                             softly.assertThat(page.riskAnalysisStepPanel().sectionDescription().read())
                                     .as("Risk analysis section description")
                                     .isEqualTo("Le domande del questionario varieranno in base alle risposte fornite man mano. Modificando la risposta a una domanda precedente, le successive domande potrebbero variare.");

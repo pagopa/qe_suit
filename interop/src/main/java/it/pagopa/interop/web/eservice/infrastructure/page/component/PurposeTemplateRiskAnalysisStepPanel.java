@@ -1,12 +1,15 @@
 package it.pagopa.interop.web.eservice.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.RadioButton;
 import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.utils.async.PollingUtils;
+import org.assertj.core.api.Assertions;
 
 public interface PurposeTemplateRiskAnalysisStepPanel extends Component {
 
@@ -108,4 +111,13 @@ public interface PurposeTemplateRiskAnalysisStepPanel extends Component {
 
     @XPath(".//button[normalize-space()='Salva bozza e prosegui']")
     Button saveDraftAndContinueButton();
+
+    @Override
+    default void assertLoaded() {
+        PollingUtils.pollUntil(
+                () -> sectionTitle().readAndAssert("Analisi del rischio"),
+                name -> !name.isBlank(),
+                "Purpose Template Risk Analysis Step Panel not loaded"
+        );
+    }
 }
