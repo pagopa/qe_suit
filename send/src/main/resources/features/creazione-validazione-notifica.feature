@@ -33,9 +33,9 @@ Feature: Creazione e validazione di una notifica legale
       | pagoPA_number | 0        |
       | F24_number    | 0        |
     When la notifica non conforme viene sottomessa
-    Then la richiesta di notifica risulta rifiutata con l'errore "<errore>"
+    Then la richiesta di notifica risulta rifiutata per indirizzo non valido
 
     Examples:
-      | variante           | campo                        | valore            | errore            |
-      | comune inesistente | physicalAddress_municipality | Comuneinesistente | NOT_VALID_ADDRESS |
-      | stato inesistente  | physicalAddress_foreignState | Narnia            | NOT_VALID_ADDRESS |
+      | variante           | campo                        | valore            |
+      | comune inesistente | physicalAddress_municipality | Comuneinesistente |
+      | stato inesistente  | physicalAddress_foreignState | Narnia            |

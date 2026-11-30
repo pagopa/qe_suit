@@ -11,6 +11,7 @@ import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.legal_notification.application.LegalNotificationUseCase;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationRequestOutcome;
+import it.pagopa.send.common.legal_notification.domain.NotificationRefusalReason;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.RecipientSpecFactory;
 import it.pagopa.send.common.user.domain.User;
@@ -80,11 +81,13 @@ public class LegalNotificationSteps {
                 .isTrue();
     }
 
-    /** La richiesta dell'ultima notifica sottomessa è stata rifiutata, con il codice d'errore che ne è la causa. */
-    @Then("{legalNotificationRequest} risulta rifiutata con l'errore {string}")
-    public void assertRequestRefused(LegalNotificationRequestOutcome outcome, String errorCode) {
+    /** La richiesta dell'ultima notifica sottomessa è stata rifiutata, con il codice d'errore del motivo. */
+    @Then("{legalNotificationRequest} risulta rifiutata per {refusalReason}")
+    public void assertRequestRefused(LegalNotificationRequestOutcome outcome, NotificationRefusalReason reason) {
         Assertions.assertThat(outcome.status()).isEqualTo(NotificationStatus.REFUSED);
-        Assertions.assertThat(outcome.errorCodes()).contains(errorCode);
+        Assertions.assertThat(outcome.errorCodes())
+                .as("Codici d'errore del rifiuto della richiesta %s", outcome.notificationRequestId())
+                .contains(reason.errorCode());
     }
 
     @Then("la notifica legale creata è in stato {string}")
