@@ -1,7 +1,7 @@
 rae:
-  release: ''
+  release: '[INTEROP]-2.25.0-RC1'
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/jira/browse/QA-19862'
   data_ora: '2026-11-27T21:09:08Z'
   durata: 00:34:27
   numero_ko: 121
@@ -4549,9 +4549,30 @@ ko:
     	at it.pagopa.interop.common.eservice.application.EServiceCatalogPaginationUseCase.shouldContainInRelativeOrder(EServiceCatalogPaginationUseCase.java:82)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCatalogAssertionSteps.shouldContainEServicesInRelativeOrder(EServiceCatalogAssertionSteps.java:63)
     	at ✽.tra i risultati della ricerca, considerando tutte le pagine, i seguenti e-service compaiono in quest'ordine relativo:(classpath:feature-expanded/catalog/private-catalog-ordering-pagination.feature:43)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Rieseguire in locale PRIVATE_CATALOG_ORDERING_PAGINATION_2 per
+    l'esempio in KO, con un breakpoint all'inizio dell'hook After, prima che
+    il teardown archivi o elimini gli e-service. Con l'esecuzione in pausa,
+    consultare i log della riesecuzione e risalire ai nomi dei tre e-service
+    a partire dagli ID riportati nell'asserzione. Confrontare il loro ordine
+    relativo con quello atteso per il criterio selezionato. Mantenere
+    l'esecuzione in pausa e ripetere da frontend la ricerca del Gherkin nel
+    catalogo autenticato come PagoPA. Cercare «Sorte», filtrare per
+    erogatore «Comune di Milano» e selezionare lo stesso ordinamento
+    dell'esempio in KO. Scorrere tutte le pagine e verificare l'ordine
+    relativo dei tre e-service identificati nei log. Ripetere la ricerca con
+    gli stessi dati, filtri e ordinamento per verificare se la sequenza
+    resta stabile.
+  result: |
+    Nel KO analizzato sono presenti tutti e tre gli e-service attesi, ma il
+    loro ordine relativo è diverso da quello previsto. La ri-esecuzione ha
+    restituito una sequenza diversa da quella del KO iniziale. In QA il
+    disallineamento è stato osservato per tutti e quattro i criteri
+    espliciti di ordinamento per nome e data di creazione, sia crescente sia
+    decrescente. L'ordine relativo deve rispettare il criterio selezionato
+    sull'insieme dei risultati paginati e restare stabile a parità di dati,
+    filtri e criterio. La causa tecnica resta da accertare.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11313
   link_suite_bug: ''
 - id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_2] Ordinamenti richiesti esplicitamente [Given=BFF,When=BFF,Then=BFF]
     [Examples: (senza nome) | Example #3 | line: 53]'
@@ -5036,9 +5057,23 @@ ko:
     	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.shouldFailLinkToReceiveEService(PurposeTemplateUseCase.java:26)
     	at it.pagopa.interop.common.purpose_template.infrastructure.cucumber.PurposeTemplateSteps.assertEServiceTemplateLinkDenied(PurposeTemplateSteps.java:298)
     	at ✽.l'associazione del template e-service al template di finalità è negata(classpath:feature-expanded/purpose-template/purpose-template-eservice.feature:34)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Rieseguire lo scenario PURPOSE_TEMPLATE_RECEIVE_ESERVICE_1.2.
+    Preparare come Comune di Milano un template e-service pubblicato in
+    modalità di ricezione e, come PagoPA, un template di finalità in bozza.
+    Eseguire la chiamata di associazione dal tenant PagoPA verso
+    POST /purposeTemplates/{purposeTemplateId}/resources con un payload
+    LinkableResourceRequest contenente resourceKind ESERVICE_TEMPLATE e l'ID
+    del template e-service creato. Confrontare lo status restituito dal BFF
+    con quello atteso dall'asserzione e verificare che la risorsa non venga
+    associata al template di finalità.
+  result: |
+    L'associazione viene accettata dal BFF con HTTP 200 anziché essere
+    rifiutata con HTTP 400. Il test fallisce in
+    BffPurposeTemplateGateway.shouldFailLinkToReceiveEService mentre verifica
+    la risposta all'associazione del template e-service in ricezione. Il
+    difetto di prodotto è tracciato in PIN-11713.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11713'
   link_suite_bug: ''
 - id_test: '[PURPOSE_RECEIVE_ESERVICE_1.4] Impossibilità di associare un e-service in modalità di ricezione a una
     propria finalità [Given=BFF,When=BFF,Then=BFF]'
@@ -5059,9 +5094,20 @@ ko:
     	at it.pagopa.interop.common.purpose.application.PurposeUseCase.shouldFailLinkToReceiveEService(PurposeUseCase.java:24)
     	at it.pagopa.interop.common.purpose.infrastructure.cucumber.PurposeSteps.assertPurposeCreationDenied(PurposeSteps.java:373)
     	at ✽.la creazione della finalità è negata(classpath:feature-expanded/purpose/purpose-eservice.feature:20)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Rieseguire lo scenario PURPOSE_RECEIVE_ESERVICE_1.4.
+    Preparare come Comune di Milano un e-service pubblicato in modalità di
+    ricezione e creare una richiesta di fruizione attiva verso tale
+    e-service da parte di PagoPA. Tentare la creazione della finalità come
+    PagoPA associando l'e-service ricevente, quindi confrontare lo status
+    restituito dal BFF con quello atteso dall'asserzione. Verificare che la
+    finalità non venga creata.
+  result: |
+    La creazione della finalità viene accettata dal BFF con HTTP 200 anziché
+    essere rifiutata con HTTP 400. Il test fallisce mentre verifica la
+    risposta alla creazione della finalità con l'e-service in ricezione. Il
+    difetto di prodotto è tracciato in PIN-11715.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11715
   link_suite_bug: ''
 - id_test: BffCertifiedAttributeContractTest::createCertifiedAttribute::[payload] REPLACED_WITH_BLANK_STRING @ /description
   error_log: |
@@ -6064,10 +6110,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di 
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance su 
+    POST /templates/eservices/{eServiceId}/descriptors/{descriptorId} 
+    per un descrittore in bozza di un'istanza di template. 
+    Rimuovere esclusivamente /audience/0 dal payload di partenza e verificare
+    lo status atteso con la risposta restituita dal BFF.
+  result: |
+    La mutazione lascia audience presente con valore []. Lo schema consente
+    un array vuoto perché non impone un vincolo minItems sul campo audience.
+    Il BFF restituisce HTTP 200, mentre la suite classifica invece il payload 
+    come POLICY_INVALID e attende HTTP 400.
+    Per il caso REMOVED su /audience/0, la suite deve attendersi HTTP 200.
+    Il difetto è tracciato in QA-19652.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19652
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_NULL @ /attributes
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -6102,9 +6160,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance su POST
+    /templates/eservices/{eServiceId}/descriptors/{descriptorId} 
+    Sostituire esclusivamente /attributes con un null JSON esplicito,
+    mantenendo presenti e validi gli altri campi del payload. Confrontare lo
+    status atteso con la risposta restituita dal BFF e leggere codice e
+    dettaglio dell'eventuale errore.
+  result: |
+    La suite attende HTTP 200; il BFF restituisce HTTP 400. La risposta
+    rifiuta il valore null in /attributes con il dettaglio "Expected object,
+    received null". Il campo è opzionale nello schema e può essere omesso,
+    ma non ammette esplicitamente il tipo null. 
+    Il difetto riguarda l'inferenza dell'aspettativa e richiede di distinguere 
+    omissione e null esplicito.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11720
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_NULL @ /asyncExchangeProperties
   error_log: |
@@ -6140,9 +6211,21 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance su
+    POST /templates/eservices/{eServiceId}/descriptors/{descriptorId}.
+    Sostituire esclusivamente /asyncExchangeProperties con un null JSON
+    esplicito, mantenendo presenti e validi gli altri campi del payload.
+    Confrontare lo status atteso con la risposta restituita dal BFF e leggere
+    il codice e il dettaglio dell'eventuale errore.
+  result: |
+    La suite attende HTTP 200; il BFF restituisce HTTP 400 con il dettaglio
+    "Expected object, received null at asyncExchangeProperties". Il campo può
+    essere omesso.
+    Il difetto riguarda l'inferenza dell'aspettativa e richiede di distinguere 
+    omissione e null esplicito.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11720
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_NULL @ /asyncExchangeProperties/responseTime
   error_log: |
@@ -6178,9 +6261,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance su
+    POST /templates/eservices/{eServiceId}/descriptors/{descriptorId}.
+    Sostituire esclusivamente /asyncExchangeProperties/responseTime con un
+    null JSON esplicito, mantenendo presenti e validi gli altri campi del
+    payload. Confrontare lo status atteso con la risposta restituita dal BFF
+    e leggere il codice e il dettaglio dell'eventuale errore.
+  result: |
+    La suite attende HTTP 200; il BFF restituisce HTTP 400 con il dettaglio
+    "Expected number, received null at asyncExchangeProperties.responseTime".
+    Il campo può essere omesso secondo l'inferenza della suite, ma non ammette
+    un valore null esplicito. 
+    Il difetto riguarda l'inferenza dell'aspettativa e richiede di distinguere 
+    omissione e null esplicito.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11720
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_NULL @ /asyncExchangeProperties/resourceAvailableTime
   error_log: |
@@ -6216,9 +6312,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance su
+    POST /templates/eservices/{eServiceId}/descriptors/{descriptorId}.
+    Sostituire esclusivamente /asyncExchangeProperties/resourceAvailableTime con un
+    null JSON esplicito, mantenendo presenti e validi gli altri campi del
+    payload. Confrontare lo status atteso con la risposta restituita dal BFF
+    e leggere il codice e il dettaglio dell'eventuale errore.
+  result: |
+    La suite attende HTTP 200; il BFF restituisce HTTP 400 con il dettaglio
+    "Expected number, received null at asyncExchangeProperties.resourceAvailableTime".
+    Il campo può essere omesso secondo l'inferenza della suite, ma non ammette
+    un valore null esplicito.
+    Il difetto riguarda l'inferenza dell'aspettativa e richiede di distinguere 
+    omissione e null esplicito.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11720
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_NULL @ /asyncExchangeProperties/maxResultSet
   error_log: |
@@ -6254,9 +6363,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance su
+    POST /templates/eservices/{eServiceId}/descriptors/{descriptorId}.
+    Sostituire esclusivamente /asyncExchangeProperties/maxResultSet con un
+    null JSON esplicito, mantenendo presenti e validi gli altri campi del
+    payload. Confrontare lo status atteso con la risposta restituita dal BFF
+    e leggere il codice e il dettaglio dell'eventuale errore.
+  result: |
+    La suite attende HTTP 200; il BFF restituisce HTTP 400 con il dettaglio
+    "Expected number, received null at asyncExchangeProperties.maxResultSet".
+    Il campo può essere omesso secondo l'inferenza della suite, ma non ammette
+    un valore null esplicito.
+    Il difetto riguarda l'inferenza dell'aspettativa e richiede di distinguere 
+    omissione e null esplicito.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11720
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_BLANK_STRING
     @ /audience/0
@@ -6293,9 +6415,19 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance.
+    Sostituire esclusivamente /audience/0 con una stringa composta da tre
+    spazi, mantenendo presenti e validi gli altri campi del payload.
+    Confrontare lo status atteso con la risposta restituita dal BFF e
+    verificare il valore audience accettato.
+  result: |
+    Il BFF accetta audience con un elemento composto da soli spazi e
+    restituisce HTTP 200. Il test si aspetta HTTP 400, il contratto non chiarisce
+    se audience debba rifiutare stringhe vuote o contenenti solo spazi.
+    Il difetto di prodotto è tracciato in PIN-11721.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11721
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateDraftDescriptorTemplateInstance::[payload] REPLACED_WITH_URL_INJECTION
     @ /audience/0
@@ -6332,9 +6464,19 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_URL_INJECTION di
+    BffEServiceContractTest::updateDraftDescriptorTemplateInstance.
+    Sostituire esclusivamente /audience/0 con una stringa contenente
+    l'indirizzo URL indicato nello scenario, mantenendo presenti e validi gli
+    altri campi del payload. Confrontare lo status atteso con la risposta del
+    BFF e verificare il valore audience accettato.
+  result: |
+    Il BFF accetta il valore audience contenente l'URL e restituisce HTTP 200,
+    mentre la suite si aspetta HTTP 400. Il contratto non chiarisce se audience 
+    debba rifiutare stringhe contenenti URL. 
+    Il difetto di prodotto è tracciato in PIN-11723.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11723
   link_suite_bug: ''
 - id_test: BffEServiceContractTest::updateEServiceById::[payload] REPLACED_WITH_NULL @ /isSignalHubEnabled
   error_log: |
