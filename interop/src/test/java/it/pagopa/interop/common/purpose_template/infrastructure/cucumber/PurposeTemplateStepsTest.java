@@ -27,7 +27,8 @@ class PurposeTemplateStepsTest {
     private final InteropJourney journey = mock(InteropJourney.class, RETURNS_SELF);
     private final PurposeTemplateUseCase useCase = mock(PurposeTemplateUseCase.class);
     private final EntityStore entityStore = mock(EntityStore.class);
-    private final PurposeTemplateSteps steps = new PurposeTemplateSteps(entityStore, journey, useCase);
+    private final PurposeTemplateSteps steps = new PurposeTemplateSteps(
+            entityStore, journey, useCase, mock(AuthSession.class));
 
     @ParameterizedTest
     @EnumSource(value = Tenant.class, names = {"COMUNE_DI_MILANO", "PAGO_PA"})

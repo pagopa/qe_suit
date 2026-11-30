@@ -48,6 +48,13 @@ public class EServiceRiskAnalysisUseCase {
                 : eServiceRiskAnalysisGateway.addRiskAnalysis(eService.getRef(), form, name);
     }
 
+    public EServiceRiskAnalysis buildRiskAnalysis(Tenant tenant, boolean completed) {
+        return EServiceRiskAnalysis.builder()
+                .riskAnalysisForm(buildRiskAnalysisForm(tenant, completed))
+                .name(RandomUtils.randomAlphanumericName("ra-", 4))
+                .build();
+    }
+
     private RiskAnalysisForm buildRiskAnalysisForm(Tenant tenant, boolean completed) {
         RiskAnalysisFormConfig latestConfig = riskAnalysisGateway.getLatestRiskAnalysisConfig(tenant);
         Map<String, List<String>> answers =

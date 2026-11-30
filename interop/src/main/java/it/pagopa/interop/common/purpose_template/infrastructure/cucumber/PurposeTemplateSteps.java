@@ -316,7 +316,7 @@ public class PurposeTemplateSteps {
         // Usato negli scenari con id ERROR_146, ERROR_147
         validateAliases(configurations);
         for (PurposeTemplateAliasConfiguration configuration : configurations) {
-            journey.withProducer(creator, UserRole.ADMIN)
+            interopJourney.withProducer(creator, UserRole.ADMIN)
                     .createPurposeTemplate(
                             Tenant.fromTenantType(TenantKind.PA),
                             PurposeTemplateState.DRAFT,
@@ -327,7 +327,7 @@ public class PurposeTemplateSteps {
 
     @Given("un template finalità in bozza con una risposta annotata")
     public void draftPurposeTemplateWithAnnotatedAnswer() {
-        journey.createPurposeTemplate(Tenant.fromTenantType(TenantKind.PA), PurposeTemplateState.DRAFT)
+        interopJourney.createPurposeTemplate(Tenant.fromTenantType(TenantKind.PA), PurposeTemplateState.DRAFT)
                 .addAnnotationToPurposeTemplateRiskAnalysisAnswer();
     }
 
@@ -348,7 +348,7 @@ public class PurposeTemplateSteps {
 
     @Given("un template finalità in bozza con una domanda predisposta per le annotazioni")
     public void draftPurposeTemplateWithQuestionPreparedForAnnotations() {
-        journey.createPurposeTemplate(Tenant.fromTenantType(TenantKind.PA), PurposeTemplateState.DRAFT);
+        interopJourney.createPurposeTemplate(Tenant.fromTenantType(TenantKind.PA), PurposeTemplateState.DRAFT);
     }
 
     @Given("il documento firmato di analisi del rischio del template finalità disponibile")
