@@ -2,6 +2,7 @@ package it.pagopa.interop.common.purpose_template.application;
 
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.kernel.domain.Document;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.TenantKind;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
@@ -26,6 +27,10 @@ public class PurposeTemplateUseCase {
     private final PurposeTemplateGateway purposeTemplateGateway;
     private final RiskAnalysisGateway riskAnalysisGateway;
     private final RiskAnalysisDataFactory riskAnalysisDataFactory;
+
+    public void shouldFailLinkToReceiveEService() {
+        purposeTemplateGateway.shouldFailLinkToReceiveEService();
+    }
 
     public PurposeTemplate getPurposeTemplate(PurposeTemplate purposeTemplate) {
         return purposeTemplateGateway.getPurposeTemplate(purposeTemplate.getId());
@@ -269,5 +274,15 @@ public class PurposeTemplateUseCase {
             }
         }
         return "institutionalPurpose";
+    }
+
+    // Proposta di refactor: https://pagopa.atlassian.net/browse/QA-19158
+    public PurposeTemplate tryLinkEService(PurposeTemplate purposeTemplate, EService eService) {
+        return purposeTemplateGateway.tryLinkEService(purposeTemplate, eService.getRef());
+    }
+
+    // Proposta di refactor: https://pagopa.atlassian.net/browse/QA-19158
+    public PurposeTemplate tryLinkEServiceTemplate(PurposeTemplate purposeTemplate, EServiceTemplate eServiceTemplate) {
+        return purposeTemplateGateway.tryLinkEServiceTemplate(purposeTemplate, eServiceTemplate.getRef());
     }
 }

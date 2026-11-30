@@ -15,7 +15,11 @@ import it.pagopa.interop.common.eservice_template.application.EServiceTemplateVe
 import it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplatePreparationConfiguration;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
+import it.pagopa.interop.common.eservice.domain.EServiceMode;
 import it.pagopa.interop.common.eservice.domain.RestInterfaceConfiguration;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
+import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.eservice.domain.EServiceMode;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.DocumentKind;
@@ -76,6 +80,14 @@ public class EServiceTemplateSteps {
         if (configuration.getAlias() != null && !configuration.getAlias().isBlank()) {
             entities.upsert(configuration.getAlias(), entities.getLastOrThrow(EServiceTemplate.class));
         }
+    }
+
+    @Given("un template e-service in modalità di {eServiceMode} creato e pubblicato da {tenant}")
+    public void prepareTemplateWithMode(EServiceMode mode, Tenant producer) {
+        journey.withProducer(producer, UserRole.ADMIN);
+        var command = requestFactory.defaultCreationEServiceTemplateCommand();
+        command.mode(mode);
+        journey.createEServiceTemplate(command, EServiceTemplateVersionState.PUBLISHED);
     }
 
     @DataTableType

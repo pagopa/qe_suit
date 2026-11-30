@@ -214,6 +214,20 @@ public class BffEServiceTemplateRestClient extends RestClient {
         );
     }
 
+    public TestChain<Void> createEServiceTemplateRiskAnalysis(
+        @Nonnull UUID templateId,
+        @Nonnull EServiceTemplateRiskAnalysisSeed payload
+    ) {
+        return execute(
+            () -> eServiceTemplatesApi
+                .createEServiceTemplateRiskAnalysis()
+                .eServiceTemplateIdPath(templateId)
+                .body(payload)
+                .execute(Function.identity()),
+            Void.class
+        );
+    }
+
     public TestChain<EServiceDoc> updateEServiceTemplateDocument(
             @Nonnull UUID templateId,
             @Nonnull UUID versionId,

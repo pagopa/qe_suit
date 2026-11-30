@@ -4,6 +4,8 @@ import it.pagopa.interop.common.eservice_template.application.command.*;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateUpdateFailureReason;
 import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
+import it.pagopa.interop.common.kernel.domain.TenantKind;
+import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.risk_analysis.application.RiskAnalysisDataFactory;
 import it.pagopa.interop.common.risk_analysis.application.RiskAnalysisGateway;
@@ -93,6 +95,10 @@ public class EServiceTemplateUseCase {
 
     public EServiceTemplate updateTemplateDescription(EServiceTemplate eServiceTemplate, UpdateEServiceTemplateDescriptionCommand command) {
         return eServiceTemplateGateway.updateTemplateDescription(eServiceTemplate.getRef(), command);
+    }
+
+    public EServiceTemplate uploadRiskAnalysis(EServiceTemplate template, TenantKind tenant, EServiceRiskAnalysis ra) {
+        return eServiceTemplateGateway.createEServiceTemplateRiskAnalysis(template.getRef(), tenant, ra);
     }
 
     public EServiceRiskAnalysis addLatestRiskAnalysis(Tenant tenant, EServiceTemplate eServiceTemplate, boolean completed) {
