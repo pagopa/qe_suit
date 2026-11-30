@@ -1,4 +1,5 @@
 @error-copy
+@producer-delegation-settings
 @channel:Given=BFF,When=BFF,Then=BFF
 @channel:Given=BFF:en,When=BFF:en,Then=BFF:en
 Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in fruizione
@@ -53,7 +54,6 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
   Quando l'erogatore tenta di conferire a tale ente una delega in erogazione per l'e-service
   Allora il sistema rifiuta la proposta e invita a scegliere un altro ente.
 
-    # Binding di setup mancante: garantire la disponibilità disabilitata, senza assumere lo stato iniziale dell'ente.
     Given il Comune di Pozzallo non è disponibile a ricevere deleghe di erogazione
     And un admin appartenente all'erogatore Comune di Milano
     When il Comune di Milano tenta di proporre la delega in erogazione a Comune di Pozzallo per l'e-service
@@ -103,7 +103,6 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
   Quando il fruitore tenta di conferire a tale ente una delega in fruizione per l'e-service
   Allora il sistema rifiuta la proposta e invita a scegliere un altro ente.
 
-    # Binding di setup mancante: garantire la disponibilità disabilitata, senza assumere lo stato iniziale dell'ente.
     Given il Comune di Pozzallo non è disponibile a ricevere deleghe di fruizione
     And un admin appartenente al fruitore PagoPA
     When PagoPA tenta di proporre la delega in fruizione a Comune di Pozzallo per l'e-service

@@ -1,4 +1,5 @@
 @error-copy
+@producer-delegation-settings
 @channel:Given=BFF,When=BFF,Then=BFF
 @channel:Given=BFF:en,When=BFF:en,Then=BFF:en
 Feature: Messaggi di errore durante la gestione degli e-service
