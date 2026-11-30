@@ -28,14 +28,8 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
     @XPath(".//h1/following-sibling::p[1]")
     Readable<String> pageDescription();
 
-    @XPath(".//label[@for = ancestor::main//input[@name='q']/@id]")
-    Readable<String> nameFilterLabel();
-
     @XPath(".//input[@name='q']")
     TextField nameFilterInput();
-
-    @XPath(".//label[@for = ancestor::main//input[@role='combobox']/@id]")
-    Readable<String> creatorFilterLabel();
 
     @XPath(".//input[@role='combobox']")
     TextField creatorFilterInput();

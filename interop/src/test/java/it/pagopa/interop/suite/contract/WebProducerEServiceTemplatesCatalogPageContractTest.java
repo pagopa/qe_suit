@@ -85,13 +85,13 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
                                             .as("Page description")
                                             .isEqualTo("I template ti permettono di creare istanze di e-service partendo da un modello preesistente.");
 
-                                    softly.assertThat(page.nameFilterLabel().read())
+                                    softly.assertThat(page.nameFilterInput().getLabelText())
                                             .as("Name filter label")
                                             .isEqualTo("Cerca per nome");
                                     softly.assertThat(page.nameFilterInput().get(Component.FindPolicy.PRESENT).isPresent())
                                             .as("Name filter input should be present")
                                             .isTrue();
-                                    softly.assertThat(page.creatorFilterLabel().read())
+                                    softly.assertThat(page.creatorFilterInput().getLabelText())
                                             .as("Creator filter label")
                                             .isEqualTo("Cerca per creatore template");
                                     softly.assertThat(page.creatorFilterInput().get(Component.FindPolicy.PRESENT).isPresent())
