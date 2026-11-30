@@ -95,7 +95,7 @@ class WebConsumerPurposeEditPageContractTest {
                 .createEService(EServiceDescriptorState.PUBLISHED)
                 .withConsumer(tenant, UserRole.ADMIN)
                 .linkAgreement(AgreementState.ACTIVE)
-                .createPurpose(PurposeVersionState.ACTIVE)
+                .createPurpose(PurposeVersionState.DRAFT)
                 .get(Purpose.class);
         return webContractValidator
                 .as(User.getTenantAdmin(tenant), tenant)
