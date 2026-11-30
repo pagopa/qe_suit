@@ -629,7 +629,7 @@
                         <goals><goal>generate</goal></goals>
                         <phase>process-resources</phase>
                         <configuration>
-                            <inputSpec>https://raw.githubusercontent.com/pagopa/pn-national-registries/85cc22fe63319b7e7a4f789ae7ba5908c8c1a09a/docs/openapi/PNT2Y-OpenAPI3_PN-NationalRegistries.yaml</inputSpec>
+                            <inputSpec>https://raw.githubusercontent.com/pagopa/pn-national-registries/refs/tags/v2.18.0-RC.1/docs/openapi/PNT2Y-OpenAPI3_PN-NationalRegistries.yaml</inputSpec>
                             <generatorName>java</generatorName>
                             <library>rest-assured</library>
                             <generateApiTests>false</generateApiTests>

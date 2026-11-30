@@ -213,4 +213,4 @@ combo:
 # sono esposti dallo stesso gateway.
 national-registries:
   api:
-    base-url: http://localhost:8886
+    base-url: ${delivery.api.base-url}
