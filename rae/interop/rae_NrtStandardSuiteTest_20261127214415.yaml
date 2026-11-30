@@ -1,7 +1,7 @@
 rae:
   release: '[INTEROP]-2.25.0-RC1'
   scope: NIGHTLY
-  issue_jira: 'https://pagopa.atlassian.net/jira/browse/QA-19862'
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19862'
   data_ora: '2026-11-27T21:09:08Z'
   durata: 00:34:27
   numero_ko: 121
