@@ -2000,6 +2000,36 @@
         "it": "Non puoi inserire un link in una risposta dell’analisi del rischio. Rimuovi il link e riprova.",
         "en": "You can't include a link in a risk analysis answer. Remove the link and try again."
       }
+    },
+    {
+      "id": "PURPOSE_RISK_ANALYSIS_VALIDATION_FAILED__POST_PURPOSES_PURPOSE_ID",
+      "process": "Purpose Process",
+      "error": "riskAnalysisValidationFailed",
+      "bffEndpoint": "POST /purposes/:purposeId",
+      "copy": {
+        "it": "Non puoi inserire un link in una risposta dell’analisi del rischio. Rimuovi il link e riprova.",
+        "en": "You can’t include a link in a risk analysis answer. Remove the link and try again."
+      }
+    },
+    {
+      "id": "CATALOG_E_SERVICE_NAME_DUPLICATE_FOR_PRODUCER__PUT_ESERVICES_E_SERVICE_ID",
+      "process": "Catalog Process",
+      "error": "eServiceNameDuplicateForProducer",
+      "bffEndpoint": "PUT /eservices/:eServiceId",
+      "copy": {
+        "it": "Esiste già un e-service con lo stesso nome. Scegli un altro nome.",
+        "en": "There is already an e-service with the same name. Choose a different name."
+      }
+    },
+    {
+      "id": "PURPOSE_TEMPLATE_ASSOCIATION_BETWEEN_E_SERVICE_AND_PURPOSE_TEMPLATE_ALREADY_EXISTS__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_LINK_RESOURCE",
+      "process": "Purpose Template Process",
+      "error": "associationBetweenEServiceAndPurposeTemplateAlreadyExists",
+      "bffEndpoint": "POST /purposeTemplates/:purposeTemplateId/linkResource",
+      "copy": {
+        "it": "Questo e-service è già tra quelli suggeriti per questo template finalità. Puoi proseguire senza aggiungerlo di nuovo.",
+        "en": "This e-service is already suggested for this purpose template. You can continue without adding it again."
+      }
     }
   ],
   "sharedTexts": [
