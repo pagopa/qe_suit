@@ -6,8 +6,8 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.interop.web.eservice_template.infrastructure.page.component.EServiceTemplateGeneralInfoSection;
-import it.pagopa.interop.web.eservice_template.infrastructure.page.component.EServiceTemplateTechnicalInfoSection;
+import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ConsumerEServiceTemplateGeneralInfoSection;
+import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ConsumerEServiceTemplateTechnicalInfoSection;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.EServiceTemplateThresholdsAndAttributesSection;
 import it.pagopa.utils.async.PollingUtils;
 
@@ -33,10 +33,10 @@ public interface ConsumerEServiceTemplateDetailsPage extends Page {
     Button instancesTabButton();
 
     @XPath(".//section[.//h2[normalize-space()='Informazioni generali']]")
-    EServiceTemplateGeneralInfoSection generalInfoSection();
+    ConsumerEServiceTemplateGeneralInfoSection generalInfoSection();
 
     @XPath(".//section[.//h2[normalize-space()='Specifiche tecniche e-service']]")
-    EServiceTemplateTechnicalInfoSection technicalInfoSection();
+    ConsumerEServiceTemplateTechnicalInfoSection technicalInfoSection();
 
     @XPath(".//section[.//h2[normalize-space()='Soglie e attributi']]")
     EServiceTemplateThresholdsAndAttributesSection thresholdsAndAttributesSection();

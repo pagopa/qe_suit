@@ -256,8 +256,7 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                                         .isEqualTo("Soglia giornaliera totale");
                                 softly.assertThat(thresholdsAndAttributes.dailyCallsTotalValue().read())
                                         .as("Daily calls total value")
-                                        .isEqualTo(NumberFormat.getNumberInstance(Locale.ITALY)
-                                                .format(version.getDailyCallsTotal()));
+                                        .isEqualTo(version.getDailyCallsTotal().toString());
                             } else {
                                 softly.assertThat(thresholdsAndAttributes.emptyThresholdsCard().read())
                                         .as("Empty thresholds card")
