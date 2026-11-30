@@ -1332,6 +1332,16 @@
       }
     },
     {
+      "id": "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_CONSUMERS_DELEGATIONS",
+      "process": "Delegation Process",
+      "error": "tenantNotAllowedToDelegation",
+      "bffEndpoint": "POST /consumers/delegations",
+      "copy": {
+        "it": "Non puoi scegliere questo ente per la delega alla fruizione perché non è più disponibile a riceverla. Scegli un altro ente.",
+        "en": "You can’t select this party for the consumption delegation because it is no longer available to receive it. Select another party."
+      }
+    },
+    {
       "id": "DELEGATION_INCORRECT_STATE__POST_CONSUMERS_DELEGATIONS_DELEGATION_ID_APPROVE",
       "process": "Delegation Process",
       "error": "incorrectState",
@@ -1359,6 +1369,16 @@
       "copy": {
         "it": "Non puoi scegliere questo ente per la delega perché non è una Pubblica Amministrazione. Scegli un altro ente.",
         "en": "You can't select this party for the delegation because it isn't a Public Administration. Select another party."
+      }
+    },
+    {
+      "id": "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_PRODUCERS_DELEGATIONS",
+      "process": "Delegation Process",
+      "error": "tenantNotAllowedToDelegation",
+      "bffEndpoint": "POST /producers/delegations",
+      "copy": {
+        "it": "Non puoi scegliere questo ente per la delega all’erogazione perché non è più disponibile a riceverla. Scegli un altro ente.",
+        "en": "You can’t select this party for the production delegation because it is no longer available to receive it. Select another party."
       }
     },
     {
