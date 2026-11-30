@@ -28,6 +28,14 @@ public class TenantUseCase {
         tenantGateway.enableConsumerDelegationAvailability(tenantRef);
     }
 
+    public void disableProducerDelegationAvailability(TenantRef tenantRef) {
+        tenantGateway.disableProducerDelegationAvailability(java.util.Objects.requireNonNull(tenantRef));
+    }
+
+    public void disableConsumerDelegationAvailability(TenantRef tenantRef) {
+        tenantGateway.disableConsumerDelegationAvailability(java.util.Objects.requireNonNull(tenantRef));
+    }
+
     public void assignCertifiedAttribute(TenantRef tenantRef, AttributeRef attributeRef) {
         tenantGateway.assignCertifiedAttribute(tenantRef, attributeRef);
     }

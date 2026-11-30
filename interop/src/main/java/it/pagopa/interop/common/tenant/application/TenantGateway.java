@@ -17,7 +17,13 @@ public interface TenantGateway extends Plugin<Channel> {
 
     void enableConsumerDelegationAvailability(TenantRef tenantRef);
 
-    void ensureProducerDelegationEnabled(TenantRef tenantRef);
+    void disableProducerDelegationAvailability(TenantRef tenantRef);
+
+    void disableConsumerDelegationAvailability(TenantRef tenantRef);
+
+    default void ensureProducerDelegationEnabled(TenantRef tenantRef) {
+        enableProducerDelegationAvailability(tenantRef);
+    }
 
     Set<UUID> getActiveCertifiedAttributeIds(TenantRef tenantRef);
 

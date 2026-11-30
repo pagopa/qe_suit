@@ -47,8 +47,12 @@ public class BffTenantRequestFactory implements TenantRequestFactory {
     }
 
     public TenantDelegatedFeaturesFlagsUpdateSeed enableProducerDelegationPayload(boolean consumerEnabled) {
+        return delegationAvailabilityPayload(true, consumerEnabled);
+    }
+
+    public TenantDelegatedFeaturesFlagsUpdateSeed delegationAvailabilityPayload(boolean producerEnabled, boolean consumerEnabled) {
         return new TenantDelegatedFeaturesFlagsUpdateSeed()
-                .isDelegatedProducerFeatureEnabled(true)
+                .isDelegatedProducerFeatureEnabled(producerEnabled)
                 .isDelegatedConsumerFeatureEnabled(consumerEnabled);
     }
 

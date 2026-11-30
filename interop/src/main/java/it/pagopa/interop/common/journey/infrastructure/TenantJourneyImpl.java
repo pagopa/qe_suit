@@ -11,6 +11,8 @@ import it.pagopa.interop.common.tenant.application.TenantUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.function.Consumer;
+
 @Component
 @RequiredArgsConstructor
 public class TenantJourneyImpl implements TenantJourney<TenantJourneyImpl> {
@@ -22,13 +24,27 @@ public class TenantJourneyImpl implements TenantJourney<TenantJourneyImpl> {
 
     @Override
     public TenantJourneyImpl ensureProducerDelegationEnabled(Tenant tenant) {
+        return configureDelegationAvailability(tenant, tenantUseCase::ensureProducerDelegationEnabled);
+    }
+
+    @Override
+    public TenantJourneyImpl ensureProducerDelegationDisabled(Tenant tenant) {
+        return configureDelegationAvailability(tenant, tenantUseCase::disableProducerDelegationAvailability);
+    }
+
+    @Override
+    public TenantJourneyImpl ensureConsumerDelegationDisabled(Tenant tenant) {
+        return configureDelegationAvailability(tenant, tenantUseCase::disableConsumerDelegationAvailability);
+    }
+
+    private TenantJourneyImpl configureDelegationAvailability(Tenant tenant, Consumer<TenantRef> configuration) {
         InteropActor originalActor = session.getActor();
         Tenant originalTenant = session.getTenant();
         Channel originalChannel = channel.getCurrentChannel();
         try {
             channel.setCurrentChannel(Channel.BFF);
             session.set(User.getTenantAdmin(tenant), tenant);
-            tenantUseCase.ensureProducerDelegationEnabled(TenantRef.of(tenant.getOrganizationId()));
+            configuration.accept(TenantRef.of(tenant.getOrganizationId()));
             return this;
         } finally {
             channel.setCurrentChannel(originalChannel);

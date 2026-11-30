@@ -4,7 +4,6 @@ import io.cucumber.java.en.Given;
 import it.pagopa.interop.common.infrastructure.cucumber.DataTableMapper;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
-import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.tenant.application.TenantUseCase;
 import it.pagopa.interop.common.tenant.infrastructure.cucumber.dto.ProducerDelegationRecipient;
 import jakarta.validation.ConstraintViolationException;
@@ -73,6 +72,22 @@ class TenantDelegationSettingsStepsTest {
         assertThatThrownBy(() -> steps.enableProducerDelegationRecipients(List.of(
                 recipient, new ProducerDelegationRecipient()))).isInstanceOf(IllegalArgumentException.class);
         verifyNoInteractions(journey);
+    }
+
+    @Test
+    void bindsUnavailableRecipientsAndDelegatesWithoutChangingTheCaller() throws Exception {
+        var producer = TenantDelegationSettingsSteps.class.getMethod("disableProducerDelegationRecipient", Tenant.class);
+        var consumer = TenantDelegationSettingsSteps.class.getMethod("disableConsumerDelegationRecipient", Tenant.class);
+        assertThat(producer.getAnnotation(Given.class).value())
+                .isEqualTo("il {tenant} non è disponibile a ricevere deleghe di erogazione");
+        assertThat(consumer.getAnnotation(Given.class).value())
+                .isEqualTo("il {tenant} non è disponibile a ricevere deleghe di fruizione");
+        steps.disableProducerDelegationRecipient(Tenant.COMUNE_DI_POZZALLO);
+        steps.disableConsumerDelegationRecipient(Tenant.COMUNE_DI_POZZALLO);
+        verify(journey).ensureProducerDelegationDisabled(Tenant.COMUNE_DI_POZZALLO);
+        verify(journey).ensureConsumerDelegationDisabled(Tenant.COMUNE_DI_POZZALLO);
+        verifyNoMoreInteractions(journey);
+        verifyNoInteractions(tenantUseCase);
     }
 
     private ProducerDelegationRecipient transform(Map<String, String> row) {
