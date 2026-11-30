@@ -47,6 +47,18 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
     When il Comune di Milano tenta di proporre la delega in erogazione a Sogecap per l'e-service
     Then il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_PRODUCERS_DELEGATIONS"
 
+  # Endpoint: POST /producers/delegations
+  Scenario: [ERROR_208] - Impossibilità di proporre una delega in erogazione a un ente non disponibile a riceverla
+  Dato un e-service pubblicato e un ente pubblico non disponibile a ricevere deleghe di erogazione
+  Quando l'erogatore tenta di conferire a tale ente una delega in erogazione per l'e-service
+  Allora il sistema rifiuta la proposta e invita a scegliere un altro ente.
+
+    # Binding di setup mancante: garantire la disponibilità disabilitata, senza assumere lo stato iniziale dell'ente.
+    Given il Comune di Pozzallo non è disponibile a ricevere deleghe di erogazione
+    And un admin appartenente all'erogatore Comune di Milano
+    When il Comune di Milano tenta di proporre la delega in erogazione a Comune di Pozzallo per l'e-service
+    Then il messaggio di errore corrisponde al caso "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_PRODUCERS_DELEGATIONS"
+
   # Endpoint: POST /producers/delegations/:delegationId/approve
   Scenario: [ERROR_005] - Impossibilità di approvare una delega in erogazione già attiva
   Dato un e-service dell'erogatore con una delega in erogazione a un ente delegato già approvata
@@ -84,6 +96,18 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
     Given un admin appartenente al fruitore PagoPA
     When PagoPA tenta di proporre la delega in fruizione a Sogecap per l'e-service
     Then il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_CONSUMERS_DELEGATIONS"
+
+  # Endpoint: POST /consumers/delegations
+  Scenario: [ERROR_209] - Impossibilità di proporre una delega in fruizione a un ente non disponibile a riceverla
+  Dato un e-service pubblicato e un ente pubblico non disponibile a ricevere deleghe di fruizione
+  Quando il fruitore tenta di conferire a tale ente una delega in fruizione per l'e-service
+  Allora il sistema rifiuta la proposta e invita a scegliere un altro ente.
+
+    # Binding di setup mancante: garantire la disponibilità disabilitata, senza assumere lo stato iniziale dell'ente.
+    Given il Comune di Pozzallo non è disponibile a ricevere deleghe di fruizione
+    And un admin appartenente al fruitore PagoPA
+    When PagoPA tenta di proporre la delega in fruizione a Comune di Pozzallo per l'e-service
+    Then il messaggio di errore corrisponde al caso "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_CONSUMERS_DELEGATIONS"
 
   # Endpoint: POST /consumers/delegations/:delegationId/approve
   Scenario: [ERROR_008] - Impossibilità di approvare una delega in fruizione già attiva
