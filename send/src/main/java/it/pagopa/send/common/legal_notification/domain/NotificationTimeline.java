@@ -6,19 +6,28 @@ import java.util.Optional;
 
 /**
  * Cronologia di una notifica vista dalla PA mittente: gli stati attraversati, dal più recente al primo, ognuno con la
- * data da cui è attivo e il suo contenuto (descrizione, destinatari ed eventi di invio).
+ * data da cui è attivo, e gli eventi di invio raggruppati per destinatario.
  */
-public record NotificationTimeline(String iun, List<StatusChange> history) {
+public record NotificationTimeline(String iun, List<StatusChange> history, List<RecipientEvents> recipientEvents) {
 
     public NotificationTimeline {
         history = List.copyOf(history);
+        recipientEvents = List.copyOf(recipientEvents);
+    }
+
+    /** Uno stato della cronologia; la data è {@code null} quando il canale non la mostra (es. "Invio in corso"). */
+    public record StatusChange(NotificationStatus status, LocalDateTime activeFrom) {
     }
 
     /**
-     * Uno stato della cronologia; la data è {@code null} quando il canale non la mostra (es. "Invio in corso"), il
-     * contenuto è il testo dello stato così come lo riporta il canale.
+     * Un gruppo di eventi di invio (es. "Invio via PEC") con il destinatario sotto cui il canale lo mostra; il
+     * destinatario è vuoto se il canale non lo indica (notifica con un solo destinatario).
      */
-    public record StatusChange(NotificationStatus status, LocalDateTime activeFrom, String content) {
+    public record RecipientEvents(String recipient, List<String> events) {
+
+        public RecipientEvents {
+            events = List.copyOf(events);
+        }
     }
 
     public List<NotificationStatus> statuses() {

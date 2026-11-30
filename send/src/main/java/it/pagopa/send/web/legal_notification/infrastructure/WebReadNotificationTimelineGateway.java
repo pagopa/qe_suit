@@ -5,17 +5,21 @@ import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.ReadNotificationTimelineGateway;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline;
+import it.pagopa.send.common.legal_notification.domain.NotificationTimeline.RecipientEvents;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline.StatusChange;
+import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineItemComponent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * Legge la cronologia della notifica dalla pagina "Stato della notifica" del portale della PA: una card per stato,
- * dal più recente, con l'etichetta dello stato come titolo, la data da cui è attivo e il testo della card.
+ * dal più recente, con l'etichetta dello stato come titolo e la data da cui è attivo; gli eventi di invio si leggono
+ * dai gruppi dei destinatari, aperti prima della lettura.
  */
 @Service
 @RequiredArgsConstructor
@@ -28,9 +32,15 @@ public class WebReadNotificationTimelineGateway implements ReadNotificationTimel
     public NotificationTimeline readNotificationTimeline(String iun) {
         timelineDetailsPage.navigateTo(iun);
         timelineDetailsPage.assertLoaded();
-        return new NotificationTimeline(iun, timelineDetailsPage.timeline().items().stream()
+        TimelineComponent timeline = timelineDetailsPage.timeline();
+        timeline.expandGroups();
+        List<StatusChange> history = timeline.items().stream()
                 .map(item -> toStatusChange(iun, item))
-                .toList());
+                .toList();
+        List<RecipientEvents> recipientEvents = timeline.recipientGroups().stream()
+                .map(group -> new RecipientEvents(group.recipient(), group.events()))
+                .toList();
+        return new NotificationTimeline(iun, history, recipientEvents);
     }
 
     @Override
@@ -42,10 +52,10 @@ public class WebReadNotificationTimelineGateway implements ReadNotificationTimel
         String label = item.statusLabel();
         NotificationStatus status = NotificationStatus.fromLabel(label).orElseThrow(() ->
                 new IllegalStateException("Stato non riconosciuto nella cronologia della notifica " + iun + ": " + label));
-        // "Invio in corso" non mostra la data: cercarla farebbe attendere fino al timeout
-        LocalDateTime activeFrom = status == NotificationStatus.DELIVERING ? null : item.statusDate().get(FindPolicy.PRESENT)
-                .map(date -> dateMapper.fromTimelineDate(date.getText()))
-                .orElse(null);
-        return new StatusChange(status, activeFrom, item.text());
+        // la data non c'è in tutte le card (es. "Invio in corso"): exists non attende quella assente
+        LocalDateTime activeFrom = item.statusDate().exists(FindPolicy.PRESENT)
+                ? dateMapper.fromTimelineDate(item.statusDate().get(FindPolicy.PRESENT).orElseThrow().getText())
+                : null;
+        return new StatusChange(status, activeFrom);
     }
 }

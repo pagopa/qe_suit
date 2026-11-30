@@ -4,7 +4,6 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.DownloadLegalFactsGateway;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineDetailsPage;
-import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineItemComponent.TimelineGroupComponent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -44,15 +43,7 @@ public class WebDownloadLegalFactsGateway implements DownloadLegalFactsGateway {
     private void openTimeline(String iun) {
         timelineDetailsPage.navigateTo(iun);
         timelineDetailsPage.assertLoaded();
-        timelineDetailsPage.timeline().groupHeaders().stream()
-                .filter(WebDownloadLegalFactsGateway::isCollapsed)
-                .forEach(TimelineGroupComponent.HeaderButton::click);
-    }
-
-    private static boolean isCollapsed(TimelineGroupComponent.HeaderButton header) {
-        return header.get()
-                .map(element -> "false".equals(element.getAttributes().get("aria-expanded")))
-                .orElse(false);
+        timelineDetailsPage.timeline().expandGroups();
     }
 
     private List<Button> legalFactButtons() {

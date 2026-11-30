@@ -16,7 +16,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * Consultazione, da parte della PA mittente, dell'ultima notifica creata nello scenario: ricerca tra le notifiche
@@ -106,21 +105,24 @@ public class LegalNotificationConsultationSteps {
     }
 
     /**
-     * La cronologia riporta gli eventi di ciascun destinatario sotto il suo nome. Gli eventi stanno negli stati in cui
-     * avvengono (es. l'invio per raccomandata in "Invio in corso", la consegna PEC in "Consegnata"): si cerca il
-     * destinatario nell'intera cronologia.
+     * Gli eventi mostrati sotto ciascun destinatario sono i suoi: ogni evento di invio nomina il destinatario con il
+     * codice fiscale, quindi sotto ognuno c'è almeno un evento con il suo e nessuno con quello di un altro. Non tutti
+     * gli eventi lo nominano (es. i messaggi di cortesia). I gruppi stanno negli stati in cui avvengono gli eventi (es.
+     * l'invio PEC in "Invio in corso"): si cercano nell'intera cronologia.
      */
     @Then("la cronologia riporta gli eventi distinti per ciascun destinatario")
     public void assertEventsPerRecipient() {
-        String content = timeline.history().stream()
-                .map(NotificationTimeline.StatusChange::content)
-                .collect(Collectors.joining("\n"));
+        List<String> taxIds = consultedNotification.getRecipients().stream().map(recipient -> recipient.taxId()).toList();
         Assertions.assertThat(consultedNotification.getRecipients())
                 .as("Destinatari della notifica %s", timeline.iun())
                 .isNotEmpty()
-                .allSatisfy(recipient -> Assertions.assertThat(content)
-                        .as("Eventi del destinatario %s nella cronologia", recipient.denomination())
-                        .contains(recipient.taxId()));
+                .allSatisfy(recipient -> Assertions.assertThat(eventsUnder(recipient.taxId()))
+                        .as("Eventi sotto il destinatario %s nella cronologia: %s", recipient.denomination(),
+                                timeline.recipientEvents())
+                        .anyMatch(event -> event.contains(recipient.taxId()))
+                        .noneMatch(event -> taxIds.stream()
+                                .filter(other -> !other.equals(recipient.taxId()))
+                                .anyMatch(event::contains)));
     }
 
     /** Il dettaglio della notifica riporta un avviso di avvenuta ricezione per ciascun destinatario. */
@@ -143,6 +145,14 @@ public class LegalNotificationConsultationSteps {
                 .as("File dei documenti scaricati")
                 .isNotEmpty()
                 .allSatisfy(file -> Assertions.assertThat(file).endsWithIgnoringCase(".pdf"));
+    }
+
+    // eventi di tutti i gruppi mostrati sotto il destinatario con questo codice fiscale
+    private List<String> eventsUnder(String taxId) {
+        return timeline.recipientEvents().stream()
+                .filter(group -> group.recipient().contains(taxId))
+                .flatMap(group -> group.events().stream())
+                .toList();
     }
 
     // una notifica appena accettata compare tra quelle della PA con qualche secondo di ritardo: la ricerca si ripete
