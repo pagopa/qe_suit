@@ -34,7 +34,7 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
 
   # Endpoint: POST /purposeTemplates/:purposeTemplateId/linkResource
   Scenario: [ERROR_212] - Impossibilità di suggerire nuovamente lo stesso e-service in un template finalità
-  Dati un template finalità in bozza di PagoPA e un e-service pubblicato già presente tra quelli suggeriti
+  Dati un template finalità in bozza e un e-service pubblicato già presente tra quelli suggeriti
   Quando il creatore tenta di aggiungere nuovamente lo stesso e-service
   Allora il sistema rifiuta l'associazione duplicata e segnala che si può proseguire senza aggiungerlo di nuovo.
 
