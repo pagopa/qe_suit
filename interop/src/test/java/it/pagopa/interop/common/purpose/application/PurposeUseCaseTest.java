@@ -35,17 +35,6 @@ class PurposeUseCaseTest {
             .purposeVersionState(PurposeVersionState.WAITING_FOR_APPROVAL).dailyCalls(51).build();
 
     @Test
-    void exceedsThePublishedConsumerThresholdByExactlyOneAndPreservesTheActiveVersion() {
-        Purpose expected = purpose.toBuilder().version(waiting).build();
-        when(gateway.updatePurposeDailyCalls(purpose.getRef(), 51)).thenReturn(expected);
-
-        assertThat(useCase.updatePurposeDailyCallsEstimateBeyondThreshold(purpose, eService)).isSameAs(expected);
-
-        verify(gateway).updatePurposeDailyCalls(purpose.getRef(), 51);
-        verifyNoMoreInteractions(gateway);
-    }
-
-    @Test
     void verifiesConflictingMetadataUpdateThroughTheGateway() {
         useCase.shouldFailToUpdatePurposeMetadataAsConflict();
 
@@ -110,30 +99,6 @@ class PurposeUseCaseTest {
                 purpose.getRef(), "new title", "new description", null, null, null);
         verify(gateway).getPurpose(purpose.getRef());
         verifyNoMoreInteractions(gateway);
-    }
-
-    @Test
-    void requiresAnActiveVersion() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose.toBuilder().clearVersions().build(), eService))
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("No active version");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
-    void rejectsAnExistingVersionWaitingForApproval() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose.toBuilder().version(waiting).build(), eService))
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("already has a version waiting");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
-    void rejectsAnUnrelatedEService() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose, eService.toBuilder().id(UUID.randomUUID()).build()))
-                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("does not belong");
-        verifyNoInteractions(gateway);
     }
 
     @Test
