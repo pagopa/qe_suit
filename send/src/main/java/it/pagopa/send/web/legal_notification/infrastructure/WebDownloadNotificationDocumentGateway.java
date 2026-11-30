@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Scarica un documento dal dettaglio della notifica nel portale della PA: l'atto dai documenti allegati, l'avviso di
- * avvenuta ricezione dalla sezione "Dettaglio della notifica" (si genera dopo il deposito: finché manca si riprova).
+ * avvenuta ricezione dalla sezione "Dettaglio della notifica" (c'è solo dall'invio in corso in poi).
  */
 @Service
 @RequiredArgsConstructor
@@ -23,7 +23,8 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
 
     @Override
     public String downloadDocument(String iun, NotificationDocumentType type) {
-        return pdfDownloader.download(() -> clickDocument(iun, type), "Il documento " + type + " della notifica " + iun);
+        clickDocument(iun, type);
+        return pdfDownloader.downloadPdfFromCurrentUrl();
     }
 
     @Override
@@ -31,7 +32,7 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
         return channel == Channel.WEB_BROWSER;
     }
 
-    // dal dettaglio, il primo documento del tipo richiesto; se non c'è ancora si riprova al giro successivo
+    // dal dettaglio, il primo documento del tipo richiesto
     private void clickDocument(String iun, NotificationDocumentType type) {
         notificationDetailsPage.navigateTo(iun);
         notificationDetailsPage.assertLoaded();
@@ -39,6 +40,8 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
             case ATTACHMENT -> notificationDetailsPage.attachmentSection().documentButtons();
             case AAR -> notificationDetailsPage.aarButtons();
         };
-        buttons.stream().findFirst().ifPresent(Button::click);
+        buttons.stream().findFirst()
+                .orElseThrow(() -> new IllegalStateException("Nessun documento " + type + " nel dettaglio della notifica " + iun))
+                .click();
     }
 }

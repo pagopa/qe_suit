@@ -28,8 +28,10 @@ public class WebDownloadLegalFactsGateway implements DownloadLegalFactsGateway {
         openTimeline(iun);
         int legalFacts = legalFactButtons().size();
         return IntStream.range(0, legalFacts)
-                .mapToObj(index -> pdfDownloader.download(() -> clickLegalFact(iun, index),
-                        "L'attestazione " + (index + 1) + " di " + legalFacts + " della notifica " + iun))
+                .mapToObj(index -> {
+                    clickLegalFact(iun, index);
+                    return pdfDownloader.downloadPdfFromCurrentUrl();
+                })
                 .toList();
     }
 
@@ -57,11 +59,9 @@ public class WebDownloadLegalFactsGateway implements DownloadLegalFactsGateway {
         return timelineDetailsPage.timeline().legalFactButtons();
     }
 
+    // il PDF precedente ha preso il posto della pagina: si riapre la cronologia prima di cliccare
     private void clickLegalFact(String iun, int index) {
         openTimeline(iun);
-        List<Button> buttons = legalFactButtons();
-        if (index < buttons.size()) {
-            buttons.get(index).click();
-        }
+        legalFactButtons().get(index).click();
     }
 }
