@@ -44,6 +44,20 @@ class MockitoObjectGraphQueryResolverTest {
     }
 
     @Test
+    void resolvesElementPropertyOfTypedListRoot() {
+        ObjectGraphQuery query = resolver.resolve(Contacts.class, contacts -> contacts.get(1).getEmail());
+        assertEquals(ObjectGraphQuery.root().index(1).property(method(Contact.class, "getEmail")), query);
+    }
+
+    @Test
+    void resolvesUntypedListRootElementAsTerminal() {
+        @SuppressWarnings("unchecked")
+        Class<List<Contact>> rawList = (Class<List<Contact>>) (Class<?>) java.util.ArrayList.class;
+        ObjectGraphQuery query = resolver.resolve(rawList, contacts -> contacts.get(0));
+        assertEquals(ObjectGraphQuery.root().index(0), query);
+    }
+
+    @Test
     void resolvesMapKeyAndNestedListNavigation() {
         ObjectGraphQuery query = resolver.resolve(
                 PayloadWithMap.class,
@@ -56,6 +70,14 @@ class MockitoObjectGraphQueryResolverTest {
                         .index(0),
                 query
         );
+    }
+
+    @Test
+    void resolvesKeyOfMapRootAsTerminal() {
+        @SuppressWarnings("unchecked")
+        Class<Map<String, Object>> parameters = (Class<Map<String, Object>>) (Class<?>) java.util.LinkedHashMap.class;
+        ObjectGraphQuery query = resolver.resolve(parameters, params -> params.get("iun"));
+        assertEquals(ObjectGraphQuery.root().key("iun"), query);
     }
 
     @Test
@@ -119,6 +141,9 @@ class MockitoObjectGraphQueryResolverTest {
         public String getEmail() {
             return "a@b";
         }
+    }
+
+    static class Contacts extends java.util.ArrayList<Contact> {
     }
 
     static class ValuePayload {

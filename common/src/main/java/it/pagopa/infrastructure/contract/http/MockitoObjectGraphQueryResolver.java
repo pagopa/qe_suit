@@ -40,8 +40,17 @@ final class MockitoObjectGraphQueryResolver implements ObjectGraphQueryResolver 
         private Object expectedReceiver;
         private boolean terminalReached;
 
+        /**
+         * Una radice {@code List} conosce il tipo dei propri elementi solo se e' una sottoclasse che lo fissa
+         * (es. {@code class Items extends ArrayList<Item>}): cosi' un payload che e' un array JSON puo' essere
+         * navigato con {@code items -> items.get(0).getField()}. Per un {@code List} generico il tipo si perde
+         * per erasure e la navigazione si ferma all'elemento, come prima.
+         */
         <T> T createRootMock(Class<T> rootType) {
-            return createMock(rootType, null);
+            Class<?> listElementType = List.class.isAssignableFrom(rootType)
+                    ? resolveTypeArgument(rootType.getGenericSuperclass(), 0, Object.class)
+                    : null;
+            return createMock(rootType, listElementType);
         }
 
         @SuppressWarnings("unchecked")
