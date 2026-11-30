@@ -280,4 +280,8 @@ public class PurposeUseCase {
     public Purpose tryCreatePurposeFromTemplate(PurposeTemplate purposeTemplate, EService eService) {
         return purposeGateway.tryCreatePurposeFromTemplate(purposeTemplate.getRef(), eService.getRef());
     }
+
+    public void attemptUpdateWithRiskAnalysisFreeTextAnswer(Purpose purpose, String answerText) {
+        purposeGateway.attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose.getRef(), answerText);
+    }
 }

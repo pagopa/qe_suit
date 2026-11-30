@@ -124,4 +124,6 @@ public interface PurposeGateway extends Plugin<Channel> {
      *         {@code null} se la chiamata fallisce (esito non di successo)
      */
     Purpose tryCreatePurposeFromTemplate(PurposeTemplateRef purposeTemplateRef, EServiceRef eServiceRef);
+
+    void attemptUpdateWithRiskAnalysisFreeTextAnswer(PurposeRef purposeRef, String answerText);
 }

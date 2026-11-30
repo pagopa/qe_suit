@@ -69,6 +69,18 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la purpose con il nome "Valore https://example.org"
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__POST_PURPOSES_PURPOSE_ID"
 
+  # Endpoint: POST /purposes/:purposeId
+  @err_msg_when_exec
+  Scenario: [ERROR_210] - Rifiuto della modifica di una finalità con un link in una risposta dell'analisi del rischio
+  Data una finalità in bozza del fruitore con un'analisi del rischio valida per un e-service in erogazione
+  Quando il fruitore tenta di inserire un collegamento in una risposta a testo libero lasciando validi gli altri dati
+  Allora il sistema rifiuta la modifica e invita il fruitore a rimuovere il collegamento dalla risposta.
+
+    Given un eservice creato dal Comune di Milano con una richiesta di fruizione in stato ACTIVE e una finalità in stato DRAFT associate da PagoPA
+    And un admin appartenente al fruitore PagoPA
+    When il fruitore tenta di modificare la finalità inserendo "Motivazione https://example.org" in una risposta a testo libero dell'analisi del rischio
+    Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_VALIDATION_FAILED__POST_PURPOSES_PURPOSE_ID"
+
   # Endpoint: POST /purposeTemplates/:purposeTemplateId/purposes
   @err_msg_when_exec
   Scenario: [ERROR_023] - Impossibilità di creare una finalità da template con un nome già usato

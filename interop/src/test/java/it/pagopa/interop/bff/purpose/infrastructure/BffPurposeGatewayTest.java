@@ -215,4 +215,33 @@ class BffPurposeGatewayTest {
         assertThat(responses.getLastResponse().getRawContent()).contains("Duplicate title");
         assertThat(store.getByAliasOrThrow("purpose", Purpose.class)).isSameAs(original);
     }
+
+    @Test
+    void attemptsRiskAnalysisAnswerUpdateOnceAndPreservesTheErrorForTheThen() {
+        var update = mock(PurposesApi.UpdatePurposeOper.class, RETURNS_SELF);
+        var responses = new InMemoryLastApiResponseStore();
+        var payload = new it.pagopa.interop.generated.openapi.clients.bff.model.PurposeUpdateContent();
+        var adapter = new BffPurposeGateway(
+                new BffPurposeRestClient(new TestChainFactory(responses, store), apiClient),
+                mapper, commandFactory, responses);
+        String answer = "Reason https://example.org";
+        when(commandFactory.updateRequestWithRiskAnalysisFreeTextAnswer(answer)).thenReturn(payload);
+        when(api.updatePurpose()).thenReturn(update);
+        when(update.execute(any())).thenAnswer(invocation -> {
+            Function<Response, Response> handler = invocation.getArgument(0);
+            return handler.apply(response(400, "{\"userMessage\":\"Remove the link\"}"));
+        });
+
+        adapter.attemptUpdateWithRiskAnalysisFreeTextAnswer(original.getRef(), answer);
+
+        verify(update).purposeIdPath(original.getId());
+        verify(update).body(payload);
+        verify(update).execute(any());
+        verify(api, never()).getPurpose();
+        verify(api, never()).editRiskAnalysisForm();
+        verifyNoInteractions(mapper);
+        assertThat(responses.getLastResponse().getStatusCode()).isEqualTo(400);
+        assertThat(responses.getLastResponse().getRawContent()).contains("Remove the link");
+        assertThat(store.getByAliasOrThrow("purpose", Purpose.class)).isSameAs(original);
+    }
 }

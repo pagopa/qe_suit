@@ -236,4 +236,13 @@ class PurposeUseCaseTest {
         verify(gateway).attemptRiskAnalysisRejection(purpose.getRef(), command);
         verifyNoMoreInteractions(gateway, commands);
     }
+
+    @Test
+    void delegatesTheRiskAnalysisAnswerUpdateAttemptForTheExistingPurpose() {
+        useCase.attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose, "Reason https://example.org");
+
+        verify(gateway).attemptUpdateWithRiskAnalysisFreeTextAnswer(
+                purpose.getRef(), "Reason https://example.org");
+        verifyNoMoreInteractions(gateway);
+    }
 }

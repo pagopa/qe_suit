@@ -336,4 +336,9 @@ public class M2MPurposeGateway implements PurposeGateway {
     public void attemptRiskAnalysisFormUpdate(PurposeRef purposeRef) {
         throw unsupportedOperation();
     }
+
+    @Override
+    public void attemptUpdateWithRiskAnalysisFreeTextAnswer(PurposeRef purposeRef, String answerText) {
+        throw unsupportedOperation();
+    }
 }

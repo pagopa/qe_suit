@@ -649,4 +649,9 @@ public class PurposeSteps {
         Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
         purposeUseCase.attemptRiskAnalysisFormUpdate(purpose);
     }
+
+    @When("il fruitore tenta di modificare la {currentPurpose} inserendo {string} in una risposta a testo libero dell'analisi del rischio")
+    public void attemptUpdateWithRiskAnalysisFreeTextAnswer(Purpose purpose, String answerText) {
+        purposeUseCase.attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose, answerText);
+    }
 }

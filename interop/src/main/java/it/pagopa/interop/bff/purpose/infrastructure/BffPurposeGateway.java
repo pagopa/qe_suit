@@ -565,4 +565,11 @@ public class BffPurposeGateway implements PurposeGateway {
                 commandFactory.validRiskAnalysisFormSeed()
         ).withoutPolling();
     }
+
+    @Override
+    public void attemptUpdateWithRiskAnalysisFreeTextAnswer(PurposeRef purposeRef, String answerText) {
+        restClient.updatePurpose(
+                purposeRef.id(), commandFactory.updateRequestWithRiskAnalysisFreeTextAnswer(answerText)
+        ).withoutPolling();
+    }
 }

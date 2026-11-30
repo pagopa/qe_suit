@@ -576,4 +576,37 @@ class PurposeStepsTest {
         order.verify(userSession).set(reviewer, Tenant.PAGO_PA);
         order.verify(useCase).attemptRiskAnalysisSigning(afterUpdate, 3);
     }
+
+    @Test
+    void delegatesTheFreeTextAnswerUpdateWithoutChangingTheActorOrChannel() {
+        steps.attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose, "Reason https://example.org");
+
+        verify(useCase).attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose, "Reason https://example.org");
+        verifyNoMoreInteractions(useCase);
+        verifyNoInteractions(entities, interopJourney, userSession, currentChannel, riskAnalysisUseCase);
+    }
+
+    @Test
+    void bindsTheError210ActionUsingTheExistingPurposeParameterType() throws Exception {
+        var parameters = new it.pagopa.interop.common.infrastructure.cucumber.parameter_type.ScenarioParameterTypes(entities);
+        var registry = new io.cucumber.cucumberexpressions.ParameterTypeRegistry(java.util.Locale.ITALIAN);
+        String regex = parameters.getClass().getMethod("currentPurpose", String.class)
+                .getAnnotation(io.cucumber.java.ParameterType.class).value();
+        registry.defineParameterType(new io.cucumber.cucumberexpressions.ParameterType<>(
+                "currentPurpose", regex, Purpose.class, parameters::currentPurpose));
+        var annotation = PurposeSteps.class
+                .getMethod("attemptUpdateWithRiskAnalysisFreeTextAnswer", Purpose.class, String.class)
+                .getAnnotation(io.cucumber.java.en.When.class);
+        when(entities.getLastOrThrow(Purpose.class)).thenReturn(purpose);
+        var arguments = new io.cucumber.cucumberexpressions.ExpressionFactory(registry)
+                .createExpression(annotation.value()).match(
+                        "il fruitore tenta di modificare la finalità inserendo \"Motivazione https://example.org\""
+                                + " in una risposta a testo libero dell'analisi del rischio e lasciando validi gli altri dati");
+
+        org.assertj.core.api.Assertions.assertThat(arguments).isNotNull().hasSize(2);
+        org.assertj.core.api.Assertions.assertThat(arguments.get(0).getValue()).isSameAs(purpose);
+        org.assertj.core.api.Assertions.assertThat(arguments.get(1).getValue())
+                .isEqualTo("Motivazione https://example.org");
+        verifyNoInteractions(interopJourney, userSession, currentChannel);
+    }
 }

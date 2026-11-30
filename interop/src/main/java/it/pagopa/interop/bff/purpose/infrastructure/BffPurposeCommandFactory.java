@@ -248,4 +248,14 @@ public class BffPurposeCommandFactory implements PurposeCommandFactory {
         });
         return new RiskAnalysisFormSeed().version(templateForm.getVersion()).answers(answers);
     }
+
+    public PurposeUpdateContent updateRequestWithRiskAnalysisFreeTextAnswer(String answerText) {
+        PurposeUpdateContent payload = updateRequest();
+        Map<String, List<String>> answers = payload.getRiskAnalysisForm().getAnswers();
+        if (!answers.containsKey("institutionalPurpose")) {
+            throw new IllegalStateException("Missing institutionalPurpose in risk analysis fixture");
+        }
+        answers.put("institutionalPurpose", List.of(answerText));
+        return payload;
+    }
 }
