@@ -32,6 +32,20 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di aggiungere l'e-service "ES-2" agli e-service suggeriti del template finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_ASSOCIATION_ESERVICES_FOR_PURPOSE_TEMPLATE_FAILED__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_LINK_RESOURCE"
 
+  # Endpoint: POST /purposeTemplates/:purposeTemplateId/linkResource
+  Scenario: [ERROR_212] - Impossibilità di suggerire nuovamente lo stesso e-service in un template finalità
+  Dati un template finalità in bozza di PagoPA e un e-service pubblicato già presente tra quelli suggeriti
+  Quando il creatore tenta di aggiungere nuovamente lo stesso e-service
+  Allora il sistema rifiuta l'associazione duplicata e segnala che si può proseguire senza aggiungerlo di nuovo.
+
+    Given i seguenti e-service pubblicati:
+      | alias | erogatore        |
+      | ES-1  | Comune di Milano |
+    And l'e-service "ES-1" collegato a un template di finalità in bozza
+    And un admin appartenente al fruitore PagoPA
+    When l'operatore tenta di aggiungere l'e-service "ES-1" agli e-service suggeriti del template finalità
+    Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_ASSOCIATION_BETWEEN_E_SERVICE_AND_PURPOSE_TEMPLATE_ALREADY_EXISTS__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_LINK_RESOURCE"
+
   # Endpoint: PUT /purposeTemplates/:purposeTemplateId
   # TODO 23/11/2026: autenticazione non del tutto chiara da questo Gherkin: la creazione del template finalità è fatta da PagoPA,
   #   ma non è chiaro.
