@@ -68,7 +68,7 @@ public interface RiskAnalysisStep extends Component {
         @XPath(".//label[@id='answers.otherPurpose-label']")
         Label questionLabel();
 
-        @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//input[@id='answers.otherPurpose']]")
+        @XPath(".//input[@id='answers.otherPurpose']")
         TextField otherPurposeTextField();
     }
 

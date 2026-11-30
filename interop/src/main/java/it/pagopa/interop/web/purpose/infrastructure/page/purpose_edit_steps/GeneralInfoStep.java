@@ -18,10 +18,10 @@ public interface GeneralInfoStep extends Component {
         @XPath(".//h2[contains(@class, 'MuiTypography-h6') and normalize-space()='Informazioni generali']")
         Label sectionTitle();
 
-        @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//input[@id='title']]")
+        @XPath(".//input[@id='title']")
         TextField titleInput();
 
-        @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//textarea[@id='description' and not(@aria-hidden='true')]]")
+        @XPath(".//textarea[@id='description' and not(@aria-hidden='true')]")
         TextField descriptionInput();
 
         Switch freeOfChargeSwitch();
@@ -29,7 +29,7 @@ public interface GeneralInfoStep extends Component {
         @XPath(".//*[@id='isFreeOfCharge-label']")
         Label freeOfChargeLabel();
 
-        @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//textarea[@id='freeOfChargeReason' and not(@aria-hidden='true')]]")
+        @XPath(".//textarea[@id='freeOfChargeReason' and not(@aria-hidden='true')]")
         TextField freeOfChargeReasonInput();
     }
 
@@ -41,7 +41,7 @@ public interface GeneralInfoStep extends Component {
         @XPath(".//h2/following::p[contains(@class, 'MuiTypography-body2')][1]")
         Label sectionSubtitle();
 
-        @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//input[@id='dailyCalls']]")
+        @XPath(".//input[@id='dailyCalls']")
         TextField dailyCallsInput();
 
         @XPath(".//div[@role='alert' and contains(@class, 'MuiAlert-colorSuccess')]")
