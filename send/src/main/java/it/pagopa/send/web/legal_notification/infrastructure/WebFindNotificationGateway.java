@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -27,7 +26,7 @@ public class WebFindNotificationGateway implements FindNotificationGateway {
     @Override
     public LegalNotificationDomain findNotification(String iun, Map<String, String> filters) {
         return PollingUtils.pollUntil(
-                        () -> withIun(searchNotificationGateway.searchNotification(filters), iun),
+                        () -> searchNotificationGateway.findInResults(filters, iun),
                         Optional::isPresent,
                         FIND_TIMEOUT,
                         FIND_INTERVAL,
@@ -38,9 +37,5 @@ public class WebFindNotificationGateway implements FindNotificationGateway {
     @Override
     public boolean supports(Channel channel) {
         return channel == Channel.WEB_BROWSER;
-    }
-
-    private static Optional<LegalNotificationDomain> withIun(List<LegalNotificationDomain> results, String iun) {
-        return results.stream().filter(result -> iun.equals(result.getIun())).findFirst();
     }
 }
