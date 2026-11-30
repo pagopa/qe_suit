@@ -15,11 +15,8 @@ import it.pagopa.send.web.notification_details.infrastructure.page.MittenteNotif
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -36,10 +33,9 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
 
     private static final Duration STATUS_TIMEOUT = Duration.ofMinutes(10);
     private static final Duration STATUS_INTERVAL = Duration.ofSeconds(15);
-    // stesso PDF di test che il canale BFF carica con il preload
-    private static final String TEST_DOCUMENT = "documents/test-attachment.pdf";
 
     private final CreateNotificationPage createNotificationPage;
+    private final WebNotificationPaymentsFiller paymentsFiller;
     private final WebRecipientFormMapper recipientFormMapper;
     private final NotificationSuccessPage notificationSuccessPage;
     private final MittenteNotificationDetailsPage notificationDetailsPage;
@@ -59,17 +55,18 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
         command.getRecipients().forEach(this::addRecipient);
     }
 
-    /** Compila il destinatario nel passo "Destinatari", in un nuovo blocco se il precedente è già compilato. */
+    /**
+     * Compila il destinatario nel passo "Destinatari", in un nuovo blocco se il precedente è già compilato, e lo
+     * risolve nella request: i suoi pagamenti, con la posizione debitoria, si compilano all'invio.
+     */
     @Override
     public void addRecipient(RecipientSpec recipient) {
-        if (!recipient.payments().isEmpty()) {
-            throw new UnsupportedOperationException("I pagamenti dei destinatari non sono ancora supportati sul canale Web");
-        }
         createNotificationPage.fillRecipient(recipientFormMapper.toForm(recipient));
+        request.addRecipient(requestFactory.resolveRecipient(recipient));
     }
 
     /**
-     * Completa la procedura guidata (nessun pagamento, documento di test) e invia la notifica; la notifica si ritrova
+     * Completa la procedura guidata (pagamenti dei destinatari, documento di test) e invia la notifica; la notifica si ritrova
      * tra quelle della PA dal numero di protocollo, poi si attende lo stato richiesto.
      * REFUSED non è osservabile dal portale: una notifica rifiutata non ha IUN e non compare tra le notifiche della PA.
      */
@@ -78,17 +75,16 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
         if (targetStatus == NotificationStatus.REFUSED) {
             throw new UnsupportedOperationException("Lo stato REFUSED non è osservabile dal portale della PA");
         }
-        String recipientTaxId = createNotificationPage.recipientsStep().recipientBoxes().get(0).taxId().read();
         createNotificationPage.continueToNextStep();
-        createNotificationPage.debtPositionStep().selectNoPaymentForAllRecipients();
-        createNotificationPage.continueToNextStep();
-        createNotificationPage.attachmentsStep().fillFields(request.getSubject(), testDocumentPath());
+        paymentsFiller.fill(request);
+        createNotificationPage.attachmentsStep().fillFields(request.getSubject(), WebTestDocuments.document());
         createNotificationPage.continueToNextStep();
         notificationSuccessPage.assertLoaded();
 
         // la notifica compare tra quelle della PA solo dopo l'accettazione, quando ha lo IUN
         String iun = PollingUtils.pollUntil(
-                () -> readGateway.findIun(recipientTaxId, request.getSubject(), request.getPaProtocolNumber()),
+                () -> readGateway.findIun(request.getRecipients().get(0).taxId(), request.getSubject(),
+                        request.getPaProtocolNumber()),
                 Optional::isPresent,
                 STATUS_TIMEOUT,
                 STATUS_INTERVAL,
@@ -108,7 +104,7 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
         String iun = entityStore.getLastOrThrow(LegalNotificationDomain.class).getIun();
         PollingUtils.pollUntil(
                 () -> readNotification(iun).getStatus(),
-                status -> status == targetStatus || (targetStatus == NotificationStatus.ACCEPTED && isAccepted(status)),
+                status -> status == targetStatus || (targetStatus == NotificationStatus.ACCEPTED && status.isAccepted()),
                 STATUS_TIMEOUT,
                 STATUS_INTERVAL,
                 String.format("La notifica %s non ha raggiunto lo stato %s", iun, targetStatus));
@@ -146,17 +142,5 @@ public class WebLegalNotificationGateway implements LegalNotificationGateway {
     @Override
     public boolean supports(Channel channel) {
         return channel == Channel.WEB_BROWSER;
-    }
-
-    private static boolean isAccepted(NotificationStatus status) {
-        return status != NotificationStatus.IN_VALIDATION && status != NotificationStatus.REFUSED;
-    }
-
-    private static String testDocumentPath() {
-        try {
-            return new ClassPathResource(TEST_DOCUMENT).getFile().getAbsolutePath();
-        } catch (IOException e) {
-            throw new UncheckedIOException("Documento di test non trovato: " + TEST_DOCUMENT, e);
-        }
     }
 }
