@@ -1,5 +1,6 @@
 package it.pagopa.interop.common.purpose.application;
 
+import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
@@ -20,7 +21,7 @@ import static org.mockito.Mockito.*;
 
 class PurposeUseCaseTest {
     private final PurposeGateway gateway = mock(PurposeGateway.class);
-    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class));
+    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class), mock(EntityStore.class));
     private final EServiceDescriptor published = EServiceDescriptor.builder().id(UUID.randomUUID())
             .version("1").state(EServiceDescriptorState.PUBLISHED).publishedAt(Instant.EPOCH)
             .dailyCallsPerConsumer(50).build();
