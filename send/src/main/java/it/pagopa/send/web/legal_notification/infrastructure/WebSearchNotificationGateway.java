@@ -74,13 +74,16 @@ public class WebSearchNotificationGateway implements SearchNotificationGateway {
 
     /**
      * Attende la tabella o lo stato di lista vuota: durante il caricamento non c'è nessuno dei due, e non va scambiato
-     * per una ricerca senza risultati.
+     * per una ricerca senza risultati. {@code exists} legge il DOM senza attendere l'elemento assente, così l'attesa
+     * la governa il polling.
      */
     private static boolean hasNotifications(DashboardPage dashboard) {
         return PollingUtils.pollUntil(
-                        () -> dashboard.notificationsTable().get(FindPolicy.PRESENT).isPresent()
+                        () -> dashboard.notificationsTable().exists(FindPolicy.PRESENT)
                                 ? Optional.of(true)
-                                : dashboard.emptyState().get(FindPolicy.PRESENT).map(emptyState -> false),
+                                : dashboard.emptyState().exists(FindPolicy.PRESENT)
+                                ? Optional.of(false)
+                                : Optional.<Boolean>empty(),
                         Optional::isPresent,
                         RESULTS_TIMEOUT,
                         RESULTS_INTERVAL,
