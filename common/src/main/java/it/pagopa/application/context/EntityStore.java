@@ -24,6 +24,10 @@ public interface EntityStore {
 
     <Model extends Identifiable> Optional<Model> getById(UUID id, Class<Model> modelClass);
 
+    default <Model extends Identifiable> Model getByIdOrThrow(UUID id, Class<Model> modelClass) {
+        return getById(id, modelClass).orElseThrow(() -> new IllegalArgumentException("No entity found for id: " + id));
+    }
+
     <Model extends Identifiable> List<Model> getAll(Class<Model> modelClass);
 
     <Model extends Identifiable> Optional<Model> getFirst(Class<Model> modelClass);
