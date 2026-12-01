@@ -34,8 +34,8 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
         @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "it.pagopa.send"),
         // esecuzione sequenziale: con molti browser in parallelo il login di SelfCare non è stabile
         @ConfigurationParameter(key = "junit.jupiter.execution.parallel.enabled", value = "true"),
-        @ConfigurationParameter(key = "junit.jupiter.execution.parallel.mode.default", value = "concurrent"),
-        @ConfigurationParameter(key = EXECUTION_MODE_FEATURE_PROPERTY_NAME, value = "concurrent"),
+        @ConfigurationParameter(key = "junit.jupiter.execution.parallel.mode.default", value = "same_thread"),
+        @ConfigurationParameter(key = EXECUTION_MODE_FEATURE_PROPERTY_NAME, value = "same_thread"),
 })
 @ExcludeTags({"ignore"})
 @IncludeTags({"backofficePt"})
