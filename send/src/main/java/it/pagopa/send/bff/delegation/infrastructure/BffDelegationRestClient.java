@@ -60,4 +60,14 @@ public class BffDelegationRestClient extends RestClient {
                 Void.class
         );
     }
+
+    public TestChain<Void> revoke(String sessionToken, String mandateId) {
+        return execute(
+                () -> mandateApi.revokeMandateV1()
+                        .mandateIdPath(mandateId)
+                        .reqSpec(spec -> spec.addHeader("Authorization", "Bearer " + sessionToken))
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
 }

@@ -65,6 +65,14 @@ public class BffDelegationGateway implements DelegationGateway {
     }
 
     @Override
+    public void revokeDelegation(User delegator, Delegation delegation) {
+        restClient.revoke(sessionToken(delegator), delegation.getMandateId())
+                .withoutPolling()
+                .assertStatusCode(NO_CONTENT);
+        entityStore.upsert(delegation.toBuilder().status(DelegationStatus.REVOKED).build());
+    }
+
+    @Override
     public boolean supports(Channel channel) {
         return channel == Channel.BFF;
     }

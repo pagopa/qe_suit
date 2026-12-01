@@ -38,4 +38,8 @@ public class DelegationUseCase {
         }
         delegationGateway.acceptDelegation(delegate, delegation, verificationCode);
     }
+
+    public void revokeDelegation(User delegator, Delegation delegation) {
+        delegationGateway.revokeDelegation(delegator, delegation);
+    }
 }

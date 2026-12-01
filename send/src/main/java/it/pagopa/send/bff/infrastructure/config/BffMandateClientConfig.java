@@ -31,4 +31,18 @@ public class BffMandateClientConfig {
 
         return ApiClient.api(config).mandate();
     }
+
+    /**
+     * Client delle deleghe con autenticazione per utenza, per i contract test: il token è quello dell'utenza in
+     * {@code CurrentUserSession} quando si costruisce l'operazione, come per {@code bffApiClient}. Il mapper è quello
+     * dei DTO del package {@code clients.mandate}.
+     */
+    @Bean
+    public ApiClient mandateContractApiClient(BffRequestSpecFactory requestSpecFactory) {
+        return ApiClient.api(ApiClient.Config.apiConfig()
+                .reqSpecSupplier(() -> requestSpecFactory.create()
+                        .setConfig(RestAssuredConfig.config()
+                                .objectMapperConfig(ObjectMapperConfig.objectMapperConfig()
+                                        .defaultObjectMapper(JacksonObjectMapper.jackson())))));
+    }
 }

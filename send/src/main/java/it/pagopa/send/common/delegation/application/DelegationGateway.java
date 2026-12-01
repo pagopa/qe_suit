@@ -26,4 +26,9 @@ public interface DelegationGateway extends Plugin<Channel> {
     void createDelegation(User delegator, User delegate, DelegationCreationCommand command);
 
     void acceptDelegation(User delegate, Delegation delegation, String verificationCode);
+
+    /**
+     * Revoca, da parte del delegante, una delega attiva o in attesa.
+     */
+    void revokeDelegation(User delegator, Delegation delegation);
 }

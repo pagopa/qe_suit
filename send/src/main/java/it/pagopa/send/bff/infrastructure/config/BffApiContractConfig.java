@@ -12,6 +12,7 @@ import it.pagopa.send.common.user.domain.UserProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 import java.util.List;
 
@@ -39,7 +40,12 @@ public class BffApiContractConfig {
         );
     }
 
+    /**
+     * {@code @Primary}: {@code BffMandateApiContractConfig} espone un secondo validator, qualificato; chi inietta per
+     * tipo (i test di autorizzazione) continua a ricevere questo.
+     */
     @Bean
+    @Primary
     SendHttpContractValidator sendHttpContractValidator(
             @Qualifier("bffApiContract") HttpContractValidator bffApiContract,
             CurrentUserSession currentUserSession,
