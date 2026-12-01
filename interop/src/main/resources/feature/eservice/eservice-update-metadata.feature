@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati degli e-service
   Come erogatore proprietario
   Voglio modificare nome e descrizione di un e-service indipendentemente dallo stato dei descrittori
