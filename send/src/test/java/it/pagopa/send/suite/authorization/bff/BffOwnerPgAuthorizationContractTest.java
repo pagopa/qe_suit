@@ -43,17 +43,17 @@ public class BffOwnerPgAuthorizationContractTest {
     private static final String UNKNOWN_KID = "54a21d3c-2f17-4e11-9285-fe10408f56sa";
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
 
     /** {@code PublicKeys}: 6 endpoint. */
     @TestFactory
     Stream<DynamicTest> publicKeysAreForbiddenOutsidePg() {
-        return validator.as(NON_PG_USERS).apiCalls(publicKeysApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PG_USERS).apiCalls(publicKeysApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> publicKeysAreAllowedForPg() {
-        return validator.as(ALLOWED_PG_USERS).apiCalls(publicKeysApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_PG_USERS).apiCalls(publicKeysApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] publicKeysApiCalls() {
@@ -70,7 +70,7 @@ public class BffOwnerPgAuthorizationContractTest {
     /** {@code VirtualKeys}: 4 endpoint. */
     @TestFactory
     Stream<DynamicTest> virtualKeysAreForbiddenOutsidePg() {
-        return validator.as(NON_PG_USERS).apiCalls(virtualKeysApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PG_USERS).apiCalls(virtualKeysApiCalls()).tests();
     }
 
     /* Il test relativo alla deleteVirtualKeyV1 attualmente ritorna un 403
@@ -78,7 +78,7 @@ public class BffOwnerPgAuthorizationContractTest {
     */
     @TestFactory
     Stream<DynamicTest> virtualKeysAreAllowedForPg() {
-        return validator.as(ALLOWED_PG_USERS).apiCalls(virtualKeysApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_PG_USERS).apiCalls(virtualKeysApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] virtualKeysApiCalls() {
@@ -93,12 +93,12 @@ public class BffOwnerPgAuthorizationContractTest {
     /** Consensi e gruppi specifici PG: 3 endpoint. */
     @TestFactory
     Stream<DynamicTest> pgConsentsAndGroupsAreForbiddenOutsidePg() {
-        return validator.as(NON_PG_USERS).apiCalls(pgConsentsAndGroupsApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PG_USERS).apiCalls(pgConsentsAndGroupsApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> pgConsentsAndGroupsAreAllowedForPg() {
-        return validator.as(ALLOWED_PG_USERS)
+        return bffHttpContractValidator.as(ALLOWED_PG_USERS)
                 .apiCalls(pgConsentsAndGroupsApiCalls())
                 .expectedStatusNot(403)
                 .tests();

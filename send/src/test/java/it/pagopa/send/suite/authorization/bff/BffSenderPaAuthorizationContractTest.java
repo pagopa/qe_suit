@@ -48,17 +48,17 @@ public class BffSenderPaAuthorizationContractTest {
     private static final String UNKNOWN_ID = "00000000-0000-0000-0000-000000000000";
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
 
     /** {@code NotificationSent}: 8 endpoint. */
     @TestFactory
     Stream<DynamicTest> notificationSentIsForbiddenOutsidePa() {
-        return validator.as(NON_PA_USERS).apiCalls(notificationSentApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PA_USERS).apiCalls(notificationSentApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> notificationSentIsAllowedForPa() {
-        return validator.as(ALLOWED_PA_USERS).apiCalls(notificationSentApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_PA_USERS).apiCalls(notificationSentApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] notificationSentApiCalls() {
@@ -85,12 +85,12 @@ public class BffSenderPaAuthorizationContractTest {
     /** {@code ApiKeys}: 4 endpoint. */
     @TestFactory
     Stream<DynamicTest> apiKeysAreForbiddenOutsidePa() {
-        return validator.as(NON_PA_USERS).apiCalls(apiKeysApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PA_USERS).apiCalls(apiKeysApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> apiKeysAreAllowedForPa() {
-        return validator.as(ALLOWED_PA_USERS).apiCalls(apiKeysApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_PA_USERS).apiCalls(apiKeysApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] apiKeysApiCalls() {
@@ -105,12 +105,12 @@ public class BffSenderPaAuthorizationContractTest {
     /** {@code InfoPa}: 5 endpoint. */
     @TestFactory
     Stream<DynamicTest> paInformationIsForbiddenOutsidePa() {
-        return validator.as(NON_PA_USERS).apiCalls(infoPaApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PA_USERS).apiCalls(infoPaApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> paInformationIsAllowedForPa() {
-        return validator.as(ALLOWED_PA_USERS).apiCalls(infoPaApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_PA_USERS).apiCalls(infoPaApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] infoPaApiCalls() {
@@ -126,12 +126,12 @@ public class BffSenderPaAuthorizationContractTest {
     /** {@code SenderDashboard}: 1 endpoint. */
     @TestFactory
     Stream<DynamicTest> senderDashboardIsForbiddenOutsidePa() {
-        return validator.as(NON_PA_USERS).apiCalls(senderDashboardApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PA_USERS).apiCalls(senderDashboardApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> senderDashboardIsAllowedForPa() {
-        return validator.as(ALLOWED_PA_USERS).apiCalls(senderDashboardApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_PA_USERS).apiCalls(senderDashboardApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] senderDashboardApiCalls() {
@@ -145,12 +145,12 @@ public class BffSenderPaAuthorizationContractTest {
     /** {@code SenderInformalNotifications}: 7 endpoint. */
     @TestFactory
     Stream<DynamicTest> senderInformalNotificationsAreForbiddenOutsidePa() {
-        return validator.as(NON_PA_USERS).apiCalls(senderInformalNotificationsApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PA_USERS).apiCalls(senderInformalNotificationsApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> senderInformalNotificationsAreAllowedForPa() {
-        return validator.as(ALLOWED_PA_USERS)
+        return bffHttpContractValidator.as(ALLOWED_PA_USERS)
                 .apiCalls(senderInformalNotificationsApiCalls())
                 .expectedStatusNot(403)
                 .tests();

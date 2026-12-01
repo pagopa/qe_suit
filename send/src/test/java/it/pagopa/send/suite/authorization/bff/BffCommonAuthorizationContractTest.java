@@ -44,12 +44,12 @@ public class BffCommonAuthorizationContractTest {
     private static final String UNKNOWN_ID = "00000000-0000-0000-0000-000000000000";
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
 
     /** {@code UserConsents} v2: 2 endpoint aperti a PA, PF e PG. */
     @TestFactory
     Stream<DynamicTest> tosPrivacyV2IsAllowedForEveryone() {
-        return validator.as(EVERY_USER_TYPE).apiCalls(tosPrivacyV2ApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(EVERY_USER_TYPE).apiCalls(tosPrivacyV2ApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] tosPrivacyV2ApiCalls() {
@@ -62,7 +62,7 @@ public class BffCommonAuthorizationContractTest {
     /** {@code Downtime}: 3 endpoint aperti a PA, PF e PG. */
     @TestFactory
     Stream<DynamicTest> downtimeIsAllowedForEveryone() {
-        return validator.as(EVERY_USER_TYPE).apiCalls(downtimeApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(EVERY_USER_TYPE).apiCalls(downtimeApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] downtimeApiCalls() {

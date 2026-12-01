@@ -40,7 +40,7 @@ public class BffPtAuthorizationContractTest {
     private static final int FORBIDDEN = 403;
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
 
     /**
      * API negate al PT, 403 atteso:
@@ -51,7 +51,7 @@ public class BffPtAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> paAndPgApisAreForbiddenToPartner() {
-        return validator.as(List.of(UserAlias.PT_1))
+        return bffHttpContractValidator.as(List.of(UserAlias.PT_1))
                 .apiCalls(
                         () -> apiClient.notificationSent().searchSentNotificationsV1(), // API PA
                         () -> apiClient.notificationReceived().searchReceivedNotificationsV1() // API PG/PF
@@ -65,7 +65,7 @@ public class BffPtAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> partnerApisAreForbiddenToOtherUsers() {
-        return validator.as(List.of(UserAlias.COMUNE_1, UserAlias.IMPRESA_1, UserAlias.USER_1))
+        return bffHttpContractValidator.as(List.of(UserAlias.COMUNE_1, UserAlias.IMPRESA_1, UserAlias.USER_1))
                 .apiCalls(() -> apiClient.ptInstitutions().getPtInstitutionsV1())
                 .expectedStatus(FORBIDDEN)
                 .tests();
@@ -76,7 +76,7 @@ public class BffPtAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> partnerApisAreAllowedToPartner() {
-        return validator.as(List.of(UserAlias.PT_1, UserAlias.PT_2))
+        return bffHttpContractValidator.as(List.of(UserAlias.PT_1, UserAlias.PT_2))
                 .apiCalls(() -> apiClient.ptInstitutions().getPtInstitutionsV1())
                 .expectedStatus(OK)
                 .tests();

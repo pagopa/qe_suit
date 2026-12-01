@@ -54,17 +54,17 @@ public class BffRecipientAuthorizationContractTest {
     private static final String UNKNOWN_ID = "00000000-0000-0000-0000-000000000000";
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
 
     /** {@code NotificationReceived}: 8 endpoint, di cui 6 condivisi tra PF e PG. */
     @TestFactory
     Stream<DynamicTest> receivedNotificationsAreForbiddenForPa() {
-        return validator.as(PA_USERS).apiCalls(notificationReceivedApiCalls()).tests();
+        return bffHttpContractValidator.as(PA_USERS).apiCalls(notificationReceivedApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> receivedNotificationsAreAllowedForRecipients() {
-        return validator.as(ALLOWED_RECIPIENT_USERS)
+        return bffHttpContractValidator.as(ALLOWED_RECIPIENT_USERS)
                 .apiCalls(notificationReceivedSharedApiCalls())
                 .expectedStatusNot(403)
                 .tests();
@@ -110,12 +110,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code searchReceivedDelegatedNotificationsV1} e' riservato alla PG. */
     @TestFactory
     Stream<DynamicTest> receivedDelegatedNotificationsIsForbiddenForPf() {
-        return validator.as(PF_USERS).apiCalls(receivedDelegatedNotificationsApiCalls()).tests();
+        return bffHttpContractValidator.as(PF_USERS).apiCalls(receivedDelegatedNotificationsApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> receivedDelegatedNotificationsIsAllowedForPg() {
-        return validator.as(PG_USERS)
+        return bffHttpContractValidator.as(PG_USERS)
                 .apiCalls(receivedDelegatedNotificationsApiCalls())
                 .expectedStatusNot(403)
                 .tests();
@@ -130,12 +130,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code checkTppV1} e' riservato alla PF. */
     @TestFactory
     Stream<DynamicTest> checkTppIsForbiddenForPg() {
-        return validator.as(PG_USERS).apiCalls(checkTppApiCalls()).tests();
+        return bffHttpContractValidator.as(PG_USERS).apiCalls(checkTppApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> checkTppIsAllowedForPf() {
-        return validator.as(PF_USERS).apiCalls(checkTppApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(PF_USERS).apiCalls(checkTppApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] checkTppApiCalls() {
@@ -147,12 +147,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code RecipientInformalNotifications}: 3 endpoint, tutti condivisi tra PF e PG. */
     @TestFactory
     Stream<DynamicTest> receivedInformalNotificationsAreForbiddenForPa() {
-        return validator.as(PA_USERS).apiCalls(recipientInformalNotificationsApiCalls()).tests();
+        return bffHttpContractValidator.as(PA_USERS).apiCalls(recipientInformalNotificationsApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> receivedInformalNotificationsAreAllowedForRecipients() {
-        return validator.as(ALLOWED_RECIPIENT_USERS)
+        return bffHttpContractValidator.as(ALLOWED_RECIPIENT_USERS)
                 .apiCalls(recipientInformalNotificationsApiCalls())
                 .expectedStatusNot(403)
                 .tests();
@@ -175,12 +175,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code Addresses}: 3 endpoint, tutti condivisi tra PF e PG. */
     @TestFactory
     Stream<DynamicTest> addressesAreForbiddenForPa() {
-        return validator.as(PA_USERS).apiCalls(addressesApiCalls()).tests();
+        return bffHttpContractValidator.as(PA_USERS).apiCalls(addressesApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> addressesAreAllowedForRecipients() {
-        return validator.as(ALLOWED_RECIPIENT_USERS).apiCalls(addressesApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(ALLOWED_RECIPIENT_USERS).apiCalls(addressesApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] addressesApiCalls() {
@@ -200,12 +200,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code Mandate}: 9 endpoint, di cui 5 condivisi tra PF e PG. */
     @TestFactory
     Stream<DynamicTest> mandatesAreForbiddenForPa() {
-        return validator.as(PA_USERS).apiCalls(mandateApiCalls()).tests();
+        return bffHttpContractValidator.as(PA_USERS).apiCalls(mandateApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> mandatesAreAllowedForRecipients() {
-        return validator.as(ALLOWED_RECIPIENT_USERS)
+        return bffHttpContractValidator.as(ALLOWED_RECIPIENT_USERS)
                 .apiCalls(mandateSharedApiCalls())
                 .expectedStatusNot(403)
                 .tests();
@@ -239,12 +239,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code getMandatesByDelegateV1} e' riservato alla PF. */
     @TestFactory
     Stream<DynamicTest> mandatesByDelegateIsForbiddenForPg() {
-        return validator.as(PG_USERS).apiCalls(mandatesByDelegateApiCalls()).tests();
+        return bffHttpContractValidator.as(PG_USERS).apiCalls(mandatesByDelegateApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> mandatesByDelegateIsAllowedForPf() {
-        return validator.as(PF_USERS).apiCalls(mandatesByDelegateApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(PF_USERS).apiCalls(mandatesByDelegateApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] mandatesByDelegateApiCalls() {
@@ -259,12 +259,12 @@ public class BffRecipientAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> pgOnlyMandateOperationsAreForbiddenForPf() {
-        return validator.as(PF_USERS).apiCalls(pgOnlyMandateApiCalls()).tests();
+        return bffHttpContractValidator.as(PF_USERS).apiCalls(pgOnlyMandateApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> pgOnlyMandateOperationsAreAllowedForPg() {
-        return validator.as(PG_USERS).apiCalls(pgOnlyMandateApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(PG_USERS).apiCalls(pgOnlyMandateApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] pgOnlyMandateApiCalls() {
@@ -278,12 +278,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code Payments}: 3 endpoint, di cui 2 condivisi tra PF e PG. */
     @TestFactory
     Stream<DynamicTest> paymentsAreForbiddenForPa() {
-        return validator.as(PA_USERS).apiCalls(paymentsApiCalls()).tests();
+        return bffHttpContractValidator.as(PA_USERS).apiCalls(paymentsApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> paymentsAreAllowedForRecipients() {
-        return validator.as(ALLOWED_RECIPIENT_USERS)
+        return bffHttpContractValidator.as(ALLOWED_RECIPIENT_USERS)
                 .apiCalls(paymentsSharedApiCalls())
                 .expectedStatusNot(403)
                 .tests();
@@ -308,12 +308,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code paymentsTppV1} e' riservato alla PF. */
     @TestFactory
     Stream<DynamicTest> paymentsTppIsForbiddenForPg() {
-        return validator.as(PG_USERS).apiCalls(paymentsTppApiCalls()).tests();
+        return bffHttpContractValidator.as(PG_USERS).apiCalls(paymentsTppApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> paymentsTppIsAllowedForPf() {
-        return validator.as(PF_USERS).apiCalls(paymentsTppApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(PF_USERS).apiCalls(paymentsTppApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] paymentsTppApiCalls() {
@@ -325,12 +325,12 @@ public class BffRecipientAuthorizationContractTest {
     /** {@code InfoRecipient}, lato destinatario: 1 endpoint condiviso tra PF e PG. */
     @TestFactory
     Stream<DynamicTest> recipientPaListIsForbiddenForPa() {
-        return validator.as(PA_USERS).apiCalls(infoRecipientApiCalls()).tests();
+        return bffHttpContractValidator.as(PA_USERS).apiCalls(infoRecipientApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> recipientPaListIsAllowedForRecipients() {
-        return validator.as(ALLOWED_RECIPIENT_USERS)
+        return bffHttpContractValidator.as(ALLOWED_RECIPIENT_USERS)
                 .apiCalls(infoRecipientApiCalls())
                 .expectedStatusNot(403)
                 .tests();

@@ -41,17 +41,17 @@ public class BffZendeskAuthAuthorizationContractTest {
     private static final List<UserAlias> PF_USERS = List.of(UserAlias.USER_2);
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
 
     /** {@code SupportRequest}: 1 endpoint, riservato alla PF. */
     @TestFactory
     Stream<DynamicTest> newSupportRequestIsForbiddenForNonPf() {
-        return validator.as(NON_PF_USERS).apiCalls(newSupportRequestApiCalls()).tests();
+        return bffHttpContractValidator.as(NON_PF_USERS).apiCalls(newSupportRequestApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> newSupportRequestIsAllowedForPf() {
-        return validator.as(PF_USERS).apiCalls(newSupportRequestApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(PF_USERS).apiCalls(newSupportRequestApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] newSupportRequestApiCalls() {
