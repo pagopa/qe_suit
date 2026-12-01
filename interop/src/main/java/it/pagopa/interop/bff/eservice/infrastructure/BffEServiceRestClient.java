@@ -351,4 +351,11 @@ public class BffEServiceRestClient extends RestClient {
                 .reqSpec(reqSpec -> reqSpec.setContentType("application/json"))
                 .execute(Function.identity()), CreatedResource.class);
     }
+
+    public TestChain<CreatedResource> updateEService(@Nonnull UUID eServiceId, @Nonnull UpdateEServiceSeed payload) {
+        return execute(() -> eservicesApi.updateEServiceById()
+                .eServiceIdPath(eServiceId)
+                .body(payload)
+                .execute(Function.identity()), CreatedResource.class);
+    }
 }

@@ -275,4 +275,9 @@ public class M2MEServiceGateway implements EServiceGateway {
     private static UnsupportedOperationException unsupportedOperation() {
         return new UnsupportedOperationException("This e-service operation is not supported on M2M v3");
     }
+
+    @Override
+    public void attemptGeneralDataUpdateWithName(EServiceRef eServiceRef, String name) {
+        throw unsupportedOperation();
+    }
 }

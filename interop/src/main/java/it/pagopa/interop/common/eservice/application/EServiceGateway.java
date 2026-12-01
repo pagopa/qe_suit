@@ -78,4 +78,6 @@ public interface EServiceGateway extends Plugin<Channel> {
     void attemptPartialNameUpdate(EServiceRef eServiceRef, String name);
 
     void attemptEServiceImportFromFile(String filePath);
+
+    void attemptGeneralDataUpdateWithName(EServiceRef eServiceRef, String name);
 }

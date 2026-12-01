@@ -391,4 +391,9 @@ public class BffEServiceGateway implements EServiceGateway {
         }
         throw new IllegalStateException("Risorsa non trovata nel classpath: " + fixturePath);
     }
+
+    @Override
+    public void attemptGeneralDataUpdateWithName(EServiceRef eServiceRef, String name) {
+        restClient.updateEService(eServiceRef.id(), requestFactory.updateRequest().name(name)).withoutPolling();
+    }
 }

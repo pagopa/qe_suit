@@ -38,6 +38,20 @@ Feature: Messaggi di errore durante la gestione degli e-service
     When l'utente tenta di creare un e-service con il nome dell'e-service e gli altri dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_E_SERVICE_NAME_DUPLICATE_FOR_PRODUCER__POST_ESERVICES"
 
+  # Endpoint: PUT /eservices/:eServiceId
+  Scenario: [ERROR_211] - Rifiuto della modifica di un e-service con un nome già usato dall'erogatore
+  Dati due e-service in bozza dello stesso erogatore con nomi distinti
+  Quando l'erogatore tenta di assegnare al secondo il nome del primo lasciando validi gli altri dati generali
+  Allora il sistema rifiuta la modifica e segnala che il nome è già in uso.
+
+    Given i seguenti e-service in bozza:
+      | alias | erogatore        | nome                   |
+      | ES-1  | Comune di Milano | Catalogo esistente     |
+      | ES-2  | Comune di Milano | Catalogo da rinominare |
+    And un admin appartenente all'erogatore Comune di Milano
+    When l'erogatore tenta di modificare il nome dell'e-service "ES-2" usando il nome dell'e-service "ES-1"
+    Then il messaggio di errore corrisponde al caso "CATALOG_E_SERVICE_NAME_DUPLICATE_FOR_PRODUCER__PUT_ESERVICES_E_SERVICE_ID"
+
   # Endpoint: POST /eservices
   Scenario: [ERROR_038] - Rifiuto della creazione di un e-service con il nome di un template
   Dato un template e-service pubblicato

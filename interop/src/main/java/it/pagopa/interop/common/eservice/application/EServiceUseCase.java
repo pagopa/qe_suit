@@ -163,4 +163,8 @@ public class EServiceUseCase {
         }
         eServiceGateway.attemptEServiceImportFromFile(filePath);
     }
+
+    public void attemptGeneralDataUpdateWithName(EService eService, String name) {
+        eServiceGateway.attemptGeneralDataUpdateWithName(eService.getRef(), name);
+    }
 }

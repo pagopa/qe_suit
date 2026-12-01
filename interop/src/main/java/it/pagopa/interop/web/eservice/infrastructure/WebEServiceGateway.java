@@ -264,4 +264,9 @@ public class WebEServiceGateway implements EServiceGateway {
     public void attemptEServiceImportFromFile(String filePath) {
         throw new UnsupportedOperationException("attemptEServiceImportFromFile is not supported on the WEB channel");
     }
+
+    @Override
+    public void attemptGeneralDataUpdateWithName(EServiceRef eServiceRef, String name) {
+        throw new UnsupportedOperationException("attemptGeneralDataUpdateWithName is not supported on the WEB channel");
+    }
 }

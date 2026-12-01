@@ -336,4 +336,9 @@ public class EServiceSteps {
         EService eService = entityStore.getLastOrThrow(EService.class);
         descriptorUseCase.attemptDescriptorCreation(eService);
     }
+
+    @When("l'erogatore tenta di modificare il nome del{eServiceByAlias} usando il nome del{eServiceByAlias}")
+    public void attemptGeneralDataUpdateWithAnotherEServiceName(EService eService, EService existing) {
+        eServiceUseCase.attemptGeneralDataUpdateWithName(eService, existing.getName());
+    }
 }
