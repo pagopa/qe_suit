@@ -36,7 +36,8 @@ Feature: Annullamento di una notifica inviata
 
   # Una notifica già perfezionata può ancora essere annullata: il rifiuto riguarda solo quella già annullata.
   @channel:Given=BFF,When=WEB,Then=WEB
+  @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [TENTATIVO_DI_ANNULLAMENTO_NON_CONSENTITO] Una notifica già annullata non può essere annullata di nuovo
     Given la PA Comune_1 ha creato ed annullato una notifica di tipo semplice per il destinatario User_1
-    When la PA Comune_1 consulta il dettaglio della notifica
-    Then la PA non può annullare nuovamente la notifica
+    When la PA Comune_1 tenta di annullare nuovamente la notifica
+    Then l'annullamento viene respinto

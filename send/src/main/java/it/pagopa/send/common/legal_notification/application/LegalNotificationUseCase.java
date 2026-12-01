@@ -60,8 +60,8 @@ public class LegalNotificationUseCase {
         return observeNotificationStatusGateway.reachesNotificationStatus(targetStatus);
     }
 
-    public void deleteNotification(String iun) {
-        deleteNotificationGateway.deleteNotification(iun);
+    public boolean deleteNotification(String iun) {
+        return deleteNotificationGateway.deleteNotification(iun);
     }
 
     public LegalNotificationDomain readNotification(String iun) {

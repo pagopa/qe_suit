@@ -24,12 +24,29 @@ public class LegalNotificationCancellationSteps {
     private final CurrentUserSession currentUserSession;
 
     private RecipientNotificationAvailability recipientAvailability;
+    private boolean cancellationAccepted;
 
     /** L'annullamento si considera concluso quando la notifica risulta annullata. */
     @When("la PA {user} annulla {legalNotification}")
     public void cancelNotification(User sender, LegalNotificationDomain notification) {
         currentUserSession.setUser(sender);
-        legalNotificationUseCase.deleteNotification(notification.getIun());
+        Assertions.assertThat(legalNotificationUseCase.deleteNotification(notification.getIun()))
+                .as("Annullamento della notifica %s accettato", notification.getIun())
+                .isTrue();
+    }
+
+    /** L'esito del tentativo si verifica nel Then: un annullamento non consentito è un esito atteso, non un errore. */
+    @When("la PA {user} tenta di annullare nuovamente {legalNotification}")
+    public void attemptCancellationAgain(User sender, LegalNotificationDomain notification) {
+        currentUserSession.setUser(sender);
+        cancellationAccepted = legalNotificationUseCase.deleteNotification(notification.getIun());
+    }
+
+    @Then("l'annullamento viene respinto")
+    public void assertCancellationRefused() {
+        Assertions.assertThat(cancellationAccepted)
+                .as("Annullamento accettato per una notifica già annullata")
+                .isFalse();
     }
 
     @Then("{legalNotification} risulta annullata")
