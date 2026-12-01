@@ -1,0 +1,1420 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-01T11:28:17Z'
+  durata: 00:40:07
+  numero_ko: 55
+  run: https://github.com/pagopa/qe_suit/actions/runs/46636580544/attempts/1
+  suite: MessErroreBilingualSuiteTest
+  environment: qa
+  executor: 99niccoloCacace
+  source_branch: feature/QA-18434-error-messages
+ko_know: []
+ko:
+- id_test: '[ERROR_165] - Impossibilità di duplicare una richiesta dopo la perdita di un attributo certificato [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Status HTTP di errore per AGREEMENT_MISSING_CERTIFIED_ATTRIBUTES_ERROR__POST_AGREEMENTS_AGREEMENT_ID_CLONE] 
+    Expecting value to be false but was true
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:62)
+    	at ✽.il messaggio di errore corrisponde al caso "AGREEMENT_MISSING_CERTIFIED_ATTRIBUTES_ERROR__POST_AGREEMENTS_AGREEMENT_ID_CLONE"(classpath:feature-expanded/agreement/operazioni-messaggi-errore.feature:654)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_165] - Impossibilità di duplicare una richiesta dopo la perdita di un attributo certificato [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Status HTTP di errore per AGREEMENT_MISSING_CERTIFIED_ATTRIBUTES_ERROR__POST_AGREEMENTS_AGREEMENT_ID_CLONE] 
+    Expecting value to be false but was true
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:62)
+    	at ✽.il messaggio di errore corrisponde al caso "AGREEMENT_MISSING_CERTIFIED_ATTRIBUTES_ERROR__POST_AGREEMENTS_AGREEMENT_ID_CLONE"(classpath:feature-expanded/agreement/operazioni-messaggi-errore.feature:687)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_004] - Impossibilità di proporre una delega in erogazione a un ente non pubblico [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_PRODUCERS_DELEGATIONS in lingua it] 
+    expected: "Non puoi scegliere questo ente per la delega perché non è una Pubblica Amministrazione. Scegli un altro ente."
+     but was: "Non puoi scegliere questo ente per la delega all’erogazione perché non è più disponibile a riceverla. Scegli un altro ente."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_PRODUCERS_DELEGATIONS"(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:83)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_004] - Impossibilità di proporre una delega in erogazione a un ente non pubblico [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_PRODUCERS_DELEGATIONS in lingua en] 
+    expected: "You can't select this party for the delegation because it isn't a Public Administration. Select another party."
+     but was: "You can't select this party for the production delegation because it is no longer available to receive it. Select another party."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_PRODUCERS_DELEGATIONS"(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:94)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_208] - Impossibilità di proporre una delega in erogazione a un ente non disponibile a riceverla
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_PRODUCERS_DELEGATIONS in lingua en] 
+    expected: "You can’t select this party for the production delegation because it is no longer available to receive it. Select another party."
+     but was: "You can't select this party for the production delegation because it is no longer available to receive it. Select another party."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_PRODUCERS_DELEGATIONS"(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:119)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_007] - Impossibilità di proporre una delega in fruizione a un ente non pubblico [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_CONSUMERS_DELEGATIONS in lingua it] 
+    expected: "Non puoi scegliere questo ente per la delega perché non è una Pubblica Amministrazione. Scegli un altro ente."
+     but was: "Non puoi scegliere questo ente per la delega alla fruizione perché non è più disponibile a riceverla. Scegli un altro ente."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_CONSUMERS_DELEGATIONS"(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:194)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_007] - Impossibilità di proporre una delega in fruizione a un ente non pubblico [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_CONSUMERS_DELEGATIONS in lingua en] 
+    expected: "You can't select this party for the delegation because it isn't a Public Administration. Select another party."
+     but was: "You can't select this party for the consumption delegation because it is no longer available to receive it. Select another party."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_CONSUMERS_DELEGATIONS"(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:206)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_209] - Impossibilità di proporre una delega in fruizione a un ente non disponibile a riceverla
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_CONSUMERS_DELEGATIONS in lingua en] 
+    expected: "You can’t select this party for the consumption delegation because it is no longer available to receive it. Select another party."
+     but was: "You can't select this party for the consumption delegation because it is no longer available to receive it. Select another party."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_CONSUMERS_DELEGATIONS"(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:231)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_009] - Impossibilità di revocare una delega in fruizione già revocata [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Errore durante revoca della delega di fruizione (HTTP 409)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.requireSuccessfulResponse(BffDelegationGateway.java:179)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.revokeConsumerDelegation(BffDelegationGateway.java:82)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy157.revokeConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.revokeConsumerDelegation(DelegationUseCase.java:128)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.revokeConsumerDelegationAsDelegator(DelegationJourneyImpl.java:44)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.revokeConsumerDelegationAsDelegator(Unknown Source)
+    	at it.pagopa.interop.common.journey.infrastructure.cucumber.DelegationJourneySteps.revokeConsumerDelegation(DelegationJourneySteps.java:27)
+    	at ✽.la delega in fruizione viene revocata da Comune di Milano(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:280)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_124] - Impossibilità di rinominare un documento con il nome di un altro allegato [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Expected exactly one document named 'Allegato B' in template version 0458ac9a-6a14-41e3-9c4a-62df391b552b, found 0
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateVersionUseCase.attemptDocumentRename(EServiceTemplateVersionUseCase.java:223)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateSteps.attemptTemplateDocumentRename(EServiceTemplateSteps.java:210)
+    	at ✽.l'erogatore tenta di rinominare il documento "Allegato B" della versione del template in "Allegato A"(classpath:feature-expanded/eservice-template/eservice-template-documenti-errori.feature:98)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_124] - Impossibilità di rinominare un documento con il nome di un altro allegato [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Expected exactly one document named 'Allegato B' in template version 8b5a4302-f217-4166-abfc-5b24948fde25, found 0
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateVersionUseCase.attemptDocumentRename(EServiceTemplateVersionUseCase.java:223)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateSteps.attemptTemplateDocumentRename(EServiceTemplateSteps.java:210)
+    	at ✽.l'erogatore tenta di rinominare il documento "Allegato B" della versione del template in "Allegato A"(classpath:feature-expanded/eservice-template/eservice-template-documenti-errori.feature:118)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_131] - Rifiuto della rinomina di un documento con un link nel nome [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Expected exactly one document named 'Allegato A' in template version 3b1d5f90-ea72-445b-9f6f-f0a891851eb3, found 0
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateVersionUseCase.attemptDocumentRename(EServiceTemplateVersionUseCase.java:223)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateSteps.attemptTemplateDocumentRename(EServiceTemplateSteps.java:210)
+    	at ✽.l'erogatore tenta di rinominare il documento "Allegato A" della versione del template in "Documento https://example.org"(classpath:feature-expanded/eservice-template/eservice-template-documenti-errori.feature:196)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_131] - Rifiuto della rinomina di un documento con un link nel nome [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Expected exactly one document named 'Allegato A' in template version 1be54987-d875-4bfd-bf21-c94dbefbfbae, found 0
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateVersionUseCase.attemptDocumentRename(EServiceTemplateVersionUseCase.java:223)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateSteps.attemptTemplateDocumentRename(EServiceTemplateSteps.java:210)
+    	at ✽.l'erogatore tenta di rinominare il documento "Allegato A" della versione del template in "Documento https://example.org"(classpath:feature-expanded/eservice-template/eservice-template-documenti-errori.feature:214)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_056] - Impossibilità per un ente diverso dal delegato di annullare l''archiviazione di una versione
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.submitDelegatedArchivingRequest(BffEServiceDescriptorGateway.java:272)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy161.submitDelegatedArchivingRequest(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase.submitDelegatedArchivingRequest(EServiceDescriptorUseCase.java:255)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceSteps.submitDelegatedDescriptorArchivingRequest(EServiceSteps.java:231)
+    	at ✽.una richiesta di archiviazione della versione 1 dell'e-service inoltrata al delegante con 60 giorni di preavviso e una motivazione valida(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:746)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@48404dc3> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 16 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_056] - Impossibilità per un ente diverso dal delegato di annullare l''archiviazione di una versione
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.submitDelegatedArchivingRequest(BffEServiceDescriptorGateway.java:272)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy161.submitDelegatedArchivingRequest(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase.submitDelegatedArchivingRequest(EServiceDescriptorUseCase.java:255)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceSteps.submitDelegatedDescriptorArchivingRequest(EServiceSteps.java:231)
+    	at ✽.una richiesta di archiviazione della versione 1 dell'e-service inoltrata al delegante con 60 giorni di preavviso e una motivazione valida(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:767)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@56906932> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 16 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_057] - Impossibilità di allegare un documento dopo la revoca della delega [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS in lingua it] 
+    expected: "Non puoi caricare il file perché la tua delega per l’erogazione di questo e-service non è più attiva. Torna ai tuoi e-service per vedere quelli che puoi gestire."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS"(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:787)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_057] - Impossibilità di allegare un documento dopo la revoca della delega [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS in lingua en] 
+    expected: "You can't upload the file because your delegation for producing this e-service is no longer active. Go back to your e-services to see which ones you can manage."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS"(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:804)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_066] - Impossibilità di modificare la configurazione di una versione dopo la revoca della delega
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE in lingua it] 
+    expected: "Non puoi salvare le modifiche di questa versione: la tua delega per l’erogazione di questo e-service non è più attiva. Torna ai tuoi e-service per vedere quelli che puoi gestire."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1130)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_066] - Impossibilità di modificare la configurazione di una versione dopo la revoca della delega
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE in lingua en] 
+    expected: "You can’t save changes to this e-service version: your delegation for producing this e-service is no longer active. Go back to your e-services to see which ones you can manage."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1149)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_074] - Impossibilità di configurare l''interfaccia SOAP di un''istanza dopo la revoca della delega
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.revokeProducerDelegation(BffDelegationGateway.java:128)
+    	at jdk.internal.reflect.GeneratedMethodAccessor1009.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy157.revokeProducerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.revokeProducerDelegation(DelegationUseCase.java:148)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.revokeProducerDelegationAsDelegator(DelegationJourneyImpl.java:34)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.revokeProducerDelegationAsDelegator(Unknown Source)
+    	at it.pagopa.interop.common.journey.infrastructure.cucumber.DelegationJourneySteps.revokeProducerDelegation(DelegationJourneySteps.java:22)
+    	at ✽.la delega in erogazione viene revocata dal Comune di Milano(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1437)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4c5d8c3b> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 22 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_075] - Impossibilità di configurare l''interfaccia REST di un''istanza dopo la revoca della delega
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateSteps.prepareTemplate(EServiceTemplateSteps.java:79)
+    	at ✽.un template e-service preparato con la seguente configurazione:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1452)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@42b3dbd4> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_075] - Impossibilità di configurare l''interfaccia REST di un''istanza dopo la revoca della delega
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateSteps.prepareTemplate(EServiceTemplateSteps.java:79)
+    	at ✽.un template e-service preparato con la seguente configurazione:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1473)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@57bcf457> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_076] - Impossibilità di aggiornare la versione pubblicata di un''istanza dopo la revoca della
+    delega [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1493)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@55b74928> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_076] - Impossibilità di aggiornare la versione pubblicata di un''istanza dopo la revoca della
+    delega [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1515)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@5ab4d022> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_077] - Impossibilità di modificare l''indicazione sui dati personali dopo la revoca della delega
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.publishEServices(EServiceCreationJourneySteps.java:57)
+    	at ✽.i seguenti e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1536)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@f6ceba1> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_077] - Impossibilità di modificare l''indicazione sui dati personali dopo la revoca della delega
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.publishEServices(EServiceCreationJourneySteps.java:57)
+    	at ✽.i seguenti e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1554)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@48779770> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_078] - Impossibilità di aggiornare la sola parola identificativa dopo la revoca della delega
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1570)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@378aa872> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_078] - Impossibilità di aggiornare la sola parola identificativa dopo la revoca della delega
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1590)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@5e9068e> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_080] - Rifiuto della creazione di un e-service con un link nel nome [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    io.restassured.path.json.exception.JsonPathException: Failed to parse the JSON document
+    	at io.restassured.path.json.JsonPath$ExceptionCatcher.invoke(JsonPath.java:1014)
+    	at io.restassured.path.json.JsonPath$4.doParseWith(JsonPath.java:979)
+    	at io.restassured.path.json.JsonPath$JsonParser.parseWith(JsonPath.java:1059)
+    	at io.restassured.path.json.JsonPath.get(JsonPath.java:203)
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:63)
+    	at ✽.il messaggio di errore corrisponde al caso "CATALOG_HYPERLINK_DETECTION_ERROR__POST_ESERVICES"(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1643)
+    Caused by: groovy.json.JsonException: Lexing failed on line: 1, column: 1, while reading '<', no possible valid JSON value or punctuation could be recognized.
+    	at groovy.json.JsonLexer.nextToken(JsonLexer.java:86)
+    	at io.restassured.internal.path.json.ConfigurableJsonSlurper.parse(ConfigurableJsonSlurper.java:120)
+    	at io.restassured.internal.path.json.ConfigurableJsonSlurper.parseText(ConfigurableJsonSlurper.java:106)
+    	at io.restassured.path.json.JsonPath$4$1.method(JsonPath.java:977)
+    	at io.restassured.path.json.JsonPath$ExceptionCatcher.invoke(JsonPath.java:1012)
+    	... 5 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_080] - Rifiuto della creazione di un e-service con un link nel nome [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    io.restassured.path.json.exception.JsonPathException: Failed to parse the JSON document
+    	at io.restassured.path.json.JsonPath$ExceptionCatcher.invoke(JsonPath.java:1014)
+    	at io.restassured.path.json.JsonPath$4.doParseWith(JsonPath.java:979)
+    	at io.restassured.path.json.JsonPath$JsonParser.parseWith(JsonPath.java:1059)
+    	at io.restassured.path.json.JsonPath.get(JsonPath.java:203)
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:63)
+    	at ✽.il messaggio di errore corrisponde al caso "CATALOG_HYPERLINK_DETECTION_ERROR__POST_ESERVICES"(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1654)
+    Caused by: groovy.json.JsonException: Lexing failed on line: 1, column: 1, while reading '<', no possible valid JSON value or punctuation could be recognized.
+    	at groovy.json.JsonLexer.nextToken(JsonLexer.java:86)
+    	at io.restassured.internal.path.json.ConfigurableJsonSlurper.parse(ConfigurableJsonSlurper.java:120)
+    	at io.restassured.internal.path.json.ConfigurableJsonSlurper.parseText(ConfigurableJsonSlurper.java:106)
+    	at io.restassured.path.json.JsonPath$4$1.method(JsonPath.java:977)
+    	at io.restassured.path.json.JsonPath$ExceptionCatcher.invoke(JsonPath.java:1012)
+    	... 5 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_081] - Rifiuto della creazione di un''istanza con un link nella parola identificativa [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1663)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@42f3950a> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_081] - Rifiuto della creazione di un''istanza con un link nella parola identificativa [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1677)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@7470d387> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_082] - Rifiuto della modifica dei dati di un''istanza con un link nella parola identificativa
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1690)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4a46305d> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_082] - Rifiuto della modifica dei dati di un''istanza con un link nella parola identificativa
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:48)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1705)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@ae5185f> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_083] - Rifiuto del caricamento di un documento con un link nel nome [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1719)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@534781fe> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_083] - Rifiuto del caricamento di un documento con un link nel nome [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1733)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@6d94ab81> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_084] - Rifiuto della rinomina di un documento con un link nel nome [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1746)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@13cadeaa> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_084] - Rifiuto della rinomina di un documento con un link nel nome [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1763)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@7f324369> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_086] - Rifiuto della modifica della descrizione di un e-service con un link [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.publishEServices(EServiceCreationJourneySteps.java:57)
+    	at ✽.i seguenti e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1779)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@220d544c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_086] - Rifiuto della modifica della descrizione di un e-service con un link [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.publishEServices(EServiceCreationJourneySteps.java:57)
+    	at ✽.i seguenti e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1793)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@2213f870> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_087] - Rifiuto della modifica del nome di un e-service con un link [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.publishEServices(EServiceCreationJourneySteps.java:57)
+    	at ✽.i seguenti e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1806)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@1c19b29> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_087] - Rifiuto della modifica del nome di un e-service con un link [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.publishEServices(EServiceCreationJourneySteps.java:57)
+    	at ✽.i seguenti e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1820)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@1fca655a> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_088] - Rifiuto di una motivazione con un link per la mancata approvazione della pubblicazione
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1833)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@743e87e2> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_088] - Rifiuto di una motivazione con un link per la mancata approvazione della pubblicazione
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:65)
+    	at jdk.internal.reflect.GeneratedMethodAccessor594.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy159.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:31)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor635.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1850)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@2d51a05a> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_089] - Rifiuto dell''aggiornamento della sola parola identificativa con un link [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:57)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1866)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@13eb1ff8> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_089] - Rifiuto dell''aggiornamento della sola parola identificativa con un link [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:57)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at jdk.internal.reflect.GeneratedMethodAccessor705.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy168.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:51)
+    	at jdk.internal.reflect.GeneratedMethodAccessor742.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplatePublicationSteps.publishTemplates(EServiceTemplatePublicationSteps.java:37)
+    	at ✽.i seguenti template e-service pubblicati:(classpath:feature-expanded/eservice/operazioni-messaggi-errore.feature:1884)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@40c2b4df> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_195] - Rifiuto di un allegato all''annotazione in un formato diverso da PDF [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED in lingua it] 
+    expected: "Non è stato possibile caricare il file. Puoi caricare solo file in formato PDF."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED"(classpath:feature-expanded/purpose-template/caricamento-annotazioni-messaggi-errore.feature:27)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_195] - Rifiuto di un allegato all''annotazione in un formato diverso da PDF [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED in lingua en] 
+    expected: "The file could not be uploaded. You can only upload PDF files."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED"(classpath:feature-expanded/purpose-template/caricamento-annotazioni-messaggi-errore.feature:42)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_210] - Rifiuto della modifica di una finalità con un link in una risposta dell''analisi del rischio
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_RISK_ANALYSIS_VALIDATION_FAILED__POST_PURPOSES_PURPOSE_ID in lingua en] 
+    expected: "You can’t include a link in a risk analysis answer. Remove the link and try again."
+     but was: "You can't include a link in a risk analysis answer. Remove the link and try again."
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_VALIDATION_FAILED__POST_PURPOSES_PURPOSE_ID"(classpath:feature-expanded/purpose/operazioni-messaggi-errore.feature:168)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_013] - Impossibilità di assegnare un attributo certificato già posseduto dall''ente [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED in lingua it] 
+    expected: "L’ente possiede già l'attributo certificato CERT-1. Aggiorna la pagina."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessageWithValues(BffErrorMessageSteps.java:37)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED" con i valori:(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:54)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_013] - Impossibilità di assegnare un attributo certificato già posseduto dall''ente [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED in lingua en] 
+    expected: "The party already has the certified attribute CERT-1. Refresh the page."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessageWithValues(BffErrorMessageSteps.java:37)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED" con i valori:(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:73)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_014] - Impossibilità di assegnare un attributo certificato discreto già posseduto dall''ente
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalArgumentException: Missing copy placeholder value: attributeName
+    	at it.pagopa.interop.common.infrastructure.copy.CopyTemplateResolver.render(CopyTemplateResolver.java:44)
+    	at it.pagopa.interop.common.infrastructure.copy.ExpectedErrorMessages.render(ExpectedErrorMessages.java:116)
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:57)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED_DISCRETE"(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:91)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_014] - Impossibilità di assegnare un attributo certificato discreto già posseduto dall''ente
+    [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalArgumentException: Missing copy placeholder value: attributeName
+    	at it.pagopa.interop.common.infrastructure.copy.CopyTemplateResolver.render(CopyTemplateResolver.java:44)
+    	at it.pagopa.interop.common.infrastructure.copy.ExpectedErrorMessages.render(ExpectedErrorMessages.java:116)
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:57)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED_DISCRETE"(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:108)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_016] - Impossibilità per un ente non pubblico di abilitarsi alle deleghe [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per TENANT_OPERATION_FORBIDDEN in lingua it] 
+    expected: "Non puoi aggiornare la disponibilità alle deleghe perché il tuo ente non è una Pubblica Amministrazione e quindi non è abilitato a usarle."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_OPERATION_FORBIDDEN"(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:166)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_016] - Impossibilità per un ente non pubblico di abilitarsi alle deleghe [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per TENANT_OPERATION_FORBIDDEN in lingua en] 
+    expected: "You can't update your delegation availability because your party is not a Public Administration and therefore isn't eligible to use delegations."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:66)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_OPERATION_FORBIDDEN"(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:178)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
