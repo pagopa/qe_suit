@@ -15,7 +15,6 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
@@ -82,7 +81,7 @@ public class BffTenantGateway implements TenantGateway {
                 throw new IllegalStateException("Impossibile verificare la disponibilità alle deleghe per " + tenantRef.id());
             }
             return isDelegationEnabled(raw.as(Tenant.class), tenantRef, producer) == enabled;
-        }, Duration.ofSeconds(45), Duration.ofSeconds(1)).get();
+        }).get();
     }
 
     private static boolean isDelegationEnabled(Tenant tenant, TenantRef tenantRef, boolean producer) {
@@ -97,6 +96,14 @@ public class BffTenantGateway implements TenantGateway {
     public void assignCertifiedAttribute(@NonNull TenantRef tenantRef, @NonNull AttributeRef attributeRef) {
         var command = bffCommand(requestFactory.assignCertifiedAttributeCommand(attributeRef), BffAssignCertifiedAttributeCommand.class);
         executeWithPolling(restClient.addCertifiedAttribute(tenantRef.id(), command.getBffPayload()));
+        restClient.getTenant(tenantRef.id()).withPolling(raw -> {
+            if (!raw.isSuccess()) {
+                throw new IllegalStateException("Impossibile verificare l'attributo " + attributeRef.id()
+                        + " assegnato all'ente " + tenantRef.id());
+            }
+            return BffTenantAttributeMapper.activeIds(raw.as(Tenant.class).getAttributes(), AttributeKind.CERTIFIED)
+                    .contains(attributeRef.id());
+        }).get();
     }
 
     @Override
