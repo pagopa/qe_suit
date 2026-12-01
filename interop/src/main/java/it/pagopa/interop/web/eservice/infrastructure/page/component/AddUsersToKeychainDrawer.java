@@ -21,9 +21,6 @@ public interface AddUsersToKeychainDrawer extends Component {
     @XPath(".//h6[contains(@class, 'MuiTypography-h6')]")
     Label title();
 
-    @XPath(".//div[contains(@class, 'MuiAutocomplete-root')]//label")
-    Label selectedUsersLabel();
-
     @XPath(".//div[contains(@class, 'MuiAutocomplete-root')]//input[@role='combobox']")
     TextField selectedUsersInput();
 
@@ -39,4 +36,3 @@ public interface AddUsersToKeychainDrawer extends Component {
     @XPath(".//button[contains(@class, 'MuiButton-root') and contains(@class, 'MuiButton-contained')]")
     Button confirmAddButton();
 }
-

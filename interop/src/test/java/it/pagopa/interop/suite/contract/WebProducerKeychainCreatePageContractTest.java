@@ -221,7 +221,7 @@ public class WebProducerKeychainCreatePageContractTest {
                 .as("INF-02: General info section title")
                 .isEqualTo(GENERAL_INFO_TITLE);
 
-        softly.assertThat(section.nameLabel().read())
+        softly.assertThat(section.nameInput().getLabelText())
                 .as("INF-03: Name input label")
                 .isEqualTo(NAME_LABEL);
         var nameInputElement = section.nameInput().get(FindPolicy.VISIBLE);
@@ -240,14 +240,14 @@ public class WebProducerKeychainCreatePageContractTest {
         softly.assertThat(section.nameInput().read())
                 .as("INF-04: Name input initially empty")
                 .isEmpty();
-        softly.assertThat(section.nameHelperText().read())
+        softly.assertThat(section.nameInput().getHelperText("name-infoLabel"))
                 .as("INF-05: Name helper text")
                 .isEqualTo(NAME_HELPER_TEXT);
-        softly.assertThat(section.nameErrorText().exists(FindPolicy.PRESENT))
+        softly.assertThat(section.nameInput().getErrorMessage("name-error"))
                 .as("INF-05: Name error text absent initially")
-                .isFalse();
+                .isNullOrEmpty();
 
-        softly.assertThat(section.descriptionLabel().read())
+        softly.assertThat(section.descriptionInput().getLabelText())
                 .as("INF-06: Description textarea label")
                 .isEqualTo(DESCRIPTION_LABEL);
         var descriptionInputElement = section.descriptionInput().get(FindPolicy.VISIBLE);
@@ -266,12 +266,12 @@ public class WebProducerKeychainCreatePageContractTest {
         softly.assertThat(section.descriptionInput().read())
                 .as("INF-07: Description textarea initially empty")
                 .isEmpty();
-        softly.assertThat(section.descriptionHelperText().read())
+        softly.assertThat(section.descriptionInput().getHelperText("description-infoLabel"))
                 .as("INF-08: Description helper text")
                 .isEqualTo(DESCRIPTION_HELPER_TEXT);
-        softly.assertThat(section.descriptionErrorText().exists(FindPolicy.PRESENT))
+        softly.assertThat(section.descriptionInput().getErrorMessage("description-error"))
                 .as("INF-08: Description error text absent initially")
-                .isFalse();
+                .isNullOrEmpty();
     }
 
     private void assertMembersSectionInitialState(
@@ -358,7 +358,7 @@ public class WebProducerKeychainCreatePageContractTest {
         softly.assertThat(drawer.title().read())
                 .as("DRW-03: Drawer title")
                 .isEqualTo(DRAWER_TITLE);
-        softly.assertThat(drawer.selectedUsersLabel().read())
+        softly.assertThat(drawer.selectedUsersInput().getLabelText())
                 .as("DRW-04: Drawer autocomplete label")
                 .isEqualTo(DRAWER_USERS_LABEL);
 
@@ -475,15 +475,15 @@ public class WebProducerKeychainCreatePageContractTest {
 
         page.createButton().click();
         PollingUtils.pollUntil(
-                () -> generalInfo.nameErrorText().exists(FindPolicy.VISIBLE)
-                        && generalInfo.descriptionErrorText().exists(FindPolicy.VISIBLE),
+                () -> !generalInfo.nameInput().getErrorMessage("name-error").isBlank()
+                        && !generalInfo.descriptionInput().getErrorMessage("description-error").isBlank(),
                 errorsVisible -> errorsVisible,
                 "Required field validation errors did not appear on empty submit"
         );
-        softly.assertThat(generalInfo.nameErrorText().read())
+        softly.assertThat(generalInfo.nameInput().getErrorMessage("name-error"))
                 .as("VAL-01: Name required validation error")
                 .isEqualTo(REQUIRED_FIELD_ERROR);
-        softly.assertThat(generalInfo.descriptionErrorText().read())
+        softly.assertThat(generalInfo.descriptionInput().getErrorMessage("description-error"))
                 .as("VAL-04: Description required validation error")
                 .isEqualTo(REQUIRED_FIELD_ERROR);
 
@@ -492,15 +492,15 @@ public class WebProducerKeychainCreatePageContractTest {
         page.createButton().click();
 
         PollingUtils.pollUntil(
-                () -> NAME_MIN_LENGTH_ERROR.equals(generalInfo.nameErrorText().read())
-                        && DESCRIPTION_MIN_LENGTH_ERROR.equals(generalInfo.descriptionErrorText().read()),
+                () -> NAME_MIN_LENGTH_ERROR.equals(generalInfo.nameInput().getErrorMessage("name-error"))
+                        && DESCRIPTION_MIN_LENGTH_ERROR.equals(generalInfo.descriptionInput().getErrorMessage("description-error")),
                 minLengthErrorsVisible -> minLengthErrorsVisible,
                 "Minimum length validation errors did not appear for short inputs"
         );
-        softly.assertThat(generalInfo.nameErrorText().read())
+        softly.assertThat(generalInfo.nameInput().getErrorMessage("name-error"))
                 .as("VAL-02: Name minLength validation error (< 5 chars)")
                 .isEqualTo(NAME_MIN_LENGTH_ERROR);
-        softly.assertThat(generalInfo.descriptionErrorText().read())
+        softly.assertThat(generalInfo.descriptionInput().getErrorMessage("description-error"))
                 .as("VAL-05: Description minLength validation error (< 10 chars)")
                 .isEqualTo(DESCRIPTION_MIN_LENGTH_ERROR);
     }

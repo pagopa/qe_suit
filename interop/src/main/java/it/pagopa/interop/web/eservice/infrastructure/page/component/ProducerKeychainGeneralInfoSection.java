@@ -14,28 +14,10 @@ public interface ProducerKeychainGeneralInfoSection extends Component {
     @XPath(".//h2")
     Label sectionTitle();
 
-    @XPath(".//label[@for='name']")
-    Label nameLabel();
-
     @XPath(".//input[@id='name']")
     TextField nameInput();
 
-    @XPath(".//span[@id='name-infoLabel']")
-    Label nameHelperText();
-
-    @XPath(".//span[@id='name-error' and contains(@class, 'Mui-error')]")
-    Label nameErrorText();
-
-    @XPath(".//label[@for='description']")
-    Label descriptionLabel();
-
     @XPath(".//textarea[@id='description']")
     TextField descriptionInput();
-
-    @XPath(".//span[@id='description-infoLabel']")
-    Label descriptionHelperText();
-
-    @XPath(".//span[@id='description-error' and contains(@class, 'Mui-error')]")
-    Label descriptionErrorText();
 }
 
