@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati delle finalità
   Come creatore di una finalità
   Voglio aggiornare titolo e descrizione di una finalità ordinaria o inversa
