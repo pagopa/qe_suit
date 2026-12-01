@@ -6,6 +6,7 @@ import io.restassured.path.json.JsonPath;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.application.context.LastApiResponseStore;
 import it.pagopa.infrastructure.channel.CurrentChannel;
+import it.pagopa.interop.common.attribute.domain.Attribute;
 import it.pagopa.interop.common.client.domain.Client;
 import it.pagopa.interop.common.client.domain.ClientKey;
 import it.pagopa.interop.common.infrastructure.copy.CopyTemplateResolver;
@@ -35,6 +36,12 @@ public class BffErrorMessageSteps {
     @Then("il messaggio di errore corrisponde al caso {string} con i valori:")
     public void assertErrorMessageWithValues(String messageId, DataTable table) {
         assertErrorMessage(messageId, currentChannel.getCurrentLanguage().getLanguage(), parsePlaceholderValues(table));
+    }
+
+    @Then("il messaggio di errore corrisponde al caso {string} con il nome dell'{attributeByAlias}")
+    public void assertErrorMessageWithAttributeName(String messageId, Attribute attribute) {
+        assertErrorMessage(messageId, currentChannel.getCurrentLanguage().getLanguage(),
+                Map.of("attributeName", attribute.getName()));
     }
 
     private Map<String, String> parsePlaceholderValues(DataTable table) {
