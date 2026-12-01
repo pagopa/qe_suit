@@ -1,5 +1,5 @@
 rae:
-  release: ''
+  release: '[INTEROP]-2.25.0-RC2'
   scope: NIGHTLY
   issue_jira: ''
   data_ora: '2026-12-01T11:08:09Z'
@@ -89,9 +89,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:93)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11743
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #3 | line: 99]'
@@ -117,9 +121,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:93)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11743
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #4 | line: 100]'
@@ -145,9 +153,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:93)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11743
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #5 | line: 101]'
@@ -173,9 +185,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:93)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11743
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #6 | line: 102]'
@@ -201,9 +217,14 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:93)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11743
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #7 | line: 103]'
@@ -231,9 +252,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:93)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11743
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #2 | line: 123]'
@@ -259,9 +284,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:118)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11744
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #3 | line: 124]'
@@ -287,9 +316,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:118)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11744
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #4 | line: 125]'
@@ -315,9 +348,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:118)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11744
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #5 | line: 126]'
@@ -343,9 +380,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:118)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11744
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati
     non ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #6 | line: 127]'
@@ -373,9 +414,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceTemplateMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceTemplateMetadataUpdatesSteps.java:166)
     	at ✽.la modifica dei metadati del template e-service viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice-template/eservice-template-update-metadata.feature:118)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_TEMPLATE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati del template e-service in stato pubblicato.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11744
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #2 | line: 354]'
@@ -401,9 +446,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #3 | line: 355]'
@@ -429,9 +478,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #4 | line: 356]'
@@ -457,9 +510,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #5 | line: 357]'
@@ -485,9 +542,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #6 | line: 358]'
@@ -513,9 +574,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #7 | line: 359]'
@@ -541,9 +606,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #8 | line: 360]'
@@ -569,9 +638,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1] - Rifiuto della richiesta di modifica in presenza di metadati non ammessi
     [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #9 | line: 361]'
@@ -597,9 +670,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:349)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11745
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #2 | line: 383]'
@@ -625,9 +702,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #3 | line: 384]'
@@ -653,9 +734,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #4 | line: 385]'
@@ -681,9 +766,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #5 | line: 386]'
@@ -709,9 +798,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #6 | line: 387]'
@@ -737,9 +830,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #7 | line: 388]'
@@ -765,9 +862,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #8 | line: 389]'
@@ -793,9 +894,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[ESERVICE_METADATA_PROTECTION_1_M2M] - Rifiuto della richiesta di modifica in presenza di metadati non
     ammessi [Given=BFF,When=M2M,Then=BFF] [Examples: (senza nome) | Example #9 | line: 390]'
@@ -821,9 +926,13 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy173.shouldFailToUpdateEServiceMetadata(Unknown Source)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.shouldFailToUpdateMetadata(EServiceMetadataUpdatesSteps.java:197)
     	at ✽.la modifica dei metadati dell'e-service "ES-1" viene rifiutata per OUT_OF_DRAFT_OPERATION_FIELD(classpath:feature-expanded/eservice/eservice-update-metadata.feature:378)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario ESERVICE_METADATA_PROTECTION_1 la PATCH di modifica dei metadati dell'e-service ES-1.
+    Includere il campo ammesso nome e il campo non ammesso.
+    Confrontare lo status restituito con l'esito atteso e verificare che la risorsa resti invariata.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per il metadato non ammesso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11746
   link_suite_bug: ''
 - id_test: '[PURPOSE_METADATA_OPERATIONAL_FIELDS_2A] - In stato pubblicato non è possibile aggiornare i metadati
     con i campi operativi per una finalità [Given=BFF,When=BFF,Then=BFF]'
@@ -844,9 +953,14 @@ ko:
     	at it.pagopa.interop.common.purpose.application.PurposeUseCase.shouldFailToUpdatePurposeMetadataAsConflict(PurposeUseCase.java:74)
     	at it.pagopa.interop.common.purpose.infrastructure.cucumber.PurposeSteps.shouldFailToUpdatePurposeMetadataAsConflict(PurposeSteps.java:179)
     	at ✽.la richiesta di modifica dei metadati della finalità fallisce per conflitto di risorsa(classpath:feature-expanded/purpose/purpose-update-metadata.feature:982)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario PURPOSE_METADATA_OPERATIONAL_FIELDS_2A la modifica dei metadati della finalità in stato ACTIVE.
+    Inviare title, description e i campi operativi isFreeOfCharge, freeOfChargeReason e dailyCalls.
+    Confrontare lo status restituito con l'esito atteso e verificare che la finalità conservi stato e dati di riferimento.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per conflitto di risorsa.
+    I campi operativi non devono essere modificabili dopo la pubblicazione.
+  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11748
   link_suite_bug: ''
 - id_test: '[PURPOSE_METADATA_OPERATIONAL_FIELDS_2A] - In stato pubblicato non è possibile aggiornare i metadati
     con i campi operativi per una finalità [Given=BFF,When=M2M,Then=M2M]'
@@ -867,9 +981,14 @@ ko:
     	at it.pagopa.interop.common.purpose.application.PurposeUseCase.shouldFailToUpdatePurposeMetadataAsConflict(PurposeUseCase.java:74)
     	at it.pagopa.interop.common.purpose.infrastructure.cucumber.PurposeSteps.shouldFailToUpdatePurposeMetadataAsConflict(PurposeSteps.java:179)
     	at ✽.la richiesta di modifica dei metadati della finalità fallisce per conflitto di risorsa(classpath:feature-expanded/purpose/purpose-update-metadata.feature:1001)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario PURPOSE_METADATA_OPERATIONAL_FIELDS_2A la modifica dei metadati della finalità in stato ACTIVE.
+    Inviare title, description e i campi operativi isFreeOfCharge, freeOfChargeReason e dailyCalls.
+    Confrontare lo status restituito con l'esito atteso e verificare che la finalità conservi stato e dati di riferimento.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per conflitto di risorsa.
+    I campi operativi non devono essere modificabili dopo la pubblicazione.
+  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11748
   link_suite_bug: ''
 - id_test: '[PURPOSE_METADATA_OPERATIONAL_FIELDS_2B] - In stato pubblicato non è possibile aggiornare i metadati
     con i campi operativi per una finalità inversa [Given=BFF,When=BFF,Then=BFF]'
@@ -890,9 +1009,14 @@ ko:
     	at it.pagopa.interop.common.purpose.application.PurposeUseCase.shouldFailToUpdatePurposeMetadataAsConflict(PurposeUseCase.java:74)
     	at it.pagopa.interop.common.purpose.infrastructure.cucumber.PurposeSteps.shouldFailToUpdatePurposeMetadataAsConflict(PurposeSteps.java:179)
     	at ✽.la richiesta di modifica dei metadati della finalità fallisce per conflitto di risorsa(classpath:feature-expanded/purpose/purpose-update-metadata.feature:1024)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario PURPOSE_METADATA_OPERATIONAL_FIELDS_2B la modifica dei metadati della finalità inversa in stato ACTIVE.
+    Inviare title, description e i campi operativi isFreeOfCharge, freeOfChargeReason e dailyCalls.
+    Confrontare lo status restituito con l'esito atteso e verificare che la finalità conservi stato e dati di riferimento.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per conflitto di risorsa.
+    I campi operativi non devono essere modificabili dopo la pubblicazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11749
   link_suite_bug: ''
 - id_test: '[PURPOSE_METADATA_OPERATIONAL_FIELDS_2B] - In stato pubblicato non è possibile aggiornare i metadati
     con i campi operativi per una finalità inversa [Given=BFF,When=M2M,Then=M2M]'
@@ -913,7 +1037,12 @@ ko:
     	at it.pagopa.interop.common.purpose.application.PurposeUseCase.shouldFailToUpdatePurposeMetadataAsConflict(PurposeUseCase.java:74)
     	at it.pagopa.interop.common.purpose.infrastructure.cucumber.PurposeSteps.shouldFailToUpdatePurposeMetadataAsConflict(PurposeSteps.java:179)
     	at ✽.la richiesta di modifica dei metadati della finalità fallisce per conflitto di risorsa(classpath:feature-expanded/purpose/purpose-update-metadata.feature:1047)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire nello scenario PURPOSE_METADATA_OPERATIONAL_FIELDS_2B tramite M2M la modifica dei metadati della finalità inversa in stato ACTIVE.
+    Inviare title "primo nome", description "prima descrizione" e i campi operativi isFreeOfCharge, freeOfChargeReason e dailyCalls.
+    Confrontare lo status restituito con l'esito atteso e verificare che la finalità conservi stato e dati di riferimento.
+  result: |
+    La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per conflitto di risorsa.
+    I campi operativi non devono essere modificabili dopo la pubblicazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11749
   link_suite_bug: ''
