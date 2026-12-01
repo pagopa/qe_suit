@@ -16,7 +16,7 @@ final class HttpContractFailureDiagnostics {
         message.append("\n- mutationValue: ").append(testCase.mutation().value());
         message.append("\n- expectationOrigin: ").append(testCase.expectationOrigin());
         message.append("\n- responseStatus: ").append(readSafely(() -> String.valueOf(response.getStatusCode())));
-        message.append("\n- responseBody: ").append(readSafely(response::asString));
+        message.append("\n- responseBody: ").append(readSafely(() -> responseBody(response)));
         message.append("\n- payload: ").append(renderJson(request.payload(), objectMapper));
         message.append("\n- pathParams: ").append(renderJson(request.pathParams(), objectMapper));
         return new AssertionError(message.toString(), cause);
@@ -44,7 +44,7 @@ final class HttpContractFailureDiagnostics {
         message.append("\n- operation: ").append(describeOperation(operation));
         message.append("\n- expectedStatus: ").append(negate ? "not " : "").append(expectedStatus);
         message.append("\n- actualStatus: ").append(readSafely(() -> String.valueOf(response.getStatusCode())));
-        message.append("\n- responseBody: ").append(readSafely(response::asString));
+        message.append("\n- responseBody: ").append(readSafely(() -> responseBody(response)));
         return new AssertionError(message.toString());
     }
 
@@ -55,6 +55,20 @@ final class HttpContractFailureDiagnostics {
         } catch (ReflectiveOperationException | RuntimeException exception) {
             return operation.getClass().getSimpleName();
         }
+    }
+
+    /**
+     * Il body di una risposta 2xx puo' contenere dati personali (per esempio eventi di notifica) e il
+     * messaggio finisce in log e report: se ne riporta solo la lunghezza. Il body di errore resta,
+     * perche' spiega il fallimento.
+     */
+    static String responseBody(Response response) {
+        String body = response.asString();
+        int status = response.getStatusCode();
+        if (status >= 200 && status < 300 && body != null && !body.isEmpty()) {
+            return "<omesso: " + body.length() + " caratteri>";
+        }
+        return body;
     }
 
     private static String renderJson(Object value, ObjectMapper objectMapper) {

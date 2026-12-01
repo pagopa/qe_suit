@@ -7,6 +7,7 @@ import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -68,7 +69,7 @@ public class HttpLoggingFilter implements Filter {
     }
 
     static String headerValue(String name, String value) {
-        return name != null && SENSITIVE_HEADERS.contains(name.toLowerCase()) ? MASK : value;
+        return name != null && SENSITIVE_HEADERS.contains(name.toLowerCase(Locale.ROOT)) ? MASK : value;
     }
 
     static String responseBody(int statusCode, String body, boolean omitSuccessBody) {

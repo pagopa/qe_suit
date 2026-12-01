@@ -13,9 +13,9 @@ import it.pagopa.send.generated.openapi.clients.streamlegacy.ApiClient;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamCreationRequestV23;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamRequestV23;
 import it.pagopa.send.stream.infrastructure.StreamLegacyRequestFactory;
+import it.pagopa.send.stream.infrastructure.StreamLegacyTestStreams;
 import it.pagopa.send.stream.infrastructure.config.StreamLegacyApiContractConfig;
 import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestInstance;
@@ -24,15 +24,14 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStreams.baseline;
-import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStreams.withBaseline;
+import static it.pagopa.send.stream.infrastructure.StreamLegacyTestStreams.baseline;
+import static it.pagopa.send.stream.infrastructure.StreamLegacyTestStreams.withBaseline;
 
 /**
  * Contract test (fuzzing) delle API B2B pn-stream v2.3 ({@code pn-stream-api-external-older-version.yaml}):
@@ -74,7 +73,6 @@ import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStream
 @SuppressWarnings("deprecation")
 public class StreamV23ContractTest {
 
-    private static final String VERSION = "V23";
     private static final UserAlias OWNER = UserAlias.COMUNE_1;
     private static final int REMOVED = 204;
     private static final Consumer<Response> OK = response -> response.then().statusCode(200);
@@ -107,8 +105,6 @@ public class StreamV23ContractTest {
         this.currentUserSession = currentUserSession;
         this.userProvider = userProvider;
         this.testStreams = new StreamLegacyTestStreams(
-                () -> apiClient.streams().listEventStreamsV23()
-                        .executeAs(response -> response.then().statusCode(200).extract().response()),
                 streamId -> apiClient.streams().removeEventStreamV23().streamIdPath(streamId)
                         .execute(response -> response),
                 false
@@ -119,16 +115,17 @@ public class StreamV23ContractTest {
     Stream<DynamicTest> createEventStreamV23() {
         return withBaseline("createEventStreamV23", () -> {
                     asOwner();
-                    testStreams.created(OK).accept(apiClient.streams().createEventStreamV23()
-                            .body(creationRequest()).execute(response -> response));
+                    apiClient.streams().createEventStreamV23().reqSpec(spec -> spec.addFilter(testStreams.creationTracker()))
+                            .body(creationRequest()).execute(response -> response).then().statusCode(200);
                 },
                 validator.as(OWNER)
-                        .apiCall(() -> apiClient.streams().createEventStreamV23())
+                        .apiCall(() -> apiClient.streams().createEventStreamV23()
+                                .reqSpec(spec -> spec.addFilter(testStreams.creationTracker())))
                         .payload(this::creationRequest)
-                        .scenario(FuzzScenario.REPLACED_WITH_NULL, testStreams.created(VALIDATION_ERROR))
-                        .targets(FuzzScenario.REMOVED, testStreams.created(OK), List.of(
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR)
+                        .targets(FuzzScenario.REMOVED, OK, List.of(
                                 StreamCreationRequestV23::getFilterValues))
-                        .targets(TITLE_ACCEPTED, testStreams.created(OK), List.of(StreamCreationRequestV23::getTitle))
+                        .targets(TITLE_ACCEPTED, OK, List.of(StreamCreationRequestV23::getTitle))
                         .tests());
     }
 
@@ -218,20 +215,14 @@ public class StreamV23ContractTest {
                         .tests());
     }
 
-    @BeforeAll
-    void removeLeftoverStreams() {
-        asOwner();
-        testStreams.removeLeftovers(title -> requestFactory.isLeftover(title, VERSION, Instant.now()));
-    }
-
     /**
-     * Rimuove gli stream della classe, compresi quelli di una create accettata senza che la sua aspettativa
-     * li registrasse: hanno il titolo di test di questa esecuzione.
+     * Rimuove gli stream della classe: anche quelli di una create accettata contro l'aspettativa, registrati
+     * dal filtro della create.
      */
     @AfterAll
     void removeTestStreams() {
         asOwner();
-        testStreams.removeAll(requestFactory.testStreamPrefix(VERSION));
+        testStreams.removeAll();
     }
 
     /**
@@ -244,7 +235,7 @@ public class StreamV23ContractTest {
 
     private UUID newStreamId() {
         asOwner();
-        testStreams.removeTracked();
+        testStreams.removeTrackedBeforeCreation();
         UUID streamId = apiClient.streams().createEventStreamV23()
                 .body(requestFactory.creationRequestV23())
                 .executeAs(response -> response.then().statusCode(200).extract().response())
@@ -254,12 +245,11 @@ public class StreamV23ContractTest {
     }
 
     /**
-     * Prima di ogni create si rimuovono anche gli stream dell'esecuzione non registrati: una mutazione
-     * che il framework considera valida usa l'aspettativa di successo di default, che non li registra.
+     * La richiesta di ogni caso di create, dopo aver rimosso gli stream dei casi precedenti.
      */
     private StreamCreationRequestV23 creationRequest() {
         asOwner();
-        testStreams.removeRunStreams(requestFactory.testStreamPrefix(VERSION));
+        testStreams.removeTrackedBeforeCreation();
         return requestFactory.creationRequestV23();
     }
 

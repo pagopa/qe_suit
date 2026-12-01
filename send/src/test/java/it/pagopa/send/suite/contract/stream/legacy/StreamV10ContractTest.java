@@ -12,9 +12,9 @@ import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.ApiClient;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamCreationRequest;
 import it.pagopa.send.stream.infrastructure.StreamLegacyRequestFactory;
+import it.pagopa.send.stream.infrastructure.StreamLegacyTestStreams;
 import it.pagopa.send.stream.infrastructure.config.StreamLegacyApiContractConfig;
 import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestInstance;
@@ -23,15 +23,14 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStreams.baseline;
-import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStreams.withBaseline;
+import static it.pagopa.send.stream.infrastructure.StreamLegacyTestStreams.baseline;
+import static it.pagopa.send.stream.infrastructure.StreamLegacyTestStreams.withBaseline;
 
 /**
  * Contract test (fuzzing) delle API B2B pn-stream v1.0 ({@code pn-stream-api-external-older-version.yaml}):
@@ -73,7 +72,6 @@ import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStream
 @SuppressWarnings("deprecation")
 public class StreamV10ContractTest {
 
-    private static final String VERSION = "V10";
     private static final UserAlias OWNER = UserAlias.COMUNE_1;
     private static final int REMOVED = 204;
     private static final Consumer<Response> OK = response -> response.then().statusCode(200);
@@ -106,8 +104,6 @@ public class StreamV10ContractTest {
         this.currentUserSession = currentUserSession;
         this.userProvider = userProvider;
         this.testStreams = new StreamLegacyTestStreams(
-                () -> apiClient.streams().listEventStreams()
-                        .executeAs(response -> response.then().statusCode(200).extract().response()),
                 streamId -> apiClient.streams().removeEventStream().streamIdPath(streamId)
                         .execute(response -> response),
                 true
@@ -118,16 +114,17 @@ public class StreamV10ContractTest {
     Stream<DynamicTest> createEventStream() {
         return withBaseline("createEventStream", () -> {
                     asOwner();
-                    testStreams.created(OK).accept(apiClient.streams().createEventStream()
-                            .body(creationRequest()).execute(response -> response));
+                    apiClient.streams().createEventStream().reqSpec(spec -> spec.addFilter(testStreams.creationTracker()))
+                            .body(creationRequest()).execute(response -> response).then().statusCode(200);
                 },
                 validator.as(OWNER)
-                        .apiCall(() -> apiClient.streams().createEventStream())
+                        .apiCall(() -> apiClient.streams().createEventStream()
+                                .reqSpec(spec -> spec.addFilter(testStreams.creationTracker())))
                         .payload(this::creationRequest)
-                        .scenario(FuzzScenario.REPLACED_WITH_NULL, testStreams.created(VALIDATION_ERROR))
-                        .targets(FuzzScenario.REMOVED, testStreams.created(OK), List.of(
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR)
+                        .targets(FuzzScenario.REMOVED, OK, List.of(
                                 StreamCreationRequest::getFilterValues))
-                        .targets(TITLE_ACCEPTED, testStreams.created(OK), List.of(StreamCreationRequest::getTitle))
+                        .targets(TITLE_ACCEPTED, OK, List.of(StreamCreationRequest::getTitle))
                         .tests());
     }
 
@@ -208,20 +205,14 @@ public class StreamV10ContractTest {
                         .tests());
     }
 
-    @BeforeAll
-    void removeLeftoverStreams() {
-        asOwner();
-        testStreams.removeLeftovers(title -> requestFactory.isLeftover(title, VERSION, Instant.now()));
-    }
-
     /**
-     * Rimuove gli stream della classe, compresi quelli di una create accettata senza che la sua aspettativa
-     * li registrasse: hanno il titolo di test di questa esecuzione.
+     * Rimuove gli stream della classe: anche quelli di una create accettata contro l'aspettativa, registrati
+     * dal filtro della create.
      */
     @AfterAll
     void removeTestStreams() {
         asOwner();
-        testStreams.removeAll(requestFactory.testStreamPrefix(VERSION));
+        testStreams.removeAll();
     }
 
     /**
@@ -234,7 +225,7 @@ public class StreamV10ContractTest {
 
     private UUID newStreamId() {
         asOwner();
-        testStreams.removeTracked();
+        testStreams.removeTrackedBeforeCreation();
         UUID streamId = apiClient.streams().createEventStream()
                 .body(requestFactory.creationRequestV10())
                 .executeAs(response -> response.then().statusCode(200).extract().response())
@@ -244,12 +235,11 @@ public class StreamV10ContractTest {
     }
 
     /**
-     * Prima di ogni create si rimuovono anche gli stream dell'esecuzione non registrati: una mutazione
-     * che il framework considera valida usa l'aspettativa di successo di default, che non li registra.
+     * La richiesta di ogni caso di create, dopo aver rimosso gli stream dei casi precedenti.
      */
     private StreamCreationRequest creationRequest() {
         asOwner();
-        testStreams.removeRunStreams(requestFactory.testStreamPrefix(VERSION));
+        testStreams.removeTrackedBeforeCreation();
         return requestFactory.creationRequestV10();
     }
 

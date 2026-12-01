@@ -2,6 +2,8 @@ package it.pagopa.infrastructure.http.restassured;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Locale;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class HttpLoggingFilterTest {
@@ -11,6 +13,18 @@ class HttpLoggingFilterTest {
         assertEquals(HttpLoggingFilter.MASK, HttpLoggingFilter.headerValue("Authorization", "Bearer abc"));
         assertEquals(HttpLoggingFilter.MASK, HttpLoggingFilter.headerValue("X-API-KEY", "key"));
         assertEquals(HttpLoggingFilter.MASK, HttpLoggingFilter.headerValue("Cookie", "a=b"));
+    }
+
+    @Test
+    void headerValue_masksUppercaseHeadersUnderTurkishLocale() {
+        Locale previous = Locale.getDefault();
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try {
+            assertEquals(HttpLoggingFilter.MASK, HttpLoggingFilter.headerValue("AUTHORIZATION", "Bearer abc"));
+            assertEquals(HttpLoggingFilter.MASK, HttpLoggingFilter.headerValue("COOKIE", "a=b"));
+        } finally {
+            Locale.setDefault(previous);
+        }
     }
 
     @Test
