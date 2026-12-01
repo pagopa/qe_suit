@@ -99,7 +99,9 @@ public class PurposeUseCase {
 
     public Purpose updatePurposeDailyCallsEstimateBeyondConsumerThreshold(Purpose purpose, int dailyCallsDelta) {
         PurposeVersion activeVersion = purpose.getLastActiveVersion();
-        EService linkedEService = entityStore.getByIdOrThrow(purpose.getEserviceId(), EService.class);
+        EService linkedEService = entityStore.getById(purpose.getEserviceId(), EService.class)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No entity found for id: " + purpose.getEserviceId()));
         if (activeVersion == null) {
             throw new IllegalStateException("No active version found for purpose " + purpose.getId());
         }

@@ -5,7 +5,6 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
-import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
@@ -16,6 +15,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.*;
@@ -23,7 +23,8 @@ import static org.mockito.Mockito.*;
 
 class PurposeUseCaseTest {
     private final PurposeGateway gateway = mock(PurposeGateway.class);
-    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class), mock(EntityStore.class));
+    private final EntityStore entityStore = mock(EntityStore.class);
+    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class), entityStore);
     private final EServiceDescriptor published = EServiceDescriptor.builder().id(UUID.randomUUID())
             .version("1").state(EServiceDescriptorState.PUBLISHED).publishedAt(Instant.EPOCH)
             .dailyCallsPerConsumer(50).build();
@@ -36,6 +37,29 @@ class PurposeUseCaseTest {
             .version(active).build();
     private final PurposeVersion waiting = active.toBuilder().id(UUID.randomUUID())
             .purposeVersionState(PurposeVersionState.WAITING_FOR_APPROVAL).dailyCalls(51).build();
+
+    @Test
+    void updatesDailyCallsBeyondTheLinkedEServicesPublishedThreshold() {
+        when(entityStore.getById(purpose.getEserviceId(), EService.class)).thenReturn(Optional.of(eService));
+        when(gateway.updatePurposeDailyCalls(purpose.getRef(), 51)).thenReturn(purpose);
+
+        assertThat(useCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, 1))
+                .isSameAs(purpose);
+
+        verify(gateway).updatePurposeDailyCalls(purpose.getRef(), 51);
+        verifyNoMoreInteractions(gateway);
+    }
+
+    @Test
+    void failsBeforeUpdatingDailyCallsWhenTheLinkedEServiceIsMissing() {
+        when(entityStore.getById(purpose.getEserviceId(), EService.class)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, 1))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("No entity found for id: " + purpose.getEserviceId());
+
+        verifyNoInteractions(gateway);
+    }
 
     @Test
     void verifiesConflictingMetadataUpdateThroughTheGateway() {
@@ -124,7 +148,7 @@ class PurposeUseCaseTest {
         var eServiceRef = EServiceRef.of(purpose.getEserviceId());
         when(commands.cloneCommand(eServiceRef)).thenReturn(command);
 
-        new PurposeUseCase(gateway, commands).attemptPurposeCloning(purpose);
+        new PurposeUseCase(gateway, commands, entityStore).attemptPurposeCloning(purpose);
 
         verify(commands).cloneCommand(eServiceRef);
         verify(gateway).attemptPurposeCloning(purpose.getRef(), command);
@@ -138,7 +162,7 @@ class PurposeUseCaseTest {
         var current = purpose.toBuilder().metadataVersion(7).build();
         when(commands.signRiskAnalysisCommand(7)).thenReturn(command);
 
-        new PurposeUseCase(gateway, commands).attemptRiskAnalysisSigning(current);
+        new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisSigning(current);
 
         verify(commands).signRiskAnalysisCommand(7);
         verify(gateway).attemptRiskAnalysisSigning(current.getRef(), command);
@@ -152,7 +176,7 @@ class PurposeUseCaseTest {
         when(gateway.getPurpose(purpose.getRef())).thenReturn(purpose.toBuilder().metadataVersion(8).build());
         when(commands.signRiskAnalysisCommand(8)).thenReturn(command);
 
-        new PurposeUseCase(gateway, commands).attemptRiskAnalysisSigning(purpose);
+        new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisSigning(purpose);
 
         var order = inOrder(gateway, commands);
         order.verify(gateway).getPurpose(purpose.getRef());
@@ -166,7 +190,7 @@ class PurposeUseCaseTest {
         var commands = mock(PurposeCommandFactory.class);
         when(gateway.getPurpose(purpose.getRef())).thenReturn(purpose);
 
-        assertThatThrownBy(() -> new PurposeUseCase(gateway, commands).attemptRiskAnalysisSigning(purpose))
+        assertThatThrownBy(() -> new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisSigning(purpose))
             .isInstanceOf(IllegalStateException.class).hasMessageContaining("Missing metadataVersion");
 
         verify(gateway).getPurpose(purpose.getRef());
@@ -182,7 +206,7 @@ class PurposeUseCaseTest {
         when(commands.signRiskAnalysisCommand(9)).thenReturn(command);
         when(gateway.signRiskAnalysis(purpose.getRef(), command)).thenReturn(purpose);
 
-        assertThat(new PurposeUseCase(gateway, commands).signRiskAnalysis(purpose)).isSameAs(purpose);
+        assertThat(new PurposeUseCase(gateway, commands, entityStore).signRiskAnalysis(purpose)).isSameAs(purpose);
 
         verify(gateway).getPurpose(purpose.getRef());
         verify(gateway).signRiskAnalysis(purpose.getRef(), command);
@@ -196,7 +220,7 @@ class PurposeUseCaseTest {
         var command = mock(RejectRiskAnalysisCommand.class);
         when(commands.rejectRiskAnalysisCommand(reason)).thenReturn(command);
 
-        new PurposeUseCase(gateway, commands).attemptRiskAnalysisRejection(purpose, reason);
+        new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisRejection(purpose, reason);
 
         verify(commands).rejectRiskAnalysisCommand(reason);
         verify(gateway).attemptRiskAnalysisRejection(purpose.getRef(), command);
