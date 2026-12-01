@@ -6,6 +6,7 @@ import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline;
+import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAccess;
 import it.pagopa.send.common.legal_notification.domain.RecipientSpec;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,7 @@ import java.util.Map;
 /**
  * Casi d'uso per la creazione/gestione di una notifica legale: prepararla con i dati base,
  * aggiungerle destinatari (entrambi ripetibili/richiamabili da step Cucumber separati), inviarla e
- * attendere lo stato, eliminarla, leggerla, leggerne la cronologia, cercarla, ritrovarla tra quelle della PA scaricarne i documenti e le attestazioni, elencarne gli avvisi di avvenuta ricezione. Puro pass-through verso un gateway per
+ * attendere lo stato, eliminarla, leggerla, leggerne la cronologia, cercarla, ritrovarla tra quelle della PA scaricarne i documenti e le attestazioni, elencarne gli avvisi di avvenuta ricezione, leggere cosa può farne il destinatario. Puro pass-through verso un gateway per
  * ciascuna operazione: non ha logica né stato propri, sono le implementazioni dei gateway (una per
  * canale) a sapere come procedere.
  */
@@ -36,6 +37,7 @@ public class LegalNotificationUseCase {
     private final DownloadNotificationDocumentGateway downloadNotificationDocumentGateway;
     private final DownloadLegalFactsGateway downloadLegalFactsGateway;
     private final ReadReceiptNoticesGateway readReceiptNoticesGateway;
+    private final ReadRecipientNotificationAccessGateway readRecipientNotificationAccessGateway;
 
     public void prepareNotification(LegalNotificationCreationCommand command) {
         prepareNotificationGateway.prepareNotification(command);
@@ -83,5 +85,9 @@ public class LegalNotificationUseCase {
 
     public List<String> readReceiptNotices(String iun) {
         return readReceiptNoticesGateway.readReceiptNotices(iun);
+    }
+
+    public RecipientNotificationAccess readRecipientNotificationAccess(String iun) {
+        return readRecipientNotificationAccessGateway.readRecipientNotificationAccess(iun);
     }
 }
