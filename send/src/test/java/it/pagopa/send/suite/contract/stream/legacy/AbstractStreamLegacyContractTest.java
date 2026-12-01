@@ -203,9 +203,14 @@ abstract class AbstractStreamLegacyContractTest {
     }
 
     /**
-     * Campi opzionali ma non {@code nullable} nello spec ({@code filterValues}, {@code waitForAccepted}): il
-     * gateway rifiuta {@code null} esplicito (400), mentre l'assenza e' accettata. Va dichiarato, perche' il
-     * framework deduce "null ammesso" dall'annotazione {@code @Nullable} del modello generato.
+     * Richiesta rifiutata in validazione (400).
+     * <p>
+     * Nelle classi per versione e' anche l'aspettativa dichiarata per {@code null} su tutto il payload
+     * ({@code scenario(REPLACED_WITH_NULL, ...)}): lo spec non ha campi {@code nullable} e il gateway
+     * rifiuta {@code null} anche nei campi opzionali ({@code filterValues}, {@code waitForAccepted}) e negli
+     * elementi di lista, mentre l'assenza e' accettata. Dichiararla rende l'aspettativa indipendente da cio'
+     * che il framework deduce dalle annotazioni del modello generato: oggi cerca
+     * {@code jakarta.annotation.Nullable}, il client generato usa {@code javax.annotation.Nullable}.
      */
     protected static Consumer<Response> expectValidationError() {
         return expectStatus(StreamLegacyStatusCodes.VALIDATION_ERROR);
@@ -220,6 +225,14 @@ abstract class AbstractStreamLegacyContractTest {
      */
     protected Consumer<Response> expectTrackedSuccess(StreamApiVersion version) {
         return createdTracker.tracking(version, expectSuccess());
+    }
+
+    /**
+     * Rifiuto atteso su una create: se il backend accettasse comunque la richiesta, lo stream creato e'
+     * tracciato per la purge prima che l'asserzione fallisca, e non occupa il limite di stream attivi.
+     */
+    protected Consumer<Response> expectTrackedValidationError(StreamApiVersion version) {
+        return createdTracker.tracking(version, expectValidationError());
     }
 
     protected static Consumer<Response> expectRemoved() {

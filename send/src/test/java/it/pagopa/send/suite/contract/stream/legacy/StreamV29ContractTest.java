@@ -34,7 +34,8 @@ import java.util.stream.Stream;
  * Gruppo di validazione C: {@code title}, {@code eventType}, {@code groups}, {@code filterValues},
  * {@code waitForAccepted} (+ {@code replacedStreamId} in creazione, assente nella baseline).
  * In update il backend ignora {@code waitForAccepted} (non modificabile): se assente la richiesta e' accettata.
- * Campi opzionali non {@code nullable} nello spec: assenti accettati, {@code null} esplicito rifiutato (400).
+ * Nessun campo e' {@code nullable} nello spec: {@code null} esplicito rifiutato (400) su ogni valore del payload,
+ * elementi di lista compresi, mentre un campo opzionale assente e' accettato.
  * {@code title}: vuoto, di soli spazi, con SQL o URL e' valido per lo spec ({@code ^.*$}) ed e' accettato.
  * <p>
  * Ogni caso che richiede uno {@code streamId} usa uno stream nuovo creato con la stessa versione
@@ -65,9 +66,7 @@ public class StreamV29ContractTest extends AbstractStreamLegacyContractTest {
                         .as(OWNER)
                         .apiCall(() -> apiClient.streams().createEventStreamV29())
                         .payload(() -> purgedCreationRequest(VERSION, StreamCreationRequestV29.class))
-                        .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), List.of(
-                                StreamCreationRequestV29::getFilterValues,
-                                StreamCreationRequestV29::getWaitForAccepted))
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, expectTrackedValidationError(VERSION))
                         .targets(TITLE_ACCEPTED_SCENARIOS, expectTrackedSuccess(VERSION),
                                 List.of(StreamCreationRequestV29::getTitle))
                         .tests());
@@ -98,9 +97,7 @@ public class StreamV29ContractTest extends AbstractStreamLegacyContractTest {
                         .as(OWNER)
                         .apiCall(() -> apiClient.streams().updateEventStreamV29())
                         .payload(() -> requestFactory.updateRequest(VERSION, StreamRequestV29.class))
-                        .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), List.of(
-                                StreamRequestV29::getFilterValues,
-                                StreamRequestV29::getWaitForAccepted))
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, expectValidationError())
                         .targets(TITLE_ACCEPTED_SCENARIOS, expectSuccess(),
                                 List.of(StreamRequestV29::getTitle))
                         .pathParams(() -> freshStreamPathParams(VERSION)), VERSION)

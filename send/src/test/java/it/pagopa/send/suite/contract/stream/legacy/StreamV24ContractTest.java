@@ -33,7 +33,8 @@ import java.util.stream.Stream;
  * </ol>
  * Gruppo di validazione B: {@code title}, {@code eventType}, {@code groups}, {@code filterValues}
  * (+ {@code replacedStreamId} in creazione, assente nella baseline).
- * Campi opzionali non {@code nullable} nello spec: assenti accettati, {@code null} esplicito rifiutato (400).
+ * Nessun campo e' {@code nullable} nello spec: {@code null} esplicito rifiutato (400) su ogni valore del payload,
+ * elementi di lista compresi, mentre un campo opzionale assente e' accettato.
  * {@code title}: vuoto, di soli spazi, con SQL o URL e' valido per lo spec ({@code ^.*$}) ed e' accettato.
  * <p>
  * Ogni caso che richiede uno {@code streamId} usa uno stream nuovo creato con la stessa versione
@@ -68,8 +69,7 @@ public class StreamV24ContractTest extends AbstractStreamLegacyContractTest {
                         .as(OWNER)
                         .apiCall(() -> apiClient.streams().createEventStreamV24())
                         .payload(() -> purgedCreationRequest(VERSION, StreamCreationRequestV24.class))
-                        .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), List.of(
-                                StreamCreationRequestV24::getFilterValues))
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, expectTrackedValidationError(VERSION))
                         .targets(TITLE_ACCEPTED_SCENARIOS, expectTrackedSuccess(VERSION),
                                 List.of(StreamCreationRequestV24::getTitle))
                         .tests());
@@ -100,8 +100,7 @@ public class StreamV24ContractTest extends AbstractStreamLegacyContractTest {
                         .as(OWNER)
                         .apiCall(() -> apiClient.streams().updateEventStreamV24())
                         .payload(() -> requestFactory.updateRequest(VERSION, StreamRequestV24.class))
-                        .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), List.of(
-                                StreamRequestV24::getFilterValues))
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, expectValidationError())
                         .targets(TITLE_ACCEPTED_SCENARIOS, expectSuccess(),
                                 List.of(StreamRequestV24::getTitle))
                         .pathParams(() -> freshStreamPathParams(VERSION)), VERSION)

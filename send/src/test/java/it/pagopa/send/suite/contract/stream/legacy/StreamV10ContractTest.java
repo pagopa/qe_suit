@@ -31,7 +31,8 @@ import java.util.stream.Stream;
  * </ol>
  * Gruppo di validazione A: {@code title}, {@code eventType}, {@code filterValues}; l'update usa lo
  * stesso schema della creazione. Stream inesistente: 400 (la lambda di versioning converte 403/404).
- * Campi opzionali non {@code nullable} nello spec: assenti accettati, {@code null} esplicito rifiutato (400).
+ * Nessun campo e' {@code nullable} nello spec: {@code null} esplicito rifiutato (400) su ogni valore del payload,
+ * elementi di lista compresi, mentre un campo opzionale assente e' accettato.
  * {@code title}: vuoto, di soli spazi, con SQL o URL e' valido per lo spec ({@code ^.*$}) ed e' accettato.
  * <p>
  * Ogni caso che richiede uno {@code streamId} usa uno stream nuovo creato con la stessa versione
@@ -66,8 +67,7 @@ public class StreamV10ContractTest extends AbstractStreamLegacyContractTest {
                         .as(OWNER)
                         .apiCall(() -> apiClient.streams().createEventStream())
                         .payload(() -> purgedCreationRequest(VERSION, StreamCreationRequest.class))
-                        .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), List.of(
-                                StreamCreationRequest::getFilterValues))
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, expectTrackedValidationError(VERSION))
                         .targets(TITLE_ACCEPTED_SCENARIOS, expectTrackedSuccess(VERSION),
                                 List.of(StreamCreationRequest::getTitle))
                         .tests());
@@ -98,8 +98,7 @@ public class StreamV10ContractTest extends AbstractStreamLegacyContractTest {
                         .as(OWNER)
                         .apiCall(() -> apiClient.streams().updateEventStream())
                         .payload(() -> requestFactory.updateRequest(VERSION, StreamCreationRequest.class))
-                        .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), List.of(
-                                StreamCreationRequest::getFilterValues))
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, expectValidationError())
                         .targets(TITLE_ACCEPTED_SCENARIOS, expectSuccess(),
                                 List.of(StreamCreationRequest::getTitle))
                         .pathParams(() -> freshStreamPathParams(VERSION)), VERSION)
