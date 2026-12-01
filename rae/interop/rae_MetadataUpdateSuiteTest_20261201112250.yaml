@@ -960,7 +960,7 @@ ko:
   result: |
     La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per conflitto di risorsa.
     I campi operativi non devono essere modificabili dopo la pubblicazione.
-  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11748
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11748
   link_suite_bug: ''
 - id_test: '[PURPOSE_METADATA_OPERATIONAL_FIELDS_2A] - In stato pubblicato non è possibile aggiornare i metadati
     con i campi operativi per una finalità [Given=BFF,When=M2M,Then=M2M]'
@@ -988,7 +988,7 @@ ko:
   result: |
     La richiesta viene rifiutata con HTTP 400, ma lo scenario attende HTTP 409 per conflitto di risorsa.
     I campi operativi non devono essere modificabili dopo la pubblicazione.
-  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11748
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11748
   link_suite_bug: ''
 - id_test: '[PURPOSE_METADATA_OPERATIONAL_FIELDS_2B] - In stato pubblicato non è possibile aggiornare i metadati
     con i campi operativi per una finalità inversa [Given=BFF,When=BFF,Then=BFF]'
