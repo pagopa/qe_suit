@@ -4,20 +4,10 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.Menu;
-import it.pagopa.infrastructure.suit.component.PageSize;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.infrastructure.suit.component.TableRow;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -77,22 +67,13 @@ public interface AgreementProducerPage extends Page {
 
     @Override
     default void assertLoaded() {
-        List<String> breadcrumbItems = PollingUtils.pollUntil(
-                () -> breadcrumbs().items().stream().map(Readable::read).toList(),
-                items -> items.equals(List.of("Erogazione", "Richieste ricevute")),
-                Duration.ofSeconds(15),
-                Duration.ofMillis(500),
-                "Breadcrumbs not loaded for AgreementProducerPage"
+        PollingUtils.pollUntil(
+                ()->breadcrumbs().getPath().equals("Erogazione/Richieste ricevute")
+                        && pageTitle().read().equals("Richieste di fruizione ricevute")
+                        && agreementsTable().exists(),
+                isLoaded -> isLoaded,
+                "ConsumerAgreementDetailsPage not loaded"
         );
-        Assertions.assertThat(breadcrumbItems)
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "Richieste ricevute");
-
-        pageTitle().readAndAssert("Richieste di fruizione ricevute");
-
-        Assertions.assertThat(agreementsTable().get())
-                .as("Agreements table should be present")
-                .isPresent();
     }
 
     @XPath(".//tr[contains(@class, 'MuiTableRow-root')]")
