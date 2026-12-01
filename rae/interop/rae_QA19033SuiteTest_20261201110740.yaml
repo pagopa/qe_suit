@@ -49,7 +49,7 @@ ko:
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 6 more
   procedure: 'La casistica era già nota a seguito del quality check effettuato per la release 2.25 RC1.'
-  result: 'Originariamente segnalato come bug durante la release 2.25 RC1, ma a seguito dell’allineamento con il team di DEV (vedi commenti nel ticket link_prod_bug) si è constatato che il comportamento è accettato così com’è. Prevediamo di adeguare il test di conseguenza quanto prima (ticket link_suite_bug); questo KO non è dunque da considerarsi un bug di prodotto.'
+  result: 'Il sistema accetta la specifica del query param "states" senza una sua valorizzazione (vedi ticket link_prod_bug). Originariamente segnalato come bug durante la release 2.25 RC1, ma a seguito dell’allineamento con il team di DEV (vedi commenti nel ticket link_prod_bug) si è constatato che il comportamento è accettato così com’è. Prevediamo di adeguare il test di conseguenza quanto prima (ticket link_suite_bug); questo KO non è dunque da considerarsi un bug di prodotto.'
   link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11728'
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19898'
 - id_test: BffEServiceContractTest::getCompactCatalogEServices::[queryParams] REMOVED @ /agreementStates/0
@@ -89,7 +89,7 @@ ko:
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 6 more
   procedure: 'La casistica era già nota a seguito del quality check effettuato per la release 2.25 RC1.'
-  result: 'Originariamente segnalato come bug durante la release 2.25 RC1, ma a seguito dell’allineamento con il team di DEV (vedi commenti nel ticket link_prod_bug) si è constatato che il comportamento è accettato così com’è. Prevediamo di adeguare il test di conseguenza quanto prima (ticket link_suite_bug); questo KO non è dunque da considerarsi un bug di prodotto.'
+  result: 'Il sistema accetta la specifica del query param "agreementStates" senza una sua valorizzazione (vedi ticket link_prod_bug).Originariamente segnalato come bug durante la release 2.25 RC1, ma a seguito dell’allineamento con il team di DEV (vedi commenti nel ticket link_prod_bug) si è constatato che il comportamento è accettato così com’è. Prevediamo di adeguare il test di conseguenza quanto prima (ticket link_suite_bug); questo KO non è dunque da considerarsi un bug di prodotto.'
   link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11728'
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19898'
 - id_test: BffEServiceContractTest::getCompactCatalogEServices::[queryParams] REPLACED_WITH_URL_INJECTION @ /q
@@ -129,6 +129,6 @@ ko:
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 6 more
   procedure: 'La casistica era già nota a seguito del quality check effettuato per la release 2.25 RC1.'
-  result: 'Originariamente segnalato come bug durante la release 2.25 RC1, ma a seguito dell’allineamento con il team di DEV (vedi commenti nel ticket link_prod_bug) si è constatato che il comportamento è accettato così com’è. Prevediamo di adeguare il test di conseguenza quanto prima (ticket link_suite_bug); questo KO non è dunque da considerarsi un bug di prodotto.'
+  result: 'Il sistema accetta che venga specificato un URL come query param. Originariamente segnalato come bug durante la release 2.25 RC1, ma a seguito dell’allineamento con il team di DEV (vedi commenti nel ticket link_prod_bug) si è constatato che il comportamento è accettato così com’è. Prevediamo di adeguare il test di conseguenza quanto prima (ticket link_suite_bug); questo KO non è dunque da considerarsi un bug di prodotto.'
   link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11728'
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19898'
