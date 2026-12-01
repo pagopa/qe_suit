@@ -197,8 +197,8 @@
       "error": "descriptorNotInExpectedState",
       "bffEndpoint": "POST /agreements/:agreementId/unsuspend",
       "copy": {
-        "it": "Non puoi riattivare questa richiesta di fruizione perché la versione dell’e-service è in fase di archiviazione o è archiviata. Aggiorna la pagina per vedere il suo stato attuale.",
-        "en": "You cannot reactivate this service request because its e-service version is being archived or has been archived. Refresh the page to see its current status."
+        "it": "Non puoi riattivare questa richiesta di fruizione perché la versione dell’e-service è archiviata. Aggiorna la pagina per vedere il suo stato attuale.",
+        "en": "You cannot reactivate this service request because its e-service version is being archived. Refresh the page to see its current status."
       }
     },
     {
@@ -1987,8 +1987,8 @@
       "error": "associationEServicesForPurposeTemplateFailed",
       "bffEndpoint": "POST /purposeTemplates/:purposeTemplateId/linkResource",
       "copy": {
-        "it": "Non puoi aggiungere questo e-service tra quelli suggeriti perché è stato creato da un template e-service.",
-        "en": "You can't add this e-service to the suggested e-services because it was created from an e-service template."
+        "it": "Non puoi selezionare questo e-service tra quelli suggeriti. Scegli un e-service che eroga dati, con una versione pubblicata e le stesse impostazioni sui dati personali del template finalità. Se l’e-service deriva da un template e-service, seleziona il template di origine, se disponibile.",
+        "en": "You can’t select this e-service to the suggested ones. Choose an e-service that delivers data, with a published version and the same personal data settings as the purpose template. If the e-service was created from an e-service template, select the source template, if available."
       }
     },
     {
