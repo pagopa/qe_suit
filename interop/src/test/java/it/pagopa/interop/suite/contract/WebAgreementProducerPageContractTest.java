@@ -99,19 +99,19 @@ public class WebAgreementProducerPageContractTest {
                                     .as("Page description")
                                     .isEqualTo("Consulta e gestisci le richieste che gli enti ti hanno inoltrato per fruire dei tuoi e-service. Le richieste che ricevi sono raccolte in questa area.");
 
-                            softly.assertThat(page.eServiceFilterLabel().read())
+                            softly.assertThat(page.eServiceFilterInput().getLabelText())
                                     .as("E-service filter label")
                                     .isEqualTo("Cerca per e-service");
                             softly.assertThat(page.eServiceFilterInput().read())
                                     .as("E-service filter initial value")
                                     .isEmpty();
-                            softly.assertThat(page.consumerFilterLabel().read())
+                            softly.assertThat(page.consumerFilterInput().getLabelText())
                                     .as("Consumer filter label")
                                     .isEqualTo("Cerca per fruitore");
                             softly.assertThat(page.consumerFilterInput().read())
                                     .as("Consumer filter initial value")
                                     .isEmpty();
-                            softly.assertThat(page.statusFilterLabel().read())
+                            softly.assertThat(page.statusFilterInput().getLabelText())
                                     .as("Status filter label")
                                     .isEqualTo("Stato della richiesta");
                             softly.assertThat(page.statusFilterInput().read())

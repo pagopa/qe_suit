@@ -35,20 +35,11 @@ public interface AgreementProducerPage extends Page {
     @XPath(".//h1/following::p[1]")
     Label pageDescription();
 
-    @XPath(".//label[normalize-space()='Cerca per e-service']")
-    Label eServiceFilterLabel();
-
     @XPath(".//label[normalize-space()='Cerca per e-service']/following::input[@role='combobox'][1]")
     TextField eServiceFilterInput();
 
-    @XPath(".//label[normalize-space()='Cerca per fruitore']")
-    Label consumerFilterLabel();
-
     @XPath(".//label[normalize-space()='Cerca per fruitore']/following::input[@role='combobox'][1]")
     TextField consumerFilterInput();
-
-    @XPath(".//label[normalize-space()='Stato della richiesta']")
-    Label statusFilterLabel();
 
     @XPath(".//label[normalize-space()='Stato della richiesta']/following::input[@role='combobox'][1]")
     TextField statusFilterInput();
