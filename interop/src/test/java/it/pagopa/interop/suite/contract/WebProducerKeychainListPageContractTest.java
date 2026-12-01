@@ -158,7 +158,7 @@ public class WebProducerKeychainListPageContractTest {
                                     .as("Create new button label")
                                     .isEqualTo(EXPECTED_CREATE_BUTTON);
 
-                            softly.assertThat(page.nameFilterLabel().read())
+                            softly.assertThat(page.nameFilterInput().getLabelText())
                                     .as("Name filter label")
                                     .isEqualTo(EXPECTED_NAME_FILTER_LABEL);
                             softly.assertThat(page.nameFilterInput().read())

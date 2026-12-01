@@ -31,16 +31,13 @@ public interface ProducerKeychainListPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
     @XPath(".//h1/following-sibling::p[1]")
     Label pageDescription();
 
     @XPath(".//button[normalize-space()='Crea nuovo']")
     Button createNewButton();
-
-    @XPath(".//label[normalize-space()='Cerca per nome']")
-    Label nameFilterLabel();
 
     @XPath(".//input[@name='q']")
     TextField nameFilterInput();
