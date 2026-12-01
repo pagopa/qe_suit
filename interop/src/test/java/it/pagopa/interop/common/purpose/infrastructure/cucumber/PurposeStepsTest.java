@@ -574,7 +574,7 @@ class PurposeStepsTest {
         var arguments = new io.cucumber.cucumberexpressions.ExpressionFactory(registry)
                 .createExpression(annotation.value()).match(
                         "il fruitore tenta di modificare la finalità inserendo \"Motivazione https://example.org\""
-                                + " in una risposta a testo libero dell'analisi del rischio e lasciando validi gli altri dati");
+                                + " in una risposta a testo libero dell'analisi del rischio");
 
         org.assertj.core.api.Assertions.assertThat(arguments).isNotNull().hasSize(2);
         org.assertj.core.api.Assertions.assertThat(arguments.get(0).getValue()).isSameAs(purpose);
