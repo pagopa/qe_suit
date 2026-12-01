@@ -75,8 +75,8 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | alias | erogatore        | nome                | tecnologia |
       | T-1   | Comune di Milano | Template di origine | REST       |
     And le seguenti istanze di template e-service pubblicate:
-      | alias | template | suffisso  |
-      | ES-1  | T-1      | Duplicato |
+      | alias | template | suffisso (letterale) |
+      | ES-1  | T-1      | Duplicato            |
     When l'erogatore tenta di istanziare il template con la parola identificativa già usata in precedenza
     Then il messaggio di errore corrisponde al caso "CATALOG_E_SERVICE_NAME_DUPLICATE_FOR_PRODUCER__POST_TEMPLATES_TEMPLATE_ID_ESERVICES" con i valori:
       | identifyingWord | Duplicato |
