@@ -23,12 +23,15 @@ import static io.restassured.config.RestAssuredConfig.config;
  * {@code delivery.api.base-url}.
  * <p>
  * L'api-key e' aggiunta da un filtro eseguito dopo {@link HttpLoggingFilter}, che scrive la richiesta
- * prima di passarla al filtro successivo: richieste e risposte restano nei log, la chiave no.
+ * prima di passarla al filtro successivo: richieste e risposte restano nei log, la chiave no. Il body
+ * delle risposte riuscite di {@code consumeEventStream} non si scrive: gli eventi della PA possono
+ * contenere dati delle notifiche, come gli indirizzi.
  */
 @Component
 public class StreamLegacyRequestSpecFactory {
 
     private static final String API_KEY_HEADER = "x-api-key";
+    private static final String EVENTS_PATH = "/events";
 
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
@@ -63,7 +66,7 @@ public class StreamLegacyRequestSpecFactory {
                 .setConfig(config().objectMapperConfig(
                         objectMapperConfig().defaultObjectMapper(JacksonObjectMapper.jackson())
                 ))
-                .addFilter(new HttpLoggingFilter())
+                .addFilter(new HttpLoggingFilter(request -> request.getURI().contains(EVENTS_PATH)))
                 .addFilter(apiKeyHeader(apiKey));
     }
 

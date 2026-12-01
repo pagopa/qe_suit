@@ -17,6 +17,8 @@ import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamRequest
 import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamRequestV29;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,8 +31,10 @@ import java.util.UUID;
  * {@code groups} esiste da v2.3, {@code waitForAccepted} da v2.7; {@code replacedStreamId} resta assente,
  * perche' valorizzarlo disabiliterebbe un altro stream. L'update aggiunge {@code SEND_COURTESY_MESSAGE}.
  * <p>
- * Il titolo inizia con {@link #testStreamPrefix}: prefisso comune, identificativo dell'esecuzione e
- * versione, cosi' che ogni classe di test rimuova solo gli stream creati da lei in questa esecuzione.
+ * Il titolo inizia con {@link #testStreamPrefix}: prefisso comune, versione, istante di avvio e
+ * identificativo dell'esecuzione ({@code QE-LEGACY-V29-<epochMillis>-<runId>-<uuid>}), cosi' che ogni
+ * classe di test rimuova gli stream creati da lei in questa esecuzione e, all'avvio, i residui di
+ * esecuzioni interrotte ({@link #isLeftover}).
  */
 @Component
 public class StreamLegacyRequestFactory {
@@ -42,12 +46,36 @@ public class StreamLegacyRequestFactory {
      */
     public static final String LAST_EVENT_ID = "0".repeat(38);
 
+    /**
+     * Eta' minima di uno stream di test perche' la pulizia all'avvio lo consideri un residuo: uno stream
+     * piu' recente puo' appartenere a un'esecuzione in corso sulla stessa PA.
+     */
+    static final Duration LEFTOVER_MIN_AGE = Duration.ofHours(2);
+
+    private static final long RUN_START = Instant.now().toEpochMilli();
     private static final String RUN_ID = UUID.randomUUID().toString().substring(0, 8);
     private static final String DEFAULT_FILTER = "DEFAULT";
     private static final String COURTESY_FILTER = "SEND_COURTESY_MESSAGE";
 
     public String testStreamPrefix(String version) {
-        return TEST_STREAM_PREFIX + RUN_ID + "-" + version + "-";
+        return TEST_STREAM_PREFIX + version + "-" + RUN_START + "-" + RUN_ID + "-";
+    }
+
+    /**
+     * Stream di test della versione lasciato da un'esecuzione precedente: titolo di test con l'istante di
+     * avvio dell'esecuzione anteriore di almeno {@link #LEFTOVER_MIN_AGE}.
+     */
+    public boolean isLeftover(String title, String version, Instant now) {
+        String versionPrefix = TEST_STREAM_PREFIX + version + "-";
+        if (title == null || !title.startsWith(versionPrefix)) {
+            return false;
+        }
+        String runStart = title.substring(versionPrefix.length()).split("-", 2)[0];
+        try {
+            return Instant.ofEpochMilli(Long.parseLong(runStart)).isBefore(now.minus(LEFTOVER_MIN_AGE));
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     private String testStreamTitle(String version) {

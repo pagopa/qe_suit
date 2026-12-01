@@ -11,13 +11,12 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.ApiClient;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamCreationRequestV26;
-import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamListElement;
 import it.pagopa.send.generated.openapi.clients.streamlegacy.model.StreamRequestV26;
 import it.pagopa.send.stream.infrastructure.StreamLegacyRequestFactory;
 import it.pagopa.send.stream.infrastructure.config.StreamLegacyApiContractConfig;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.parallel.ResourceLock;
@@ -25,13 +24,15 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
+
+import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStreams.baseline;
+import static it.pagopa.send.suite.contract.stream.legacy.StreamLegacyTestStreams.withBaseline;
 
 /**
  * Contract test (fuzzing) delle API B2B pn-stream v2.6 ({@code pn-stream-api-external-older-version.yaml}):
@@ -52,8 +53,9 @@ import java.util.stream.Stream;
  *   <li>{@code null} esplicito rifiutato (400) su tutto il payload: lo spec non ha campi {@code nullable};</li>
  *   <li>campo opzionale assente accettato (200);</li>
  *   <li>{@code title} vuoto, di soli spazi, con SQL o URL accettato (200): lo spec ammette {@code ^.*$};</li>
- *   <li>{@code lastEventId}: assente 200, {@code null} 400, vuoto 200 (scostamento dallo spec, che impone
- *       38 cifre), 5000 caratteri 403 (WAF);</li>
+ *   <li>{@code lastEventId}: assente 200, {@code null} 400, vuoto 400 come impone lo spec (38 cifre), 5000 caratteri 403
+ *       (WAF). Il cursore vuoto e' accettato in esecuzione (200): il caso resta rosso finche' il servizio
+ *       non lo rifiuta;</li>
  * </ul>
  * Precondizione minima: con uno {@code streamId} inesistente le operazioni rispondono 404, quindi ogni
  * caso crea il proprio stream con una chiamata diretta. La PA ammette pochi stream attivi: prima di ogni
@@ -74,7 +76,7 @@ public class StreamV26ContractTest {
 
     private static final String VERSION = "V26";
     private static final UserAlias OWNER = UserAlias.COMUNE_1;
-    private static final int NOT_FOUND = 404;
+    private static final int REMOVED = 204;
     private static final Consumer<Response> OK = response -> response.then().statusCode(200);
     private static final Consumer<Response> VALIDATION_ERROR = response -> response.then().statusCode(400);
     private static final Consumer<Response> WAF_BLOCKED = response -> response.then().statusCode(403);
@@ -90,7 +92,7 @@ public class StreamV26ContractTest {
     private final StreamLegacyRequestFactory requestFactory;
     private final CurrentUserSession currentUserSession;
     private final UserProvider userProvider;
-    private final Set<UUID> createdStreams = ConcurrentHashMap.newKeySet();
+    private final StreamLegacyTestStreams testStreams;
 
     public StreamV26ContractTest(
             @Qualifier("streamLegacyApiClient") ApiClient apiClient,
@@ -104,96 +106,132 @@ public class StreamV26ContractTest {
         this.requestFactory = requestFactory;
         this.currentUserSession = currentUserSession;
         this.userProvider = userProvider;
+        this.testStreams = new StreamLegacyTestStreams(
+                () -> apiClient.streams().listEventStreamsV26()
+                        .executeAs(response -> response.then().statusCode(200).extract().response()),
+                streamId -> apiClient.streams().removeEventStreamV26().streamIdPath(streamId)
+                        .execute(response -> response),
+                false
+        );
     }
 
     @TestFactory
     Stream<DynamicTest> createEventStreamV26() {
-        return validator.as(OWNER)
-                .apiCall(() -> apiClient.streams().createEventStreamV26())
-                .payload(this::creationRequest)
-                .scenario(FuzzScenario.REPLACED_WITH_NULL, created(VALIDATION_ERROR))
-                .targets(FuzzScenario.REMOVED, created(OK), List.of(
+        return withBaseline("createEventStreamV26", () -> {
+                    asOwner();
+                    testStreams.created(OK).accept(apiClient.streams().createEventStreamV26()
+                            .body(creationRequest()).execute(response -> response));
+                },
+                validator.as(OWNER)
+                        .apiCall(() -> apiClient.streams().createEventStreamV26())
+                        .payload(this::creationRequest)
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, testStreams.created(VALIDATION_ERROR))
+                        .targets(FuzzScenario.REMOVED, testStreams.created(OK), List.of(
                                 StreamCreationRequestV26::getFilterValues))
-                .targets(TITLE_ACCEPTED, created(OK), List.of(StreamCreationRequestV26::getTitle))
-                .tests();
+                        .targets(TITLE_ACCEPTED, testStreams.created(OK), List.of(StreamCreationRequestV26::getTitle))
+                        .tests());
     }
 
     /**
-     * Operazione senza parametri: il fuzzer non ha nulla da mutare, si verifica la risposta documentata.
+     * Operazione senza parametri: il fuzzer non ha nulla da mutare, resta il caso positivo.
      */
-    @Test
-    void listEventStreamsV26() {
-        asOwner();
-        apiClient.streams().listEventStreamsV26().execute(response -> response).then().statusCode(200);
+    @TestFactory
+    Stream<DynamicTest> listEventStreamsV26() {
+        return Stream.of(baseline("listEventStreamsV26", () -> {
+            asOwner();
+            apiClient.streams().listEventStreamsV26().execute(response -> response).then().statusCode(200);
+        }));
     }
 
     @TestFactory
     Stream<DynamicTest> retrieveEventStreamV26() {
-        return validator.as(OWNER)
-                .apiCall(() -> apiClient.streams().retrieveEventStreamV26())
-                .pathParams(this::newStream)
-                .tests();
+        return withBaseline("retrieveEventStreamV26", () -> {
+                    UUID streamId = newStreamId();
+                    apiClient.streams().retrieveEventStreamV26().streamIdPath(streamId)
+                            .execute(response -> response).then().statusCode(200);
+                },
+                validator.as(OWNER)
+                        .apiCall(() -> apiClient.streams().retrieveEventStreamV26())
+                        .pathParams(this::newStream)
+                        .tests());
     }
 
     @TestFactory
     Stream<DynamicTest> updateEventStreamV26() {
-        return validator.as(OWNER)
-                .apiCall(() -> apiClient.streams().updateEventStreamV26())
-                .payload(requestFactory::updateRequestV26)
-                .scenario(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR)
-                .targets(TITLE_ACCEPTED, OK, List.of(StreamRequestV26::getTitle))
-                .pathParams(this::newStream)
-                .tests();
+        return withBaseline("updateEventStreamV26", () -> {
+                    UUID streamId = newStreamId();
+                    apiClient.streams().updateEventStreamV26().streamIdPath(streamId)
+                            .body(requestFactory.updateRequestV26()).execute(response -> response).then().statusCode(200);
+                },
+                validator.as(OWNER)
+                        .apiCall(() -> apiClient.streams().updateEventStreamV26())
+                        .payload(requestFactory::updateRequestV26)
+                        .scenario(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR)
+                        .targets(TITLE_ACCEPTED, OK, List.of(StreamRequestV26::getTitle))
+                        .pathParams(this::newStream)
+                        .tests());
     }
 
     @TestFactory
     Stream<DynamicTest> disableEventStreamV26() {
-        return validator.as(OWNER)
-                .apiCall(() -> apiClient.streams().disableEventStreamV26())
-                .pathParams(this::newStream)
-                .tests();
+        return withBaseline("disableEventStreamV26", () -> {
+                    UUID streamId = newStreamId();
+                    apiClient.streams().disableEventStreamV26().streamIdPath(streamId)
+                            .execute(response -> response).then().statusCode(200);
+                },
+                validator.as(OWNER)
+                        .apiCall(() -> apiClient.streams().disableEventStreamV26())
+                        .pathParams(this::newStream)
+                        .tests());
     }
 
     @TestFactory
     Stream<DynamicTest> removeEventStreamV26() {
-        return validator.as(OWNER)
-                .apiCall(() -> apiClient.streams().removeEventStreamV26())
-                .pathParams(this::newStream)
-                .tests();
+        return withBaseline("removeEventStreamV26", () -> {
+                    UUID streamId = newStreamId();
+                    apiClient.streams().removeEventStreamV26().streamIdPath(streamId)
+                            .execute(response -> response).then().statusCode(REMOVED);
+                },
+                validator.as(OWNER)
+                        .apiCall(() -> apiClient.streams().removeEventStreamV26())
+                        .pathParams(this::newStream)
+                        .tests());
     }
 
     @TestFactory
     Stream<DynamicTest> consumeEventStreamV26() {
         List<TargetExpression<Map<String, Object>>> lastEventId = List.of(query -> query.get("lastEventId"));
-        return validator.as(OWNER)
-                .apiCall(() -> apiClient.events().consumeEventStreamV26())
-                .pathParams(this::newStream)
-                .queryParams(() -> Map.<String, Object>of("lastEventId", StreamLegacyRequestFactory.LAST_EVENT_ID))
-                .scenario(List.of(FuzzScenario.REPLACED_WITH_NULL, FuzzScenario.REMOVED), OK)
-                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, lastEventId)
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OK, lastEventId)
-                .targets(FuzzScenario.REPLACED_WITH_LONG_STRING, WAF_BLOCKED, lastEventId)
-                .tests();
+        return withBaseline("consumeEventStreamV26", () -> {
+                    UUID streamId = newStreamId();
+                    apiClient.events().consumeEventStreamV26().streamIdPath(streamId)
+                            .lastEventIdQuery(StreamLegacyRequestFactory.LAST_EVENT_ID)
+                            .execute(response -> response).then().statusCode(200);
+                },
+                validator.as(OWNER)
+                        .apiCall(() -> apiClient.events().consumeEventStreamV26())
+                        .pathParams(this::newStream)
+                        .queryParams(() -> Map.<String, Object>of("lastEventId", StreamLegacyRequestFactory.LAST_EVENT_ID))
+                        .scenario(List.of(FuzzScenario.REPLACED_WITH_NULL, FuzzScenario.REMOVED), OK)
+                        .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, lastEventId)
+                        .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, VALIDATION_ERROR, lastEventId)
+                        .targets(FuzzScenario.REPLACED_WITH_LONG_STRING, WAF_BLOCKED, lastEventId)
+                        .tests());
+    }
+
+    @BeforeAll
+    void removeLeftoverStreams() {
+        asOwner();
+        testStreams.removeLeftovers(title -> requestFactory.isLeftover(title, VERSION, Instant.now()));
     }
 
     /**
-     * Rimuove gli stream della classe, compresi quelli di una create accettata per errore: hanno il titolo
-     * di test di questa esecuzione anche se la loro aspettativa non li ha registrati.
+     * Rimuove gli stream della classe, compresi quelli di una create accettata senza che la sua aspettativa
+     * li registrasse: hanno il titolo di test di questa esecuzione.
      */
     @AfterAll
     void removeTestStreams() {
         asOwner();
-        String prefix = requestFactory.testStreamPrefix(VERSION);
-        for (StreamListElement stream : apiClient.streams().listEventStreamsV26()
-                .executeAs(response -> response.then().statusCode(200).extract().response())) {
-            if (stream.getTitle().startsWith(prefix)) {
-                createdStreams.add(stream.getStreamId());
-            }
-        }
-        removeCreatedStreams();
-        if (!createdStreams.isEmpty()) {
-            throw new IllegalStateException("Stream di test non rimossi: " + createdStreams);
-        }
+        testStreams.removeAll(requestFactory.testStreamPrefix(VERSION));
     }
 
     /**
@@ -201,45 +239,28 @@ public class StreamV26ContractTest {
      * casi precedenti.
      */
     private Map<String, Object> newStream() {
-        removeCreatedStreams();
+        return Map.of("streamId", newStreamId());
+    }
+
+    private UUID newStreamId() {
+        asOwner();
+        testStreams.removeTracked();
         UUID streamId = apiClient.streams().createEventStreamV26()
                 .body(requestFactory.creationRequestV26())
                 .executeAs(response -> response.then().statusCode(200).extract().response())
                 .getStreamId();
-        createdStreams.add(streamId);
-        return Map.of("streamId", streamId);
+        testStreams.track(streamId);
+        return streamId;
     }
 
+    /**
+     * Prima di ogni create si rimuovono anche gli stream dell'esecuzione non registrati: una mutazione
+     * che il framework considera valida usa l'aspettativa di successo di default, che non li registra.
+     */
     private StreamCreationRequestV26 creationRequest() {
-        removeCreatedStreams();
-        return requestFactory.creationRequestV26();
-    }
-
-    /**
-     * Una create riuscita registra lo stream per la rimozione prima della verifica dello status, anche
-     * quando era attesa un'altra risposta.
-     */
-    private Consumer<Response> created(Consumer<Response> expectation) {
-        return response -> {
-            if (response.statusCode() == 200) {
-                createdStreams.add(UUID.fromString(response.jsonPath().getString("streamId")));
-            }
-            expectation.accept(response);
-        };
-    }
-
-    /**
-     * Uno stream gia' assente ({@link #NOT_FOUND}) conta come rimosso; gli altri restano registrati.
-     */
-    private void removeCreatedStreams() {
         asOwner();
-        for (UUID streamId : List.copyOf(createdStreams)) {
-            int status = apiClient.streams().removeEventStreamV26().streamIdPath(streamId)
-                    .execute(response -> response).statusCode();
-            if (status == 204 || status == NOT_FOUND) {
-                createdStreams.remove(streamId);
-            }
-        }
+        testStreams.removeRunStreams(requestFactory.testStreamPrefix(VERSION));
+        return requestFactory.creationRequestV26();
     }
 
     private void asOwner() {
