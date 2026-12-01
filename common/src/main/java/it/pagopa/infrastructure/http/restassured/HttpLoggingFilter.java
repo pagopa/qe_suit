@@ -73,6 +73,9 @@ public class HttpLoggingFilter implements Filter {
     }
 
     static String responseBody(int statusCode, String body, boolean omitSuccessBody) {
+        if (body == null) {
+            return "";
+        }
         boolean success = statusCode >= 200 && statusCode < 300;
         return omitSuccessBody && success ? "<omesso: " + body.length() + " caratteri>" : body;
     }

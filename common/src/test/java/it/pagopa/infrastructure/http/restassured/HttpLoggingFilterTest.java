@@ -38,4 +38,9 @@ class HttpLoggingFilterTest {
         assertEquals("{\"code\":\"X\"}", HttpLoggingFilter.responseBody(400, "{\"code\":\"X\"}", true));
         assertEquals("[{}]", HttpLoggingFilter.responseBody(200, "[{}]", false));
     }
+
+    @Test
+    void responseBody_handlesNullBody() {
+        assertEquals("", HttpLoggingFilter.responseBody(200, null, true));
+    }
 }

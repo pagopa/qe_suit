@@ -64,10 +64,20 @@ public final class StreamLegacyTestStreams {
         return (request, response, context) -> {
             Response created = context.next(request, response);
             if (created.statusCode() == CREATED) {
-                tracked.add(UUID.fromString(created.jsonPath().getString("streamId")));
+                tracked.add(createdStreamId(created));
             }
             return created;
         };
+    }
+
+    private static UUID createdStreamId(Response created) {
+        String body = created.asString();
+        try {
+            return UUID.fromString(created.jsonPath().getString("streamId"));
+        } catch (RuntimeException e) {
+            throw new IllegalStateException("Create riuscita (200) senza uno streamId valido, stream non tracciato: "
+                    + body, e);
+        }
     }
 
     public void track(UUID streamId) {
