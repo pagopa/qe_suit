@@ -39,6 +39,7 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
     When l'utente tenta di rifiutare la delega in erogazione
     Then il messaggio di errore corrisponde al caso "DELEGATION_INCORRECT_STATE__POST_PRODUCERS_DELEGATIONS_DELEGATION_ID_REJECT"
 
+  # NON REPLICABILE A FRONTEND
   # Endpoint: POST /producers/delegations
   Scenario: [ERROR_004] - Impossibilità di proporre una delega in erogazione a un ente non pubblico
   Dato un e-service pubblicato dall'erogatore
@@ -87,6 +88,7 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
     When l'utente tenta di revocare la delega in erogazione
     Then il messaggio di errore corrisponde al caso "DELEGATION_INCORRECT_STATE__DELETE_PRODUCERS_DELEGATIONS_DELEGATION_ID"
 
+  # NON REPLICABILE A FRONTEND
   # Endpoint: POST /consumers/delegations
   Scenario: [ERROR_007] - Impossibilità di proporre una delega in fruizione a un ente non pubblico
   Dato un e-service pubblicato dall'erogatore
