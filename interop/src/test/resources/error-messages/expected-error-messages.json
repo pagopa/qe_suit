@@ -1338,7 +1338,7 @@
       "bffEndpoint": "POST /consumers/delegations",
       "copy": {
         "it": "Non puoi scegliere questo ente per la delega alla fruizione perché non è più disponibile a riceverla. Scegli un altro ente.",
-        "en": "You can’t select this party for the consumption delegation because it is no longer available to receive it. Select another party."
+        "en": "You can't select this party for the consumption delegation because it is no longer available to receive it. Select another party."
       }
     },
     {
@@ -1378,7 +1378,7 @@
       "bffEndpoint": "POST /producers/delegations",
       "copy": {
         "it": "Non puoi scegliere questo ente per la delega all’erogazione perché non è più disponibile a riceverla. Scegli un altro ente.",
-        "en": "You can’t select this party for the production delegation because it is no longer available to receive it. Select another party."
+        "en": "You can't select this party for the production delegation because it is no longer available to receive it. Select another party."
       }
     },
     {
@@ -2008,7 +2008,7 @@
       "bffEndpoint": "POST /purposes/:purposeId",
       "copy": {
         "it": "Non puoi inserire un link in una risposta dell’analisi del rischio. Rimuovi il link e riprova.",
-        "en": "You can’t include a link in a risk analysis answer. Remove the link and try again."
+        "en": "You can't include a link in a risk analysis answer. Remove the link and try again."
       }
     },
     {
