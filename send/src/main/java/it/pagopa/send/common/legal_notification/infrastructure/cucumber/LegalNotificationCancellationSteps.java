@@ -35,8 +35,11 @@ public class LegalNotificationCancellationSteps {
                 .isTrue();
     }
 
-    /** L'esito del tentativo si verifica nel Then: un annullamento non consentito è un esito atteso, non un errore. */
-    @When("la PA {user} tenta di annullare nuovamente {legalNotification}")
+    /**
+     * Annullamento di una notifica che non lo consente (già annullata, perfezionata): l'esito si verifica nel Then, un
+     * annullamento respinto è un esito atteso e non un errore.
+     */
+    @When("la PA {user} tenta di annullare (nuovamente ){legalNotification}")
     public void attemptCancellationAgain(User sender, LegalNotificationDomain notification) {
         currentUserSession.setUser(sender);
         cancellationAccepted = legalNotificationUseCase.deleteNotification(notification.getIun());
@@ -45,7 +48,7 @@ public class LegalNotificationCancellationSteps {
     @Then("l'annullamento viene respinto")
     public void assertCancellationRefused() {
         Assertions.assertThat(cancellationAccepted)
-                .as("Annullamento accettato per una notifica già annullata")
+                .as("Annullamento accettato per una notifica che non lo consente")
                 .isFalse();
     }
 

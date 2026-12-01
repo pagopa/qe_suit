@@ -34,10 +34,20 @@ Feature: Annullamento di una notifica inviata
     Then la notifica risulta annullata
     And la notifica non raggiunge lo stato "Perfezionata per decorrenza termini"
 
-  # Una notifica già perfezionata può ancora essere annullata: il rifiuto riguarda solo quella già annullata.
   @channel:Given=BFF,When=WEB,Then=WEB
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [TENTATIVO_DI_ANNULLAMENTO_NON_CONSENTITO] Una notifica già annullata non può essere annullata di nuovo
     Given la PA Comune_1 ha creato ed annullato una notifica di tipo semplice per il destinatario User_1
     When la PA Comune_1 tenta di annullare nuovamente la notifica
+    Then l'annullamento viene respinto
+
+  # Il ticket prevede il rifiuto anche per una notifica perfezionata, ma SEND la annulla (portale e BFF): lo scenario
+  # resta escluso dalla suite finché non è confermato il comportamento atteso.
+  @ignore
+  @channel:Given=BFF,When=WEB,Then=WEB
+  @channel:Given=BFF,When=BFF,Then=BFF
+  Scenario: [TENTATIVO_DI_ANNULLAMENTO_NON_CONSENTITO_2] Una notifica perfezionata non può essere annullata
+    Given una notifica monodestinatario creata dalla PA Comune_1 con destinatario di tipo PG con domicilio digitale
+    And la notifica raggiunge lo stato "Perfezionata per decorrenza termini"
+    When la PA Comune_1 tenta di annullare la notifica
     Then l'annullamento viene respinto
