@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati dei template e-service
   Come creatore di un template e-service
   Voglio modificare nome, descrizione e destinatari del template

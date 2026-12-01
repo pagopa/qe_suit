@@ -44,6 +44,7 @@ import static io.cucumber.junit.platform.engine.Constants.*;
                 value = """
                         (@debug-client-assertion-page-ui-flow
                          or @agreement
+                         or @metadata-update
                          or @purpose-management
                          or @purpose-template
                          or @eservice-archiving
