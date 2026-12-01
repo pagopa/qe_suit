@@ -7,7 +7,7 @@ import it.pagopa.send.common.legal_notification.application.LegalNotificationUse
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline;
-import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAccess;
+import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAvailability;
 import it.pagopa.send.common.user.domain.User;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -23,7 +23,7 @@ public class LegalNotificationCancellationSteps {
     private final LegalNotificationUseCase legalNotificationUseCase;
     private final CurrentUserSession currentUserSession;
 
-    private RecipientNotificationAccess recipientAccess;
+    private RecipientNotificationAvailability recipientAvailability;
 
     /** L'annullamento si considera concluso quando la notifica risulta annullata. */
     @When("la PA {user} annulla {legalNotification}")
@@ -48,22 +48,33 @@ public class LegalNotificationCancellationSteps {
                 .contains(NotificationStatus.CANCELLED);
     }
 
+    /**
+     * La notifica non arriva allo stato indicato: senza annullamento ci arriverebbe in pochi minuti, quindi la si osserva
+     * per un tempo che lo copre (lo stabilisce il canale).
+     */
+    @Then("{legalNotification} non raggiunge lo stato {notificationStatus}")
+    public void assertStatusNotReached(LegalNotificationDomain notification, NotificationStatus status) {
+        Assertions.assertThat(legalNotificationUseCase.reachesNotificationStatus(status))
+                .as("La notifica %s ha raggiunto lo stato %s dopo l'annullamento", notification.getIun(), status)
+                .isFalse();
+    }
+
     @When("l'utente {user} consulta il dettaglio {legalNotification}")
-    public void readRecipientAccess(User recipient, LegalNotificationDomain notification) {
+    public void checkRecipientAvailability(User recipient, LegalNotificationDomain notification) {
         currentUserSession.setUser(recipient);
-        recipientAccess = legalNotificationUseCase.readRecipientNotificationAccess(notification.getIun());
+        recipientAvailability = legalNotificationUseCase.checkRecipientNotificationAvailability(notification.getIun());
     }
 
     @Then("l'utente non può scaricare gli atti {legalNotification}")
     public void assertDocumentsNotDownloadable(LegalNotificationDomain notification) {
-        Assertions.assertThat(recipientAccess.documentsDownloadable())
+        Assertions.assertThat(recipientAvailability.documentsDownloadable())
                 .as("Atti della notifica %s scaricabili dal destinatario", notification.getIun())
                 .isFalse();
     }
 
     @Then("l'utente non può pagare {legalNotification}")
     public void assertNotPayable(LegalNotificationDomain notification) {
-        Assertions.assertThat(recipientAccess.payable())
+        Assertions.assertThat(recipientAvailability.payable())
                 .as("Notifica %s pagabile dal destinatario", notification.getIun())
                 .isFalse();
     }

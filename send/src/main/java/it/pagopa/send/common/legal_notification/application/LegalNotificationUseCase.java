@@ -6,7 +6,7 @@ import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline;
-import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAccess;
+import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAvailability;
 import it.pagopa.send.common.legal_notification.domain.RecipientSpec;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,7 +17,7 @@ import java.util.Map;
 /**
  * Casi d'uso per la creazione/gestione di una notifica legale: prepararla con i dati base,
  * aggiungerle destinatari (entrambi ripetibili/richiamabili da step Cucumber separati), inviarla e
- * attendere lo stato, eliminarla, leggerla, leggerne la cronologia, cercarla, ritrovarla tra quelle della PA scaricarne i documenti e le attestazioni, elencarne gli avvisi di avvenuta ricezione, leggere cosa può farne il destinatario. Puro pass-through verso un gateway per
+ * attendere lo stato, eliminarla, leggerla, leggerne la cronologia, cercarla, ritrovarla tra quelle della PA scaricarne i documenti e le attestazioni, elencarne gli avvisi di avvenuta ricezione, verificare cosa resta disponibile al destinatario. Puro pass-through verso un gateway per
  * ciascuna operazione: non ha logica né stato propri, sono le implementazioni dei gateway (una per
  * canale) a sapere come procedere.
  */
@@ -29,6 +29,7 @@ public class LegalNotificationUseCase {
     private final AddRecipientGateway addRecipientGateway;
     private final SendNotificationGateway sendNotificationGateway;
     private final WaitForNotificationStatusGateway waitForNotificationStatusGateway;
+    private final ObserveNotificationStatusGateway observeNotificationStatusGateway;
     private final DeleteNotificationGateway deleteNotificationGateway;
     private final ReadNotificationGateway readNotificationGateway;
     private final ReadNotificationTimelineGateway readNotificationTimelineGateway;
@@ -37,7 +38,7 @@ public class LegalNotificationUseCase {
     private final DownloadNotificationDocumentGateway downloadNotificationDocumentGateway;
     private final DownloadLegalFactsGateway downloadLegalFactsGateway;
     private final ReadReceiptNoticesGateway readReceiptNoticesGateway;
-    private final ReadRecipientNotificationAccessGateway readRecipientNotificationAccessGateway;
+    private final CheckRecipientNotificationAvailabilityGateway checkRecipientNotificationAvailabilityGateway;
 
     public void prepareNotification(LegalNotificationCreationCommand command) {
         prepareNotificationGateway.prepareNotification(command);
@@ -53,6 +54,10 @@ public class LegalNotificationUseCase {
 
     public void waitForNotificationStatus(NotificationStatus targetStatus) {
         waitForNotificationStatusGateway.waitForNotificationStatus(targetStatus);
+    }
+
+    public boolean reachesNotificationStatus(NotificationStatus targetStatus) {
+        return observeNotificationStatusGateway.reachesNotificationStatus(targetStatus);
     }
 
     public void deleteNotification(String iun) {
@@ -87,7 +92,7 @@ public class LegalNotificationUseCase {
         return readReceiptNoticesGateway.readReceiptNotices(iun);
     }
 
-    public RecipientNotificationAccess readRecipientNotificationAccess(String iun) {
-        return readRecipientNotificationAccessGateway.readRecipientNotificationAccess(iun);
+    public RecipientNotificationAvailability checkRecipientNotificationAvailability(String iun) {
+        return checkRecipientNotificationAvailabilityGateway.checkRecipientNotificationAvailability(iun);
     }
 }
