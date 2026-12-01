@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
  * {@link StreamLegacyRequestSpecFactory}.
  */
 @Configuration
-public class StreamLegacyClientConfig {
+public class StreamLegacyRestApiClientConfig {
 
     @Bean("streamLegacyApiClient")
     public ApiClient streamLegacyApiClient(StreamLegacyRequestSpecFactory requestSpecFactory) {
