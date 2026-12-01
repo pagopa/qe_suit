@@ -1,6 +1,11 @@
 package it.pagopa.send.deliverypa.infrastructure;
 
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.*;
+import it.pagopa.send.generated.openapi.clients.delivery.model.PaymentEventsRequestPagoPa;
+
+import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PaymentEventF24;
+import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PaymentEventPagoPa;
+import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PaymentEventsRequestF24;
+import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PreLoadRequest;
 import org.springframework.stereotype.Component;
 
 import java.time.OffsetDateTime;
@@ -44,7 +49,7 @@ public class DeliveryExternalPaRequestFactory {
                 .addEventsItem(
                         new PaymentEventF24()
                                 .iun("ABCD-EFGH-IJKL-202611-A-1")
-                                .paymentDate(OffsetDateTime.now())
+                                .paymentDate("todo")
                                 .recipientTaxId(RECIPIENT_TAX_ID)
                                 .recipientType("PF")
                                 .amount(100)

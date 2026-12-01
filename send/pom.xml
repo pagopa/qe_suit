@@ -517,7 +517,7 @@
                     </execution>
 
                     <!-- pn-delivery pa API -->
-      <!--              <execution>
+                    <execution>
                         <id>generate-pn-delivery-pa-client</id>
                         <goals>
                             <goal>generate</goal>
@@ -536,8 +536,8 @@
                             <generateModelTests>false</generateModelTests>
                             <skipValidateSpec>true</skipValidateSpec>
                             <configOptions>
-                                <apiPackage>it.pagopa.send.generated.openapi.clients.delivery.api</apiPackage>
-                                <modelPackage>it.pagopa.send.generated.openapi.clients.delivery.model</modelPackage>
+                                <apiPackage>it.pagopa.send.generated.openapi.clients.deliveryexternalpa.api</apiPackage>
+                                <modelPackage>it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model</modelPackage>
                                 <dateLibrary>java8</dateLibrary>
                                 <useJakartaEe>true</useJakartaEe>
                                 <annotationLibrary>none</annotationLibrary>
@@ -552,7 +552,7 @@
                                 </additionalModelTypeAnnotations>
                             </configOptions>
                         </configuration>
-                    </execution>-->
+                    </execution>
 
                     <!-- pn-delivery-informal API -->
                     <execution>
