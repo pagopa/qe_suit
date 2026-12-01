@@ -2,6 +2,7 @@ package it.pagopa.send.common.legal_notification.infrastructure.factory;
 
 import it.pagopa.send.common.legal_notification.domain.FeePolicy;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationCommand;
+import it.pagopa.send.common.legal_notification.domain.LegalNotificationType;
 import it.pagopa.send.common.legal_notification.domain.PhysicalCommunicationType;
 import it.pagopa.send.common.legal_notification.domain.RecipientCardinality;
 import it.pagopa.send.common.user.domain.User;
@@ -9,6 +10,7 @@ import it.pagopa.send.common.user.domain.UserType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -30,11 +32,39 @@ public class LegalNotificationCreationCommandFactory {
         return command;
     }
 
+    /** Un destinatario con gli override della tipologia legacy. */
+    public LegalNotificationCreationCommand forLegalNotificationType(User sender, LegalNotificationType type, User recipient) {
+        return forLegalNotificationType(sender, type, recipient, Map.of());
+    }
+
+    /** Un destinatario con gli override della tipologia legacy, poi quelli indicati dallo scenario. */
+    public LegalNotificationCreationCommand forLegalNotificationType(User sender, LegalNotificationType type, User recipient,
+                                                                     Map<String, String> recipientOverrides) {
+        Map<String, String> overrides = new HashMap<>(type.recipientOverrides());
+        overrides.putAll(recipientOverrides);
+        return forExplicitRecipients(sender, Map.of(recipient, overrides));
+    }
+
     /** Destinatari generati per tipo e cardinalità, con i valori di default di {@link RecipientSpecFactory}. */
     public LegalNotificationCreationCommand forGeneratedRecipients(User sender, UserType type, RecipientCardinality cardinality) {
+        return forGeneratedRecipients(sender, type, cardinality, Map.of());
+    }
+
+    /** Come {@link #forGeneratedRecipients(User, UserType, RecipientCardinality)}, con gli stessi dati per ogni destinatario. */
+    public LegalNotificationCreationCommand forGeneratedRecipients(User sender, UserType type, RecipientCardinality cardinality,
+                                                                   Map<String, String> recipientData) {
         LegalNotificationCreationCommand command = new LegalNotificationCreationCommand().sender(sender);
         defaultRecipientSelector.select(type, cardinality)
-                .forEach(recipient -> command.recipient(recipientSpecFactory.build(recipient, Map.of())));
+                .forEach(recipient -> command.recipient(recipientSpecFactory.build(recipient, recipientData)));
+        return command;
+    }
+
+    /** Un destinatario persona fisica e uno persona giuridica generati, con gli stessi dati per entrambi. */
+    public LegalNotificationCreationCommand forMixedRecipients(User sender, Map<String, String> recipientData) {
+        LegalNotificationCreationCommand command = forGeneratedRecipients(sender, UserType.PF, RecipientCardinality.SINGLE,
+                recipientData);
+        defaultRecipientSelector.select(UserType.PG, RecipientCardinality.SINGLE)
+                .forEach(recipient -> command.recipient(recipientSpecFactory.build(recipient, recipientData)));
         return command;
     }
 
