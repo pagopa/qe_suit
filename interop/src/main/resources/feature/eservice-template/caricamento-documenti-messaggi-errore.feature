@@ -12,14 +12,12 @@ Feature: Messaggi di errore durante il caricamento di file nei template e-servic
 
   @work-item:QA-18430
   # Endpoint: POST /eservices/templates/:eServiceTemplateId/versions/:eServiceTemplateVersionId/documents
-  Scenario: [ERROR_175] - Impossibilità di allegare un documento a una versione eliminata
-  Dato un template e-service con una versione in bozza poi eliminata
+  Scenario: [ERROR_175] - Impossibilità di allegare un documento alla seconda versione eliminata
+  Dato un template e-service con una prima versione pubblicata e una seconda versione in bozza poi eliminata
   Quando l'erogatore tenta di allegare un documento alla bozza eliminata
   Allora il sistema rifiuta il caricamento e segnala che la bozza non è più disponibile.
 
-    Given un template e-service preparato con la seguente configurazione:
-      | tecnologia | stato | interfaccia               |
-      | REST       | DRAFT | openapi3-riferimenti.json |
+    Given un template e-service con versione pubblicata e nuova bozza
     And la bozza di e-service template creata viene eliminata
     When l'erogatore allega un file di documentazione all'e-service template in bozza
     Then il messaggio di errore corrisponde al caso "BFF_ESERVICE_TEMPLATE_VERSION_NOT_FOUND"

@@ -41,6 +41,8 @@ public class BffEServiceTemplateVersionGateway implements EServiceTemplateVersio
     public void deleteDraftVersion(EServiceTemplateRef templateRef, EServiceTemplateVersionRef versionRef) {
         lifecycleClient.deleteDraftVersion(templateRef.id(), versionRef.versionId())
                 .withPolling(PollingStrategy.UNTIL_SUCCESS).get();
+        restClient.getEServiceTemplateVersion(templateRef.id(), versionRef.versionId())
+                .withPolling(PollingStrategy.UNTIL_ERROR).assertStatusCode(404);
     }
 
     @Override

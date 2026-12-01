@@ -2,6 +2,7 @@ package it.pagopa.interop.bff.eservice_template.infrastructure;
 
 import it.pagopa.application.context.LastApiResponseStore;
 import it.pagopa.infrastructure.context.InMemoryEntityStore;
+import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.response.RawResponse;
 import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorMapper;
@@ -24,17 +25,91 @@ import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTemplateRis
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTemplateVersionDetails;
 import it.pagopa.interop.generated.openapi.clients.bff.model.RiskAnalysisForm;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 class BffEServiceTemplateVersionGatewayTest {
+    @Test
+    void deletionWaitsUntilDraftIsNotFoundAndPreservesItsReferenceForSubsequentRequests() {
+        var store = new InMemoryEntityStore();
+        var chains = new TestChainFactory(mock(LastApiResponseStore.class), store);
+        var restClient = mock(BffEServiceTemplateRestClient.class);
+        var lifecycleClient = mock(BffEServiceTemplateLifecycleRestClient.class);
+        var gateway = new BffEServiceTemplateVersionGateway(
+                restClient, store, newMappingService(), lifecycleClient);
+        UUID templateId = UUID.randomUUID();
+        UUID versionId = UUID.randomUUID();
+        var published = EServiceTemplateVersion.builder().id(UUID.randomUUID()).version("1")
+                .state(EServiceTemplateVersionState.PUBLISHED).build();
+        var draft = EServiceTemplateVersion.builder().id(versionId).version("2")
+                .state(EServiceTemplateVersionState.DRAFT).build();
+        var template = EServiceTemplate.builder().id(templateId).version(published).version(draft).build();
+        store.upsert("TPL-DELETED-DRAFT", template);
+        ApiResponse deleted = mock(ApiResponse.class);
+        when(deleted.isSuccess()).thenReturn(true);
+        when(lifecycleClient.deleteDraftVersion(templateId, versionId))
+                .thenAnswer(invocation -> chains.build(() -> deleted, Void.class));
+        ApiResponse stillPresent = mock(ApiResponse.class);
+        when(stillPresent.isSuccess()).thenReturn(true);
+        ApiResponse notFound = mock(ApiResponse.class);
+        when(notFound.getStatusCode()).thenReturn(404);
+        var reads = new AtomicInteger();
+        when(restClient.getEServiceTemplateVersion(templateId, versionId))
+                .thenAnswer(invocation -> chains.build(
+                        () -> reads.getAndIncrement() == 0 ? stillPresent : notFound,
+                        EServiceTemplateVersionDetails.class));
+
+        gateway.deleteDraftVersion(template.getRef(), draft.getRef());
+
+        var order = inOrder(lifecycleClient, restClient);
+        order.verify(lifecycleClient).deleteDraftVersion(templateId, versionId);
+        order.verify(restClient).getEServiceTemplateVersion(templateId, versionId);
+        assertThat(reads.get()).isEqualTo(2);
+        verifyNoMoreInteractions(lifecycleClient, restClient);
+        verify(notFound, never()).as(EServiceTemplateVersionDetails.class);
+        var retained = store.getByAliasOrThrow("TPL-DELETED-DRAFT", EServiceTemplate.class);
+        assertThat(retained).isSameAs(template);
+        assertThat(retained.getLastDraftVersion().getRef()).isEqualTo(draft.getRef());
+        assertThat(retained.getLastPublishedVersion()).isEqualTo(published);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {401, 403, 409, 500})
+    void deletionDoesNotTreatOtherErrorsAsConfirmation(int status) {
+        var store = new InMemoryEntityStore();
+        var chains = new TestChainFactory(mock(LastApiResponseStore.class), store);
+        var restClient = mock(BffEServiceTemplateRestClient.class);
+        var lifecycleClient = mock(BffEServiceTemplateLifecycleRestClient.class);
+        var gateway = new BffEServiceTemplateVersionGateway(
+                restClient, store, newMappingService(), lifecycleClient);
+        UUID templateId = UUID.randomUUID();
+        UUID versionId = UUID.randomUUID();
+        ApiResponse deleted = mock(ApiResponse.class);
+        when(deleted.isSuccess()).thenReturn(true);
+        when(lifecycleClient.deleteDraftVersion(templateId, versionId))
+                .thenAnswer(invocation -> chains.build(() -> deleted, Void.class));
+        ApiResponse unexpected = mock(ApiResponse.class);
+        when(unexpected.getStatusCode()).thenReturn(status);
+        when(restClient.getEServiceTemplateVersion(templateId, versionId))
+                .thenAnswer(invocation -> chains.build(() -> unexpected, EServiceTemplateVersionDetails.class));
+
+        assertThatThrownBy(() -> gateway.deleteDraftVersion(
+                EServiceTemplateRef.of(templateId), EServiceTemplateVersionRef.of(versionId)))
+                .isInstanceOf(AssertionError.class)
+                .hasMessage("Expected status code 404 but was " + status);
+    }
+
     private static BffEServiceTemplateMappingService newMappingService() {
         var mapper = Mappers.getMapper(BffEServiceTemplateMapper.class);
         ReflectionTestUtils.setField(
