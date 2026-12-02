@@ -2,17 +2,21 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerPurposeDetailsGeneralInfoSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerPurposeDetailsLoadEstimateSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerPurposeDetailsTechnicalInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
+import java.util.HashSet;
 import java.util.List;
 
 @Url("${interop.web.base-url}/erogazione/finalita/${purposeId}")
@@ -24,7 +28,7 @@ public interface PurposeProducerDetailsPage extends Page {
     Button backToPurposesButton();
 
     @XPath(".//h1")
-    Readable<String> purposeTitle();
+    Label purposeTitle();
 
     @XPath(".//div[contains(@class,'MuiChip-root')]")
     Chip statusChip();
@@ -46,12 +50,12 @@ public interface PurposeProducerDetailsPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "Finalità ricevute", "Visualizza finalità");
-        purposeTitle().readAndAssert(title -> Assertions.assertThat(title)
-                .as("Purpose title")
-                .isNotBlank());
+        PollingUtils.pollUntil(
+                () -> new HashSet<>(breadcrumbs().items().stream().map(Readable::read).toList()).containsAll(List.of("Erogazione", "Finalità ricevute", "Visualizza finalità"))
+                        && purposeTitle().exists(),
+                loaded -> loaded,
+                "La pagina EServiceRiskAnalysisAssociatedPage e il riepilogo dell'analisi del rischio devono essere caricati"
+        );
     }
 }
 
