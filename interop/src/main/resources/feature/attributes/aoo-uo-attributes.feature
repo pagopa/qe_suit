@@ -31,6 +31,31 @@ Feature: Ereditarietà attributi AOO-UO
     Then la richiesta di fruizione risulta attiva
 
   @work-item:QA-19843
+  Scenario Outline: [INHERITED_TENANT_ATTRIBUTE_3] La sub unità ha assegnati attributi misti, riceve e perde un attributo certificato per ereditarietà, gli attributi misti iniziali restano invariati
+  La sub unità di un ente principale ha un attributo certificato direttamente assegnato ed anche
+  un attributo dichiarato e verificato per via di fruizione attive verso e-service.
+  L'ente principale riceve un attributo certificato che viene ereditato dalla sub unità. Gli attributi iniziali
+  della sub unità risultano invariati. L'ente principale perde l'attributo certificato, così anche la sub unità,
+  ma i suoi attributi iniziali risultano invariati.
+
+    Given un attributo certificato creato da un ente principale
+    And un altro attributo certificato creato da un ente principale
+    And un e-service che richiede l'ultimo attributo certificato e un attributo dichiarato e un attributo verificato
+    And la <sub_unita> ha ricevuto l'ultimo attributo certificato
+    And la <sub_unita> ha una richiesta di fruizione attiva verso quell'e-service
+    When l'ente principale riceve il primo attributo certificato
+    Then la richiesta di fruizione risulta attiva
+
+    When l'ente principale perde il primo attributo certificato
+    Then la richiesta di fruizione risulta attiva
+
+    Examples:
+    | sub_unita     |
+    | UO diretta    |
+    | UO di una AOO |
+    | AOO           |
+
+  @work-item:QA-19843
   Scenario: [INHERITED_AOO_ATTRIBUTE_1] La AOO riceve un attributo certificato e la sua UO lo eredita
   La AOO riceve un attributo certificato, la sua sotto unità UO lo eredita e può richiedere
   la fruizione di un e-service con quell'attributo certificato. Mentre una UO di una AOO diversa,
