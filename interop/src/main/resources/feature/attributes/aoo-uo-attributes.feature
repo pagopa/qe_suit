@@ -47,3 +47,32 @@ Feature: Ereditarietà attributi AOO-UO
 
     When una UO di un altra AOO fa richiesta di fruizione per quell'e-service
     Then la richiesta di fruizione risulta vietata
+
+  @work-item:QA-19843
+  Scenario: [LOST_TENANT_ATTRIBUTE_1] L'ente principale perde un attributo certificato e la AOO e la sua UO lo perdono
+  Una AOO e una sua UO hanno una richiesta di fruizione attiva per un e-service che richiede un attributo certificato
+  che hanno ereditato dall'ente principale. L'ente principale perde quell'attributo certificato, la AOO e la sua UO
+  avranno le richieste di fruizione sospese.
+
+    Given un attributo certificato creato da un ente principale
+    And un e-service che richiede quell'attributo certificato
+    And l'ente principale ha ricevuto quell'attributo certificato
+    And una AOO dell'ente ha una richiesta di fruizione attiva per quell'e-service
+    And una UO di una AOO dell'ente ha una richiesta di fruizione attiva per quell'e-service
+    When l'ente principale perde quell'attributo certificato
+    Then la prima richiesta di fruizione è in stato sospeso
+    And l'ultima richiesta di fruizione è in stato sospeso
+
+
+  @work-item:QA-19843
+  Scenario: [LOST_TENANT_ATTRIBUTE_2] L'ente principale perde un attributo certificato e la UO lo perde
+  Una UO (figlia diretta di un ente principale) ha una richiesta di fruizione attiva per un e-service che richiede
+  un attributo certificato che ha ereditato dall'ente principale. L'ente principale perde quell'attributo certificato,
+  la UO avrà la richiesta di fruizione sospesa.
+
+    Given un attributo certificato creato da un ente principale
+    And un e-service che richiede quell'attributo certificato
+    And l'ente principale ha ricevuto quell'attributo certificato
+    And una UO dell'ente ha una richiesta di fruizione attiva per quell'e-service
+    When l'ente principale perde quell'attributo certificato
+    Then la richiesta di fruizione è in stato sospeso
