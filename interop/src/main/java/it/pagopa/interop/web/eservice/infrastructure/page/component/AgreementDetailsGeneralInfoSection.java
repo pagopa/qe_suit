@@ -3,8 +3,12 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.utils.async.PollingUtils;
+
+import java.time.Duration;
 
 public interface AgreementDetailsGeneralInfoSection extends Component {
 
@@ -30,11 +34,22 @@ public interface AgreementDetailsGeneralInfoSection extends Component {
     Label consumerValue();
 
     @XPath(".//button[.//span[normalize-space()='Scarica richiesta di fruizione']]")
-    Button downloadAgreementButton();
+    DownloadButton downloadAgreementButton();
 
     @XPath(".//button[.//span[normalize-space()='Visualizza attributi certificati']]")
     Button certifiedAttributesButton();
 
     @XPath(".//button[.//span[contains(normalize-space(), 'Visualizza contatti')]]")
     Button contactsButton();
+
+    default boolean downloadAgreementButtonWorks() {
+        PollingUtils.pollUntil(
+                () -> downloadAgreementButton().isDisabled(),
+                isDisabled -> isDisabled == false,
+                Duration.ofMinutes(4),
+                Duration.ofSeconds(15),
+                String.format("Button is still disabled after 3 minutes"));
+        downloadAgreementButton().click();
+        return true;
+    }
 }

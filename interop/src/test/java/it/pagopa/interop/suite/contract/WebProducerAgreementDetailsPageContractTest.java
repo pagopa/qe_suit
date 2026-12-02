@@ -28,7 +28,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.headless=false"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -85,25 +85,28 @@ public class WebProducerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().eServiceLink().getHref())
                                             .as("E-service link should not be blank")
                                             .isNotBlank();
-                                    softly.assertThat(page.generalInfoSection().consumerLabel().read())
-                                            .as("General Info consumer label")
-                                            .isEqualTo("Fruitore");
-                                    softly.assertThat(page.generalInfoSection().consumerValue().read())
-                                            .as("General Info consumer value")
-                                            .isEqualTo("PagoPA S.p.A.");
-                                    softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
-                                            .as("Download agreement button")
-                                            .isEqualTo("Scarica richiesta di fruizione");
-                                    softly.assertThat(page.generalInfoSection().contactsButton().read())
-                                            .as("View consumer contacts button")
-                                            .isEqualTo("Visualizza contatti fruitore");
+                            softly.assertThat(page.generalInfoSection().consumerLabel().read())
+                                    .as("General Info consumer label")
+                                    .isEqualTo("Fruitore");
+                            softly.assertThat(page.generalInfoSection().consumerValue().read())
+                                    .as("General Info consumer value")
+                                    .isEqualTo("PagoPA S.p.A.");
+                            softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
+                                    .as("Download agreement button")
+                                    .isEqualTo("Scarica richiesta di fruizione");
+                            softly.assertThat(page.generalInfoSection().downloadAgreementButtonWorks())
+                                    .as("Download button does not work")
+                                    .isTrue();
+                            softly.assertThat(page.generalInfoSection().contactsButton().read())
+                                    .as("View consumer contacts button")
+                                    .isEqualTo("Visualizza contatti fruitore");
 
-                                    softly.assertThat(page.certifiedAttributesSection())
-                                            .as("La sezione attributi certificati non dev'essere null")
-                                            .isNotNull();
-                                    softly.assertThat(page.certifiedAttributesSection().title().read())
-                                            .as("Attributi certificati title")
-                                            .isEqualTo("Attributi Certificati");
+                            softly.assertThat(page.certifiedAttributesSection())
+                                    .as("La sezione attributi certificati non dev'essere null")
+                                    .isNotNull();
+                            softly.assertThat(page.certifiedAttributesSection().title().read())
+                                    .as("Attributi certificati title")
+                                    .isEqualTo("Attributi Certificati");
                                     softly.assertThat(page.certifiedAttributesSection().description().read())
                                             .as("Attributi certificati description")
                                             .isEqualTo("Sono attributi certificati da una fonte autoritativa riconosciuta.");
