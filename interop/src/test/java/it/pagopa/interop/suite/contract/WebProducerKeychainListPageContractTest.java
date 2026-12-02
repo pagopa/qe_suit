@@ -1,6 +1,5 @@
 package it.pagopa.interop.suite.contract;
 
-import io.cucumber.java.After;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
@@ -25,8 +24,9 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainListPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -41,7 +41,6 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-@Slf4j
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
@@ -71,7 +70,6 @@ public class WebProducerKeychainListPageContractTest {
 
     @AfterEach
     void cleanUpCreatedKeychains() {
-        log.info("Cleaning up all created keychains...");
         List<Throwable> cleanupFailures = new ArrayList<>();
         ProducerKeychainRef ref;
         while ((ref = createdKeychains.poll()) != null) {
