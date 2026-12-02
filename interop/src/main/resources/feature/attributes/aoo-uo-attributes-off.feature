@@ -30,3 +30,17 @@ Feature: Non ereditarietà attributi AOO-UO
 
     When una UO di una AOO dell'ente fa richiesta di fruizione per quell'e-service
     Then la richiesta di fruizione risulta vietata
+
+  @work-item:QA-19843
+  Scenario: [NON_INHERITED_AOO_ATTRIBUTE_1] La AOO riceve un attributo certificato e la sua UO non lo eredita
+  La AOO riceve un attributo certificato, la sua sotto unità UO non lo eredita e non può richiedere
+  la fruizione di un e-service con quell'attributo certificato.
+
+    Given un attributo certificato creato da un ente principale
+    And un e-service che richiede quell'attributo certificato
+    When la AOO riceve quell'attributo certificato
+    And la AOO dell'ente fa richiesta di fruizione per quell'e-service
+    Then la richiesta di fruizione risulta attiva
+
+    When una UO di quella AOO fa richiesta di fruizione per quell'e-service
+    Then la richiesta di fruizione risulta vietata

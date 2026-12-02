@@ -29,3 +29,21 @@ Feature: Ereditarietà attributi AOO-UO
 
     When una UO di una AOO dell'ente fa richiesta di fruizione per quell'e-service
     Then la richiesta di fruizione risulta attiva
+
+  @work-item:QA-19843
+  Scenario: [INHERITED_AOO_ATTRIBUTE_1] La AOO riceve un attributo certificato e la sua UO lo eredita
+  La AOO riceve un attributo certificato, la sua sotto unità UO lo eredita e può richiedere
+  la fruizione di un e-service con quell'attributo certificato. Mentre una UO di una AOO diversa,
+  sempre dello stesso ente principale, non può richiedere la fruizione di quell'e-service.
+
+    Given un attributo certificato creato da un ente principale
+    And un e-service che richiede quell'attributo certificato
+    When la AOO riceve quell'attributo certificato
+    And la AOO dell'ente fa richiesta di fruizione per quell'e-service
+    Then la richiesta di fruizione risulta attiva
+
+    When una UO di quella AOO fa richiesta di fruizione per quell'e-service
+    Then la richiesta di fruizione risulta attiva
+
+    When una UO di un altra AOO fa richiesta di fruizione per quell'e-service
+    Then la richiesta di fruizione risulta vietata
