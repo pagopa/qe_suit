@@ -57,8 +57,6 @@ import static it.pagopa.send.payment.infrastructure.config.PaymentInfoApiContrac
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 public class PaymentInfoContractTest {
 
-    private static final UserAlias DEBTOR = UserAlias.USER_1;
-
     private final ApiClient apiClient;
     private final SendHttpContractValidator httpContractValidator;
     private final UserProvider userProvider;
@@ -79,7 +77,7 @@ public class PaymentInfoContractTest {
     @TestFactory
     Stream<DynamicTest> getPaymentInfo() {
         return httpContractValidator
-                .as(DEBTOR)
+                .as(UserAlias.USER_1)
                 .apiCall(() -> apiClient.paymentInfo().getPaymentInfo())
                 .pathParams(() -> requestFactory.paymentInfoPathParams(debtor()))
                 .tests();
@@ -96,7 +94,7 @@ public class PaymentInfoContractTest {
                 requests -> requests.get(1)
         );
         return httpContractValidator
-                .as(DEBTOR)
+                .as(UserAlias.USER_1)
                 .apiCall(() -> apiClient.paymentInfo().getPaymentInfoV21())
                 .payload(() -> requestFactory.paymentInfoRequests(debtor()))
                 .targets(FuzzScenario.REMOVED, expectStatus(SUCCESS_STATUS_CODE), items)
@@ -106,14 +104,14 @@ public class PaymentInfoContractTest {
     @TestFactory
     Stream<DynamicTest> checkoutCart() {
         return httpContractValidator
-                .as(DEBTOR)
+                .as(UserAlias.USER_1)
                 .apiCall(() -> apiClient.paymentInfo().checkoutCart())
                 .payload(() -> requestFactory.checkoutRequest(debtor()))
                 .tests();
     }
 
     private User debtor() {
-        return userProvider.resolve(DEBTOR);
+        return userProvider.resolve(UserAlias.USER_1);
     }
 
     private static Consumer<Response> expectStatus(int status) {
