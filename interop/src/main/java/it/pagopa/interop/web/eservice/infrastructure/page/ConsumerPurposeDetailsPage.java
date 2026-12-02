@@ -23,9 +23,6 @@ public interface ConsumerPurposeDetailsPage extends Page {
     @XPath(".//h1")
     Readable<String> purposeTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
-    Label purposeDescription();
-
     @XPath(".//a[contains(.,'Torna alle finalità')]")
     Button backToPurposesButton();
 

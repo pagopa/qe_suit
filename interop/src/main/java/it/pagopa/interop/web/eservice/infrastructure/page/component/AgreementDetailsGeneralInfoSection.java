@@ -48,7 +48,7 @@ public interface AgreementDetailsGeneralInfoSection extends Component {
                 isDisabled -> isDisabled == false,
                 Duration.ofMinutes(4),
                 Duration.ofSeconds(15),
-                String.format("Button is still disabled after 3 minutes"));
+                String.format("Button is still disabled after 4 minutes"));
         downloadAgreementButton().click();
         return true;
     }
