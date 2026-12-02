@@ -9,6 +9,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -45,15 +46,18 @@ public class PdfSignatureReader {
                 .header("Range", "bytes=0-" + (PDF_SIGNATURE.length() - 1))
                 .GET()
                 .build();
+        // la richiesta va annullata se l'attesa finisce prima, altrimenti resta aperta sul client condiviso
+        CompletableFuture<HttpResponse<byte[]>> response =
+                HTTP_CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray());
         try {
-            byte[] body = HTTP_CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray())
-                    .get(READ_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS)
-                    .body();
+            byte[] body = response.get(READ_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS).body();
             return body.length >= PDF_SIGNATURE.length() && PDF_SIGNATURE.equals(
                     new String(body, 0, PDF_SIGNATURE.length(), StandardCharsets.US_ASCII));
         } catch (ExecutionException | TimeoutException e) {
+            response.cancel(true);
             throw new IllegalStateException("Lettura del documento " + fileName(url) + " non riuscita", e);
         } catch (InterruptedException e) {
+            response.cancel(true);
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Lettura del documento " + fileName(url) + " interrotta", e);
         }

@@ -17,6 +17,8 @@ import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Converte la cronologia della notifica del BFF in quella di dominio: gli stati dal più recente al primo, con le date
@@ -27,6 +29,8 @@ import java.util.Objects;
 public class BffNotificationTimelineMapper {
 
     private static final ZoneId PORTAL_ZONE = ZoneId.of("Europe/Rome");
+    // "RECINDEX_n" nell'identificativo dell'evento
+    private static final Pattern REC_INDEX_IN_ELEMENT_ID = Pattern.compile("(?:^|\\.)RECINDEX_(\\d+)(?:\\.|$)");
 
     private final BffLegalNotificationMapper legalNotificationMapper;
 
@@ -55,9 +59,21 @@ public class BffNotificationTimelineMapper {
                 .toList();
     }
 
-    // gli eventi di un gruppo riguardano sempre un destinatario: il loro indice c'è sempre
     private static String describe(BffNotificationTimelineEvent event, List<NotificationRecipientV24> recipients) {
-        return event.getCategory() + " - " + recipients.get(event.getDetails().getRecIndex().intValue()).getTaxId();
+        return event.getCategory() + " - " + recipients.get(recIndex(event)).getTaxId();
+    }
+
+    // l'indice del destinatario può mancare nei dettagli: il BFF lo ricava allora dall'identificativo dell'evento
+    private static int recIndex(BffNotificationTimelineEvent event) {
+        Number recIndex = event.getDetails().getRecIndex();
+        if (recIndex != null) {
+            return recIndex.intValue();
+        }
+        Matcher matcher = REC_INDEX_IN_ELEMENT_ID.matcher(event.getElementId());
+        if (!matcher.find()) {
+            throw new IllegalStateException("Indice del destinatario assente nell'evento " + event.getElementId());
+        }
+        return Integer.parseInt(matcher.group(1));
     }
 
     private StatusChange toStatusChange(BffNotificationTimelineStatusHistory source) {
