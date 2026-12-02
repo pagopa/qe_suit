@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
  * Client generato delle API B2B RADD ({@code pn-radd-alt-external.yaml}).
  */
 @Configuration
-public class RaddAltClientConfig {
+public class RaddAltRestApiClientConfig {
 
     @Bean("raddApiClient")
     public ApiClient raddApiClient(RaddRequestSpecFactory requestSpecFactory) {

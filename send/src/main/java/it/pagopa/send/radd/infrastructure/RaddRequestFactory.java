@@ -1,6 +1,6 @@
 package it.pagopa.send.radd.infrastructure;
 
-import it.pagopa.send.common.radd.domain.RaddUpload;
+import it.pagopa.send.radd.infrastructure.RaddDocumentUploader.RaddUpload;
 import it.pagopa.send.generated.openapi.clients.radd.model.AbortTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.ActStartTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.AorStartTransactionRequest;

@@ -6,18 +6,16 @@ import it.pagopa.infrastructure.contract.http.TargetExpression;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
-import it.pagopa.send.common.journey.application.SendJourney;
-import it.pagopa.send.common.radd.domain.RaddOperationType;
-import it.pagopa.send.common.radd.domain.RaddTransaction;
-import it.pagopa.send.common.radd.domain.RaddUpload;
 import it.pagopa.send.generated.openapi.clients.radd.ApiClient;
 import it.pagopa.send.generated.openapi.clients.radd.model.AbortTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.ActStartTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.AorStartTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.CompleteTransactionRequest;
 import it.pagopa.send.radd.infrastructure.RaddActNotificationPool;
+import it.pagopa.send.radd.infrastructure.RaddDocumentUploader;
 import it.pagopa.send.radd.infrastructure.RaddDocumentsZipFactory;
 import it.pagopa.send.radd.infrastructure.RaddRequestFactory;
+import it.pagopa.send.radd.infrastructure.RaddTransactionStarter;
 import it.pagopa.send.radd.infrastructure.config.RaddAltApiContractConfig;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -76,6 +74,9 @@ public class RaddAltContractTest {
 
     static final String RADD_RECIPIENT_LOCK = "pn-radd-alt-recipient";
 
+    /** Valore del path param {@code operationType} di {@code documentDownload} per il caso d'uso ACT. */
+    private static final String ACT_OPERATION_TYPE = "act";
+
     private static final List<FuzzScenario> NULL_OR_REMOVED =
             List.of(FuzzScenario.REPLACED_WITH_NULL, FuzzScenario.REMOVED);
     /**
@@ -101,26 +102,29 @@ public class RaddAltContractTest {
     private final ApiClient apiClient;
     private final HttpContractValidator httpContractValidator;
     private final HttpContractValidator downloadHttpContractValidator;
-    private final SendJourney sendJourney;
     private final RaddRequestFactory requestFactory;
     private final RaddDocumentsZipFactory zipFactory;
+    private final RaddDocumentUploader uploader;
+    private final RaddTransactionStarter transactionStarter;
     private final RaddActNotificationPool actNotification;
 
     public RaddAltContractTest(
             @Qualifier("raddApiClient") ApiClient apiClient,
             @Qualifier("raddHttpContractValidator") HttpContractValidator httpContractValidator,
             @Qualifier("raddDownloadHttpContractValidator") HttpContractValidator downloadHttpContractValidator,
-            SendJourney sendJourney,
             RaddRequestFactory requestFactory,
             RaddDocumentsZipFactory zipFactory,
+            RaddDocumentUploader uploader,
+            RaddTransactionStarter transactionStarter,
             RaddActNotificationPool actNotification
     ) {
         this.apiClient = apiClient;
         this.httpContractValidator = httpContractValidator;
         this.downloadHttpContractValidator = downloadHttpContractValidator;
-        this.sendJourney = sendJourney;
         this.requestFactory = requestFactory;
         this.zipFactory = zipFactory;
+        this.uploader = uploader;
+        this.transactionStarter = transactionStarter;
         this.actNotification = actNotification;
     }
 
@@ -159,7 +163,7 @@ public class RaddAltContractTest {
         return httpContractValidator
                 .apiCall(() -> apiClient.actOperations().startActTransaction())
                 .payload(() -> requestFactory.actStartRequest(
-                        uploadedDocuments(), actNotification.currentIun(), actNotification.recipientTaxId()))
+                        uploader.uploadValidDocuments(), actNotification.currentIun(), actNotification.recipientTaxId()))
                 .targets(NULL_OR_REMOVED, expectSuccess(), ACT_START_OPTIONAL_FIELDS)
                 .tests();
     }
@@ -187,7 +191,7 @@ public class RaddAltContractTest {
     Stream<DynamicTest> startAorTransaction() {
         return httpContractValidator
                 .apiCall(() -> apiClient.aorOperations().startAorTransaction())
-                .payload(() -> requestFactory.aorStartRequest(uploadedDocuments(), actNotification.recipientTaxId()))
+                .payload(() -> requestFactory.aorStartRequest(uploader.uploadValidDocuments(),actNotification.recipientTaxId()))
                 .targets(NULL_OR_REMOVED, expectSuccess(), AOR_START_OPTIONAL_FIELDS)
                 .tests();
     }
@@ -196,7 +200,7 @@ public class RaddAltContractTest {
     Stream<DynamicTest> completeAorTransaction() {
         return httpContractValidator
                 .apiCall(() -> apiClient.aorOperations().completeAorTransaction())
-                .payload(() -> requestFactory.completeRequest(aorTransaction().operationId()))
+                .payload(() -> requestFactory.completeRequest(aorOperationId()))
                 .targets(UNKNOWN_TRANSACTION, businessError(), List.of(CompleteTransactionRequest::getOperationId))
                 .tests();
     }
@@ -205,7 +209,7 @@ public class RaddAltContractTest {
     Stream<DynamicTest> abortAorTransaction() {
         return httpContractValidator
                 .apiCall(() -> apiClient.aorOperations().abortAorTransaction())
-                .payload(() -> requestFactory.abortRequest(aorTransaction().operationId()))
+                .payload(() -> requestFactory.abortRequest(aorOperationId()))
                 .targets(NULL_OR_REMOVED, expectSuccess(), List.of(AbortTransactionRequest::getReason))
                 .targets(UNKNOWN_TRANSACTION, businessError(), List.of(AbortTransactionRequest::getOperationId))
                 .tests();
@@ -221,19 +225,14 @@ public class RaddAltContractTest {
     }
 
     private Map<String, Object> actTransactionPathParams() {
-        RaddTransaction transaction = actNotification.startedActTransaction();
         return Map.of(
-                "operationType", RaddOperationType.ACT.pathValue(),
-                "operationId", transaction.operationId()
+                "operationType", ACT_OPERATION_TYPE,
+                "operationId", actNotification.startedActTransaction().operationId()
         );
     }
 
-    private RaddUpload uploadedDocuments() {
-        return sendJourney.withUploadedDocuments().get(RaddUpload.class);
-    }
-
-    private RaddTransaction aorTransaction() {
-        return sendJourney.startAorTransaction(actNotification.recipientTaxId()).get(RaddTransaction.class);
+    private String aorOperationId() {
+        return transactionStarter.startAor(actNotification.recipientTaxId()).operationId();
     }
 
     private static List<TargetExpression<Map<String, Object>>> queryParams(String... names) {

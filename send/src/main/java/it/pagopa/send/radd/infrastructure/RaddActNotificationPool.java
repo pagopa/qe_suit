@@ -8,10 +8,10 @@ import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.PhysicalCommunicationType;
 import it.pagopa.send.common.legal_notification.domain.RecipientSpec;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.RecipientSpecFactory;
-import it.pagopa.send.common.radd.domain.RaddTransaction;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
+import it.pagopa.send.radd.infrastructure.RaddTransactionStarter.RaddTransaction;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -35,6 +35,7 @@ public class RaddActNotificationPool {
     private static final int MAX_START_ATTEMPTS = 2;
 
     private final SendJourney sendJourney;
+    private final RaddTransactionStarter transactionStarter;
     private final RecipientSpecFactory recipientSpecFactory;
     private final UserProvider userProvider;
 
@@ -58,9 +59,7 @@ public class RaddActNotificationPool {
     public synchronized RaddTransaction startedActTransaction() {
         RaddTransaction transaction = null;
         for (int attempt = 0; attempt < MAX_START_ATTEMPTS; attempt++) {
-            transaction = sendJourney
-                    .startActTransaction(currentIun(), recipientTaxId())
-                    .get(RaddTransaction.class);
+            transaction = transactionStarter.startAct(currentIun(), recipientTaxId());
             if (transaction.started()) {
                 return transaction;
             }

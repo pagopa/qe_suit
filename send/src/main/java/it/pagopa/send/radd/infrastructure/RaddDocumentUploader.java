@@ -5,13 +5,13 @@ import io.restassured.config.EncoderConfig;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.http.restassured.HttpLoggingFilter;
-import it.pagopa.send.common.radd.domain.RaddUpload;
 import it.pagopa.send.generated.openapi.clients.radd.ApiClient;
 import it.pagopa.send.radd.infrastructure.RaddDocumentsZipFactory.RaddDocumentsZip;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
+import java.util.UUID;
 
 /**
  * Procedura di upload dello spec ("PROCEDURA DI UPLOAD"): {@code documentUpload} per ottenere la presigned url, poi
@@ -26,10 +26,24 @@ public class RaddDocumentUploader {
 
     private final ApiClient apiClient;
     private final RaddRequestFactory requestFactory;
+    private final RaddDocumentsZipFactory zipFactory;
 
-    public RaddDocumentUploader(@Qualifier("raddApiClient") ApiClient apiClient, RaddRequestFactory requestFactory) {
+    public RaddDocumentUploader(
+            @Qualifier("raddApiClient") ApiClient apiClient,
+            RaddRequestFactory requestFactory,
+            RaddDocumentsZipFactory zipFactory
+    ) {
         this.apiClient = apiClient;
         this.requestFactory = requestFactory;
+        this.zipFactory = zipFactory;
+    }
+
+    /**
+     * Upload di un file ZIP valido con un {@code operationId} nuovo.
+     */
+    public RaddUpload uploadValidDocuments() {
+        String operationId = UUID.randomUUID().toString();
+        return upload(operationId, zipFactory.validZip(operationId));
     }
 
     /**
@@ -69,5 +83,17 @@ public class RaddDocumentUploader {
             throw new IllegalStateException("PUT dello ZIP RADD senza header x-amz-version-id nella risposta");
         }
         return versionToken;
+    }
+
+    /**
+     * Esito della procedura di upload: i valori da riportare nella start transaction con lo stesso
+     * {@code operationId}.
+     *
+     * @param operationId  identificativo dell'operazione RADD con cui e' stato richiesto l'upload
+     * @param fileKey      chiave del file restituita da {@code documentUpload}
+     * @param checksum     SHA-256 del file ZIP, codificato in base64
+     * @param versionToken header {@code x-amz-version-id} della risposta alla PUT
+     */
+    public record RaddUpload(String operationId, String fileKey, String checksum, String versionToken) {
     }
 }
