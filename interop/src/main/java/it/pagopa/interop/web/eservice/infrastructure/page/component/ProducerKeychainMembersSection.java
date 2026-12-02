@@ -24,7 +24,7 @@ public interface ProducerKeychainMembersSection extends Component {
     @XPath(".//table[contains(@class, 'MuiTable-root')]")
     Table usersTable();
 
-    @XPath(".//table[contains(@class, 'MuiTable-root')]//div[contains(@class, 'MuiAlert-root') and @role='alert']")
+    @XPath(".//*[@role='alert']")
     Alert emptyUsersAlert();
 
     @XPath(".//button[contains(@class, 'MuiButton-root') and contains(@class, 'MuiButton-contained') and not(ancestor::table)]")
