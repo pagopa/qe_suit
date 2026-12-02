@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati degli e-service
   Come erogatore proprietario
   Voglio modificare nome e descrizione di un e-service indipendentemente dallo stato dei descrittori
@@ -349,16 +350,16 @@ Feature: Modifica dei metadati degli e-service
     Then la modifica dei metadati dell'e-service "ES-1" viene rifiutata per <errore>
 
     Examples:
-      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore                       |
-      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA                 |
-      | nome   | Servizio anagrafico aggiornato | technology            | REST               | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | OUT_OF_DRAFT_OPERATION_FIELD |
+      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore       |
+      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | REST               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | INVALID_DATA |
 
   @work-item:QA-19036 @m2m
   @channel:Given=BFF,When=M2M,Then=BFF
@@ -378,16 +379,16 @@ Feature: Modifica dei metadati degli e-service
     Then la modifica dei metadati dell'e-service "ES-1" viene rifiutata per <errore>
 
     Examples:
-      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore                       |
-      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA                 |
-      | nome   | Servizio anagrafico aggiornato | technology            | REST               | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | OUT_OF_DRAFT_OPERATION_FIELD |
+      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore       |
+      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | REST               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | INVALID_DATA |
 
   @work-item:QA-19036
   @channel:Given=BFF,When=BFF,Then=BFF
