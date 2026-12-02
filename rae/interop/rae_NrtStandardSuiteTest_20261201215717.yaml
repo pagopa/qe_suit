@@ -5342,7 +5342,7 @@ ko:
     result: "La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.); il BFF restituisce HTTP 204. \nViene impostato dunque un algoritmo vuoto,\
     \ che funzionalmente è inammissibile.\n"
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11354
-    link_suite_bug: https://pagopa.atlassian.net/browse/QA-18851 , https://pagopa.atlassian.net/browse/QA-19915
+    link_suite_bug: https://pagopa.atlassian.net/browse/QA-19915
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261130214223.yaml
