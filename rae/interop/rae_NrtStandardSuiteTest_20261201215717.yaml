@@ -1,5 +1,5 @@
 rae:
-  release: '[INTEROP-2-25-0-RC2]'
+  release: '[INTEROP-2.25.0-RC2]'
   scope: NIGHTLY
   issue_jira: 'https://pagopa.atlassian.net/browse/QA-19899'
   data_ora: '2026-12-01T21:12:28Z'
