@@ -20,6 +20,7 @@ Feature: Consultazione delle notifiche inviate e download dei documenti probator
   # Il portale della PA mostra una sola data di perfezionamento per l'intera notifica, non una per destinatario:
   # con più destinatari la notifica risulta perfezionata quando lo è per tutti, ed è questa la data verificata.
   @channel:Given=BFF,When=WEB,Then=WEB
+  @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [CONSULTAZIONE_NOTIFICA_PERFEZIONAMENTO] Una notifica giunta a conclusione riporta la data di perfezionamento
     Given una notifica multidestinatario mista creata dalla PA Comune_1
     And la notifica raggiunge lo stato "Perfezionata per decorrenza termini"
