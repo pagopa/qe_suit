@@ -11,13 +11,10 @@ import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
-import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainFactory;
 import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainUseCase;
-import it.pagopa.interop.common.producer_keychain.application.command.ProducerKeychainCreationCommand;
-import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychain;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainCreatePage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AddUsersToKeychainDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainGeneralInfoSection;
@@ -39,11 +36,14 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
-import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
-@SpringBootTest(classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class})
+@SpringBootTest(classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
+        properties = {
+            "channel.web.browser=chrome"
+        }
+)
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 public class WebProducerKeychainCreatePageContractTest {
@@ -99,57 +99,11 @@ public class WebProducerKeychainCreatePageContractTest {
     @DisplayName("Producer keychain create page UI contract")
     Stream<DynamicTest> producerKeychainCreatePageContract() {
         User adminUser = User.getTenantAdmin(TARGET_TENANT);
-        ProducerKeychain createdKeychain = createPreconditionKeychain(adminUser);
 
         return webContractValidator
                 .as(adminUser, TARGET_TENANT)
                 .on(ProducerKeychainCreatePage.class)
-                .tests(Stream.of(producerKeychainCreateScenario()))
-                .map(test -> dynamicTest(
-                        test.getDisplayName(),
-                        () -> executeWithCleanup(test, adminUser, createdKeychain)
-                ));
-    }
-
-    private ProducerKeychain createPreconditionKeychain(User adminUser) {
-        interopJourney
-                .switchChannel(Channel.BFF)
-                .withProducer(TARGET_TENANT, adminUser);
-
-        ProducerKeychainCreationCommand command = producerKeychainFactory.creationCommand(
-                List.of(adminUser.getUserId())
-        );
-
-        return interopJourney
-                .createProducerKeychain(command)
-                .get(ProducerKeychain.class);
-    }
-
-    private void executeWithCleanup(
-            DynamicTest test,
-            User adminUser,
-            ProducerKeychain createdKeychain
-    ) throws Throwable {
-        Throwable primaryFailure = null;
-        try {
-            test.getExecutable().execute();
-        } catch (Throwable failure) {
-            primaryFailure = failure;
-            throw failure;
-        } finally {
-            try {
-                interopJourney
-                        .switchChannel(Channel.BFF)
-                        .withProducer(TARGET_TENANT, adminUser);
-                producerKeychainUseCase.deleteProducerKeychain(createdKeychain.getRef());
-            } catch (Throwable cleanupFailure) {
-                if (primaryFailure != null) {
-                    primaryFailure.addSuppressed(cleanupFailure);
-                } else {
-                    throw cleanupFailure;
-                }
-            }
-        }
+                .tests(Stream.of(producerKeychainCreateScenario()));
     }
 
     private WebScenario<ProducerKeychainCreatePage> producerKeychainCreateScenario() {
