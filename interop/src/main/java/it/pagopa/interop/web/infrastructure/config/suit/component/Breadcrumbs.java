@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import java.util.List;
 
@@ -50,42 +51,46 @@ public interface Breadcrumbs extends Component {
         return pathBuilder.toString();
     }
 
-    default void assertOnlyMiddleItemsAreLinks() {
-        assertThat(exists(Gettable.FindPolicy.VISIBLE))
-                .as("Breadcrumbs should be visible")
-                .isTrue();
-
-        var items = items();
-        if (items.isEmpty()) {
-            return;
-        }
+    default void softlyAssertOnlyMiddleItemsAreLinks() {
+        assertSoftly(softly -> {
+            softly.assertThat(exists(Gettable.FindPolicy.VISIBLE))
+                            .as("Breadcrumbs should be visible")
+                            .isTrue();
+            var items = items();
+            if (items.isEmpty()) {
+                return;
+            }
 
         assertThat(items.get(0).links())
                 .as("First breadcrumb item should not have a link")
                 .isEmpty();
 
-        if (items.size() == 1) {
-            return;
-        }
+            if (items.size() == 1) {
+                return;
+            }
 
-        assertThat(items.get(items.size() - 1).links())
-                .as("Last breadcrumb item should not have a link")
-                .isEmpty();
+            softly.assertThat(items.get(items.size() - 1).links())
+                    .as("Last breadcrumb item should not have a link")
+                    .isEmpty();
 
-        for (int i = 1; i < items.size() - 1; i++) {
-            var item = items.get(i);
-            var links = item.links();
-            assertThat(links)
-                    .as("Middle breadcrumb item '%s' should have exactly one link", item.read())
-                    .hasSize(1);
+            for (int i = 1; i < items.size() - 1; i++) {
+                var item = items.get(i);
+                var links = item.links();
+                softly.assertThat(links)
+                        .as("Middle breadcrumb item '%s' should have exactly one link", item.read())
+                        .hasSize(1);
 
-            var link = links.get(0);
-            assertThat(link.exists(Gettable.FindPolicy.CLICKABLE))
-                    .as("Middle breadcrumb link '%s' should be clickable", item.read())
-                    .isTrue();
-            assertThat(link.getHref())
-                    .as("Middle breadcrumb link '%s' should have an href", item.read())
-                    .isNotBlank();
-        }
+                var link = links.get(0);
+                softly.assertThat(link.exists(Gettable.FindPolicy.CLICKABLE))
+                        .as("Middle breadcrumb link '%s' should be clickable", item.read())
+                        .isTrue();
+                softly.assertThat(link.getHref())
+                        .as("Middle breadcrumb link '%s' should have an href", item.read())
+                        .isNotBlank();
+            }
+        });
+
+
+
     }
 }
