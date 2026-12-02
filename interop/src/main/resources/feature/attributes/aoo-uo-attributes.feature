@@ -197,3 +197,20 @@ Feature: Ereditarietà attributi AOO-UO
     When la AOO perde quell'attributo certificato
     Then la richiesta di fruizione risulta sospesa
     # TODO: che succede alla UO della AOO? eredita o no l'attributo, con conseguenze sulle richieste di fruizione?
+
+
+  @work-item:QA-19843
+  Scenario Outline: [SUB_UNIT_ATTRIBUTE_5] La sub unità crea 2 attributi certificati con lo stesso nome, ma non si genera omonimia
+  Una sub unità (UO, AOO) crea un attributo certificato, poi ne crea un altro con lo stesso nome,
+  ma siccome c'è un suffisso automatico (codice IPA) per evitare le omonimie, non sarà possibile
+  creare 2 attributi certificati con lo stesso nome.
+
+    Given un attributo certificato creato da <sub_unita> con il nome "test"
+    When <ub_unita> teante di creare un attributo certificato con il nome "test"
+    Then la richiesta di creazione viene eseguita con successo
+    And il nome del primo attributo è diverso dal nome del secondo attributo
+
+    Examples:
+      | sub_unita     |
+      | UO diretta    |
+      | AOO           |
