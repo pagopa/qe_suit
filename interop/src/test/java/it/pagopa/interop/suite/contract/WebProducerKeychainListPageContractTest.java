@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
+import io.cucumber.java.After;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
@@ -24,10 +25,8 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainListPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.TestFactory;
-import org.junit.jupiter.api.TestInstance;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.*;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -42,12 +41,12 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@Slf4j
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {"channel.web.browser=chrome"}
 )
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 public class WebProducerKeychainListPageContractTest {
@@ -70,8 +69,9 @@ public class WebProducerKeychainListPageContractTest {
 
     private final Queue<ProducerKeychainRef> createdKeychains = new ConcurrentLinkedQueue<>();
 
-    @AfterAll
+    @AfterEach
     void cleanUpCreatedKeychains() {
+        log.info("Cleaning up all created keychains...");
         List<Throwable> cleanupFailures = new ArrayList<>();
         ProducerKeychainRef ref;
         while ((ref = createdKeychains.poll()) != null) {
@@ -129,67 +129,67 @@ public class WebProducerKeychainListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-//                            List<String> breadcrumbItems = page.breadcrumbs().items().stream()
-//                                    .map(Readable::read)
-//                                    .toList();
-//                            softly.assertThat(breadcrumbItems)
-//                                    .as("Breadcrumbs items")
-//                                    .isNotEmpty()
-//                                    .allSatisfy(item -> softly.assertThat(item).isNotBlank());
-//
-//                            softly.assertThat(page.pageTitle().read())
-//                                    .as("Page title")
-//                                    .isEqualTo(EXPECTED_TITLE);
-//
-//                            softly.assertThat(page.pageDescription().read())
-//                                    .as("Page description")
-//                                    .isEqualTo(EXPECTED_DESCRIPTION);
-//
-//                            softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.PRESENT))
-//                                    .as("Create new button should be present")
-//                                    .isTrue();
-//                            softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.VISIBLE))
-//                                    .as("Create new button should be visible")
-//                                    .isTrue();
-//                            softly.assertThat(page.createNewButton().isDisabled())
-//                                    .as("Create new button should be enabled")
-//                                    .isFalse();
-//                            softly.assertThat(page.createNewButton().read())
-//                                    .as("Create new button label")
-//                                    .isEqualTo(EXPECTED_CREATE_BUTTON);
-//
-//                            softly.assertThat(page.nameFilterInput().getLabelText())
-//                                    .as("Name filter label")
-//                                    .isEqualTo(EXPECTED_NAME_FILTER_LABEL);
-//                            softly.assertThat(page.nameFilterInput().read())
-//                                    .as("Name filter initial value")
-//                                    .isEmpty();
-//
-//                            softly.assertThat(page.keychainsTable().get().isPresent())
-//                                    .as("Producer keychains table should be present")
-//                                    .isTrue();
-//                            TableRow header = page.keychainsTable().tHead().rows().get(0);
-//                            softly.assertThat(header.cells().get(0).read())
-//                                    .as("Keychain column header")
-//                                    .isEqualTo(EXPECTED_KEYCHAIN_COLUMN_HEADER);
-//                            if (header.cells().size() > 1) {
-//                                softly.assertThat(
-//                                                header.cells().get(1).get(Gettable.FindPolicy.PRESENT)
-//                                                        .map(WebPresentationElement::getText)
-//                                                        .orElse("")
-//                                        )
-//                                        .as("Actions column header should be empty")
-//                                        .isEmpty();
-//                            }
+                            List<String> breadcrumbItems = page.breadcrumbs().items().stream()
+                                    .map(Readable::read)
+                                    .toList();
+                            softly.assertThat(breadcrumbItems)
+                                    .as("Breadcrumbs items")
+                                    .isNotEmpty()
+                                    .allSatisfy(item -> softly.assertThat(item).isNotBlank());
+
+                            softly.assertThat(page.pageTitle().read())
+                                    .as("Page title")
+                                    .isEqualTo(EXPECTED_TITLE);
+
+                            softly.assertThat(page.pageDescription().read())
+                                    .as("Page description")
+                                    .isEqualTo(EXPECTED_DESCRIPTION);
+
+                            softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.PRESENT))
+                                    .as("Create new button should be present")
+                                    .isTrue();
+                            softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.VISIBLE))
+                                    .as("Create new button should be visible")
+                                    .isTrue();
+                            softly.assertThat(page.createNewButton().isDisabled())
+                                    .as("Create new button should be enabled")
+                                    .isFalse();
+                            softly.assertThat(page.createNewButton().read())
+                                    .as("Create new button label")
+                                    .isEqualTo(EXPECTED_CREATE_BUTTON);
+
+                            softly.assertThat(page.nameFilterInput().getLabelText())
+                                    .as("Name filter label")
+                                    .isEqualTo(EXPECTED_NAME_FILTER_LABEL);
+                            softly.assertThat(page.nameFilterInput().read())
+                                    .as("Name filter initial value")
+                                    .isEmpty();
+
+                            softly.assertThat(page.keychainsTable().get().isPresent())
+                                    .as("Producer keychains table should be present")
+                                    .isTrue();
+                            TableRow header = page.keychainsTable().tHead().rows().get(0);
+                            softly.assertThat(header.cells().get(0).read())
+                                    .as("Keychain column header")
+                                    .isEqualTo(EXPECTED_KEYCHAIN_COLUMN_HEADER);
+                            if (header.cells().size() > 1) {
+                                softly.assertThat(
+                                                header.cells().get(1).get(Gettable.FindPolicy.PRESENT)
+                                                        .map(WebPresentationElement::getText)
+                                                        .orElse("")
+                                        )
+                                        .as("Actions column header should be empty")
+                                        .isEmpty();
+                            }
 
                             List<Integer> sizeValues = page.rowsPerPageSelector().getSizeValues();
-//                            softly.assertThat(sizeValues.size())
-//                                    .as("Rows per page selector should have more than one option")
-//                                    .isGreaterThan(1);
+                            softly.assertThat(sizeValues.size())
+                                    .as("Rows per page selector should have more than one option")
+                                    .isGreaterThan(1);
                             int initialSize = page.rowsPerPageSelector().getSelectedSize();
-//                            softly.assertThat(initialSize)
-//                                    .as("Rows per page should be initialized to the lowest value")
-//                                    .isEqualTo(sizeValues.get(0));
+                            softly.assertThat(initialSize)
+                                    .as("Rows per page should be initialized to the lowest value")
+                                    .isEqualTo(sizeValues.get(0));
 
                             int nextSize = sizeValues.get(1);
                             boolean initialPaginationExists = page.pagination().exists();
