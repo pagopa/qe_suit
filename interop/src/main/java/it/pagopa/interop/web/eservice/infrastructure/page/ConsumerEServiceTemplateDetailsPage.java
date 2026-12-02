@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ConsumerEServiceTemplateGeneralInfoSection;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ConsumerEServiceTemplateTechnicalInfoSection;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.EServiceTemplateThresholdsAndAttributesSection;
@@ -18,7 +19,7 @@ public interface ConsumerEServiceTemplateDetailsPage extends Page {
     Button backToCatalogButton();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
     @XPath(".//div[contains(@class,'MuiChip-root')]")
     Chip statusChip();
