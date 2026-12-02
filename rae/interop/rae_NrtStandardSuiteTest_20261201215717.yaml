@@ -1,5 +1,5 @@
 rae:
-  release: '[INTEROP-2.25.0-RC2]'
+  release: '[INTEROP.2-25.0.RC2]'
   scope: NIGHTLY
   issue_jira: 'https://pagopa.atlassian.net/browse/QA-19899'
   data_ora: '2026-12-01T21:12:28Z'
@@ -5339,10 +5339,10 @@ ko:
       Sostituire /alg con una stringa vuota, mantenendo la proprietà presente.
       Confrontare lo status atteso con la risposta e leggere codice e
       dettaglio dell'eventuale errore.
-    result: "La suite attende HTTP 400; il BFF restituisce HTTP 204. \nViene impostato dunque un algoritmo vuoto,\
+    result: "La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.); il BFF restituisce HTTP 204. \nViene impostato dunque un algoritmo vuoto,\
     \ che funzionalmente è inammissibile.\n"
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11354
-    link_suite_bug: https://pagopa.atlassian.net/browse/QA-18851
+    link_suite_bug: https://pagopa.atlassian.net/browse/QA-18851 , https://pagopa.atlassian.net/browse/QA-19915
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261130214223.yaml
@@ -5512,12 +5512,12 @@ ko:
       atteso con la risposta e leggere codice e dettaglio dell'eventuale
       errore.
     result: |
-      La suite attende HTTP 400; il BFF restituisce HTTP 204.La chiave viene
-      accettata con alg vuoto o composto da soli spazi. Il valore non
+      La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.);
+      il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non
       identifica un algoritmo e deve essere rifiutato. Il difetto di prodotto
       è tracciato in PIN-11354.
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11354
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19915'
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261130214223.yaml
@@ -5594,12 +5594,12 @@ ko:
       Confrontare lo status atteso con la risposta e leggere codice e
       dettaglio dell'eventuale errore.
     result: |
-      La suite attende HTTP 400; il BFF restituisce HTTP 204.La chiave viene
-      accettata con alg vuoto o composto da soli spazi. Il valore non
+      La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.);
+      il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non
       identifica un algoritmo e deve essere rifiutato. Il difetto di prodotto
       è tracciato in PIN-11354.
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11354
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19915'
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261130214223.yaml
@@ -5973,12 +5973,12 @@ ko:
       per ogni scenario una delega distinta, esistente e in stato rifiutabile,
       con un chiamante autorizzato al rifiuto.
     result: |
-      La suite attende HTTP 400; il BFF restituisce HTTP 204. La motivazione
-      composta da soli spazi non fornisce un contenuto effettivo. Il rifiuto
+      La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.);
+      il BFF restituisce HTTP 204. La motivazione composta da soli spazi non fornisce un contenuto effettivo. Il rifiuto
       della delega viene accettato con HTTP 204. Il difetto di prodotto è
       tracciato in PIN-11444.
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11444
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19915'
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261123214209.yaml
@@ -6060,12 +6060,12 @@ ko:
       Il setup iniziale utilizzava una delega assente e riceveva HTTP 404,
       impedendo la verifica della motivazione. Con una delega esistente e
       rifiutabile, la richiesta con rejectionReason di 5.000 caratteri
-      restituisce HTTP 204 anziché 400. Il difetto di prodotto consiste
-      nell'accettazione di una motivazione eccessivamente lunga e nella
+      restituisce HTTP 204 anziché 400.(La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.)
+      Il difetto di prodotto consistenell'accettazione di una motivazione eccessivamente lunga e nella
       mancanza di un limite dichiarato e applicato. Il caso è tracciato in
       PIN-11604.
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11604
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19915'
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261123214209.yaml
@@ -6143,13 +6143,13 @@ ko:
       per ogni scenario una delega distinta, esistente e in stato rifiutabile,
       con un chiamante autorizzato al rifiuto.
     result: |
-      La suite attende HTTP 400; il BFF restituisce HTTP 404. La motivazione
+      La suite attende erroneamente HTTP 200 (dovrebbe attendere HTTP 400. è stato aperto un bug lato QA); il BFF restituisce HTTP 404. La motivazione
       composta da soli spazi non fornisce un contenuto effettivo. La risposta
       di delega assente impedisce di osservare la validazione della
       motivazione. Occorre ripetere il caso con una delega rifiutabile. Il
       difetto di prodotto è tracciato in PIN-11444.
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11444
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19915'
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261123214209.yaml
@@ -6231,12 +6231,12 @@ ko:
       Il setup iniziale utilizzava una delega assente e riceveva HTTP 404,
       impedendo la verifica della motivazione. Con una delega esistente e
       rifiutabile, la richiesta con rejectionReason di 5.000 caratteri
-      restituisce HTTP 204 anziché 400. Il difetto di prodotto consiste
+      restituisce HTTP 204 anziché 400.(La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.) Il difetto di prodotto consiste
       nell'accettazione di una motivazione eccessivamente lunga e nella
       mancanza di un limite dichiarato e applicato. Il caso è tracciato in
       PIN-11603.
     link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11603
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19915'
     matching:
       status: pending_confirmation
       source_rae: rae_NrtStandardSuiteTest_20261123214209.yaml
