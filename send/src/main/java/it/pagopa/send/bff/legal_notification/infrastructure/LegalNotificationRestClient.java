@@ -61,6 +61,7 @@ public class LegalNotificationRestClient extends RestClient {
                         .recipientIdQuery(overrides.get("recipientId"))
                         .startDateQuery(overrides.get("startDate"))
                         .endDateQuery(overrides.get("endDate"))
+                        .sizeQuery(overrides.get("size"))
                         .execute(Function.identity()),
                 BffLegalNotificationsResponse.class
         );
