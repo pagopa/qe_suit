@@ -294,16 +294,12 @@ public class PurposeSteps {
                 .createPurposeFromTemplateAndLinkToEService(purposeTemplate, eService, state);
     }
 
-    @When("il fruitore aggiorna la stima di chiamate giornaliere oltre la sua soglia per la finalità")
-    public void updatePurposeDailyCallsEstimateBeyondThreshold() {
+    @When("un sistema informatico autenticato con ruolo {userM2MRole} per conto del/di {tenant} aumenta la stima di chiamate giornaliere della finalità di {int} rispetto alla soglia per fruitore dell'e-service associato")
+    @When("un utente {userRole} del/di {tenant} aumenta la stima di chiamate giornaliere della finalità di {int} rispetto alla soglia per fruitore dell'e-service associato")
+    public void updatePurposeDailyCallsEstimateBeyondConsumerThreshold(InteropRole role, Tenant tenant, Integer dailyCallsDelta) {
+        authSession.set(role, tenant);
         Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
-        EService eService = entityStore.getById(purpose.getEserviceId(), EService.class)
-                .orElseThrow(() -> new IllegalStateException(
-                        "E-service not found for purpose " + purpose.getId()
-                ));
-        Tenant consumer = Tenant.fromOrganizationId(purpose.getConsumerId());
-        authSession.set(consumer);
-        purposeUseCase.updatePurposeDailyCallsEstimateBeyondThreshold(purpose, eService);
+        purposeUseCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, dailyCallsDelta);
     }
 
     @Then("{tenant} approva la finalità che va in stato {purposeState}")
@@ -351,5 +347,25 @@ public class PurposeSteps {
                 ));
 
         assertThat(actualState).isEqualTo(expectedState);
+    }
+
+    @When("{tenant} tenta di creare una finalità a partire dal proprio template associando l'e-service creato")
+    public void tryCreatePurposeFromTemplateWithReceiveEService(Tenant tenant) {
+        authSession.set(tenant);
+        PurposeTemplate purposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        purposeUseCase.tryCreatePurposeFromTemplate(purposeTemplate, eService);
+    }
+
+    @When("{tenant} tenta di creare una finalità associando l'e-service creato")
+    public void tryCreatePurposeWithReceiveEService(Tenant tenant) {
+        authSession.set(tenant);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        purposeUseCase.tryCreatePurpose(eService);
+    }
+
+    @Then("la creazione della finalità è negata")
+    public void assertPurposeCreationDenied() {
+        purposeUseCase.shouldFailLinkToReceiveEService();
     }
 }
