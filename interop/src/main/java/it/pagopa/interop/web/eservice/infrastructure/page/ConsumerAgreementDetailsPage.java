@@ -11,7 +11,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDet
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsGeneralInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 
 import java.util.List;
 
@@ -22,9 +21,6 @@ public interface ConsumerAgreementDetailsPage extends Page {
 
     @XPath(".//h1")
     Readable<String> pageTitle();
-
-    @XPath(".//a[normalize-space()='Torna alle richieste']")
-    Button backToRequestsButton();
 
     @XPath(".//div[contains(@class,'MuiChip-root')]")
     Chip statusChip();
@@ -53,7 +49,7 @@ public interface ConsumerAgreementDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getPath().equals("Fruizione/Richieste inoltrate/Gestisci richiesta")
+                () -> breadcrumbs().getPath().equals("Fruizione/Richieste inviate/Gestisci richiesta")
                         && pageTitle().read().equals("Gestisci richiesta di fruizione"),
                 isLoaded -> isLoaded,
                 "ConsumerAgreementDetailsPage not loaded"
