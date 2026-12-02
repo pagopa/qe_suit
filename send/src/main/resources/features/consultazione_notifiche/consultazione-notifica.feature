@@ -48,6 +48,7 @@ Feature: Consultazione delle notifiche inviate e download dei documenti probator
   # Destinatari raggiunti entrambi in digitale: i loro eventi sono già in cronologia quando la notifica si perfeziona,
   # mentre l'invio cartaceo di un destinatario parte alcuni minuti dopo.
   @channel:Given=BFF,When=WEB,Then=WEB
+  @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [CONSULTAZIONE_NOTIFICA_MULTI_DESTINATARIO] Cronologia e documenti sono distinti per ciascun destinatario
     Given una notifica multidestinatario creata dalla PA Comune_1 con destinatario di tipo PF con domicilio digitale
     And la notifica raggiunge lo stato "Perfezionata per decorrenza termini"

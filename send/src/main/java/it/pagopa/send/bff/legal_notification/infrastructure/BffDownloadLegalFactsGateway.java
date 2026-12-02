@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 /**
  * Scarica dal BFF le attestazioni opponibili a terzi della notifica, cioè quelle degli eventi della cronologia. Le
@@ -29,7 +28,7 @@ public class BffDownloadLegalFactsGateway implements DownloadLegalFactsGateway {
     @Override
     public List<String> downloadLegalFacts(String iun) {
         BffFullNotificationV1 notification = restClient.read(iun).withPolling(PollingStrategy.UNTIL_SUCCESS).get();
-        return Optional.ofNullable(notification.getTimeline()).orElse(List.of()).stream()
+        return notification.getTimeline().stream()
                 // non tutti gli eventi hanno attestazioni
                 .filter(element -> element.getLegalFactsIds() != null)
                 .flatMap(element -> element.getLegalFactsIds().stream())
