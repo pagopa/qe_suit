@@ -29,7 +29,12 @@ public class BffDeleteNotificationGateway implements DeleteNotificationGateway {
     @Override
     public boolean deleteNotification(String iun) {
         ApiResponse response = (ApiResponse) restClient.delete(iun).withoutPolling().getRaw();
-        if (!response.is2xxSuccessful() || alreadyCancelled(response.as(RequestStatus.class))) {
+        // solo il rifiuto previsto da SEND conta come annullamento respinto: ogni altro errore è un problema del test
+        if (!response.is2xxSuccessful()) {
+            throw new IllegalStateException("Risposta inattesa all'annullamento della notifica " + iun
+                    + ": HTTP " + response.getStatusCode());
+        }
+        if (alreadyCancelled(response.as(RequestStatus.class))) {
             return false;
         }
         PollingUtils.pollUntil(

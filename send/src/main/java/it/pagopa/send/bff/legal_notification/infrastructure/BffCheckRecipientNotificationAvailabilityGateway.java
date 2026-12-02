@@ -13,6 +13,7 @@ import it.pagopa.send.generated.openapi.clients.bff.model.TimelineElementCategor
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -27,6 +28,10 @@ import java.util.stream.IntStream;
 public class BffCheckRecipientNotificationAvailabilityGateway implements CheckRecipientNotificationAvailabilityGateway {
 
     private static final int OK = 200;
+    private static final int NOT_FOUND = 404;
+    // codici d'errore con cui il BFF rifiuta i download di una notifica annullata (atti e bollettini, attestazioni)
+    private static final List<String> CANCELLATION_REFUSALS =
+            List.of("PN_DELIVERY_NOTIFICATIONNOTFOUND", "PN_DELIVERYPUSH_NOTIFICATION_CANCELLED");
     private static final String PAGOPA_ATTACHMENT = "PAGOPA";
 
     private final ReceivedNotificationRestClient restClient;
@@ -54,6 +59,8 @@ public class BffCheckRecipientNotificationAvailabilityGateway implements CheckRe
     private boolean anyLegalFactDownloadable(String iun, BffFullNotificationV1 notification) {
         return notification.getTimeline().stream()
                 .filter(element -> element.getCategory() != TimelineElementCategoryV28.NOTIFICATION_CANCELLED)
+                // non tutti gli eventi hanno attestazioni
+                .filter(element -> element.getLegalFactsIds() != null)
                 .flatMap(element -> element.getLegalFactsIds().stream())
                 .map(BffLegalFactId::getKey)
                 .anyMatch(key -> succeeds(restClient.downloadLegalFact(iun, key)));
@@ -67,7 +74,20 @@ public class BffCheckRecipientNotificationAvailabilityGateway implements CheckRe
                 .anyMatch(index -> succeeds(restClient.downloadPaymentAttachment(iun, PAGOPA_ATTACHMENT, index)));
     }
 
+    /**
+     * Vero se il download riesce, falso se il BFF lo rifiuta come previsto per una notifica annullata (404 con il codice
+     * di notifica non trovata o annullata); ogni altra risposta è un errore, che non deve passare per un rifiuto.
+     */
     private static boolean succeeds(TestChain<?> download) {
-        return ((ApiResponse) download.withoutPolling().getRaw()).getStatusCode() == OK;
+        ApiResponse response = (ApiResponse) download.withoutPolling().getRaw();
+        if (response.getStatusCode() == OK) {
+            return true;
+        }
+        String body = new String(response.asByteArray(), StandardCharsets.UTF_8);
+        if (response.getStatusCode() == NOT_FOUND && CANCELLATION_REFUSALS.stream().anyMatch(body::contains)) {
+            return false;
+        }
+        throw new IllegalStateException("Risposta inattesa a un download del destinatario: HTTP "
+                + response.getStatusCode() + " " + body);
     }
 }
