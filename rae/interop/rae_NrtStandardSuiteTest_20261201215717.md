@@ -2,7 +2,7 @@
 
 | Campo | Valore |
 | --- | --- |
-| Release | [INTEROP-2.25.0-RC2] |
+| Release | [INTEROP.2-25.0.RC2] |
 | Scope | NIGHTLY |
 | Issue Jira | https://pagopa.atlassian.net/browse/QA-19899 |
 | Data e ora | 2026-12-01T21:12:28Z |
@@ -5811,23 +5811,40 @@ Expected status code <400> but was <200>.
 
 ### 39. BffClientContractTest::createKey::[payload] REPLACED_WITH_EMPTY_STRING @ /alg
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 5 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 22 del testo iniziale</code></p>
+<p><strong>2. Variazione da verificare</strong></p>
+<p>Storico QA: <code>{&quot;alg&quot;:&quot;&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUE5akM2ZWZNcGRDR21tU29QK3dVLwpGTGNqWWsvZDZocGt6anB0WUxQSkE0Zks4YkZEd04ram9NOUwvaURpT3hRb3FEcUVwdU1lcHZObStBTno0M3M4ClBIaktqMXJjbUpDaUE3YjV3YzdHNjZBMzZsdDhGR0lmV0x0bGNGbTJMbCs1aHVWWVJYaENIQ3ZmUWJNUkd2MkkKTW1keitIZThRZ3dpcFRJMUY2Y3ExZ3RhZ3k0OXhKOVJnYXNaT1dFOFEzQTloeGtQRjhUVXlUZGtlWDJxK1VoZApXekxpbjV3Zk5Oalo4bnFWVVBHZ0ZLeU9rS0FJMHREM1k4cjQ2d29wZ2t1ekF6TGI4RWVlUW9IRng1NGNldXhlClNTMkp0NzJwNXB5WGFjMHRjSVA2VFBnd21udWF1Sjk0Y3Z1YzBiY242Zm0rczdFUUFVTHVwRlpzRjAzQ0pQdUIKWVFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==&quot;,&quot;name&quot;:&quot;__RAE_QA_APPROVED_DYNAMIC__&quot;,&quot;use&quot;:&quot;SIG&quot;}, {&quot;alg&quot;:&quot;&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFxamswbXNyWDRFN213L3A0VGNlKwpyeTFPTGY1bXY0SWxub1ZJK3cyNHVOL29QYzVXQTdsd1FUS0RLaDAwV0hpVHdjbkQrYmFHZStvZXgxSWRmR0VHClNEeDlDUXg0QXA5YisrNUpRUURLV1BxRzl0QUFubm9GSlBDdkVjU1JFN1RWS3BJT3RaUjIzZklON2NzU25IS1cKTTJhdnpKR2R2VHhkcldmQkhEYUtoR1RSYnl3VTcyOGRkK1F1Z1c2VElmQlNWUHRRdExvU1U4djVjOTIxOGM0ZApYb05OSjhhSUVaQnBTT0JscmxJYUJOWmF4VGpqZ3dMY0tjaGxMUm9RQktNamhXMjNoQlRqRjhhL0dLZjRhVFlsCkNWU2ptKzBIRnhWVEtZMW5Ydk1SVmN3cWJ4UC9SU</code> &nbsp; Log corrente: <code>{&quot;alg&quot;:&quot;&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2aHdVaE42ZC90Y1J0dkp4ZmxncQo2STBabGs3dmgweWY0a2Y1WHRiMElzNnZBUkhMWFNhOEpYZkw2MHdNZHdvQjlqQ2Z4Z0F3N2dNNE5FOU9QYlpvCi9ET2RKR0Z2RE16N041ZWx1OUVTeTRzenlTaGYya0h3ODIvanh0WUIwVjl5TkZ1bHdUTTNONXJTY2pPRU5XTnEKc1pTcVEyY2t4aDRNUTN3RU1MdStGQ0luYU5EZkdTWU1EYTlXMUpOSGdnb2lXYjVEVUxieWVWRldEblNweXNYegpFZWlaanpWMU5tMlhXRVVhVCt0VmozdkRaNjBDSVUwcDBJeDM4cE9BTXR0YUVKeWhVcEZrcGJKZENRNTBxYkhSCmZnRUFFdU5JczczUERhSVpBU2hNYytqM09ZNDRsL2krRDBya0tzeGkzY1l3MS9LaFJYZTRTTnNpNjh0ajJJSDgKNXdJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==&quot;,&quot;name&quot;:&quot;__RAE_QA_APPROVED_DYNAMIC__&quot;,&quot;use&quot;:&quot;SIG&quot;}</code></p>
+<p><strong>3. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>4. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>5. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-La suite attende HTTP 400; il BFF restituisce HTTP 204. Viene impostato dunque un algoritmo vuoto, che funzionalmente è inammissibile.
+La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.); il BFF restituisce HTTP 204. Viene impostato dunque un algoritmo vuoto, che funzionalmente è inammissibile.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_EMPTY_STRING di BffClientContractTest::createKey su POST /clients/{clientId}/keys. Sostituire /alg con una stringa vuota, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11354
 
-**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-18851
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
@@ -5945,21 +5962,40 @@ Expected status code <200> but was <409>.
 
 ### 41. BffProducerKeychainContractTest::createProducerKey::[payload] REPLACED_WITH_EMPTY_STRING @ /alg
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 5 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 22 del testo iniziale</code></p>
+<p><strong>2. Variazione da verificare</strong></p>
+<p>Storico QA: <code>{&quot;alg&quot;:&quot;&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2Wlp1WGNKTjFqb0IzZnBXTFN6aAp0OHhzSmdaQ2RBWXFxZU5Sb2VJZU1JRTVzb1U2VXBhdmdXMk5BaENiTkNnbHp5eE53cy9oRitJOTZYeHkydW9sCmY3Q1BoZGVvNVlwV091OFhIeCtCUHhyalNNRjR0bTlVbTRPMUxsclUrVmFXZVR6dDhOeVpJaERzOW56T2V6VHgKNTAwWXhOUkdRODRnaFZGYWwzWVJ4aDlBYlNBUWhrSVFGd3dmSDJSQWJ2V3hCRVJjbnFRL2JBVmRiRFJNSDljKwpmUUdXVVhkdncxVUFqWUdUMGNlOEV0UFhyWEE4bnFUSGlGcGs5Z0pVY1RSUlBjdkx2WFQ0YXI3TkZUeVI3dm02CnZacitVM2JNWFZEUWVUUnE5RUkrU3NYNjZxUlhFU1NxRXN0Z241SWpsdm41ZFUyc1l1Sk5DY2E5VjhQMy9tdGcKV1FJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==&quot;,&quot;name&quot;:&quot;__RAE_QA_APPROVED_DYNAMIC__&quot;,&quot;use&quot;:&quot;SIG&quot;}, {&quot;alg&quot;:&quot;&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFyc2VYTDZ1VHgvSTQzRDMvNkxnMgppTEhpVllWOVJpNEdZWWtwNjRjTGNZNzZQL2JWWnBtTmh0alhoYXIyUVJ2TnA3VElnQXBzRENqSzZYbnBZMCtlCkRXdjhlZHBjUVg2WGxGNERCUGtWRjRMVmZzYk1sdndoNXlvNzZQM3dnU0VOV3h2RVM1SGlGWENWQlZMaERSNXUKM0FtdmFrcmJseUtwbEJwYy8xb0FvaWNrT1MzTU5PZ0t1NnVxWityMk14amM5RFdKbmxJSzVVaHRaYW9KbzU3UQpwMlZuTDJ5OHFBT0xqSGhibUlwQm5uZmhXbXRzREs4V01jR0JEd0tHMVRkWDhGRjFzV2FrQWdTODllK1ZhejZvCm1WVEtFSDErOGQ1YlhtektPQTJJM3I0TWEwcXd3b</code> &nbsp; Log corrente: <code>{&quot;alg&quot;:&quot;&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF0dWRxRkZtYmtmY0w3bllhSndrLwpnUThpTDZ5RHdEdFRvZDFZNUk1R0NEN2ExMmtmQnFqV2FIMlJWNU5qT2lZYWxsWXovYXVDUUUwOUIyZzJESEduCml0MFNKdjZZWFRkdVZUQU10VXFkUTVGZkY1dkpwbFZ2Qy9SbW02MFhhaVcvVFNnaXV6TEhRcUZ0UmxhQnpIMEgKemVydkhIUEwwWm9iWFNlTmxtRElNMEh4bGZmWmpZMVpvUUE5SExidGlCN2ZPdS9UN3Mva1UzWEorZHZ4d2o1NQpwSVdnKzRrbkRacDRSN3h2YVJueG1ST1U4UUdSeVpFcnpCMGJ5SGo5aWJ4c2VzOW0vMk5nV0NGa1pGUGNadzRxCmtJbWpjVUpsRGhiT3VXZEVSbFpiQlB5RGVXOENkVzQvTzJESFBkRFhXM280U0ZFald0OEFkbTJzcXpIYitRZisKandJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==&quot;,&quot;name&quot;:&quot;__RAE_QA_APPROVED_DYNAMIC__&quot;,&quot;use&quot;:&quot;SIG&quot;}</code></p>
+<p><strong>3. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>4. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>5. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-La suite attende HTTP 400; il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non identifica un algoritmo e deve essere rifiutato. Il difetto di prodotto è tracciato in PIN-11354.
+La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.); il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non identifica un algoritmo e deve essere rifiutato. Il difetto di prodotto è tracciato in PIN-11354.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_EMPTY_STRING di BffProducerKeychainContractTest::createProducerKey su POST /producerKeychains/{producerKeychainId}/keys. Sostituire /alg con una stringa vuota, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11354
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
@@ -6010,21 +6046,40 @@ Expected status code <200> but was <204>.
 
 ### 42. BffProducerKeychainContractTest::createProducerKey::[payload] REPLACED_WITH_BLANK_STRING @ /alg
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 5 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 22 del testo iniziale</code></p>
+<p><strong>2. Variazione da verificare</strong></p>
+<p>Storico QA: <code>&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUE0QVpBU2pqTmp1SWVNQ292WUZqQQoxTmRMbmRRWXFoS3FrWURwTjEzOUdBYittZDJYcndKK2pFMVJvM1NWMVVaNS9oajVQcXMySmtLVElwbU03VEkrCm43Wjk3SFlxTmZ1Qi9QY0hwVm9oTnp1NVFPMGpMUzdYSDdjY1JQYjlmUkNyQ29IWjRQdERia0oxRzRQZTRNeDYKRlp4NU1ERFZLaEhXTy9aaTFwSk5kSWQwcFNPYjI2ajlnNjBmZlNpdkRTRVZNWllCeGdrSW5LeGh3OUtYZDR3SQpaSnh6bWdSRUhtUDFOQjRHTWd6aGV3VUtWZE1UN1NrUHFTTTBqd1JtT1loeWFnQ0phaGc1TEN6TWE5cklUUDFwCkpsUHhNbkt2eG1pYmN1Y0x3bUhocTh6Smxra1EyeDRFeW5Oc0gxd2ZFcGFIL3NyaUtDVmxPeGdKRXBpYTlnS2gKQVFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==&quot;,&quot;name&quot;:&quot;__RAE_QA_APPROVED_DYNAMIC__&quot;,&quot;use&quot;:&quot;SIG&quot;}, &quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUEydExKckl1aklEMWgyNnliQmZpNgpSeURVa1MxNkE0VVJCYytLMnlVdUswMjJwZ3BpcHdZRzVRdzV4RGIxYTR5V1NwSW1iZUl6MkRhQVZaYXkrVC9LClBHcFFsVzBUQVl4NlhZUGhvNGQ5ZStDNDZlOVBYNXA5TGI2bVplWUNhdzhmcUtvSWlvMTk2dnlranJJb3FlMGoKcXFvcVBiajRKQkNYa05COXRySE1SN3dIWGJubjNrT0svSTJudVU2NjZxV0ROZ3pqVW1WNlNWWTlabWltWWIyTApDcXMwQkFzSXVOYW5PZjVFd1RTNFVnTElIUDNtNEJnSUlTU0RyWTNBY2dmUzJHSlhJdjZJWlpEYkRYUGEwZVJ0CmJYM0VYV09ob1dMYTFzNGZDNU5tU0liYVZYMWVEM3pJQ2dnZEJ2NEE2Y</code> &nbsp; Log corrente: <code>&quot;,&quot;key&quot;:&quot;LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUE1SWl3dzNXMjVhb1FrOHhTdVR2VQpPTWNEbjhadDRmN0ViOTIwSlI5cmVaTnhKKzdEenRDWkxZaUgwYXBHMGRIRVJXMzhGRlBEVWlZQ09vTTBtZ01jCmdUL21qTGo0aEZscUdac2RHUjllUU50MXlpM1dNZFJJb3pLR1NrWW0rZ0Z5R1NzZ21ZVlJ3bkp2S1BFWmc2ZGEKb21tU1hYMDk5bm9vT1FpZ0JPMmM5NlZhRmtqSlJaaWdSUlFWMU1UMjgzT3NybnB3SmlxQStJUWNlMXI1VEhSTgpVSzdRcDVpNXhHQUErdjAzT0daVWJvQ3JYNGtDUUl6WmxDb2RzYjNyRzZGZUxaSG5ZRDE3Zm1iRzFqNytuL3ZqCnlPZ1R4d0FMQk4zZzZ4WHlFTXZSSmVEUGlYdGo3WDR0S29JY1Jhbmpaay9hRWFBZVVZMWlwd2F3NTFaVkFVZnEKTXdJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==&quot;,&quot;name&quot;:&quot;__RAE_QA_APPROVED_DYNAMIC__&quot;,&quot;use&quot;:&quot;SIG&quot;}</code></p>
+<p><strong>3. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>4. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>5. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-La suite attende HTTP 400; il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non identifica un algoritmo e deve essere rifiutato. Il difetto di prodotto è tracciato in PIN-11354.
+La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.); il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non identifica un algoritmo e deve essere rifiutato. Il difetto di prodotto è tracciato in PIN-11354.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffProducerKeychainContractTest::createProducerKey su POST /producerKeychains/{producerKeychainId}/keys. Sostituire /alg con tre spazi e controllare che il valore venga trasmesso senza normalizzazioni. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11354
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
@@ -6322,21 +6377,38 @@ Expected status code <400> but was <200>.
 
 ### 47. BffDelegationContractTest::rejectConsumerDelegation::[payload] REPLACED_WITH_BLANK_STRING @ /rejectionReason
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 4 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 22 del testo iniziale</code></p>
+<p><strong>2. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>3. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>4. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-La suite attende HTTP 400; il BFF restituisce HTTP 204. La motivazione composta da soli spazi non fornisce un contenuto effettivo. Il rifiuto della delega viene accettato con HTTP 204. Il difetto di prodotto è tracciato in PIN-11444.
+La suite attende HTTP 400 (La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.); il BFF restituisce HTTP 204. La motivazione composta da soli spazi non fornisce un contenuto effettivo. Il rifiuto della delega viene accettato con HTTP 204. Il difetto di prodotto è tracciato in PIN-11444.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffDelegationContractTest::rejectConsumerDelegation su POST /consumers/delegations/{delegationId}/reject. Sostituire /rejectionReason con tre spazi e controllare che il valore venga trasmesso senza normalizzazioni. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore. Predisporre per ogni scenario una delega distinta, esistente e in stato rifiutabile, con un chiamante autorizzato al rifiuto.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11444
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
@@ -6390,21 +6462,38 @@ Expected status code <200> but was <204>.
 
 ### 48. BffDelegationContractTest::rejectConsumerDelegation::[payload] REPLACED_WITH_LONG_STRING @ /rejectionReason
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 4 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 23 del testo iniziale</code></p>
+<p><strong>2. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>3. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>4. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-Il setup iniziale utilizzava una delega assente e riceveva HTTP 404, impedendo la verifica della motivazione. Con una delega esistente e rifiutabile, la richiesta con rejectionReason di 5.000 caratteri restituisce HTTP 204 anziché 400. Il difetto di prodotto consiste nell'accettazione di una motivazione eccessivamente lunga e nella mancanza di un limite dichiarato e applicato. Il caso è tracciato in PIN-11604.
+Il setup iniziale utilizzava una delega assente e riceveva HTTP 404, impedendo la verifica della motivazione. Con una delega esistente e rifiutabile, la richiesta con rejectionReason di 5.000 caratteri restituisce HTTP 204 anziché 400.(La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.) Il difetto di prodotto consistenell'accettazione di una motivazione eccessivamente lunga e nella mancanza di un limite dichiarato e applicato. Il caso è tracciato in PIN-11604.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_LONG_STRING di BffDelegationContractTest::rejectConsumerDelegation su POST /consumers/delegations/{delegationId}/reject. Sostituire /rejectionReason con una stringa di 5.000 caratteri, mantenendo validi gli altri dati. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore. Predisporre per ogni scenario una delega distinta, esistente e in stato rifiutabile, con un chiamante autorizzato al rifiuto.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11604
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
@@ -6458,21 +6547,38 @@ Expected status code <200> but was <204>.
 
 ### 49. BffDelegationContractTest::rejectProducerDelegation::[payload] REPLACED_WITH_BLANK_STRING @ /rejectionReason
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 4 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 22 del testo iniziale</code></p>
+<p><strong>2. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>3. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>4. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-La suite attende HTTP 400; il BFF restituisce HTTP 404. La motivazione composta da soli spazi non fornisce un contenuto effettivo. La risposta di delega assente impedisce di osservare la validazione della motivazione. Occorre ripetere il caso con una delega rifiutabile. Il difetto di prodotto è tracciato in PIN-11444.
+La suite attende erroneamente HTTP 200 (dovrebbe attendere HTTP 400. è stato aperto un bug lato QA); il BFF restituisce HTTP 404. La motivazione composta da soli spazi non fornisce un contenuto effettivo. La risposta di delega assente impedisce di osservare la validazione della motivazione. Occorre ripetere il caso con una delega rifiutabile. Il difetto di prodotto è tracciato in PIN-11444.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffDelegationContractTest::rejectProducerDelegation su POST /producers/delegations/{delegationId}/reject. Sostituire /rejectionReason con tre spazi e controllare che il valore venga trasmesso senza normalizzazioni. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore. Predisporre per ogni scenario una delega distinta, esistente e in stato rifiutabile, con un chiamante autorizzato al rifiuto.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11444
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
@@ -6526,21 +6632,38 @@ Expected status code <200> but was <204>.
 
 ### 50. BffDelegationContractTest::rejectProducerDelegation::[payload] REPLACED_WITH_LONG_STRING @ /rejectionReason
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 4 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Variazione da verificare</strong></p>
+<p>Storico QA: <code>POLICY_UNKNOWN</code> &nbsp; Log corrente: <code>INFERRED_VALID</code></p>
+<p>Contesto: <code>- expectationOrigin: POLICY_UNKNOWN - responseStatus:</code> → <code>- expectationOrigin: INFERRED_VALID - responseStatus:</code></p>
+<p>Posizione: <code>Token 23 del testo iniziale</code></p>
+<p><strong>2. Invariante modificata</strong></p>
+<p>Storico QA: <code>&lt;400&gt;</code> &nbsp; Log corrente: <code>&lt;200&gt;</code></p>
+<p>Contesto: <code>status code &lt;400&gt; but was</code> → <code>status code &lt;200&gt; but was</code></p>
+<p>Posizione: <code>Riga 2 dopo lo stack, token 4</code></p>
+<p><strong>3. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2</code> &nbsp; Log corrente: <code>it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0</code></p>
+<p><strong>4. Posizione dello stack modificata</strong></p>
+<p>Storico QA: <code>94</code> &nbsp; Log corrente: <code>61</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-Il setup iniziale utilizzava una delega assente e riceveva HTTP 404, impedendo la verifica della motivazione. Con una delega esistente e rifiutabile, la richiesta con rejectionReason di 5.000 caratteri restituisce HTTP 204 anziché 400. Il difetto di prodotto consiste nell'accettazione di una motivazione eccessivamente lunga e nella mancanza di un limite dichiarato e applicato. Il caso è tracciato in PIN-11603.
+Il setup iniziale utilizzava una delega assente e riceveva HTTP 404, impedendo la verifica della motivazione. Con una delega esistente e rifiutabile, la richiesta con rejectionReason di 5.000 caratteri restituisce HTTP 204 anziché 400.(La suite si aspetta erroneamente HTTP 200, mentre lo status code atteso è 400. È stato aperto un bug a carico del team QA.) Il difetto di prodotto consiste nell'accettazione di una motivazione eccessivamente lunga e nella mancanza di un limite dichiarato e applicato. Il caso è tracciato in PIN-11603.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_LONG_STRING di BffDelegationContractTest::rejectProducerDelegation su POST /producers/delegations/{delegationId}/reject. Sostituire /rejectionReason con una stringa di 5.000 caratteri, mantenendo validi gli altri dati. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore. Predisporre per ogni scenario una delega distinta, esistente e in stato rifiutabile, con un chiamante autorizzato al rifiuto.
 
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
-
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11603
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19915
 
 **ERROR LOG**
 
