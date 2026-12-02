@@ -6,7 +6,7 @@ import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.ApiClient;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.api.ClientsApi;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.Client;
-import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ClientUpdateSeed;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.PatchUpdateClientSeed;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
@@ -33,19 +33,19 @@ public class M2MClientRestClient extends RestClient {
         );
     }
 
-    public TestChain<Client> updateClient(UUID clientId, ClientUpdateSeed clientUpdateSeed) {
+    public TestChain<Client> updateClient(UUID clientId, PatchUpdateClientSeed clientUpdateSeed) {
         // TODO serve il rilascio di PIN-11333 per fixare errore con rotta PATCH /clients/{clientId} su M2M
         // Per QA tracciato il problema con PIN-11637
         return execute(
                 () -> {
                     Map<String, String> payload = new LinkedHashMap<>();
                     if (clientUpdateSeed.getName() != null) {
-                        payload.put(ClientUpdateSeed.JSON_PROPERTY_NAME, clientUpdateSeed.getName());
+                        payload.put(PatchUpdateClientSeed.JSON_PROPERTY_NAME, clientUpdateSeed.getName());
                     }
                     if (clientUpdateSeed.getDescription() != null) {
-                        payload.put(ClientUpdateSeed.JSON_PROPERTY_DESCRIPTION, clientUpdateSeed.getDescription());
+                        payload.put(PatchUpdateClientSeed.JSON_PROPERTY_DESCRIPTION, clientUpdateSeed.getDescription());
                     }
-                    return clientsApi.updateClient()
+                    return clientsApi.patchUpdateClient()
                             .clientIdPath(clientId)
                             .reqSpec(reqSpec -> reqSpec
                                     .setContentType("application/merge-patch+json; charset=UTF-8")
