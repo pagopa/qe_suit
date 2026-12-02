@@ -38,6 +38,7 @@ Feature: Consultazione delle notifiche inviate e download dei documenti probator
     Then i documenti vengono scaricati
 
   @channel:Given=BFF,When=WEB,Then=WEB
+  @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [CONSULTAZIONE_NOTIFICA_DOWNLOAD_ATTESTAZIONI] Download delle attestazioni opponibili a terzi di una notifica perfezionata
     Given una notifica monodestinatario creata dalla PA Comune_1 con destinatario di tipo PG con domicilio digitale
     And la notifica raggiunge lo stato "Perfezionata per decorrenza termini"
