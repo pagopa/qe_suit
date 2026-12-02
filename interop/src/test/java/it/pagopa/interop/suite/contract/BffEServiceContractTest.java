@@ -336,7 +336,9 @@ public class BffEServiceContractTest {
                                 BffCompactCatalogEServicesQueryParams::getStates,
                                 BffCompactCatalogEServicesQueryParams::getAgreementStates,
                                 BffCompactCatalogEServicesQueryParams::getPersonalData,
-                                BffCompactCatalogEServicesQueryParams::getIsConsumerDelegable
+                                BffCompactCatalogEServicesQueryParams::getIsConsumerDelegable,
+                                p -> p.getStates().get(0),
+                                p -> p.getAgreementStates().get(0)
                         )
                 )
                 .targets(
@@ -344,7 +346,8 @@ public class BffEServiceContractTest {
                                 FuzzScenario.REPLACED_WITH_NULL,
                                 FuzzScenario.REPLACED_WITH_EMPTY_STRING,
                                 FuzzScenario.REPLACED_WITH_BLANK_STRING,
-                                FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER
+                                FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER,
+                                FuzzScenario.REPLACED_WITH_URL_INJECTION
                         ),
                         expectSuccess(),
                         List.of(BffCompactCatalogEServicesQueryParams::getQ)
