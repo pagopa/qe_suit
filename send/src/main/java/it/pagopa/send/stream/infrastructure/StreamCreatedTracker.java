@@ -11,7 +11,7 @@ import java.util.function.Consumer;
 /**
  * Registro degli stream creati dai contract test di {@code createEventStream}. Un caso di fuzzing
  * che muta il {@code title} e viene accettato crea uno stream senza il prefisso di test: qui lo si
- * traccia dalla risposta, cosi' che il purge di {@code StreamJourney} possa rimuoverlo.
+ * traccia dalla risposta, cosi' che il purge del contract test possa rimuoverlo.
  */
 @Component
 public class StreamCreatedTracker {

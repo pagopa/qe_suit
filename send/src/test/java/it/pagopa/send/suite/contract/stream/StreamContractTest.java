@@ -7,13 +7,12 @@ import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
-import it.pagopa.send.common.journey.application.SendJourney;
-import it.pagopa.send.common.stream.domain.EventStream;
-import it.pagopa.send.common.user.domain.User;
+import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.generated.openapi.clients.stream.ApiClient;
 import it.pagopa.send.generated.openapi.clients.stream.model.StreamCreationRequestV30;
+import it.pagopa.send.generated.openapi.clients.stream.model.StreamMetadataResponseV30;
 import it.pagopa.send.generated.openapi.clients.stream.model.StreamRequestV30;
 import it.pagopa.send.stream.infrastructure.StreamCreatedTracker;
 import it.pagopa.send.stream.infrastructure.StreamRequestFactory;
@@ -30,10 +29,14 @@ import org.springframework.test.context.TestConstructor;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import static it.pagopa.send.stream.infrastructure.config.StreamApiContractConfig.DEFAULT_SUCCESS_STATUS_CODE;
+import static it.pagopa.send.stream.infrastructure.config.StreamApiContractConfig.REMOVE_SUCCESS_STATUS_CODE;
+import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.is;
 
 /**
  * Contract test (fuzzing) delle API B2B pn-stream v3.0 ({@code pn-stream-api-external.yaml}).
@@ -50,11 +53,15 @@ import static it.pagopa.send.stream.infrastructure.config.StreamApiContractConfi
  * </ol>
  * Fuori scope: {@code GET /status} (healthcheck) e il fuzz della query {@code lastEventId}.
  * <p>
- * Ogni caso che richiede uno {@code streamId} usa uno stream nuovo creato via
- * {@link SendJourney#withFreshStream(User)}. Lo spec ammette al massimo 10 stream attivi per PA:
- * il Journey rimuove gli stream di test prima di ogni creazione, la classe e' serializzata con
- * {@link ResourceLock} ({@code @Execution} e' vietata sui ContractTest da {@code ArchitectureRulesTest})
- * e a inizio/fine classe si rimuovono i residui.
+ * Ogni caso che richiede uno {@code streamId} usa uno stream nuovo creato direttamente via
+ * {@link ApiClient}. Lo spec ammette al massimo 10 stream attivi per PA: prima di ogni creazione si
+ * rimuovono gli stream di test (prefisso {@link StreamRequestFactory#TEST_STREAM_PREFIX} o tracciati
+ * da {@link StreamCreatedTracker}), la classe e' serializzata con {@link ResourceLock}
+ * ({@code @Execution} e' vietata sui ContractTest da {@code ArchitectureRulesTest}) e a inizio/fine
+ * classe si rimuovono i residui.
+ * <p>
+ * I supplier di payload/pathParams girano prima dell'autenticazione del caso: gli helper di fixture
+ * impostano quindi da se' l'utenza in sessione.
  * <p>
  * Aspettative derivate dallo spec, da confermare al primo run annotando qui gli scostamenti.
  */
@@ -84,39 +91,39 @@ public class StreamContractTest {
     private final SendHttpContractValidator httpContractValidator;
     private final SendHttpContractValidator createHttpContractValidator;
     private final SendHttpContractValidator removeHttpContractValidator;
-    private final SendJourney sendJourney;
-    private final UserProvider userProvider;
     private final StreamRequestFactory requestFactory;
     private final StreamCreatedTracker createdTracker;
+    private final CurrentUserSession currentUserSession;
+    private final UserProvider userProvider;
 
     public StreamContractTest(
             @Qualifier("streamApiClient") ApiClient apiClient,
             @Qualifier("streamHttpContractValidator") SendHttpContractValidator httpContractValidator,
             @Qualifier("streamCreateHttpContractValidator") SendHttpContractValidator createHttpContractValidator,
             @Qualifier("streamRemoveHttpContractValidator") SendHttpContractValidator removeHttpContractValidator,
-            SendJourney sendJourney,
-            UserProvider userProvider,
             StreamRequestFactory requestFactory,
-            StreamCreatedTracker createdTracker
+            StreamCreatedTracker createdTracker,
+            CurrentUserSession currentUserSession,
+            UserProvider userProvider
     ) {
         this.apiClient = apiClient;
         this.httpContractValidator = httpContractValidator;
         this.createHttpContractValidator = createHttpContractValidator;
         this.removeHttpContractValidator = removeHttpContractValidator;
-        this.sendJourney = sendJourney;
-        this.userProvider = userProvider;
         this.requestFactory = requestFactory;
         this.createdTracker = createdTracker;
+        this.currentUserSession = currentUserSession;
+        this.userProvider = userProvider;
     }
 
     @BeforeAll
     void purgeLeftoversFromPreviousRuns() {
-        sendJourney.purgeTestStreams(owner());
+        purgeTestStreams();
     }
 
     @AfterAll
     void purgeCreatedStreams() {
-        sendJourney.purgeTestStreams(owner());
+        purgeTestStreams();
     }
 
     @TestFactory
@@ -125,7 +132,7 @@ public class StreamContractTest {
                 .as(OWNER)
                 .apiCall(() -> apiClient.streams().createEventStreamV30())
                 .payload(() -> {
-                    sendJourney.purgeTestStreams(owner());
+                    purgeTestStreams();
                     return requestFactory.creationRequest();
                 })
                 .targets(FuzzScenario.REPLACED_WITH_NULL, createdTracker.tracking(expectSuccess()), CREATION_NULLABLE_FIELDS)
@@ -185,13 +192,36 @@ public class StreamContractTest {
                 .pathParams(this::freshStreamPathParams));
     }
 
+    /**
+     * Rimuove gli stream di test e ne crea uno nuovo, restituendone lo {@code streamId} come path param.
+     */
     private Map<String, Object> freshStreamPathParams() {
-        EventStream stream = sendJourney.withFreshStream(owner()).get(EventStream.class);
-        return Map.of("streamId", stream.getId());
+        purgeTestStreams();
+        StreamMetadataResponseV30 created = apiClient.streams().createEventStreamV30()
+                .body(requestFactory.creationRequest())
+                .executeAs(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE).extract().response());
+        return Map.of("streamId", created.getStreamId());
     }
 
-    private User owner() {
-        return userProvider.resolve(OWNER);
+    /**
+     * Rimuove gli stream di test dell'ente: titolo con prefisso di test o tracciati alla creazione
+     * (casi di fuzzing accettati con {@code title} mutato). Uno stream gia' assente non e' un errore.
+     */
+    private void purgeTestStreams() {
+        currentUserSession.setUser(userProvider.resolve(OWNER));
+        apiClient.streams().listEventStreamsV30()
+                .executeAs(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE).extract().response())
+                .stream()
+                .filter(stream -> createdTracker.isTracked(stream.getStreamId())
+                        || (stream.getTitle() != null && stream.getTitle().startsWith(StreamRequestFactory.TEST_STREAM_PREFIX)))
+                .forEach(stream -> removeStream(stream.getStreamId()));
+    }
+
+    private void removeStream(UUID streamId) {
+        apiClient.streams().removeEventStreamV30()
+                .streamIdPath(streamId)
+                .execute(r -> r.then().statusCode(anyOf(is(REMOVE_SUCCESS_STATUS_CODE), is(404))));
+        createdTracker.forget(streamId);
     }
 
     /**

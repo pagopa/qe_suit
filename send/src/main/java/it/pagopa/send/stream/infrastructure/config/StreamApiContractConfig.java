@@ -17,19 +17,11 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.UnaryOperator;
 
 /**
- * Validator e policy dei contract test pn-stream v3.0, sul modello di {@code BffApiContractConfig}
- * di interop: tutti gli scenari standard a 400 (SQL injection inclusa), NIL uuid 404 (risorsa inesistente), XSS
- * 403 (bloccata dal WAF del gateway, da confermare al primo run). Lo status di successo dipende dall'operazione (lo spec dichiara
- * 204 per remove, 200 per tutte le altre), da qui le policy distinte, come in {@code M2Mv3ApiContractConfig}:
- * <ul>
- *   <li>{@code streamHttpContractValidator}: successo 200;</li>
- *   <li>{@code streamCreateHttpContractValidator}: successo 200, ogni risposta e' tracciata per
- *       rimuovere gli stream creati (limite di 10 stream attivi per PA);</li>
- *   <li>{@code streamRemoveHttpContractValidator}: successo 204.</li>
- * </ul>
+ * Contract test pn-stream v3.0: scenari standard a 400, NIL uuid 404, XSS 403 (WAF). Lo spec
+ * dichiara 204 per remove e 200 per tutte le altre operazioni, da qui le policy distinte; la policy
+ * di create traccia ogni risposta per rimuovere gli stream creati (limite di 10 stream per PA).
  */
 @Configuration(proxyBeanMethods = false)
 public class StreamApiContractConfig {
@@ -58,80 +50,83 @@ public class StreamApiContractConfig {
 
     @Bean("streamApiContractPolicy")
     HttpContractPolicy streamApiContractPolicy() {
-        return policy(DEFAULT_SUCCESS_STATUS_CODE, UnaryOperator.identity());
-    }
-
-    @Bean("streamCreateApiContractPolicy")
-    HttpContractPolicy streamCreateApiContractPolicy(StreamCreatedTracker createdTracker) {
-        return policy(DEFAULT_SUCCESS_STATUS_CODE, createdTracker::tracking);
+        return HttpContractPolicy.builder()
+                .successStatus(DEFAULT_SUCCESS_STATUS_CODE)
+                .scenarioStatus(VALIDATION_ERROR_SCENARIOS, 400)
+                .scenarioStatus(FuzzScenario.REPLACED_WITH_NIL_UUID, 404)
+                .scenarioStatus(FuzzScenario.REPLACED_WITH_XSS, 403)
+                .build();
     }
 
     @Bean("streamRemoveApiContractPolicy")
     HttpContractPolicy streamRemoveApiContractPolicy() {
-        return policy(REMOVE_SUCCESS_STATUS_CODE, UnaryOperator.identity());
+        return HttpContractPolicy.builder()
+                .successStatus(REMOVE_SUCCESS_STATUS_CODE)
+                .scenarioStatus(VALIDATION_ERROR_SCENARIOS, 400)
+                .scenarioStatus(FuzzScenario.REPLACED_WITH_NIL_UUID, 404)
+                .scenarioStatus(FuzzScenario.REPLACED_WITH_XSS, 403)
+                .build();
+    }
+
+    @Bean("streamCreateApiContractPolicy")
+    HttpContractPolicy streamCreateApiContractPolicy(StreamCreatedTracker createdTracker) {
+        return HttpContractPolicy.builder()
+                .success(createdTracker.tracking(status(DEFAULT_SUCCESS_STATUS_CODE)))
+                .scenario(VALIDATION_ERROR_SCENARIOS, createdTracker.tracking(status(400)))
+                .scenario(FuzzScenario.REPLACED_WITH_NIL_UUID, createdTracker.tracking(status(404)))
+                .scenario(FuzzScenario.REPLACED_WITH_XSS, createdTracker.tracking(status(403)))
+                .build();
     }
 
     @Bean("streamHttpContractValidator")
     SendHttpContractValidator streamHttpContractValidator(
-            Engines engines, @Qualifier("streamApiContractPolicy") HttpContractPolicy policy,
-            CurrentUserSession currentUserSession, UserProvider userProvider) {
-        return new SendHttpContractValidator(engines.validator(policy), currentUserSession, userProvider);
-    }
-
-    @Bean("streamCreateHttpContractValidator")
-    SendHttpContractValidator streamCreateHttpContractValidator(
-            Engines engines, @Qualifier("streamCreateApiContractPolicy") HttpContractPolicy policy,
-            CurrentUserSession currentUserSession, UserProvider userProvider) {
-        return new SendHttpContractValidator(engines.validator(policy), currentUserSession, userProvider);
-    }
-
-    @Bean("streamRemoveHttpContractValidator")
-    SendHttpContractValidator streamRemoveHttpContractValidator(
-            Engines engines, @Qualifier("streamRemoveApiContractPolicy") HttpContractPolicy policy,
-            CurrentUserSession currentUserSession, UserProvider userProvider) {
-        return new SendHttpContractValidator(engines.validator(policy), currentUserSession, userProvider);
-    }
-
-    @Bean
-    Engines streamContractEngines(
             ObjectMapper objectMapper,
             @Qualifier("payloadFuzzEngine") FuzzEngine payloadFuzzEngine,
             @Qualifier("pathParamsFuzzEngine") FuzzEngine pathParamsFuzzEngine,
             @Qualifier("queryParamsFuzzEngine") FuzzEngine queryParamsFuzzEngine,
-            ObjectGraphDecomposer objectGraphDecomposer
+            ObjectGraphDecomposer objectGraphDecomposer,
+            @Qualifier("streamApiContractPolicy") HttpContractPolicy policy,
+            CurrentUserSession currentUserSession,
+            UserProvider userProvider
     ) {
-        return new Engines(objectMapper, payloadFuzzEngine, pathParamsFuzzEngine, queryParamsFuzzEngine, objectGraphDecomposer);
+        HttpContractValidator contract = new HttpContractValidator(
+                objectMapper, payloadFuzzEngine, pathParamsFuzzEngine, queryParamsFuzzEngine, objectGraphDecomposer, policy);
+        return new SendHttpContractValidator(contract, currentUserSession, userProvider);
     }
 
-    /**
-     * Policy di dominio; {@code decorator} avvolge ogni aspettativa (es. tracking degli stream creati).
-     */
-    private static HttpContractPolicy policy(int successStatus, UnaryOperator<Consumer<Response>> decorator) {
-        return HttpContractPolicy.builder()
-                .success(decorator.apply(status(successStatus)))
-                .scenario(VALIDATION_ERROR_SCENARIOS, decorator.apply(status(400)))
-                .scenario(FuzzScenario.REPLACED_WITH_NIL_UUID, decorator.apply(status(404)))
-                .scenario(FuzzScenario.REPLACED_WITH_XSS, decorator.apply(status(403)))
-                .build();
+    @Bean("streamCreateHttpContractValidator")
+    SendHttpContractValidator streamCreateHttpContractValidator(
+            ObjectMapper objectMapper,
+            @Qualifier("payloadFuzzEngine") FuzzEngine payloadFuzzEngine,
+            @Qualifier("pathParamsFuzzEngine") FuzzEngine pathParamsFuzzEngine,
+            @Qualifier("queryParamsFuzzEngine") FuzzEngine queryParamsFuzzEngine,
+            ObjectGraphDecomposer objectGraphDecomposer,
+            @Qualifier("streamCreateApiContractPolicy") HttpContractPolicy policy,
+            CurrentUserSession currentUserSession,
+            UserProvider userProvider
+    ) {
+        HttpContractValidator contract = new HttpContractValidator(
+                objectMapper, payloadFuzzEngine, pathParamsFuzzEngine, queryParamsFuzzEngine, objectGraphDecomposer, policy);
+        return new SendHttpContractValidator(contract, currentUserSession, userProvider);
+    }
+
+    @Bean("streamRemoveHttpContractValidator")
+    SendHttpContractValidator streamRemoveHttpContractValidator(
+            ObjectMapper objectMapper,
+            @Qualifier("payloadFuzzEngine") FuzzEngine payloadFuzzEngine,
+            @Qualifier("pathParamsFuzzEngine") FuzzEngine pathParamsFuzzEngine,
+            @Qualifier("queryParamsFuzzEngine") FuzzEngine queryParamsFuzzEngine,
+            ObjectGraphDecomposer objectGraphDecomposer,
+            @Qualifier("streamRemoveApiContractPolicy") HttpContractPolicy policy,
+            CurrentUserSession currentUserSession,
+            UserProvider userProvider
+    ) {
+        HttpContractValidator contract = new HttpContractValidator(
+                objectMapper, payloadFuzzEngine, pathParamsFuzzEngine, queryParamsFuzzEngine, objectGraphDecomposer, policy);
+        return new SendHttpContractValidator(contract, currentUserSession, userProvider);
     }
 
     private static Consumer<Response> status(int status) {
         return response -> response.then().statusCode(status);
-    }
-
-    /**
-     * Dipendenze comuni ai tre {@link HttpContractValidator}, che differiscono solo per la policy.
-     */
-    record Engines(
-            ObjectMapper objectMapper,
-            FuzzEngine payloadFuzzEngine,
-            FuzzEngine pathParamsFuzzEngine,
-            FuzzEngine queryParamsFuzzEngine,
-            ObjectGraphDecomposer objectGraphDecomposer
-    ) {
-        HttpContractValidator validator(HttpContractPolicy policy) {
-            return new HttpContractValidator(
-                    objectMapper, payloadFuzzEngine, pathParamsFuzzEngine, queryParamsFuzzEngine, objectGraphDecomposer, policy);
-        }
     }
 }
