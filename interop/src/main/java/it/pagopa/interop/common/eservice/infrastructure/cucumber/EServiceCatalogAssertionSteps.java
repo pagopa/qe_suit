@@ -70,6 +70,12 @@ public class EServiceCatalogAssertionSteps {
         searchSteps.awaitPresence(expectationMapper.toEServices(expectations, entityStore));
     }
 
+    @Then("tra i risultati della ricerca, considerando tutte le pagine, compare uno solo dei seguenti e-service:")
+    public void shouldContainExactlyOneOf(List<EServiceCatalogExpectation> expectations) {
+        catalog.shouldContainExactlyOneOf(searchSteps.getSearchPages(),
+                expectationMapper.toEServices(expectations, entityStore));
+    }
+
     @Then("tra i risultati della ricerca non sono presenti i seguenti e-service:")
     public void shouldNotContainEServices(List<EServiceCatalogExpectation> expectations) {
         List<EService> excluded = expectationMapper.toEServices(expectations, entityStore);

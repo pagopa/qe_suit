@@ -82,6 +82,7 @@ public class BffEServiceRequestFactory implements EServiceRequestFactory {
         payload.setOnlyTemplateInstances(false);
         payload.setAsyncExchange(false);
         payload.setOnlySignalHubEnabled(false);
+        payload.setGroupByTemplate(false);
         return payload;
     }
 
@@ -145,6 +146,7 @@ public class BffEServiceRequestFactory implements EServiceRequestFactory {
         target.setOnlySignalHubEnabled(source.getOnlySignalHubEnabled());
         //target.setRequesterDelegationRoles(copyList(source.getRequesterDelegationRoles()));
         target.setTemplateId(source.getTemplateId());
+        target.setGroupByTemplate(source.getGroupByTemplate());
         target.setProducersIds(copyList(source.getProducersIds()));
         return copy;
     }
