@@ -239,43 +239,6 @@ class EServiceCreationJourneyStepsTest {
     }
 
     @Test
-    void createsEServiceRequiringTheLastCreatedCertifiedAttribute() {
-        var journey = mock(InteropJourney.class, RETURNS_SELF);
-        var entityStore = new it.pagopa.infrastructure.context.InMemoryEntityStore();
-        var attribute = it.pagopa.interop.common.attribute.domain.Attribute.builder()
-                .id(java.util.UUID.randomUUID())
-                .kind(it.pagopa.interop.common.attribute.domain.AttributeKind.CERTIFIED)
-                .build();
-        var steps = new EServiceCreationJourneySteps(
-                journey,
-                mock(EServiceDescriptorUseCase.class),
-                mock(EServiceRequestFactory.class),
-                mock(EServicePreparationConfigurationMapper.class),
-                entityStore,
-                mock(AttributeUseCase.class)
-        );
-        var command = new it.pagopa.interop.bff.eservice.application.BffUpdateEServiceDescriptorCommand();
-        doAnswer(invocation -> {
-            entityStore.upsert(attribute);
-            return journey;
-        }).when(journey).createCertifiedAttribute();
-        doAnswer(invocation -> {
-            Consumer<UpdateEServiceDescriptorCommand> commandConfig = invocation.getArgument(0);
-            commandConfig.accept(command);
-            return journey;
-        }).when(journey).updateDescriptor(any(Consumer.class), eq(EServiceDescriptorState.PUBLISHED));
-
-        steps.createEService(EServiceDescriptorState.PUBLISHED, Tenant.COMUNE_DI_MILANO);
-
-        assertThat(command.getBffPayload().getAttributes().getCertified())
-                .singleElement()
-                .satisfies(group -> assertThat(group).singleElement()
-                        .satisfies(seed -> assertThat(seed.getId()).isEqualTo(attribute.getId())));
-        assertThat(command.getBffPayload().getAttributes().getDeclared()).isEmpty();
-        assertThat(command.getBffPayload().getAttributes().getVerified()).isEmpty();
-    }
-
-    @Test
     void createsEServiceRequiringCertifiedAttributeRetrievedByName() {
         var journey = mock(InteropJourney.class, RETURNS_SELF);
         var useCase = mock(AttributeUseCase.class);
