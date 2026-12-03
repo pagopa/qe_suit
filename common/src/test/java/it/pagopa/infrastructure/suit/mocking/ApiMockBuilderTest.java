@@ -3,8 +3,11 @@ package it.pagopa.infrastructure.suit.mocking;
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.mocking.MockingEngine;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -111,6 +114,60 @@ class ApiMockBuilderTest {
         assertArrayEquals(new byte[]{1, 2, 3}, rules.get(1).response().body());
         assertTrue(rules.get(2).response().networkError());
         assertEquals(503, rules.get(3).response().status());
+    }
+
+    @Test void fileResponsePreservesBytesAndRejectsUnreadableFile(@TempDir Path temp) throws Exception {
+        byte[] expected = {0, 1, (byte) 255, 13, 10};
+        Path file = temp.resolve("export.bin");
+        Files.write(file, expected);
+        var b = builder();
+        b.on(DOWNLOAD).respondWithFile(file)
+                .header("Content-Disposition", "attachment; filename=export.bin");
+        var response = b.build().mocks().get(0).response();
+        assertArrayEquals(expected, response.body());
+        assertEquals("application/octet-stream", response.headers().get("Content-Type"));
+        assertEquals("attachment; filename=export.bin", response.headers().get("Content-Disposition"));
+        assertThrows(IllegalArgumentException.class,
+                () -> builder().on(DOWNLOAD).respondWithFile(temp.resolve("missing.bin")));
+    }
+
+    @Test void refreshReplacesEntireResponseIncludingStatusAndHeaders() {
+        var b = builder();
+        get(b).required().header("X-Fixture", "initial").respondWith(new Item("before"))
+                .onRefresh(r -> r.status(404).respondWith(new Problem("after")));
+        var engine = new MockingEngine(b.build());
+        var before = engine.decide("GET", URL);
+        assertEquals(200, before.response().status());
+        assertEquals("initial", before.response().headers().get("X-Fixture"));
+        assertEquals("application/json", before.response().headers().get("Content-Type"));
+        engine.completed("GET", before);
+        engine.onRefresh();
+        var after = engine.decide("GET", URL).response();
+        assertEquals(404, after.status());
+        assertEquals("application/problem+json", after.headers().get("Content-Type"));
+        assertFalse(after.headers().containsKey("X-Fixture"));
+        assertEquals("{\"detail\":\"after\"}", new String(after.body(), StandardCharsets.UTF_8));
+        engine.verify();
+    }
+
+    @Test void resolvesBaseUrlsAndKeepsRulesBoundToTheirOwnOrigins() {
+        String otherBase = "https://other.example.invalid/bff";
+        var b = new ApiMockBuilder(s -> s.replace("${first}", BASE).replace("${second}", otherBase));
+        b.baseUrl("${first}").scope("/items");
+        b.on(LIST).respondWith(List.of(new Item("first")));
+        b.baseUrl("${second}").scope("/items");
+        b.on(LIST).respondWith(List.of(new Item("second")));
+        var engine = new MockingEngine(b.build());
+        var first = engine.decide("GET", BASE + "/items");
+        var second = engine.decide("GET", otherBase + "/items");
+        assertEquals(MockingEngine.Action.MOCK, first.action());
+        assertEquals(MockingEngine.Action.MOCK, second.action());
+        assertEquals("[{\"name\":\"first\"}]", new String(first.response().body(), StandardCharsets.UTF_8));
+        assertEquals("[{\"name\":\"second\"}]", new String(second.response().body(), StandardCharsets.UTF_8));
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE,
+                engine.decide("GET", "https://unrelated.example.invalid/bff/items").action());
+        assertThrows(IllegalArgumentException.class,
+                () -> new ApiMockBuilder(s -> s).baseUrl("${missing}"));
     }
 
     @Test void rejectsInvalidMatchingAndAmbiguousConfiguration() {

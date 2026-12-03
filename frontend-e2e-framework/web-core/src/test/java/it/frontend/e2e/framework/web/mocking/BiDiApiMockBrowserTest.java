@@ -163,16 +163,30 @@ class BiDiApiMockBrowserTest {
         assertTrue(hits("/") >= 2);
     }
 
-    @Test void loadsDeclarativeYamlAndAppliesItThroughRealBrowser() throws Exception {
-        var configuration = new MockConfigurationLoader(getClass().getClassLoader(),
-                value -> value.replace("${fixture.origin}", baseUrl)).load("browser-poc/refresh");
+    @Test void deliversJsonPaginationAndRefreshFromJavaConfiguration() throws Exception {
+        var origin = Origin.parse(baseUrl);
+        var first = new Request("GET", origin, "/api/items", Map.of("offset", List.of("0"), "limit", List.of("10")));
+        var second = new Request("GET", origin, "/api/items", Map.of("offset", List.of("10"), "limit", List.of("10")));
+        var configuration = new MockConfiguration(
+                List.of(new Scope(origin, "/api/")),
+                List.of(new Request("GET", origin, "/api/session", Map.of())),
+                List.of(new Rule("first", first, jsonCount(15), true),
+                        new Rule("second", second, jsonCount(20), true)),
+                Map.of("first", jsonCount(23)));
         var browser = browser(configuration);
         awaitText(browser, "200:{\"count\":15}");
         click(browser, "second");
         awaitText(browser, "200:{\"count\":20}");
         browser.refresh();
         awaitText(browser, "200:{\"count\":23}");
+        click(browser, "second");
+        awaitText(browser, "200:{\"count\":20}");
         assertEquals(0, hits("/api/items"));
+    }
+
+    private static Response jsonCount(int count) {
+        return new Response(200, Map.of("Content-Type", "application/json", "Cache-Control", "no-store"),
+                ("{\"count\":" + count + "}").getBytes(StandardCharsets.UTF_8), 0, false);
     }
 
     @Test void blocksUnexpectedQueryAndFailsQualityGateEvenWhenUiHandlesError() throws Exception {

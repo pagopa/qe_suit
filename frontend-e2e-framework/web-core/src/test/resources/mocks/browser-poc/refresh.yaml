@@ -1,8 +1,0 @@
-includes:
-  - base.yaml
-hooks:
-  onRefresh:
-    mocks:
-      - id: first
-        response:
-          body: {count: 23}

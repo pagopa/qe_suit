@@ -60,7 +60,7 @@ Scenario: Consultazione richiesta
   Then visualizza i dati della richiesta
 ```
 
-The class must implement `ApiMockScenario`. No classpath scan or alias registry is needed; the same runner lifecycle instantiates it. Use one tag per scenario; inherited feature tags count. Compose common rules via `mock.include(new SharedMock())` (or ordinary Java helper methods). Tag-expression filters may need escaped parentheses. YAML file names are no longer accepted by the runner annotations/tags. The low-level `web-core` YAML loader and its existing regression fixtures are retained for independent transport tests, not used by the new runner path.
+The class must implement `ApiMockScenario`. No classpath scan or alias registry is needed; the same runner lifecycle instantiates it. Use one tag per scenario; inherited feature tags count. Compose common rules via `mock.include(new SharedMock())` (or ordinary Java helper methods). Tag-expression filters may need escaped parentheses. Mock scenarios are configured exclusively in Java; there is no YAML loader or mock resource discovery. Independent `web-core` transport tests construct the immutable `MockConfiguration` directly, without depending on the product-level DSL. OpenAPI specifications may still be YAML, and binary response files remain supported.
 
 ## DSL reference
 
