@@ -51,6 +51,14 @@ public class BffEServiceRequestFactory implements EServiceRequestFactory {
                 .create();
     }
 
+    public UpdateEServiceDescriptorQuotas updateDescriptorQuotasRequest(
+            it.pagopa.interop.common.eservice.domain.EServiceDescriptor descriptor) {
+        return new UpdateEServiceDescriptorQuotas()
+                .voucherLifespan(descriptor.getVoucherLifespan())
+                .dailyCallsPerConsumer(descriptor.getDailyCallsPerConsumer())
+                .dailyCallsTotal(descriptor.getDailyCallsTotal());
+    }
+
     public UpdateEServiceDescriptorTemplateInstanceSeed updateDraftTemplateInstanceDescriptorRequest() {
         return Instancio.of(UpdateEServiceDescriptorTemplateInstanceSeed.class)
                 .set(field(UpdateEServiceDescriptorTemplateInstanceSeed::getAudience), List.of("QA"))

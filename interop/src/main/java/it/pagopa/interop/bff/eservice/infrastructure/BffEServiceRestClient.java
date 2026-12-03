@@ -75,6 +75,13 @@ public class BffEServiceRestClient extends RestClient {
         );
     }
 
+    public TestChain<CreatedResource> updateDescriptorQuotas(@Nonnull UUID eserviceId, @Nonnull UUID descriptorId, @Nonnull UpdateEServiceDescriptorQuotas payload) {
+        return execute(
+                () -> eservicesApi.updateDescriptor().eServiceIdPath(eserviceId).descriptorIdPath(descriptorId).body(payload).execute(Function.identity()),
+                CreatedResource.class
+        );
+    }
+
     public TestChain<ProducerEServiceDetails> readEService(@Nonnull UUID eserviceId) {
         return execute(() -> eservicesApi.getProducerEServiceDetails().eserviceIdPath(eserviceId).execute(Function.identity()), ProducerEServiceDetails.class);
     }

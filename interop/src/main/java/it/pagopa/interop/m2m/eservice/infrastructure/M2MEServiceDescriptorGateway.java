@@ -345,6 +345,12 @@ public class M2MEServiceDescriptorGateway implements EServiceDescriptorGateway {
     }
 
     @Override
+    public void attemptDescriptorQuotasUpdate(
+            EService eService, EServiceDescriptor descriptor, int dailyCallsPerConsumer, int dailyCallsTotal) {
+        throw new UnsupportedOperationException("Descriptor quota update attempts are not supported on M2M V3");
+    }
+
+    @Override
     public void attemptDescriptorPublication(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef) {
         throw new UnsupportedOperationException("Descriptor publication attempts are not supported on M2M V3");
     }

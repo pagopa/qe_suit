@@ -318,6 +318,18 @@ public class BffEServiceDescriptorGateway implements EServiceDescriptorGateway {
     }
 
     @Override
+    public void attemptDescriptorQuotasUpdate(
+            EService eService, EServiceDescriptor descriptor, int dailyCallsPerConsumer, int dailyCallsTotal) {
+        var updatedDescriptor = descriptor.toBuilder()
+                .dailyCallsPerConsumer(dailyCallsPerConsumer)
+                .dailyCallsTotal(dailyCallsTotal)
+                .build();
+        restClient.updateDescriptorQuotas(
+                eService.getId(), descriptor.getId(), requestFactory.updateDescriptorQuotasRequest(updatedDescriptor)
+        ).withoutPolling();
+    }
+
+    @Override
     public void attemptDescriptorPublication(EServiceRef serviceRef, EServiceDescriptorRef descriptorRef) {
         restClient.publishDescriptor(serviceRef.id(), descriptorRef.id()).withoutPolling();
     }

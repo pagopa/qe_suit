@@ -21,8 +21,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Given i seguenti e-service in bozza:
       | alias | erogatore        | modalità  |
       | ES-1  | Comune di Milano | ricezione |
-    # Binding negativo mancante; riusare la costruzione del questionario valido di addLatestRiskAnalysis.
-    # Alterare soltanto una risposta a testo libero, mantenendo valido anche il nome dell'analisi.
     When l'erogatore tenta di aggiungere all'e-service un'analisi del rischio con la risposta a testo libero "Motivazione https://example.org"
     Then il messaggio di errore corrisponde al caso "CATALOG_RISK_ANALYSIS_VALIDATION_FAILED__POST_ESERVICES_E_SERVICE_ID_RISK_ANALYSIS"
 
@@ -519,17 +517,19 @@ Feature: Messaggi di errore durante la gestione degli e-service
   # Endpoint: POST /eservices/:eServiceId/descriptors/:descriptorId/update
   @err_msg_undefined_exec
   Scenario: [ERROR_066] - Impossibilità di modificare la configurazione di una versione dopo la revoca della delega
-  Dato un e-service con una versione in bozza la cui delega in erogazione è stata revocata
-  Quando l'ex delegato tenta di modificare la configurazione della versione
+  Dato un e-service con una versione pubblicata la cui delega in erogazione è stata revocata
+  Quando l'ex delegato tenta di modificare le soglie della versione
   Allora il sistema rifiuta la modifica e segnala che l'operazione non è consentita.
 
-    Given i seguenti e-service in bozza:
+    Given i seguenti enti abilitati a ricevere deleghe di erogazione:
+      | ente               |
+      | Comune di Pozzallo |
+    And i seguenti e-service pubblicati:
       | alias | erogatore        |
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    # Binding BFF negativo mancante; riusare updateDescriptor e gestire il rifiuto.
-    When l'erogatore tenta di modificare la configurazione della versione 1 dell'e-service con dati validi
+    When l'erogatore tenta di impostare per la versione 1 dell'e-service le soglie giornaliere a 20 per fruitore e 100 totali
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND

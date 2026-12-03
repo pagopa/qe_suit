@@ -119,6 +119,9 @@ public interface EServiceDescriptorGateway extends Plugin<Channel> {
 
     void attemptDescriptorConfigurationUpdate(EService eService, EServiceDescriptor descriptor);
 
+    void attemptDescriptorQuotasUpdate(
+            EService eService, EServiceDescriptor descriptor, int dailyCallsPerConsumer, int dailyCallsTotal);
+
     void attemptDescriptorPublication(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);
 
     void attemptDescriptorSuspension(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);

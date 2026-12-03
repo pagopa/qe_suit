@@ -273,6 +273,11 @@ public class EServiceDescriptorUseCase {
         eServiceDescriptorGateway.attemptDescriptorConfigurationUpdate(eService, descriptor);
     }
 
+    public void attemptDescriptorQuotasUpdate(
+            EService eService, EServiceDescriptor descriptor, int dailyCallsPerConsumer, int dailyCallsTotal) {
+        eServiceDescriptorGateway.attemptDescriptorQuotasUpdate(eService, descriptor, dailyCallsPerConsumer, dailyCallsTotal);
+    }
+
     public void attemptDescriptorPublication(EService eService, EServiceDescriptor descriptor) {
         eServiceDescriptorGateway.attemptDescriptorPublication(eService.getRef(), descriptor.getRef());
     }

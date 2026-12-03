@@ -258,6 +258,13 @@ public class EServiceSteps {
         descriptorUseCase.attemptDescriptorConfigurationUpdate(eService, eService.getDescriptorOrThrow(version));
     }
 
+    @When("l'erogatore tenta di impostare per la versione {int} dell'{currentEService} le soglie giornaliere a {int} per fruitore e {int} totali")
+    @When("l'erogatore tenta di impostare per la versione {int} del{eServiceByAlias} le soglie giornaliere a {int} per fruitore e {int} totali")
+    public void attemptDescriptorQuotasUpdate(int version, EService eService, int dailyCallsPerConsumer, int dailyCallsTotal) {
+        descriptorUseCase.attemptDescriptorQuotasUpdate(
+                eService, eService.getDescriptorOrThrow(version), dailyCallsPerConsumer, dailyCallsTotal);
+    }
+
     @When("l'erogatore tenta di pubblicare la versione {int} dell'{currentEService}")
     public void attemptDescriptorPublication(int version, EService eService) {
         descriptorUseCase.attemptDescriptorPublication(eService, eService.getDescriptorOrThrow(version));
