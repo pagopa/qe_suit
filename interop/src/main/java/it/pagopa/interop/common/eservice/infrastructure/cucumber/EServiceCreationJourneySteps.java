@@ -123,8 +123,7 @@ public class EServiceCreationJourneySteps {
                 .archiveEService(GracePeriodDays.NUMBER_60);
     }
 
-
-    @Given("un e-service in {eServiceDescriptorState}, creato dal {tenant}, con un attributo certificato e una soglia personalizzata per fruitore pari a {int}")
+    @Given("un e-service (in ){eServiceDescriptorState}, creato dal {tenant}, con un attributo certificato e una soglia personalizzata per fruitore pari a {int}")
     public void createEService(EServiceDescriptorState state, Tenant producer, int customThreshold, DataTable defaultThresholds) {
 
         Map<String, Integer> thresholdsMap = defaultThresholds.asMap(String.class, Integer.class);
