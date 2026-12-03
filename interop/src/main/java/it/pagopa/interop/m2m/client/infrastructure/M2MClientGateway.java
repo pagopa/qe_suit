@@ -16,6 +16,7 @@ import it.pagopa.interop.common.kernel.domain.UserRef;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ClientUpdateSeed;
 import it.pagopa.kernel.security.Key;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.PatchUpdateClientSeed;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -69,7 +70,7 @@ public class M2MClientGateway implements ClientGateway {
 
     @Override
     public Client updateMetadata(Client client, String name, String description) {
-        ClientUpdateSeed updateSeed = new ClientUpdateSeed()
+        PatchUpdateClientSeed updateSeed = new PatchUpdateClientSeed()
                 .name(name)
                 .description(description);
 
@@ -87,7 +88,7 @@ public class M2MClientGateway implements ClientGateway {
 
     @Override
     public void tryToUpdateMetadata(Client client, String name, String description) {
-        ClientUpdateSeed updateSeed = new ClientUpdateSeed()
+        PatchUpdateClientSeed updateSeed = new PatchUpdateClientSeed()
                 .name(name)
                 .description(description);
 
