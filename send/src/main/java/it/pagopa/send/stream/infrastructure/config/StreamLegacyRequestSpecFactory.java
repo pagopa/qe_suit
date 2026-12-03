@@ -15,17 +15,8 @@ import static io.restassured.config.ObjectMapperConfig.objectMapperConfig;
 import static io.restassured.config.RestAssuredConfig.config;
 
 /**
- * Richieste verso le API pn-stream legacy (v1.0, v2.3-v2.9). pn-stream e' esposto dallo stesso
- * gateway B2B di "delivery": l'autenticazione e' la stessa api-key ({@code x-api-key}) dell'ente
- * mittente corrente (vedi {@link it.pagopa.send.bff.delivery.infrastructure.config.BffDeliveryRequestSpecFactory}).
- * <p>
- * La base URL e' {@code stream.api.base-url} se definita, altrimenti ricade su
- * {@code delivery.api.base-url}.
- * <p>
- * L'api-key e' aggiunta da un filtro eseguito dopo {@link HttpLoggingFilter}, che scrive la richiesta
- * prima di passarla al filtro successivo: richieste e risposte restano nei log, la chiave no. Il body
- * delle risposte riuscite di {@code consumeEventStream} non si scrive: gli eventi della PA possono
- * contenere dati delle notifiche, come gli indirizzi.
+ * Richieste pn-stream legacy con l'api-key delivery dell'ente corrente. L'header e' aggiunto dopo
+ * {@link HttpLoggingFilter}, che non scrive il body degli eventi (dati delle notifiche).
  */
 @Component
 public class StreamLegacyRequestSpecFactory {

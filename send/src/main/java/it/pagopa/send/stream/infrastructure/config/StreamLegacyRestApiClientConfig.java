@@ -5,8 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Client delle API pn-stream legacy (v1.0, v2.3-v2.9), con base URL e api-key di
- * {@link StreamLegacyRequestSpecFactory}.
+ * Client delle API pn-stream legacy (v1.0, v2.3-v2.9).
  */
 @Configuration
 public class StreamLegacyRestApiClientConfig {

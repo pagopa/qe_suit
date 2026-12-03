@@ -21,24 +21,15 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Richieste valide delle API legacy di pn-stream (v1.0, v2.3-v2.9), punto di partenza dei contract test:
- * ogni richiesta e' valida per contratto nella sua versione, cosi' che un fallimento sia attribuibile alla
- * mutazione applicata dal fuzzer e non al fixture.
- * <p>
- * Stream TIMELINE senza gruppi (consumabile da un'api-key senza gruppi) con il filtro {@code DEFAULT};
- * {@code groups} esiste da v2.3, {@code waitForAccepted} da v2.7; {@code replacedStreamId} resta assente,
- * perche' valorizzarlo disabiliterebbe un altro stream. L'update aggiunge {@code SEND_COURTESY_MESSAGE}.
- * <p>
- * Il titolo ({@code QE-LEGACY-V29-<runId>-<uuid>}) rende riconoscibili gli stream di test, per esempio per
- * rimuovere a mano i residui di un'esecuzione interrotta.
+ * Richieste valide delle API pn-stream legacy: stream TIMELINE senza gruppi, con titolo di test riconoscibile.
  */
 @Component
 public class StreamLegacyRequestFactory {
 
-    public static final String TEST_STREAM_PREFIX = "QE-LEGACY-";
+    private static final String TEST_STREAM_PREFIX = "QE-LEGACY-";
 
     /**
-     * Cursore valido ({@code ^0\d{37}$}) per {@code consumeEventStream}.
+     * Cursore valido ({@code ^0\d{37}$}).
      */
     public static final String LAST_EVENT_ID = "0".repeat(38);
 

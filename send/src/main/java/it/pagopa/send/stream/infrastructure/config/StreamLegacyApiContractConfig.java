@@ -16,10 +16,8 @@ import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
 /**
- * Validator dei contract test pn-stream legacy (v1.0, v2.3-v2.9). La policy vale per tutte le versioni:
- * 200 per una richiesta valida, 400 per gli scenari di validazione, 404 per uno {@code streamId} valido
- * ma inesistente, 403 per l'XSS (bloccato dal WAF prima della validazione). Le differenze di una
- * versione o di un campo si dichiarano nel test, con {@code scenario} o {@code targets}.
+ * Validator dei contract test pn-stream legacy: 200 se valida, 400 per la validazione, 404 per uno
+ * {@code streamId} inesistente, 403 per l'XSS (WAF).
  */
 @Configuration(proxyBeanMethods = false)
 public class StreamLegacyApiContractConfig {
