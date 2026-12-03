@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati dei client
   Come amministratore dell'ente e creatore di un client e-service o interop
   Voglio aggiornare il nome e la descrizione dei client
