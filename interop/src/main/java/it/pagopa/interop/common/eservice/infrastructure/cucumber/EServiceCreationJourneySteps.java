@@ -6,6 +6,7 @@ import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.agreement.domain.AgreementApprovalPolicy;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
 import it.pagopa.interop.common.attribute.domain.Attributes;
+import it.pagopa.interop.common.attribute.application.AttributeUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceRequestFactory;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
@@ -31,6 +32,7 @@ public class EServiceCreationJourneySteps {
     private final EServiceRequestFactory eServiceRequestFactory;
     private final EServicePreparationConfigurationMapper eServicePreparationConfigurationMapper;
     private final EntityStore entityStore;
+    private final AttributeUseCase attributeUseCase;
 
     @Given("i seguenti e-service in bozza:")
     public void prepareEServicesForPublication(List<EServicePreparationConfiguration> configurations) {
@@ -148,24 +150,18 @@ public class EServiceCreationJourneySteps {
                 );
     }
 
-    @Given("un e-service (in ){eServiceDescriptorState}, creato dal {tenant}, con un attributo certificato")
-    public void createEService(EServiceDescriptorState state, Tenant producer) {
+    @Given("un e-service (in ){eServiceDescriptorState}, creato da/dal {tenant}, con l'attributo certificato {string}")
+    public void createEService(EServiceDescriptorState state, Tenant producer, String attributeName) {
+        interopJourney.withProducer(producer);
+        Attribute attribute = attributeUseCase.getCertifiedAttributeByName(attributeName);
+
         interopJourney
-                .withProducer(producer)
-                .createCertifiedAttribute()
                 .createEService(EServiceDescriptorState.DRAFT)
                 .updateDescriptor(
-                        command -> command
-                                .attributes(
-                                        Attributes.builder()
-                                                .certified(entityStore.getLastOrThrow(Attribute.class))
-                                                .build()
-                                ),
+                        command -> command.attributes(Attributes.builder().certified(attribute).build()),
                         state
                 )
-                .waitUntilEService(eService ->
-                        eService.getLatestDescriptor().getState() == state
-                );
+                .waitUntilEService(eService -> eService.getLatestDescriptor().getState() == state);
     }
 
     @Given("un e-service in stato {eServiceDescriptorState}, creato dal {tenant}, con soglie base:")
