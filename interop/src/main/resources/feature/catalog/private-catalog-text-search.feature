@@ -83,6 +83,7 @@ Feature: Ricerca testuale nel catalogo privato degli e-service
   # Senza ordinamento esplicito i risultati seguono la rilevanza: una corrispondenza nel nome precede una
   # corrispondenza nella sola descrizione, anche se l'e-service con il nome corrispondente è stato creato per primo
   # (l'ordinamento per data di creazione decrescente restituirebbe l'ordine inverso).
+  @work-item:QA-19657
   Scenario: [PRIVATE_CATALOG_TEXT_SEARCH_7] Ricerca per parola chiave ordinata per rilevanza
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                      | descrizione                                 |
