@@ -52,9 +52,9 @@ public class DeliveryExternalPaApiContractConfig {
 
     @Bean("deliveryExternalPaApiContractPolicy")
     HttpContractPolicy deliveryExternalPaApiContractPolicy() {
-
         return HttpContractPolicy.builder()
-                .successStatus(200, 202, 204)
+                .success(r -> org.assertj.core.api.Assertions
+                        .assertThat(r.getStatusCode()).isIn(200, 202, 204))
                 .scenarioStatus(List.of(FuzzScenario.values()), 400)
                 .build();
     }

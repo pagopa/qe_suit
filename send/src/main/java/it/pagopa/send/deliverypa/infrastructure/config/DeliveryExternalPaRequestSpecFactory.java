@@ -36,7 +36,10 @@ public class DeliveryExternalPaRequestSpecFactory {
 
         String apiKey = usersProperties.findByUsername(sender.getUsername())
                 .map(UsersProperties.UserEntry::deliveryApiKey)
-                .orElse(null);
+                .filter(key -> !key.isBlank())
+                .orElseThrow(() -> new IllegalStateException(
+                        "Nessuna api-key delivery configurata per l'utenza " + sender.getUsername()
+                                + " (campo delivery-api-key in users/application-users-<ambiente>.yaml)"));
 
         return new RequestSpecBuilder()
                 .setBaseUri(baseUrl)
