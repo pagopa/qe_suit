@@ -13,9 +13,9 @@ import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.Tenant;
-import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.common.kernel.domain.UserRole;
 import lombok.RequiredArgsConstructor;
+
+import java.util.Set;
 
 @RequiredArgsConstructor
 public class AgreementSteps {
@@ -88,6 +88,15 @@ public class AgreementSteps {
                 .linkAgreement(eService, targetState);
     }
 
+    @When("{tenant} invia una richiesta di fruizione verso l'e-service")
+    public void createAgreement(Tenant consumer) {
+        authSession.set(consumer);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        agreementUseCase.submitAgreement(
+                agreementUseCase.createAgreement(eService, eService.getActiveDescriptor())
+        );
+    }
+
     @When("il sistema impedisce a/al {tenant} di inoltrare una richiesta di fruizione per la {currentArchivedEServiceDescriptor} dell'{currentEService}")
     @When("il sistema impedisce a/al {tenant} di inoltrare una richiesta di fruizione per la {currentDeprecatedEServiceDescriptor} dell'{currentEService}")
     public void createAgreement(Tenant consumer, EServiceDescriptor eServiceDescriptor, EService eService) {
@@ -99,5 +108,11 @@ public class AgreementSteps {
             default -> throw new IllegalArgumentException("Status not among the ones to be handled");
         };
         agreementUseCase.shouldFailToCreateAgreement(eService, eServiceDescriptor, reason);
+    }
+
+    @Then("la richiesta di fruizione risulta (in ){agreementState}")
+    public void checkAgreementState(AgreementState agreementState) {
+        Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
+        agreementUseCase.awaitState(agreement, Set.of(agreementState));
     }
 }
