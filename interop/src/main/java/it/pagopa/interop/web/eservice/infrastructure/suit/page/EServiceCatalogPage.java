@@ -3,76 +3,69 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
-
-import java.util.List;
+import it.pagopa.infrastructure.suit.component.Tabs;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.FeaturedEServicesPanel;
 
 @Url("${interop.web.catalog}")
 public interface EServiceCatalogPage extends Page {
 
     String PAGE_TITLE = "Catalogo degli e-service";
-    String SEARCH_BY_KEY_PLACEHOLDER = "Cerca per parola chiave";
-    String SEARCH_BY_PROVIDER_PLACEHOLDER = "Cerca per erogatore";
+    String PAGE_DESCRIPTION = "Il catalogo degli e-service contiene tutte le basi dati che altri enti hanno reso disponibili. Puoi aderire a quelli di tuo interesse.";
+    String TAB_FEATURED = "In evidenza";
+    String TAB_ALL_ESERVICES = "Tutti gli e-service";
 
-    //*[@id="interop-sidenav-main"]/div[3]/main/div/div[2]/div/div/h1
     @XPath(".//h1")
     Label pageTitle();
 
-    // Cerca il primo paragrafo (o elemento di testo) che si trova subito dopo l'h1
-    @XPath("//h1/following-sibling::*[contains(@class, 'MuiTypography-root')] | //h1/parent::*//p")
+    @XPath(".//*[@data-testid='page-container-header']/following-sibling::p")
     Label pageDescription();
 
-    // Campi di ricerca
-    @XPath(".//label[@for='keyword']")
-    TextField searchByName();
+    //----------TAB---------
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_FEATURED + "']")
+    Tabs.Tab featuredTab();
 
-    @XPath(".//label[normalize-space()='Cerca per erogatore']")
-    TextField searchByProvider();
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_ALL_ESERVICES + "']")
+    Tabs.Tab allEServicesTab();
 
-    //Bottone di ricerca
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root'))]")
-    Button searchButton();
+    // Pannello "In evidenza": e-service in evidenza + sezione "Esempi pratici"
+    @XPath(".//div[@role='tabpanel'][contains(@id, '-P-featured')]")
+    FeaturedEServicesPanel featuredPanel();
 
-    //Bottone filtri (apre un padding laterale con i filtri)
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root')) and contains(text(), 'Filtri')]")
-    Button filtersButton();
+    // Pannello "Tutti gli e-service": ricerca, filtri, ordinamento, griglia e paginazione
+    @XPath(".//div[@role='tabpanel'][contains(@id, '-P-allEServices')]")
+    AllEServicesPanel allEServicesPanel();
 
-    @XPath(".//div[contains(@class, 'MuiStack-root')]")
+    // Drawer del caso d'uso: renderizzato fuori da <main>, quindi selettore assoluto
+    @XPath("//div[contains(@class, 'MuiDrawer-root')][.//p[contains(normalize-space(), 'collegati a questo caso')]]")
+    UseCaseDrawer useCaseDrawer();
+
+    // Drawer "Filtri avanzati": renderizzato fuori da <main>, quindi selettore assoluto
+    @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServiceCatalogFiltersDrawer.TITLE + "']]")
     EServiceCatalogFiltersDrawer filtersDrawer();
 
-    //Label che mostra il numero di risultati della ricerca (es. "4061 risultati")
-    @XPath(".//*[contains(text(), 'risultati')]")
-    Label resultsCounterLabel();
+    default void openFeaturedTab() {
+        featuredTab().click();
+    }
 
-    // Bottone di ordinamento (es. "Dal più recente")
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and contains(text(), 'Dal più recente') or contains(text(), 'Dal meno recente') or contains(text(), 'Nome e-service A-Z') or contains(text(), 'Nome e-service Z-A')]")
-    Button sortButton();
-
-    //----------GRIGLIA---------
-    List<EServiceCatalogCard> eServiceCards();
-
-    // Paginazione e Stato vuoto
-    @XPath("//nav[contains(@class, 'MuiPagination-root')]")
-    Pagination pagination();
-
+    default void openAllEServicesTab() {
+        allEServicesTab().click();
+    }
 
     default void search(String name) {
-        searchByName().cleanAndWriteAndAssert(name);
-        searchButton().click();
+        openAllEServicesTab();
+        allEServicesPanel().search(name);
     }
 
     /**
      * Criterio di pagina caricata:
-     * Verifica la comparsa di titolo h1 e dei due campi di ricerca.
+     * Verifica la comparsa del titolo h1 e delle due tab (la ricerca è visibile solo nella tab "Tutti gli e-service").
      */
     @Override
     default void assertLoaded() {
-        searchByName().readAndAssert(SEARCH_BY_KEY_PLACEHOLDER);
-        searchByProvider().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
         pageTitle().readAndAssert(PAGE_TITLE);
+        featuredTab().readAndAssert(TAB_FEATURED);
+        allEServicesTab().readAndAssert(TAB_ALL_ESERVICES);
     }
 }
