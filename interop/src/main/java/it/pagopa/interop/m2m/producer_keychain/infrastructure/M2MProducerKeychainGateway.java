@@ -15,7 +15,7 @@ import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainPublicK
 import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainRef;
 import it.pagopa.interop.common.producer_keychain.domain.ProducerKeysPage;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKeychainAddEService;
-import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKeychainUpdateSeed;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.PatchUpdateProducerKeychainSeed;
 import it.pagopa.interop.m2m.producer_keychain.application.M2MProducerKeyCreationCommand;
 import it.pagopa.interop.m2m.producer_keychain.application.M2MProducerKeychainCreationCommand;
 import it.pagopa.kernel.security.Key;
@@ -111,7 +111,7 @@ public class M2MProducerKeychainGateway implements ProducerKeychainGateway {
 
     @Override
     public ProducerKeychain updateMetadata(ProducerKeychainRef ref, String name, String description) {
-        ProducerKeychainUpdateSeed updateSeed = new ProducerKeychainUpdateSeed()
+        PatchUpdateProducerKeychainSeed updateSeed = new PatchUpdateProducerKeychainSeed()
                 .name(name)
                 .description(description);
         restClient.updateProducerKeychain(ref.id(), updateSeed)
@@ -127,7 +127,7 @@ public class M2MProducerKeychainGateway implements ProducerKeychainGateway {
 
     @Override
     public void tryToUpdateMetadata(ProducerKeychainRef ref, String name, String description) {
-        restClient.updateProducerKeychain(ref.id(), new ProducerKeychainUpdateSeed()
+        restClient.updateProducerKeychain(ref.id(), new PatchUpdateProducerKeychainSeed()
                 .name(name).description(description)).withoutPolling();
     }
 
