@@ -2,7 +2,6 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
@@ -10,10 +9,13 @@ import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ConsumerEServiceTemplateGeneralInfoSection;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ConsumerEServiceTemplateTechnicalInfoSection;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.EServiceTemplateThresholdsAndAttributesSection;
+import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.consumer-e-service-template-catalog}/${eServiceTemplateId}/${eServiceTemplateVersionId}")
 public interface ConsumerEServiceTemplateDetailsPage extends Page {
+
+    Breadcrumbs breadcrumbs();
 
     @XPath(".//a[normalize-space()='Torna al catalogo'] | .//button[normalize-space()='Torna al catalogo']")
     Button backToCatalogButton();
@@ -45,9 +47,10 @@ public interface ConsumerEServiceTemplateDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
-                name -> !name.isBlank(),
-                "Consumer E-Service Template Detail Page is not loaded yet. Page title is blank"
+                ()->breadcrumbs().getPath().equals("Erogazione/Template e-service")
+                        && pageTitle().read().equals("Catalogo dei template di e-service"),
+                isLoaded -> isLoaded,
+                "ConsumerEServiceTemplateDetailsPage not loaded"
         );
     }
 }
