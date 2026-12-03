@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.ProducerEServiceSummaryPage;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import org.assertj.core.api.Assertions;
 
@@ -13,6 +14,10 @@ public interface EServiceDraftEditPage extends EServiceCreatePage {
 
     @XPath(".//nav[contains(@class, 'MuiBreadcrumbs-root') and .//li[normalize-space(.)='Modifica e-service']]")
     Breadcrumbs breadcrumbs();
+
+    ProducerEServiceSummaryPage summaryPage();
+
+    EServicePublishThankYouPage publishThankYouPage();
 
     @Override
     default void assertLoaded() {
