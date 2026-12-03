@@ -27,6 +27,8 @@ public interface AgreementGateway extends Plugin<Channel> {
 
     Agreement createAgreement(EService eService, EServiceDescriptor descriptor, @Nullable Delegation delegation);
 
+    void tryToCreateAgreement(EService eService, EServiceDescriptor descriptor);
+
     default Agreement createAgreement(EService eService, EServiceDescriptor descriptor) {
         return createAgreement(eService, descriptor, null);
     }
@@ -40,6 +42,8 @@ public interface AgreementGateway extends Plugin<Channel> {
     Agreement getAgreement(AgreementRef ref);
 
     Agreement submitAgreement(Agreement agreement);
+
+    void shouldFailToCreateAgreementAsMalformed();
 
     Agreement activateAgreement(Agreement agreement, @Nullable Delegation delegation);
 

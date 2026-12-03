@@ -88,6 +88,14 @@ public class AgreementUseCase {
         return agreementGateway.submitAgreement(agreement);
     }
 
+    public void tryToCreateAgreement(EService eService, EServiceDescriptor descriptor) {
+        agreementGateway.tryToCreateAgreement(eService, descriptor);
+    }
+
+    public void shouldFailToCreateAgreementAsMalformed() {
+        agreementGateway.shouldFailToCreateAgreementAsMalformed();
+    }
+
     public Agreement suspendAgreement(Agreement agreement, @Nullable Delegation delegation) {
         return agreementGateway.suspendAgreement(agreement, delegation);
     }

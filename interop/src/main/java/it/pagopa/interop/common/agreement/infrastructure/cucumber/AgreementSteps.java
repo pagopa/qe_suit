@@ -97,6 +97,18 @@ public class AgreementSteps {
         );
     }
 
+    @When("{tenant} tenta di creare una richiesta di fruizione verso l'e-service")
+    public void tryToCreateAgreement(Tenant consumer) {
+        authSession.set(consumer);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        agreementUseCase.tryToCreateAgreement(eService, eService.getActiveDescriptor());
+    }
+
+    @Then("la richiesta di creazione fallisce come operazione errata")
+    public void shouldFailToCreateAgreementAsMalformed() {
+        agreementUseCase.shouldFailToCreateAgreementAsMalformed();
+    }
+
     @When("il sistema impedisce a/al {tenant} di inoltrare una richiesta di fruizione per la {currentArchivedEServiceDescriptor} dell'{currentEService}")
     @When("il sistema impedisce a/al {tenant} di inoltrare una richiesta di fruizione per la {currentDeprecatedEServiceDescriptor} dell'{currentEService}")
     public void createAgreement(Tenant consumer, EServiceDescriptor eServiceDescriptor, EService eService) {
