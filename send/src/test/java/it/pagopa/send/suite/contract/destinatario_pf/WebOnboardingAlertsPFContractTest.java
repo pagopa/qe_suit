@@ -61,7 +61,7 @@ public class WebOnboardingAlertsPFContractTest {
     private static final String CONFIRM = "Conferma";
 
     // passo 2
-    private static final String COURTESY_BANNER = "Più avvisi attivi, più possibilità hai di leggere la notifica digitale in tempo ed evitare la raccomandata!";
+    private static final String COURTESY_BANNER = "Più avvisi attivi, più possibilità hai di leggere la notifica SEND in tempo ed evitare la raccomandata!";
 
     private final WebBrowserContractValidator webContractValidator;
     private final UserProvider userProvider;

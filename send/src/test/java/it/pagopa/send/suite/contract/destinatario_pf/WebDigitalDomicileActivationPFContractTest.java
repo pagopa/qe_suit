@@ -51,20 +51,20 @@ public class WebDigitalDomicileActivationPFContractTest {
 
     // passo 1
     private static final String HOW_IT_WORKS = "Come funziona";
-    private static final List<String> INFO_TITLES = List.of("Un ente ti invia una notifica su SEND", "Ricevi un messaggio", "Accedi alla notifica");
+    private static final List<String> INFO_TITLES = List.of("Un ente ti invia una notifica a valore legale", "Ricevi un messaggio", "Accedi alla notifica SEND");
     private static final List<String> INFO_DESCRIPTIONS = List.of(
-            "La notifica ti viene consegnata in modo sicuro e con valore legale tramite la piattaforma",
-            "Quando ti arriva una notifica su SEND, ti avvisiamo tramite email e sui canali che preferisci",
-            "Apri il dettaglio della notifica digitale sulla piattaforma SEND o, se hai attivato il servizio, direttamente dall’app IO"
+            "La notifica SEND ti viene consegnata in modo sicuro tramite la piattaforma",
+            "Quando ti arriva una notifica SEND, ti avvisiamo tramite email e sui canali che preferisci",
+            "Apri il dettaglio della notifica a valore legale su SEND o, se hai attivato il servizio, direttamente dall’app IO"
     );
     private static final String DELIVERED = "consegnata";
-    private static final String DELIVERED_DIALOG_TITLE = "Valore giuridico della notifica sul domicilio digitale SEND";
-    private static final String DELIVERED_DIALOG_DESCRIPTION = "Se scegli SEND come domicilio digitale, dopo 7 giorni dalla consegna la notifica risulterà legalmente recapitata, anche se non l’hai consultata.";
+    private static final String DELIVERED_DIALOG_TITLE = "Valore giuridico della notifica SEND sul domicilio digitale";
+    private static final String DELIVERED_DIALOG_DESCRIPTION = "Se scegli SEND come domicilio digitale, dopo 7 giorni dalla consegna la notifica a valore legale risulterà legalmente recapitata, anche se non l’hai consultata.";
     private static final String UNDERSTAND = "Ok, ho capito";
 
     // passo 2
     private static final String EMAIL_STEP_TITLE = "La tua email per ricevere avvisi sulle notifiche SEND";
-    private static final String EMAIL_STEP_DESCRIPTION = "L’email dove ti avviseremo quando ricevi una comunicazione a valore legale su SEND.";
+    private static final String EMAIL_STEP_DESCRIPTION = "L’email dove ti avviseremo quando ricevi una notifica a valore legale su SEND.";
 
     private final WebBrowserContractValidator webContractValidator;
     private final UserProvider userProvider;
