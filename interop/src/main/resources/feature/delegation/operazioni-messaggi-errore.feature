@@ -47,7 +47,7 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
   Allora il sistema rifiuta la proposta e segnala che l'ente scelto non può ricevere la delega.
 
     When il Comune di Milano tenta di proporre la delega in erogazione a Sogecap per l'e-service
-    Then il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_PRODUCERS_DELEGATIONS"
+    Then il messaggio di errore corrisponde al caso "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_PRODUCERS_DELEGATIONS"
 
   # Endpoint: POST /producers/delegations
   Scenario: [ERROR_208] - Impossibilità di proporre una delega in erogazione a un ente non disponibile a riceverla
@@ -97,7 +97,7 @@ Feature: Messaggi di errore durante la gestione delle deleghe in erogazione e in
 
     Given un admin appartenente al fruitore PagoPA
     When PagoPA tenta di proporre la delega in fruizione a Sogecap per l'e-service
-    Then il messaggio di errore corrisponde al caso "DELEGATION_DELEGATION_NOT_ALLOWED_FOR_TENANT__POST_CONSUMERS_DELEGATIONS"
+    Then il messaggio di errore corrisponde al caso "DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_CONSUMERS_DELEGATIONS"
 
   # Endpoint: POST /consumers/delegations
   Scenario: [ERROR_209] - Impossibilità di proporre una delega in fruizione a un ente non disponibile a riceverla
