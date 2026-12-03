@@ -365,7 +365,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
   Quando l'ex delegato tenta di allegare un documento alla versione
   Allora il sistema rifiuta il caricamento e segnala che l'operazione non è consentita.
 
-    Given i seguenti e-service in bozza:
+    Given i seguenti e-service pubblicati:
       | alias | erogatore        |
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
