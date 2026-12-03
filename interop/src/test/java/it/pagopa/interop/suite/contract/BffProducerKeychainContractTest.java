@@ -78,11 +78,9 @@ public class BffProducerKeychainContractTest {
     }
 
     private UUID createProducerKeychainId() {
-        ProducerKeychainCreationCommand command = commandFactory.creationCommand();
-
         ProducerKeychain createdKeychain = interopJourney
                 .withProducer(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .createProducerKeychain(command)
+                .createProducerKeychain(commandFactory.creationCommand())
                 .get(ProducerKeychain.class);
 
         return createdKeychain.getId();
