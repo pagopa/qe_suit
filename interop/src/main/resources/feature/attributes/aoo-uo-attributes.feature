@@ -75,7 +75,6 @@ Feature: Ereditarietà attributi IPA per AOO-UO
 
   @work-item:QA-19843
   Scenario Outline: [SUB_UNIT_ATTRIBUTE_2] La UO riceve un attributo certificato IPA che resta esclusivo della UO
-  # TODO Attributo certificato esclusivo UO deve poter fare fruizione con questa richiesta e AOO no, e anche ente principale no
   Una UO riceve un attributo certificato IPA dedicato (che non appartiene all'ente principale).
   Un e-service richiede quell'attributo e solo quella UO può farne richiesta di fruizione.
   L'ente principale, la sua AOO o una diversa UO dello stesso ente non possono fare richieste di fruizione.
