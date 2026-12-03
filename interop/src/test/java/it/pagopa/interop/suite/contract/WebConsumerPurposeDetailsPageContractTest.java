@@ -132,7 +132,7 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().read())
                                             .as("General Info download risk analysis button")
                                             .isEqualTo("Scarica analisi del rischio");
-                                    page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().testDownload(4);
+                                    page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().testDownload(5);
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().goToAgreementLink().read())
                                             .as("General Info Agreement link text")
                                             .isEqualTo("Vai a richiesta di fruizione");
