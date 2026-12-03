@@ -1,6 +1,7 @@
 package it.pagopa.send.common.user.infrastructure.config;
 
 import it.pagopa.send.common.user.domain.UserAlias;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -16,6 +17,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Verifica, per ogni ambiente, che {@code application-<ambiente>.yaml} importi il file delle utenze e che ogni
  * {@link UserAlias} vi abbia la sua voce (chiave come nelle feature, es. {@code User_1} per {@code USER_1}).
  */
+// caricano la configurazione di ogni ambiente, segreti compresi: per prudenza nessun altro test gira insieme a loro
+@Isolated
 class UsersPropertiesBindingTest {
 
     @Configuration(proxyBeanMethods = false)
@@ -28,7 +31,7 @@ class UsersPropertiesBindingTest {
     void shouldBindEveryUserAliasForProfile(String profile) {
         new ApplicationContextRunner()
                 .withInitializer(new ConfigDataApplicationContextInitializer())
-                .withSystemProperties("spring.profiles.active=" + profile)
+                .withPropertyValues("spring.profiles.active=" + profile)
                 .withUserConfiguration(UsersPropertiesConfig.class)
                 .run(context -> {
                     assertThat(context).hasNotFailed();

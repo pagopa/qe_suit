@@ -1,6 +1,7 @@
 package it.pagopa.send.suite.contract.destinatario_pg;
 
 import it.pagopa.send.common.legal_notification.domain.FeePolicy;
+import org.junit.jupiter.api.parallel.ResourceLock;
 import it.pagopa.send.common.legal_notification.domain.PhysicalCommunicationType;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
@@ -49,6 +50,8 @@ import java.util.stream.Stream;
 }, properties = "spring.profiles.include=junit")
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
+// stessa delega di WebNotificationTimelineDelegatoContractTest: se la creassero insieme, una delle due creazioni fallirebbe
+@ResourceLock("delegation:User_1-Impresa_1")
 public class WebNotificationDetailDelegatoContractTest {
 
     // testi attesi
