@@ -79,6 +79,17 @@ public interface DashboardPage extends NotificationSearchPage {
     @XPath("//*[@data-testid=\"notificationsTable\"]")
     Table notificationsTable();
 
+    // "Righe per pagina" sotto la tabella, con le opzioni 10, 20 e 50
+    @XPath("//button[@id='rows-per-page']")
+    Button rowsPerPageButton();
+
+    @XPath("//*[@data-testid='pageSize-50']")
+    Button maxRowsPerPageOption();
+
+    // pulsante della seconda pagina: c'è solo se i risultati non stanno in una pagina
+    @XPath("//button[@id='page2']")
+    Component secondPageButton();
+
     // lista vuota: al posto di filtri e tabella se l'ente non ha notifiche, al posto della tabella se la ricerca non
     // dà risultati
     @XPath("//*[@data-testid=\"emptyState\"]")
