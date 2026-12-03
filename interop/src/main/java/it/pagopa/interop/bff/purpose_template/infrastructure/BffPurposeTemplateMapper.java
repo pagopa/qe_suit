@@ -121,7 +121,7 @@ public interface BffPurposeTemplateMapper {
                 existing.getRiskAnalysisFormTemplate()
         );
 
-        List<Document> annotationDocuments = (mapped.getAnnotationDocuments() != null && !mapped.getAnnotationDocuments().isEmpty())
+        List<Document> annotationDocuments = source.getAnnotationDocuments() != null
                 ? mapped.getAnnotationDocuments()
                 : (existing.getAnnotationDocuments() != null ? existing.getAnnotationDocuments() : List.of());
 
