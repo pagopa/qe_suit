@@ -104,6 +104,8 @@ public class WebPublishThankYouPageContractTest {
                 .switchChannel(Channel.BFF)
                 .withProducer(PRODUCER_TENANT, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.DRAFT)
+                .get(EService.class);
+        createdEService = interopJourney
                 .updateDescriptor(
                         cmd -> cmd.description(VERSION_DESCRIPTION).audience(List.of()),
                         EServiceDescriptorState.DRAFT
