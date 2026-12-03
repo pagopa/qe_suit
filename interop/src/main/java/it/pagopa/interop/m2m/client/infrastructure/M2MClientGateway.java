@@ -14,7 +14,6 @@ import it.pagopa.interop.common.kernel.domain.KeyRegistrationMaterial;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRef;
 import it.pagopa.interop.common.purpose.domain.Purpose;
-import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ClientUpdateSeed;
 import it.pagopa.kernel.security.Key;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.PatchUpdateClientSeed;
 import it.pagopa.utils.async.PollingUtils;
