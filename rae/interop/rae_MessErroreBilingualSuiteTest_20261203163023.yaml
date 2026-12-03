@@ -1,0 +1,119 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-03T15:52:17Z'
+  durata: 00:37:17
+  numero_ko: 7
+  run: https://github.com/pagopa/qe_suit/actions/runs/47143470473/attempts/1
+  suite: MessErroreBilingualSuiteTest
+  environment: qa
+  executor: 99niccoloCacace
+  source_branch: feature/QA-18434-error-messages
+ko_know: []
+ko:
+- id_test: '[ERROR_009] - Impossibilità di revocare una delega in fruizione già revocata [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    java.lang.IllegalStateException: Errore durante revoca della delega di fruizione (HTTP 409)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.requireSuccessfulResponse(BffDelegationGateway.java:179)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.revokeConsumerDelegation(BffDelegationGateway.java:82)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy157.revokeConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.revokeConsumerDelegation(DelegationUseCase.java:128)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.revokeConsumerDelegationAsDelegator(DelegationJourneyImpl.java:44)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy173.revokeConsumerDelegationAsDelegator(Unknown Source)
+    	at it.pagopa.interop.common.journey.infrastructure.cucumber.DelegationJourneySteps.revokeConsumerDelegation(DelegationJourneySteps.java:27)
+    	at ✽.la delega in fruizione viene revocata da Comune di Milano(classpath:feature-expanded/delegation/operazioni-messaggi-errore.feature:280)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_195] - Rifiuto di un allegato all''annotazione in un formato diverso da PDF [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED in lingua it] 
+    expected: "Non è stato possibile caricare il file. Puoi caricare solo file in formato PDF."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:73)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED"(classpath:feature-expanded/purpose-template/caricamento-annotazioni-messaggi-errore.feature:27)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_195] - Rifiuto di un allegato all''annotazione in un formato diverso da PDF [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED in lingua en] 
+    expected: "The file could not be uploaded. You can only upload PDF files."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:73)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED"(classpath:feature-expanded/purpose-template/caricamento-annotazioni-messaggi-errore.feature:42)
+  procedure: L’analisi dei log e la riesecuzione del test in locale hanno evidenziato la restituzione di un errore
+    generico anziché di quello specifico atteso.
+  result: Il campo userMessage non è valorizzato; di conseguenza, l’interfaccia mostra un errore generico anziché
+    il messaggio specifico atteso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11559
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_MessErroreBilingualSuiteTest_20261201161808.yaml
+    source_id_test: '[ERROR_195] - Rifiuto di un allegato all''annotazione in un formato diverso da PDF [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+    proposed_digest: d54f060ff96e6b0fcf4e96d967f95a14e0e90e1c67ff7b6660c8b3fb8ef82c04
+    review_evidence:
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '66'
+      current_value: '73'
+- id_test: '[ERROR_140] - Rifiuto di un allegato all''annotazione con un nome già in uso [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_TEMPLATE_CONFLICT_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION_DOCUMENTS in lingua it] 
+    expected: "Esiste già un documento con lo stesso nome tra gli allegati di questa annotazione. Rinomina il documento."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:73)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_CONFLICT_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION_DOCUMENTS"(classpath:feature-expanded/purpose-template/operazioni-messaggi-errore.feature:215)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_140] - Rifiuto di un allegato all''annotazione con un nome già in uso [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per PURPOSE_TEMPLATE_CONFLICT_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION_DOCUMENTS in lingua en] 
+    expected: "There is already a document with the same name in this annotation. Rename the document."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:73)
+    	at ✽.il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_CONFLICT_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION_DOCUMENTS"(classpath:feature-expanded/purpose-template/operazioni-messaggi-errore.feature:235)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_016] - Impossibilità per un ente non pubblico di abilitarsi alle deleghe [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per TENANT_OPERATION_FORBIDDEN in lingua it] 
+    expected: "Non puoi aggiornare la disponibilità alle deleghe perché il tuo ente non è una Pubblica Amministrazione e quindi non è abilitato a usarle."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:73)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_OPERATION_FORBIDDEN"(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:164)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ERROR_016] - Impossibilità per un ente non pubblico di abilitarsi alle deleghe [Given=BFF:en,When=BFF:en,Then=BFF:en]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [userMessage per TENANT_OPERATION_FORBIDDEN in lingua en] 
+    expected: "You can't update your delegation availability because your party is not a Public Administration and therefore isn't eligible to use delegations."
+     but was: null
+    	at it.pagopa.interop.bff.infrastructure.cucumber.BffErrorMessageSteps.assertErrorMessage(BffErrorMessageSteps.java:73)
+    	at ✽.il messaggio di errore corrisponde al caso "TENANT_OPERATION_FORBIDDEN"(classpath:feature-expanded/tenant/operazioni-messaggi-errore.feature:176)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
