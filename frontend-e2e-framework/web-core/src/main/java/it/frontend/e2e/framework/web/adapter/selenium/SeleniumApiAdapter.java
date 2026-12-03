@@ -9,6 +9,9 @@ import it.frontend.e2e.framework.web.capability.core.Gettable;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
 import it.frontend.e2e.framework.web.model.location.Url;
+import it.frontend.e2e.framework.web.mocking.MockConfiguration;
+import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperations;
+import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperationsFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -29,12 +32,26 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     private final long defaultWaitTimeoutSeconds;
     private final long existsTimeoutSeconds;
     private final WebDriver driver;
+    private final BrowserOperations operations;
+    private boolean contextReset;
 
     public SeleniumApiAdapter(BrowserSettings settings) {
+        this(settings, null);
+    }
+
+    public SeleniumApiAdapter(BrowserSettings settings, MockConfiguration mockConfiguration) {
         BrowserSettings safeSettings =
                 settings == null ? BrowserSettings.defaults() : settings;
+        safeSettings = BrowserOperationsFactory.configure(safeSettings, mockConfiguration);
 
         this.driver = WebDriverFactory.create(safeSettings.browser(), safeSettings);
+        try {
+            this.operations = BrowserOperationsFactory.create(driver, mockConfiguration);
+        } catch (RuntimeException | Error failure) {
+            try { driver.quit(); }
+            catch (RuntimeException | Error cleanup) { if (failure != cleanup) failure.addSuppressed(cleanup); }
+            throw failure;
+        }
 
         // Log per identificare ogni sessione Chrome creata
         log.info("Chrome WebDriver created: {}", driver);
@@ -50,6 +67,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
             throw new IllegalArgumentException("driver cannot be null");
         }
         this.driver = driver;
+        this.operations = BrowserOperationsFactory.create(driver, null);
         this.defaultWaitTimeoutSeconds = defaultWaitTimeoutSeconds;
         this.retryWaitTimeoutSeconds = 60;
         this.existsTimeoutSeconds = 0;
@@ -60,6 +78,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
             throw new IllegalArgumentException("driver cannot be null");
         }
         this.driver = driver;
+        this.operations = BrowserOperationsFactory.create(driver, null);
         WebWaitSettings defaults = WebWaitSettings.defaults();
         this.defaultWaitTimeoutSeconds = defaults.defaultWaitTimeoutSeconds();
         this.retryWaitTimeoutSeconds = defaults.retryWaitTimeoutSeconds();
@@ -68,6 +87,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
 
     SeleniumApiAdapter(WebDriver driver, WebWaitSettings waits) {
         this.driver = java.util.Objects.requireNonNull(driver, "driver");
+        this.operations = BrowserOperationsFactory.create(driver, null);
         WebWaitSettings settings = java.util.Objects.requireNonNull(waits, "waits");
         this.defaultWaitTimeoutSeconds = settings.defaultWaitTimeoutSeconds();
         this.retryWaitTimeoutSeconds = settings.retryWaitTimeoutSeconds();
@@ -164,7 +184,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     public void click(XPathSelector selector) {
         withRetry(() -> {
             WebElement element = findWebElement(selector, defaultWaitTimeoutSeconds, Gettable.FindPolicy.CLICKABLE);
-            element.click();
+            operations.click(element);
             return element;
         });
     }
@@ -202,7 +222,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
                     window[arguments[0]] = state;
                     state.observer.observe({ type: 'resource' });
                     """, observationKey);
-            element.click();
+            operations.click(element);
             return new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTimeoutSeconds))
                     .withMessage("No HTTP API request observed or collection did not become quiet within "
                             + defaultWaitTimeoutSeconds + " seconds after click: " + selector)
@@ -286,13 +306,12 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
             org.openqa.selenium.Keys modifier = isMac ? org.openqa.selenium.Keys.COMMAND : org.openqa.selenium.Keys.CONTROL;
 
             // 2. STRATEGIA A: Tenta il "Seleziona tutto e Cancella" nativo
-            new org.openqa.selenium.interactions.Actions(driver)
+            operations.perform(new org.openqa.selenium.interactions.Actions(driver)
                     .click(element)
                     .keyDown(modifier)
                     .sendKeys("a")
                     .keyUp(modifier)
-                    .sendKeys(org.openqa.selenium.Keys.BACK_SPACE)
-                    .perform();
+                    .sendKeys(org.openqa.selenium.Keys.BACK_SPACE));
 
             // 3. STRATEGIA B (Fallback di robustezza): Se il Ctrl+A/Cmd+A è stato ignorato dal browser
             // (tipico di Material-UI e dei campi type="number"), eliminiamo il valore a ritroso.
@@ -370,7 +389,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
 
     @Override
     public Url getLocation() {
-        return Url.of(driver.getCurrentUrl());
+        return Url.of(operations.getCurrentUrl());
     }
 
     @Override
@@ -382,12 +401,12 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
 
     @Override
     public void navigateTo(Url locator) {
-        driver.get(locator.getUrl());
+        operations.navigateTo(locator.getUrl());
     }
 
     @Override
     public void refresh() {
-        driver.navigate().refresh();
+        operations.refresh();
     }
 
     @Override
@@ -500,13 +519,17 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
-    public void close() {
+    public synchronized void close() {
         try {
             log.info("Closing Chrome WebDriver: {}", driver);
-            if (driver != null) driver.quit();
+            operations.close();
             log.info("Chrome WebDriver closed: {}", driver);
         } finally {
-            WebSuiteContext.reset();
+            // Repeated verification must not reset a subsequently opened suite context.
+            if (!contextReset) {
+                contextReset = true;
+                WebSuiteContext.reset();
+            }
         }
     }
 

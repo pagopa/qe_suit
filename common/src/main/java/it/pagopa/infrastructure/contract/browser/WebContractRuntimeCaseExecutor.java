@@ -38,6 +38,7 @@ final class WebContractRuntimeCaseExecutor {
 
         WebPresentationGateway gateway = webPresentationGatewayProvider.get();
 
+        Throwable primary = null;
         try {
             P page = gateway.bind(pageType);
 
@@ -46,8 +47,15 @@ final class WebContractRuntimeCaseExecutor {
 
             scenario.action().accept(page);
             scenario.assertion().accept(page);
+        } catch (RuntimeException | Error failure) {
+            primary = failure;
+            throw failure;
         } finally {
-            gateway.close();
+            try { gateway.close(); }
+            catch (RuntimeException | Error cleanup) {
+                if (primary == null) throw cleanup;
+                if (primary != cleanup) primary.addSuppressed(cleanup);
+            }
         }
     }
 }

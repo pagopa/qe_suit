@@ -4,11 +4,20 @@ import it.frontend.e2e.framework.web.adapter.enums.Browser;
 
 import java.util.List;
 
-public record BrowserSettings(Browser browser, boolean headless, List<String> arguments, WebWaitSettings waits) {
+public record BrowserSettings(Browser browser, boolean headless, List<String> arguments, WebWaitSettings waits,
+                              boolean bidiEnabled) {
     public BrowserSettings {
         browser = browser == null ? Browser.CHROME : browser;
         arguments = arguments == null ? List.of() : List.copyOf(arguments);
         waits = waits == null ? WebWaitSettings.defaults() : waits;
+    }
+
+    public BrowserSettings(Browser browser, boolean headless, List<String> arguments, WebWaitSettings waits) {
+        this(browser, headless, arguments, waits, false);
+    }
+
+    public BrowserSettings withBiDiEnabled(boolean enabled) {
+        return new BrowserSettings(browser, headless, arguments, waits, enabled);
     }
 
     public BrowserSettings(Browser browser, boolean headless, List<String> arguments) {

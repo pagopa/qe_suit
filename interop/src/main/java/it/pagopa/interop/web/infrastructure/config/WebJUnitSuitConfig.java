@@ -3,7 +3,7 @@ package it.pagopa.interop.web.infrastructure.config;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
-import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
+import it.pagopa.infrastructure.suit.mocking.ApiMockTestContext;
 import it.frontend.e2e.framework.web.model.location.Url;
 import it.pagopa.application.context.BrowserContext;
 import it.pagopa.infrastructure.contract.browser.WebContractValidator;
@@ -61,7 +61,7 @@ public class WebJUnitSuitConfig {
         );
 
         IWebPresentationApiAdapter adapter =
-                new SeleniumApiAdapter(settings);
+                ApiMockTestContext.createAdapter(settings, environment::resolveRequiredPlaceholders);
 
         WebSessionProvider webSessionConfigurer = () -> {
             var currentUser = authSession.getActor();

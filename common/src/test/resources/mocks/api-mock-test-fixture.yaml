@@ -1,0 +1,8 @@
+scope:
+  - origin: "${fixture.origin}"
+    pathPrefix: /api/
+mocks:
+  - id: fixture
+    request: {method: GET, path: /api/items}
+    response:
+      body: {count: 1}

@@ -1,0 +1,23 @@
+scope:
+  - origin: "${fixture.origin}"
+    pathPrefix: /api/
+allow:
+  - method: GET
+    path: /api/session
+mocks:
+  - id: first
+    required: true
+    request:
+      method: GET
+      path: /api/items
+      query: {offset: 0, limit: 10}
+    response:
+      body: {count: 15}
+  - id: second
+    required: true
+    request:
+      method: GET
+      path: /api/items
+      query: {offset: 10, limit: 10}
+    response:
+      bodyFile: second.json

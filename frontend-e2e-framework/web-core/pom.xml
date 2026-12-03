@@ -65,6 +65,13 @@
             <scope>compile</scope>
         </dependency>
 
+        <!-- Declarative API mocking (same Jackson 2 line as Spring Boot 4.0.3) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+            <version>2.20.2</version>
+        </dependency>
+
         <!-- Junit -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
