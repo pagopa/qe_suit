@@ -131,7 +131,16 @@ public class BffTenantGateway implements TenantGateway {
 
     @Override
     public void revokeCertifiedAttribute(@NonNull TenantRef tenantRef, @NonNull AttributeRef attributeRef) {
-        executeWithPolling(restClient.revokeCertifiedAttribute(tenantRef.id(), attributeRef.id()));
+        restClient.revokeCertifiedAttribute(tenantRef.id(), attributeRef.id()).withoutPolling().assertStatusCode(204);
+        restClient.getTenant(tenantRef.id()).withPolling(raw -> {
+            if (!raw.isSuccess()) {
+                throw new IllegalStateException("Impossibile verificare la revoca dell'attributo "
+                        + attributeRef.id() + " dall'ente " + tenantRef.id());
+            }
+            Tenant tenant = raw.as(Tenant.class);
+            return tenant.getAttributes().getCertified().stream().anyMatch(attribute ->
+                    attributeRef.id().equals(attribute.getId()) && attribute.getRevocationTimestamp() != null);
+        }).get();
     }
 
     @Override
