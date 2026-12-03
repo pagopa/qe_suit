@@ -1,31 +1,31 @@
 @aoo-uo-attributes
 @channel:Given=BFF,When=BFF,Then=BFF
-Feature: Ereditarietà attributi AOO-UO
+Feature: Ereditarietà attributi IPA per AOO-UO
 
-  Quando il feature flag per Attributi AOO-UO è attivo, gli attributi vengono ereditati: quelli assegnati
+  Quando il feature flag per Attributi IPA AOO-UO è attivo, gli attributi IPA vengono ereditati: quelli assegnati
   all'ente principale vengono assegnati alle sotto unità AOO e UO, sia figli diretti che indiretti.
 
   @work-item:QA-19843
-  Scenario: [INHERITED_TENANT_ATTRIBUTE_1] L'ente principale riceve un attributo certificato e la UO lo eredita
-  L'ente principale riceve un attributo certificato, una sotto unità UO (direttamente sotto l'ente senza AOO frapposte)
+  Scenario: [INHERITED_IPA_ATTRIBUTE_1] L'ente principale riceve un attributo certificato IPA e la UO lo eredita
+  L'ente principale riceve un attributo certificato IPA, una sotto unità UO (direttamente sotto l'ente senza AOO frapposte)
   lo eredita e può richiedere la fruizione di un e-service con quell'attributo certificato.
 
-    Given un e-service pubblicato, creato dal Comune di Milano, con un attributo certificato
-    When un admin del Comune di Milano assegna l'attributo certificato a PagoPA
-    And una UO di PagoPA invia una richiesta di fruizione verso l'e-service
+    # Tramite data preparation la UO ha già ereditato gli attributi certificati IPA dell'ente principale
+    Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "IPA-1"
+    When una UO di EntePrincipale invia una richiesta di fruizione verso l'e-service
     Then la richiesta di fruizione risulta attiva
 
   @work-item:QA-19843
-  Scenario: [INHERITED_TENANT_ATTRIBUTE_2] L'ente principale riceve un attributo certificato e la AOO e la sua UO lo ereditano
-  L'ente principale riceve un attributo certificato, una sotto unità AOO e la sua sotto unità UO lo ereditano e
-  possono richiedere la fruizione di un e-service con quell'attributo certificato.
+  Scenario: [INHERITED_IPA_ATTRIBUTE_2] L'ente principale riceve un attributo certificato IPA e la AOO e la sua UO lo ereditano
+  L'ente principale riceve un attributo certificato IPA, una sotto unità AOO e la sua sotto unità UO lo ereditano
+  e possono richiedere la fruizione di un e-service con quell'attributo certificato.
 
-    Given un e-service pubblicato, creato dal Comune di Milano, con un attributo certificato
-    When un admin del Comune di Milano assegna l'attributo certificato a PagoPA
-    And una AOO di PagoPA invia una richiesta di fruizione verso l'e-service
+    # Tramite data preparation la AOO e la UO hanno già ereditato gli attributi certificati IPA dell'ente principale
+    Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "IPA-2"
+    When una AOO di EntePrincipale invia una richiesta di fruizione verso l'e-service
     Then la richiesta di fruizione risulta attiva
 
-    When una UO di una AOO di PagoPA invia una richiesta di fruizione per l'e-service
+    When una UO di una AOO di EntePrincipale invia una richiesta di fruizione per l'e-service
     Then la richiesta di fruizione risulta attiva
 
   @work-item:QA-19843
