@@ -2,8 +2,10 @@ package it.pagopa.interop.suite.contract;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceUseCase;
 import it.pagopa.interop.common.eservice.domain.EService;
+import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -55,10 +57,9 @@ public class WebPublishThankYouPageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
     private final EServiceUseCase eServiceUseCase;
+    private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
     private EService createdEService;
 
-
-    // TODO : fix behavior that suggests presence of DRAFT eservices and tries to delete the (published) eservice instead of archivig it
     @AfterEach
     void cleanupCreatedEService() {
         if (createdEService == null) {
@@ -67,19 +68,24 @@ public class WebPublishThankYouPageContractTest {
         interopJourney
                 .switchChannel(Channel.BFF)
                 .withProducer(PRODUCER_TENANT, UserRole.ADMIN);
-        EService refreshed = eServiceUseCase.getEService(createdEService);
-        boolean allDraft = refreshed.getDescriptors().stream()
+        List<EServiceDescriptor> refreshedDescriptors = createdEService.getDescriptors().stream()
+                .map(descriptor -> eServiceDescriptorUseCase.getDescriptor(createdEService, descriptor))
+                .toList();
+
+        boolean allDraft = refreshedDescriptors.stream()
                 .allMatch(descriptor -> descriptor.getState() == EServiceDescriptorState.DRAFT);
         if (allDraft) {
-            eServiceUseCase.deleteEService(refreshed);
+            eServiceUseCase.deleteEService(createdEService);
             return;
         }
-        boolean hasPublished = refreshed.getDescriptors().stream()
+
+        boolean hasPublished = refreshedDescriptors.stream()
                 .anyMatch(descriptor -> descriptor.getState() == EServiceDescriptorState.PUBLISHED);
         if (hasPublished) {
-            eServiceUseCase.archiveEService(refreshed, GracePeriodDays.NUMBER_60);
+            eServiceUseCase.archiveEService(createdEService, GracePeriodDays.NUMBER_60);
         }
     }
+
     @TestFactory
     Stream<DynamicTest> shouldPublishDraftEServiceAndVerifyPublishThankYouPageContract() {
         EService eService = prepareDraftEService();
