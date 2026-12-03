@@ -67,6 +67,7 @@ public interface EServiceCatalogSearchConfigurationMapper {
                 if (entities == null) throw new IllegalArgumentException("Template alias resolution requires EntityStore");
                 target.templateId(entities.getByAliasOrThrow(source.getValue(), EServiceTemplate.class).getId());
             }
+            case "raggruppamento per template" -> target.groupByTemplate(parseBoolean(source.getValue()));
             case "a partire dal risultato" -> target.offset(Integer.valueOf(source.getValue()));
             case "risultati per pagina" -> target.limit(Integer.valueOf(source.getValue()));
             case "modalità" -> target.mode(parseMode(source.getValue()));

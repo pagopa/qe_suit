@@ -10,6 +10,8 @@ import it.pagopa.infrastructure.suit.component.Label;
 @XPath(".//*[contains(@class, 'MuiCard-root')]")
 public interface EServiceCatalogCard extends Card {
 
+    // Link "Vai all'e-service" (renderizzato come <a> con classe MuiButton)
+    @XPath(".//a[contains(normalize-space(), 'Vai all')]")
     Button goToEServiceButton();
 
     Header header();

@@ -80,6 +80,21 @@ Feature: Ricerca testuale nel catalogo privato degli e-service
       | ES-1  |
       | ES-2  |
 
+  # Senza ordinamento esplicito i risultati seguono la rilevanza: una corrispondenza nel nome precede una
+  # corrispondenza nella sola descrizione, anche se l'e-service con il nome corrispondente è stato creato per primo
+  # (l'ordinamento per data di creazione decrescente restituirebbe l'ordine inverso).
+  @work-item:QA-19657
+  Scenario: [PRIVATE_CATALOG_TEXT_SEARCH_7] Ricerca per parola chiave ordinata per rilevanza
+    Given i seguenti e-service pubblicati:
+      | alias | erogatore        | nome                      | descrizione                                 |
+      | ES-1  | Comune di Milano | Registro Ornitorinco      | Consultazione dei dati del registro.        |
+      | ES-2  | Comune di Milano | Consultazione dati fauna  | Elenco degli esemplari di ornitorinco.      |
+    When PagoPA cerca nel catalogo "Ornitorinco"
+    Then tra i risultati della ricerca sono presenti, in quest'ordine, i seguenti e-service:
+      | alias |
+      | ES-1  |
+      | ES-2  |
+
   Scenario Outline: [PRIVATE_CATALOG_TEXT_SEARCH_5] Parola composta soltanto da caratteri eliminati dalla normalizzazione
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                 | descrizione                           |

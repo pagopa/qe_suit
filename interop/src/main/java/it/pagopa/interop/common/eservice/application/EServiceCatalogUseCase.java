@@ -112,6 +112,19 @@ public class EServiceCatalogUseCase {
                 .isEqualTo(1);
     }
 
+    public void shouldContainExactlyOneOf(List<EServiceCatalog> pages, List<EService> candidates) {
+        assertThat(candidates).as("E-services of which exactly one is expected").hasSizeGreaterThan(1);
+        List<UUID> candidateIds = candidates.stream().map(EService::getId).toList();
+        List<UUID> found = pages.stream()
+                .flatMap(page -> page.getResults().stream())
+                .map(EServiceCatalog.Entry::getId)
+                .filter(candidateIds::contains)
+                .toList();
+        assertThat(found)
+                .as("Catalog results among %s across pages (exactly one expected)", candidateIds)
+                .hasSize(1);
+    }
+
     public void shouldBeEmptyWithTotalCount(EServiceCatalog result, int totalCount) {
         assertThat(result.getResults()).as("Catalog page at offset %s", result.getOffset()).isEmpty();
         assertThat(result.getTotalCount()).isEqualTo(totalCount);
