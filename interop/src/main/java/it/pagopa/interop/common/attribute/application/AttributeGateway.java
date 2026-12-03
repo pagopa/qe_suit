@@ -13,6 +13,8 @@ import java.util.Optional;
 public interface AttributeGateway extends Plugin<Channel> {
     Attribute getAttribute(AttributeRef attributeRef);
 
+    Attribute getCertifiedAttributeByName(String name);
+
     Optional<Attribute> findAttributeByOriginAndCode(String origin, String code);
 
     Attribute createAttribute(Attribute attribute);
