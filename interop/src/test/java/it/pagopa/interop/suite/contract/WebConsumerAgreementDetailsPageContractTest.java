@@ -78,6 +78,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
+
                                     //--End assertions for QA-18872
 
                                     softly.assertThat(page.statusChip().text().read())
