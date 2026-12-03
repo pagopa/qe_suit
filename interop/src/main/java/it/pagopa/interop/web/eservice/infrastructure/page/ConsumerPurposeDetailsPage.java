@@ -7,12 +7,10 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposeDetailsPageClientsTab;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposeDetailsPageDetailsTab;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 
 import java.util.List;
 
