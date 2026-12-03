@@ -294,16 +294,12 @@ public class PurposeSteps {
                 .createPurposeFromTemplateAndLinkToEService(purposeTemplate, eService, state);
     }
 
-    @When("il fruitore aggiorna la stima di chiamate giornaliere oltre la sua soglia per la finalità")
-    public void updatePurposeDailyCallsEstimateBeyondThreshold() {
+    @When("un sistema informatico autenticato con ruolo {userM2MRole} per conto del/di {tenant} aumenta la stima di chiamate giornaliere della finalità di {int} rispetto alla soglia per fruitore dell'e-service associato")
+    @When("un utente {userRole} del/di {tenant} aumenta la stima di chiamate giornaliere della finalità di {int} rispetto alla soglia per fruitore dell'e-service associato")
+    public void updatePurposeDailyCallsEstimateBeyondConsumerThreshold(InteropRole role, Tenant tenant, Integer dailyCallsDelta) {
+        authSession.set(role, tenant);
         Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
-        EService eService = entityStore.getById(purpose.getEserviceId(), EService.class)
-                .orElseThrow(() -> new IllegalStateException(
-                        "E-service not found for purpose " + purpose.getId()
-                ));
-        Tenant consumer = Tenant.fromOrganizationId(purpose.getConsumerId());
-        authSession.set(consumer);
-        purposeUseCase.updatePurposeDailyCallsEstimateBeyondThreshold(purpose, eService);
+        purposeUseCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, dailyCallsDelta);
     }
 
     @Then("{tenant} approva la finalità che va in stato {purposeState}")
