@@ -72,14 +72,13 @@ public class WebConsumerAgreementDetailsPageContractTest {
                         },
                         page -> assertSoftly(softly -> {
 
-                                    //--Start assertions for QA-18872
+                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     backButtonAbsenceCheck(softly);
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
-
-                                    //--End assertions for QA-18872
+                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.statusChip().text().read())
                                             .as("Status chip")

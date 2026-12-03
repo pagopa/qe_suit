@@ -61,18 +61,19 @@ public class WebConsumerPurposesListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    //--Start assertions for QA-18872
+                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
                                             .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+
                                     softly.assertThat(page.pageTitle().read())
                                             .as("Page Title")
                                             .isEqualTo("Finalità inviate");
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
                                             .isEqualTo("Quando le tue richieste di fruizione sono approvate, dovrai compilare una finalità per descrivere come tratterai i dati che ricevi. Qui puoi gestirle o crearne di nuove.");
-                                    //--End assertions for QA-18872
+                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.createPurposeButton().read())
                                             .as("Create Purpose button")
