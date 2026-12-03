@@ -12,7 +12,6 @@ import it.pagopa.send.common.user.domain.UserProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 
 import java.util.List;
 
@@ -40,13 +39,7 @@ public class BffApiContractConfig {
         );
     }
 
-    /**
-     * {@code @Primary}: {@code TestBootApp} carica con il component scan anche i validator qualificati di
-     * altri servizi (es. {@code streamLegacyHttpContractValidator}); i test BFF iniettano questo senza
-     * qualifier.
-     */
     @Bean
-    @Primary
     SendHttpContractValidator sendHttpContractValidator(
             @Qualifier("bffApiContract") HttpContractValidator bffApiContract,
             CurrentUserSession currentUserSession,
