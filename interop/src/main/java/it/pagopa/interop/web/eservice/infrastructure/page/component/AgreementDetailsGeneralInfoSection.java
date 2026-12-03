@@ -6,9 +6,6 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.utils.async.PollingUtils;
-
-import java.time.Duration;
 
 public interface AgreementDetailsGeneralInfoSection extends Component {
 
@@ -41,15 +38,4 @@ public interface AgreementDetailsGeneralInfoSection extends Component {
 
     @XPath(".//button[.//span[contains(normalize-space(), 'Visualizza contatti')]]")
     Button contactsButton();
-
-    default boolean downloadAgreementButtonWorks() {
-        PollingUtils.pollUntil(
-                () -> downloadAgreementButton().isDisabled(),
-                isDisabled -> isDisabled == false,
-                Duration.ofMinutes(4),
-                Duration.ofSeconds(15),
-                String.format("Button is still disabled after 4 minutes"));
-        downloadAgreementButton().click();
-        return true;
-    }
 }

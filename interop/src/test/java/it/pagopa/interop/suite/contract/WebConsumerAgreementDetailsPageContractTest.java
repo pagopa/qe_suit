@@ -96,28 +96,26 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().providerValue().read())
                                             .as("General Info provider value")
                                             .isEqualTo("PagoPA S.p.A.");
-                            softly.assertThat(page.generalInfoSection().consumerLabel().read())
-                                    .as("General Info consumer label")
-                                    .isEqualTo("Fruitore");
-                            softly.assertThat(page.generalInfoSection().consumerValue().read())
-                                    .as("General Info consumer value")
-                                    .isEqualTo("Comune di Milano");
-                            softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
-                                    .as("Download agreement button")
-                                    .isEqualTo("Scarica richiesta di fruizione");
-                            softly.assertThat(page.generalInfoSection().downloadAgreementButtonWorks())
-                                    .as("Download button does not work")
-                                    .isTrue();
-                            softly.assertThat(page.generalInfoSection().certifiedAttributesButton().read())
-                                    .as("View certified attributes button")
-                                    .isEqualTo("Visualizza attributi certificati");
-                            softly.assertThat(page.generalInfoSection().contactsButton().read())
-                                    .as("View provider contacts button")
-                                    .isEqualTo("Visualizza contatti erogatore");
+                                    softly.assertThat(page.generalInfoSection().consumerLabel().read())
+                                            .as("General Info consumer label")
+                                            .isEqualTo("Fruitore");
+                                    softly.assertThat(page.generalInfoSection().consumerValue().read())
+                                            .as("General Info consumer value")
+                                            .isEqualTo("Comune di Milano");
+                                    softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
+                                            .as("Download agreement button")
+                                            .isEqualTo("Scarica richiesta di fruizione");
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(4);
+                                    softly.assertThat(page.generalInfoSection().certifiedAttributesButton().read())
+                                            .as("View certified attributes button")
+                                            .isEqualTo("Visualizza attributi certificati");
+                                    softly.assertThat(page.generalInfoSection().contactsButton().read())
+                                            .as("View provider contacts button")
+                                            .isEqualTo("Visualizza contatti erogatore");
 
-                            softly.assertThat(page.certifiedAttributesSection())
-                                    .as("La sezione attributi certificati non dev'essere null")
-                                    .isNotNull();
+                                    softly.assertThat(page.certifiedAttributesSection())
+                                            .as("La sezione attributi certificati non dev'essere null")
+                                            .isNotNull();
                                     softly.assertThat(page.certifiedAttributesSection().title().read())
                                             .as("Attributi certificati title")
                                             .isEqualTo("Attributi Certificati");

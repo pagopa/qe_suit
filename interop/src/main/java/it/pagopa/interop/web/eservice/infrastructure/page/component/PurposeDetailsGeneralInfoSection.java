@@ -2,12 +2,9 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.utils.async.PollingUtils;
-
-import java.time.Duration;
 
 public interface PurposeDetailsGeneralInfoSection extends Component {
 
@@ -33,19 +30,8 @@ public interface PurposeDetailsGeneralInfoSection extends Component {
     Label purposeDescriptionValue();
 
     @XPath(".//*[@data-testid='download-risk-analysis-document-button']")
-    Button downloadRiskAnalysisButton();
+    DownloadButton downloadRiskAnalysisButton();
 
     @XPath(".//a[normalize-space()='Vai a richiesta di fruizione']")
     Link goToAgreementLink();
-
-    default boolean downloadRiskAnalysisButtonWorks() {
-        PollingUtils.pollUntil(
-                () -> downloadRiskAnalysisButton().isDisabled(),
-                isDisabled -> isDisabled == false,
-                Duration.ofMinutes(4),
-                Duration.ofSeconds(15),
-                String.format("Button is still disabled after 4 minutes"));
-        downloadRiskAnalysisButton().click();
-        return true;
-    }
 }
