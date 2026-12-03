@@ -10,10 +10,9 @@ Feature: Ereditarietà attributi AOO-UO
   L'ente principale riceve un attributo certificato, una sotto unità UO (direttamente sotto l'ente senza AOO frapposte)
   lo eredita e può richiedere la fruizione di un e-service con quell'attributo certificato.
 
-    Given un attributo certificato creato da un ente principale
-    And un e-service che richiede quell'attributo certificato
-    When l'ente principale riceve quell'attributo certificato
-    And una UO dell'ente fa richiesta di fruizione per quell'e-service
+    Given un e-service pubblicato, creato dal Comune di Milano, con un attributo certificato
+    When un admin del Comune di Milano assegna l'attributo certificato a PagoPA
+    And una UO di PagoPA invia una richiesta di fruizione verso l'e-service
     Then la richiesta di fruizione risulta attiva
 
   @work-item:QA-19843
@@ -197,7 +196,6 @@ Feature: Ereditarietà attributi AOO-UO
     When la AOO perde quell'attributo certificato
     Then la richiesta di fruizione risulta sospesa
     # TODO: che succede alla UO della AOO? eredita o no l'attributo, con conseguenze sulle richieste di fruizione?
-
 
   @work-item:QA-19843
   Scenario Outline: [SUB_UNIT_ATTRIBUTE_5] La sub unità crea 2 attributi certificati con lo stesso nome, ma non si genera omonimia
