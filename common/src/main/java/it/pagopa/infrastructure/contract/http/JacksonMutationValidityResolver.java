@@ -62,6 +62,10 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
             return ContractValidity.UNKNOWN;
         }
 
+        if (mutation.scenario() == FuzzScenario.REPLACED_WITH_LONG_STRING || mutation.scenario() == FuzzScenario.REPLACED_WITH_BLANK_STRING || mutation.scenario() == FuzzScenario.REPLACED_WITH_EMPTY_STRING) {
+            return ContractValidity.UNKNOWN;
+        }
+
         if (meta.notBlank || meta.notEmpty || meta.minSize != null || meta.maxSize != null)
             return ContractValidity.VALID;
 
