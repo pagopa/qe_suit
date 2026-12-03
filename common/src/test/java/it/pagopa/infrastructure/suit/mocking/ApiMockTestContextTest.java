@@ -13,9 +13,22 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class ApiMockTestContextTest {
-    private static final String NAME = "api-mock-test-fixture";
+public class ApiMockTestContextTest {
+    private static final Class<? extends ApiMockScenario> FIXTURE = FixtureMock.class;
+    private static final String NAME = FIXTURE.getName();
     private static final BrowserSettings SETTINGS = BrowserSettings.defaults();
+
+    public record CountDto(int count) {}
+
+    public static final class FixtureMock implements ApiMockScenario {
+        @Override public void configure(ApiMockBuilder mock) {
+            ApiOperation items = () -> new OperationMetadata("getItems", "GET", "/items", List.of(),
+                    List.of(new OperationMetadata.Response("200", "application/json",
+                            OperationMetadata.PayloadType.json(CountDto.class), "{}")));
+            mock.baseUrl("${fixture.origin}/api").scope("/");
+            mock.on(items).id("fixture").respondWith(new CountDto(1));
+        }
+    }
 
     private static IWebPresentationApiAdapter create(String origin, AtomicReference<MockConfiguration> seen,
                                                      IWebPresentationApiAdapter adapter) {
@@ -39,9 +52,11 @@ class ApiMockTestContextTest {
     }
 
     @Test void rejectsMultipleMalformedOrUnusedMockDeclarations() {
-        assertThrows(IllegalArgumentException.class, () -> ApiMockTestContext.fromTags(List.of("@Mock(a)", "@Mock(b)")));
+        assertThrows(IllegalArgumentException.class, () -> ApiMockTestContext.fromTags(List.of("@Mock(a.A)", "@Mock(b.B)")));
         assertThrows(IllegalArgumentException.class, () -> ApiMockTestContext.fromTags(List.of("@Mock()")));
-        var context = ApiMockTestContext.open(NAME);
+        assertThrows(IllegalArgumentException.class, () -> ApiMockTestContext.fromTags(List.of("@Mock(java.lang.String)")));
+        assertThrows(IllegalArgumentException.class, () -> ApiMockTestContext.fromTags(List.of("@Mock(no.such.Scenario)")));
+        var context = ApiMockTestContext.open(FIXTURE);
         assertThrows(AssertionError.class, context::close);
         var seen = new AtomicReference<MockConfiguration>();
         create("https://test.example.test", seen, mock(IWebPresentationApiAdapter.class));
@@ -53,7 +68,7 @@ class ApiMockTestContextTest {
         var two = mock(IWebPresentationApiAdapter.class);
         doThrow(new AssertionError("unexpected request")).when(two).close();
         var seen = new AtomicReference<MockConfiguration>();
-        var context = ApiMockTestContext.open(NAME);
+        var context = ApiMockTestContext.open(FIXTURE);
         create("https://test.example.test", seen, one);
         create("https://test.example.test", seen, two);
         assertThrows(AssertionError.class, context::close);
@@ -74,7 +89,7 @@ class ApiMockTestContextTest {
 
     private static String execute(String origin) {
         var seen = new AtomicReference<MockConfiguration>();
-        try (var context = ApiMockTestContext.open(NAME)) {
+        try (var context = ApiMockTestContext.open(FIXTURE)) {
             create(origin, seen, mock(IWebPresentationApiAdapter.class));
             return seen.get().scope().get(0).origin().host();
         }

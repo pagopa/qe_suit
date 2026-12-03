@@ -8,11 +8,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Selects a YAML file relative to classpath:mocks/ for a JUnit test or factory. */
+/** Selects a Java mock scenario for a JUnit test or factory. */
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @ExtendWith(ApiMockExtension.class)
 public @interface ApiMock {
-    String value();
+    Class<? extends ApiMockScenario> value();
 }

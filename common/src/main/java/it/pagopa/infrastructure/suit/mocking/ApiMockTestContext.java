@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
 import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
-import it.frontend.e2e.framework.web.mocking.MockConfigurationLoader;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -15,7 +14,7 @@ import java.util.function.Function;
 /** Runner-thread binding only; mutable mock state belongs to each adapter/browser. */
 public final class ApiMockTestContext implements AutoCloseable {
     private static final ThreadLocal<ApiMockTestContext> CURRENT = new ThreadLocal<>();
-    private final String name;
+    private final Class<? extends ApiMockScenario> scenario;
     private final boolean factoryGuard;
     private final ApiMockTestContext previous;
     private final Thread owner = Thread.currentThread();
@@ -23,29 +22,29 @@ public final class ApiMockTestContext implements AutoCloseable {
     private MockConfiguration configuration;
     private boolean closed;
 
-    private ApiMockTestContext(String name, boolean factoryGuard, boolean dynamicChild) {
-        if (name == null || name.isBlank()) throw new IllegalArgumentException("Mock name is required");
+    private ApiMockTestContext(Class<? extends ApiMockScenario> scenario, boolean factoryGuard, boolean dynamicChild) {
+        java.util.Objects.requireNonNull(scenario, "Mock scenario is required");
         previous = CURRENT.get();
-        if (previous != null && !(dynamicChild && previous.factoryGuard && previous.name.equals(name))) {
+        if (previous != null && !(dynamicChild && previous.factoryGuard && previous.scenario.equals(scenario))) {
             throw new IllegalStateException("An API mock test context is already active");
         }
-        this.name = name;
+        this.scenario = scenario;
         this.factoryGuard = factoryGuard;
         CURRENT.set(this);
     }
 
     public static boolean isActive() { return CURRENT.get() != null; }
 
-    public static ApiMockTestContext open(String name) {
-        return new ApiMockTestContext(name, false, false);
+    public static ApiMockTestContext open(Class<? extends ApiMockScenario> scenario) {
+        return new ApiMockTestContext(scenario, false, false);
     }
 
-    static ApiMockTestContext factory(String name) {
-        return new ApiMockTestContext(name, true, false);
+    static ApiMockTestContext factory(Class<? extends ApiMockScenario> scenario) {
+        return new ApiMockTestContext(scenario, true, false);
     }
 
-    static ApiMockTestContext dynamicChild(String name) {
-        return new ApiMockTestContext(name, false, true);
+    static ApiMockTestContext dynamicChild(Class<? extends ApiMockScenario> scenario) {
+        return new ApiMockTestContext(scenario, false, true);
     }
 
     /** A tag is metadata, not a Gherkin step. Inherited feature tags are included by Cucumber. */
@@ -54,14 +53,22 @@ public final class ApiMockTestContext implements AutoCloseable {
         for (String tag : tags) {
             if (!tag.equals("@Mock") && !tag.startsWith("@Mock(")) continue;
             if (!tag.startsWith("@Mock(") || !tag.endsWith(")") || tag.length() <= 7) {
-                throw new IllegalArgumentException("Use @Mock(configuration-name)");
+                throw new IllegalArgumentException("Use @Mock(fully.qualified.ScenarioClass)");
             }
             String name = tag.substring(6, tag.length() - 1);
-            if (!name.matches("[A-Za-z0-9_./-]+")) throw new IllegalArgumentException("Invalid @Mock configuration name");
+            if (!name.matches("[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)+")) {
+                throw new IllegalArgumentException("Use a fully qualified Java mock scenario class in @Mock");
+            }
             names.add(name);
         }
-        if (names.size() > 1) throw new IllegalArgumentException("Use one @Mock tag; compose YAML via includes");
-        return names.isEmpty() ? null : open(names.get(0));
+        if (names.size() > 1) throw new IllegalArgumentException("Use one @Mock tag; compose scenarios via the Java builder");
+        if (names.isEmpty()) return null;
+        try {
+            Class<?> type = Class.forName(names.get(0), false, Thread.currentThread().getContextClassLoader());
+            return open(type.asSubclass(ApiMockScenario.class));
+        } catch (ClassNotFoundException | ClassCastException e) {
+            throw new IllegalArgumentException("@Mock must select an ApiMockScenario: " + names.get(0), e);
+        }
     }
 
     /** Both products and runners use exactly the same adapter construction path. */
@@ -77,12 +84,24 @@ public final class ApiMockTestContext implements AutoCloseable {
             throw new IllegalStateException("Create the mocked browser inside each DynamicTest, not in its @TestFactory setup");
         }
         if (context.configuration == null) {
-            context.configuration = new MockConfigurationLoader(Thread.currentThread().getContextClassLoader(), resolver)
-                    .load(context.name);
+            context.configuration = configuration(context.scenario, resolver);
         }
         IWebPresentationApiAdapter adapter = factory.apply(settings, context.configuration);
         context.sessions.add(adapter);
         return adapter;
+    }
+
+    /** Same construction path for runners and fast fixture tests; no browser is needed here. */
+    public static MockConfiguration configuration(Class<? extends ApiMockScenario> scenario, Function<String, String> resolver) {
+        final ApiMockScenario instance;
+        try {
+            instance = scenario.getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("Mock scenario needs a public no-arg constructor: " + scenario.getName(), e);
+        }
+        var builder = new ApiMockBuilder(resolver);
+        instance.configure(builder);
+        return builder.build();
     }
 
     @Override public void close() {

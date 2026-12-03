@@ -35,7 +35,7 @@ class ApiMockExtensionIntegrationTest {
         });
     }
 
-    @ApiMock("api-mock-test-fixture")
+    @ApiMock(ApiMockTestContextTest.FixtureMock.class)
     static class Fixture {
         @Test void regular() { fakeBrowser(false); }
         @TestFactory Stream<DynamicTest> dynamic() {

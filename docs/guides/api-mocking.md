@@ -1,123 +1,91 @@
-# Declarative API Mocking (web-core)
+# OpenAPI-driven Java API mocking
 
-API mocking is an opt-in E2E frontend mode: Selenium still drives a real browser, while WebDriver BiDi answers selected HTTP requests before the BFF is contacted. It complements, rather than replaces, integrated E2E and backend tests. No React changes, new presentation capabilities or page-specific mock code are required.
+API mocking is an opt-in frontend E2E mode. Selenium drives a real browser while WebDriver BiDi answers selected HTTP requests before the BFF is contacted. It complements integrated frontend/backend tests. The browser engine and its quality gate are unchanged by the Java configuration layer.
 
-## Usage
+## Build-time operation enums
 
-Place mock YAML files and their payloads in the product classpath under `mocks/` (for example `interop/src/main/resources/mocks/`, `send/src/main/resources/mocks/` or a test resources directory). The name is relative to that directory, without the `.yaml` extension unless explicitly supplied. The following URLs and property names are illustrative: use an existing property containing the actual browser-facing BFF origin, or define `mock.bff.origin` in the active application profile. Do not use a server-side client URL unless it is also the URL the browser requests.
+`interop` and `send` generate their own `BffOperation` enums in the existing OpenAPI Java source root (`target/generated-sources/openapi/src/main/java`) during `process-resources`, after their existing `generate-bff-client` execution and before compilation. The enums are not committed. The Maven execution uses the same pinned `bff.openapi.url` as the client generator. Updating this property regenerates both the DTOs and the metadata. `common` already provides Swagger Parser; the existing `exec-maven-plugin` launches the generator from the installed `common` artifact. No Python, custom Mustache templates, or extra Maven plugin is needed.
 
-```yaml
-# mocks/dashboard-pagination.yaml
-name: dashboard-pagination
-scope:
-  - origin: "${mock.bff.origin}"
-    pathPrefix: /api/
-allow:
-  - method: GET
-    path: /api/session
-mocks:
-  - id: metrics
-    required: true
-    request: {method: GET, path: /api/metrics}
-    response:
-      body: {totalServices: 15}
-  - id: first-page
-    required: true
-    request:
-      method: GET
-      path: /api/services
-      query: {offset: 0, limit: 10}
-    response:
-      bodyFile: responses/page-1.json
-  - id: second-page
-    required: true
-    request:
-      method: GET
-      path: /api/services
-      query: {offset: 10, limit: 10}
-    response:
-      bodyFile: responses/page-2.json
-hooks:
-  onRefresh:
-    mocks:
-      - id: metrics
-        response:
-          body: {totalServices: 23}
-```
+The enum generator reads the public OpenAPI model, including path-level parameters, operation-level overrides, response references, response status/ranges, media types and schemas. It emits one entry per `operationId`, independent of tags; names are normalized to uppercase with underscores. Duplicate IDs or normalized names and unresolved references fail the build. Named DTO references use the exact corresponding Java source emitted by OpenAPI Generator; aliases to primitive/array/map types are resolved from the schema. The scalar mapping follows the existing Java generator configuration (including date-time to String). An unsupported inline/free-form response shape is represented explicitly as `UNSUPPORTED`, not guessed or silently skipped; typed response creation for it is rejected. Named DTOs with no matching source are rejected. SEND gateway CORS OPTIONS without declared responses remain in the enum with an empty response list; do not infer a contract that is absent from the source.
 
-```gherkin
-@Mock(dashboard-pagination)
-Scenario: Consultazione e aggiornamento della dashboard
-  Given l'utente accede alla dashboard
-  When l'utente seleziona la seconda pagina
-  Then visualizza i dati della seconda pagina
-  When l'utente ricarica la pagina
-  Then visualizza le metriche aggiornate
-```
+Metadata is compiled into immutable enum constants. Tests do not parse OpenAPI or inspect generated operation methods at runtime. Each enum implements `ApiOperation`, so the DSL is shared by products.
 
-Use one `@Mock(...)` tag per scenario (inherited feature tags count). Compose files using `includes` rather than declaring multiple tags. When using Cucumber tag-expression filters, parentheses in this tag may need escaping.
+## Writing a scenario
+
+Use the actual generated DTO, or a subclass that only initializes its declared fields. Construct data directly in the scenario. Shared classes/helpers are optional and should be introduced only when actually useful; there is no template registry, DTO mapping, cross-payload synchronization, or simulated backend logic. Each scenario creates fresh DTOs and the builder snapshots serialized bytes into an immutable `MockConfiguration` before the browser opens.
+
+For example, inside a PDND ContractTest (imports abbreviated):
 
 ```java
-import it.pagopa.infrastructure.suit.mocking.ApiMock;
+public static final class AgreementDetailMock implements ApiMockScenario {
+    @Override public void configure(ApiMockBuilder mock) {
+        mock.baseUrl("${interop.api.base-url.bff}")
+                .scope(GET_AGREEMENT_BY_ID, 1, Map.of("agreementId", AGREEMENT_ID));
 
-@Test
-@ApiMock("dashboard-pagination")
-void shouldDisplaySecondPage() {
-    // Existing browser setup via the product's gateway provider, actions and assertions.
+        var agreement = new Agreement();
+        agreement.setId(AGREEMENT_ID);
+        agreement.setState(AgreementState.ACTIVE);
+        // Populate the other DTO fields required by this scenario.
+
+        mock.on(GET_AGREEMENT_BY_ID)
+                .pathParam("agreementId", AGREEMENT_ID)
+                .respondWith(agreement)
+                .required();
+    }
 }
 ```
 
-`@ApiMock` may also be placed on a class (a method declaration takes precedence). For a `@TestFactory`, the extension selects the configuration for each dynamic child separately; create the gateway/browser inside the child, not during factory setup. Browsers must be acquired through the product's standard gateway/adapter configuration after the runner has established its scope. Do not create a browser in a constructor, `@BeforeAll`, an eager singleton, or a separately spawned test thread. The integration uses a runner-thread binding, as does the existing `SuiteContext`. Normal parallel scenarios and tests have separate bindings and browser-local engines. Preemptive timeouts/thread handoffs and externally managed browsers are outside this initial integration contract.
+The operation comes from a static import of the generated `BffOperation` enum. The example is illustrative; the four complete examples are nested classes of `WebConsumerAgreementVersionAlertsContractTest`. IDs in the example are UUIDs. Use the actual browser-facing BFF base URL, not a server-side URL with a different origin/path.
 
-## Contract
+```java
+@ApiMock(AgreementDetailMock.class)
+@TestFactory
+Stream<DynamicTest> agreementDetail() {
+    return webContractValidator.as(user, tenant)
+            .on(ConsumerAgreementPage.class, AGREEMENT_ID.toString())
+            .tests(Stream.of(/* WebScenario */));
+}
+```
 
-| Key | Semantics |
+Keep the explicit `webContractValidator` invocation in each factory for contract reporting. Static nested mock classes keep scenarios close to the test and satisfy the existing test-file naming rule. A scenario needs a public no-argument constructor. Shared product mock classes may live in the product's infrastructure package.
+
+`@ApiMock` may also be placed on a normal JUnit method or class (method takes precedence). For a `@TestFactory`, a fresh scope and scenario instance are created for every dynamic child. Create the gateway/browser inside the dynamic child, not during factory setup. Browsers must be acquired through the product's standard gateway/adapter configuration after the runner has established its scope. Do not create a browser in a constructor, `@BeforeAll`, an eager singleton, or a separately spawned test thread. The integration uses a runner-thread binding, as does the existing `SuiteContext`. Normal parallel scenarios and tests have separate bindings and browser-local engines. Preemptive timeouts/thread handoffs and externally managed browsers are outside this integration contract.
+
+For Cucumber, tags are textual. Use the fully qualified scenario class name (the JVM binary name including `$` for nested classes):
+
+```gherkin
+@Mock(it.pagopa.interop.common.infrastructure.mocking.AgreementDetailMock)
+Scenario: Consultazione richiesta
+  Given l'utente accede alla richiesta
+  Then visualizza i dati della richiesta
+```
+
+The class must implement `ApiMockScenario`. No classpath scan or alias registry is needed; the same runner lifecycle instantiates it. Use one tag per scenario; inherited feature tags count. Compose common rules via `mock.include(new SharedMock())` (or ordinary Java helper methods). Tag-expression filters may need escaped parentheses. YAML file names are no longer accepted by the runner annotations/tags. The low-level `web-core` YAML loader and its existing regression fixtures are retained for independent transport tests, not used by the new runner path.
+
+## DSL reference
+
+| API | Semantics |
 | --- | --- |
-| `name` | Optional descriptive text. The resource name identifies the configuration. |
-| `includes` | Relative YAML paths, resolved in the file that declares them. Included files are processed first; a shared dependency is loaded once. Circular includes fail. |
-| `scope` | Non-empty union of HTTP(S) origins and path prefixes. An origin is scheme + host + optional port only (trailing `/` permitted). Prefer the whole origin (`pathPrefix: /`) when the BFF has its own origin; a narrow scope intentionally permits traffic elsewhere. Prefix `/api` also matches `/api/...`, not `/api-other`. |
-| `allow` | Exact request matchers that may contact the real server inside scope. Outside scope, traffic proceeds normally. A mock and an allow rule cannot match the same request. |
-| `mocks` | Rules with `id`, `request`, `response` and optional `required` (default false). A later file can override an existing ID with a complete `response`, and optionally `required`, but not redefine its request. Two IDs with the same matcher are invalid. |
-| `request` | Exact uppercase method, raw normalized URL `path`, optional `origin` (required if more than one declared origin covers the path), and exact `query`. Omitting query means no query parameters. Query ordering is irrelevant; repeated values are a multiset and may be specified as a YAML array. Percent encoding is decoded with UTF-8 form-query semantics (`+` is a space); quote strings such as `"01"` to preserve their value. |
-| `response` | Final `status` (200 by default), optional `headers`, exactly one of `body` (a JSON value serialized from YAML) or `bodyFile` (raw bytes), optional `delayMs` (0..60000). Omit both body fields for an empty response. `networkError: true` cannot be combined with HTTP status, headers or body. |
-| `hooks.onRefresh.mocks` | Overrides by existing ID, applied atomically **before** `SeleniumApiAdapter.refresh()` calls Selenium. Replacement is persistent for subsequent requests, including subsequent reloads. In-flight requests retain the response selected before the transition. |
+| `baseUrl(String)` | Resolves Spring placeholders through the existing runner resolver. The resulting URL must be absolute HTTP(S), without userinfo/query/fragment. Subsequent rules and scopes use this base. |
+| `scope(relativePrefix)` | Explicit strict scope under the selected base. A narrow scope intentionally permits traffic elsewhere; `/api` does not match `/api-other`. |
+| `scope(operation, parentLevels, pathParams)` | Derive the scope from the generated path with concrete path parameters; remove the specified number of trailing segments. `0` is the concrete endpoint. This avoids repeating endpoint literals. |
+| `on(operation)` | Starts a rule with the generated method/path. No method/path strings are needed. Multiple rules for the same operation are permitted only with different exact matchers. |
+| `pathParam(name, value)` | All template variables must be present, no extras; scalar values are percent-encoded as path segments. |
+| `query(name, values...)` | Validates declared parameter name, required presence and scalar/array cardinality. Supports form/explode, comma, space and pipe-delimited arrays. Matching is the exact decoded query multimap, preserving duplicates and ignoring order. Omission means no query parameters. Object/content-encoded query parameters and non-scalar path parameters are not supported. |
+| `id(String)`, `required()` | Optional safe rule ID (otherwise deterministic operation ID plus occurrence); required means delivered at least once per session. |
+| `allow()` | Exact request can reach the real BFF. Cannot be combined with a response or required flag. |
+| `respondWith(dto)` | Direct Jackson serialization of the generated response DTO (or supported scalar/list/map). Selects the unique compatible declared 2xx response if status is omitted. |
+| `status(int)`, `mediaType(String)` | Select a declared response explicitly for errors or ambiguous success/media types. Exact status takes precedence over range/default. |
+| `noBody()` | Select a declared response without content, e.g. 204. |
+| `respondWithBytes(byte[])`, `respondWithFile(Path)` | Binary response for a declared binary schema. |
+| `header(name, value)` | Additional response header; content type selects the contract media type. Browser owns Content-Length and Transfer-Encoding. |
+| `delay(Duration)` | Artificial delay, bounded by the existing engine to 0..60000 ms. |
+| `failRequest()` | Explicit transport failure, not an HTTP error status. |
+| `rawResponse(status, mediaType, bytes)` | Explicit fault-injection escape hatch for an intentionally non-contract response, including undeclared statuses or malformed bodies. Ordinary scenarios must use generated DTOs. |
+| `onRefresh(r -> ...)` | Complete replacement response, not a merge, atomically applied by framework-mediated refresh. |
+| `include(scenario)` | Invoke a fresh scenario supplied by the caller to reuse explicitly selected rules; duplicates are errors, never silent overrides. |
 
-`bodyFile` is relative to the declaring file. Use it for large JSON payloads, literal text, CSV, ZIP and other binary files. The loader preserves bytes, including newline and encoding, and does not expand placeholders inside external payloads. Inline strings become JSON strings, not unquoted raw response text. The default content type is `application/json` for inline JSON or `.json`, `text/csv` for `.csv`, `application/zip` for `.zip`, `text/plain` for `.txt`, and `application/octet-stream` otherwise. Specify explicit headers where necessary, e.g. `Content-Disposition: 'attachment; filename=export.zip'`. HTTP response framing headers `Content-Length` and `Transfer-Encoding` are not configurable; the browser handles them. Responses default to `Cache-Control: no-store`; BiDi cache bypass is enabled for the mocked session.
-
-Placeholders such as `"${mock.bff.origin}"` are resolved in YAML string values after parsing, using `Environment.resolveRequiredPlaceholders` from the active Spring profile. Resolved values remain strings; use native YAML numbers/booleans for typed numeric/boolean options. The core accepts a `Function<String,String>` resolver and has no Spring dependency. Undefined placeholders, invalid origins, unknown keys, missing resources, ambiguous rules, and invalid responses fail before creating the mocked browser. YAML resources are limited to 1 MiB, external bodies to 16 MiB, and includes to 32 levels/128 distinct files. All referenced resources must stay below `mocks/`.
-
-### Reuse and alternative responses
-
-```yaml
-# mocks/dashboard-error.yaml
-includes: [dashboard-pagination.yaml]
-mocks:
-  - id: metrics
-    response:
-      status: 500
-      body: {message: Internal Server Error}
-```
-
-Overrides replace the **whole response**, including status and headers. If a parent configuration has hooks, they are inherited; a later included/root file can replace the hook response for the same ID. If this is not desired, choose a base configuration without those hooks. Avoid duplicate mock declarations within one file.
-
-### Delays and network errors
-
-```yaml
-response:
-  delayMs: 2000
-  status: 503
-  body: {message: Unavailable}
-```
-
-Or:
-
-```yaml
-response:
-  networkError: true
-  delayMs: 500
-```
-
-A network error uses BiDi `network.failRequest`, not an HTTP error status. A delayed response is held before being provided. This is not a TCP-level timeout or a guarantee of application-specific cancellation semantics. Client-side timeout/abort behavior must be validated in the real browser; a BiDi command failure is treated as an infrastructure violation rather than silently passed to the backend.
+The response serializer rejects incompatible top-level DTO types and array/map element types, and compares custom subtype serialization against the declared type instead of silently stripping additional fields. It does not repair payload data, infer relationships, or guarantee every nested JSON property conforms to the full OpenAPI schema. This distinction matters because some existing product specifications contain inconsistent `required` entries. The QA explicitly controls DTO field values. Invalid statuses, ambiguous response selections, undeclared/missing matching parameters, duplicate rules and out-of-scope declarations fail before the browser opens. Raw fault injection is the only explicit bypass for response contract selection, not for matching/scope checks.
 
 ## Quality gate and lifecycle
 
@@ -125,14 +93,14 @@ A network error uses BiDi `network.failRequest`, not an HTTP error status. A del
 - The transport registers `beforeRequestSent` patterns for each distinct configured origin (scheme, hostname and effective port). Requests to other origins are not suspended. Within those origins the engine remains authoritative for path prefixes, methods and query parameters; out-of-scope paths continue and unexpected requests inside scope are blocked. BiDi URL patterns match exact components, not wildcard path prefixes.
 - `SeleniumApiAdapter` delegates protocol-sensitive operations to a per-session `BrowserOperations` strategy. Unmocked sessions retain classic WebDriver navigation, refresh, click and actions. Mocked sessions use BiDi navigation/reload and native BiDi input actions for clicks and action sequences. This avoids mixing classic navigation with pending BiDi intercepts, which caused timeouts in the Chrome PoC. Element lookup, waits, retry logic, assertions, text/file input and cookie/storage operations remain shared. BiDi pointer actions are not identical to the WebDriver Element Click algorithm (e.g. obscured elements and special option handling); validate application-specific interactions before adoption. No synthetic JavaScript clicks or fallback to real traffic are used.
 - Network events select their decision immediately; protocol commands run on session-owned workers even for zero-delay responses. Transport exceptions are recorded as quality-gate violations and request aborts are best effort; logs intentionally omit raw request data.
-- `required: true` means that rule must be successfully delivered at least once in each browser session, not once per refresh. Included optional rules need not be consumed. Mark critical mock rules required to detect an incorrect environment origin, cached/bypassed request or missing frontend call.
+- `.required()` means that rule must be successfully delivered at least once in each browser session, not once per refresh. Optional rules need not be consumed. Mark critical mock rules required to detect an incorrect environment origin, cached/bypassed request or missing frontend call.
 - The report records controlled-request outcomes, safe HTTP methods and mock IDs; unexpected requests include candidate IDs when the path matches. It deliberately omits raw URL/query values, cookies, headers and bodies. Use IDs that do not contain sensitive data. Browser/Selenium protocol debug logging is separate and may contain HTTP metadata; do not enable verbose protocol logging with real credentials. The journal is bounded but violation counts and required checks are not truncated.
 - Mocked browser cleanup keeps the intercept installed until `WebDriver.quit()` terminates the session. Removing it while the page is running could allow background requests to reach the server. Queued artificial delays are canceled, in-flight callbacks are drained up to five seconds, and violations/required rules are verified even if UI assertions succeeded. Repeated mocked-session cleanup does not quit twice but rechecks the quality gate. The runner also closes browsers that were not closed normally.
 - `onRefresh` only refers to framework-mediated `refresh()`, not arbitrary React polling, browser keyboard reloads, or a click that performs a refresh within the application. Such behavior needs a separate explicit hook if required later.
 
 ## Validation and initial limits
 
-The project uses Selenium 4.44.0. Chrome is the first runtime target; Edge/Firefox request BiDi but require browser-specific validation. Safari with requested BiDi is rejected. Unsupported BiDi/cache commands fail initialization rather than falling back to real traffic. Cache bypass does not prove service-worker interception; validate the real application/browser combination (including cross-origin CORS preflights, service workers, and actual download behavior) before production adoption. Configure OPTIONS explicitly where required by CORS. There is no request-body matcher or general scripting language in this version. No product-specific fixtures for PIN-11060 are supplied; create them from the agreed BFF contracts/SRS.
+The project uses Selenium 4.44.0. Chrome is the first runtime target; Edge/Firefox request BiDi but require browser-specific validation. Safari with requested BiDi is rejected. Unsupported BiDi/cache commands fail initialization rather than falling back to real traffic. Cache bypass does not prove service-worker interception; validate the real application/browser combination (including cross-origin CORS preflights, service workers, and actual download behavior) before production adoption. Configure OPTIONS explicitly where required by CORS. There is no request-body matcher or general scripting language in this version. The four Agreement version-alert contracts are the initial product example. The mock layer does not implement domain rules, JSON-schema validation of every nested property, or request-body/header matching.
 
 From the repository root, with Maven, Java 17+ and project dependencies available:
 
@@ -147,7 +115,10 @@ mvn -f frontend-e2e-framework/pom.xml -pl web-core -am test \
 
 # Install framework artifacts before building the separate common/product projects.
 mvn -f frontend-e2e-framework/pom.xml install -DskipTests
-mvn -f common/pom.xml test -Dtest=ApiMockTestContextTest,ApiMockExtensionIntegrationTest
+mvn -f common/pom.xml test -Dtest=ApiMockBuilderTest,OpenApiOperationEnumGeneratorTest,ApiMockTestContextTest,ApiMockExtensionIntegrationTest
+mvn -f common/pom.xml install -DskipTests
+mvn -f interop/pom.xml test -Dtest=WebConsumerAgreementVersionAlertsFixtureTest
+mvn -f send/pom.xml test -Dtest=BffOperationGenerationTest
 ```
 
 Run the usual `common`, `interop`, and `send` build/test commands after installing the updated framework and common artifacts. A browser PoC is considered successful only if the page receives the configured responses and the local HTTP server observes zero calls for mocked or blocked endpoints, while explicitly allowed and unmocked requests still arrive. The opt-in browser tests must be executed in CI before declaring the feature production-ready. They also cover full-document navigation from a native click, input clearing, and multiple configured origins with an unrelated port left unmocked.
