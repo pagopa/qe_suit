@@ -6,9 +6,9 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
@@ -35,7 +35,6 @@ import java.util.stream.Stream;
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffSenderPaAuthorizationContractTest {
 
     /** Utenze fuori dalla platea PA. */
@@ -49,6 +48,14 @@ public class BffSenderPaAuthorizationContractTest {
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator bffHttpContractValidator;
+
+    public BffSenderPaAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator bffHttpContractValidator
+    ) {
+        this.apiClient = apiClient;
+        this.bffHttpContractValidator = bffHttpContractValidator;
+    }
 
     /** {@code NotificationSent}: 8 endpoint. */
     @TestFactory

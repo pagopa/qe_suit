@@ -6,9 +6,9 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.zendeskauth.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
@@ -31,7 +31,6 @@ import java.util.stream.Stream;
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffZendeskAuthAuthorizationContractTest {
 
     /** Utenze fuori dalla platea PF. */
@@ -41,17 +40,25 @@ public class BffZendeskAuthAuthorizationContractTest {
     private static final List<UserAlias> PF_USERS = List.of(UserAlias.USER_2);
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator bffHttpContractValidator;
+    private final SendHttpContractValidator validator;
+
+    public BffZendeskAuthAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator validator
+    ) {
+        this.apiClient = apiClient;
+        this.validator = validator;
+    }
 
     /** {@code SupportRequest}: 1 endpoint, riservato alla PF. */
     @TestFactory
     Stream<DynamicTest> newSupportRequestIsForbiddenForNonPf() {
-        return bffHttpContractValidator.as(NON_PF_USERS).apiCalls(newSupportRequestApiCalls()).tests();
+        return validator.as(NON_PF_USERS).apiCalls(newSupportRequestApiCalls()).tests();
     }
 
     @TestFactory
     Stream<DynamicTest> newSupportRequestIsAllowedForPf() {
-        return bffHttpContractValidator.as(PF_USERS).apiCalls(newSupportRequestApiCalls()).expectedStatusNot(403).tests();
+        return validator.as(PF_USERS).apiCalls(newSupportRequestApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] newSupportRequestApiCalls() {

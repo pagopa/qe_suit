@@ -6,10 +6,10 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.Tag;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 import org.springframework.test.context.junit.jupiter.EnabledIf;
@@ -33,7 +33,6 @@ import java.util.stream.Stream;
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffPtAuthorizationContractTest {
 
     private static final int OK = 200;
@@ -41,6 +40,14 @@ public class BffPtAuthorizationContractTest {
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator bffHttpContractValidator;
+
+    public BffPtAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator bffHttpContractValidator
+    ) {
+        this.apiClient = apiClient;
+        this.bffHttpContractValidator = bffHttpContractValidator;
+    }
 
     /**
      * API negate al PT, 403 atteso:
