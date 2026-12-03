@@ -9,6 +9,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.additional_i
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.GeneralDataForm;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.technical_specs_form.TechnicalSpecsForm;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.threshold_attribute_form.ThresholdAndAttributeForm;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.ProducerEServiceSummaryPage;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
@@ -28,6 +29,10 @@ public interface EServiceEditPage extends Page {
     TechnicalSpecsForm technicalSpecsForm();
 
     AdditionalInfoForm additionalInfoForm();
+
+    ProducerEServiceSummaryPage summaryPage();
+
+    EServicePublishThankYouPage publishThankYouPage();
 
     @XPath(".//button[normalize-space()='Salva bozza e prosegui']")
     Button saveDraftButton();

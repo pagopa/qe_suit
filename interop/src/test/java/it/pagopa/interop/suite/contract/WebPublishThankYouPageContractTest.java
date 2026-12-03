@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
@@ -17,7 +18,7 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.application.WebEServiceTechnicalData;
-import it.pagopa.interop.web.eservice.infrastructure.page.EServiceDraftEditPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.EServicePublishThankYouPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PublishEServiceDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.ProducerEServiceSummaryPage;
@@ -92,7 +93,7 @@ public class WebPublishThankYouPageContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(PRODUCER_TENANT), PRODUCER_TENANT)
                 .on(
-                        EServiceDraftEditPage.class,
+                        EServiceEditPage.class,
                         eService.getId().toString(),
                         eService.getLastDraftDescriptor().getId().toString()
                 )
@@ -110,14 +111,14 @@ public class WebPublishThankYouPageContractTest {
                 .get(EService.class);
         return createdEService;
     }
-    private WebScenario<EServiceDraftEditPage> publishThankYouPageScenario(EService eService) {
+    private WebScenario<EServiceEditPage> publishThankYouPageScenario(EService eService) {
         return new WebScenario<>(
                 "Pubblicazione bozza e-service da wizard UI: verifica modale di conferma e pagina di feedback",
                 this::completeWizardAndConfirmPublish,
                 page -> assertPublishThankYouPageContract(page, eService)
         );
     }
-    private void completeWizardAndConfirmPublish(EServiceDraftEditPage page) {
+    private void completeWizardAndConfirmPublish(EServiceEditPage page) {
         page.generalDataForm().saveDraft();
         page.thresholdAndAttributeForm().assertLoaded();
         page.thresholdAndAttributeForm().saveDraftButton().click();
@@ -174,7 +175,7 @@ public class WebPublishThankYouPageContractTest {
         });
         dialog.confirmButton().click();
     }
-    private void assertPublishThankYouPageContract(EServiceDraftEditPage page, EService eService) {
+    private void assertPublishThankYouPageContract(EServiceEditPage page, EService eService) {
         EServicePublishThankYouPage thankYouPage = page.publishThankYouPage();
         thankYouPage.assertLoaded();
         SoftAssertions.assertSoftly(softly -> {
@@ -218,7 +219,7 @@ public class WebPublishThankYouPageContractTest {
                 visible -> visible,
                 "ProducerEServiceDetailPage breadcrumbs did not appear after clicking Chiudi"
         );
-        Assertions.assertThat(thankYouPage.breadcrumbs().items().stream().map(item -> item.read()).toList())
+        Assertions.assertThat(thankYouPage.breadcrumbs().items().stream().map(Readable::read).toList())
                 .as("TY-07: Detail page breadcrumbs after clicking Chiudi")
                 .containsExactly("Erogazione", "I miei e-service", "Visualizza e-service");
         Assertions.assertThat(thankYouPage.title().read())
