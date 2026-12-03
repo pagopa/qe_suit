@@ -160,6 +160,11 @@ delivery:
     api:
       base-url: https://api.uat.notifichedigitali.it/informal
 
+radd:
+  api:
+    base-url: https://api.radd.uat.notifichedigitali.it
+  jwt:
+    raddista-1: ${pn.external.bearer-token-radd-1.pagopa}
 # ============================================================================
 # Pn National Registries API Configuration (verifica identita' e domicili)
 # ============================================================================
