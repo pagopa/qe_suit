@@ -286,6 +286,13 @@ public class BffPurposeGateway implements PurposeGateway {
     }
 
     @Override
+    public void deletePurpose(PurposeRef purposeRef) {
+        restClient.deletePurpose(purposeRef.id())
+                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .get();
+    }
+
+    @Override
     public boolean supports(@NonNull Channel delimiter) {
         return delimiter == Channel.BFF;
     }

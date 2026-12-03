@@ -128,6 +128,13 @@ public class BffPurposeRestClient extends RestClient {
         );
     }
 
+    public TestChain<Void> deletePurpose(@Nonnull UUID purposeId) {
+        return execute(
+                () -> purposesApi.deletePurpose().purposeIdPath(purposeId).execute(Function.identity()),
+                Void.class
+        );
+    }
+
     public TestChain<RiskAnalysisFormConfig> retrieveLatestRiskAnalysisConfiguration(TenantKind tenantKind){
         return execute(
                 () -> purposesApi.retrieveLatestRiskAnalysisConfiguration()
