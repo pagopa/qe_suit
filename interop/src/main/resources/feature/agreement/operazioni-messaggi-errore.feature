@@ -300,14 +300,16 @@ Feature: Messaggi di errore durante la gestione delle richieste di fruizione
     Given i seguenti attributi certificati creati da un admin del Comune di Milano:
       | alias  |
       | CERT-1 |
+    And i seguenti attributi verificati creati da un admin del Comune di Milano:
+      | alias |
+      | VER-1 |
     And i seguenti e-service in bozza:
       | alias | erogatore        |
       | ES-1  | Comune di Milano |
     And la versione 1 dell'e-service "ES-1" del Comune di Milano configurata con i seguenti attributi richiesti:
       | tipo        | gruppo | attributo |
       | certificato | 1      | CERT-1    |
-    # Binding di configurazione mancante; riusare updateDescriptor prima della pubblicazione.
-    And la versione 1 dell'e-service "ES-1" configurata per l'approvazione manuale delle richieste di fruizione
+      | verificato  | 1      | VER-1     |
     And la versione 1 dell'e-service "ES-1" del Comune di Milano pubblicata
     And i seguenti attributi certificati assegnati da un admin del Comune di Milano a PagoPA:
       | alias  |
