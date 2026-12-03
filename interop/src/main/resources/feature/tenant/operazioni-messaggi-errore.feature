@@ -51,7 +51,7 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
       | DISC-1 |
     And l'attributo certificato discreto "DISC-1" già assegnato all'ente PagoPA con un valore ammesso
     When il certificatore tenta di assegnare nuovamente l'attributo "DISC-1" all'ente PagoPA
-    Then il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED_DISCRETE"
+    Then il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED_DISCRETE" con il nome dell'attributo "DISC-1"
 
   # Endpoint: POST /tenants/:tenantId/attributes/verified
   Scenario: [ERROR_015] - Rifiuto di una nuova verifica con scadenza nel passato

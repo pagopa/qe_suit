@@ -110,6 +110,14 @@ public class BffTenantGateway implements TenantGateway {
     public void assignCertifiedDiscreteAttribute(@NonNull TenantRef tenantRef, @NonNull AttributeRef attributeRef, int value) {
         var command = bffCommand(requestFactory.assignCertifiedDiscreteAttributeCommand(attributeRef, value), BffAssignCertifiedDiscreteAttributeCommand.class);
         executeWithPolling(restClient.addCertifiedDiscreteAttribute(tenantRef.id(), command.getBffPayload()));
+        restClient.getTenant(tenantRef.id()).withPolling(raw -> {
+            if (!raw.isSuccess()) {
+                throw new IllegalStateException("Impossibile verificare l'attributo certificato discreto "
+                        + attributeRef.id() + " assegnato all'ente " + tenantRef.id());
+            }
+            return BffTenantAttributeMapper.activeIds(raw.as(Tenant.class).getAttributes(), AttributeKind.CERTIFIED_DISCRETE)
+                    .contains(attributeRef.id());
+        }).get();
     }
 
     @Override
