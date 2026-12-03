@@ -2,14 +2,17 @@ package it.pagopa.interop.common.eservice.infrastructure.cucumber;
 
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
+import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.agreement.domain.AgreementApprovalPolicy;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.attribute.domain.Attributes;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceRequestFactory;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.journey.application.InteropJourney;
+import it.pagopa.interop.common.attribute.domain.Attribute;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.EServicePreparationConfiguration;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.mapper.EServicePreparationConfigurationMapper;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -27,6 +30,7 @@ public class EServiceCreationJourneySteps {
     private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
     private final EServiceRequestFactory eServiceRequestFactory;
     private final EServicePreparationConfigurationMapper eServicePreparationConfigurationMapper;
+    private final EntityStore entityStore;
 
     @Given("i seguenti e-service in bozza:")
     public void prepareEServicesForPublication(List<EServicePreparationConfiguration> configurations) {
@@ -137,6 +141,26 @@ public class EServiceCreationJourneySteps {
                                 .dailyCallsPerConsumer(thresholdsMap.get("consumerThreshold"))
                                 .dailyCallsTotal(thresholdsMap.get("totalThreshold")),
                         customThreshold,
+                        state
+                )
+                .waitUntilEService(eService ->
+                        eService.getLatestDescriptor().getState() == state
+                );
+    }
+
+    @Given("un e-service (in ){eServiceDescriptorState}, creato dal {tenant}, con un attributo certificato")
+    public void createEService(EServiceDescriptorState state, Tenant producer) {
+        interopJourney
+                .withProducer(producer)
+                .createCertifiedAttribute()
+                .createEService(EServiceDescriptorState.DRAFT)
+                .updateDescriptor(
+                        command -> command
+                                .attributes(
+                                        Attributes.builder()
+                                                .certified(entityStore.getLastOrThrow(Attribute.class))
+                                                .build()
+                                ),
                         state
                 )
                 .waitUntilEService(eService ->

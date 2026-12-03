@@ -1,5 +1,6 @@
 package it.pagopa.interop.common.eservice.infrastructure.cucumber;
 
+import it.pagopa.application.context.EntityStore;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.datatable.DataTableTypeRegistry;
 import io.cucumber.datatable.DataTableTypeRegistryTableConverter;
@@ -202,7 +203,7 @@ class EServiceCreationJourneyStepsTest {
         var factory = mock(EServiceRequestFactory.class);
         var useCase = mock(EServiceDescriptorUseCase.class);
         var configurationMapper = mock(EServicePreparationConfigurationMapper.class);
-        var steps = new EServiceCreationJourneySteps(journey, useCase, factory, configurationMapper);
+        var steps = new EServiceCreationJourneySteps(journey, useCase, factory, configurationMapper, mock(EntityStore.class));
         var command = mock(UpdateEServiceDescriptorCommand.class, RETURNS_SELF);
         doAnswer(invocation -> {
             Consumer<UpdateEServiceDescriptorCommand> commandConfig = invocation.getArgument(0);
@@ -234,5 +235,41 @@ class EServiceCreationJourneyStepsTest {
     public static class OtherConfiguration {
         public Tenant producer;
         public EServiceMode mode;
+    }
+
+    @Test
+    void createsEServiceRequiringTheLastCreatedCertifiedAttribute() {
+        var journey = mock(InteropJourney.class, RETURNS_SELF);
+        var entityStore = new it.pagopa.infrastructure.context.InMemoryEntityStore();
+        var attribute = it.pagopa.interop.common.attribute.domain.Attribute.builder()
+                .id(java.util.UUID.randomUUID())
+                .kind(it.pagopa.interop.common.attribute.domain.AttributeKind.CERTIFIED)
+                .build();
+        var steps = new EServiceCreationJourneySteps(
+                journey,
+                mock(EServiceDescriptorUseCase.class),
+                mock(EServiceRequestFactory.class),
+                mock(EServicePreparationConfigurationMapper.class),
+                entityStore
+        );
+        var command = new it.pagopa.interop.bff.eservice.application.BffUpdateEServiceDescriptorCommand();
+        doAnswer(invocation -> {
+            entityStore.upsert(attribute);
+            return journey;
+        }).when(journey).createCertifiedAttribute();
+        doAnswer(invocation -> {
+            Consumer<UpdateEServiceDescriptorCommand> commandConfig = invocation.getArgument(0);
+            commandConfig.accept(command);
+            return journey;
+        }).when(journey).updateDescriptor(any(Consumer.class), eq(EServiceDescriptorState.PUBLISHED));
+
+        steps.createEService(EServiceDescriptorState.PUBLISHED, Tenant.COMUNE_DI_MILANO);
+
+        assertThat(command.getBffPayload().getAttributes().getCertified())
+                .singleElement()
+                .satisfies(group -> assertThat(group).singleElement()
+                        .satisfies(seed -> assertThat(seed.getId()).isEqualTo(attribute.getId())));
+        assertThat(command.getBffPayload().getAttributes().getDeclared()).isEmpty();
+        assertThat(command.getBffPayload().getAttributes().getVerified()).isEmpty();
     }
 }
