@@ -349,11 +349,12 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Given i seguenti e-service pubblicati:
       | alias | erogatore        |
       | ES-1  | Comune di Milano |
+    And l'e-service "ES-1" del Comune di Milano sottoscritto da PagoPA con una richiesta di fruizione attiva
+    And la versione 2 dell'e-service "ES-1" del Comune di Milano pubblicata
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega attiva
     And un admin appartenente al delegato Comune di Pozzallo
     And una richiesta di archiviazione della versione 1 dell'e-service inoltrata al delegante con 60 giorni di preavviso e una motivazione valida
     And un admin appartenente all'erogatore PagoPA
-    # Mantenere la delega attiva: una delega assente o revocata può produrre un errore diverso.
     When il delegato tenta di annullare la richiesta di archiviazione della versione 1 dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_SUBMIT_DELEGATED_ARCHIVING"
 

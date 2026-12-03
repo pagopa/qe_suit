@@ -81,8 +81,8 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
   Quando l'ente tenta di abilitarsi a ricevere deleghe
   Allora il sistema rifiuta la modifica e segnala che l'operazione non è consentita.
 
-    Given un admin appartenente all'erogatore Sogecap
-    When Sogecap tenta di abilitarsi a ricevere deleghe di erogazione
+    Given un admin appartenente all'erogatore PagoPA
+    When PagoPA tenta di abilitarsi a ricevere deleghe di erogazione
     Then il messaggio di errore corrisponde al caso "TENANT_OPERATION_FORBIDDEN"
 
   # Endpoint: POST /tenants/:tenantId/mails
