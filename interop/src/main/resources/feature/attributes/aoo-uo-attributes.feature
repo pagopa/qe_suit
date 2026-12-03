@@ -20,13 +20,12 @@ Feature: Ereditarietà attributi AOO-UO
   L'ente principale riceve un attributo certificato, una sotto unità AOO e la sua sotto unità UO lo ereditano e
   possono richiedere la fruizione di un e-service con quell'attributo certificato.
 
-    Given un attributo certificato creato da un ente principale
-    And un e-service che richiede quell'attributo certificato
-    When l'ente principale riceve quell'attributo certificato
-    And una AOO dell'ente fa richiesta di fruizione per quell'e-service
+    Given un e-service pubblicato, creato dal Comune di Milano, con un attributo certificato
+    When un admin del Comune di Milano assegna l'attributo certificato a PagoPA
+    And una AOO di PagoPA invia una richiesta di fruizione verso l'e-service
     Then la richiesta di fruizione risulta attiva
 
-    When una UO di una AOO dell'ente fa richiesta di fruizione per quell'e-service
+    When una UO di una AOO di PagoPA invia una richiesta di fruizione per l'e-service
     Then la richiesta di fruizione risulta attiva
 
   @work-item:QA-19843
