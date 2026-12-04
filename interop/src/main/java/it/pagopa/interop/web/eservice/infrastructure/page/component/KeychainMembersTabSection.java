@@ -43,7 +43,7 @@ public interface KeychainMembersTabSection extends Component {
         @XPath(".//a[normalize-space()='Visualizza']")
         Link inspectLink();
 
-        @XPath(".//button[contains(@class, 'MuiIconButton-root')]")
+        @XPath(".//button[@aria-label='Apri menù delle azioni']")
         Button actionMenuButton();
     }
 

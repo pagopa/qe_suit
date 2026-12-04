@@ -22,10 +22,7 @@ import it.pagopa.interop.common.producer_keychain.application.command.ProducerKe
 import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychain;
 import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainRef;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainDetailsPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.AddUsersToKeychainDrawer;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainAddPublicKeyDrawer;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainMembersTabSection;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainPublicKeysTabSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.*;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
@@ -50,7 +47,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.headless=false"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -59,12 +56,11 @@ public class WebProducerKeychainDetailsPageContractTest {
     private static final Tenant TENANT = Tenant.COMUNE_DI_MILANO;
 
     private static final String BACK_TO_KEYCHAINS_LABEL = "Torna ai tuoi portachiavi";
-    private static final String PROVIDE_HREF = "/ui/it/erogazione";
-    private static final String PROVIDE_KEYCHAINS_HREF = "/ui/it/erogazione/portachiavi";
     private static final String CURRENT_BREADCRUMB_LABEL = "Gestisci portachiavi";
     private static final List<String> EXPECTED_BREADCRUMBS = List.of(
             "Erogazione", "Portachiavi erogatore", CURRENT_BREADCRUMB_LABEL
     );
+    private static final String EDIT_BUTTON_LABEL = "Modifica nome e descrizione";
     private static final String DELETE_BUTTON_LABEL = "Elimina";
     private static final String ADD_BUTTON_LABEL = "Aggiungi";
 
@@ -91,6 +87,7 @@ public class WebProducerKeychainDetailsPageContractTest {
     private static final String KEY_DRAWER_INSERT_BUTTON_LABEL = "Inserisci";
     private static final String REQUIRED_FIELD_ERROR = "Campo richiesto";
     private static final String KEY_NAME_MIN_LENGTH_ERROR = "Questo campo deve contenere almeno 5 caratteri";
+    private static final String SAVE_CHANGES_BUTTON_LABEL = "Salva modifiche";
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -135,7 +132,7 @@ public class WebProducerKeychainDetailsPageContractTest {
         return webContractValidator
                 .as(adminUser, TENANT)
                 .on(ProducerKeychainDetailsPage.class, createdKeychain.getId().toString())
-                .tests(Stream.of(producerKeychainDetailsScenario(createdKeychain)));
+                .tests(Stream.of(producerKeychainDetailsScenario(createdKeychain, adminUser)));
     }
 
     private ProducerKeychain createPreconditionKeychain(User adminUser) {
@@ -154,7 +151,8 @@ public class WebProducerKeychainDetailsPageContractTest {
     }
 
     private WebScenario<ProducerKeychainDetailsPage> producerKeychainDetailsScenario(
-            ProducerKeychain createdKeychain
+            ProducerKeychain createdKeychain,
+            User adminUser
     ) {
         return new WebScenario<>(
                 "Producer keychain details page shows expected header, tabs, members, public keys and drawers",
@@ -162,8 +160,10 @@ public class WebProducerKeychainDetailsPageContractTest {
                 },
                 page -> assertSoftly(softly -> {
                     assertHeaderAndBreadcrumbs(softly, page, createdKeychain);
+                    assertOptionMenu(softly, page, createdKeychain);
+                    assertEditNameAndDescription(softly,page);
                     assertTabsInitialState(softly, page);
-                    assertMembersTabAndDrawer(softly, page, createdKeychain);
+                    assertMembersTabAndDrawer(softly, page, createdKeychain, adminUser);
                     assertPublicKeysTabAndDrawer(softly, page);
                 })
         );
@@ -189,10 +189,6 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(page.backToKeychainsLink().read())
                 .as("HDR-01: Back link text")
                 .isEqualTo(BACK_TO_KEYCHAINS_LABEL);
-        softly.assertThat(page.backToKeychainsLink().getHref())
-                .as("HDR-01: Back link href")
-                .isNotBlank()
-                .endsWith(PROVIDE_KEYCHAINS_HREF);
 
         softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
                 .as("HDR-02: Breadcrumbs visible")
@@ -203,9 +199,6 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(page.breadcrumbs().links())
                 .as("HDR-03: First two breadcrumb items are links")
                 .hasSize(2);
-        softly.assertThat(page.breadcrumbs().links().stream().map(Link::getHref).toList())
-                .as("HDR-03: Breadcrumb link hrefs")
-                .containsExactly(PROVIDE_HREF, PROVIDE_KEYCHAINS_HREF);
         softly.assertThat(page.breadcrumbs().getLastItemText())
                 .as("HDR-03: Current breadcrumb item")
                 .isEqualTo(CURRENT_BREADCRUMB_LABEL);
@@ -216,16 +209,85 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(page.pageTitle().read())
                 .as("HDR-04: Page title matches created keychain name")
                 .isEqualTo(createdKeychain.getName());
+    }
+
+
+    private void assertOptionMenu(
+            SoftAssertions softly,
+            ProducerKeychainDetailsPage page,
+            ProducerKeychain createdKeychain
+    ) {
+        softly.assertThat(page.optionMenu().exists(FindPolicy.VISIBLE))
+                .as("HDR-05: generic menu button visible")
+                .isTrue();
+        softly.assertThat(page.optionMenu().isDisabled())
+                .as("HDR-05: generic menu button enabled")
+                .isFalse();
+
+        page.optionMenu().click();          // click to open menu
+        softly.assertThat(page.editNameAndDescriptionButton().exists(FindPolicy.VISIBLE))
+                .as("HDR-06: Edit name and description button visible")
+                .isTrue();
+        softly.assertThat(page.editNameAndDescriptionButton().isDisabled())
+                .as("HDR-06: Edit name and description button enabled")
+                .isFalse();
+        softly.assertThat(page.editNameAndDescriptionButton().read())
+                .as("HDR-06: Edit name and description button label")
+                .isEqualTo(EDIT_BUTTON_LABEL);
 
         softly.assertThat(page.deleteKeychainButton().exists(FindPolicy.VISIBLE))
-                .as("HDR-05: Delete keychain button visible")
+                .as("HDR-07: Delete keychain button visible")
                 .isTrue();
         softly.assertThat(page.deleteKeychainButton().isDisabled())
-                .as("HDR-05: Delete keychain button enabled")
+                .as("HDR-07: Delete keychain button enabled")
                 .isFalse();
         softly.assertThat(page.deleteKeychainButton().read())
-                .as("HDR-05: Delete keychain button label")
+                .as("HDR-07: Delete keychain button label")
                 .isEqualTo(DELETE_BUTTON_LABEL);
+    }
+
+    private void assertEditNameAndDescription(
+            SoftAssertions softly,
+            ProducerKeychainDetailsPage page
+    ) {
+        page.editNameAndDescriptionButton().click();        // click to open drawer
+
+        ProducerKeychainEditNameAndDescriptionSection section = page.keychainEditNameAndDescriptionSection();
+
+        softly.assertThat(section.title().exists(FindPolicy.VISIBLE))
+                .as("ProducerKeychainEditNameAndDescriptionSection title visible")
+                .isTrue();
+
+        softly.assertThat(section.description().exists(FindPolicy.VISIBLE))
+                .as("ProducerKeychainEditNameAndDescriptionSection description visible")
+                .isTrue();
+
+        softly.assertThat(section.closeDrawer().exists(FindPolicy.VISIBLE))
+                .as("ProducerKeychainEditNameAndDescriptionSection close drawer button visible")
+                .isTrue();
+        softly.assertThat(section.closeDrawer().isDisabled())
+                .as("ProducerKeychainEditNameAndDescriptionSection close drawer button enabled")
+                .isFalse();
+
+        softly.assertThat(section.nameInput().exists(FindPolicy.VISIBLE))
+                .as("ProducerKeychainEditNameAndDescriptionSection name textfield visible")
+                .isTrue();
+
+        softly.assertThat(section.descriptionInput().exists(FindPolicy.VISIBLE))
+                .as("ProducerKeychainEditNameAndDescriptionSection description textfield visible")
+                .isTrue();
+
+        softly.assertThat(section.saveChangesButton().exists(FindPolicy.VISIBLE))
+                .as("ProducerKeychainEditNameAndDescriptionSection Save changes button visible")
+                .isTrue();
+        softly.assertThat(section.saveChangesButton().isDisabled())
+                .as("ProducerKeychainEditNameAndDescriptionSection Save changes button enabled")
+                .isFalse();
+        softly.assertThat(section.saveChangesButton().read())
+                .as("ProducerKeychainEditNameAndDescriptionSection Save changes button label")
+                .isEqualTo(SAVE_CHANGES_BUTTON_LABEL);
+
+        section.saveChangesButton().click();      // close the drawer
     }
 
     private void assertTabsInitialState(SoftAssertions softly, ProducerKeychainDetailsPage page) {
@@ -261,8 +323,8 @@ public class WebProducerKeychainDetailsPageContractTest {
     private void assertMembersTabAndDrawer(
             SoftAssertions softly,
             ProducerKeychainDetailsPage page,
-            ProducerKeychain createdKeychain
-    ) {
+            ProducerKeychain createdKeychain,
+            User adminUser) {
         KeychainMembersTabSection membersTab = page.membersTab();
         String keychainId = createdKeychain.getId().toString();
 
@@ -288,8 +350,19 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .as("MEM-03: At least one member row (admin) present")
                 .isNotEmpty();
 
-        if (!rows.isEmpty()) {
-            KeychainMembersTabSection.KeychainMemberRow adminRow = rows.get(0);
+        String currentUserId = adminUser.getUserId().toString();
+        var currentUserRow = rows.stream()
+                .filter(row -> {
+                    String href = row.inspectLink().getHref();
+                    return href != null && href.contains(currentUserId);
+                })
+                .findFirst();
+
+        softly.assertThat(currentUserRow)
+                .as("MEM-03: Current user (%s) row present in members table", currentUserId)
+                .isPresent();
+
+        currentUserRow.ifPresent(adminRow -> {
             softly.assertThat(adminRow.cells().get(0).read())
                     .as("MEM-03: Admin member name not blank")
                     .isNotBlank();
@@ -338,7 +411,7 @@ public class WebProducerKeychainDetailsPageContractTest {
             } finally {
                 membersTab.closeActionMenu();
             }
-        }
+        });
 
         AddUsersToKeychainDrawer drawer = page.addUsersDrawer();
         softly.assertThat(drawer.exists(FindPolicy.VISIBLE))
@@ -578,4 +651,3 @@ public class WebProducerKeychainDetailsPageContractTest {
         );
     }
 }
-

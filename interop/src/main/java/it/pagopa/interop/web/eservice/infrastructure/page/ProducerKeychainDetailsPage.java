@@ -8,10 +8,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Tabs;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.AddUsersToKeychainDrawer;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainAddPublicKeyDrawer;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainMembersTabSection;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainPublicKeysTabSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
@@ -26,8 +23,16 @@ public interface ProducerKeychainDetailsPage extends Page {
     @XPath(".//h1")
     Label pageTitle();
 
-    @XPath(".//button[normalize-space()='Elimina' and not(ancestor::table)]")
+    @XPath(".//*[@aria-label='Apri menù delle azioni']")
+    Button optionMenu();
+
+    @XPath("//*[@id='edit']")
+    Button editNameAndDescriptionButton();
+
+    @XPath("//*[@id='delete']")
     Button deleteKeychainButton();
+
+    ProducerKeychainEditNameAndDescriptionSection keychainEditNameAndDescriptionSection();
 
     Tabs tabs();
 

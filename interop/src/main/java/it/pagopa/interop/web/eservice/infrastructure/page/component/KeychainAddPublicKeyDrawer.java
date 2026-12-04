@@ -31,7 +31,7 @@ public interface KeychainAddPublicKeyDrawer extends Component {
     @XPath(".//textarea[@id='key']")
     TextField publicKeyInput();
 
-    @XPath(".//button[@type='submit' and normalize-space()='Inserisci']")
+    @XPath(".//button[@type='button' and normalize-space()='Inserisci']")
     Button insertButton();
 }
 
