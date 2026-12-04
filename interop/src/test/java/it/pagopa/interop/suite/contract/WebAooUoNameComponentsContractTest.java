@@ -14,12 +14,14 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementsListPage;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogFiltersDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerPurposeTemplateCatalogPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -129,4 +131,28 @@ public class WebAooUoNameComponentsContractTest {
                         )
                 ));
     }
+
+    @TestFactory
+    @DisplayName("Verifica footer card con nome AOO e UO")
+    Stream<DynamicTest> footerCardWithAooUoNamesContractTests() {
+        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurposeTemplate(consumer, PurposeTemplateState.PUBLISHED);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerPurposeTemplateCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica footer card con nome AOO e UO",
+                                page -> {
+                                    // TODO valutare filtro per mostrare template di AOO e UO
+                                },
+                                page -> {
+                                    // Verifica creatore nel footer nome composto su 2 righe
+                                }
+                        )
+                ));
+    }
+
 }
