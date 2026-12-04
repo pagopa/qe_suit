@@ -1,6 +1,7 @@
 package it.pagopa.infrastructure.suit.mocking;
 
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
+import it.frontend.e2e.framework.web.mocking.PathPattern;
 
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -9,6 +10,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -25,7 +27,7 @@ public final class ApiMockBuilder {
     private static final Pattern PATH_PARAM = Pattern.compile("\\{([^{}]+)}");
     private final Function<String, String> propertyResolver;
     private final MockPayloadSerializer serializer = new MockPayloadSerializer();
-    private final List<MockConfiguration.Scope> scopes = new ArrayList<>();
+    private final List<ScopeBuilder> scopes = new ArrayList<>();
     private final List<RuleBuilder> rules = new ArrayList<>();
     private BaseUrl currentBase;
 
@@ -38,23 +40,32 @@ public final class ApiMockBuilder {
         return this;
     }
 
-    /** Explicit scope, relative to the selected base URL; no automatic broadening. */
-    public ApiMockBuilder scope(String relativePrefix) {
-        var base = base();
-        scopes.add(new MockConfiguration.Scope(base.origin(), base.path(relativePrefix)));
-        return this;
+    /** Adds an explicit operation scope. Unspecified path parameters are wildcards. */
+    public ScopeBuilder scope(ApiOperation operation) {
+        var scope = new ScopeBuilder(Objects.requireNonNull(operation).metadata(), base());
+        scopes.add(scope);
+        return scope;
     }
 
-    /** Scope derived from a generated endpoint, optionally removing N final path segments. */
-    public ApiMockBuilder scope(ApiOperation operation, int parentLevels, Map<String, ?> pathParams) {
-        String path = renderPath(operation.metadata().path(), pathParams);
-        if (parentLevels < 0) throw new IllegalArgumentException("Negative scope parent levels");
-        for (int i = 0; i < parentLevels; i++) {
-            int slash = path.lastIndexOf('/');
-            if (slash < 0) throw new IllegalArgumentException("Scope parent outside API path");
-            path = path.substring(0, slash);
+    public final class ScopeBuilder {
+        private final OperationMetadata operation;
+        private final BaseUrl base;
+        private final Map<String, List<String>> pathParams = new LinkedHashMap<>();
+
+        private ScopeBuilder(OperationMetadata operation, BaseUrl base) {
+            this.operation = operation;
+            this.base = base;
         }
-        return scope(path.isEmpty() ? "/" : path);
+
+        /** Restricts this explicit scope to one value or a collection of values. */
+        public ScopeBuilder pathParam(String name, Object value) {
+            putPathParam(operation, pathParams, name, value);
+            return this;
+        }
+
+        private MockConfiguration.Scope build() {
+            return operationScope(operation, base, pathParams);
+        }
     }
 
     /** Reuse a group of mocks explicitly, with a fresh instance supplied by the caller. */
@@ -74,34 +85,37 @@ public final class ApiMockBuilder {
         var allow = new ArrayList<MockConfiguration.Request>();
         var refresh = new LinkedHashMap<String, MockConfiguration.Response>();
         var counts = new LinkedHashMap<String, Integer>();
+        var configuredScopes = new ArrayList<>(scopes.stream().map(ScopeBuilder::build).toList());
         for (RuleBuilder rule : rules) {
             String opId = rule.operation.operationId();
             int number = counts.merge(opId, 1, Integer::sum);
             String id = rule.id != null ? rule.id : opId.replaceAll("[^A-Za-z0-9_.-]", "_") + "-" + number;
             var request = rule.request();
-            if (rule.allowed) {
-                if (rule.required || rule.refresh != null || rule.response.configured()) {
-                    throw new IllegalArgumentException("Allowed operation cannot also declare a mock response: " + opId);
+            if (rule.passThrough) {
+                if (rule.mustBeCalled || rule.refresh != null || rule.response.configured()) {
+                    throw new IllegalArgumentException("Pass-through cannot declare a response, refresh or mustBeCalled: " + opId);
                 }
                 allow.add(request);
             } else {
-                mocks.add(new MockConfiguration.Rule(id, request, rule.response.build(rule.operation), rule.required));
+                // Guard the entire operation, not just the supplied IDs/query. A mismatch must not leak to the BFF.
+                configuredScopes.add(operationScope(rule.operation, rule.base, Map.of()));
+                mocks.add(new MockConfiguration.Rule(id, request, rule.response.build(rule.operation), rule.mustBeCalled));
                 if (rule.refresh != null) refresh.put(id, rule.refresh.build(rule.operation));
             }
         }
-        return new MockConfiguration(scopes.stream().distinct().toList(), allow, mocks, refresh);
+        return new MockConfiguration(configuredScopes.stream().distinct().toList(), allow, mocks, refresh);
     }
 
     public final class RuleBuilder {
         private final OperationMetadata operation;
         private final BaseUrl base;
-        private final Map<String, Object> pathParams = new LinkedHashMap<>();
+        private final Map<String, List<String>> pathParams = new LinkedHashMap<>();
         private final Map<String, List<String>> query = new LinkedHashMap<>();
         private final ResponseBuilder response = new ResponseBuilder();
         private ResponseBuilder refresh;
         private String id;
-        private boolean required;
-        private boolean allowed;
+        private boolean mustBeCalled;
+        private boolean passThrough;
 
         private RuleBuilder(OperationMetadata operation, BaseUrl base) {
             this.operation = operation;
@@ -109,12 +123,13 @@ public final class ApiMockBuilder {
         }
 
         public RuleBuilder id(String value) { id = Objects.requireNonNull(value); return this; }
-        public RuleBuilder required() { required = true; return this; }
-        public RuleBuilder allow() { allowed = true; return this; }
+        /** The response must be delivered at least once per browser session. */
+        public RuleBuilder mustBeCalled() { mustBeCalled = true; return this; }
+        /** Explicitly allows this matcher to reach the real backend within a configured scope. */
+        public RuleBuilder passThrough() { passThrough = true; return this; }
+        /** A scalar or a collection of accepted path values; omit a parameter for a wildcard. */
         public RuleBuilder pathParam(String name, Object value) {
-            if (pathParams.putIfAbsent(name, Objects.requireNonNull(value)) != null) {
-                throw error("Duplicate path parameter " + name);
-            }
+            putPathParam(operation, pathParams, name, value);
             return this;
         }
 
@@ -146,8 +161,8 @@ public final class ApiMockBuilder {
         public RuleBuilder respondWith(Object payload) { response.respondWith(payload); return this; }
         public RuleBuilder respondWithFile(Path path) { response.respondWithFile(path); return this; }
         public RuleBuilder respondWithBytes(byte[] bytes) { response.respondWithBytes(bytes); return this; }
-        public RuleBuilder noBody() { response.noBody(); return this; }
-        public RuleBuilder failRequest() { response.failRequest(); return this; }
+        public RuleBuilder respondWithoutBody() { response.respondWithoutBody(); return this; }
+        public RuleBuilder simulateNetworkError() { response.simulateNetworkError(); return this; }
         public RuleBuilder rawResponse(int status, String mediaType, byte[] body) {
             response.rawResponse(status, mediaType, body); return this;
         }
@@ -166,7 +181,7 @@ public final class ApiMockBuilder {
                         throw error("Missing required query parameter " + p.name());
                     });
             return new MockConfiguration.Request(operation.method(), base.origin(),
-                    base.path(renderPath(operation.path(), pathParams)), query);
+                    PathPattern.template(base.path(operation.path()), pathParams), query);
         }
         private IllegalArgumentException error(String message) {
             return new IllegalArgumentException(operation.operationId() + ": " + message);
@@ -197,8 +212,8 @@ public final class ApiMockBuilder {
             catch (java.io.IOException e) { throw new IllegalArgumentException("Cannot read mock response file", e); }
         }
         public ResponseBuilder respondWithBytes(byte[] value) { setMode(Mode.BYTES); bytes = value.clone(); return this; }
-        public ResponseBuilder noBody() { setMode(Mode.EMPTY); return this; }
-        public ResponseBuilder failRequest() { setMode(Mode.NETWORK); return this; }
+        public ResponseBuilder respondWithoutBody() { setMode(Mode.EMPTY); return this; }
+        public ResponseBuilder simulateNetworkError() { setMode(Mode.NETWORK); return this; }
         /** Explicit escape hatch for resilience tests: intentionally non-contract HTTP response. */
         public ResponseBuilder rawResponse(int status, String mediaType, byte[] body) {
             setMode(Mode.RAW); this.status = status; this.mediaType = Objects.requireNonNull(mediaType);
@@ -220,7 +235,7 @@ public final class ApiMockBuilder {
                     return new MockConfiguration.Response(200, Map.of(), new byte[0], delayMs, true);
                 }
                 if (mode == Mode.RAW) return response(status, mediaType, bytes);
-                if (mode == Mode.UNSET) throw new IllegalArgumentException("Declare a response explicitly, including noBody()");
+                if (mode == Mode.UNSET) throw new IllegalArgumentException("Declare a response explicitly, including respondWithoutBody()");
                 List<OperationMetadata.Response> candidates = operation.responses().stream()
                         .filter(r -> status == null ? r.status().matches("2[0-9]{2}") : matchesStatus(r.status(), status))
                         .toList();
@@ -277,21 +292,29 @@ public final class ApiMockBuilder {
         return Objects.requireNonNull(currentBase, "Declare baseUrl before scope or operations");
     }
 
-    private static String renderPath(String template, Map<String, ?> params) {
-        var matcher = PATH_PARAM.matcher(template);
-        var used = new java.util.HashSet<String>();
-        var result = new StringBuilder();
-        while (matcher.find()) {
-            String name = matcher.group(1);
-            Object value = params.get(name);
-            if (value == null) throw new IllegalArgumentException("Missing path parameter " + name);
-            used.add(name);
-            String encoded = encodePathSegment(scalar(value));
-            matcher.appendReplacement(result, java.util.regex.Matcher.quoteReplacement(encoded));
+    private static MockConfiguration.Scope operationScope(OperationMetadata operation, BaseUrl base,
+                                                           Map<String, List<String>> pathParams) {
+        return new MockConfiguration.Scope(base.origin(), operation.method(),
+                PathPattern.template(base.path(operation.path()), pathParams));
+    }
+
+    private static void putPathParam(OperationMetadata operation, Map<String, List<String>> pathParams,
+                                     String name, Object value) {
+        if (name == null || PATH_PARAM.matcher(operation.path()).results().noneMatch(m -> m.group(1).equals(name))) {
+            throw new IllegalArgumentException(operation.operationId() + ": unknown path parameter " + name);
         }
-        matcher.appendTail(result);
-        if (!used.equals(params.keySet())) throw new IllegalArgumentException("Unknown path parameter");
-        return result.toString();
+        if (pathParams.containsKey(name)) {
+            throw new IllegalArgumentException(operation.operationId() + ": duplicate path parameter " + name);
+        }
+        if (value == null) throw new IllegalArgumentException("Null path parameter " + name);
+        Collection<?> values = value instanceof Collection<?> collection ? collection : List.of(value);
+        if (values.isEmpty() || values.stream().anyMatch(Objects::isNull)) {
+            throw new IllegalArgumentException("Empty/null path parameter values: " + name);
+        }
+        List<String> encoded = values.stream().map(ApiMockBuilder::scalar).map(ApiMockBuilder::encodePathSegment).toList();
+        // Validate now (including unsupported templates, blank and dot segments), not during browser matching.
+        PathPattern.template(operation.path(), Map.of(name, encoded));
+        pathParams.put(name, encoded);
     }
 
     private static String scalar(Object value) {
@@ -323,7 +346,7 @@ public final class ApiMockBuilder {
             }
             var origin = MockConfiguration.Origin.parse(uri.getScheme() + "://" + uri.getRawAuthority());
             String prefix = uri.getRawPath().replaceAll("/+$", "");
-            if (!prefix.isEmpty()) new MockConfiguration.Scope(origin, prefix);
+            if (!prefix.isEmpty()) PathPattern.exact(prefix);
             return new BaseUrl(origin, prefix);
         }
         String path(String relative) {

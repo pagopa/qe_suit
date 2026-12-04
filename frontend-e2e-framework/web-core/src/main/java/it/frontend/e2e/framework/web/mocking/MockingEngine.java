@@ -41,15 +41,15 @@ public final class MockingEngine {
             String path = uri.getRawPath();
             if (path == null || path.isEmpty()) path = "/";
             final String requestPath = path;
-            if (configuration.scope().stream().noneMatch(s -> s.contains(origin, requestPath))) {
+            if (configuration.scope().stream().noneMatch(s -> s.contains(method, origin, requestPath))) {
                 return new Decision(Action.OUT_OF_SCOPE, null, null);
             }
             var request = MockConfiguration.Request.from(method, uri);
-            var rule = rules.get(request);
+            var rule = rules.values().stream().filter(r -> r.request().matches(request)).findFirst().orElse(null);
             if (rule != null) return new Decision(Action.MOCK, rule.id(), rule.response());
-            if (allowed.contains(request)) return new Decision(Action.ALLOW, null, null);
+            if (allowed.stream().anyMatch(r -> r.matches(request))) return new Decision(Action.ALLOW, null, null);
             List<String> candidates = rules.values().stream()
-                    .filter(r -> r.request().origin().equals(request.origin()) && r.request().path().equals(request.path()))
+                    .filter(r -> r.request().origin().equals(request.origin()) && r.request().pathPattern().matches(request.path()))
                     .map(MockConfiguration.Rule::id).sorted().toList();
             detail = candidates.isEmpty() ? "no rule for requested endpoint in configured scope"
                     : "method or query mismatch; candidate mock IDs=" + candidates;

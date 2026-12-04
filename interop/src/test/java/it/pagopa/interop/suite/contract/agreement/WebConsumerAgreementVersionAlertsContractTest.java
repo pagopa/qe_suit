@@ -45,7 +45,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -180,7 +179,7 @@ public class WebConsumerAgreementVersionAlertsContractTest {
                     .eservice(catalogBase().descriptors(List.of(archivingV1(), publishedV2()))
                             .activeDescriptor(publishedV2()).isSubscribed(false).agreements(List.of()));
             agreementDetail(mock, agreement);
-            descriptorDetail(mock, "descriptor-v1", V1, linked).required();
+            descriptorDetail(mock, "descriptor-v1", V1, linked).mustBeCalled();
             descriptorDetail(mock, "descriptor-v2", V2, latest);
         }
     }
@@ -202,7 +201,7 @@ public class WebConsumerAgreementVersionAlertsContractTest {
                             .activeDescriptor(archivingV2()).isSubscribed(false).archivingReason(ARCHIVING_REASON)
                             .agreements(List.of()));
             agreementDetail(mock, agreement);
-            descriptorDetail(mock, "descriptor-v1", V1, linked).required();
+            descriptorDetail(mock, "descriptor-v1", V1, linked).mustBeCalled();
             descriptorDetail(mock, "descriptor-v2", V2, latest);
         }
     }
@@ -219,7 +218,7 @@ public class WebConsumerAgreementVersionAlertsContractTest {
                             .activeDescriptor(archivingV2()).isSubscribed(true).archivingReason(ARCHIVING_REASON)
                             .agreements(List.of(compactAgreement().canBeUpgraded(false))));
             agreementDetail(mock, agreement);
-            descriptorDetail(mock, "descriptor-v2", V2, linked).required();
+            descriptorDetail(mock, "descriptor-v2", V2, linked).mustBeCalled();
         }
     }
 
@@ -240,18 +239,15 @@ public class WebConsumerAgreementVersionAlertsContractTest {
                             .activeDescriptor(archivingV2()).isSubscribed(false).archivingReason(ARCHIVING_REASON)
                             .agreements(List.of()));
             agreementDetail(mock, agreement);
-            descriptorDetail(mock, "descriptor-v1", V1, linked).required();
+            descriptorDetail(mock, "descriptor-v1", V1, linked).mustBeCalled();
             descriptorDetail(mock, "descriptor-v2", V2, latest);
         }
     }
 
     private static void common(ApiMockBuilder mock) {
-        mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}")
-                .scope(GET_AGREEMENT_BY_ID, 1, Map.of("agreementId", AGREEMENT_UUID))
-                .scope(GET_CATALOG_ESERVICE_DESCRIPTOR, 2, Map.of("eserviceId", ESERVICE_UUID, "descriptorId", V1))
-                .scope(GET_CERTIFIED_ATTRIBUTES, 1, Map.of("tenantId", CONSUMER_ID))
-                .scope(GET_CONSUMER_PURPOSES, 0, Map.of())
-                .scope(MARK_NOTIFICATIONS_AS_READ_BY_ENTITY_ID, 1, Map.of("entityId", AGREEMENT_UUID));
+        mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");
+        // Viewing details must not trigger an upgrade. Guard this distinct operation explicitly.
+        mock.scope(UPGRADE_AGREEMENT);
         mock.on(GET_CERTIFIED_ATTRIBUTES).id("tenant-certified-attributes")
                 .pathParam("tenantId", CONSUMER_ID).respondWith(new CertifiedAttributesResponse().attributes(List.of()));
         mock.on(GET_DECLARED_ATTRIBUTES).id("tenant-declared-attributes")
@@ -263,12 +259,12 @@ public class WebConsumerAgreementVersionAlertsContractTest {
                 .respondWith(new Purposes().results(List.of())
                         .pagination(new Pagination().offset(0).limit(50).totalCount(0)));
         mock.on(MARK_NOTIFICATIONS_AS_READ_BY_ENTITY_ID).id("mark-agreement-notifications-read")
-                .pathParam("entityId", AGREEMENT_UUID).noBody();
+                .pathParam("entityId", AGREEMENT_UUID).respondWithoutBody();
     }
 
     private static void agreementDetail(ApiMockBuilder mock, Agreement agreement) {
         mock.on(GET_AGREEMENT_BY_ID).id("agreement-detail").pathParam("agreementId", AGREEMENT_UUID)
-                .respondWith(agreement).required();
+                .respondWith(agreement).mustBeCalled();
     }
 
     private static ApiMockBuilder.RuleBuilder descriptorDetail(ApiMockBuilder mock, String ruleId, UUID id,

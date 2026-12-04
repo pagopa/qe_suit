@@ -40,6 +40,10 @@ class BiDiApiMockBrowserTest {
             <button id="network" onclick="load('/api/network')">Network failure</button>
             <button id="slow" onclick="load('/api/slow')">Slow</button>
             <button id="binary" onclick="loadBinary()">Binary</button>
+            <button id="item-a" onclick="load('/api/items/a')">Item A</button>
+            <button id="item-b" onclick="load('/api/items/b')">Item B</button>
+            <button id="item-c" onclick="load('/api/items/c')">Item C</button>
+            <button id="details" onclick="load('/api/items/a/details')">Details</button>
             <script>
               const result = document.getElementById('result');
               async function load(url) {
@@ -115,7 +119,10 @@ class BiDiApiMockBrowserTest {
         var origin = Origin.parse(baseUrl);
         var first = new Request("GET", origin, "/api/items", Map.of("offset", List.of("0"), "limit", List.of("10")));
         var second = new Request("GET", origin, "/api/items", Map.of("offset", List.of("10"), "limit", List.of("10")));
-        return new MockConfiguration(List.of(new Scope(origin, "/api/")),
+        return new MockConfiguration(List.of(
+                        new Scope(origin, "GET", "/api/items"), new Scope(origin, "GET", "/api/session"),
+                        new Scope(origin, "GET", "/api/failure"), new Scope(origin, "GET", "/api/network"),
+                        new Scope(origin, "GET", "/api/slow"), new Scope(origin, "GET", "/api/binary")),
                 List.of(new Request("GET", origin, "/api/session", Map.of())),
                 List.of(new Rule("first", first, text(200, firstPage, 0), true),
                         new Rule("second", second, text(200, "page2", 0), false),
@@ -168,7 +175,7 @@ class BiDiApiMockBrowserTest {
         var first = new Request("GET", origin, "/api/items", Map.of("offset", List.of("0"), "limit", List.of("10")));
         var second = new Request("GET", origin, "/api/items", Map.of("offset", List.of("10"), "limit", List.of("10")));
         var configuration = new MockConfiguration(
-                List.of(new Scope(origin, "/api/")),
+                List.of(new Scope(origin, "GET", "/api/items"), new Scope(origin, "GET", "/api/session")),
                 List.of(new Request("GET", origin, "/api/session", Map.of())),
                 List.of(new Rule("first", first, jsonCount(15), true),
                         new Rule("second", second, jsonCount(20), true)),
@@ -199,6 +206,30 @@ class BiDiApiMockBrowserTest {
         assertThrows(AssertionError.class, browser::close); // a swallowed failure cannot hide it from the runner
         browsers.remove(browser);
         assertEquals(0, hits("/api/items"));
+    }
+
+    @Test void matchesSelectedPathValuesAndDoesNotInterceptOtherPathShapes() throws Exception {
+        var origin = Origin.parse(baseUrl);
+        var all = PathPattern.template("/api/items/{id}", Map.of());
+        var selected = PathPattern.template(all.template(), Map.of("id", List.of("a", "b")));
+        var config = new MockConfiguration(List.of(new Scope(origin, "GET", all)), List.of(),
+                List.of(new Rule("items", new Request("GET", origin, selected, Map.of()), text(200, "selected", 0), true)), Map.of());
+        var browser = browser(config);
+        awaitText(browser, "200:real"); // collection endpoint has a different path shape
+        click(browser, "item-a");
+        awaitText(browser, "200:selected");
+        click(browser, "item-b");
+        awaitText(browser, "200:selected");
+        click(browser, "details");
+        awaitText(browser, "200:real"); // nested operation is outside the scope
+        click(browser, "item-c");
+        awaitText(browser, "network-error");
+        assertEquals(0, hits("/api/items/a") + hits("/api/items/b") + hits("/api/items/c"));
+        assertEquals(1, hits("/api/items"));
+        assertEquals(1, hits("/api/items/a/details"));
+        var failure = assertThrows(AssertionError.class, browser::close);
+        assertTrue(failure.getMessage().contains("violations=1"));
+        browsers.remove(browser);
     }
 
     @Test void returnsStatusBinaryBytesDelayAndIntentionalNetworkFailure() throws Exception {
@@ -280,7 +311,7 @@ class BiDiApiMockBrowserTest {
             var scopes = new ArrayList<>(original.scope());
             var rules = new ArrayList<>(original.mocks());
             var origin = Origin.parse(secondOrigin);
-            scopes.add(new Scope(origin, "/api/"));
+            scopes.add(new Scope(origin, "GET", "/api/items"));
             rules.add(new Rule("other", new Request("GET", origin, "/api/items", Map.of()),
                     text(200, "other-mocked", 0), true));
             var browser = browser(new MockConfiguration(scopes, original.allow(), rules, original.onRefresh()));

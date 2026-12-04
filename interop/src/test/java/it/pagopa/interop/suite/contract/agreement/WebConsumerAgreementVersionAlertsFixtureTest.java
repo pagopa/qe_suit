@@ -123,6 +123,9 @@ class WebConsumerAgreementVersionAlertsFixtureTest {
     void unexpectedRequestsCannotEscapeTheConfiguredScope() {
         var engine = new MockingEngine(load(ArchivingDescriptorMock.class));
         assertThat(engine.decide("POST", AGREEMENT_URL + "/upgrade").action()).isEqualTo(BLOCK);
+        // A different operation is not accidentally included by a common URL prefix.
+        assertThat(engine.decide("DELETE", AGREEMENT_URL).action()).isEqualTo(OUT_OF_SCOPE);
+        assertThat(engine.decide("GET", AGREEMENT_URL + "/unrelated").action()).isEqualTo(OUT_OF_SCOPE);
         assertThat(engine.decide("GET", DESCRIPTOR_URL + "19941000-0000-4000-8000-000000000099").action()).isEqualTo(BLOCK);
         assertThat(engine.decide("GET", PURPOSE_URL + PURPOSE_QUERY.replace("limit=50", "limit=10")).action()).isEqualTo(BLOCK);
         assertThat(engine.decide("POST", NOTIFICATION_URL + "-unexpected").action()).isEqualTo(BLOCK);
@@ -134,7 +137,8 @@ class WebConsumerAgreementVersionAlertsFixtureTest {
         var env = new MockEnvironment().withProperty("interop.api.base-url.bff", BFF + "/")
                 .withProperty("interop.web.mock.bff-base-url", ORIGIN + "/override/");
         var config = ApiMockTestContext.configuration(ArchivingDescriptorMock.class, env::resolveRequiredPlaceholders);
-        assertThat(config.scope().get(0).pathPrefix()).isEqualTo("/override/agreements");
+        assertThat(config.scope()).anyMatch(scope -> "GET".equals(scope.method())
+                && scope.pathPattern().template().equals("/override/agreements/{agreementId}"));
         assertThatThrownBy(() -> new ApiMockBuilder(s -> s).baseUrl(BFF + "?bad=true"))
                 .isInstanceOf(IllegalArgumentException.class);
     }

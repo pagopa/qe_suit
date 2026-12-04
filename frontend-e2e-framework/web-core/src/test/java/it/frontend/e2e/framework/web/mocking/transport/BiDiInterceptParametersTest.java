@@ -15,8 +15,8 @@ class BiDiInterceptParametersTest {
         var second = Origin.parse("http://localhost:8080");
         var third = Origin.parse("http://localhost:8081");
         var parameters = BiDiNetworkMocking.interceptParameters(List.of(
-                new Scope(first, "/api/"), new Scope(first, "/other/"),
-                new Scope(second, "/api/"), new Scope(third, "/api/")));
+                new Scope(first, "GET", "/api/items"), new Scope(first, "POST", "/other/action"),
+                new Scope(second, "GET", "/api/items"), new Scope(third, "GET", "/api/items")));
         assertEquals(List.of("beforeRequestSent"), parameters.toMap().get("phases"));
         var patterns = (List<?>) parameters.toMap().get("urlPatterns");
         assertEquals(3, patterns.size());

@@ -41,6 +41,10 @@ class ApiMockBuilderTest {
                     new Response("default", "application/problem+json", PayloadType.json(Problem.class), "{}")));
     private static final ApiOperation DELETE = () -> new OperationMetadata("deleteItem", "DELETE", "/items/{id}",
             List.of(), List.of(new Response("204", "", PayloadType.empty(), "{}")));
+    private static final ApiOperation DESCRIPTOR = () -> new OperationMetadata("getDescriptor", "GET", "/services/{serviceId}/descriptors/{descriptorId}",
+            List.of(new Parameter("serviceId", "path", true, "simple", false, false, false, "{}"),
+                    new Parameter("descriptorId", "path", true, "simple", false, false, false, "{}")),
+            List.of(new Response("200", "application/json", PayloadType.json(Item.class), "{}")));
     private static final ApiOperation DOWNLOAD = () -> new OperationMetadata("download", "GET", "/items/download", List.of(),
             List.of(new Response("200", "application/octet-stream", PayloadType.binary(), "{}")));
     private static final ApiOperation LIST = () -> new OperationMetadata("list", "GET", "/items", List.of(),
@@ -48,7 +52,7 @@ class ApiMockBuilderTest {
 
     private ApiMockBuilder builder() {
         return new ApiMockBuilder(s -> s.replace("${bff}", BASE + "/"))
-                .baseUrl("${bff}").scope(GET, 1, Map.of("id", "ignored"));
+                .baseUrl("${bff}");
     }
     private ApiMockBuilder.RuleBuilder get(ApiMockBuilder builder) {
         return builder.on(GET).pathParam("id", "a b").query("limit", 2)
@@ -57,9 +61,10 @@ class ApiMockBuilderTest {
 
     @Test void buildsExactRequestsAndRefreshResponsesForTheExistingEngine() {
         var builder = builder();
-        get(builder).id("item").required().respondWith(new Item("before"))
+        get(builder).id("item").mustBeCalled().respondWith(new Item("before"))
                 .onRefresh(r -> r.respondWith(new Item("after")).delay(Duration.ofMillis(100)));
-        builder.on(DELETE).pathParam("id", "allowed").allow();
+        builder.scope(DELETE).pathParam("id", "allowed");
+        builder.on(DELETE).pathParam("id", "allowed").passThrough();
         var engine = new MockingEngine(builder.build());
         var before = engine.decide("GET", URL);
         assertEquals(MockingEngine.Action.MOCK, before.action());
@@ -104,9 +109,9 @@ class ApiMockBuilderTest {
 
     @Test void supportsEmptyBinaryNetworkAndDeliberateRawResponses() {
         var b = builder();
-        b.on(DELETE).pathParam("id", "empty").noBody();
+        b.on(DELETE).pathParam("id", "empty").respondWithoutBody();
         b.on(DOWNLOAD).respondWithBytes(new byte[]{1, 2, 3});
-        get(b).failRequest().delay(Duration.ofMillis(50));
+        get(b).simulateNetworkError().delay(Duration.ofMillis(50));
         b.on(LIST).rawResponse(503, "text/plain", "broken".getBytes(StandardCharsets.UTF_8));
         var rules = b.build().mocks();
         assertEquals(204, rules.get(0).response().status());
@@ -133,7 +138,7 @@ class ApiMockBuilderTest {
 
     @Test void refreshReplacesEntireResponseIncludingStatusAndHeaders() {
         var b = builder();
-        get(b).required().header("X-Fixture", "initial").respondWith(new Item("before"))
+        get(b).mustBeCalled().header("X-Fixture", "initial").respondWith(new Item("before"))
                 .onRefresh(r -> r.status(404).respondWith(new Problem("after")));
         var engine = new MockingEngine(b.build());
         var before = engine.decide("GET", URL);
@@ -153,9 +158,9 @@ class ApiMockBuilderTest {
     @Test void resolvesBaseUrlsAndKeepsRulesBoundToTheirOwnOrigins() {
         String otherBase = "https://other.example.invalid/bff";
         var b = new ApiMockBuilder(s -> s.replace("${first}", BASE).replace("${second}", otherBase));
-        b.baseUrl("${first}").scope("/items");
+        b.baseUrl("${first}");
         b.on(LIST).respondWith(List.of(new Item("first")));
-        b.baseUrl("${second}").scope("/items");
+        b.baseUrl("${second}");
         b.on(LIST).respondWith(List.of(new Item("second")));
         var engine = new MockingEngine(b.build());
         var first = engine.decide("GET", BASE + "/items");
@@ -171,19 +176,114 @@ class ApiMockBuilderTest {
     }
 
     @Test void rejectsInvalidMatchingAndAmbiguousConfiguration() {
-        var missing = builder(); missing.on(GET).respondWith(new Item("x"));
+        var missing = builder(); missing.on(GET).respondWith(new Item("x")); // required query, not path, is missing
         assertThrows(IllegalArgumentException.class, missing::build);
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).query("unknown", 1));
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).query("limit", 1, 2));
         var duplicate = builder(); get(duplicate).respondWith(new Item("x")); get(duplicate).respondWith(new Item("y"));
         assertThrows(IllegalArgumentException.class, duplicate::build);
-        var allowed = builder(); get(allowed).respondWith(new Item("x")).allow();
+        var allowed = builder(); get(allowed).respondWith(new Item("x")).passThrough();
         assertThrows(IllegalArgumentException.class, allowed::build);
         assertThrows(IllegalArgumentException.class, () -> new ApiMockBuilder(s -> s).baseUrl(BASE + "?secret=x"));
     }
 
+    @Test void implicitScopeMatchesTheOperationButNotOtherMethodsOrSubpaths() {
+        var b = builder();
+        b.on(GET).pathParam("id", "a b").query("limit", 2).respondWith(new Item("one")).mustBeCalled();
+        var config = b.build();
+        assertEquals(1, config.scope().size());
+        var engine = new MockingEngine(config);
+        var matched = engine.decide("GET", BASE + "/items/a%20b?limit=2");
+        assertEquals(MockingEngine.Action.MOCK, matched.action());
+        assertThrows(AssertionError.class, engine::verify);
+        engine.completed("GET", matched);
+        assertDoesNotThrow(engine::verify);
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/a%20b").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/a%20b/details").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items").action());
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/items/other?limit=2").action());
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/items/a%20b?limit=3").action());
+        assertThrows(AssertionError.class, engine::verify);
+    }
+
+    @Test void wildcardAndFinitePathSelectionsCanBeCombinedWithoutChangingPayloads() {
+        var b = builder();
+        b.on(GET).query("limit", 2).respondWith(new Item("any-id"));
+        var ids = new java.util.ArrayList<>(List.of("v1", "v2"));
+        b.on(DESCRIPTOR).pathParam("serviceId", List.of("a", "b"))
+                .pathParam("descriptorId", ids).respondWith(new Item("selected"));
+        b.on(DESCRIPTOR).pathParam("serviceId", "c").respondWith(new Item("any-descriptor"));
+        ids.add("unexpected"); // caller-owned collection cannot expand the matcher
+        var engine = new MockingEngine(b.build());
+        for (String id : List.of("one", "two", "a%2Fb", "%C3%A8")) {
+            var decision = engine.decide("GET", BASE + "/items/" + id + "?limit=2");
+            assertEquals(MockingEngine.Action.MOCK, decision.action());
+            assertEquals("{\"name\":\"any-id\"}", new String(decision.response().body(), StandardCharsets.UTF_8));
+        }
+        for (String service : List.of("a", "b")) {
+            for (String version : List.of("v1", "v2")) {
+                assertEquals(MockingEngine.Action.MOCK,
+                        engine.decide("GET", BASE + "/services/" + service + "/descriptors/" + version).action());
+            }
+        }
+        assertEquals(MockingEngine.Action.MOCK, engine.decide("GET", BASE + "/services/c/descriptors/new").action());
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/services/a/descriptors/unexpected").action());
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/services/other/descriptors/v1").action());
+    }
+
+    @Test void explicitScopeCanGuardAnUnmockedOperationWithSelectedIdsAndPassThrough() {
+        var b = builder();
+        b.on(LIST).respondWith(List.of(new Item("one")));
+        b.scope(DELETE).pathParam("id", List.of("a", "b"));
+        b.on(DELETE).pathParam("id", "a").passThrough();
+        var engine = new MockingEngine(b.build());
+        assertEquals(MockingEngine.Action.ALLOW, engine.decide("DELETE", BASE + "/items/a").action());
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("DELETE", BASE + "/items/b").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/c").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/b").action());
+        assertThrows(AssertionError.class, engine::verify);
+        var outside = builder();
+        outside.on(LIST).respondWith(List.of(new Item("one")));
+        outside.on(DELETE).pathParam("id", "a").passThrough();
+        assertThrows(IllegalArgumentException.class, outside::build);
+    }
+
+    @Test void rejectsWildcardFiniteAndPassThroughOverlapsEvenAcrossOperations() {
+        var wildcard = builder();
+        wildcard.on(GET).query("limit", 2).respondWith(new Item("all"));
+        wildcard.on(GET).pathParam("id", "a").query("limit", 2).respondWith(new Item("specific"));
+        assertThrows(IllegalArgumentException.class, wildcard::build);
+        var lists = builder();
+        lists.on(GET).pathParam("id", List.of("a", "b")).query("limit", 2).respondWith(new Item("left"));
+        lists.on(GET).pathParam("id", List.of("b", "c")).query("limit", 2).passThrough();
+        assertThrows(IllegalArgumentException.class, lists::build);
+        var literal = builder();
+        literal.on(GET).query("limit", 2).respondWith(new Item("all"));
+        ApiOperation fixed = () -> new OperationMetadata("getFixed", "GET", "/items/fixed", List.of(), GET.metadata().responses());
+        // Same raw HTTP request, even though the operation IDs differ.
+        ApiOperation fixedWithQuery = () -> new OperationMetadata("getFixed", "GET", "/items/fixed",
+                GET.metadata().parameters().stream().filter(p -> p.in().equals("query")).toList(), fixed.metadata().responses());
+        literal.on(fixedWithQuery).query("limit", 2).respondWith(new Item("fixed"));
+        assertThrows(IllegalArgumentException.class, literal::build);
+        var disjoint = builder();
+        disjoint.on(GET).query("limit", 2).respondWith(new Item("first"));
+        disjoint.on(GET).pathParam("id", List.of("a", "b")).query("limit", 3).respondWith(new Item("second"));
+        assertEquals(2, disjoint.build().mocks().size());
+    }
+
+    @Test void validatesPathSelectionsOnBothScopeAndRule() {
+        assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("unknown", "x"));
+        assertThrows(IllegalArgumentException.class, () -> builder().scope(GET).pathParam("unknown", "x"));
+        assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", List.of()));
+        assertThrows(IllegalArgumentException.class, () -> builder().scope(GET).pathParam("id", List.of()));
+        assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", (Object) null));
+        assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", ""));
+        assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", ".."));
+        assertThrows(IllegalArgumentException.class, () -> builder().scope(GET).pathParam("id", "a").pathParam("id", "b"));
+    }
+
     @Test void configurationsSnapshotDtoValuesAndCanReuseSharedGroups() {
-        var b = builder().include(mock -> mock.on(DELETE).pathParam("id", "delete").noBody());
+        var b = builder().include(mock -> mock.on(DELETE).pathParam("id", "delete").respondWithoutBody());
         get(b).respondWith(new Item("first"));
         MockConfiguration one = b.build();
         assertEquals(2, one.mocks().size());

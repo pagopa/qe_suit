@@ -25,7 +25,7 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         if (scope.isEmpty() || mocks.isEmpty()) {
             throw new IllegalArgumentException("Mock configuration needs a scope and at least one mock");
         }
-        Set<Request> requests = new HashSet<>();
+        List<Request> requests = new ArrayList<>();
         Set<String> ids = new HashSet<>();
         for (Rule rule : mocks) {
             if (!ids.add(rule.id())) throw new IllegalArgumentException("Duplicate mock id: " + rule.id());
@@ -46,13 +46,14 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         }
     }
 
-    private static void validateRequest(Request request, List<Scope> scopes, Set<Request> requests) {
-        if (scopes.stream().noneMatch(s -> s.contains(request.origin(), request.path()))) {
-            throw new IllegalArgumentException("Mock/allow request lies outside the declared scope");
+    private static void validateRequest(Request request, List<Scope> scopes, List<Request> requests) {
+        if (scopes.stream().noneMatch(s -> s.covers(request))) {
+            throw new IllegalArgumentException("Mock/pass-through request lies outside the declared scope");
         }
-        if (!requests.add(request)) {
-            throw new IllegalArgumentException("Duplicate or ambiguous mock/allow request");
+        if (requests.stream().anyMatch(request::overlaps)) {
+            throw new IllegalArgumentException("Duplicate or ambiguous mock/pass-through request");
         }
+        requests.add(request);
     }
 
     /** Exact scheme, host and effective port; no base path, credentials or query. */
@@ -85,27 +86,38 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         }
     }
 
-    public record Scope(Origin origin, String pathPrefix) {
-        public Scope {
-            Objects.requireNonNull(origin);
-            validatePath(pathPrefix);
+    /** Exact HTTP method and complete path shape; never an implicit URL prefix. */
+    public record Scope(Origin origin, String method, PathPattern pathPattern) {
+        public Scope(Origin origin, String method, String path) {
+            this(origin, method, PathPattern.exact(path));
         }
 
-        boolean contains(Origin candidate, String path) {
-            return origin.equals(candidate) && (pathPrefix.endsWith("/")
-                    ? path.startsWith(pathPrefix)
-                    : path.equals(pathPrefix) || path.startsWith(pathPrefix + "/"));
+        public Scope {
+            Objects.requireNonNull(origin);
+            Objects.requireNonNull(pathPattern);
+            validateMethod(method);
+        }
+
+        boolean contains(String candidateMethod, Origin candidate, String path) {
+            return origin.equals(candidate) && method.equals(candidateMethod) && pathPattern.matches(path);
+        }
+
+        boolean covers(Request request) {
+            return origin.equals(request.origin()) && method.equals(request.method())
+                    && pathPattern.covers(request.pathPattern());
         }
     }
 
-    /** Raw URL path and decoded, order-independent query multimap (duplicates are retained). */
-    public record Request(String method, Origin origin, String path, Map<String, List<String>> query) {
+    /** Raw URL path pattern and decoded, order-independent query multimap (duplicates are retained). */
+    public record Request(String method, Origin origin, PathPattern pathPattern, Map<String, List<String>> query) {
+        public Request(String method, Origin origin, String path, Map<String, List<String>> query) {
+            this(method, origin, PathPattern.exact(path), query);
+        }
+
         public Request {
             Objects.requireNonNull(origin);
-            if (method == null || !method.matches("[A-Z][A-Z0-9!#$%&'*+.^_`|~-]*")) {
-                throw new IllegalArgumentException("HTTP method must be an uppercase token");
-            }
-            validatePath(path);
+            Objects.requireNonNull(pathPattern);
+            validateMethod(method);
             Map<String, List<String>> copy = new HashMap<>();
             query.forEach((key, values) -> {
                 if (key == null || values.isEmpty()) throw new IllegalArgumentException("Invalid query parameter");
@@ -114,6 +126,18 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
                 copy.put(key, List.copyOf(sorted));
             });
             query = Map.copyOf(copy);
+        }
+
+        public String path() { return pathPattern.template(); }
+
+        boolean matches(Request actual) {
+            return method.equals(actual.method) && origin.equals(actual.origin)
+                    && query.equals(actual.query) && pathPattern.matches(actual.path());
+        }
+
+        boolean overlaps(Request other) {
+            return method.equals(other.method) && origin.equals(other.origin)
+                    && query.equals(other.query) && pathPattern.overlaps(other.pathPattern);
         }
 
         static Request from(String method, URI uri) {
@@ -131,7 +155,13 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         }
     }
 
-    private static void validatePath(String path) {
+    private static void validateMethod(String method) {
+        if (method == null || !method.matches("[A-Z][A-Z0-9!#$%&'*+.^_`|~-]*")) {
+            throw new IllegalArgumentException("HTTP method must be an uppercase token");
+        }
+    }
+
+    static void validatePath(String path) {
         if (path == null || !path.startsWith("/") || path.startsWith("//")
                 || path.indexOf('?') >= 0 || path.indexOf('#') >= 0) {
             throw new IllegalArgumentException("Path must be an absolute URL path without query or fragment");

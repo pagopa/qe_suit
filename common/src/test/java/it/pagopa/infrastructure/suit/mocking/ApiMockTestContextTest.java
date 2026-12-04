@@ -25,7 +25,7 @@ public class ApiMockTestContextTest {
             ApiOperation items = () -> new OperationMetadata("getItems", "GET", "/items", List.of(),
                     List.of(new OperationMetadata.Response("200", "application/json",
                             OperationMetadata.PayloadType.json(CountDto.class), "{}")));
-            mock.baseUrl("${fixture.origin}/api").scope("/");
+            mock.baseUrl("${fixture.origin}/api");
             mock.on(items).id("fixture").respondWith(new CountDto(1));
         }
     }
