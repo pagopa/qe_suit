@@ -1,6 +1,6 @@
 package it.pagopa.interop.common.purpose.application;
 
-import it.pagopa.application.context.EntityStore;
+import it.pagopa.infrastructure.context.InMemoryEntityStore;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
@@ -15,7 +15,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.*;
@@ -23,7 +22,7 @@ import static org.mockito.Mockito.*;
 
 class PurposeUseCaseTest {
     private final PurposeGateway gateway = mock(PurposeGateway.class);
-    private final EntityStore entityStore = mock(EntityStore.class);
+    private final InMemoryEntityStore entityStore = new InMemoryEntityStore();
     private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class), entityStore);
     private final EServiceDescriptor published = EServiceDescriptor.builder().id(UUID.randomUUID())
             .version("1").state(EServiceDescriptorState.PUBLISHED).publishedAt(Instant.EPOCH)
@@ -40,7 +39,7 @@ class PurposeUseCaseTest {
 
     @Test
     void updatesDailyCallsBeyondTheLinkedEServicesPublishedThreshold() {
-        when(entityStore.getById(purpose.getEserviceId(), EService.class)).thenReturn(Optional.of(eService));
+        entityStore.upsert(eService);
         when(gateway.updatePurposeDailyCalls(purpose.getRef(), 51)).thenReturn(purpose);
 
         assertThat(useCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, 1))
@@ -52,8 +51,6 @@ class PurposeUseCaseTest {
 
     @Test
     void failsBeforeUpdatingDailyCallsWhenTheLinkedEServiceIsMissing() {
-        when(entityStore.getById(purpose.getEserviceId(), EService.class)).thenReturn(Optional.empty());
-
         assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, 1))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("No entity found for id: " + purpose.getEserviceId());
