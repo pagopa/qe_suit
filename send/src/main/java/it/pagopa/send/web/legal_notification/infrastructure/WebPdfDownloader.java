@@ -5,8 +5,6 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -15,6 +13,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Optional;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * Scarica il PDF che il portale apre nel browser dopo il click su un documento. Il portale non salva file: chiede a
@@ -30,8 +31,9 @@ public class WebPdfDownloader {
     private static final Duration OPEN_INTERVAL = Duration.ofSeconds(1);
     private static final String PDF_EXTENSION = ".pdf";
     private static final String PDF_SIGNATURE = "%PDF-";
+    private static final Duration READ_TIMEOUT = Duration.ofSeconds(30);
     // un solo client per tutti i download: legge pochi byte da URL già firmati, senza stato né autenticazione
-    private static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient();
+    private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder().connectTimeout(READ_TIMEOUT).build();
 
     private final WebBrowserLocation browserLocation;
 
@@ -62,15 +64,19 @@ public class WebPdfDownloader {
         return fileName(url).toLowerCase().endsWith(PDF_EXTENSION) ? Optional.of(url) : Optional.empty();
     }
 
-    // solo i primi byte: il file non si scarica per intero né si salva
+    // solo i primi byte (il file non si scarica per intero né si salva), entro un tempo massimo che copre anche il corpo
     private static boolean startsWithPdfSignature(String url) {
         HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                 .header("Range", "bytes=0-" + (PDF_SIGNATURE.length() - 1))
                 .GET()
                 .build();
-        try (InputStream body = HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream()).body()) {
-            return PDF_SIGNATURE.equals(new String(body.readNBytes(PDF_SIGNATURE.length()), StandardCharsets.US_ASCII));
-        } catch (IOException e) {
+        try {
+            byte[] body = HTTP_CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray())
+                    .get(READ_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS)
+                    .body();
+            return body.length >= PDF_SIGNATURE.length() && PDF_SIGNATURE.equals(
+                    new String(body, 0, PDF_SIGNATURE.length(), StandardCharsets.US_ASCII));
+        } catch (ExecutionException | TimeoutException e) {
             throw new IllegalStateException("Lettura del documento " + fileName(url) + " non riuscita", e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
