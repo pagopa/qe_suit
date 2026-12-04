@@ -10,8 +10,8 @@ import java.util.List;
 
 /**
  * Compila i pagamenti della procedura guidata "Invia una nuova notifica" nel portale della PA: "Posizione debitoria"
- * e, se un destinatario ha dei pagamenti, "Dettaglio posizione debitoria". Con più destinatari con pagamenti si
- * caricherebbero gli stessi file di test più volte, che il portale non accetta.
+ * e, se un destinatario ha dei pagamenti, "Dettaglio posizione debitoria". Con più destinatari con pagamenti, o più
+ * pagamenti dello stesso tipo, si caricherebbero gli stessi file di test più volte, che il portale non accetta.
  */
 @Component
 @RequiredArgsConstructor
@@ -26,6 +26,13 @@ public class WebNotificationPaymentsFiller {
         if (recipientsWithPayments.size() > 1) {
             throw new UnsupportedOperationException("Più destinatari con pagamenti non sono supportati sul canale Web:"
                     + " il portale non accetta lo stesso file più di una volta");
+        }
+        for (ResolvedRecipient recipient : recipientsWithPayments) {
+            long paymentTypes = recipient.payments().stream().map(Object::getClass).distinct().count();
+            if (paymentTypes < recipient.payments().size()) {
+                throw new UnsupportedOperationException("Più pagamenti dello stesso tipo non sono supportati sul canale Web:"
+                        + " il portale non accetta lo stesso file più di una volta");
+            }
         }
         createNotificationPage.debtPositionStep().selectPaymentModels(request.getRecipients());
         createNotificationPage.continueToNextStep();

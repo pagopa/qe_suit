@@ -10,7 +10,7 @@ import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKey;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKeychain;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKeychainAddEService;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKeychainSeed;
-import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.ProducerKeychainUpdateSeed;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.PatchUpdateProducerKeychainSeed;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
@@ -42,16 +42,16 @@ public class M2MProducerKeychainRestClient extends RestClient {
     }
 
     public TestChain<ProducerKeychain> updateProducerKeychain(
-            UUID keychainId, ProducerKeychainUpdateSeed updateSeed) {
+            UUID keychainId, PatchUpdateProducerKeychainSeed updateSeed) {
         return execute(() -> {
             Map<String, String> payload = new LinkedHashMap<>();
             if (updateSeed.getName() != null) {
-                payload.put(ProducerKeychainUpdateSeed.JSON_PROPERTY_NAME, updateSeed.getName());
+                payload.put(PatchUpdateProducerKeychainSeed.JSON_PROPERTY_NAME, updateSeed.getName());
             }
             if (updateSeed.getDescription() != null) {
-                payload.put(ProducerKeychainUpdateSeed.JSON_PROPERTY_DESCRIPTION, updateSeed.getDescription());
+                payload.put(PatchUpdateProducerKeychainSeed.JSON_PROPERTY_DESCRIPTION, updateSeed.getDescription());
             }
-            return api.updateProducerKeychain().keychainIdPath(keychainId)
+            return api.patchUpdateProducerKeychain().keychainIdPath(keychainId)
                     .reqSpec(reqSpec -> reqSpec
                             .setContentType("application/merge-patch+json; charset=UTF-8")
                             .setBody(payload))
