@@ -128,6 +128,13 @@ public class BffPurposeRestClient extends RestClient {
         );
     }
 
+    public TestChain<Void> deletePurpose(@Nonnull UUID purposeId) {
+        return execute(
+                () -> purposesApi.deletePurpose().purposeIdPath(purposeId).execute(Function.identity()),
+                Void.class
+        );
+    }
+
     public TestChain<RiskAnalysisFormConfig> retrieveLatestRiskAnalysisConfiguration(TenantKind tenantKind){
         return execute(
                 () -> purposesApi.retrieveLatestRiskAnalysisConfiguration()
@@ -212,6 +219,33 @@ public class BffPurposeRestClient extends RestClient {
     public TestChain<Void> editRiskAnalysisForm(
             @Nonnull UUID purposeId,
             @Nonnull RiskAnalysisFormSeed payload
+    ) {
+        return execute(
+                () -> purposesApi.editRiskAnalysisForm()
+                        .purposeIdPath(purposeId)
+                        .body(payload)
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
+
+    public TestChain<Void> assignRiskAnalysisReviewers(
+            @Nonnull UUID purposeId,
+            @Nonnull RiskAnalysisAssignmentSeed payload
+    ) {
+        return execute(
+                () -> purposesApi.assignRiskAnalysisReviewer()
+                        .purposeIdPath(purposeId)
+                        .body(payload)
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
+
+
+
+    public TestChain<Void> saveRiskAnalysisForm(
+            @Nonnull UUID purposeId, @Nonnull RiskAnalysisFormSeed payload
     ) {
         return execute(
                 () -> purposesApi.editRiskAnalysisForm()

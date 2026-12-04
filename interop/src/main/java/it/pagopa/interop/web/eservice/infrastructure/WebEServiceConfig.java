@@ -84,4 +84,10 @@ public class WebEServiceConfig {
     public EServiceRiskAnalysisAssociatedPage eServiceRiskAnalysisAssociatedPage(WebPresentationGateway webPresentationGateway) {
         return webPresentationGateway.bind(EServiceRiskAnalysisAssociatedPage.class);
     }
+
+    @Bean
+    @ScenarioScope
+    public EServicePublishThankYouPage eServicePublishThankYouPage(WebPresentationGateway webPresentationGateway) {
+        return webPresentationGateway.bind(EServicePublishThankYouPage.class);
+    }
 }

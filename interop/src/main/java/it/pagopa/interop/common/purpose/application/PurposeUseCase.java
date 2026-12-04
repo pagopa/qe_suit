@@ -11,13 +11,17 @@ import it.pagopa.interop.common.purpose.domain.PurposeCreationFailureReason;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisForm;
+
 import it.pagopa.utils.async.PollingUtils;
 import jakarta.annotation.Nullable;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
 import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 @Service
@@ -99,9 +103,7 @@ public class PurposeUseCase {
 
     public Purpose updatePurposeDailyCallsEstimateBeyondConsumerThreshold(Purpose purpose, int dailyCallsDelta) {
         PurposeVersion activeVersion = purpose.getLastActiveVersion();
-        EService linkedEService = entityStore.getById(purpose.getEserviceId(), EService.class)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "No entity found for id: " + purpose.getEserviceId()));
+        EService linkedEService = entityStore.getByIdOrThrow(purpose.getEserviceId(), EService.class);
         if (activeVersion == null) {
             throw new IllegalStateException("No active version found for purpose " + purpose.getId());
         }
@@ -196,6 +198,42 @@ public class PurposeUseCase {
 
     public Purpose archivePurpose(Purpose purpose, PurposeVersion purposeVersion) {
         return purposeGateway.archivePurpose(purpose.getRef(), purposeVersion.getRef());
+    }
+
+    public void assignRiskAnalysisReviewers(
+            Purpose purpose,
+            RiskAnalysisReviewMode reviewMode,
+            List<UUID> reviewerIds
+    ) {
+        purposeGateway.assignRiskAnalysisReviewers(purpose.getRef(), reviewMode, reviewerIds);
+    }
+
+    public void submitRiskAnalysis(Purpose purpose) {
+        purposeGateway.submitRiskAnalysis(purpose.getRef());
+    }
+
+    public void submitRiskAnalysis(Purpose purpose, RiskAnalysisForm form) {
+        purposeGateway.submitRiskAnalysis(purpose.getRef(), form);
+    }
+
+    public void signRiskAnalysis(Purpose purpose, int metadataVersionToSign) {
+        purposeGateway.signRiskAnalysis(purpose.getRef(), metadataVersionToSign);
+    }
+
+    public void signRiskAnalysis(Purpose purpose) {
+        purposeGateway.signRiskAnalysis(purpose.getRef());
+    }
+
+    public void rejectRiskAnalysis(Purpose purpose, String rejectionReason) {
+        purposeGateway.rejectRiskAnalysis(purpose.getRef(), rejectionReason);
+    }
+
+    public RiskAnalysisForm getRiskAnalysisForm(Purpose purpose) {
+        return purposeGateway.getRiskAnalysisForm(purpose.getRef());
+    }
+
+    public void saveRiskAnalysisForm(Purpose purpose, RiskAnalysisForm form) {
+        purposeGateway.saveRiskAnalysisForm(purpose.getRef(), form);
     }
 
     public void attemptNameUpdate(Purpose purpose, String name) {

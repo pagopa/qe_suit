@@ -7,6 +7,10 @@ import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose.domain.RiskAnalysisSigningState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
+
+import java.util.List;
+import java.util.UUID;
 
 public interface PurposeJourney<SELF extends PurposeJourney<SELF>> extends JourneyModule {
     SELF createPurpose(PurposeVersionState state);
@@ -26,4 +30,12 @@ public interface PurposeJourney<SELF extends PurposeJourney<SELF>> extends Journ
     SELF clonePurpose(Purpose purpose, EService eService);
 
     SELF bringPurposeRiskAnalysisToStateForReviewer(Purpose purpose, Tenant consumer, RiskAnalysisSigningState targetState);
+
+    SELF assignRiskAnalysisReviewers(RiskAnalysisReviewMode reviewMode, List<UUID> reviewerIds);
+
+    SELF submitRiskAnalysis();
+
+    SELF signRiskAnalysis();
+
+    SELF rejectRiskAnalysis(String rejectionReason);
 }

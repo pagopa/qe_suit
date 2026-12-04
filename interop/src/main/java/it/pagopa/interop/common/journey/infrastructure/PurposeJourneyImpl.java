@@ -21,10 +21,12 @@ import it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode;
 import it.pagopa.interop.common.purpose.domain.RiskAnalysisSigningState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import jakarta.annotation.Nullable;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
 import lombok.RequiredArgsConstructor;
 import org.instancio.internal.util.StringUtils;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
 
@@ -285,5 +287,33 @@ public class PurposeJourneyImpl implements PurposeJourney<PurposeJourneyImpl> {
                 }
             }
         }
+    }
+
+    @Override
+    public PurposeJourneyImpl assignRiskAnalysisReviewers(RiskAnalysisReviewMode reviewMode, List<UUID> reviewerIds) {
+        Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
+        purposeUseCase.assignRiskAnalysisReviewers(purpose, reviewMode, reviewerIds);
+        return this;
+    }
+
+    @Override
+    public PurposeJourneyImpl submitRiskAnalysis() {
+        Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
+        purposeUseCase.submitRiskAnalysis(purpose);
+        return this;
+    }
+
+    @Override
+    public PurposeJourneyImpl signRiskAnalysis() {
+        Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
+        purposeUseCase.signRiskAnalysis(purpose);
+        return this;
+    }
+
+    @Override
+    public PurposeJourneyImpl rejectRiskAnalysis(String rejectionReason) {
+        Purpose purpose = entityStore.getLastOrThrow(Purpose.class);
+        purposeUseCase.rejectRiskAnalysis(purpose, rejectionReason);
+        return this;
     }
 }
