@@ -1,6 +1,6 @@
 package it.pagopa.interop.common.purpose.application;
 
-import it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
 
 import java.util.List;
 import java.util.UUID;

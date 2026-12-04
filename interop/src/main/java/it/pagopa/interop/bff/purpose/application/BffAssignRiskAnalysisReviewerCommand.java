@@ -1,7 +1,7 @@
 package it.pagopa.interop.bff.purpose.application;
 
 import it.pagopa.interop.common.purpose.application.AssignRiskAnalysisReviewerCommand;
-import it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
 import it.pagopa.interop.generated.openapi.clients.bff.model.RiskAnalysisAssignmentSeed;
 import lombok.Getter;
 

@@ -186,7 +186,7 @@ public class BffPurposeCommandFactory implements PurposeCommandFactory {
 
     @Override
     public AssignRiskAnalysisReviewerCommand assignRiskAnalysisReviewerCommand(
-            it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode reviewMode,
+            it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode reviewMode,
             List<UUID> reviewerIds
     ) {
         RiskAnalysisAssignmentSeed payload = new RiskAnalysisAssignmentSeed()

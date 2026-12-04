@@ -2,7 +2,7 @@ package it.pagopa.interop.common.purpose.application;
 
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
-import it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
 import org.springframework.plugin.core.Plugin;
 
 import java.util.List;

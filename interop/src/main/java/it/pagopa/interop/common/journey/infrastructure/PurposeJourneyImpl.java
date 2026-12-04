@@ -17,7 +17,6 @@ import it.pagopa.interop.common.purpose.application.PurposeUseCase;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
-import it.pagopa.interop.common.purpose.domain.RiskAnalysisReviewMode;
 import it.pagopa.interop.common.purpose.domain.RiskAnalysisSigningState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import jakarta.annotation.Nullable;
