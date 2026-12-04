@@ -41,9 +41,7 @@ public interface ProducerKeychainUserDetailsPage extends Page {
     default void assertLoaded() {
         PollingUtils.pollUntil(
                 () -> breadcrumbs().exists(FindPolicy.VISIBLE)
-                        // TODO review this comment : this is the as-is in dev environment as it was asked;
-                        //  in collaudo it is "Gestisci utente del portachiavi", thus it may cause some problems during tests
-                        && "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci utente"
+                        && "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci utente" //--Start assertions for QA-18872 - QA-19844
                         .equals(breadcrumbs().getPath())
                         && pageTitle().get(FindPolicy.VISIBLE).isPresent()
                         && !pageTitle().read().isBlank()

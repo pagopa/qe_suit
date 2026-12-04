@@ -61,7 +61,7 @@ public class WebProducerKeychainUserDetailsPageContractTest {
             "Erogazione",
             "Portachiavi erogatore",
             "Gestisci portachiavi",
-            "Gestisci utente"           // the as-is in dev environment as it was asked; in collaudo it is "Gestisci utente del portachiavi", thus it may cause some problems during tests
+            "Gestisci utente"           //--Start assertions for QA-18872 - QA-19844
     );
 
     private static final String REMOVE_FROM_KEYCHAIN_LABEL = "Rimuovi dal portachiavi";
