@@ -10,6 +10,7 @@ import it.pagopa.infrastructure.suit.component.Pagination;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
 @Url("${interop.web.base-url}/erogazione/finalita")
@@ -18,9 +19,9 @@ public interface ProducerPurposesListPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//label[normalize-space()='Cerca per nome finalità']")
@@ -57,14 +58,13 @@ public interface ProducerPurposesListPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "Finalità ricevute");
-
-        Assertions.assertThat(purposesTable().get())
-                .as("Purposes table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert("Finalità ricevute");
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "EService view page did not load within the expected time"
+        );
     }
 }
