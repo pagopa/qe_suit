@@ -159,22 +159,23 @@ public class PurposeUseCase {
         return purposeGateway.assignRiskAnalysisReviewer(purpose.getRef(), command);
     }
 
-    public Purpose submitRiskAnalysis(Purpose purpose) {
+    public Purpose submitRiskAnalysisWithDefaultAnswers(Purpose purpose) {
         SubmitRiskAnalysisCommand command = purposeCommandFactory.submitRiskAnalysisCommand();
         return purposeGateway.submitRiskAnalysis(purpose.getRef(), command);
     }
 
-    public Purpose signRiskAnalysis(Purpose purpose) {
-        return signRiskAnalysis(purpose, resolveMetadataVersion(purpose));
+    /** Uses the metadata version already read for this purpose, fetching it only if absent. */
+    public Purpose signRiskAnalysisAndGetPurpose(Purpose purpose) {
+        return signRiskAnalysisAndGetPurpose(purpose, resolveMetadataVersion(purpose));
     }
 
-    public Purpose signRiskAnalysis(Purpose purpose, int metadataVersionToSign) {
+    public Purpose signRiskAnalysisAndGetPurpose(Purpose purpose, int metadataVersionToSign) {
         SignRiskAnalysisCommand command = purposeCommandFactory
                 .signRiskAnalysisCommand(metadataVersionToSign);
         return purposeGateway.signRiskAnalysis(purpose.getRef(), command);
     }
 
-    public Purpose rejectRiskAnalysis(Purpose purpose, String rejectionReason) {
+    public Purpose rejectRiskAnalysisAndGetPurpose(Purpose purpose, String rejectionReason) {
         RejectRiskAnalysisCommand command = purposeCommandFactory
                 .rejectRiskAnalysisCommand(rejectionReason);
         return purposeGateway.rejectRiskAnalysis(purpose.getRef(), command);

@@ -147,13 +147,13 @@ public class PurposeJourneyImpl implements PurposeJourney<PurposeJourneyImpl> {
                 Purpose assigned = assignRiskAnalysisPipeline(purpose, reviewer);
                 Purpose submitted = submitRiskAnalysisPipeline(assigned);
                 authSession.set(reviewer, consumer);
-                purposeUseCase.signRiskAnalysis(submitted);
+                purposeUseCase.signRiskAnalysisAndGetPurpose(submitted);
             }
             case REJECTED -> {
                 Purpose assigned = assignRiskAnalysisPipeline(purpose, reviewer);
                 Purpose submitted = submitRiskAnalysisPipeline(assigned);
                 authSession.set(reviewer, consumer);
-                purposeUseCase.rejectRiskAnalysis(submitted, "Rifiutata nell'ambito del test");
+                purposeUseCase.rejectRiskAnalysisAndGetPurpose(submitted, "Rifiutata nell'ambito del test");
             }
             default -> throw new UnsupportedOperationException(
                     String.format("Stato di valutazione analisi del rischio %s non supportato nel Journey.", targetState)
@@ -172,7 +172,7 @@ public class PurposeJourneyImpl implements PurposeJourney<PurposeJourneyImpl> {
     }
 
     private Purpose submitRiskAnalysisPipeline(Purpose purpose) {
-        return purposeUseCase.submitRiskAnalysis(purpose);
+        return purposeUseCase.submitRiskAnalysisWithDefaultAnswers(purpose);
     }
 
     private void registerAliasIfPresent(@Nullable String alias, Purpose purpose) {

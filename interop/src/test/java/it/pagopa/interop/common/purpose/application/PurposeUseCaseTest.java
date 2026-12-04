@@ -199,6 +199,22 @@ class PurposeUseCaseTest {
     }
 
     @Test
+    void positiveSigningUsesTheKnownMetadataVersionWithoutRefreshingIt() {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(SignRiskAnalysisCommand.class);
+        var current = purpose.toBuilder().metadataVersion(7).build();
+        when(commands.signRiskAnalysisCommand(7)).thenReturn(command);
+        when(gateway.signRiskAnalysis(current.getRef(), command)).thenReturn(current);
+
+        assertThat(new PurposeUseCase(gateway, commands, entityStore).signRiskAnalysisAndGetPurpose(current))
+                .isSameAs(current);
+
+        verify(commands).signRiskAnalysisCommand(7);
+        verify(gateway).signRiskAnalysis(current.getRef(), command);
+        verifyNoMoreInteractions(gateway);
+    }
+
+    @Test
     void positiveSigningStillUsesThePositiveGatewayWithRefreshedMetadata() {
         var commands = mock(PurposeCommandFactory.class);
         var command = mock(SignRiskAnalysisCommand.class);
@@ -206,7 +222,8 @@ class PurposeUseCaseTest {
         when(commands.signRiskAnalysisCommand(9)).thenReturn(command);
         when(gateway.signRiskAnalysis(purpose.getRef(), command)).thenReturn(purpose);
 
-        assertThat(new PurposeUseCase(gateway, commands, entityStore).signRiskAnalysis(purpose)).isSameAs(purpose);
+        assertThat(new PurposeUseCase(gateway, commands, entityStore).signRiskAnalysisAndGetPurpose(purpose))
+                .isSameAs(purpose);
 
         verify(gateway).getPurpose(purpose.getRef());
         verify(gateway).signRiskAnalysis(purpose.getRef(), command);
