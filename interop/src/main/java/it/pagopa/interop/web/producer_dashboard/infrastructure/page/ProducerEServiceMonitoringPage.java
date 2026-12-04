@@ -1,0 +1,124 @@
+package it.pagopa.interop.web.producer_dashboard.infrastructure.page;
+
+import it.frontend.e2e.framework.annotation.location.web.Url;
+import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.PageSize;
+import it.pagopa.infrastructure.suit.component.Table;
+import it.pagopa.infrastructure.suit.component.Tabs;
+import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.ConsumersByKindCard;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.ConsumersByVersionCard;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.NewPurposesCard;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.PendingAgreementsCard;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.PendingQuotaChangesCard;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.SaturationIndicator;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.TotalConsumptionCard;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.VersionSelectorDrawer;
+import it.pagopa.utils.async.PollingUtils;
+
+import java.util.List;
+
+/** D1-D8: Monitoraggio. SRS section title used; confirm final design wording. */
+@Url("${interop.web.base-url}/erogazione/e-service/${eserviceId}/${descriptorId}?tab=monitoring")
+public interface ProducerEServiceMonitoringPage extends Page {
+
+    @XPath(".//h1")
+    Label pageTitle();
+
+    Breadcrumbs breadcrumbs();
+
+    Tabs tabs();
+
+    @XPath(".//button[normalize-space(.)='Monitoraggio']")
+    Tabs.Tab monitoringTab();
+
+    @XPath(".//*[normalize-space(text())='Consumo previsto, finalità e cambio di stima']")
+    Label consumptionHeading();
+
+    @XPath(".//*[normalize-space(text())='Versioni dell’e-service e richieste di fruizione']")
+    Label versionsHeading();
+
+    @XPath(".//*[self::button or self::a][contains(normalize-space(.), 'altra versione')]")
+    Button changeVersionButton();
+
+    VersionSelectorDrawer versionSelectorDrawer();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Consumo previsto della soglia totale']]")
+    TotalConsumptionCard totalConsumptionCard();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Finalità in attesa di approvazione']]")
+    NewPurposesCard pendingPurposesCard();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Richieste di cambio stima in"
+            + " attesa di approvazione']]")
+    PendingQuotaChangesCard pendingQuotaChangesCard();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Fruitori dell’e-service']]")
+    ConsumersByVersionCard consumersByVersionCard();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Dettaglio fruitori per tipologia']]")
+    ConsumersByKindCard consumersByKindCard();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Richieste di fruizione in"
+            + " attesa di approvazione']]")
+    PendingAgreementsCard pendingAgreementsCard();
+
+    @XPath(".//*[normalize-space(text())='Consumi previsti della soglia per fruitore']")
+    Label consumerSaturationHeading();
+
+    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]")
+    Table consumerSaturationTable();
+
+    PageSize consumerPreviewSize();
+
+    @XPath(".//button[normalize-space(.)='Vai a tutti i consumi previsti' or normalize-space(.)='Vedi tutti i consumi per fruitore']")
+    Button viewAllConsumersButton();
+
+    @XPath(".//button[starts-with(@aria-label, 'Vedi consumi previsti e finalità del fruitore ')]")
+    List<Button> consumerDetailButtons();
+
+    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]//td[contains(normalize-space(.), '%')]")
+    List<Label> saturationPercentages();
+
+    @XPath(".//*[normalize-space(text())='Non ci sono risultati per questa ricerca' or normalize-space(text())='Non ci sono fruitori con finalità attive per questo e-service']")
+    Label consumerSaturationEmptyState();
+
+    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]//td[.//*[contains(normalize-space(text()), '%')]]")
+    List<SaturationIndicator> saturationIndicators();
+
+    @XPath(".//*[normalize-space(text())='Versioni in fase di archiviazione']")
+    Label archivingHeading();
+
+    @XPath(".//table[.//*[normalize-space(.)='Data di archiviazione']]")
+    Table archivingTable();
+
+    @XPath(".//button[starts-with(@aria-label, 'Vedi i fruitori')]")
+    List<Button> archivingDetailButtons();
+
+    @XPath(".//*[normalize-space(text())='Non ci sono versioni in fase di archiviazione']")
+    Label archivingEmptyState();
+
+    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]"
+            + "//*[contains(@class, 'MuiChip-root') and contains(normalize-space(.), 'soglia personalizzata')]")
+    List<Chip> customThresholdBadges();
+
+    @XPath("//*[@role='tooltip' and starts-with(normalize-space(.), 'Attributo certificato:')]")
+    Label customThresholdTooltip();
+
+    @XPath(".//button[normalize-space(.)='Esporta']")
+    Button exportButton();
+
+    @Override
+    default void assertLoaded() {
+        PollingUtils.pollUntil(
+                () -> monitoringTab().exists() && monitoringTab().isActive()
+                        && pageTitle().exists(),
+                loaded -> loaded,
+                "ProducerEServiceMonitoringPage not loaded"
+        );
+    }
+}
