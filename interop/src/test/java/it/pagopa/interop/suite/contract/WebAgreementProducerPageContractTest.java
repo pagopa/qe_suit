@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Menu;
 import it.pagopa.interop.TestBootApp;
@@ -43,6 +44,7 @@ public class WebAgreementProducerPageContractTest {
 
     private static final Tenant PRODUCER = Tenant.PAGO_PA;
     private static final Tenant CONSUMER = Tenant.COMUNE_DI_MILANO;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Richieste ricevute");
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -88,16 +90,22 @@ public class WebAgreementProducerPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                            //--Start assertions for QA-18872 - QA-19844
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                            softly.assertThat(page.pageDescription().read())
+                                    .as("Page description")
+                                    .isEqualTo("Visualizza e gestisci le richieste che gli enti ti hanno inviato per scambiare dati con i tuoi e-service.");
+                            //--End assertions for QA-18872 - QA-19844
+
                             softly.assertThat(eserviceId)
                                     .as("Created e-service id")
                                     .isNotNull();
                             softly.assertThat(descriptorId)
                                     .as("Published descriptor id")
                                     .isNotNull();
-
-                            softly.assertThat(page.pageDescription().read())
-                                    .as("Page description")
-                                    .isEqualTo("Consulta e gestisci le richieste che gli enti ti hanno inoltrato per fruire dei tuoi e-service. Le richieste che ricevi sono raccolte in questa area.");
 
                             softly.assertThat(page.eServiceFilterInput().getLabelText())
                                     .as("E-service filter label")

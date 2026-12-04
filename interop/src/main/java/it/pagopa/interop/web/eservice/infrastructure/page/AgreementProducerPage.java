@@ -20,9 +20,9 @@ public interface AgreementProducerPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
-    @XPath(".//h1/following::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//label[normalize-space()='Cerca per e-service']/following::input[@role='combobox'][1]")
