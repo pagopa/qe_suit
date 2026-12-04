@@ -57,7 +57,8 @@ public interface TimelineComponent extends Component {
      */
     default Optional<TimelineItemComponent> itemTitled(String title) {
         return items().stream()
-                .filter(item -> title.equals(item.title().read()))
+                // il titolo letto include "Espandi tutti" nelle card con più gruppi: si confronta lo stato
+                .filter(item -> title.equals(item.statusLabel()))
                 .findFirst();
     }
 
