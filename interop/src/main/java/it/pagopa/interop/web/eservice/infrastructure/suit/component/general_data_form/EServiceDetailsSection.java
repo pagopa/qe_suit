@@ -11,7 +11,7 @@ import it.pagopa.infrastructure.suit.component.RadioGroup;
 public interface EServiceDetailsSection extends Component {
 
     @XPath(".//h2")
-    Readable<String> title();
+    Label title();
 
     @XPath(".//fieldset[.//input[@name='asyncExchange']]/legend")
     Label exchangeModeQuestion();

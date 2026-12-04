@@ -14,7 +14,9 @@ import it.pagopa.send.common.legal_notification.application.DownloadNotification
 import it.pagopa.send.common.legal_notification.application.FindNotificationGateway;
 import it.pagopa.send.common.legal_notification.application.ReadNotificationGateway;
 import it.pagopa.send.common.legal_notification.application.ReadNotificationTimelineGateway;
+import it.pagopa.send.common.legal_notification.application.ObserveNotificationStatusGateway;
 import it.pagopa.send.common.legal_notification.application.ReadReceiptNoticesGateway;
+import it.pagopa.send.common.legal_notification.application.CheckRecipientNotificationAvailabilityGateway;
 import it.pagopa.send.common.legal_notification.application.SearchNotificationGateway;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationRequest;
 import lombok.RequiredArgsConstructor;
@@ -43,6 +45,7 @@ import org.springframework.plugin.core.config.EnablePluginRegistries;
         AddRecipientGateway.class,
         SendNotificationGateway.class,
         WaitForNotificationStatusGateway.class,
+        ObserveNotificationStatusGateway.class,
         DeleteNotificationGateway.class,
         ReadNotificationGateway.class,
         ReadNotificationTimelineGateway.class,
@@ -50,7 +53,8 @@ import org.springframework.plugin.core.config.EnablePluginRegistries;
         FindNotificationGateway.class,
         DownloadNotificationDocumentGateway.class,
         DownloadLegalFactsGateway.class,
-        ReadReceiptNoticesGateway.class
+        ReadReceiptNoticesGateway.class,
+        CheckRecipientNotificationAvailabilityGateway.class
 })
 public class LegalNotificationRoutingConfig {
 
@@ -126,6 +130,19 @@ public class LegalNotificationRoutingConfig {
     @Primary
     public ReadReceiptNoticesGateway transparentReadReceiptNoticesGateway(PluginRegistry<ReadReceiptNoticesGateway, Channel> registry) {
         return transparent(ReadReceiptNoticesGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public ObserveNotificationStatusGateway transparentObserveNotificationStatusGateway(PluginRegistry<ObserveNotificationStatusGateway, Channel> registry) {
+        return transparent(ObserveNotificationStatusGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public CheckRecipientNotificationAvailabilityGateway transparentCheckRecipientNotificationAvailabilityGateway(
+            PluginRegistry<CheckRecipientNotificationAvailabilityGateway, Channel> registry) {
+        return transparent(CheckRecipientNotificationAvailabilityGateway.class, registry);
     }
 
     /**
