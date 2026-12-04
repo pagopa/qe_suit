@@ -2,7 +2,6 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
@@ -12,10 +11,6 @@ import it.pagopa.interop.web.eservice_template.infrastructure.page.component.Con
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.EServiceTemplateThresholdsAndAttributesSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-
-import java.time.Duration;
-import java.util.HashSet;
-import java.util.List;
 
 @Url("${interop.web.consumer-e-service-template-catalog}/${eServiceTemplateId}/${eServiceTemplateVersionId}")
 public interface ConsumerEServiceTemplateDetailsPage extends Page {
