@@ -3187,7 +3187,7 @@ ko:
       	... 7 more
     procedure: 'Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswer su POST /purposeTemplates/{purposeTemplateId}/riskAnalysis/answers. Sostituire text con una stringa composta da spazi vuoti, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell''eventuale errore.'
     result: 'La suite attende HTTP 400; il BFF restituisce HTTP 200.La richiesta viene accettata con text vuoto da soli spazi. Il valore deve essere rifiutato.'
-    link_prod_bug: 'https://pagopa.atlassian.net/jira/browse/PIN-11767'
+    link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11767'
     link_suite_bug: ''
   - id_test: BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswerAnnotation::[payload] REPLACED_WITH_BLANK_STRING
       @ /text
@@ -3232,7 +3232,7 @@ ko:
       	... 10 more
     procedure: 'Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswerAnnotation su PUT /purposeTemplates/{purposeTemplateId}/riskAnalysis/answers/{answerId}/annotation. Sostituire text con una stringa composta da spazi vuoti, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell''eventuale errore.'
     result: 'La suite attende HTTP 400; il BFF restituisce HTTP 200.La richiesta viene accettata con text vuoto da soli spazi. Il valore deve essere rifiutato.'
-    link_prod_bug: 'https://pagopa.atlassian.net/jira/browse/PIN-11766'
+    link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11766'
     link_suite_bug: ''
   - id_test: BffAgreementContractTest::createAgreement::[payload] REPLACED_WITH_NIL_UUID @ /eserviceId
     error_log: |
@@ -4249,7 +4249,7 @@ ko:
       	... 10 more
     procedure: 'La suite attende HTTP 400; il BFF restituisce HTTP 204.La chiave viene accettata con alg vuoto o composto da soli spazi. Il valore non identifica un algoritmo e deve essere rifiutato.'
     result: 'Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffProducerKeychainContractTest::createKey su POST /clients/{clientId}/keys. Sostituire /alg con tre spazi e controllare che il valore venga trasmesso senza normalizzazioni. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell''eventuale errore.'
-    link_prod_bug: 'https://pagopa.atlassian.net/jira/browse/PIN-11765'
+    link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11765'
     link_suite_bug: ''
   - id_test: BffClientContractTest::createKey::[payload] REPLACED_WITH_EMPTY_STRING @ /alg
     error_log: |
@@ -4289,8 +4289,8 @@ ko:
       	... 6 more
     procedure: 'Eseguire il solo scenario REPLACED_WITH_EMPTY_STRING di BffClientContractTest::createKey su POST /clients/{clientId}/keys. Sostituire /alg con una stringa vuota, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell''eventuale errore.'
     result: 'La suite attende HTTP 400; il BFF restituisce HTTP 409. Il conflitto per kid già presente descritto nel bug di suit allegato maschera il controllo della lunghezza. Il test è stato ripetuto e viene restituito HTTP 204 come segnalato dal bug di prodotto.Viene impostato dunque un algoritmo vuoto, che funzionalmente è inammissibile.'
-    link_prod_bug: 'https://pagopa.atlassian.net/jira/browse/PIN-11765'
-    link_suite_bug: 'https://pagopa.atlassian.net/jira/browse/QA-19681'
+    link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11765'
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19681'
   - id_test: BffProducerKeychainContractTest::createProducerKey::[payload] REPLACED_WITH_EMPTY_STRING @ /alg
     error_log: |
       java.lang.AssertionError: HTTP contract expectation failed
@@ -7253,7 +7253,13 @@ ko:
        but was: null
       at WebProducerEServiceTemplateDetailsPageContractTest.lambda$contractScenarios$2(WebProducerEServiceTemplateDetailsPageContractTest.java:240)
       	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplateDetailsPageContractTest.lambda$contractScenarios$3(WebProducerEServiceTemplateDetailsPageContractTest.java:79)
-    procedure: 'aaaa'
-    result: 'aaaa'
+    procedure: 'Analizzati i log e il codice del test, rieseguito lo scenario in debug confrontato il DOM della pagina con i selettori e gli errori rilevati.'
+    result: 'I selettori e alcune aspettative del test non sono allineati alla
+    struttura e ai testi attuali della pagina. In particolare, cercano
+    "Informazioni template", mentre la UI mostra "Informazioni generali".
+    Questo impedisce di individuare il pannello Dettagli e i suoi elementi
+    interni e lo fa riconoscere erroneamente come pannello Enti aderenti,
+    causando letture null ed errori a cascata. Sono inoltre presenti
+    raggruppamenti non rispecchiati dai selettori'
     link_prod_bug: ''
     link_suite_bug: ''
