@@ -93,7 +93,7 @@ selfcare:
 selettore:
   login:
     pg:
-      area-riservata-selettore-env: '//*[@id="root"]/div/div[2]/div[2]/main/div/div[3]/div[2]/div[8]/div/div/div/div[3]/button'
+      area-riservata-selettore-env: '//*[normalize-space(text())="SEND - Notifiche Digitali TEST"]/ancestor::div[.//button][1]//button'
     pa:
       area-riservata-selettore-env: '//*[@id="forward_prod-pn-test"]'
   supporto:
