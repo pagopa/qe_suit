@@ -9,10 +9,8 @@ Feature: Messaggi di errore durante il caricamento degli allegati alle annotazio
 
   Background:
     Given un admin appartenente al fruitore PagoPA
-    # Binding di setup comune mancante; riusare createPurposeTemplate e predisporre una risposta annotata.
     And un template finalità in bozza con una risposta annotata
 
-  # Endpoint: POST /purposeTemplates/:purposeTemplateId/riskAnalysis/answers/:answerId/annotation/documents
   @err_msg_given_exec_2
   @err_msg_when_exec
   Scenario: [ERROR_195] - Rifiuto di un allegato all'annotazione in un formato diverso da PDF
@@ -20,12 +18,9 @@ Feature: Messaggi di errore durante il caricamento degli allegati alle annotazio
   Quando il creatore tenta di allegare all'annotazione un file di testo
   Allora il sistema rifiuta il caricamento e segnala che il formato non è ammesso.
 
-    # Fixture da predisporre: file di testo valido, non identificato come PDF.
-    # Operazione BFF e binding negativo comuni mancanti per gli allegati alle annotazioni.
     When l'operatore allega il file "allegato-non-pdf.txt" all'annotazione del template finalità con il nome "Allegato di test"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED"
 
-  # Endpoint: POST /purposeTemplates/:purposeTemplateId/riskAnalysis/answers/:answerId/annotation/documents
   @err_msg_given_exec_2
   @err_msg_when_exec
   Scenario: [ERROR_196] - Rifiuto di un allegato PDF con firma binaria non valida
@@ -33,7 +28,5 @@ Feature: Messaggi di errore durante il caricamento degli allegati alle annotazio
   Quando il creatore tenta di allegare un file dichiarato PDF ma con firma binaria non valida
   Allora il sistema rifiuta il caricamento e invita il creatore a scegliere un PDF valido.
 
-    # Fixture da predisporre: tipo PDF ammesso e firma binaria non valida.
-    # Operazione BFF e binding negativo comuni mancanti per gli allegati alle annotazioni.
     When l'operatore allega il file "pdf-con-contenuto-non-valido.pdf" all'annotazione del template finalità con il nome "Allegato di test"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_PDF_SIGNATURE_ERROR"

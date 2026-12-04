@@ -10,7 +10,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
   Background:
     Given un admin appartenente al fruitore PagoPA
 
-  # Endpoint: POST /purposes
   Scenario: [ERROR_018] - Impossibilità di creare una finalità con un nome già usato per lo stesso e-service
   Data una finalità del fruitore per un e-service già sottoscritto dal fruitore
   Quando il fruitore tenta di creare un'altra finalità con lo stesso nome per lo stesso e-service
@@ -20,7 +19,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di creare una finalità con lo stesso nome della finalità creata in precedenza per lo stesso e-service
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_PURPOSES"
 
-  # Endpoint: POST /reverse/purposes
   @err_msg_given_exec_1
   @err_msg_when_exec
   Scenario: [ERROR_019] - Impossibilità di creare una finalità omonima per un e-service in ricezione
@@ -32,15 +30,12 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
       | alias | erogatore        | modalità  |
       | ES-1  | Comune di Milano | ricezione |
     And l'e-service "ES-1" del Comune di Milano sottoscritto da PagoPA con una richiesta di fruizione attiva
-    # Binding di setup comune mancante; riusare createReversePurpose con l'analisi dell'erogatore.
     And le seguenti finalità in bozza create da PagoPA per l'e-service "ES-1" con nomi distinti:
       | alias |
       | F-1   |
-    # Binding negativo parametrico mancante; riusare createPurpose o createReversePurpose secondo la modalità.
     When il fruitore tenta di creare una finalità per l'e-service con il nome della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_REVERSE_PURPOSES"
 
-  # Endpoint: POST /purposes/:purposeId
   @err_msg_given_exec_1
   Scenario: [ERROR_020] - Impossibilità di rinominare una finalità con il nome di un'altra dello stesso fruitore
   Date due finalità in bozza del fruitore per lo stesso e-service con nomi diversi
@@ -51,7 +46,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
       | alias | erogatore        |
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" del Comune di Milano sottoscritto da PagoPA con una richiesta di fruizione attiva
-    # Binding di setup comune mancante; riusare createPurpose e registrare gli alias con i nomi effettivi.
     And le seguenti finalità in bozza create da PagoPA per l'e-service "ES-1" con nomi distinti:
       | alias |
       | F-1   |
@@ -59,7 +53,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la purpose "F-2" con il nome della purpose "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: POST /purposes/:purposeId
   Scenario: [ERROR_021] - Rifiuto della modifica di una finalità con un link nel nome
   Data una finalità del fruitore in bozza
   Quando il fruitore tenta di inserire un collegamento nel nome lasciando validi gli altri dati
@@ -69,7 +62,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la purpose con il nome "Valore https://example.org"
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__POST_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: POST /purposes/:purposeId
   @err_msg_when_exec
   Scenario: [ERROR_210] - Rifiuto della modifica di una finalità con un link in una risposta dell'analisi del rischio
   Data una finalità in bozza del fruitore con un'analisi del rischio valida per un e-service in erogazione
@@ -81,7 +73,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la finalità inserendo "Motivazione https://example.org" in una risposta a testo libero dell'analisi del rischio
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_VALIDATION_FAILED__POST_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: POST /purposeTemplates/:purposeTemplateId/purposes
   @err_msg_when_exec
   Scenario: [ERROR_023] - Impossibilità di creare una finalità da template con un nome già usato
   Data una finalità del fruitore e un template finalità pubblicato applicabile allo stesso e-service
@@ -94,11 +85,9 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     And l'e-service "ES-1" del Comune di Milano sottoscritto da PagoPA con una richiesta di fruizione attiva
     And l'e-service "ES-1" collegato a un template di finalità pubblicato
     And l'e-service con una finalità in stato DRAFT associata da PagoPA
-    # Binding BFF negativo mancante; riusare createPurposeFromTemplate con il nome effettivo della finalità.
     When il fruitore tenta di creare una finalità dal template finalità per l'e-service con il nome della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_PURPOSES"
 
-  # Endpoint: PATCH /purposeTemplates/:purposeTemplateId/purposes/:purposeId
   @err_msg_given_exec_1
   @err_msg_when_exec
   Scenario: [ERROR_024] - Impossibilità di rinominare una finalità da template con il nome di un'altra finalità
@@ -111,55 +100,42 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" del Comune di Milano sottoscritto da PagoPA con una richiesta di fruizione attiva
     And l'e-service "ES-1" collegato a un template di finalità pubblicato
-    # Binding di setup comune mancante; riusare createPurpose e registrare gli alias con i nomi effettivi.
     And le seguenti finalità in bozza create da PagoPA per l'e-service "ES-1" con nomi distinti:
       | alias |
       | F-1   |
-    # Binding di setup mancante; riusare createPurposeFromTemplate e registrare la finalità distinta.
     And una finalità in bozza creata da PagoPA dal template finalità per l'e-service "ES-1" e identificata come "F-2"
-    # Operazione BFF e binding negativo mancanti; riusare patchFromTemplateRequest, non updateRequest.
     When il fruitore tenta di modificare la finalità da template "F-2" con il nome della finalità "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__PATCH_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: POST /purposes/:purposeId/riskAnalysis/sign
   @err_msg_given_exec_1
   Scenario: [ERROR_025] - Impossibilità di firmare un'analisi del rischio già approvata
   Data un'analisi del rischio già approvata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di firmarla nuovamente
   Allora il sistema rifiuta la firma e segnala che l'analisi è già stata approvata.
 
-    # Il Markdown del branch a8095d9 documenta reviewerWorkflowNotInSignableState, non riskAnalysisAlreadyApproved.
-    # Mantenere il mapping atteso e verificare il codice sul contratto di rilascio.
     Given un'analisi del rischio della finalità in stato "approvata" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
     When il valutatore tenta di firmare l'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_APPROVED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_SIGN"
 
-  # Endpoint: POST /purposes/:purposeId/riskAnalysis/sign
   @err_msg_given_exec_1
   Scenario: [ERROR_026] - Impossibilità di firmare un'analisi del rischio già rifiutata
   Data un'analisi del rischio già rifiutata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di firmarla
   Allora il sistema rifiuta la firma e segnala che l'analisi è già stata rifiutata.
 
-    # Il Markdown del branch a8095d9 documenta reviewerWorkflowNotInSignableState, non riskAnalysisAlreadyRejected.
-    # Mantenere il mapping atteso e verificare il codice sul contratto di rilascio.
     Given un'analisi del rischio della finalità in stato "rifiutata" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
     When il valutatore tenta di firmare l'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_REJECTED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_SIGN"
 
   # NON REPLICABILE A FRONTEND
-  # Endpoint: POST /purposes/:purposeId/riskAnalysis/sign
   @err_msg_undefined_exec
   Scenario: [ERROR_027] - Impossibilità di firmare un'analisi del rischio aggiornata dopo la lettura
   Data un'analisi del rischio modificata dopo che il valutatore ne ha letto una versione precedente
   Quando il valutatore tenta di firmare usando i dati della versione letta
   Allora il sistema rifiuta la firma e segnala che la versione non è più aggiornata.
 
-    # Richiede il workflow valutatore abilitato, una finalità non delegata per un e-service DELIVER e un'analisi firmabile.
-    # L'aggiornamento deve preservare assegnazione, modalità di valutazione e stato firmabile; cambia solo la revisione letta.
-    # Setup e binding parametrico mancanti per il workflow valutatore.
     Given un'analisi del rischio della finalità in stato "in attesa di valutazione" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
     And i dati dell'analisi del rischio letti dal valutatore
@@ -167,35 +143,28 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di firmare l'analisi del rischio con i dati letti prima dell'aggiornamento
     Then il messaggio di errore corrisponde al caso "PURPOSE_PURPOSE_METADATA_VERSION_MISMATCH"
 
-  # Endpoint: POST /purposes/:purposeId/riskAnalysis/reject
   @err_msg_given_exec_1
   Scenario: [ERROR_028] - Impossibilità di rifiutare un'analisi del rischio già approvata
   Data un'analisi del rischio già approvata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di rifiutarla con una motivazione valida
   Allora il sistema rifiuta l'operazione e segnala che l'analisi è già stata approvata.
 
-    # Il Markdown del branch a8095d9 documenta reviewerWorkflowNotInSubmittedState, non riskAnalysisAlreadyApproved.
-    # Mantenere il mapping atteso; usare la modalità in cui l'admin compila e il valutatore firma.
     Given un'analisi del rischio della finalità in stato "approvata" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
     When il valutatore tenta di rifiutare l'analisi del rischio della finalità con la motivazione "Informazioni insufficienti"
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_APPROVED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_REJECT"
 
-  # Endpoint: POST /purposes/:purposeId/riskAnalysis/reject
   @err_msg_given_exec_1
   Scenario: [ERROR_029] - Impossibilità di rifiutare un'analisi del rischio già rifiutata
   Data un'analisi del rischio già rifiutata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di rifiutarla nuovamente con una motivazione valida
   Allora il sistema rifiuta l'operazione e segnala che l'analisi è già stata rifiutata.
 
-    # Il Markdown del branch a8095d9 documenta reviewerWorkflowNotInSubmittedState, non riskAnalysisAlreadyRejected.
-    # Mantenere il mapping atteso; usare la modalità in cui l'admin compila e il valutatore firma.
     Given un'analisi del rischio della finalità in stato "rifiutata" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
     When il valutatore tenta di rifiutare l'analisi del rischio della finalità con la motivazione "Informazioni insufficienti"
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_REJECTED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_REJECT"
 
-  # Endpoint: PUT /purposes/:purposeId/riskAnalysis/form
   @err_msg_given_exec_1
   @err_msg_when_exec
   Scenario: [ERROR_030] - Impossibilità di modificare le risposte di un'analisi già approvata
@@ -203,15 +172,11 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
   Quando il valutatore tenta di salvare nuove risposte valide
   Allora il sistema rifiuta il salvataggio e segnala che l'analisi è già stata approvata.
 
-    # Il Markdown del branch a8095d9 documenta reviewerWorkflowNotEditable, non riskAnalysisAlreadyApproved.
-    # Mantenere il mapping atteso; usare la modalità in cui il valutatore compila e firma.
     Given un'analisi del rischio della finalità in stato "approvata" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
-    # Operazione BFF e binding negativo comuni mancanti per il salvataggio delle risposte.
     When il valutatore tenta di salvare risposte valide nell'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_APPROVED__PUT_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_FORM"
 
-  # Endpoint: PUT /purposes/:purposeId/riskAnalysis/form
   @err_msg_given_exec_1
   @err_msg_when_exec
   Scenario: [ERROR_031] - Impossibilità di modificare le risposte di un'analisi già rifiutata
@@ -219,30 +184,23 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
   Quando il valutatore tenta di salvare nuove risposte valide
   Allora il sistema rifiuta il salvataggio e segnala che l'analisi è già stata rifiutata.
 
-    # Il Markdown del branch a8095d9 documenta reviewerWorkflowNotEditable, non riskAnalysisAlreadyRejected.
-    # Mantenere il mapping atteso; usare la modalità in cui il valutatore compila e firma.
     Given un'analisi del rischio della finalità in stato "rifiutata" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
-    # Operazione BFF e binding negativo comuni mancanti per il salvataggio delle risposte.
     When il valutatore tenta di salvare risposte valide nell'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_REJECTED__PUT_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_FORM"
 
-  # Endpoint: POST /purposes/:purposeId/riskAnalysis/reject
   @err_msg_given_exec_1
   Scenario: [ERROR_032] - Rifiuto di una motivazione con un link nella valutazione dell'analisi del rischio
   Data un'analisi del rischio in attesa di valutazione e assegnata al valutatore del fruitore
   Quando il valutatore tenta di rifiutarla inserendo un collegamento nella motivazione
   Allora il sistema rifiuta l'operazione e invita il valutatore a rimuovere il collegamento.
 
-    # Richiede il workflow abilitato, una finalità DELIVER non delegata e la modalità in cui l'admin compila e il valutatore firma.
-    # La richiesta deve essere già sottoposta al valutatore (SUBMITTED), altrimenti prevale un errore di stato o modalità.
     Given un'analisi del rischio della finalità in stato "in attesa di valutazione" assegnata al valutatore di PagoPA
     And un reviewer appartenente al fruitore PagoPA
     When il valutatore tenta di rifiutare l'analisi del rischio della finalità con la motivazione "Motivazione https://example.org"
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_REJECT"
 
   # NON REPLICABILE A FRONTEND
-  # Endpoint: PATCH /purposes/:purposeId
   @err_msg_glue_exec
   Scenario: [ERROR_033] - Rifiuto dell'aggiornamento parziale di una finalità con il nome di un'altra
   Date due finalità in bozza del fruitore per lo stesso e-service con nomi diversi
@@ -260,7 +218,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di aggiornare parzialmente la finalità "F-2" con il nome della finalità "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__PATCH_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: PATCH /purposes/:purposeId
   @err_msg_glue_exec
   Scenario: [ERROR_034] - Rifiuto dell'aggiornamento parziale di una finalità con un link nel nome
   Data una finalità del fruitore in bozza
@@ -273,7 +230,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
       | title | Finalità https://example.org |
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__PATCH_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: PATCH /reverse/purposes/:purposeId
   @err_msg_glue_exec
   Scenario: [ERROR_035] - Rifiuto dell'aggiornamento parziale di una finalità in ricezione con nome duplicato
   Date due finalità in bozza del fruitore per lo stesso e-service in ricezione con nomi diversi
@@ -291,7 +247,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di aggiornare parzialmente la finalità "F-2" con il nome della finalità "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__PATCH_REVERSE_PURPOSES_PURPOSE_ID"
 
-  # Endpoint: PATCH /reverse/purposes/:purposeId
   @err_msg_glue_exec
   Scenario: [ERROR_036] - Rifiuto dell'aggiornamento parziale di una finalità in ricezione con un link nel nome
   Data una finalità del fruitore in bozza per un e-service in ricezione

@@ -7,12 +7,10 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
   Voglio sapere perché la creazione, la modifica o la registrazione di una chiave sono state rifiutate
   Per correggere il formato, usare una chiave ammessa o verificare i permessi sul contenitore.
 
-  # Le fixture crittografiche sono dati di test dello scenario; le chiavi private devono essere effimere.
   Background:
     Given un admin appartenente all'erogatore Comune di Milano
 
   @producer-delegation-settings
-  # Endpoint: POST /producerKeychains/:producerKeychainId/eservices
   Scenario: [ERROR_203] - Impossibilità per il delegato di associare un portachiavi a un e-service gestito in delega
   Dati un e-service con una delega in erogazione attiva e un portachiavi dell'ente delegato
   Quando il delegato tenta di associare il proprio portachiavi all'e-service del delegante
@@ -30,15 +28,12 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'utente tenta di associare il portachiavi erogatore all'e-service "ES-1"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_TENANT_NOT_ALLOWED_ON_ESERVICE__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_ESERVICES"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/eservices
   @err_msg_given_exec_2
   Scenario: [ERROR_204] - Impossibilità di associare un portachiavi a un e-service archiviato
   Dati un e-service interamente archiviato e un portachiavi appartenenti allo stesso erogatore
   Quando l'erogatore tenta di associare il portachiavi all'e-service
   Allora il sistema rifiuta l'associazione e segnala che l'e-service è archiviato.
 
-    # Setup e binding mancanti per l'archiviazione conclusa dell'intero e-service.
-    # La sola richiesta di archiviazione con preavviso non soddisfa questo prerequisito.
     And l'e-service "ES-1" del Comune di Milano interamente archiviato
     And un portachiavi erogatore creato dal Comune di Milano
     And un admin appartenente all'erogatore Comune di Milano
@@ -46,7 +41,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_ESERVICE_IN_ARCHIVED_STATE__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_ESERVICES"
 
   # NON REPLICABILE A FRONTEND
-  # Endpoint: POST /clients/:clientId/purposes
   Scenario: [ERROR_205] - Impossibilità di associare un client a una finalità mai attivata
   Dati una finalità in bozza senza versioni attive o sospese e un client di fruizione dello stesso fruitore
   Quando il fruitore tenta di associare il client alla finalità
@@ -58,7 +52,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When il fruitore tenta di associare il client alla finalità creata
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NO_ACTIVE_OR_SUSPENDED_PURPOSE_VERSION_FOUND__POST_CLIENTS_CLIENT_ID_PURPOSES"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_100] - Rifiuto della registrazione di una chiave privata nel client
   Dato un client abilitato alla gestione delle chiavi
@@ -69,7 +62,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "chiave-privata-effimera-pem" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_ALLOWED_PRIVATE_KEY_EXCEPTION__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_101] - Rifiuto della registrazione di un certificato X.509 nel client
   Dato un client abilitato alla gestione delle chiavi
@@ -80,7 +72,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "certificato-x509" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_ALLOWED_CERTIFICATE_EXCEPTION__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_102] - Rifiuto della registrazione di più chiavi pubbliche insieme nel client
   Dato un client abilitato alla gestione delle chiavi
@@ -91,7 +82,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "due-chiavi-pubbliche-pem" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_ALLOWED_MULTIPLE_KEYS_EXCEPTION__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_103] - Rifiuto di una chiave pubblica incompleta nel client
   Dato un client abilitato alla gestione delle chiavi
@@ -102,7 +92,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "pem-incompleto" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_INVALID_PUBLIC_KEY__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_104] - Rifiuto di una chiave pubblica non RSA nel client
   Dato un client abilitato alla gestione delle chiavi
@@ -113,7 +102,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "ec-pubblica" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_AN_RSAKEY__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_105] - Rifiuto di una chiave RSA con lunghezza insufficiente nel client
   Dato un client abilitato alla gestione delle chiavi
@@ -124,7 +112,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "rsa-pubblica-1024-bit" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_INVALID_KEY_LENGTH__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_106] - Impossibilità di registrare nuovamente una chiave già presente nel client
   Dato un client con una chiave pubblica di test già registrata
@@ -132,11 +119,9 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
   Allora il sistema rifiuta la registrazione e segnala che la chiave è già presente.
 
     Given un client API creato dal Comune di Milano in cui è presente un utente admin e una coppia di chiavi crittografiche
-    # La fixture identifica la chiave effettiva registrata dal Given, non una nuova chiave RSA.
     When l'erogatore tenta di aggiungere la chiave di test "rsa-pubblica-già-registrata" al "client" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_KEY_ALREADY_EXISTS"
 
-  # Endpoint: DELETE /clients/:clientId/keys/:keyId
   @err_msg_glue_exec
   Scenario: [ERROR_107] - Impossibilità per un operatore di sicurezza di eliminare una chiave del client registrata dall'amministratore
   Dato un client con una chiave registrata dall'amministratore e un operatore di sicurezza associato
@@ -148,7 +133,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'utente tenta di eliminare la chiave del client
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_USER_NOT_ALLOWED_TO_DELETE_CLIENT_KEY"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_108] - Rifiuto della registrazione di una chiave privata nel portachiavi
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare una chiave privata effimera di test al posto di una chiave pubblica
@@ -158,7 +142,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "chiave-privata-effimera-pem" al "portachiavi" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_ALLOWED_PRIVATE_KEY_EXCEPTION__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_109] - Rifiuto della registrazione di un certificato X.509 nel portachiavi
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare un certificato X.509 PEM di test contenente una chiave pubblica
@@ -168,7 +151,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "certificato-x509" al "portachiavi" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_ALLOWED_CERTIFICATE_EXCEPTION__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_110] - Rifiuto della registrazione di più chiavi pubbliche insieme nel portachiavi
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare due chiavi pubbliche PEM di test concatenate
@@ -178,7 +160,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "due-chiavi-pubbliche-pem" al "portachiavi" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_ALLOWED_MULTIPLE_KEYS_EXCEPTION__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_111] - Rifiuto di una chiave pubblica incompleta nel portachiavi
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare una chiave pubblica PEM di test incompleta
@@ -188,7 +169,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "pem-incompleto" al "portachiavi" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_INVALID_PUBLIC_KEY__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_112] - Rifiuto di una chiave pubblica non RSA nel portachiavi
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare una chiave pubblica EC valida di test
@@ -198,7 +178,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "ec-pubblica" al "portachiavi" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_NOT_AN_RSAKEY__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_113] - Rifiuto di una chiave RSA con lunghezza insufficiente nel portachiavi
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare una chiave pubblica RSA di test da 1024 bit
@@ -208,7 +187,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "rsa-pubblica-1024-bit" al "portachiavi" con il nome "Chiave di test"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_INVALID_KEY_LENGTH__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: POST /clientsConsumer
   Scenario: [ERROR_114] - Rifiuto della creazione di un client di fruizione con un link nel nome
   Dato un amministratore abilitato alla creazione dei client
   Quando tenta di creare un client di fruizione con un collegamento nel nome e gli altri dati validi
@@ -217,7 +195,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'utente tenta di creare un client "CONSUMER" con il nome "Client https://example.org"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_HYPERLINK_DETECTION_ERROR__POST_CLIENTS_CONSUMER"
 
-  # Endpoint: POST /clientsApi
   Scenario: [ERROR_115] - Rifiuto della creazione di un client API con un link nel nome
   Dato un amministratore abilitato alla creazione dei client
   Quando tenta di creare un client API con un collegamento nel nome e gli altri dati validi
@@ -226,7 +203,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'utente tenta di creare un client "API" con il nome "Client https://example.org"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_HYPERLINK_DETECTION_ERROR__POST_CLIENTS_API"
 
-  # Endpoint: POST /clients/:clientId/keys
   @err_msg_glue_exec
   Scenario: [ERROR_116] - Rifiuto di una chiave del client con un link nel nome
   Dato un client abilitato alla gestione delle chiavi
@@ -237,7 +213,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "rsa-pubblica-valida" al "client" con il nome "Chiave https://example.org"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_HYPERLINK_DETECTION_ERROR__POST_CLIENTS_CLIENT_ID_KEYS"
 
-  # Endpoint: POST /producerKeychains
   Scenario: [ERROR_117] - Rifiuto della creazione di un portachiavi con un link nel nome
   Dato un amministratore abilitato alla creazione dei portachiavi di erogazione
   Quando tenta di creare un portachiavi con un collegamento nel nome e gli altri dati validi
@@ -246,7 +221,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'utente tenta di creare un portachiavi di erogazione con il nome "Portachiavi https://example.org"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_HYPERLINK_DETECTION_ERROR__POST_PRODUCER_KEYCHAINS"
 
-  # Endpoint: POST /producerKeychains/:producerKeychainId/keys
   Scenario: [ERROR_118] - Rifiuto di una chiave del portachiavi con un link nel nome
   Dato un portachiavi di erogazione abilitato alla gestione delle chiavi
   Quando l'erogatore tenta di registrare una chiave pubblica RSA valida e inedita con un collegamento nel nome
@@ -256,7 +230,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
     When l'erogatore tenta di aggiungere la chiave di test "rsa-pubblica-valida" al "portachiavi" con il nome "Chiave https://example.org"
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_HYPERLINK_DETECTION_ERROR__POST_PRODUCER_KEYCHAINS_PRODUCER_KEYCHAIN_ID_KEYS"
 
-  # Endpoint: PATCH /clients/:clientId
   @err_msg_glue_exec
   Scenario: [ERROR_119] - Rifiuto della modifica di un client con un link nel nome
   Dato un client esistente e un amministratore abilitato alla sua gestione
@@ -269,7 +242,6 @@ Feature: Messaggi di errore durante la gestione dei client, dei portachiavi e de
       | nome  | Valore https://example.org |
     Then il messaggio di errore corrisponde al caso "AUTHORIZATION_HYPERLINK_DETECTION_ERROR__PATCH_CLIENTS_CLIENT_ID"
 
-  # Endpoint: PATCH /producerKeychains/:producerKeychainId
   @err_msg_glue_exec
   Scenario: [ERROR_120] - Rifiuto della modifica di un portachiavi con un link nel nome
   Dato un portachiavi di erogazione esistente e un amministratore abilitato alla sua gestione

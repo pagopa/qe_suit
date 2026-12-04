@@ -10,7 +10,6 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
   Background:
     Given un admin appartenente all'erogatore Comune di Milano
 
-  # Endpoint: POST /tenants/:tenantId/attributes/verified/:attributeId
   Scenario: [ERROR_012] - Impossibilità di impostare nel passato la scadenza di un attributo verificato
   Dato un attributo verificato già assegnato dall'erogatore al fruitore con una scadenza valida
   Quando l'erogatore tenta di modificare la scadenza dell'attributo verificato impostandola a una data precedente a oggi
@@ -22,7 +21,6 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
     When l'erogatore tenta di modificare la scadenza dell'attributo verificato "VER-1" di PagoPA impostandola a ieri
     Then il messaggio di errore corrisponde al caso "TENANT_EXPIRATION_DATE_CANNOT_BE_IN_THE_PAST__POST_TENANTS_TENANT_ID_ATTRIBUTES_VERIFIED_ATTRIBUTE_ID"
 
-  # Endpoint: POST /tenants/:tenantId/attributes/certified
   Scenario: [ERROR_013] - Impossibilità di assegnare un attributo certificato già posseduto dall'ente
   Dato un attributo certificato già assegnato all'ente dallo stesso certificatore
   Quando il certificatore tenta di assegnare nuovamente l'attributo
@@ -38,14 +36,12 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
     Then il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED" con il nome dell'attributo "CERT-1"
 
   # NON REPLICABILE A FRONTEND
-  # Endpoint: POST /tenants/:tenantId/attributes/certifiedDiscrete
   @err_msg_undefined_exec
   Scenario: [ERROR_014] - Impossibilità di assegnare un attributo certificato discreto già posseduto dall'ente
   Dato un attributo certificato discreto già assegnato all'ente con un valore ammesso
   Quando il certificatore tenta di assegnare nuovamente l'attributo
   Allora il sistema rifiuta l'assegnazione e segnala che l'attributo è già posseduto.
 
-    # Mapping da verificare prima dell'esecuzione: atteso Tenant 005-0032, precedente associazione 005-0014.
     Given i seguenti attributi discreti creati da un admin del Comune di Milano:
       | alias  |
       | DISC-1 |
@@ -53,7 +49,6 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
     When il certificatore tenta di assegnare nuovamente l'attributo "DISC-1" all'ente PagoPA
     Then il messaggio di errore corrisponde al caso "TENANT_CERTIFIED_ATTRIBUTE_ALREADY_ASSIGNED__POST_TENANTS_TENANT_ID_ATTRIBUTES_CERTIFIED_DISCRETE" con il nome dell'attributo "DISC-1"
 
-  # Endpoint: POST /tenants/:tenantId/attributes/verified
   Scenario: [ERROR_015] - Rifiuto di una nuova verifica con scadenza nel passato
   Dato un attributo richiesto per la fruizione, ancora da verificare
   Quando l'erogatore tenta di verificarlo con una scadenza precedente a oggi
@@ -75,7 +70,6 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
     Then il messaggio di errore corrisponde al caso "TENANT_EXPIRATION_DATE_CANNOT_BE_IN_THE_PAST__POST_TENANTS_TENANT_ID_ATTRIBUTES_VERIFIED"
 
   # NON REPLICABILE A FRONTEND
-  # Endpoint: POST /tenants/delegatedFeatures/update
   Scenario: [ERROR_016] - Impossibilità per un ente non pubblico di abilitarsi alle deleghe
   Dato un amministratore di un ente non pubblico
   Quando l'ente tenta di abilitarsi a ricevere deleghe
@@ -85,7 +79,6 @@ Feature: Messaggi di errore durante la gestione dei dati e degli attributi dell'
     When PagoPA tenta di abilitarsi a ricevere deleghe di erogazione
     Then il messaggio di errore corrisponde al caso "TENANT_OPERATION_FORBIDDEN"
 
-  # Endpoint: POST /tenants/:tenantId/mails
   Scenario: [ERROR_017] - Rifiuto di un contatto email con un link nelle note
   Dato un amministratore abilitato alla gestione dei contatti dell'ente
   Quando tenta di salvare un contatto email valido con un collegamento nelle note
