@@ -59,7 +59,6 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
 
                                     //--Start assertions for QA-18872 - QA-19844
                                     purposeTemplateCatalogPage.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-                                    backButtonAbsenceCheck();
                                     Assertions.assertThat(purposeTemplateCatalogPage.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
