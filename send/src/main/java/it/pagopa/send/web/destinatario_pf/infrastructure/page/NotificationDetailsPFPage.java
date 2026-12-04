@@ -77,7 +77,7 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     Readable<String> documentsMessage();
 
     @XPath("//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"]")
-    Readable<String> documentButtons();
+    Component documentButtons();
 
     // notifica a valore legale: stato, avviso di avvenuta ricezione e disservizi
 
@@ -121,8 +121,9 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     @XPath("//*[@id=\"title-of-page\"]")
     Chip fullPecMessage();
 
-    @XPath("//*[@id=\"title-of-page\"]")
-    Chip notificationCancelledMessage();
+    // "Questa notifica è stata annullata dall'ente mittente per cui i documenti non sono più disponibili."
+    @XPath("//*[@data-testid=\"cancelledAlertText\"]")
+    Component notificationCancelledMessage();
 
     interface AttachmentDocumentSection extends AttachmentSection {
         @XPath("//*[@id=\"notification-detail-document-attached\"]")

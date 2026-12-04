@@ -3,7 +3,10 @@ package it.pagopa.send.common.legal_notification.application;
 import it.pagopa.send.common.kernel.domain.Channel;
 import org.springframework.plugin.core.Plugin;
 
-/** Annulla la notifica legale indicata e attende che risulti annullata. */
+/**
+ * Chiede l'annullamento della notifica legale indicata: vero se è accettato, e allora attende che la notifica risulti
+ * annullata; falso se è respinto.
+ */
 public interface DeleteNotificationGateway extends Plugin<Channel> {
-    void deleteNotification(String iun);
+    boolean deleteNotification(String iun);
 }
