@@ -50,9 +50,9 @@ public final class BiDiNetworkMocking {
             // Fail at initialization if the browser lacks network interception or cache control.
             network.setCacheBehavior(CacheBehavior.BYPASS);
             network.onBeforeRequestSent(this::onRequest);
-            // Match complete origins, not only positive rules; unknown paths/methods/queries
-            // within each configured scope must still reach the authoritative engine.
-            interceptId = network.addIntercept(interceptParameters(config.scope()));
+            // Intercept origins for every rule, including prohibition-only and pass-through-only scenarios.
+            // The engine, not BiDi URL filters, decides whether each request is controlled.
+            interceptId = network.addIntercept(interceptParameters(config.interceptionScopes()));
             if (interceptId == null || interceptId.isBlank()) {
                 throw new IllegalStateException("Browser did not register the network intercept");
             }
@@ -216,7 +216,7 @@ public final class BiDiNetworkMocking {
         // quit closes the BiDi connection and destroys its intercepts/listeners/cache state.
         // Network.close() alone does NOT remove intercepts in Selenium 4.44.0.
         LOG.info("{}", engine.report());
-        engine.journal().stream().filter(entry -> entry.outcome().equals("UNEXPECTED")
+        engine.journal().stream().filter(entry -> entry.outcome().equals("UNEXPECTED") || entry.outcome().equals("FORBIDDEN")
                 || entry.outcome().equals("TRANSPORT_ERROR")).limit(10).forEach(entry -> LOG.warn("API mock: {}", entry));
         if (LOG.isDebugEnabled()) engine.journal().forEach(entry -> LOG.debug("API mock: {}", entry));
         try { engine.verify(); }

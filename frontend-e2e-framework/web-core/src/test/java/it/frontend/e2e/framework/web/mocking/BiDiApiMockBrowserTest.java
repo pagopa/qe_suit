@@ -232,6 +232,53 @@ class BiDiApiMockBrowserTest {
         browsers.remove(browser);
     }
 
+    @Test void forbiddenOnlyScenarioBlocksTheRequestAndFailsAtCloseEvenWhenUiHandlesIt() throws Exception {
+        var origin = Origin.parse(baseUrl);
+        var selected = PathPattern.template("/api/items/{id}", Map.of("id", List.of("a")));
+        var forbidden = new ForbiddenRule("no-item-a", new Request("GET", origin, selected, Map.of()));
+        var configuration = new MockConfiguration(List.of(), List.of(), List.of(), Map.of(), List.of(forbidden));
+        var browser = browser(configuration);
+        awaitText(browser, "200:real");
+        click(browser, "item-b");
+        awaitText(browser, "200:real");
+        assertEquals(1, hits("/api/items/b"));
+        click(browser, "item-a");
+        awaitText(browser, "network-error");
+        assertEquals(0, hits("/api/items/a"));
+        var failure = assertThrows(AssertionError.class, browser::close);
+        browsers.remove(browser);
+        assertTrue(failure.getMessage().contains("FORBIDDEN"));
+        assertTrue(failure.getMessage().contains("no-item-a"));
+        assertThrows(AssertionError.class, browser::close);
+    }
+
+    @Test void forbiddenOnlyScenarioPassesWhenNoProhibitedCallIsAttempted() throws Exception {
+        var origin = Origin.parse(baseUrl);
+        var configuration = new MockConfiguration(List.of(), List.of(), List.of(), Map.of(),
+                List.of(new ForbiddenRule("no-item-a", new Request("GET", origin, "/api/items/a", Map.of()))));
+        var browser = browser(configuration);
+        awaitText(browser, "200:real");
+        assertEquals(0, hits("/api/items/a"));
+        browser.close();
+        browsers.remove(browser);
+    }
+
+    @Test void forbidsOnlyTheSelectedQueryAndAllowsOtherRequestsOfThatOperation() throws Exception {
+        var origin = Origin.parse(baseUrl);
+        var forbidden = new ForbiddenRule("no-offset-99", new Request("GET", origin, "/api/items",
+                Map.of("offset", List.of("99"), "limit", List.of("10"))));
+        var configuration = new MockConfiguration(List.of(), List.of(), List.of(), Map.of(), List.of(forbidden));
+        var browser = browser(configuration);
+        awaitText(browser, "200:real"); // offset=0 is not forbidden
+        assertEquals(1, hits("/api/items"));
+        click(browser, "bad"); // offset=99 is forbidden
+        awaitText(browser, "network-error");
+        assertEquals(1, hits("/api/items")); // no additional real backend request
+        var failure = assertThrows(AssertionError.class, browser::close);
+        browsers.remove(browser);
+        assertTrue(failure.getMessage().contains("no-offset-99"));
+    }
+
     @Test void returnsStatusBinaryBytesDelayAndIntentionalNetworkFailure() throws Exception {
         var browser = browser(configuration("page1"));
         awaitText(browser, "200:page1");

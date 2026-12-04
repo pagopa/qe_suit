@@ -238,16 +238,28 @@ public class WebConsumerAgreementVersionAlertsContractTest {
                     .eservice(catalogBase().descriptors(List.of(archivingV1(), archivingV2()))
                             .activeDescriptor(archivingV2()).isSubscribed(false).archivingReason(ARCHIVING_REASON)
                             .agreements(List.of()));
-            agreementDetail(mock, agreement);
-            descriptorDetail(mock, "descriptor-v1", V1, linked).mustBeCalled();
-            descriptorDetail(mock, "descriptor-v2", V2, latest);
+
+            mock.on(GET_AGREEMENT_BY_ID).id("agreement-detail").pathParam("agreementId", AGREEMENT_UUID)
+                    .respondWith(agreement).mustBeCalled();
+
+            mock.on(GET_CATALOG_ESERVICE_DESCRIPTOR)
+                    .id("descriptor-v1")
+                    .pathParam("eserviceId", ESERVICE_UUID)
+                    .pathParam("descriptorId", V1)
+                    .respondWith(linked)
+                    .mustBeCalled();
+
+            mock.on(GET_CATALOG_ESERVICE_DESCRIPTOR).id("descriptor-v2")
+                    .pathParam("eserviceId", ESERVICE_UUID)
+                    .pathParam("descriptorId", V2)
+                    .respondWith(latest);
         }
     }
 
     private static void common(ApiMockBuilder mock) {
         mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");
         // Viewing details must not trigger an upgrade. Guard this distinct operation explicitly.
-        mock.scope(UPGRADE_AGREEMENT);
+        mock.on(UPGRADE_AGREEMENT).id("no-agreement-upgrade").mustNotBeCalled();
         mock.on(GET_CERTIFIED_ATTRIBUTES).id("tenant-certified-attributes")
                 .pathParam("tenantId", CONSUMER_ID).respondWith(new CertifiedAttributesResponse().attributes(List.of()));
         mock.on(GET_DECLARED_ATTRIBUTES).id("tenant-declared-attributes")

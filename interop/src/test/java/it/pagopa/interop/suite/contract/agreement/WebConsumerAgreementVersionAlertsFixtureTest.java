@@ -122,7 +122,11 @@ class WebConsumerAgreementVersionAlertsFixtureTest {
     @Test
     void unexpectedRequestsCannotEscapeTheConfiguredScope() {
         var engine = new MockingEngine(load(ArchivingDescriptorMock.class));
-        assertThat(engine.decide("POST", AGREEMENT_URL + "/upgrade").action()).isEqualTo(BLOCK);
+        var upgrade = engine.decide("POST", AGREEMENT_URL + "/upgrade");
+        assertThat(upgrade.action()).isEqualTo(BLOCK);
+        assertThat(upgrade.ruleId()).isEqualTo("no-agreement-upgrade");
+        assertThat(engine.journal()).anyMatch(entry -> "FORBIDDEN".equals(entry.outcome())
+                && "no-agreement-upgrade".equals(entry.ruleId()));
         // A different operation is not accidentally included by a common URL prefix.
         assertThat(engine.decide("DELETE", AGREEMENT_URL).action()).isEqualTo(OUT_OF_SCOPE);
         assertThat(engine.decide("GET", AGREEMENT_URL + "/unrelated").action()).isEqualTo(OUT_OF_SCOPE);

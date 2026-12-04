@@ -30,6 +30,28 @@ public class ApiMockTestContextTest {
         }
     }
 
+    public static final class ForbiddenOnlyMock implements ApiMockScenario {
+        @Override public void configure(ApiMockBuilder mock) {
+            ApiOperation delete = () -> new OperationMetadata("deleteItem", "DELETE", "/items/{id}",
+                    List.of(), List.of());
+            mock.baseUrl("${fixture.origin}/api");
+            mock.on(delete).id("no-delete").mustNotBeCalled();
+        }
+    }
+
+    @Test void forbiddenOnlyScenarioUsesNormalRunnerBindingAndBrowserCleanup() {
+        var observed = new AtomicReference<MockConfiguration>();
+        var adapter = mock(IWebPresentationApiAdapter.class);
+        try (var context = ApiMockTestContext.open(ForbiddenOnlyMock.class)) {
+            assertSame(adapter, create("https://test.example.test", observed, adapter));
+            assertTrue(observed.get().mocks().isEmpty());
+            assertEquals("no-delete", observed.get().forbidden().get(0).id());
+            assertEquals("test.example.test", observed.get().interceptionScopes().get(0).origin().host());
+        }
+        verify(adapter).close();
+        assertFalse(ApiMockTestContext.isActive());
+    }
+
     private static IWebPresentationApiAdapter create(String origin, AtomicReference<MockConfiguration> seen,
                                                      IWebPresentationApiAdapter adapter) {
         return ApiMockTestContext.createAdapter(SETTINGS, s -> s.replace("${fixture.origin}", origin), (s, cfg) -> {

@@ -63,7 +63,6 @@ class ApiMockBuilderTest {
         var builder = builder();
         get(builder).id("item").mustBeCalled().respondWith(new Item("before"))
                 .onRefresh(r -> r.respondWith(new Item("after")).delay(Duration.ofMillis(100)));
-        builder.scope(DELETE).pathParam("id", "allowed");
         builder.on(DELETE).pathParam("id", "allowed").passThrough();
         var engine = new MockingEngine(builder.build());
         var before = engine.decide("GET", URL);
@@ -231,21 +230,97 @@ class ApiMockBuilderTest {
         assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/services/other/descriptors/v1").action());
     }
 
-    @Test void explicitScopeCanGuardAnUnmockedOperationWithSelectedIdsAndPassThrough() {
+    @Test void forbidsSelectedIdsAndAllowsDisjointPassThroughWithoutAResponse() {
         var b = builder();
-        b.on(LIST).respondWith(List.of(new Item("one")));
-        b.scope(DELETE).pathParam("id", List.of("a", "b"));
+        b.on(DELETE).id("no-delete").pathParam("id", List.of("a", "b")).mustNotBeCalled();
+        b.on(DELETE).pathParam("id", "real").passThrough();
+        var configuration = b.build();
+        assertTrue(configuration.mocks().isEmpty());
+        assertTrue(configuration.scope().isEmpty());
+        var engine = new MockingEngine(configuration);
+        assertDoesNotThrow(engine::verify);
+        assertEquals(MockingEngine.Action.ALLOW, engine.decide("DELETE", BASE + "/items/real").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/c").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/b").action());
+        assertDoesNotThrow(engine::verify);
+        var forbidden = engine.decide("DELETE", BASE + "/items/b?unexpected=1");
+        assertEquals(MockingEngine.Action.BLOCK, forbidden.action());
+        assertEquals("no-delete", forbidden.ruleId());
+        assertTrue(assertThrows(AssertionError.class, engine::verify).getMessage().contains("FORBIDDEN"));
+    }
+
+    @Test void prohibitionWithoutQueryCoversEvenInvalidOrUnexpectedQueries() {
+        var b = builder();
+        // GET declares a required limit parameter. Omitting it is valid for a prohibition.
+        b.on(GET).mustNotBeCalled();
+        var engine = new MockingEngine(b.build());
+        assertDoesNotThrow(engine::verify);
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/items/a").action());
+        assertEquals(MockingEngine.Action.BLOCK, engine.decide("GET", BASE + "/items/b?limit=2&extra=1").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/a").action());
+        assertThrows(AssertionError.class, engine::verify);
+    }
+
+    @Test void prohibitionWithQueryIsExactAndDoesNotBroadenOtherTraffic() {
+        var b = builder();
+        b.on(GET).pathParam("id", "a b").query("limit", 2).query("repeat", "x", "y").mustNotBeCalled();
+        var engine = new MockingEngine(b.build());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/a%20b?limit=3").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/a%20b?limit=2&repeat=x&repeat=y&extra=1").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/other?limit=2&repeat=x&repeat=y").action());
+        assertDoesNotThrow(engine::verify);
+        assertEquals(MockingEngine.Action.BLOCK,
+                engine.decide("GET", BASE + "/items/a%20b?repeat=y&limit=2&repeat=x").action());
+        assertThrows(AssertionError.class, engine::verify);
+    }
+
+    @Test void passThroughCanStandAloneAndDoesNotGuardUnrelatedRequests() {
+        var b = builder();
         b.on(DELETE).pathParam("id", "a").passThrough();
         var engine = new MockingEngine(b.build());
         assertEquals(MockingEngine.Action.ALLOW, engine.decide("DELETE", BASE + "/items/a").action());
-        assertEquals(MockingEngine.Action.BLOCK, engine.decide("DELETE", BASE + "/items/b").action());
-        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/c").action());
-        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("GET", BASE + "/items/b").action());
-        assertThrows(AssertionError.class, engine::verify);
-        var outside = builder();
-        outside.on(LIST).respondWith(List.of(new Item("one")));
-        outside.on(DELETE).pathParam("id", "a").passThrough();
-        assertThrows(IllegalArgumentException.class, outside::build);
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/b").action());
+        assertEquals(MockingEngine.Action.OUT_OF_SCOPE, engine.decide("DELETE", BASE + "/items/a?extra=1").action());
+        assertDoesNotThrow(engine::verify);
+    }
+
+    @Test void rejectsConflictingProhibitionModesInEitherDeclarationOrder() {
+        List<java.util.function.Consumer<ApiMockBuilder.RuleBuilder>> conflicting = List.of(
+                r -> r.respondWith(new Item("x")), r -> r.mustBeCalled(), r -> r.passThrough(),
+                r -> r.respondWithoutBody(), r -> r.simulateNetworkError(), r -> r.status(204),
+                r -> r.mediaType("application/json"), r -> r.header("X-Test", "x"),
+                r -> r.delay(Duration.ZERO), r -> r.onRefresh(refresh -> refresh.respondWithoutBody()),
+                r -> r.respondWithBytes(new byte[]{1}), r -> r.rawResponse(500, "text/plain", new byte[0]));
+        for (var conflict : conflicting) {
+            var first = builder();
+            conflict.accept(first.on(DELETE).mustNotBeCalled());
+            assertThrows(IllegalArgumentException.class, first::build);
+            var second = builder();
+            var rule = second.on(DELETE);
+            conflict.accept(rule);
+            rule.mustNotBeCalled();
+            assertThrows(IllegalArgumentException.class, second::build);
+        }
+        assertThrows(IllegalArgumentException.class, () -> builder().build());
+    }
+
+    @Test void rejectsProhibitionsOverlappingMocksPassThroughOrOtherProhibitions() {
+        var mock = builder();
+        mock.on(GET).query("limit", 2).rawResponse(200, "application/json", new byte[0]);
+        mock.on(GET).pathParam("id", "a").mustNotBeCalled();
+        assertThrows(IllegalArgumentException.class, mock::build);
+        var pass = builder();
+        pass.on(GET).pathParam("id", "a").query("limit", 2).passThrough();
+        pass.on(GET).pathParam("id", List.of("a", "b")).mustNotBeCalled();
+        assertThrows(IllegalArgumentException.class, pass::build);
+        var duplicate = builder();
+        duplicate.on(GET).mustNotBeCalled();
+        duplicate.on(GET).pathParam("id", "a").query("limit", 2).mustNotBeCalled();
+        assertThrows(IllegalArgumentException.class, duplicate::build);
+        var disjoint = builder();
+        disjoint.on(GET).pathParam("id", "a").query("limit", 1).mustNotBeCalled();
+        disjoint.on(GET).pathParam("id", "a").query("limit", 2).passThrough();
+        assertDoesNotThrow(disjoint::build);
     }
 
     @Test void rejectsWildcardFiniteAndPassThroughOverlapsEvenAcrossOperations() {
@@ -271,15 +346,13 @@ class ApiMockBuilderTest {
         assertEquals(2, disjoint.build().mocks().size());
     }
 
-    @Test void validatesPathSelectionsOnBothScopeAndRule() {
+    @Test void validatesPathSelectionsForEveryRule() {
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("unknown", "x"));
-        assertThrows(IllegalArgumentException.class, () -> builder().scope(GET).pathParam("unknown", "x"));
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", List.of()));
-        assertThrows(IllegalArgumentException.class, () -> builder().scope(GET).pathParam("id", List.of()));
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", (Object) null));
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", ""));
         assertThrows(IllegalArgumentException.class, () -> builder().on(GET).pathParam("id", ".."));
-        assertThrows(IllegalArgumentException.class, () -> builder().scope(GET).pathParam("id", "a").pathParam("id", "b"));
+        assertThrows(IllegalArgumentException.class, () -> builder().on(GET).mustNotBeCalled().pathParam("id", "a").pathParam("id", "b"));
     }
 
     @Test void configurationsSnapshotDtoValuesAndCanReuseSharedGroups() {

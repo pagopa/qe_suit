@@ -18,6 +18,7 @@ public final class MockingEngine {
     private final MockConfiguration configuration;
     private final Map<MockConfiguration.Request, MockConfiguration.Rule> rules = new HashMap<>();
     private final Set<MockConfiguration.Request> allowed;
+    private final List<MockConfiguration.Scope> interceptionScopes;
     private final List<Entry> journal = new ArrayList<>();
     private final Set<String> delivered = new HashSet<>();
     private int violations;
@@ -27,6 +28,7 @@ public final class MockingEngine {
         this.configuration = configuration;
         configuration.mocks().forEach(rule -> rules.put(rule.request(), rule));
         allowed = Set.copyOf(configuration.allow());
+        interceptionScopes = configuration.interceptionScopes();
     }
 
     public synchronized Decision decide(String method, String url) {
@@ -41,13 +43,23 @@ public final class MockingEngine {
             String path = uri.getRawPath();
             if (path == null || path.isEmpty()) path = "/";
             final String requestPath = path;
-            if (configuration.scope().stream().noneMatch(s -> s.contains(method, origin, requestPath))) {
+            if (interceptionScopes.stream().noneMatch(s -> s.contains(method, origin, requestPath))) {
                 return new Decision(Action.OUT_OF_SCOPE, null, null);
             }
             var request = MockConfiguration.Request.from(method, uri);
+            var forbidden = configuration.forbidden().stream().filter(r -> r.matches(request)).findFirst().orElse(null);
+            if (forbidden != null) {
+                violations++;
+                record(new Entry("FORBIDDEN", safeMethod(method), forbidden.id(), "mustNotBeCalled violated"));
+                return new Decision(Action.BLOCK, forbidden.id(), null);
+            }
             var rule = rules.values().stream().filter(r -> r.request().matches(request)).findFirst().orElse(null);
             if (rule != null) return new Decision(Action.MOCK, rule.id(), rule.response());
             if (allowed.stream().anyMatch(r -> r.matches(request))) return new Decision(Action.ALLOW, null, null);
+            // Negative and pass-through rules do not implicitly guard unrelated IDs/queries.
+            if (configuration.scope().stream().noneMatch(s -> s.contains(method, origin, requestPath))) {
+                return new Decision(Action.OUT_OF_SCOPE, null, null);
+            }
             List<String> candidates = rules.values().stream()
                     .filter(r -> r.request().origin().equals(request.origin()) && r.request().pathPattern().matches(request.path()))
                     .map(MockConfiguration.Rule::id).sorted().toList();
@@ -109,7 +121,8 @@ public final class MockingEngine {
         configuration.mocks().stream().filter(MockConfiguration.Rule::required)
                 .filter(r -> !delivered.contains(r.id())).forEach(r -> missing.add(r.id()));
         if (violations > 0 || missing.length() > 0) {
-            var firstViolations = journal.stream().filter(e -> e.outcome().equals("UNEXPECTED") || e.outcome().equals("TRANSPORT_ERROR"))
+            var firstViolations = journal.stream().filter(e -> e.outcome().equals("UNEXPECTED") || e.outcome().equals("FORBIDDEN")
+                            || e.outcome().equals("TRANSPORT_ERROR"))
                     .limit(10).toList();
             throw new AssertionError(report() + "; missing required mocks=[" + missing + "]; first violations=" + firstViolations);
         }

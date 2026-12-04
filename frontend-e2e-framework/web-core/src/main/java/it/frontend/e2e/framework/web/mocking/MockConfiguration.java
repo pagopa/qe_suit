@@ -16,23 +16,42 @@ import java.util.Set;
 
 /** Immutable, validated configuration. A separate engine holds the state of each browser. */
 public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rule> mocks,
-                                Map<String, Response> onRefresh) {
+                                Map<String, Response> onRefresh, List<ForbiddenRule> forbidden) {
+    /** Convenience constructor for low-level configurations that only mock or allow requests. */
+    public MockConfiguration(List<Scope> scope, List<Request> allow, List<Rule> mocks,
+                             Map<String, Response> onRefresh) {
+        this(scope, allow, mocks, onRefresh, List.of());
+    }
+
     public MockConfiguration {
         scope = List.copyOf(scope);
         allow = List.copyOf(allow);
         mocks = List.copyOf(mocks);
         onRefresh = Map.copyOf(onRefresh);
-        if (scope.isEmpty() || mocks.isEmpty()) {
-            throw new IllegalArgumentException("Mock configuration needs a scope and at least one mock");
+        forbidden = List.copyOf(forbidden);
+        if (mocks.isEmpty() && allow.isEmpty() && forbidden.isEmpty()) {
+            throw new IllegalArgumentException("Mock configuration needs at least one mock, forbidden or pass-through rule");
         }
         List<Request> requests = new ArrayList<>();
         Set<String> ids = new HashSet<>();
         for (Rule rule : mocks) {
             if (!ids.add(rule.id())) throw new IllegalArgumentException("Duplicate mock id: " + rule.id());
-            validateRequest(rule.request(), scope, requests);
+            if (scope.stream().noneMatch(s -> s.covers(rule.request()))) {
+                throw new IllegalArgumentException("Mock request lies outside its implicit operation guard");
+            }
+            validateDisjoint(rule.request(), requests);
             validateBody(rule.request(), rule.response());
         }
-        for (Request request : allow) validateRequest(request, scope, requests);
+        for (Request request : allow) validateDisjoint(request, requests);
+        var seenForbidden = new ArrayList<ForbiddenRule>();
+        for (ForbiddenRule rule : forbidden) {
+            if (!ids.add(rule.id())) throw new IllegalArgumentException("Duplicate rule id: " + rule.id());
+            if (requests.stream().anyMatch(rule::overlaps)
+                    || seenForbidden.stream().anyMatch(rule::overlaps)) {
+                throw new IllegalArgumentException("Duplicate or ambiguous forbidden/mock/pass-through request: " + rule.id());
+            }
+            seenForbidden.add(rule);
+        }
         for (var entry : onRefresh.entrySet()) {
             Rule rule = mocks.stream().filter(r -> r.id().equals(entry.getKey())).findFirst()
                     .orElseThrow(() -> new IllegalArgumentException("Unknown onRefresh mock id: " + entry.getKey()));
@@ -46,14 +65,19 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         }
     }
 
-    private static void validateRequest(Request request, List<Scope> scopes, List<Request> requests) {
-        if (scopes.stream().noneMatch(s -> s.covers(request))) {
-            throw new IllegalArgumentException("Mock/pass-through request lies outside the declared scope");
-        }
+    private static void validateDisjoint(Request request, List<Request> requests) {
         if (requests.stream().anyMatch(request::overlaps)) {
             throw new IllegalArgumentException("Duplicate or ambiguous mock/pass-through request");
         }
         requests.add(request);
+    }
+
+    /** Candidate routes for interception, not guards: standalone forbidden/allow rules are selective. */
+    public List<Scope> interceptionScopes() {
+        var routes = new ArrayList<>(scope);
+        for (Request request : allow) routes.add(request.route());
+        for (ForbiddenRule rule : forbidden) routes.add(rule.request().route());
+        return routes.stream().distinct().toList();
     }
 
     /** Exact scheme, host and effective port; no base path, credentials or query. */
@@ -130,14 +154,24 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
 
         public String path() { return pathPattern.template(); }
 
+        Scope route() { return new Scope(origin, method, pathPattern); }
+
         boolean matches(Request actual) {
+            return matchesRoute(actual) && query.equals(actual.query);
+        }
+
+        boolean matchesRoute(Request actual) {
             return method.equals(actual.method) && origin.equals(actual.origin)
-                    && query.equals(actual.query) && pathPattern.matches(actual.path());
+                    && pathPattern.matches(actual.path());
         }
 
         boolean overlaps(Request other) {
+            return overlapsRoute(other) && query.equals(other.query);
+        }
+
+        boolean overlapsRoute(Request other) {
             return method.equals(other.method) && origin.equals(other.origin)
-                    && query.equals(other.query) && pathPattern.overlaps(other.pathPattern);
+                    && pathPattern.overlaps(other.pathPattern);
         }
 
         static Request from(String method, URI uri) {
@@ -174,9 +208,40 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         }
     }
 
+    /** A prohibition matches the selected path and, when declared, the exact query multimap.
+     * An empty query selector deliberately forbids every query on that path. */
+    public record ForbiddenRule(String id, Request request) {
+        public ForbiddenRule {
+            validateRuleId(id);
+            Objects.requireNonNull(request);
+        }
+
+        boolean matches(Request actual) {
+            return request.matchesRoute(actual)
+                    && (request.query().isEmpty() || request.query().equals(actual.query()));
+        }
+
+        boolean overlaps(Request other) {
+            return request.overlapsRoute(other)
+                    && (request.query().isEmpty() || request.query().equals(other.query()));
+        }
+
+        boolean overlaps(ForbiddenRule other) {
+            return request.overlapsRoute(other.request)
+                    && (request.query().isEmpty() || other.request.query().isEmpty()
+                        || request.query().equals(other.request.query()));
+        }
+    }
+
+    private static void validateRuleId(String id) {
+        if (id == null || !id.matches("[A-Za-z0-9_.-]+")) {
+            throw new IllegalArgumentException("Invalid mock id");
+        }
+    }
+
     public record Rule(String id, Request request, Response response, boolean required) {
         public Rule {
-            if (id == null || !id.matches("[A-Za-z0-9_.-]+")) throw new IllegalArgumentException("Invalid mock id");
+            validateRuleId(id);
             Objects.requireNonNull(request);
             Objects.requireNonNull(response);
         }

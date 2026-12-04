@@ -149,7 +149,7 @@ class MockingEngineTest {
         assertThrows(AssertionError.class, engine::verify);
     }
 
-    @Test void rejectsIntersectingMatchersAndPassThroughOutsideItsScope() {
+    @Test void rejectsIntersectingMatchersButAllowsIndependentPassThrough() {
         var all = PathPattern.template("/api/items/{id}", Map.of());
         var left = PathPattern.template(all.template(), Map.of("id", List.of("a", "b")));
         var right = PathPattern.template(all.template(), Map.of("id", List.of("b", "c")));
@@ -162,7 +162,7 @@ class MockingEngineTest {
                 () -> new MockConfiguration(List.of(scope), List.of(), List.of(rule, overlap), Map.of()));
         assertThrows(IllegalArgumentException.class,
                 () -> new MockConfiguration(List.of(scope), List.of(exact), List.of(rule), Map.of()));
-        assertThrows(IllegalArgumentException.class, () -> new MockConfiguration(
+        assertDoesNotThrow(() -> new MockConfiguration(
                 List.of(new Scope(ORIGIN, "GET", left)), List.of(new Request("GET", ORIGIN, disjoint, Map.of())), List.of(rule), Map.of()));
         assertDoesNotThrow(() -> new MockConfiguration(List.of(scope),
                 List.of(new Request("GET", ORIGIN, disjoint, Map.of())), List.of(rule), Map.of()));
@@ -184,6 +184,87 @@ class MockingEngineTest {
         assertFalse(encoded.matches("/api/a/b"));
         assertFalse(encoded.matches("/api/a+b"));
         assertFalse(encoded.matches("/api/"));
+    }
+
+    @Test void forbiddenOnlyConfigurationBlocksAttemptsAndReportsTheRuleWithoutLeakingQuery() {
+        var path = PathPattern.template("/api/items/{id}", Map.of("id", List.of("a", "b")));
+        var forbidden = new ForbiddenRule("no-delete", new Request("DELETE", ORIGIN, path, Map.of()));
+        var cfg = new MockConfiguration(List.of(), List.of(), List.of(), Map.of(), List.of(forbidden));
+        var engine = new MockingEngine(cfg);
+        assertDoesNotThrow(engine::verify);
+        assertEquals(OUT_OF_SCOPE, engine.decide("DELETE", "https://bff.example.test/api/items/c").action());
+        assertEquals(OUT_OF_SCOPE, engine.decide("GET", "https://bff.example.test/api/items/a").action());
+        assertEquals(OUT_OF_SCOPE, engine.decide("DELETE", "https://another.example.test/api/items/a").action());
+        assertDoesNotThrow(engine::verify);
+        var denied = engine.decide("DELETE", "https://bff.example.test/api/items/a?token=secret-value");
+        assertEquals(BLOCK, denied.action());
+        assertEquals("no-delete", denied.ruleId());
+        // The attempt itself is a violation, even before a successful browser abort.
+        var error = assertThrows(AssertionError.class, engine::verify);
+        assertTrue(error.getMessage().contains("FORBIDDEN"));
+        assertTrue(error.getMessage().contains("no-delete"));
+        assertFalse(error.getMessage().contains("secret-value"));
+        assertEquals("FORBIDDEN", engine.journal().get(0).outcome());
+        assertFalse(engine.journal().toString().contains("secret-value"));
+        assertDoesNotThrow(new MockingEngine(cfg)::verify); // independent session
+        engine.onRefresh();
+        assertEquals(BLOCK, engine.decide("DELETE", "https://bff.example.test/api/items/b").action());
+        assertThrows(AssertionError.class, engine::verify);
+    }
+
+    @Test void forbiddenQuerySelectorDoesNotExpandAStandaloneRule() {
+        var forbidden = new ForbiddenRule("no-search", new Request("GET", ORIGIN, "/api/search", Map.of("q", List.of("a b"), "tag", List.of("x", "y"))));
+        var engine = new MockingEngine(new MockConfiguration(List.of(), List.of(), List.of(), Map.of(), List.of(forbidden)));
+        assertEquals(OUT_OF_SCOPE, engine.decide("GET", "https://bff.example.test/api/search?q=a+b").action());
+        assertEquals(OUT_OF_SCOPE, engine.decide("GET", "https://bff.example.test/api/search?q=a+b&tag=x&tag=y&extra=1").action());
+        assertDoesNotThrow(engine::verify);
+        assertEquals(BLOCK, engine.decide("GET", "https://bff.example.test/api/search?tag=y&q=a%20b&tag=x").action());
+        assertThrows(AssertionError.class, engine::verify);
+    }
+
+    @Test void forbiddenRulesCanCoexistWithDisjointMocksAndPassThrough() {
+        var all = PathPattern.template("/api/items/{id}", Map.of());
+        var response = new Rule("mock", new Request("GET", ORIGIN, "/api/items/a", Map.of()), response("mocked"), true);
+        var forbidden = new ForbiddenRule("no-b", new Request("GET", ORIGIN, "/api/items/b", Map.of()));
+        var pass = new Request("GET", ORIGIN, "/api/items/c", Map.of());
+        var engine = new MockingEngine(new MockConfiguration(List.of(new Scope(ORIGIN, "GET", all)),
+                List.of(pass), List.of(response), Map.of(), List.of(forbidden)));
+        var mock = engine.decide("GET", "https://bff.example.test/api/items/a");
+        assertEquals(MOCK, mock.action());
+        engine.completed("GET", mock);
+        assertEquals(ALLOW, engine.decide("GET", "https://bff.example.test/api/items/c").action());
+        assertDoesNotThrow(engine::verify);
+        assertEquals(BLOCK, engine.decide("GET", "https://bff.example.test/api/items/b?extra=1").action());
+        assertEquals(BLOCK, engine.decide("GET", "https://bff.example.test/api/items/unknown").action());
+        assertEquals("FORBIDDEN", engine.journal().get(1).outcome());
+        assertEquals("UNEXPECTED", engine.journal().get(2).outcome());
+        assertThrows(AssertionError.class, engine::verify);
+    }
+
+    @Test void rejectsForbiddenOverlapsAndDuplicateIdsEvenAcrossOperationTemplates() {
+        var path = PathPattern.template("/api/items/{id}", Map.of());
+        var forbidden = new ForbiddenRule("no-item", new Request("GET", ORIGIN, path, Map.of()));
+        var request = new Request("GET", ORIGIN, "/api/items/a", Map.of("limit", List.of("2")));
+        var scope = new Scope(ORIGIN, "GET", path);
+        assertThrows(IllegalArgumentException.class, () -> new MockConfiguration(List.of(scope), List.of(),
+                List.of(new Rule("mock", request, response("x"), false)), Map.of(), List.of(forbidden)));
+        assertThrows(IllegalArgumentException.class, () -> new MockConfiguration(List.of(), List.of(request),
+                List.of(), Map.of(), List.of(forbidden)));
+        assertThrows(IllegalArgumentException.class, () -> new MockConfiguration(List.of(), List.of(),
+                List.of(), Map.of(), List.of(forbidden, new ForbiddenRule("other", request))));
+        var disjoint = new ForbiddenRule("no-item", new Request("DELETE", ORIGIN, path, Map.of()));
+        assertThrows(IllegalArgumentException.class, () -> new MockConfiguration(List.of(), List.of(),
+                List.of(), Map.of(), List.of(forbidden, disjoint)));
+    }
+
+    @Test void passThroughOnlyCanBeObservedWithoutAResponseOrGuard() {
+        var engine = new MockingEngine(new MockConfiguration(List.of(), List.of(ALLOW_REQUEST), List.of(), Map.of()));
+        var allowed = engine.decide("GET", "https://bff.example.test/api/session");
+        assertEquals(ALLOW, allowed.action());
+        engine.completed("GET", allowed);
+        assertEquals("ALLOWED", engine.journal().get(0).outcome());
+        assertEquals(OUT_OF_SCOPE, engine.decide("GET", "https://bff.example.test/api/session?extra=1").action());
+        assertDoesNotThrow(engine::verify);
     }
 
     @Test void responseBodyIsDefensivelyCopied() {

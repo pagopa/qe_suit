@@ -27,7 +27,6 @@ public final class ApiMockBuilder {
     private static final Pattern PATH_PARAM = Pattern.compile("\\{([^{}]+)}");
     private final Function<String, String> propertyResolver;
     private final MockPayloadSerializer serializer = new MockPayloadSerializer();
-    private final List<ScopeBuilder> scopes = new ArrayList<>();
     private final List<RuleBuilder> rules = new ArrayList<>();
     private BaseUrl currentBase;
 
@@ -38,34 +37,6 @@ public final class ApiMockBuilder {
     public ApiMockBuilder baseUrl(String url) {
         currentBase = BaseUrl.parse(propertyResolver.apply(url));
         return this;
-    }
-
-    /** Adds an explicit operation scope. Unspecified path parameters are wildcards. */
-    public ScopeBuilder scope(ApiOperation operation) {
-        var scope = new ScopeBuilder(Objects.requireNonNull(operation).metadata(), base());
-        scopes.add(scope);
-        return scope;
-    }
-
-    public final class ScopeBuilder {
-        private final OperationMetadata operation;
-        private final BaseUrl base;
-        private final Map<String, List<String>> pathParams = new LinkedHashMap<>();
-
-        private ScopeBuilder(OperationMetadata operation, BaseUrl base) {
-            this.operation = operation;
-            this.base = base;
-        }
-
-        /** Restricts this explicit scope to one value or a collection of values. */
-        public ScopeBuilder pathParam(String name, Object value) {
-            putPathParam(operation, pathParams, name, value);
-            return this;
-        }
-
-        private MockConfiguration.Scope build() {
-            return operationScope(operation, base, pathParams);
-        }
     }
 
     /** Reuse a group of mocks explicitly, with a fresh instance supplied by the caller. */
@@ -85,25 +56,29 @@ public final class ApiMockBuilder {
         var allow = new ArrayList<MockConfiguration.Request>();
         var refresh = new LinkedHashMap<String, MockConfiguration.Response>();
         var counts = new LinkedHashMap<String, Integer>();
-        var configuredScopes = new ArrayList<>(scopes.stream().map(ScopeBuilder::build).toList());
+        var guardedOperations = new ArrayList<MockConfiguration.Scope>();
+        var forbidden = new ArrayList<MockConfiguration.ForbiddenRule>();
         for (RuleBuilder rule : rules) {
             String opId = rule.operation.operationId();
             int number = counts.merge(opId, 1, Integer::sum);
             String id = rule.id != null ? rule.id : opId.replaceAll("[^A-Za-z0-9_.-]", "_") + "-" + number;
-            var request = rule.request();
-            if (rule.passThrough) {
-                if (rule.mustBeCalled || rule.refresh != null || rule.response.configured()) {
-                    throw new IllegalArgumentException("Pass-through cannot declare a response, refresh or mustBeCalled: " + opId);
+            if (rule.mustNotBeCalled || rule.passThrough) {
+                if ((rule.mustNotBeCalled && rule.passThrough) || rule.mustBeCalled
+                        || rule.refresh != null || rule.response.configured()) {
+                    throw new IllegalArgumentException("mustNotBeCalled/passThrough cannot be combined with each other, "
+                            + "a response, refresh or mustBeCalled: " + opId);
                 }
-                allow.add(request);
+                var request = rule.request(!rule.mustNotBeCalled);
+                if (rule.mustNotBeCalled) forbidden.add(new MockConfiguration.ForbiddenRule(id, request));
+                else allow.add(request);
             } else {
-                // Guard the entire operation, not just the supplied IDs/query. A mismatch must not leak to the BFF.
-                configuredScopes.add(operationScope(rule.operation, rule.base, Map.of()));
-                mocks.add(new MockConfiguration.Rule(id, request, rule.response.build(rule.operation), rule.mustBeCalled));
+                // A response controls the whole operation; unexpected IDs and queries must not leak to the BFF.
+                guardedOperations.add(operationScope(rule.operation, rule.base, Map.of()));
+                mocks.add(new MockConfiguration.Rule(id, rule.request(true), rule.response.build(rule.operation), rule.mustBeCalled));
                 if (rule.refresh != null) refresh.put(id, rule.refresh.build(rule.operation));
             }
         }
-        return new MockConfiguration(configuredScopes.stream().distinct().toList(), allow, mocks, refresh);
+        return new MockConfiguration(guardedOperations.stream().distinct().toList(), allow, mocks, refresh, forbidden);
     }
 
     public final class RuleBuilder {
@@ -115,6 +90,7 @@ public final class ApiMockBuilder {
         private ResponseBuilder refresh;
         private String id;
         private boolean mustBeCalled;
+        private boolean mustNotBeCalled;
         private boolean passThrough;
 
         private RuleBuilder(OperationMetadata operation, BaseUrl base) {
@@ -125,7 +101,9 @@ public final class ApiMockBuilder {
         public RuleBuilder id(String value) { id = Objects.requireNonNull(value); return this; }
         /** The response must be delivered at least once per browser session. */
         public RuleBuilder mustBeCalled() { mustBeCalled = true; return this; }
-        /** Explicitly allows this matcher to reach the real backend within a configured scope. */
+        /** Forbids matching requests and fails the final quality gate if any is attempted. */
+        public RuleBuilder mustNotBeCalled() { mustNotBeCalled = true; return this; }
+        /** Explicitly allows matching requests to reach the real backend. */
         public RuleBuilder passThrough() { passThrough = true; return this; }
         /** A scalar or a collection of accepted path values; omit a parameter for a wildcard. */
         public RuleBuilder pathParam(String name, Object value) {
@@ -175,8 +153,8 @@ public final class ApiMockBuilder {
             return this;
         }
 
-        private MockConfiguration.Request request() {
-            operation.parameters().stream().filter(p -> p.in().equals("query") && p.required())
+        private MockConfiguration.Request request(boolean validateRequiredQuery) {
+            if (validateRequiredQuery) operation.parameters().stream().filter(p -> p.in().equals("query") && p.required())
                     .filter(p -> !query.containsKey(p.name())).findFirst().ifPresent(p -> {
                         throw error("Missing required query parameter " + p.name());
                     });
@@ -195,6 +173,7 @@ public final class ApiMockBuilder {
         private String mediaType;
         private final Map<String, String> headers = new LinkedHashMap<>();
         private long delayMs;
+        private boolean delayConfigured;
         private Object payload;
         private byte[] bytes;
 
@@ -205,7 +184,7 @@ public final class ApiMockBuilder {
             if (headers.keySet().stream().anyMatch(name::equalsIgnoreCase)) throw new IllegalArgumentException("Duplicate response header");
             headers.put(name, value); return this;
         }
-        public ResponseBuilder delay(Duration value) { delayMs = value.toMillis(); return this; }
+        public ResponseBuilder delay(Duration value) { delayMs = value.toMillis(); delayConfigured = true; return this; }
         public ResponseBuilder respondWith(Object value) { setMode(Mode.JSON); payload = Objects.requireNonNull(value); return this; }
         public ResponseBuilder respondWithFile(Path path) {
             try { return respondWithBytes(Files.readAllBytes(path)); }
@@ -221,7 +200,7 @@ public final class ApiMockBuilder {
         }
 
         private boolean configured() {
-            return mode != Mode.UNSET || status != null || mediaType != null || !headers.isEmpty() || delayMs != 0;
+            return mode != Mode.UNSET || status != null || mediaType != null || !headers.isEmpty() || delayConfigured;
         }
         private void setMode(Mode next) {
             if (mode != Mode.UNSET) throw new IllegalArgumentException("Specify exactly one response body or failure");
