@@ -32,9 +32,10 @@ class EServiceTemplateJourneyTest {
     private final EServiceTemplateVersionUseCase versions = new EServiceTemplateVersionUseCase(
             gateway, factory, templates, riskAnalysisUseCase, currentUserSession);
     private final InMemoryEntityStore store = new InMemoryEntityStore();
+    private final AuthSession authSession = mock(AuthSession.class);
     private final EServiceTemplateJourneyImpl journey = new EServiceTemplateJourneyImpl(
             templates, versions, mock(EServiceTemplateInstanceUseCase.class),
-            mock(EServiceDescriptorUseCase.class), factory, mock(EServiceRequestFactory.class), store);
+            mock(EServiceDescriptorUseCase.class), factory, mock(EServiceRequestFactory.class), store, authSession);
     private final EServiceTemplateVersion draft = EServiceTemplateVersion.builder()
             .id(UUID.randomUUID()).version("1").state(DRAFT).build();
     private final EServiceTemplate template = EServiceTemplate.builder().id(UUID.randomUUID())
