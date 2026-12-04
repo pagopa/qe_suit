@@ -19,38 +19,27 @@ import it.pagopa.utils.async.PollingUtils;
 
 import java.util.List;
 
-/** D11: consumer purposes and consumption for a selected version. */
-@Url("${interop.web.base-url}/erogazione/e-service/${eserviceId}/${descriptorId}/monitoraggio/fruitori/${consumerId}")
+/** D11: consumer purposes and consumption reached from Panoramica. */
+@Url("${interop.web.base-url}/erogazione/panoramica/fruitori/${consumerId}/e-service/${eserviceId}/${descriptorId}")
 public interface ProducerDashboardConsumerEServiceDetailPage extends Page {
 
     @XPath(".//h1")
-    Label pageTitle();
+    Label eserviceTitle();
 
     Breadcrumbs breadcrumbs();
 
     @XPath(".//*[normalize-space(text())='Vedi i consumi previsti e le finalità create dal fruitore per questo e-service.']")
     Label description();
 
-    @XPath(".//dt[normalize-space(.)='E-service']")
-    Label eserviceLabel();
-
-    
-    @XPath(".//dt[normalize-space(.)='E-service']/following-sibling::dd[1]/span[1]")
-    Label eserviceValue();
-
     @XPath(".//dt[normalize-space(.)='Fruitore']")
     Label consumerLabel();
 
-    
     @XPath(".//dt[normalize-space(.)='Fruitore']/following-sibling::dd[1]")
-    Label consumerValue();
-
-    @XPath(".//a[starts-with(@aria-label, 'Vedi la versione ')]")
-    List<Link> otherVersionLinks();
+    Label consumerName();
 
     @XPath(".//dt[normalize-space(.)='Soglia per fruitore']")
     Label perConsumerThresholdLabel();
-    
+
     @XPath(".//dt[normalize-space(.)='Soglia per fruitore']/following-sibling::dd[1]/span[1]")
     Label perConsumerThresholdValue();
 
@@ -88,7 +77,7 @@ public interface ProducerDashboardConsumerEServiceDetailPage extends Page {
     Button resetFiltersButton();
 
     @XPath(".//button[starts-with(normalize-space(.), 'Dal più recente') or starts-with(normalize-space(.),"
-            + " 'Dal meno recente') or starts-with(normalize-space(.), 'Nome finalità (')]")
+            + " 'Dal meno recente') or starts-with(normalize-space(.), 'Nome finalità ')]")
     DashboardSortingMenu sortingMenu();
 
     @XPath(".//*[contains(normalize-space(.), ' risultati') and not(.//*[contains(normalize-space(.), ' risultati')])]")
@@ -126,14 +115,9 @@ public interface ProducerDashboardConsumerEServiceDetailPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
+                () -> eserviceTitle().read(),
                 title -> !title.isBlank() && description().exists(),
                 "ProducerDashboardConsumerEServiceDetailPage not loaded"
         );
-    }
-
-
-    @Url("${interop.web.base-url}/erogazione/panoramica/fruitori/${consumerId}/e-service/${eserviceId}/${descriptorId}")
-    interface DashboardOrigin extends ProducerDashboardConsumerEServiceDetailPage {
     }
 }

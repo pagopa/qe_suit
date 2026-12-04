@@ -11,11 +11,9 @@ public interface PendingQuotaChangesCard extends Card {
     @XPath(".//*[normalize-space(text())='Richieste di cambio stima in attesa di approvazione']")
     Label heading();
 
-    
     @XPath(".//*[normalize-space(text())='richieste']/preceding-sibling::*[1]")
     Label pendingQuotaChanges();
 
-    // Identify the action by visible functional wording.
     @XPath(".//button[normalize-space(.)='Vai alle richieste da approvare' or normalize-space(.)='Vedi richieste']")
     Button viewPendingQuotaChangesButton();
 

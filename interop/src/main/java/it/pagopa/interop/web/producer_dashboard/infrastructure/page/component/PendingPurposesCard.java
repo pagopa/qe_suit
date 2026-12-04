@@ -12,11 +12,9 @@ public interface PendingPurposesCard extends Card {
             + " attesa di approvazione')]")
     Label heading();
 
-    
     @XPath(".//*[normalize-space(text())='finalità']/preceding-sibling::*[1]")
     Label pendingPurposes();
 
-    // Identify the action by visible functional wording.
     @XPath(".//button[normalize-space(.)='Vai alle finalità da approvare']")
     Button viewPendingPurposesButton();
 

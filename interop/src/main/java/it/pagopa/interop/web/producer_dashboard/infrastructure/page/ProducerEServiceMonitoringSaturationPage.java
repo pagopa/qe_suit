@@ -79,7 +79,7 @@ public interface ProducerEServiceMonitoringSaturationPage extends Page {
     @XPath(".//button[normalize-space(.)='Cancella tutto']")
     Button resetFiltersButton();
 
-    @XPath(".//button[starts-with(normalize-space(.), 'Percentuale (') or starts-with(normalize-space(.),"
+    @XPath(".//button[starts-with(normalize-space(.), 'Percentuale ') or starts-with(normalize-space(.),"
             + " 'Nome e-service ') or starts-with(normalize-space(.), 'Nome fruitore ')]")
     DashboardSortingMenu sortingMenu();
 

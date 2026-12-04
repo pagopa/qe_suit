@@ -46,8 +46,8 @@ public interface ProducerDashboardConsumerDetailPage extends Page {
     @XPath(".//button[normalize-space(.)='Cancella tutto']")
     Button resetFiltersButton();
 
-    @XPath(".//button[starts-with(normalize-space(.), 'Nome e-service (') or"
-            + " starts-with(normalize-space(.), 'Chiamate giornaliere approvate (')]")
+    @XPath(".//button[starts-with(normalize-space(.), 'Nome e-service ') or"
+            + " starts-with(normalize-space(.), 'Chiamate giornaliere approvate ')]")
     DashboardSortingMenu sortingMenu();
 
     @XPath(".//*[contains(normalize-space(.), ' risultati') and not(.//*[contains(normalize-space(.), ' risultati')])]")
