@@ -5,14 +5,17 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Card;
 import it.pagopa.infrastructure.suit.component.Label;
 
-/** P4: consumer/active-agreement total; PA-1 open. */
+/** P4: consumers of the producer e-services. */
 public interface ConsumersCard extends Card {
 
     @XPath(".//*[normalize-space(text())='Fruitori dei tuoi e-service']")
     Label heading();
 
-    @XPath(".//*[normalize-space(text())='richieste attive']/preceding-sibling::*[1]")
+    @XPath(".//*[normalize-space(text())='fruitori']/preceding-sibling::*[1]")
     Label totalConsumers();
+
+    @XPath(".//*[normalize-space(text())='fruitori']")
+    Label consumersUnit();
 
     @XPath(".//button[normalize-space(.)='Vai alla lista fruitori']")
     Button viewConsumersButton();

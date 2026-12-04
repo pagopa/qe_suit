@@ -9,19 +9,18 @@ import it.pagopa.infrastructure.suit.component.Label;
  */
 public interface AgreementPurposeAlignmentCard extends Card {
 
-    @XPath(".//*[contains(normalize-space(text()), 'fruitori') and contains(normalize-space(text()),"
-            + " 'fruizione') and contains(normalize-space(text()), 'finalità')]")
+    @XPath(".//*[normalize-space(.)='Dettaglio fruitori per stato fruizione e finalità']")
     Label heading();
 
-    @XPath(".//*[contains(normalize-space(text()), 'fruizione attiva') and"
-            + " contains(normalize-space(text()), 'almeno una finalità attiva')]/preceding-sibling::*[1]")
+    @XPath(".//*[normalize-space(.)='enti con richiesta di fruizione attiva e almeno una finalità attiva']"
+            + "/preceding-sibling::*[1]")
     Label activeAgreementWithActivePurpose();
 
-    @XPath(".//*[contains(normalize-space(text()), 'fruizione attiva') and"
-            + " contains(normalize-space(text()), 'nessuna finalità')]/preceding-sibling::*[1]")
+    @XPath(".//*[normalize-space(.)='enti con richiesta di fruizione attiva ma nessuna finalità o finalità sospesa']"
+            + "/preceding-sibling::*[1]")
     Label activeAgreementWithoutActivePurpose();
 
-    @XPath(".//*[contains(normalize-space(text()), 'fruizione sospesa') and"
-            + " contains(normalize-space(text()), 'finalità attiva')]/preceding-sibling::*[1]")
+    @XPath(".//*[normalize-space(.)='enti con almeno una finalità attiva ma richiesta di fruizione sospesa']"
+            + "/preceding-sibling::*[1]")
     Label suspendedAgreementWithActivePurpose();
 }

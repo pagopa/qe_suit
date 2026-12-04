@@ -55,7 +55,10 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//*[normalize-space(text())='Consumi previsti della soglia totale per e-service']")
     Label saturationHeading();
 
-    @XPath(".//table[.//*[normalize-space(.)='Consumo previsto' or normalize-space(.)='Percentuale soglia totale']]")
+    @XPath(".//*[normalize-space(text())='Vedi le versioni dei tuoi e-service ordinate per i consumi previsti della soglia totale di chiamate API.']")
+    Label saturationDescription();
+
+    @XPath(".//table[@aria-label='E-service']")
     Table saturationTable();
 
     PageSize saturationPreviewSize();
@@ -63,13 +66,13 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//button[normalize-space(.)='Vai a tutti i consumi previsti']")
     Button viewAllEServicesButton();
 
-    @XPath(".//table[.//*[normalize-space(.)='Consumo previsto' or normalize-space(.)='Percentuale soglia totale']]//button[starts-with(@aria-label, 'Vedi la versione ')]")
+    @XPath(".//table[@aria-label='E-service']//button[starts-with(@aria-label, 'Vedi la versione ')]")
     List<Button> eserviceDetailButtons();
 
-    @XPath(".//table[.//*[normalize-space(.)='Consumo previsto' or normalize-space(.)='Percentuale soglia totale']]//td[contains(normalize-space(.), '%')]")
+    @XPath(".//table[@aria-label='E-service']//td[contains(normalize-space(.), '%')]")
     List<Label> saturationPercentages();
 
-    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia totale' or normalize-space(.)='Consumo previsto']]//td[.//*[contains(normalize-space(text()), '%')]]")
+    @XPath(".//table[@aria-label='E-service']//td[.//*[contains(normalize-space(text()), '%')]]")
     List<SaturationIndicator> saturationIndicators();
 
     @XPath(".//*[normalize-space(text())='Non ci sono dati disponibili per il tuo ente']")
@@ -78,10 +81,13 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//*[normalize-space(text())='In fase di archiviazione']")
     Label archivingHeading();
 
-    @XPath(".//table[.//*[normalize-space(.)='Data di archiviazione']]")
+    @XPath(".//*[normalize-space(text())='Vedi le versioni o gli e-service che stanno per essere archiviati e quanti fruitori ci sono.']")
+    Label archivingDescription();
+
+    @XPath(".//table[@aria-label='Nome e-service']")
     Table archivingTable();
 
-    @XPath(".//table[.//*[normalize-space(.)='Data di archiviazione']]//button[starts-with(@aria-label, 'Vedi la versione ') or starts-with(@aria-label, 'Vai alla lista e-service')]")
+    @XPath(".//table[@aria-label='Nome e-service']//button[starts-with(@aria-label, 'Vedi la versione ') or starts-with(@aria-label, 'Vai alla lista e-service')]")
     List<Button> archivingDetailButtons();
 
     @XPath(".//*[normalize-space(text())='Non ci sono e-service o versioni in fase di archiviazione']")
