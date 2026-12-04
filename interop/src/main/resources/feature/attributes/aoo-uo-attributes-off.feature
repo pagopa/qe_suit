@@ -27,8 +27,8 @@ Feature: Non ereditarietà attributi IPA per AOO-UO
 
   @work-item:QA-19843
   Scenario Outline: [NON_INHERITED_IPA_ATTRIBUTE_2] L'ente principale riceve un attributo certificato IPA e la AOO e la sua UO non lo ereditano
-  L'ente principale riceve un attributo certificato IPA, una sotto unità AOO e la sua sotto unità UO lo ereditano
-  e possono richiedere la fruizione di un e-service con quell'attributo certificato.
+  L'ente principale riceve un attributo certificato IPA, una sotto unità AOO e la sua sotto unità UO non lo ereditano
+  e non possono richiedere la fruizione di un e-service con quell'attributo certificato.
 
     Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "IPA-2"
     When <AOO> tenta di creare una richiesta di fruizione verso l'e-service
