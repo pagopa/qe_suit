@@ -1,5 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -20,12 +25,14 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.DelayUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -46,15 +53,31 @@ public class WebEServiceContractTest {
     @TestFactory
     Stream<DynamicTest> shouldLoadProducerEServiceList() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
-
+        List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "I miei e-service");
         return Stream.of(UserRole.API, UserRole.ADMIN)
                 .flatMap(role -> webContractValidator
                         .as(User.getTenantUser(tenant, role), tenant)
                         .on(ProducerEServiceListPage.class)
                         .tests(Stream.of(new WebScenario<>(
                                 "e-service erogati accessibili all'utente " + role.name() + " del Comune di Milano",
-                                page -> DelayUtils.waitForSeconds(10),
-                                ProducerEServiceListPage::assertLoaded
+                                page -> {
+
+                                },
+                                page -> {
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                                    Assertions.assertThat(page.description().read())
+                                            .as("Page description")
+                                            .isEqualTo("Crea e gestisci i tuoi e-service.");
+                                    //--End assertions for QA-18872 - QA-19844
+
+
+                                }
+
+
                         ))));
     }
 
@@ -76,6 +99,7 @@ public class WebEServiceContractTest {
     @TestFactory
     Stream<DynamicTest> shouldShowEServiceDetailToProducer() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
+        List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "I miei e-service", "Gestisci e-service");
         EService eService = interopJourney
                 .withProducer(tenant, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
@@ -93,8 +117,16 @@ public class WebEServiceContractTest {
                                 "nome dell'e-service creato visibile all'utente " + role.name() + " del Comune di Milano",
                                 page -> DelayUtils.waitForSeconds(10),
                                 page -> {
+
                                     page.assertLoaded();
                                     page.pageTitle().readAndAssert(eService.getName());
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                                    backButtonAbsenceCheck();
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         ))));
     }
@@ -162,7 +194,7 @@ public class WebEServiceContractTest {
                 .withProducer(tenant, UserRole.ADMIN)
                 .createEService(cmd -> cmd.technology(EServiceTechnology.REST))
                 .updateDescriptor(cmd -> cmd.apiInterface(ApiInterface.builder()
-                        .name("interface").path("assets/origin-interface.yaml").build()),
+                                .name("interface").path("assets/origin-interface.yaml").build()),
                         EServiceDescriptorState.DRAFT)
                 .get(EService.class);
 
@@ -199,5 +231,12 @@ public class WebEServiceContractTest {
                         page -> page.importButton().click(),
                         page -> page.importFormatsHint().readAndAssert("Puoi caricare solo file con estensione .zip")
                 )));
+    }
+
+    private static void backButtonAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle richieste']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to requests link should not be present").isFalse();
     }
 }

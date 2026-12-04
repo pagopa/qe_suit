@@ -1,5 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -26,6 +31,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -38,6 +44,7 @@ public class WebProducerPurposeContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute", "Gestisci finalità");
 
     @TestFactory
     Stream<DynamicTest> shouldShowReceivedPurposeListToProducer() {
@@ -85,7 +92,21 @@ public class WebProducerPurposeContractTest {
                                 page -> {
                                     page.assertLoaded();
                                     page.pageTitle().readAndAssert(purpose.getTitle());
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                                    backButtonAbsenceCheck();
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         ))));
+    }
+
+    private static void backButtonAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle richieste']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to requests link should not be present").isFalse();
     }
 }
