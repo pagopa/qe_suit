@@ -1,7 +1,11 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.TestBootApp;
@@ -54,14 +58,13 @@ public class WebProducerKeychainUserDetailsPageContractTest {
 
     private static final Tenant TENANT = Tenant.COMUNE_DI_MILANO;
 
-    private static final String BACK_TO_MEMBERS_LABEL = "Torna alla lista membri";
     private static final String PROVIDE_HREF = "/ui/it/erogazione";
     private static final String PROVIDE_KEYCHAINS_HREF = "/ui/it/erogazione/portachiavi";
     private static final List<String> EXPECTED_BREADCRUMBS = List.of(
             "Erogazione",
             "Portachiavi erogatore",
             "Gestisci portachiavi",
-            "Gestisci utente"           //--Start assertions for QA-18872 - QA-19844
+            "Gestisci utente"
     );
 
     private static final String REMOVE_FROM_KEYCHAIN_LABEL = "Rimuovi dal portachiavi";
@@ -166,23 +169,10 @@ public class WebProducerKeychainUserDetailsPageContractTest {
             ProducerKeychainUserDetailsPage page,
             String keychainId
     ) {
-        softly.assertThat(page.backToMembersLink().exists(FindPolicy.VISIBLE))
-                .as("HDR-01: Back to members link should be visible")
-                .isTrue();
-        boolean backLinkEnabled = page.backToMembersLink().get(FindPolicy.PRESENT)
-                .map(el -> !el.getClasses().contains("Mui-disabled")
-                        && !el.getAttributes().containsKey("disabled"))
-                .orElse(false);
-        softly.assertThat(backLinkEnabled)
-                .as("HDR-01: Back to members link should be enabled")
-                .isTrue();
-        softly.assertThat(page.backToMembersLink().read())
-                .as("HDR-01: Back to members link label")
-                .isEqualTo(BACK_TO_MEMBERS_LABEL);
-        softly.assertThat(page.backToMembersLink().getHref())
-                .as("HDR-01: Back to members link href")
-                .endsWith("/erogazione/portachiavi/" + keychainId + "?tab=members");
-
+        //--Start assertions for QA-18872 - QA-19844
+        backButtonAbsenceCheck(softly);
+        page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+        //--End assertions for QA-18872 - QA-19844
         softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
                 .as("HDR-02: Breadcrumbs should be visible")
                 .isTrue();
@@ -192,15 +182,11 @@ public class WebProducerKeychainUserDetailsPageContractTest {
         softly.assertThat(breadcrumbItems)
                 .as("HDR-02: Breadcrumbs items order")
                 .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
-
         List<Link> breadcrumbLinks = page.breadcrumbs().links();
         softly.assertThat(breadcrumbLinks)
                 .as("HDR-06: Breadcrumbs links count")
                 .hasSize(3);
         if (breadcrumbLinks.size() >= 3) {
-            softly.assertThat(breadcrumbLinks.get(0).getHref())
-                    .as("HDR-03: Breadcrumb 1 href")
-                    .endsWith(PROVIDE_HREF);
             softly.assertThat(breadcrumbLinks.get(1).getHref())
                     .as("HDR-04: Breadcrumb 2 href")
                     .endsWith(PROVIDE_KEYCHAINS_HREF);
@@ -373,6 +359,13 @@ public class WebProducerKeychainUserDetailsPageContractTest {
                     "Delete operator dialog did not close after clicking Annulla"
             );
         }
+    }
+
+    private static void backButtonAbsenceCheck(SoftAssertions softly) {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        softly.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alla lista membri']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to requests link should not be present").isFalse();
     }
 }
 
