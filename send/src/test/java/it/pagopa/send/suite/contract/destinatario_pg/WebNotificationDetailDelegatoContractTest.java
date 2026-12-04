@@ -59,18 +59,18 @@ public class WebNotificationDetailDelegatoContractTest {
     private static final String SUBJECT = "Notifica di test per il dettaglio PG da delega";
     private static final String LEGAL_VALUE = "Notifica a valore legale";
     // "Notifica depositata il giorno " seguito dalla data
-    private static final String DEPOSIT_DATE_PATTERN = "Notifica depositata il giorno \\d{2}/\\d{2}/\\d{4}";
+    private static final String DEPOSIT_DATE_PATTERN = "Notifica SEND depositata il giorno \\d{2}/\\d{2}/\\d{4}";
     private static final String IUN_LABEL = "Codice IUN";
     // abstract di default delle notifiche di test (notifications/templates/default.yaml)
     private static final String ABSTRACT = "Abstract della notifica";
-    private static final String LEGAL_DISCLAIMER = "Notifica inviata tramite SEND, la piattaforma disciplinata dall’art. 26 del D.L. 76/2020";
+    private static final String LEGAL_DISCLAIMER = "Notifica a valore legale inviata tramite SEND, la piattaforma disciplinata dall’art. 26 del D.L. 76/2020";
     private static final String DOCUMENTS_TITLE = "Documenti allegati";
-    private static final String DOCUMENTS_AVAILABILITY = "I documenti saranno disponibili online fino a 120 giorni dalla data in cui la notifica SEND ha assunto valore di legge. Salvali sul tuo dispositivo!";
+    private static final String DOCUMENTS_AVAILABILITY = "I documenti saranno disponibili online per 120 giorni dalla data in cui la notifica SEND ha assunto valore di legge. Salvali sul tuo dispositivo!";
     // l'allegato non ha titolo: il portale mostra il nome del file caricato
     private static final String DOCUMENT_NAME_PATTERN = "PN_NOTIFICATION_ATTACHMENTS-\\w+\\.pdf";
-    private static final String STATUS_TITLE = "Stato della notifica";
+    private static final String STATUS_TITLE = "Stato della notifica SEND";
     private static final String TIMELINE_DETAILS = "Vai al dettaglio";
-    private static final String NOTIFICATION_DETAILS_TITLE = "Dettaglio della notifica";
+    private static final String AAR = "Avviso di avvenuta ricezione";
     private static final String RECIPIENT_TITLE = "Persona destinataria";
 
     private final WebBrowserContractValidator webContractValidator;
@@ -87,13 +87,12 @@ public class WebNotificationDetailDelegatoContractTest {
      *     depositata il giorno gg/mm/aaaa", "Codice IUN" con lo IUN della notifica inviata, l'abstract e l'informativa
      *     su SEND;</li>
      *     <li>sezioni: "Documenti allegati" con la disponibilità per 120 giorni e il PDF allegato, "Stato della notifica" con lo stato corrente non vuoto
-     *     e "Vai al dettaglio" abilitato, "Dettaglio della notifica";</li>
+     *     e "Vai al dettaglio" abilitato, "Avviso di avvenuta ricezione" (presente dall'avvio dell'invio);</li>
      *     <li>"Vai al dettaglio" apre la pagina "Stato della notifica";</li>
-     *     <li>"Persona destinataria" con denominazione e codice fiscale del delegante.</li>
+     *     <li>"Persona destinataria" nel riepilogo con denominazione e codice fiscale del delegante.</li>
      * </ul>
-     * Non vengono verificati i testi che dipendono dall'avanzamento della notifica mentre la pagina è aperta:
-     * l'"Avviso di avvenuta ricezione", che SEND genera circa 30 secondi dopo l'accettazione, e la descrizione dello stato
-     * corrente (es. "Il delegato ... ha letto la notifica."), che cambia quando SEND registra la lettura dell'impresa.
+     * Non viene verificata la descrizione dello stato corrente (es. "Il delegato ... ha letto la notifica."), che cambia
+     * quando SEND registra la lettura dell'impresa.
      */
     @TestFactory
     Stream<DynamicTest> shouldShowDelegatedNotificationDetailTexts() {
@@ -135,7 +134,7 @@ public class WebNotificationDetailDelegatoContractTest {
                         ),
 
                         new WebScenario<>(
-                                "sezioni documenti con il pdf allegato, stato della notifica con stato corrente e vai al dettaglio, dettaglio della notifica",
+                                "sezioni documenti con il pdf allegato, stato della notifica con stato corrente e vai al dettaglio, avviso di avvenuta ricezione",
                                 detail -> {},
                                 detail -> {
                                     detail.documentsTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(DOCUMENTS_TITLE));
@@ -146,7 +145,7 @@ public class WebNotificationDetailDelegatoContractTest {
                                     detail.timelineDetailsButton().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TIMELINE_DETAILS));
                                     // stato iniziale: "Vai al dettaglio" è abilitato
                                     Assertions.assertThat(detail.timelineDetailsButton().isDisabled()).isFalse();
-                                    detail.notificationDetailsTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NOTIFICATION_DETAILS_TITLE));
+                                    detail.aarLabel().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(AAR));
                                 }
                         ),
 
@@ -189,6 +188,8 @@ public class WebNotificationDetailDelegatoContractTest {
                         .feePolicy(FeePolicy.FLAT_RATE)
                         .recipient(recipient))
                 .sendNotification(sender, NotificationStatus.ACCEPTED)
+                // l'avviso di avvenuta ricezione compare dall'avvio dell'invio
+                .waitForNotificationStatus(NotificationStatus.DELIVERING)
                 .get(LegalNotificationDomain.class);
     }
 }

@@ -55,6 +55,7 @@ public class WebNotificationDetailPaContractTest {
     private static final String CANCEL_NOTIFICATION = "Annulla notifica";
     private static final String NOTIFICATION_STATUS = "Stato della notifica";
     private static final String NOTIFICATION_DETAIL = "Dettaglio della notifica";
+    private static final String AAR = "Avviso di avvenuta ricezione";
     // "Gruppi" compare solo se la notifica ha un gruppo: non è verificato
     private static final String[] DRAWER_LABELS = {"Codice IUN", "Numero protocollo", "Oggetto della notifica", "Mittente", "Persona destinataria", "Testo della notifica"};
 
@@ -66,9 +67,9 @@ public class WebNotificationDetailPaContractTest {
     private final UserProvider userProvider;
 
     /**
-     * Dettaglio di una notifica a valore legale senza pagamenti, inviata dal test e appena accettata: breadcrumb,
-     * riepilogo con etichette e valori, pulsanti "Vai al dettaglio" e "Annulla notifica" abilitati, titoli delle
-     * sezioni e pannello "Dettaglio della notifica" aperto da "Vai al dettaglio".
+     * Dettaglio di una notifica a valore legale senza pagamenti, inviata dal test e in invio: breadcrumb, riepilogo
+     * con etichette e valori, pulsanti "Vai al dettaglio" e "Annulla notifica" abilitati, titoli delle sezioni,
+     * avviso di avvenuta ricezione e pannello "Dettaglio della notifica" aperto da "Vai al dettaglio".
      */
     @TestFactory
     Stream<DynamicTest> shouldShowNotificationDetail() {
@@ -91,6 +92,8 @@ public class WebNotificationDetailPaContractTest {
                         .feePolicy(FeePolicy.FLAT_RATE)
                         .recipient(recipient))
                 .sendNotification(sender, NotificationStatus.ACCEPTED)
+                // l'avviso di avvenuta ricezione compare dall'avvio dell'invio
+                .waitForNotificationStatus(NotificationStatus.DELIVERING)
                 .get(LegalNotificationDomain.class);
         String iun = notification.getIun();
 
@@ -143,13 +146,14 @@ public class WebNotificationDetailPaContractTest {
                         ),
 
                         new WebScenario<>(
-                                "titoli delle sezioni documenti, stato e dettaglio della notifica",
+                                "titoli delle sezioni documenti e stato, avviso di avvenuta ricezione",
                                 page -> {},
                                 page -> {
                                     page.attachmentSection().header().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(DOCUMENTS));
                                     page.notificationStatusSection().header().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NOTIFICATION_STATUS));
                                     page.notificationStatusSection().detailsButton().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(GO_TO_DETAIL));
-                                    page.notificationDetailSectionTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NOTIFICATION_DETAIL));
+                                    Assertions.assertThat(page.aarLabels()).hasSize(1);
+                                    page.aarLabels().get(0).readAndAssert(h -> Assertions.assertThat(h).isEqualTo(AAR));
                                 }
                         ),
 
