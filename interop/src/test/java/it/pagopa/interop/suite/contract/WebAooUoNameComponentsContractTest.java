@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -8,7 +9,6 @@ import it.pagopa.interop.common.delegation.application.command.ProducerDelegatio
 import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
-import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.journey.application.InteropJourney;
@@ -18,6 +18,7 @@ import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
+import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementsListPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.EServiceViewPage;
@@ -193,6 +194,31 @@ public class WebAooUoNameComponentsContractTest {
                                             page.archivingConfirmationDialog().messageContent().read()
                                     ).as("Messaggio della conferma di richiesta di archiviazione")
                                             .contains(subunitName);
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica badge attributo esteso IPA per AOO e UO")
+    Stream<DynamicTest> extendedAttributeBadgeForAooUoContractTests() {
+        Tenant tenant = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        String ipaAttributeName = "IPA-1"; // TODO Data preparation scoprire quale sarà il nome esatto
+        return webContractValidator
+                .as(User.getTenantAdmin(tenant), tenant)
+                .on(TenantDataAndAttributesPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica badge attributo esteso IPA per AOO e UO",
+                                page -> {
+                                },
+                                page -> {
+                                    var attribute = page.certifiedAttributeItems().stream()
+                                            .filter(item -> ipaAttributeName.equals(item.name().read()))
+                                            .findFirst()
+                                            .orElseThrow(() -> new AssertionError("Attributo certificato " + ipaAttributeName + " non trovato"));
+                                    Assertions.assertThat(attribute.extendedAttributeBadge().exists(FindPolicy.PRESENT))
+                                            .as("Badge Attributo esteso per " + ipaAttributeName)
+                                            .isTrue();
                                 }
                         )
                 ));
