@@ -78,11 +78,4 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
                         )
                 ));
     }
-
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
 }
