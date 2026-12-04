@@ -128,6 +128,8 @@ public interface DashboardPage extends NotificationSearchPage {
      */
     @Override
     default void searchNotification(Map<String, String> searchParams) {
+        // dopo il login SelfCare il banner può comparire tardi e coprire il pulsante "Filtra"
+        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         searchParams.forEach(this::applySearchParam);
         filterButton().click();
     }

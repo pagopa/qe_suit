@@ -5,10 +5,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class NationalRegistriesRestApiClientConfig {
+public class NationalregistriesRestApiClientConfig {
 
     @Bean("nationalRegistriesApiClient")
-    public ApiClient nationalRegistriesApiClient(NationalRegistriesRequestSpecFactory requestSpecFactory) {
+    public ApiClient nationalRegistriesApiClient(NationalregistriesRequestSpecFactory requestSpecFactory) {
         return ApiClient.api(ApiClient.Config.apiConfig().reqSpecSupplier(requestSpecFactory::create));
     }
 }

@@ -30,10 +30,10 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * Contract test della pagina "Stato della notifica" del cittadino ({@code {baseUrl}/notifiche/<IUN>/dettaglio/timeline}).
+ * Contract test della pagina "Stato della notifica SEND" del cittadino ({@code {baseUrl}/notifiche/<IUN>/dettaglio/timeline}).
  * <p>
  * Prima degli scenari il mittente {@code COMUNE_1} invia via BFF una notifica a valore legale alla persona fisica
- * {@code USER_1}; gli scenari ne aprono la pagina "Stato della notifica" direttamente dall'URL, con il suo IUN, e dal
+ * {@code USER_1}; gli scenari ne aprono la pagina "Stato della notifica SEND" direttamente dall'URL, con il suo IUN, e dal
  * dettaglio della notifica con "Vai al dettaglio".
  * Si verifica quello che c'è in ogni notifica: titolo, breadcrumb, presenza degli eventi con il loro stato e
  * l'accettazione della notifica. Gli eventi successivi, le loro descrizioni e date dipendono dall'avanzamento della
@@ -51,15 +51,15 @@ public class WebNotificationTimelinePFContractTest {
     // testi attesi
 
     private static final String SUBJECT = "Notifica di test per lo stato della notifica PF";
-    private static final String TITLE = "Stato della notifica";
+    private static final String TITLE = "Stato della notifica SEND";
     private static final String NOTIFICATIONS_BREADCRUMB = "In arrivo";
     // evento dell'accettazione della notifica: nel portale del cittadino ha testi diversi dal "Depositata" delle imprese
-    private static final String ACCEPTED_STATUS = "Notifica pronta per l’invio";
-    private static final String ACCEPTED_DESCRIPTION = "La notifica digitale ha superato le verifiche di conformità. Puoi effettuare il download dell’";
+    private static final String ACCEPTED_STATUS = "Notifica SEND pronta per l’invio";
+    private static final String ACCEPTED_DESCRIPTION = "La notifica a valore legale ha superato le verifiche di conformità ed è stata depositata sulla piattaforma. Puoi effettuare il";
     // data dell'evento, es. "22 OTT, 14:16"
     private static final String EVENT_DATE_PATTERN = "(?i)\\d{1,2} [a-z]{3}, \\d{2}:\\d{2}";
     // link dell'attestazione, dentro la descrizione
-    private static final String ACCEPTED_LEGAL_FACT = "attestazione";
+    private static final String ACCEPTED_LEGAL_FACT = "download dell’attestazione";
 
     private final WebBrowserContractValidator webContractValidator;
     private final SendJourney sendJourney;
@@ -67,15 +67,15 @@ public class WebNotificationTimelinePFContractTest {
     private final UserProvider userProvider;
 
     /**
-     * Testi della pagina "Stato della notifica" della notifica inviata al cittadino:
+     * Testi della pagina "Stato della notifica SEND" della notifica inviata al cittadino:
      * <ul>
-     *     <li>titolo "Stato della notifica"; breadcrumb: "In arrivo" e, come voce corrente, "Stato della notifica". La
+     *     <li>titolo "Stato della notifica SEND"; breadcrumb: "In arrivo" e, come voce corrente, "Stato della notifica SEND". La
      *     voce intermedia con l'oggetto non viene verificata: il portale lo legge dalla cronologia della notifica e, se
      *     non è ancora disponibile, mostra "Dettaglio notifica";</li>
      *     <li>almeno un evento, ognuno con il suo stato non vuoto;</li>
-     *     <li>l'evento più vecchio, in fondo alla cronologia, è l'accettazione della notifica: "Notifica pronta per
-     *     l’invio", "La notifica digitale ha superato le verifiche di conformità. Puoi effettuare il download
-     *     dell’attestazione." con il link "attestazione" e la data nel formato "gg MMM, hh:mm";</li>
+     *     <li>l'evento più vecchio, in fondo alla cronologia, è l'accettazione della notifica: "Notifica SEND pronta
+     *     per l’invio", "La notifica a valore legale ha superato le verifiche di conformità ed è stata depositata sulla
+     *     piattaforma. Puoi effettuare il download dell’attestazione." con il link "download dell’attestazione" e la data nel formato "gg MMM, hh:mm";</li>
      *     <li>la stessa pagina si apre anche dal dettaglio della notifica con "Vai al dettaglio".</li>
      * </ul>
      */

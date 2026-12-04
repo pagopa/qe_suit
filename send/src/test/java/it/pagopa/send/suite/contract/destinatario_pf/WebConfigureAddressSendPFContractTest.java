@@ -28,7 +28,7 @@ import java.util.stream.Stream;
  *     <li>pulsanti, compresi i wizard aperti dalle card.</li>
  * </ul>
  * La terza card, "Preferisco attivare solo SEND sull'app IO", è mostrata solo agli utenti senza recapiti di cortesia e
- * non viene verificata. Nessuno scenario preme "Salta e vai alle tue notifiche", che segna la configurazione come fatta, né conferma i wizard.
+ * non viene verificata. Nessuno scenario preme "Salta e vai alle notifiche SEND", che segna la configurazione come fatta, né conferma i wizard.
  */
 @SpringBootTest(classes = {
         TestBootApp.class,
@@ -54,13 +54,13 @@ public class WebConfigureAddressSendPFContractTest {
 
     private static final String COURTESY_CARD = "Voglio solo gli avvisi";
     private static final List<String> COURTESY_BULLETS = List.of(
-            "Ricevi avvisi via email, SMS e sull’app IO, così hai più possibilità di leggere in tempo la comunicazione ed evitare i costi di notifica legati alle raccomandate.",
+            "Ricevi avvisi via email, SMS e sull’app IO, così hai più possibilità di leggere in tempo la notifica SEND ed evitare i costi legati alle raccomandate.",
             "Se non apri la notifica SEND entro 5 giorni dalla ricezione, riceverai comunque una raccomandata con i relativi costi aggiuntivi."
     );
     private static final String COURTESY_BUTTON = "Attiva solo gli avvisi";
 
 
-    private static final String SKIP = "Salta e vai alle tue notifiche";
+    private static final String SKIP = "Salta e vai alle notifiche SEND";
 
     private final WebBrowserContractValidator webContractValidator;
     private final UserProvider userProvider;
@@ -108,7 +108,7 @@ public class WebConfigureAddressSendPFContractTest {
     }
 
     /**
-     * Pulsanti "Attiva il meglio di SEND", "Attiva solo gli avvisi" e "Salta e vai alle tue notifiche", che non viene
+     * Pulsanti "Attiva il meglio di SEND", "Attiva solo gli avvisi" e "Salta e vai alle notifiche SEND", che non viene
      * premuto. "Attiva il meglio di SEND" apre il wizard "Il meglio di SEND" ({@code /onboarding/domicilio-digitale}),
      * "Attiva solo gli avvisi" il wizard "Attivazione avvisi" ({@code /onboarding/avvisi}).
      */

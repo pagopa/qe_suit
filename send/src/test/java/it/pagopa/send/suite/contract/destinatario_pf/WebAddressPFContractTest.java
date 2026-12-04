@@ -36,7 +36,7 @@ public class WebAddressPFContractTest {
     // testi attesi
 
     private static final String TITLE = "I tuoi recapiti";
-    private static final String SUBTITLE = "Gestisci i recapiti digitali su cui ricevere le comunicazioni a valore legale di SEND e/o i relativi messaggi di cortesia.";
+    private static final String SUBTITLE = "Gestisci i recapiti digitali su cui ricevere le notifiche a valore legale e/o i relativi messaggi di cortesia.";
     private static final String LEGAL_TITLE = "Il tuo domicilio digitale";
     private static final String IO_TITLE = "SEND sull’app IO";
     private static final String EMAIL_TITLE = "Il tuo indirizzo email";

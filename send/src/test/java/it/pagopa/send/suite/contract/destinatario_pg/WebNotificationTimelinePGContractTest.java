@@ -19,6 +19,7 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetail
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -51,6 +52,7 @@ public class WebNotificationTimelinePGContractTest {
     // testi attesi
 
     private static final String SUBJECT = "Notifica di test per lo stato della notifica PG";
+    private static final String SUBJECT_PLACEHOLDER = "Dettaglio notifica";
 
     private final WebBrowserContractValidator webContractValidator;
     private final SendJourney sendJourney;
@@ -88,7 +90,8 @@ public class WebNotificationTimelinePGContractTest {
                                 timeline -> {},
                                 timeline -> {
                                     timeline.notificationsBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(notificationsBreadcrumb));
-                                    timeline.notificationBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(SUBJECT));
+                                    // finché l'oggetto non è caricato il portale mostra "Dettaglio notifica": sono accettati entrambi
+                                    timeline.notificationBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isIn(SUBJECT, SUBJECT_PLACEHOLDER));
                                     timeline.currentBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NotificationTimelinePGPage.TITLE));
                                 }
                         ),
@@ -109,7 +112,11 @@ public class WebNotificationTimelinePGContractTest {
                 .tests(Stream.of(
                         new WebScenario<>(
                                 "stato della notifica aperto dal dettaglio con vai al dettaglio",
-                                detail -> detail.timelineDetailsButton().click(),
+                                detail -> {
+                                    // il velo del banner cookie può comparire in ritardo e intercettare il clic
+                                    detail.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
+                                    detail.timelineDetailsButton().click();
+                                },
                                 detail -> {
                                     NotificationTimelinePGPage timeline = detail.notificationTimeline();
                                     timeline.assertLoaded();

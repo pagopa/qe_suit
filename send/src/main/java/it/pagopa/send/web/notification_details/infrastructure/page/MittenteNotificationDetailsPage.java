@@ -21,7 +21,7 @@ import java.util.Optional;
 /**
  * {@code {baseUrl}/dashboard/:iun/dettaglio}
  * Pagina di dettaglio di una notifica inviata dalla PA: riepilogo con l'IUN come titolo, documenti allegati, pulsante
- * "Annulla notifica" (solo per gli amministratori), stato della notifica e sezione "Dettaglio della notifica".
+ * "Annulla notifica" (solo per gli amministratori), stato della notifica e avvisi di avvenuta ricezione.
  * "Vai al dettaglio" del riepilogo apre il pannello con tutti i dati della notifica.
  * Testi e stato iniziale sono verificati da {@code WebNotificationDetailPaContractTest}.
  */
@@ -47,11 +47,7 @@ public interface MittenteNotificationDetailsPage extends NotificationDetailsPage
     @XPath("//*[@data-testid=\"cancel-notification-modal\"]//*[@data-testid=\"modalCloseAndProceedBtnId\"]")
     Button confirmCancelNotificationButton();
 
-    // titolo della sezione "Dettaglio della notifica" con l'avviso di avvenuta ricezione
-    @XPath("//*[@data-testid=\"aarDownload\"]//h2")
-    Readable<String> notificationDetailSectionTitle();
-
-    // avvisi di avvenuta ricezione della sezione "Dettaglio della notifica", uno per destinatario
+    // avvisi di avvenuta ricezione, uno per destinatario
     @XPath("//*[@data-testid=\"aarDownload\"]//button[@data-testid=\"documentButton\"]")
     List<Button> aarButtons();
 

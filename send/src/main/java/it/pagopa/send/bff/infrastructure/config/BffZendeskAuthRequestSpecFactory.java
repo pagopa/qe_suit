@@ -17,7 +17,7 @@ import static io.restassured.config.RestAssuredConfig.config;
  * {@link CurrentUserSession} alla costruzione di ogni operazione.
  */
 @Component
-public class ZendeskAuthRequestSpecFactory {
+public class BffZendeskAuthRequestSpecFactory {
 
     private final CurrentUserSession currentUserSession;
     private final DynamicUserTokenProvider tokenProvider;
@@ -25,7 +25,7 @@ public class ZendeskAuthRequestSpecFactory {
     @Value("${zendesk.api.base-url}")
     private String basePath;
 
-    public ZendeskAuthRequestSpecFactory(
+    public BffZendeskAuthRequestSpecFactory(
             CurrentUserSession currentUserSession,
             DynamicUserTokenProvider tokenProvider
     ) {

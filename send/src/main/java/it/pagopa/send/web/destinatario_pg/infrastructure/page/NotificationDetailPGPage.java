@@ -87,8 +87,9 @@ public interface NotificationDetailPGPage extends Page {
     @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//button")
     Button timelineDetailsButton();
 
-    @XPath("//*[@data-testid=\"aarDownload\"]//h2")
-    Readable<String> notificationDetailsTitle();
+    // etichetta dell'avviso di avvenuta ricezione, presente dall'avvio dell'invio
+    @XPath("//*[@data-testid=\"aarDownload\"]//*[@data-testid=\"aarBox\"]//p")
+    Readable<String> aarLabel();
 
     // pagina "Stato della notifica" aperta con "Vai al dettaglio"
     @XPath("//main")

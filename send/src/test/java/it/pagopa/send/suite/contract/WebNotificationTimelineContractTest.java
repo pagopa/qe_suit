@@ -83,9 +83,10 @@ public class WebNotificationTimelineContractTest {
 
     }
 
-    // il destinatario compare in timeline come "<denominazione> - <codice fiscale>"
-    private static String recipientPhrase(User recipient) {
-        return recipient.getName() + " - " + recipient.getTaxId();
+    // il destinatario compare in timeline come "<denominazione> - <codice fiscale>" del destinatario della notifica:
+    // per la PF il nome, per l'impresa la ragione sociale
+    private static String recipientPhrase(String denomination, String taxId) {
+        return denomination + " - " + taxId;
     }
 
     private Stream<WebScenario<TimelineDetailsPage>> scenarios(User pfRecipient, User pgRecipient) {
@@ -101,10 +102,15 @@ public class WebNotificationTimelineContractTest {
                                     .itemTitled("Invio in corso")
                                     .orElseThrow(() -> new AssertionError("Componente 'Invio in corso' non trovato in timeline"));
 
-                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pfRecipient)),
+                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pfRecipient.getName(), pfRecipient.getTaxId())),
                                     "Il componente 'Invio in corso' non contiene il destinatario atteso");
-                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pgRecipient)),
-                                    "Il componente 'Invio in corso' non contiene il destinatario atteso");
+                            // l'impresa va in raccomandata: i suoi eventi arrivano dopo l'invio PEC e il portale li mostra
+                            // nella card dello stato in cui avvengono, "Perfezionata per decorrenza termini"
+                            TimelineItemComponent decorrenzaTermini = page.timeline()
+                                    .itemTitled("Perfezionata per decorrenza termini")
+                                    .orElseThrow(() -> new AssertionError("Componente 'Perfezionata per decorrenza termini' non trovato in timeline"));
+                            Assertions.assertTrue(decorrenzaTermini.containsPhrase(recipientPhrase(pgRecipient.getOrganization(), pgRecipient.getTaxId())),
+                                    "Il componente 'Perfezionata per decorrenza termini' non contiene il destinatario atteso");
                         }
                 ),
                 new WebScenario<>(

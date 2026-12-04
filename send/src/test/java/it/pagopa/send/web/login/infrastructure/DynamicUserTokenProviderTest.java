@@ -1,6 +1,7 @@
 package it.pagopa.send.web.login.infrastructure;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -14,6 +15,8 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// caricano la configurazione di ogni ambiente, segreti compresi: per prudenza nessun altro test gira insieme a loro
+@Isolated
 class DynamicUserTokenProviderTest {
 
     @Test
@@ -119,11 +122,13 @@ class DynamicUserTokenProviderTest {
 
         new ApplicationContextRunner()
                 .withInitializer(new ConfigDataApplicationContextInitializer())
-                .withSystemProperties(properties.entrySet().stream()
+                .withPropertyValues(properties.entrySet().stream()
                         .map(entry -> entry.getKey() + "=" + entry.getValue())
                         .toArray(String[]::new))
                 .withUserConfiguration(DynamicUserTokenProvider.class)
                 .run(context -> {
+                    assertArrayEquals(new String[]{profile}, context.getEnvironment().getActiveProfiles(),
+                            "profilo attivo del contesto");
                     DynamicUserTokenProvider provider = context.getBean(DynamicUserTokenProvider.class);
                     for (String username : usernames) {
                         assertEquals("token-" + username.toLowerCase(), provider.requireToken(username),
