@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 //@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
-@ActiveProfiles({"dev","junit"})
+@ActiveProfiles({"dev", "junit"})
 @SpringBootTest(
         classes = {
                 TestBootApp.class,
@@ -50,13 +50,11 @@ public class WebEServiceContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
-    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "I miei e-service");
-
 
     @TestFactory
     Stream<DynamicTest> shouldLoadProducerEServiceList() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
-
+        List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "I miei e-service");
         return Stream.of(UserRole.API, UserRole.ADMIN)
                 .flatMap(role -> webContractValidator
                         .as(User.getTenantUser(tenant, role), tenant)
@@ -72,7 +70,6 @@ public class WebEServiceContractTest {
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
                                             .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-                                    backButtonAbsenceCheck();
                                     Assertions.assertThat(page.description().read())
                                             .as("Page description")
                                             .isEqualTo("Crea e gestisci i tuoi e-service.");
@@ -103,6 +100,7 @@ public class WebEServiceContractTest {
     @TestFactory
     Stream<DynamicTest> shouldShowEServiceDetailToProducer() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
+        List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "I miei e-service", "Gestisci e-service");
         EService eService = interopJourney
                 .withProducer(tenant, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
@@ -120,8 +118,16 @@ public class WebEServiceContractTest {
                                 "nome dell'e-service creato visibile all'utente " + role.name() + " del Comune di Milano",
                                 page -> DelayUtils.waitForSeconds(10),
                                 page -> {
+
                                     page.assertLoaded();
                                     page.pageTitle().readAndAssert(eService.getName());
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                                    backButtonAbsenceCheck();
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         ))));
     }
@@ -189,7 +195,7 @@ public class WebEServiceContractTest {
                 .withProducer(tenant, UserRole.ADMIN)
                 .createEService(cmd -> cmd.technology(EServiceTechnology.REST))
                 .updateDescriptor(cmd -> cmd.apiInterface(ApiInterface.builder()
-                        .name("interface").path("assets/origin-interface.yaml").build()),
+                                .name("interface").path("assets/origin-interface.yaml").build()),
                         EServiceDescriptorState.DRAFT)
                 .get(EService.class);
 

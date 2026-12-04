@@ -6,10 +6,7 @@ import it.frontend.e2e.framework.web.capability.core.Gettable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Dialog;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
@@ -19,7 +16,7 @@ import org.assertj.core.api.Assertions;
 public interface ProducerEServiceDetailPage extends Page {
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
     Breadcrumbs breadcrumbs();
 
@@ -79,9 +76,6 @@ public interface ProducerEServiceDetailPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "I miei e-service", "Visualizza e-service");
         PollingUtils.pollUntil(
                 () -> {
                     String name = pageTitle().read();
