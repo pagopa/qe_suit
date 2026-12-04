@@ -5584,7 +5584,7 @@ ko:
       per ogni scenario una delega distinta, esistente e in stato rifiutabile,
       con un chiamante autorizzato al rifiuto.
     result: |
-      La suite attende HTTP 400; il BFF restituisce HTTP 404. La motivazione
+      La suite attende HTTP 400; il BFF restituisce HTTP 204. La motivazione
       composta da soli spazi non fornisce un contenuto effettivo. La risposta
       di delega assente impedisce di osservare la validazione della
       motivazione. Occorre ripetere il caso con una delega rifiutabile. Il
@@ -7262,4 +7262,4 @@ ko:
     causando letture null ed errori a cascata. Sono inoltre presenti
     raggruppamenti non rispecchiati dai selettori'
     link_prod_bug: ''
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-19955'
