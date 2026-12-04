@@ -33,12 +33,6 @@ public class WebEServiceConfig {
 
     @Bean
     @ScenarioScope
-    public EServiceDraftEditPage eServiceDraftEditPage(WebPresentationGateway webPresentationGateway) {
-        return webPresentationGateway.bind(EServiceDraftEditPage.class);
-    }
-
-    @Bean
-    @ScenarioScope
     public EServiceCreateFromTemplatePage eServiceCreateFromTemplatePage(WebPresentationGateway webPresentationGateway) {
         return webPresentationGateway.bind(EServiceCreateFromTemplatePage.class);
     }

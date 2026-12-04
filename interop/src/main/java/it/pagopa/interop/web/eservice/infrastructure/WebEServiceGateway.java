@@ -17,7 +17,7 @@ import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.web.eservice.application.WebEServiceCreationCommand;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.EServiceDraftEditPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
 import lombok.RequiredArgsConstructor;
@@ -36,7 +36,7 @@ public class WebEServiceGateway implements EServiceGateway {
     private final WebEServiceGeneralDataGateway generalDataGateway;
     private final ProducerEServiceDetailPage producerEServiceDetailPage;
     private final Snackbar snackbar;
-    private final EServiceDraftEditPage eServiceDraftEditPage;
+    private final EServiceEditPage eServiceEditPage;
 
 
     @Override
@@ -137,20 +137,20 @@ public class WebEServiceGateway implements EServiceGateway {
 
     @Override
     public void openDraftEServiceGeneralData(EService eService) {
-        eServiceDraftEditPage.navigateTo(
+        eServiceEditPage.navigateTo(
                 eService.getId().toString(), eService.getLastDraftDescriptor().getId().toString()
         );
-        eServiceDraftEditPage.assertLoaded();
+        eServiceEditPage.assertDraftGeneralDataEditable();
     }
 
     @Override
     public void shouldFailToUpdateDraftEServiceDescription(String description, EServiceUpdateFailureReason reason) {
-        eServiceDraftEditPage.generalDataForm().setEServiceDescription(description).saveDraft();
+        eServiceEditPage.generalDataForm().setEServiceDescription(description).saveDraft();
     }
 
     @Override
     public void shouldFailToUpdateDraftEServiceName(String name, EServiceUpdateFailureReason reason) {
-        eServiceDraftEditPage.generalDataForm().setEServiceName(name).saveDraft();
+        eServiceEditPage.generalDataForm().setEServiceName(name).saveDraft();
     }
 
     @Override
