@@ -109,16 +109,16 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                 versionArchiving("Archivio", "2", 4, 62)
         );
 
-        for (int limit = rows.size(); limit <= 50; limit++) {
-            mock.on(GET_PRODUCER_DASHBOARD_ARCHIVING)
-                    .id("dashboard-archiving-limit-" + limit)
-                    .query("offset", 0)
-                    .query("limit", limit)
-                    .respondWith(new MonitoringArchivingMock()
-                            .results(rows)
-                            .pagination(new Pagination()
-                                    .offset(0).limit(limit).totalCount(rows.size())));
-        }
+        int limit = 50;
+        mock.on(GET_PRODUCER_DASHBOARD_ARCHIVING)
+                .id("dashboard-archiving")
+                .query("offset", 0)
+                .query("limit", limit)
+                .respondWith(new MonitoringArchivingMock()
+                        .results(rows)
+                        .pagination(new Pagination()
+                                .offset(0).limit(limit).totalCount(rows.size())))
+                .mustBeCalled();
     }
 
     private ProducerDashboardSaturationItem saturation(
