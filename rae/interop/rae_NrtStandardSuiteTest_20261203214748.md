@@ -5305,19 +5305,26 @@ Expected status code <400> but was <204>.
 
 ### 40. BffDelegationContractTest::rejectProducerDelegation::[payload] REPLACED_WITH_BLANK_STRING @ /rejectionReason
 
+<table>
+<tbody><tr><td width="100%">
+<details>
+<summary><strong>⚠️ Corrispondenza storica da validare · 2 evidenze da verificare</strong></summary>
+<p>L’analisi è stata recuperata da una RAE precedente. Verificare le differenze prima di confermarla.</p>
+<p><strong>1. Invariante modificata</strong></p>
+<p>Storico QA: <code>13</code> &nbsp; Log corrente: <code>12</code></p>
+<p><strong>2. Struttura diagnostica differente</strong></p>
+<p>Storico QA: <code>26</code> &nbsp; Log corrente: <code>25</code></p>
+</details>
+</td></tr></tbody>
+</table>
+
 **RESULT**
 
-La suite attende HTTP 400; il BFF restituisce HTTP 404. La motivazione composta da soli spazi non fornisce un contenuto effettivo. La risposta di delega assente impedisce di osservare la validazione della motivazione. Occorre ripetere il caso con una delega rifiutabile. Il difetto di prodotto è tracciato in PIN-11444.
+La suite attende HTTP 400; il BFF restituisce HTTP 204. La motivazione composta da soli spazi non fornisce un contenuto effettivo. La risposta di delega assente impedisce di osservare la validazione della motivazione. Occorre ripetere il caso con una delega rifiutabile. Il difetto di prodotto è tracciato in PIN-11444.
 
 **PROCEDURE**
 
 Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffDelegationContractTest::rejectProducerDelegation su POST /producers/delegations/{delegationId}/reject. Sostituire /rejectionReason con tre spazi e controllare che il valore venga trasmesso senza normalizzazioni. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore. Predisporre per ogni scenario una delega distinta, esistente e in stato rifiutabile, con un chiamante autorizzato al rifiuto.
-
-> **ℹ️ Validazione finale prima dell’automazione**
->
-> L’analisi di questo KO è stata precompilata automaticamente sulla base di un fallimento precedentemente analizzato e confermata dall’analista QA nell’ambito della presente RAE.
->
-> Questa validazione rappresenta il passaggio conclusivo prima dell’automazione: **nelle prossime esecuzioni, il KO potrà essere riconosciuto e classificato automaticamente**, qualora si ripresenti con le medesime caratteristiche.
 
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11444
 
@@ -6505,6 +6512,8 @@ I selettori e alcune aspettative del test non sono allineati alla struttura e ai
 **PROCEDURE**
 
 Analizzati i log e il codice del test, rieseguito lo scenario in debug confrontato il DOM della pagina con i selettori e gli errori rilevati.
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/QA-19955
 
 **ERROR LOG**
 
