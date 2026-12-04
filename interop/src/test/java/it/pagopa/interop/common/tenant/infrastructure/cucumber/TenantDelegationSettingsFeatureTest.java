@@ -34,7 +34,7 @@ class TenantDelegationSettingsFeatureTest {
 
     @Test
     void unavailableRecipientScenariosExpandForBothLanguagesWithTheirCatalogReferences() throws Exception {
-        Path path = Path.of("src/main/resources/feature/delegation/operazioni-messaggi-errore.feature");
+        Path path = Path.of("src/main/resources/feature/delegation/agreement-error-messages.feature");
         var config = InteropChannelEngineConfigs.interopChannelModule();
         var expander = new ChannelScenarioExpander<Channel>(config.mapping(), config.defaultConfig());
         var envelopes = GherkinParser.builder().build().parse(path.toUri().toString(),
