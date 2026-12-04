@@ -57,6 +57,10 @@ public interface EServiceJourney<SELF extends EServiceJourney<SELF>> extends Jou
 
     SELF archiveEService(GracePeriodDays gracePeriodDays);
 
+    SELF requestEServiceArchiving(GracePeriodDays gracePeriodDays);
+
+    SELF requestEServiceArchiving(EService eService, GracePeriodDays gracePeriodDays);
+
     SELF waitUntilEService(Predicate<EService> predicate);
 
     SELF waitUntilEService(String alias, Predicate<EService> predicate);

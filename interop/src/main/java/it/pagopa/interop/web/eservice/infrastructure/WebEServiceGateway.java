@@ -84,6 +84,11 @@ public class WebEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void requestEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw new UnsupportedOperationException("EService archiving requests are not supported on the WEB channel");
+    }
+
+    @Override
     public void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef) {
         throw new UnsupportedOperationException("Not supported yet.");
     }

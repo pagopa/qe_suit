@@ -108,6 +108,17 @@ public class EServiceJourneyImpl implements EServiceJourney<EServiceJourneyImpl>
     }
 
     @Override
+    public EServiceJourneyImpl requestEServiceArchiving(GracePeriodDays gracePeriodDays) {
+        return requestEServiceArchiving(entityStore.getLastOrThrow(EService.class), gracePeriodDays);
+    }
+
+    @Override
+    public EServiceJourneyImpl requestEServiceArchiving(EService eService, GracePeriodDays gracePeriodDays) {
+        eServiceUseCase.requestEServiceArchiving(eService, gracePeriodDays);
+        return this;
+    }
+
+    @Override
     public EServiceJourneyImpl cloneEService() {
         EService eService = entityStore.getLastOrThrow(EService.class);
         eServiceUseCase.cloneEService(eService);

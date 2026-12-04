@@ -53,6 +53,10 @@ public class EServiceUseCase {
         eServiceGateway.archiveEService(eService.getRef(), gracePeriodDays);
     }
 
+    public void requestEServiceArchiving(EService eService, GracePeriodDays gracePeriodDays) {
+        eServiceGateway.requestEServiceArchiving(eService.getRef(), gracePeriodDays);
+    }
+
     public void cloneEService(EService eService) {
         eServiceGateway.cloneEService(eService.getRef(), eService.getLatestDescriptor().getRef());
     }

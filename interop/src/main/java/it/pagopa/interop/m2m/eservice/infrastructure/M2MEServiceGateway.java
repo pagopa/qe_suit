@@ -88,6 +88,11 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void requestEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef) {
         throw unsupportedOperation();
     }
