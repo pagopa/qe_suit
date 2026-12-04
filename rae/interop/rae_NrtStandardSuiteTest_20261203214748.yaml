@@ -4287,9 +4287,8 @@ ko:
       	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
       	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
       	... 6 more
-    procedure: 'Eseguire il solo scenario REPLACED_WITH_EMPTY_STRING di BffClientContractTest::createKey su POST /clients/{clientId}/keys. Sostituire /alg con una stringa vuota, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore.'
-    result: 'La suite attende HTTP 400; il BFF restituisce HTTP 409.Il conflitto per kid già presente descritto nel bug di suit allegato maschera il controllo della lunghezza. Il test è stato ripetuto 
-   e viene restituito HTTP 204 come segnalato dal bug di prodotto.Viene impostato dunque un algoritmo vuoto, che funzionalmente è inammissibile.'
+    procedure: 'Eseguire il solo scenario REPLACED_WITH_EMPTY_STRING di BffClientContractTest::createKey su POST /clients/{clientId}/keys. Sostituire /alg con una stringa vuota, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell''eventuale errore.'
+    result: 'La suite attende HTTP 400; il BFF restituisce HTTP 409. Il conflitto per kid già presente descritto nel bug di suit allegato maschera il controllo della lunghezza. Il test è stato ripetuto e viene restituito HTTP 204 come segnalato dal bug di prodotto.Viene impostato dunque un algoritmo vuoto, che funzionalmente è inammissibile.'
     link_prod_bug: 'https://pagopa.atlassian.net/jira/browse/PIN-11765'
     link_suite_bug: 'https://pagopa.atlassian.net/jira/browse/QA-19681'
   - id_test: BffProducerKeychainContractTest::createProducerKey::[payload] REPLACED_WITH_EMPTY_STRING @ /alg
