@@ -11,7 +11,6 @@ Feature: Messaggi di errore per i documenti dei template e-service
     Given un admin appartenente all'erogatore Comune di Milano
 
   # Endpoint: POST /eservices/templates/:eServiceTemplateId/versions/:eServiceTemplateVersionId/documents
-  @err_msg_undefined_exec
   Scenario: [ERROR_122] - Rifiuto del caricamento di un documento con un nome già in uso
   Dato un template e-service in bozza con un documento già allegato
   Quando l'erogatore tenta di allegare un PDF diverso con lo stesso nome
@@ -27,7 +26,6 @@ Feature: Messaggi di errore per i documenti dei template e-service
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_ESERVICES_TEMPLATES_E_SERVICE_TEMPLATE_ID_VERSIONS_E_SERVICE_TEMPLATE_VERSION_ID_DOCUMENTS"
 
   # Endpoint: POST /eservices/templates/:eServiceTemplateId/versions/:eServiceTemplateVersionId/documents
-  @err_msg_undefined_exec
   Scenario: [ERROR_123] - Rifiuto del caricamento di un documento con contenuto già presente
   Dato un template e-service in bozza con un documento già allegato
   Quando l'erogatore tenta di allegare lo stesso PDF con un nome diverso
@@ -43,7 +41,6 @@ Feature: Messaggi di errore per i documenti dei template e-service
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_CHECKSUM_DUPLICATE"
 
   # Endpoint: POST /eservices/templates/:eServiceTemplateId/versions/:eServiceTemplateVersionId/documents/:documentId/update
-  @err_msg_undefined_exec
   Scenario: [ERROR_124] - Impossibilità di rinominare un documento con il nome di un altro allegato
   Dato un template e-service in bozza con due documenti distinti
   Quando l'erogatore tenta di assegnare al secondo il nome del primo
@@ -61,7 +58,6 @@ Feature: Messaggi di errore per i documenti dei template e-service
 
   # NON REPLICABILE A FRONTEND
   # Endpoint: GET /eservices/templates/:eServiceTemplateId/versions/:eServiceTemplateVersionId/documents/:documentId
-  @err_msg_undefined_exec
   Scenario: [ERROR_127] - Impossibilità di scaricare un documento assente dalla versione del template
   Dato un template e-service pubblicato
   Quando l'erogatore tenta di scaricare un documento che non appartiene alla versione
@@ -87,7 +83,6 @@ Feature: Messaggi di errore per i documenti dei template e-service
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_HYPERLINK_DETECTION_ERROR__POST_ESERVICES_TEMPLATES_E_SERVICE_TEMPLATE_ID_VERSIONS_E_SERVICE_TEMPLATE_VERSION_ID_DOCUMENTS"
 
   # Endpoint: POST /eservices/templates/:eServiceTemplateId/versions/:eServiceTemplateVersionId/documents/:documentId/update
-  @err_msg_undefined_exec
   Scenario: [ERROR_131] - Rifiuto della rinomina di un documento con un link nel nome
   Dato un template e-service in bozza con un documento allegato
   Quando l'erogatore tenta di inserire un collegamento nel nome del documento

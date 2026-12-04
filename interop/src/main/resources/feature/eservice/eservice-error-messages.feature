@@ -11,7 +11,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
   Background:
     Given un admin appartenente all'erogatore Comune di Milano
 
-  @err_msg_when_exec
   Scenario: [ERROR_202] - Rifiuto dell'aggiunta di un'analisi del rischio con un link in una risposta
   Dato un e-service in ricezione con una versione in bozza
   Quando l'erogatore tenta di aggiungere un'analisi del rischio con un collegamento in una risposta a testo libero e gli altri dati validi
@@ -58,7 +57,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     When l'utente tenta di creare un e-service con il nome del template e gli altri dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_ESERVICE_TEMPLATE_NAME_CONFLICT__POST_ESERVICES"
 
-  @err_msg_undefined_exec
   Scenario: [ERROR_039] - Rifiuto della creazione di un'istanza con una parola identificativa già usata
   Dato un template pubblicato e un'istanza dell'erogatore con una parola identificativa
   Quando l'erogatore tenta di creare un'altra istanza con la stessa parola identificativa
@@ -74,7 +72,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_E_SERVICE_NAME_DUPLICATE_FOR_PRODUCER__POST_TEMPLATES_TEMPLATE_ID_ESERVICES" con i valori:
       | identifyingWord | Duplicato |
 
-  @err_msg_undefined_exec
   Scenario: [ERROR_040] - Rifiuto della modifica di un'istanza con una parola identificativa già usata
   Dato un template pubblicato, un'istanza esistente e un'altra istanza in bozza
   Quando l'erogatore tenta di assegnare alla bozza la parola identificativa dell'istanza esistente
@@ -158,7 +155,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     When l'erogatore tenta di rinominare il documento "Allegato B" della versione 1 dell'e-service "ES-1" in "Allegato A"
     Then il messaggio di errore corrisponde al caso "CATALOG_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS_DOCUMENT_ID_UPDATE"
 
-  @err_msg_undefined_exec
   Scenario: [ERROR_046] - Rifiuto dell'aggiunta di un'analisi del rischio con un nome già usato
   Dato un e-service in bozza in ricezione con un'analisi del rischio
   Quando l'erogatore tenta di aggiungere un'altra analisi con lo stesso nome
@@ -173,8 +169,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     When l'erogatore tenta di aggiungere all'e-service un'analisi del rischio con il nome di quella esistente
     Then il messaggio di errore corrisponde al caso "CATALOG_RISK_ANALYSIS_DUPLICATED__POST_ESERVICES_E_SERVICE_ID_RISK_ANALYSIS"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_047] - Rifiuto della modifica di un'analisi del rischio con un nome già usato
   Dato un e-service in ricezione con due analisi del rischio distinte
   Quando l'erogatore tenta di assegnare a un'analisi il nome dell'altra
@@ -216,7 +210,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     When l'erogatore tenta di modificare il nome dell'e-service "ES-1" con quello del template "T-1"
     Then il messaggio di errore corrisponde al caso "CATALOG_ESERVICE_TEMPLATE_NAME_CONFLICT__POST_ESERVICES_E_SERVICE_ID_NAME_UPDATE"
 
-  @err_msg_undefined_exec
   Scenario: [ERROR_050] - Rifiuto dell'aggiornamento della sola parola identificativa con un valore già usato
   Date due istanze pubblicate dello stesso template con parole identificative distinte
   Quando l'erogatore tenta di assegnare a un'istanza la parola identificativa dell'altra
@@ -250,7 +243,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_052] - Impossibilità di eliminare un e-service in bozza dopo la revoca della delega
   Dato un e-service in bozza la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di eliminare l'e-service
@@ -279,7 +271,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_054] - Impossibilità per un ente diverso dal delegato di annullare l'archiviazione dell'e-service
   Dato un e-service delegato con una richiesta di archiviazione dell'intero e-service in attesa di valutazione
   Quando un amministratore che non appartiene al delegato tenta di annullare la richiesta
@@ -296,7 +287,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_055] - Impossibilità per un ente diverso dal delegato di richiedere l'archiviazione di una versione
   Dato un e-service pubblicato con una delega in erogazione attiva verso un altro ente
   Quando un amministratore che non appartiene al delegato richiede l'archiviazione della versione
@@ -311,7 +301,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_056] - Impossibilità per un ente diverso dal delegato di annullare l'archiviazione di una versione
   Dato un e-service delegato con una richiesta di archiviazione della versione in attesa di valutazione
   Quando un amministratore che non appartiene al delegato tenta di annullare la richiesta
@@ -344,7 +333,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_058] - Impossibilità di eliminare un documento dopo la revoca della delega
   Dato un e-service con una versione in bozza e un documento allegato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di eliminare il documento
@@ -362,7 +350,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS_DOCUMENT_ID"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_059] - Impossibilità di rinominare un documento dopo la revoca della delega
   Dato un e-service con una versione in bozza e un documento allegato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di rinominare il documento
@@ -380,7 +367,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS_DOCUMENT_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_060] - Impossibilità di creare una versione dopo la revoca della delega
   Dato un e-service pubblicato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di creare una nuova versione
@@ -395,7 +381,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_061] - Impossibilità di eliminare una versione in bozza dopo la revoca della delega
   Dato un e-service con una versione in bozza la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di eliminare la versione
@@ -410,7 +395,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_062] - Impossibilità di modificare la versione in bozza di un'istanza dopo la revoca della delega
   Data un'istanza di template con una versione in bozza la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare la configurazione della versione
@@ -427,7 +411,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_063] - Impossibilità di pubblicare una versione dopo la revoca della delega
   Dato un e-service con una versione in bozza pronta per la pubblicazione e una delega in erogazione revocata
   Quando l'ex delegato tenta di pubblicare la versione
@@ -443,7 +426,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_PUBLISH"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_064] - Impossibilità di sospendere una versione dopo la revoca della delega
   Dato un e-service con una versione pubblicata la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di sospendere la versione
@@ -458,7 +440,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_SUSPEND"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_065] - Impossibilità di riattivare una versione dopo la revoca della delega
   Dato un e-service con una versione sospesa la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di riattivare la versione
@@ -474,7 +455,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_ACTIVATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_066] - Impossibilità di modificare la configurazione di una versione dopo la revoca della delega
   Dato un e-service con una versione pubblicata la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare le soglie della versione
@@ -492,7 +472,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_067] - Impossibilità di modificare l'approvazione delle fruizioni dopo la revoca della delega
   Dato un e-service con una versione pubblicata la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare la modalità di approvazione delle richieste di fruizione
@@ -521,7 +500,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTION_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_069] - Impossibilità di modificare le impostazioni di delega dopo la revoca della delega
   Dato un e-service pubblicato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare le impostazioni di delega dell'e-service
@@ -536,7 +514,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DELEGATION_FLAGS_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_070] - Impossibilità di modificare il nome di un e-service dopo la revoca della delega
   Dato un e-service pubblicato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di assegnare all'e-service un nome disponibile
@@ -551,7 +528,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_NAME_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_071] - Impossibilità di modificare l'adesione a Signal Hub dopo la revoca della delega
   Dato un e-service pubblicato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare l'adesione dell'e-service a Signal Hub
@@ -566,7 +542,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_SIGNALHUB_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_072] - Impossibilità di modificare gli attributi richiesti dopo la revoca della delega
   Dato un e-service con una versione pubblicata la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare gli attributi richiesti dalla versione
@@ -581,7 +556,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_ATTRIBUTES_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_073] - Impossibilità di aggiornare un'istanza al nuovo template dopo la revoca della delega
   Data un'istanza pubblicata con una nuova versione del template disponibile e una delega in erogazione revocata
   Quando l'ex delegato tenta di aggiornare l'istanza alla nuova versione del template
@@ -600,7 +574,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_UPGRADE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_074] - Impossibilità di configurare l'interfaccia SOAP di un'istanza dopo la revoca della delega
   Data un'istanza SOAP in bozza la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di configurare l'interfaccia con indirizzi validi
@@ -617,7 +590,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_INTERFACE_SOAP"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_075] - Impossibilità di configurare l'interfaccia REST di un'istanza dopo la revoca della delega
   Data un'istanza REST in bozza la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di configurare l'interfaccia con dati validi
@@ -634,7 +606,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_INTERFACE_REST"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_076] - Impossibilità di aggiornare la versione pubblicata di un'istanza dopo la revoca della delega
   Data un'istanza di template pubblicata la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare i dati aggiornabili della versione
@@ -652,7 +623,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_077] - Impossibilità di modificare l'indicazione sui dati personali dopo la revoca della delega
   Dato un e-service pubblicato la cui delega in erogazione è stata revocata
   Quando l'ex delegato tenta di modificare l'indicazione sul trattamento dei dati personali
@@ -684,7 +654,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_INSTANCE_LABEL_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   @wait_for_qa
   Scenario: [ERROR_079] - Rifiuto della configurazione REST di un'istanza con una versione OpenAPI non supportata
   Data un'istanza in bozza derivata da un template con una versione OpenAPI non supportata
@@ -805,7 +774,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_HYPERLINK_DETECTION_ERROR__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_INSTANCE_LABEL_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_090] - Rifiuto dell'aggiornamento parziale con il nome di un altro e-service dell'erogatore
   Dati due e-service in bozza appartenenti allo stesso erogatore
   Quando l'erogatore tenta di aggiornare parzialmente un e-service usando il nome dell'altro
@@ -819,7 +787,6 @@ Feature: Messaggi di errore durante la gestione degli e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_E_SERVICE_NAME_DUPLICATE_FOR_PRODUCER__PATCH_ESERVICES_E_SERVICE_ID"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_091] - Rifiuto dell'aggiornamento parziale di un e-service con il nome di un template
   Dati un template pubblicato e un e-service in bozza
   Quando l'erogatore tenta di aggiornare parzialmente l'e-service usando il nome del template

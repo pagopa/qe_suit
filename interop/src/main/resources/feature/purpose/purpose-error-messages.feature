@@ -19,8 +19,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di creare una finalità con lo stesso nome della finalità creata in precedenza per lo stesso e-service
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_PURPOSES"
 
-  @err_msg_given_exec_1
-  @err_msg_when_exec
   Scenario: [ERROR_019] - Impossibilità di creare una finalità omonima per un e-service in ricezione
   Dato un e-service in ricezione sottoscritto dal fruitore con una finalità già creata
   Quando il fruitore tenta di crearne un'altra con lo stesso nome per lo stesso e-service
@@ -36,7 +34,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di creare una finalità per l'e-service con il nome della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_REVERSE_PURPOSES"
 
-  @err_msg_given_exec_1
   Scenario: [ERROR_020] - Impossibilità di rinominare una finalità con il nome di un'altra dello stesso fruitore
   Date due finalità in bozza del fruitore per lo stesso e-service con nomi diversi
   Quando il fruitore tenta di assegnare alla seconda il nome della prima
@@ -62,7 +59,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la purpose con il nome "Valore https://example.org"
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__POST_PURPOSES_PURPOSE_ID"
 
-  @err_msg_when_exec
   Scenario: [ERROR_210] - Rifiuto della modifica di una finalità con un link in una risposta dell'analisi del rischio
   Data una finalità in bozza del fruitore con un'analisi del rischio valida per un e-service in erogazione
   Quando il fruitore tenta di inserire un collegamento in una risposta a testo libero lasciando validi gli altri dati
@@ -73,7 +69,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la finalità inserendo "Motivazione https://example.org" in una risposta a testo libero dell'analisi del rischio
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_VALIDATION_FAILED__POST_PURPOSES_PURPOSE_ID"
 
-  @err_msg_when_exec
   Scenario: [ERROR_023] - Impossibilità di creare una finalità da template con un nome già usato
   Data una finalità del fruitore e un template finalità pubblicato applicabile allo stesso e-service
   Quando il fruitore tenta di creare una finalità da template con lo stesso nome della finalità esistente
@@ -88,8 +83,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di creare una finalità dal template finalità per l'e-service con il nome della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_PURPOSES"
 
-  @err_msg_given_exec_1
-  @err_msg_when_exec
   Scenario: [ERROR_024] - Impossibilità di rinominare una finalità da template con il nome di un'altra finalità
   Date due finalità distinte del fruitore per lo stesso e-service, una delle quali creata da template
   Quando il fruitore tenta di assegnare alla finalità da template il nome dell'altra
@@ -107,7 +100,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di modificare la finalità da template "F-2" con il nome della finalità "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__PATCH_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_PURPOSES_PURPOSE_ID"
 
-  @err_msg_given_exec_1
   Scenario: [ERROR_025] - Impossibilità di firmare un'analisi del rischio già approvata
   Data un'analisi del rischio già approvata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di firmarla nuovamente
@@ -118,7 +110,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di firmare l'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_APPROVED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_SIGN"
 
-  @err_msg_given_exec_1
   Scenario: [ERROR_026] - Impossibilità di firmare un'analisi del rischio già rifiutata
   Data un'analisi del rischio già rifiutata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di firmarla
@@ -130,7 +121,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_REJECTED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_SIGN"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_undefined_exec
   Scenario: [ERROR_027] - Impossibilità di firmare un'analisi del rischio aggiornata dopo la lettura
   Data un'analisi del rischio modificata dopo che il valutatore ne ha letto una versione precedente
   Quando il valutatore tenta di firmare usando i dati della versione letta
@@ -143,7 +133,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di firmare l'analisi del rischio con i dati letti prima dell'aggiornamento
     Then il messaggio di errore corrisponde al caso "PURPOSE_PURPOSE_METADATA_VERSION_MISMATCH"
 
-  @err_msg_given_exec_1
   Scenario: [ERROR_028] - Impossibilità di rifiutare un'analisi del rischio già approvata
   Data un'analisi del rischio già approvata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di rifiutarla con una motivazione valida
@@ -154,7 +143,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di rifiutare l'analisi del rischio della finalità con la motivazione "Informazioni insufficienti"
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_APPROVED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_REJECT"
 
-  @err_msg_given_exec_1
   Scenario: [ERROR_029] - Impossibilità di rifiutare un'analisi del rischio già rifiutata
   Data un'analisi del rischio già rifiutata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di rifiutarla nuovamente con una motivazione valida
@@ -165,8 +153,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di rifiutare l'analisi del rischio della finalità con la motivazione "Informazioni insufficienti"
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_REJECTED__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_REJECT"
 
-  @err_msg_given_exec_1
-  @err_msg_when_exec
   Scenario: [ERROR_030] - Impossibilità di modificare le risposte di un'analisi già approvata
   Data un'analisi del rischio già approvata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di salvare nuove risposte valide
@@ -177,8 +163,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di salvare risposte valide nell'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_APPROVED__PUT_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_FORM"
 
-  @err_msg_given_exec_1
-  @err_msg_when_exec
   Scenario: [ERROR_031] - Impossibilità di modificare le risposte di un'analisi già rifiutata
   Data un'analisi del rischio già rifiutata e assegnata al valutatore del fruitore
   Quando il valutatore tenta di salvare nuove risposte valide
@@ -189,7 +173,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il valutatore tenta di salvare risposte valide nell'analisi del rischio della finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_RISK_ANALYSIS_ALREADY_REJECTED__PUT_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_FORM"
 
-  @err_msg_given_exec_1
   Scenario: [ERROR_032] - Rifiuto di una motivazione con un link nella valutazione dell'analisi del rischio
   Data un'analisi del rischio in attesa di valutazione e assegnata al valutatore del fruitore
   Quando il valutatore tenta di rifiutarla inserendo un collegamento nella motivazione
@@ -201,7 +184,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__POST_PURPOSES_PURPOSE_ID_RISK_ANALYSIS_REJECT"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_glue_exec
   Scenario: [ERROR_033] - Rifiuto dell'aggiornamento parziale di una finalità con il nome di un'altra
   Date due finalità in bozza del fruitore per lo stesso e-service con nomi diversi
   Quando il fruitore tenta di aggiornare parzialmente la seconda usando il nome della prima
@@ -218,7 +200,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di aggiornare parzialmente la finalità "F-2" con il nome della finalità "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__PATCH_PURPOSES_PURPOSE_ID"
 
-  @err_msg_glue_exec
   Scenario: [ERROR_034] - Rifiuto dell'aggiornamento parziale di una finalità con un link nel nome
   Data una finalità del fruitore in bozza
   Quando il fruitore tenta di aggiornarla parzialmente inserendo un collegamento nel nome
@@ -230,7 +211,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
       | title | Finalità https://example.org |
     Then il messaggio di errore corrisponde al caso "PURPOSE_HYPERLINK_DETECTION_ERROR__PATCH_PURPOSES_PURPOSE_ID"
 
-  @err_msg_glue_exec
   Scenario: [ERROR_035] - Rifiuto dell'aggiornamento parziale di una finalità in ricezione con nome duplicato
   Date due finalità in bozza del fruitore per lo stesso e-service in ricezione con nomi diversi
   Quando il fruitore tenta di aggiornare parzialmente la seconda usando il nome della prima
@@ -247,7 +227,6 @@ Feature: Messaggi di errore durante la gestione delle finalità e la valutazione
     When il fruitore tenta di aggiornare parzialmente la finalità "F-2" con il nome della finalità "F-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_DUPLICATED_PURPOSE_TITLE__PATCH_REVERSE_PURPOSES_PURPOSE_ID"
 
-  @err_msg_glue_exec
   Scenario: [ERROR_036] - Rifiuto dell'aggiornamento parziale di una finalità in ricezione con un link nel nome
   Data una finalità del fruitore in bozza per un e-service in ricezione
   Quando il fruitore tenta di aggiornarla parzialmente inserendo un collegamento nel nome

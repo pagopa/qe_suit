@@ -21,8 +21,6 @@ Feature: Messaggi di errore durante la creazione e la modifica dei template e-se
     When l'erogatore tenta di creare un template e-service duplicando il nome del template "T-1"
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_ESERVICE_TEMPLATE_DUPLICATE__POST_ESERVICES_TEMPLATES"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_125] - Impossibilità di aggiungere un'analisi del rischio con un nome già usato nel template
   Dato un template e-service in ricezione con un'analisi del rischio completa
   Quando l'erogatore tenta di aggiungere un'altra analisi con lo stesso nome allo stesso template
@@ -98,7 +96,6 @@ Feature: Messaggi di errore durante la creazione e la modifica dei template e-se
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_HYPERLINK_DETECTION_ERROR__POST_ESERVICES_TEMPLATES_E_SERVICE_TEMPLATE_ID_NAME_UPDATE"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_glue_exec
   Scenario: [ERROR_135] - Rifiuto della modifica dei dati generali con il nome di un altro template
   Dati due template e-service distinti dello stesso ente creatore con nomi diversi
   Quando l'erogatore tenta di assegnare alla bozza il nome del template esistente modificandone i dati generali
@@ -113,7 +110,6 @@ Feature: Messaggi di errore durante la creazione e la modifica dei template e-se
     When l'erogatore tenta di modificare i dati generali del template "T-2" con il nome del template "T-1"
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_ESERVICE_TEMPLATE_DUPLICATE__PATCH_ESERVICES_TEMPLATES_E_SERVICE_TEMPLATE_ID"
 
-  @err_msg_glue_exec
   Scenario: [ERROR_136] - Rifiuto della modifica del nome che provocherebbe un conflitto con un e-service
   Dato un template pubblicato con un'istanza e un e-service distinto dello stesso erogatore dell'istanza
   Quando il creatore tenta di rinominare il template facendo coincidere il nome derivato dell'istanza con quello dell'e-service
@@ -129,7 +125,6 @@ Feature: Messaggi di errore durante la creazione e la modifica dei template e-se
     When l'erogatore tenta di modificare i dati generali del template "T-1" con il nuovo nome predisposto
     Then il messaggio di errore corrisponde al caso "ESERVICE_TEMPLATE_INSTANCE_NAME_CONFLICT__PATCH_ESERVICES_TEMPLATES_E_SERVICE_TEMPLATE_ID"
 
-  @err_msg_glue_exec
   Scenario: [ERROR_137] - Rifiuto della modifica dei dati generali di un template con un link nel nome
   Dato un template e-service con una versione in bozza
   Quando l'erogatore tenta di modificarne i dati generali inserendo un collegamento nel nome e lasciando validi gli altri dati

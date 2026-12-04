@@ -10,7 +10,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
   Background:
     Given un admin appartenente al fruitore PagoPA
 
-  @err_msg_when_exec
   Scenario: [ERROR_206] - Impossibilità di suggerire in un template finalità un e-service creato da template
   Dati un template finalità in bozza e un e-service pubblicato creato da un template e-service
   Quando il creatore tenta di aggiungere l'istanza agli e-service suggeriti del template finalità
@@ -43,7 +42,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di aggiungere l'e-service "ES-1" agli e-service suggeriti del template finalità
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_ASSOCIATION_BETWEEN_E_SERVICE_AND_PURPOSE_TEMPLATE_ALREADY_EXISTS__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_LINK_RESOURCE"
 
-  @err_msg_when_exec
   Scenario: [ERROR_207] - Rifiuto della modifica di un template finalità con un link in una risposta dell'analisi del rischio
   Dato un template finalità in bozza con un'analisi del rischio valida
   Quando il creatore tenta di inserire un collegamento in una risposta a testo libero lasciando valide le altre risposte
@@ -86,8 +84,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di pubblicare il purpose template
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_ASSOCIATED_ESERVICE_FOR_PUBLICATION_ERROR__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_PUBLISH"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_140] - Rifiuto di un allegato all'annotazione con un nome già in uso
   Dato un template finalità in bozza con una risposta annotata e un documento allegato
   Quando il creatore tenta di allegare un PDF diverso con lo stesso nome
@@ -100,8 +96,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore allega il file "allegato-b.pdf" all'annotazione del template finalità con il nome "Allegato A"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_CONFLICT_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION_DOCUMENTS"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_141] - Rifiuto di un allegato all'annotazione con contenuto già presente
   Dato un template finalità in bozza con una risposta annotata e un documento allegato
   Quando il creatore tenta di allegare lo stesso PDF con un nome diverso
@@ -114,8 +108,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore allega il file "allegato-a.pdf" all'annotazione del template finalità con il nome "Allegato B"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_CONFLICT_DUPLICATED_DOCUMENT"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_142] - Rifiuto dell'aggiunta di una risposta con un link nell'annotazione
   Dato un template finalità in bozza con una domanda che consente le annotazioni
   Quando il creatore tenta di aggiungere una risposta valida con un collegamento nell'annotazione
@@ -125,8 +117,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di aggiungere una risposta al template finalità con l'annotazione "Motivazione https://example.org"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_HYPERLINK_DETECTION_ERROR__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_143] - Rifiuto della modifica di un'annotazione con un link
   Dato un template finalità in bozza con una risposta annotata
   Quando il creatore tenta di inserire un collegamento nell'annotazione esistente
@@ -136,8 +126,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di aggiornare l'annotazione del template finalità con il testo "Motivazione https://example.org"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_HYPERLINK_DETECTION_ERROR__PUT_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_144] - Impossibilità di rinominare un allegato con il nome di un altro documento
   Dato un template finalità in bozza con due documenti distinti allegati alla stessa annotazione
   Quando il creatore tenta di assegnare al secondo documento il nome del primo
@@ -151,8 +139,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di rinominare l'allegato "Allegato B" dell'annotazione del template finalità in "Allegato A"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_CONFLICT_DOCUMENT_PRETTY_NAME_DUPLICATE__POST_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID_RISK_ANALYSIS_ANSWERS_ANSWER_ID_ANNOTATION_DOCUMENTS_DOCUMENT_ID_UPDATE"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_145] - Impossibilità per un operatore di sicurezza di scaricare l'analisi del rischio firmata
   Dato un template finalità con il documento firmato disponibile e un operatore di sicurezza dell'ente creatore
   Quando l'operatore tenta di scaricare il documento firmato
@@ -165,7 +151,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_UNAUTHORIZED_ERROR"
 
   # NON REPLICABILE A FRONTEND
-  @err_msg_glue_exec
   Scenario: [ERROR_146] - Rifiuto della modifica di un template con il nome di un altro template finalità
   Dati due template finalità in bozza dello stesso creatore con nomi diversi
   Quando il creatore tenta di assegnare al secondo il nome del primo
@@ -178,7 +163,6 @@ Feature: Messaggi di errore durante la gestione dei template finalità e delle a
     When l'operatore tenta di modificare i dati del template finalità "TF-2" con il nome del template "TF-1"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_PURPOSE_TEMPLATE_TITLE_CONFLICT__PATCH_PURPOSE_TEMPLATES_PURPOSE_TEMPLATE_ID"
 
-  @err_msg_glue_exec
   Scenario: [ERROR_147] - Rifiuto della modifica di un template finalità con un link nel nome
   Dato un template finalità in bozza
   Quando il creatore tenta di inserire un collegamento nel nome lasciando validi gli altri dati

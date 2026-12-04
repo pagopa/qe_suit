@@ -11,8 +11,6 @@ Feature: Messaggi di errore durante il caricamento degli allegati alle annotazio
     Given un admin appartenente al fruitore PagoPA
     And un template finalità in bozza con una risposta annotata
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_195] - Rifiuto di un allegato all'annotazione in un formato diverso da PDF
   Dato un template finalità in bozza con una risposta annotata
   Quando il creatore tenta di allegare all'annotazione un file di testo
@@ -21,8 +19,6 @@ Feature: Messaggi di errore durante il caricamento degli allegati alle annotazio
     When l'operatore allega il file "allegato-non-pdf.txt" all'annotazione del template finalità con il nome "Allegato di test"
     Then il messaggio di errore corrisponde al caso "PURPOSE_TEMPLATE_INVALID_CONTENT_TYPE_DETECTED"
 
-  @err_msg_given_exec_2
-  @err_msg_when_exec
   Scenario: [ERROR_196] - Rifiuto di un allegato PDF con firma binaria non valida
   Dato un template finalità in bozza con una risposta annotata
   Quando il creatore tenta di allegare un file dichiarato PDF ma con firma binaria non valida
