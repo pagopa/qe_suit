@@ -20,8 +20,6 @@ import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
-import java.text.NumberFormat;
-import java.util.Locale;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -31,7 +29,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         properties = {
                 "spring.profiles.include=junit",
                 "channel.web.browser=chrome",
-"channel.web.headless=true"
+                "channel.web.headless=true"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
@@ -256,8 +254,7 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                                         .isEqualTo("Soglia giornaliera totale");
                                 softly.assertThat(thresholdsAndAttributes.dailyCallsTotalValue().read())
                                         .as("Daily calls total value")
-                                        .isEqualTo(NumberFormat.getNumberInstance(Locale.ITALY)
-                                                .format(version.getDailyCallsTotal()));
+                                        .isEqualTo(version.getDailyCallsTotal().toString());
                             } else {
                                 softly.assertThat(thresholdsAndAttributes.emptyThresholdsCard().read())
                                         .as("Empty thresholds card")

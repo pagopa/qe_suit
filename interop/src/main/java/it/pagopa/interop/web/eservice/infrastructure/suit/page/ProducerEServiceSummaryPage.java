@@ -5,6 +5,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServicePublishThankYouPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.PublishEServiceDialog;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.EServiceSummaryCard;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.GeneralInfoCard;
@@ -70,6 +72,11 @@ public interface ProducerEServiceSummaryPage extends Page {
 
     @XPath("//button[contains(., '" + BTN_PUBLISH + "')]")
     Button publishButton();
+
+    @XPath("//div[@role='dialog']")
+    PublishEServiceDialog publishConfirmationDialog();
+
+    EServicePublishThankYouPage publishThankYouPage();
 
     @Override
     default void assertLoaded() {
