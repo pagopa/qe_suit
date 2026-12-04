@@ -29,7 +29,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         properties = {
                 "spring.profiles.include=junit",
                 "channel.web.browser=chrome",
-"channel.web.headless=true"
+                "channel.web.headless=true"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
