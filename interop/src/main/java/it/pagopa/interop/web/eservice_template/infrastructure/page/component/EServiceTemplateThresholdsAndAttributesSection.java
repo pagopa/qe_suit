@@ -16,28 +16,28 @@ public interface EServiceTemplateThresholdsAndAttributesSection extends Componen
     @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Soglie di chiamate API']")
     Label thresholdsHeading();
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Soglie di chiamate API']/ancestor::div[2]//button[normalize-space()='Modifica']")
+    @XPath("//*[self::h3 or self::h4 or self::p][normalize-space()='Soglie di chiamate API']/ancestor::div[2]//button[normalize-space()='Modifica']")
     Button editThresholdsButton();
 
-    @XPath(".//p[normalize-space()='Soglia giornaliera per fruitore']")
+    @XPath("//p[normalize-space()='Soglia giornaliera per fruitore']")
     Label dailyCallsPerConsumerLabel();
 
-    @XPath(".//p[normalize-space()='Soglia giornaliera per fruitore']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
+    @XPath("//p[normalize-space()='Soglia giornaliera per fruitore']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
     Label dailyCallsPerConsumerValue();
 
-    @XPath(".//p[normalize-space()='Soglia giornaliera totale']")
+    @XPath("//p[normalize-space()='Soglia giornaliera totale']")
     Label dailyCallsTotalLabel();
 
-    @XPath(".//p[normalize-space()='Soglia giornaliera totale']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
+    @XPath("//p[normalize-space()='Soglia giornaliera totale']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
     Label dailyCallsTotalValue();
 
-    @XPath(".//*[normalize-space()='Questo template di e-service non ha soglie suggerite']")
+    @XPath("//*[normalize-space()='Questo template di e-service non ha soglie suggerite']")
     Label emptyThresholdsCard();
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Attributi']")
+    @XPath("//*[self::h3 or self::h4 or self::p][normalize-space()='Attributi']")
     Label attributesHeading();
 
-    @XPath(".//*[normalize-space()='Questo template di e-service non richiede attributi']")
+    @XPath("//*[normalize-space()='Questo template di e-service non richiede attributi']")
     Label emptyAttributesCard();
 }
 
