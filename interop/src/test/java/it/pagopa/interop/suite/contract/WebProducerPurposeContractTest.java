@@ -34,8 +34,6 @@ import org.springframework.test.context.TestConstructor;
 import java.util.List;
 import java.util.stream.Stream;
 
-//@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
-@ActiveProfiles({"dev","junit"})
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class}
 )

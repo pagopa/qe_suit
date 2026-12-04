@@ -22,9 +22,6 @@ public interface ConsumerEServiceTemplateDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//a[normalize-space()='Torna al catalogo'] | .//button[normalize-space()='Torna al catalogo']")
-    Button backToCatalogButton();
-
     @XPath(".//h1")
     Label pageTitle();
 
@@ -52,7 +49,7 @@ public interface ConsumerEServiceTemplateDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                ()->breadcrumbs().getPath().equals("Erogazione/Template e-service/Visualizza template")
+                ()->breadcrumbs().getPath().equals("Erogazione/Tutti i template e-service/Visualizza template")
                         && !pageTitle().read().isBlank(),
                 isLoaded -> isLoaded,
                 "ConsumerEServiceTemplateDetailsPage not loaded"
