@@ -4,8 +4,11 @@ import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
+import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.journey.application.InteropJourney;
@@ -17,14 +20,17 @@ import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementsListPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServiceViewPage;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.ConsumerPurposeTemplateCatalogPage;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.parallel.ResourceLock;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -152,4 +158,43 @@ public class WebAooUoNameComponentsContractTest {
                 ));
     }
 
+    @TestFactory
+    @DisplayName("Modale richiesta di archiviazione con nome AOO e UO")
+    @ResourceLock("producer-delegation-availability:COMUNE_DI_POZZALLO")
+    Stream<DynamicTest> archivingRequestModalWithAooUoNamesContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO e UO
+        Tenant delegate = Tenant.COMUNE_DI_POZZALLO;
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        interopJourney.createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                .delegator(producer)
+                .delegate(delegate)
+                .eServiceRef(eService.getRef())
+                .targetState(DelegationState.ACTIVE)
+                .build());
+
+        return webContractValidator
+                .as(User.getTenantAdmin(delegate), delegate)
+                .on(EServiceViewPage.class,
+                        eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString()
+                )
+                .tests(Stream.of(
+                        new WebScenario<>("Modale richiesta di archiviazione con nome AOO e UO",
+                                page -> {
+                                    page.openArchivingConfirmationDialog();
+                                },
+                                page -> {
+                                    // Verifica creatore nel footer nome composto su 2 righe
+                                    String subunitName = "Nome della AOO / UO";
+                                    Assertions.assertThat(
+                                            page.archivingConfirmationDialog().messageContent().read()
+                                    ).as("Messaggio della conferma di richiesta di archiviazione")
+                                            .contains(subunitName);
+                                }
+                        )
+                ));
+    }
 }
