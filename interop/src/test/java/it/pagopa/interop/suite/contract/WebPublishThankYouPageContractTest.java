@@ -1,4 +1,5 @@
 package it.pagopa.interop.suite.contract;
+
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
@@ -34,8 +35,10 @@ import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
+
 import java.util.List;
 import java.util.stream.Stream;
+
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class}
@@ -113,6 +116,7 @@ public class WebPublishThankYouPageContractTest {
                 .get(EService.class);
         return createdEService;
     }
+
     private WebScenario<EServiceEditPage> publishThankYouPageScenario(EService eService) {
         return new WebScenario<>(
                 "Pubblicazione bozza e-service da wizard UI: verifica modale di conferma e pagina di feedback",
@@ -120,6 +124,7 @@ public class WebPublishThankYouPageContractTest {
                 page -> assertPublishThankYouPageContract(page, eService)
         );
     }
+
     private void completeWizardAndConfirmPublish(EServiceEditPage page) {
         page.generalDataForm().saveDraft();
         page.thresholdAndAttributeForm().assertLoaded();
@@ -177,6 +182,7 @@ public class WebPublishThankYouPageContractTest {
         });
         dialog.confirmButton().click();
     }
+
     private void assertPublishThankYouPageContract(EServiceEditPage page, EService eService) {
         EServicePublishThankYouPage thankYouPage = page.publishThankYouPage();
         thankYouPage.assertLoaded();
