@@ -1,0 +1,132 @@
+package it.pagopa.interop.suite.contract;
+
+import it.pagopa.application.context.EntityStore;
+import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.agreement.domain.Agreement;
+import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.eservice.domain.EService;
+import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.journey.application.InteropJourney;
+import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
+import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementsListPage;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogFiltersDrawer;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
+import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.TestFactory;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestConstructor;
+
+import java.util.stream.Stream;
+
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
+@SpringBootTest(classes = {
+        TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class })
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
+@Tag("aoo-uo-attributes")
+@DisplayName("Web Contract Test - AOO and UO names on web components")
+public class WebAooUoNameComponentsContractTest {
+
+    private final WebBrowserContractValidator webContractValidator;
+    private final InteropJourney interopJourney;
+    private final EntityStore entityStore;
+
+    @TestFactory
+    @DisplayName("Verifica componenti dropdown e titolo card con nomi AOO e UO")
+    Stream<DynamicTest> dropdownWithAooUoNamesContractTests() {
+        // TODO Data preparation: servono nel catalogo e-service di AOO e UO, tenant connesso è secondario
+        Tenant consumer = Tenant.COMUNE_DI_MILANO;
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(EServiceCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica componenti dropdown e titolo card con nomi AOO e UO",
+                                page -> {
+                                    // Cliccare sulla tab tutti gli e-service
+                                    // TODO valutare filtro per mostrare e-service di AOO e UO
+                                    // Clicca su cerca per erogatore
+                                },
+                                page -> {
+                                    // Verifica che il dropdown contenga i nomi AOO e UO su 2 righe
+                                    //page.searchByProvider()
+                                    // Scorri le card degli e-service e controlla nome AOO e UO nel titolo
+                                    //page.eServiceCards().get(i)
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica colonna tabella con nome AOO e UO")
+    Stream<DynamicTest> tableColumnWithAooUoNamesContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerAgreementsListPage.class, "")
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
+                                page -> {
+                                    // TODO valutare filtro per mostrare agreement di AOO e UO
+                                },
+                                page -> {
+                                    // Verifica colonna Erogatore con nomi AOO e UO su 2 righe
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica campo con nome AOO e UO")
+    Stream<DynamicTest> fieldWithAooUoNamesContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO e UO
+        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+
+        Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(ConsumerAgreementDetailsPage.class, agreement.getId().toString())
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica campo con nome AOO e UO",
+                                page -> {
+                                },
+                                page -> {
+                                    // Verifica campo Erogatore formati: UO - Ente; AOO - UO - Ente.
+                                    // Verifica campo Fruitore formati: UO - Ente; AOO - UO - Ente.
+                                }
+                        )
+                ));
+    }
+}
