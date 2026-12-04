@@ -544,7 +544,8 @@ public class BffPurposeGateway implements PurposeGateway {
                     return response.get();
                 },
                 purpose -> purpose.getReviewerWorkflow() != null
-                        && purpose.getReviewerWorkflow().getSigningState() == RiskAnalysisSigningState.SUBMITTED,
+                        && purpose.getReviewerWorkflow().getSigningState()
+                        == it.pagopa.interop.generated.openapi.clients.bff.model.RiskAnalysisSigningState.SUBMITTED,
                 "Risk analysis did not become SUBMITTED for purpose " + purposeRef.id()
         );
     }
@@ -647,7 +648,8 @@ public class BffPurposeGateway implements PurposeGateway {
                     return response.get();
                 },
                 purpose -> purpose.getReviewerWorkflow() != null
-                        && purpose.getReviewerWorkflow().getSigningState() == RiskAnalysisSigningState.SIGNED,
+                        && purpose.getReviewerWorkflow().getSigningState()
+                        == it.pagopa.interop.generated.openapi.clients.bff.model.RiskAnalysisSigningState.SIGNED,
                 "Risk analysis did not become SIGNED for purpose " + purposeRef.id()
         );
     }
@@ -675,7 +677,8 @@ public class BffPurposeGateway implements PurposeGateway {
                     return response.get();
                 },
                 purpose -> purpose.getReviewerWorkflow() != null
-                        && purpose.getReviewerWorkflow().getSigningState() == RiskAnalysisSigningState.REJECTED,
+                        && purpose.getReviewerWorkflow().getSigningState()
+                        == it.pagopa.interop.generated.openapi.clients.bff.model.RiskAnalysisSigningState.REJECTED,
                 "Risk analysis did not become REJECTED for purpose " + purposeRef.id()
         );
     }
