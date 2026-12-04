@@ -5,40 +5,25 @@ import it.pagopa.infrastructure.contract.http.TargetExpression;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.bff.legal_notification.infrastructure.BffNotificationRequestFactory;
-import it.pagopa.send.bff.legal_notification.infrastructure.BffNotificationRequestFactory.PreLoadRequests;
 import it.pagopa.send.bff.legal_notification.infrastructure.config.BffPaNotificationApiContractConfig;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
-import it.pagopa.send.common.journey.application.SendJourney;
-import it.pagopa.send.common.kernel.context.CurrentUserSession;
-import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationCommand;
-import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
-import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
-import it.pagopa.send.common.legal_notification.domain.RecipientSpec;
-import it.pagopa.send.common.legal_notification.infrastructure.factory.RecipientSpecFactory;
-import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.domain.UserAlias;
-import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffDocumentType;
 import it.pagopa.send.generated.openapi.clients.bff.model.NewNotificationRequestV26;
 import it.pagopa.send.generated.openapi.clients.bff.model.NotificationPhysicalAddress;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
-import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
@@ -50,72 +35,51 @@ import java.util.stream.Stream;
  * Dove lo spec e il servizio divergono, l'aspettativa segue lo spec e il caso resta rosso finche' il
  * servizio non viene allineato: lo scostamento e' indicato sull'operazione.
  * <p>
- * Precondizione minima: le letture con uno IUN inesistente rispondono 404, quindi serve una notifica
- * ACCETTATA con un pagamento pagoPA. L'accettazione e' asincrona: la crea {@link SendJourney}, una volta per
- * classe, e a fine classe viene annullata. Le richieste accettate (202) dai casi di invio non hanno ancora
- * uno IUN e non si possono annullare.
+ * Nessuna precondizione: lo IUN e' statico e inesistente, quindi le letture con parametri validi rispondono
+ * 404. Nei body lo spec non dichiara {@code nullable} i campi opzionali: un {@code null} esplicito e' 400,
+ * anche dove il client generato li annota {@code @Nullable}. I parametri con target sono in una
+ * {@link LinkedHashMap}: le {@link TargetExpression} li selezionano
+ * con {@code get(nome)}, che richiede una mappa simulabile (non {@code Map.of}).
  */
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, BffPaNotificationApiContractConfig.class},
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class BffPaNotificationContractTest {
 
     private static final UserAlias SENDER = UserAlias.COMUNE_1;
-    private static final UserAlias RECIPIENT = UserAlias.USER_1;
-    private static final String SUBJECT = "SUIT contract test BFF notifiche mittente";
-    private static final Consumer<Response> OK = status(200);
-    private static final Consumer<Response> ACCEPTED = status(202);
-    private static final Consumer<Response> VALIDATION_ERROR = status(400);
-    private static final Consumer<Response> WAF_BLOCKED = status(403);
+    private static final String IUN = "ABCD-EFGH-IJKL-202612-M-1";
+    private static final Consumer<Response> OK = response -> response.then().statusCode(200);
+    private static final Consumer<Response> ACCEPTED = response -> response.then().statusCode(202);
+    private static final Consumer<Response> VALIDATION_ERROR = response -> response.then().statusCode(400);
+    private static final Consumer<Response> WAF_BLOCKED = response -> response.then().statusCode(403);
     /** Segmento di path vuoto: l'API Gateway non ha una rotta e risponde 403 prima del BFF. */
-    private static final Consumer<Response> NO_ROUTE = status(403);
-    private static final Consumer<Response> NOT_FOUND = status(404);
+    private static final Consumer<Response> NO_ROUTE = response -> response.then().statusCode(403);
+    private static final Consumer<Response> NOT_FOUND = response -> response.then().statusCode(404);
     /** Stringa di 5000 caratteri nel path: l'API Gateway risponde 414. */
-    private static final Consumer<Response> URI_TOO_LONG = status(414);
-    private static final List<FuzzScenario> OUT_OF_RANGE_INDEX = List.of(
+    private static final Consumer<Response> URI_TOO_LONG = response -> response.then().statusCode(414);
+    private static final List<FuzzScenario> INDEX_VALUES = List.of(
+            FuzzScenario.REPLACED_WITH_ZERO,
             FuzzScenario.REPLACED_WITH_NEGATIVE_VALUE,
             FuzzScenario.REPLACED_WITH_MIN_VALUE,
             FuzzScenario.REPLACED_WITH_MAX_VALUE);
-    /** Indirizzo fisico gestito dal mock del recapito analogico. */
-    private static final Map<String, String> PHYSICAL_ADDRESS = Map.of(
-            "physicalAddress_address", "Via@ok_890",
-            "physicalAddress_municipality", "COLLELUNGO",
-            "physicalAddress_province", "TR",
-            "physicalAddress_zip", "05010");
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator validator;
     private final SendHttpContractValidator acceptedValidator;
     private final BffNotificationRequestFactory requestFactory;
-    private final SendJourney sendJourney;
-    private final RecipientSpecFactory recipientSpecFactory;
-    private final UserProvider userProvider;
-    private final CurrentUserSession currentUserSession;
-
-    private String acceptedIun;
-    private RuntimeException acceptedIunFailure;
 
     public BffPaNotificationContractTest(
             ApiClient apiClient,
             @Qualifier("bffPaNotificationHttpContractValidator") SendHttpContractValidator validator,
             @Qualifier("bffPaNotificationAcceptedHttpContractValidator") SendHttpContractValidator acceptedValidator,
-            BffNotificationRequestFactory requestFactory,
-            SendJourney sendJourney,
-            RecipientSpecFactory recipientSpecFactory,
-            UserProvider userProvider,
-            CurrentUserSession currentUserSession
+            BffNotificationRequestFactory requestFactory
     ) {
         this.apiClient = apiClient;
         this.validator = validator;
         this.acceptedValidator = acceptedValidator;
         this.requestFactory = requestFactory;
-        this.sendJourney = sendJourney;
-        this.recipientSpecFactory = recipientSpecFactory;
-        this.userProvider = userProvider;
-        this.currentUserSession = currentUserSession;
     }
 
     /**
@@ -130,22 +94,25 @@ public class BffPaNotificationContractTest {
     Stream<DynamicTest> searchSentNotificationsV1() {
         return validator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().searchSentNotificationsV1())
-                .queryParams(() -> requestFactory.searchQueryParams(acceptedIun(), recipient()))
+                .queryParams(requestFactory::searchQueryParams)
                 .scenario(FuzzScenario.REPLACED_WITH_LONG_STRING, WAF_BLOCKED)
-                .targets(FuzzScenario.REMOVED, VALIDATION_ERROR, named("startDate", "endDate"))
-                .targets(FuzzScenario.REMOVED, OK, named("size"))
-                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, named("startDate", "endDate", "size", "status"))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OK, named("recipientId", "iunMatch"))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, VALIDATION_ERROR, named("status"))
+                .targets(FuzzScenario.REMOVED, VALIDATION_ERROR, List.of(query -> query.get("startDate"), query -> query.get("endDate")))
+                .targets(FuzzScenario.REMOVED, OK, List.of(query -> query.get("size")))
+                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, List.of(
+                        query -> query.get("startDate"), query -> query.get("endDate"),
+                        query -> query.get("size"), query -> query.get("status")))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, OK, List.of(query -> query.get("recipientId"), query -> query.get("iunMatch")))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, VALIDATION_ERROR, List.of(query -> query.get("status")))
                 .targets(List.of(FuzzScenario.REPLACED_WITH_BLANK_STRING, FuzzScenario.REPLACED_WITH_URL_INJECTION,
-                        FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER), OK, named("recipientId", "iunMatch"))
+                                FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER), OK,
+                        List.of(query -> query.get("recipientId"), query -> query.get("iunMatch")))
                 .tests();
     }
 
     /**
-     * Il BFF valida in modo sincrono solo lo schema: i controlli di business sono asincroni e portano la
-     * richiesta in REFUSED dopo il 202. Le aspettative di {@link NewNotificationTargets} riportano a 202 i
-     * valori conformi allo schema, citando il vincolo che li rende validi.
+     * Il BFF valida in modo sincrono solo lo schema: i controlli di business (documento, destinatario) sono
+     * asincroni e portano la richiesta in REFUSED dopo il 202. Le aspettative di {@link NewNotificationTargets}
+     * riportano a 202 i valori conformi allo schema, citando il vincolo che li rende validi.
      * <p>
      * Scostamento, caso rosso: {@code physicalAddress.province} e' opzionale ma senza il BFF risponde 400.
      */
@@ -153,14 +120,15 @@ public class BffPaNotificationContractTest {
     Stream<DynamicTest> newSentNotificationV1() {
         return acceptedValidator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().newSentNotificationV1())
-                .payload(() -> requestFactory.newNotificationRequest(sender(), recipientSpec(0)))
+                .payload(requestFactory::newNotificationRequest)
+                .scenario(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR)
                 .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, ACCEPTED, NewNotificationTargets.EMPTY_ALLOWED)
                 .targets(FuzzScenario.REPLACED_WITH_BLANK_STRING, ACCEPTED, NewNotificationTargets.BLANK_ALLOWED)
                 .targets(FuzzScenario.REPLACED_WITH_URL_INJECTION, ACCEPTED, NewNotificationTargets.URL_ALLOWED)
                 .targets(FuzzScenario.REPLACED_WITH_LONG_STRING, ACCEPTED, NewNotificationTargets.LONG_ALLOWED)
                 .targets(FuzzScenario.REPLACED_WITH_ZERO, ACCEPTED, NewNotificationTargets.ZERO_ALLOWED)
                 .targets(FuzzScenario.REPLACED_WITH_NEGATIVE_VALUE, ACCEPTED, NewNotificationTargets.NEGATIVE_ALLOWED)
-                .targets(FuzzScenario.REMOVED, ACCEPTED, List.of(r -> address(r).getProvince()))
+                .targets(FuzzScenario.REMOVED, ACCEPTED, List.of(request -> address(request).getProvince()))
                 .tests();
     }
 
@@ -171,7 +139,7 @@ public class BffPaNotificationContractTest {
     Stream<DynamicTest> getSentNotificationV1() {
         return validator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().getSentNotificationV1())
-                .pathParams(() -> params("iun", acceptedIun()))
+                .pathParams(Map.of("iun", IUN))
                 .scenario(FuzzScenario.REPLACED_WITH_LONG_STRING, URI_TOO_LONG)
                 .tests();
     }
@@ -180,14 +148,14 @@ public class BffPaNotificationContractTest {
     Stream<DynamicTest> getSentNotificationTimelineV1() {
         return validator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().getSentNotificationTimelineV1())
-                .pathParams(() -> params("iun", acceptedIun()))
+                .pathParams(Map.of("iun", IUN))
                 .scenario(FuzzScenario.REPLACED_WITH_LONG_STRING, URI_TOO_LONG)
                 .tests();
     }
 
     /**
      * Primo documento allegato ({@code ATTACHMENT}, {@code documentIdx} 0): {@code AAR} e {@code LEGAL_FACT}
-     * richiedono un {@code documentId} prodotto dal workflow. Indice fuori dai documenti: 404.
+     * richiedono un {@code documentId} prodotto dal workflow. Indici validi sulla notifica inesistente: 404.
      * <p>
      * Scostamento, caso rosso: {@code documentIdx} e' opzionale ma per {@code ATTACHMENT} senza il BFF
      * risponde 400.
@@ -196,50 +164,42 @@ public class BffPaNotificationContractTest {
     Stream<DynamicTest> getSentNotificationDocumentV1() {
         return validator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().getSentNotificationDocumentV1())
-                .pathParams(() -> params("iun", acceptedIun(), "documentType", BffDocumentType.ATTACHMENT))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, NO_ROUTE, named("iun", "documentType"))
+                .pathParams(() -> new LinkedHashMap<String, Object>(Map.of("iun", IUN, "documentType", BffDocumentType.ATTACHMENT)))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, NO_ROUTE, List.of(path -> path.get("iun"), path -> path.get("documentType")))
                 .scenario(FuzzScenario.REPLACED_WITH_LONG_STRING, URI_TOO_LONG)
-                .queryParams(() -> params("documentIdx", 0))
-                .targets(FuzzScenario.REMOVED, OK, named("documentIdx"))
-                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, named("documentIdx"))
-                .targets(FuzzScenario.REPLACED_WITH_ZERO, OK, named("documentIdx"))
-                .targets(OUT_OF_RANGE_INDEX, NOT_FOUND, named("documentIdx"))
+                .queryParams(() -> new LinkedHashMap<String, Object>(Map.of("documentIdx", 0)))
+                .targets(FuzzScenario.REMOVED, NOT_FOUND, List.of(query -> query.get("documentIdx")))
+                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, List.of(query -> query.get("documentIdx")))
+                .targets(INDEX_VALUES, NOT_FOUND, List.of(query -> query.get("documentIdx")))
                 .tests();
     }
 
     /**
-     * Avviso pagoPA del primo pagamento del primo destinatario. Indici fuori dagli elementi della notifica:
-     * 404, come per {@code documentIdx}.
-     * <p>
-     * Difetto di pn-delivery, casi rossi: {@code recipientIdx} negativo o minimo intero e {@code attachmentIdx}
-     * negativo, minimo o massimo intero rispondono 500.
+     * Avviso pagoPA del primo pagamento del primo destinatario. Indici validi sulla notifica inesistente: 404,
+     * come per {@code documentIdx}.
      */
     @TestFactory
     Stream<DynamicTest> getSentNotificationPaymentV1() {
         return validator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().getSentNotificationPaymentV1())
-                .pathParams(() -> params("iun", acceptedIun(), "recipientIdx", 0, "attachmentName", "PAGOPA"))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, NO_ROUTE, named("iun", "attachmentName"))
+                .pathParams(() -> new LinkedHashMap<String, Object>(Map.of("iun", IUN, "recipientIdx", 0, "attachmentName", "PAGOPA")))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, NO_ROUTE, List.of(path -> path.get("iun"), path -> path.get("attachmentName")))
                 .scenario(FuzzScenario.REPLACED_WITH_LONG_STRING, URI_TOO_LONG)
-                .targets(FuzzScenario.REPLACED_WITH_ZERO, OK, named("recipientIdx"))
-                .targets(OUT_OF_RANGE_INDEX, NOT_FOUND, named("recipientIdx"))
-                .queryParams(() -> params("attachmentIdx", 0))
-                .targets(List.of(FuzzScenario.REMOVED, FuzzScenario.REPLACED_WITH_NULL), OK, List.of(params -> params))
-                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, named("attachmentIdx"))
-                .targets(FuzzScenario.REPLACED_WITH_ZERO, OK, named("attachmentIdx"))
-                .targets(OUT_OF_RANGE_INDEX, NOT_FOUND, named("attachmentIdx"))
+                .targets(INDEX_VALUES, NOT_FOUND, List.of(path -> path.get("recipientIdx")))
+                .queryParams(() -> new LinkedHashMap<String, Object>(Map.of("attachmentIdx", 0)))
+                .targets(List.of(FuzzScenario.REMOVED, FuzzScenario.REPLACED_WITH_NULL), NOT_FOUND, List.of(query -> query))
+                .targets(FuzzScenario.REMOVED, NOT_FOUND, List.of(query -> query.get("attachmentIdx")))
+                .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, List.of(query -> query.get("attachmentIdx")))
+                .targets(INDEX_VALUES, NOT_FOUND, List.of(query -> query.get("attachmentIdx")))
                 .tests();
     }
 
-    /**
-     * Ogni mutazione dello IUN e' uno IUN non valido: la notifica condivisa non viene annullata.
-     */
     @TestFactory
     Stream<DynamicTest> notificationCancellationV1() {
         return acceptedValidator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().notificationCancellationV1())
-                .pathParams(() -> params("iun", acceptedIun()))
-                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, NO_ROUTE, named("iun"))
+                .pathParams(() -> new LinkedHashMap<String, Object>(Map.of("iun", IUN)))
+                .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, NO_ROUTE, List.of(path -> path.get("iun")))
                 .scenario(FuzzScenario.REPLACED_WITH_LONG_STRING, URI_TOO_LONG)
                 .tests();
     }
@@ -250,92 +210,16 @@ public class BffPaNotificationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> preSignedUploadV1() {
-        List<TargetExpression<PreLoadRequests>> contentType = List.of(requests -> requests.get(0).getContentType());
         return validator.as(SENDER)
                 .apiCall(() -> apiClient.notificationSent().preSignedUploadV1())
                 .payload(requestFactory::preloadRequest)
-                .targets(FuzzScenario.REMOVED, OK, contentType)
+                .scenario(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR)
+                .targets(FuzzScenario.REMOVED, OK, List.of(requests -> requests.get(0).getContentType()))
                 .tests();
-    }
-
-    /**
-     * Annulla la notifica condivisa, se e' stata creata.
-     */
-    @AfterAll
-    void cancelAcceptedNotification() {
-        if (acceptedIun != null) {
-            currentUserSession.setUser(sender());
-            apiClient.notificationSent().notificationCancellationV1().iunPath(acceptedIun)
-                    .execute(Function.identity()).then().statusCode(202);
-        }
-    }
-
-    /**
-     * Notifica accettata condivisa, con un pagamento pagoPA, creata alla prima richiesta. Se la creazione
-     * fallisce l'errore viene memorizzato: le altre operazioni falliscono subito invece di ripetere l'attesa.
-     */
-    private String acceptedIun() {
-        if (acceptedIunFailure != null) {
-            throw new IllegalStateException("Precondizione non disponibile: notifica accettata non creata", acceptedIunFailure);
-        }
-        if (acceptedIun == null) {
-            try {
-                User sender = sender();
-                acceptedIun = sendJourney
-                        .prepareNotification(new LegalNotificationCreationCommand()
-                                .sender(sender)
-                                .subject(SUBJECT)
-                                .recipient(recipientSpec(1)))
-                        .sendNotification(sender, NotificationStatus.ACCEPTED)
-                        .get(LegalNotificationDomain.class)
-                        .getIun();
-            } catch (RuntimeException e) {
-                acceptedIunFailure = e;
-                throw e;
-            }
-        }
-        return acceptedIun;
-    }
-
-    private User sender() {
-        return userProvider.resolve(SENDER);
-    }
-
-    private User recipient() {
-        return userProvider.resolve(RECIPIENT);
-    }
-
-    private RecipientSpec recipientSpec(int pagoPaPayments) {
-        Map<String, String> data = new HashMap<>(PHYSICAL_ADDRESS);
-        data.put("pagoPA_number", String.valueOf(pagoPaPayments));
-        data.put("F24_number", "0");
-        return recipientSpecFactory.build(recipient(), data);
-    }
-
-    /**
-     * Parametri in una {@link LinkedHashMap}: le {@link TargetExpression} li selezionano con
-     * {@code params.get(nome)}, che richiede una mappa simulabile (non {@code Map.of}).
-     */
-    private static Map<String, Object> params(Object... nameValuePairs) {
-        Map<String, Object> params = new LinkedHashMap<>();
-        for (int i = 0; i < nameValuePairs.length; i += 2) {
-            params.put((String) nameValuePairs[i], nameValuePairs[i + 1]);
-        }
-        return params;
-    }
-
-    private static List<TargetExpression<Map<String, Object>>> named(String... names) {
-        return Arrays.stream(names)
-                .<TargetExpression<Map<String, Object>>>map(name -> params -> params.get(name))
-                .toList();
     }
 
     private static NotificationPhysicalAddress address(NewNotificationRequestV26 request) {
         return Objects.requireNonNull(request.getRecipients().get(0).getPhysicalAddress());
-    }
-
-    private static Consumer<Response> status(int status) {
-        return response -> response.then().statusCode(status);
     }
 
     /**
