@@ -20,7 +20,7 @@ import static io.restassured.config.RestAssuredConfig.config;
  * (vedi {@link it.pagopa.send.bff.delivery.infrastructure.config.DeliveryRequestSpecFactory}).
  */
 @Component
-public class NationalRegistriesRequestSpecFactory {
+public class NationalregistriesRequestSpecFactory {
 
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
@@ -28,7 +28,7 @@ public class NationalRegistriesRequestSpecFactory {
     @Value("${national-registries.api.base-url}")
     private String baseUrl;
 
-    public NationalRegistriesRequestSpecFactory(
+    public NationalregistriesRequestSpecFactory(
             ObjectProvider<CurrentUserSession> currentUserSessionProvider,
             UsersProperties usersProperties
     ) {

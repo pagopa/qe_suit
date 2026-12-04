@@ -8,8 +8,8 @@ import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.nationalregistries.ApiClient;
 import it.pagopa.send.generated.openapi.clients.nationalregistries.model.*;
-import it.pagopa.send.nationalregistries.infrastructure.NationalRegistriesRequestFactory;
-import it.pagopa.send.nationalregistries.infrastructure.config.NationalRegistriesApiContractConfig;
+import it.pagopa.send.nationalregistries.infrastructure.NationalregistriesRequestFactory;
+import it.pagopa.send.nationalregistries.infrastructure.config.NationalregistriesApiContractConfig;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -29,7 +29,7 @@ import java.util.stream.Stream;
  * obbligatorieta' nello yaml faccia fallire il test invece di passare inosservato.
  */
 @SpringBootTest(
-        classes = {TestBootApp.class, JunitContextConfig.class, NationalRegistriesApiContractConfig.class},
+        classes = {TestBootApp.class, JunitContextConfig.class, NationalregistriesApiContractConfig.class},
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
@@ -40,12 +40,12 @@ public class NationalRegistriesContractTest {
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator validator;
-    private final NationalRegistriesRequestFactory requestFactory;
+    private final NationalregistriesRequestFactory requestFactory;
 
     public NationalRegistriesContractTest(
             @Qualifier("nationalRegistriesApiClient") ApiClient apiClient,
             @Qualifier("nationalRegistriesHttpContractValidator") SendHttpContractValidator validator,
-            NationalRegistriesRequestFactory requestFactory
+            NationalregistriesRequestFactory requestFactory
     ) {
         this.apiClient = apiClient;
         this.validator = validator;

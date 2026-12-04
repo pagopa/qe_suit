@@ -13,7 +13,7 @@ import java.util.UUID;
  * attribuibile alla mutazione applicata dal fuzzer e non al fixture.
  */
 @Component
-public class NationalRegistriesRequestFactory {
+public class NationalregistriesRequestFactory {
 
     private static final String TAX_ID = "RSSMRA85T10A562S";
     private static final String VAT_NUMBER = "12345678903";
