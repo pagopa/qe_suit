@@ -8,27 +8,14 @@ Feature: Tramite nuova interfaccia di notifica
     riporti correttamente l'informazione tramite apposita chip
     Given una notifica di tipo semplice creata dalla PA Comune_1 per il destinatario User_1 in stato "ACCEPTED"
     And la PA Comune_1 ha creato ed annullato una notifica di tipo semplice per il destinatario User_1
-    And la PA Comune_1 è loggata a SEND
-    When naviga alla pagina Dashboard
+    When la PA Comune_1 è loggata a SEND
+    And naviga alla pagina Dashboard
     And viene aperto il dettaglio della notifica che soddisfa i seguenti criteri:
       | iun   | $currentNotificationIUN |
     Then la pagina di dettaglio della notifica contiene la sezione relativa al sommario della notifica
     And la pagina di dettaglio della notifica contiene la sezione relativa al documenti allegati
     And la pagina di dettaglio della notifica contiene la sezione relativa al stato della notifica
     And la notifica è in stato annullata
-
-
-
-
-
-    And la PA Comune_1 è loggata a SEND
-    And l'ente crea una notifica di tipo semplice per il destinatario User_1
-    And la richiesta di notifica è in stato "ACCEPTED"
-    When l'ente annulla la notifica precedentemente creata
-    #cambiare con una formulazione più specifica e lineare
-    And viene aperto il dettaglio della notifica che soddisfa i seguenti criteri:
-      | iun   | $currentNotificationIUN |
-    Then la notifica è in stato annullata
 
 
   @channel:Given=WEB,When=WEB,Then=WEB
