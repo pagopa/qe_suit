@@ -13,9 +13,10 @@ import org.junit.platform.suite.api.*;
 @ExcludeTags({"wait_for_qa", "ignore"})
 @ConfigurationParameters({
         @ConfigurationParameter(
-                key = "contract.fuzz.scenarios",
+                key = "contract.fuzz.scenarios.include",
                 value = "REPLACED_WITH_URL_INJECTION,REPLACED_WITH_EMPTY_STRING"
         ),
+        @ConfigurationParameter(key = "contract.fuzz.scenarios.exclude", value = ""),
         @ConfigurationParameter(key = "junit.jupiter.extensions.autodetection.enabled", value = "true"),
         @ConfigurationParameter(key = "junit.jupiter.execution.parallel.enabled", value = "true"),
         @ConfigurationParameter(key = "junit.jupiter.execution.parallel.mode.default", value = "concurrent"),
