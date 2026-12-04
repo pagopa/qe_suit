@@ -4,10 +4,7 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceTemplateCatalogCard;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
@@ -18,15 +15,15 @@ import java.util.Optional;
 @Url("${interop.web.base-url}/erogazione/catalogo-template")
 public interface ProducerEServiceTemplatesCatalogPage extends Page {
 
-    String EXPECTED_TITLE = "Catalogo dei template di e-service";
+    String EXPECTED_TITLE = "Tutti i template di e-service";
 
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
-    Readable<String> pageDescription();
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
+    Label pageDescription();
 
     @XPath(".//input[@name='q']")
     TextField nameFilterInput();
