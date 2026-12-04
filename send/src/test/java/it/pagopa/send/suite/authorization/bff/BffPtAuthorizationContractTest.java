@@ -6,10 +6,10 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.Tag;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 import org.springframework.test.context.junit.jupiter.EnabledIf;
@@ -33,14 +33,21 @@ import java.util.stream.Stream;
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffPtAuthorizationContractTest {
 
     private static final int OK = 200;
     private static final int FORBIDDEN = 403;
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
+
+    public BffPtAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator bffHttpContractValidator
+    ) {
+        this.apiClient = apiClient;
+        this.bffHttpContractValidator = bffHttpContractValidator;
+    }
 
     /**
      * API negate al PT, 403 atteso:
@@ -51,7 +58,7 @@ public class BffPtAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> paAndPgApisAreForbiddenToPartner() {
-        return validator.as(List.of(UserAlias.PT_1))
+        return bffHttpContractValidator.as(List.of(UserAlias.PT_1))
                 .apiCalls(
                         () -> apiClient.notificationSent().searchSentNotificationsV1(), // API PA
                         () -> apiClient.notificationReceived().searchReceivedNotificationsV1() // API PG/PF
@@ -65,7 +72,7 @@ public class BffPtAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> partnerApisAreForbiddenToOtherUsers() {
-        return validator.as(List.of(UserAlias.COMUNE_1, UserAlias.IMPRESA_1, UserAlias.USER_1))
+        return bffHttpContractValidator.as(List.of(UserAlias.COMUNE_1, UserAlias.IMPRESA_1, UserAlias.USER_1))
                 .apiCalls(() -> apiClient.ptInstitutions().getPtInstitutionsV1())
                 .expectedStatus(FORBIDDEN)
                 .tests();
@@ -76,7 +83,7 @@ public class BffPtAuthorizationContractTest {
      */
     @TestFactory
     Stream<DynamicTest> partnerApisAreAllowedToPartner() {
-        return validator.as(List.of(UserAlias.PT_1, UserAlias.PT_2))
+        return bffHttpContractValidator.as(List.of(UserAlias.PT_1, UserAlias.PT_2))
                 .apiCalls(() -> apiClient.ptInstitutions().getPtInstitutionsV1())
                 .expectedStatus(OK)
                 .tests();

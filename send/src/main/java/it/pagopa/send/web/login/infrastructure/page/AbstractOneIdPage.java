@@ -37,7 +37,7 @@ public interface AbstractOneIdPage extends AbstractPage {
     Optional<OneTrustBanner> oneTrustBanner();
 
     default void loginWithSpid(User user) {
-        oneTrustBanner().ifPresent(OneTrustBanner::accept);
+        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         authArea().spidButton().click();
         authArea().providerDialog().selectFakeProvider();
         loginForm().loginWith(user);
