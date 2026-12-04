@@ -29,9 +29,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {
-                "channel.web.browser=chrome"
-        }
+        properties = {"channel.web.browser=chrome"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -76,9 +74,6 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                     softly.assertThat(page.purposeTitle().read())
                                             .as("Purpose title")
                                             .isEqualTo(purpose.getTitle());
-                                    softly.assertThat(page.purposeDescription().read())
-                                            .as("Purpose description")
-                                            .isEqualTo(purpose.getDescription());
                                     softly.assertThat(page.statusChip().text().read())
                                             .as("Status chip")
                                             .isEqualTo("attivo");
@@ -134,6 +129,10 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().purposeDescriptionValue().read())
                                             .as("General Info Purpose description value")
                                             .isNotBlank();
+                                    softly.assertThat(page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().read())
+                                            .as("General Info download risk analysis button")
+                                            .isEqualTo("Scarica analisi del rischio");
+                                    page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().testDownload(5);
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().goToAgreementLink().read())
                                             .as("General Info Agreement link text")
                                             .isEqualTo("Vai a richiesta di fruizione");

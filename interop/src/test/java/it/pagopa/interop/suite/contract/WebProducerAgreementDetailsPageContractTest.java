@@ -94,6 +94,7 @@ public class WebProducerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
                                             .as("Download agreement button")
                                             .isEqualTo("Scarica richiesta di fruizione");
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(5);
                                     softly.assertThat(page.generalInfoSection().contactsButton().read())
                                             .as("View consumer contacts button")
                                             .isEqualTo("Visualizza contatti fruitore");
