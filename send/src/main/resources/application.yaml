@@ -114,3 +114,8 @@ contract-report:
       label: STREAM
       class-prefix: Stream
       target-type: TEST_FACTORY
+    # API private dei registri nazionali chiamate direttamente (tunnel 8886), né BFF né portale
+    national-registries:
+      label: NATIONAL REGISTRIES
+      class-prefix: NationalRegistries
+      target-type: TEST_FACTORY
