@@ -30,7 +30,7 @@ public interface PurposeTemplateSection extends Component {
     @XPath(".//label[starts-with(normalize-space(),'Template per la compilazione agevolata della finalità')]")
     Label purposeTemplateLabel();
 
-    @XPath(".//div[contains(@class, 'MuiTextField-root') and .//label[starts-with(normalize-space(), 'Template per la compilazione agevolata della finalità')]]")
+    @XPath(".//div[contains(@class, 'MuiTextField-root') and .//label[starts-with(normalize-space(), 'Template per la compilazione agevolata della finalità')]]//input")
     TextField purposeTemplateInput();
 
     @XPath(".//*[@id='acknowledgeInfoResponsibility-label']")

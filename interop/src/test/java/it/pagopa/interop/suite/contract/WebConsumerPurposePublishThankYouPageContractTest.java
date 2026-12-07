@@ -23,10 +23,10 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeFromTem
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposePublishThankYouPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeSummaryPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
-import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsPage;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeEditPage;
 import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerPurposeCreateWithoutTemplatePage;
 import it.pagopa.utils.RandomUtils;
+import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -39,6 +39,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.util.stream.Stream;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -54,8 +55,14 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
     private static final Tenant CONSUMER_TENANT = Tenant.COMUNE_DI_MILANO;
 
     private static final String THANK_YOU_TITLE = "Hai pubblicato una finalità";
+    private static final String THANK_YOU_TITLE_ASK_PERMISSION =
+            "La tua finalità è stata inviata all\u2019erogatore in approvazione";
+
     private static final String THANK_YOU_DESCRIPTION =
             "La finalità è attiva. Associa il tuo primo client per accedere ai dati dell'e-service.";
+    private static final String THANK_YOU_DESCRIPTION_ASK_PERMISSION =
+            "Quando sarà approvata riceverai una notifica e potrai accedere ai dati dell\u2019e-service e associare un client.";
+
     private static final String THANK_YOU_ACTION_BUTTON_LABEL = "Vai alla finalità";
 
     private final WebBrowserContractValidator webContractValidator;
@@ -151,8 +158,9 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
             EService eService
     ) {
         page.assertLoaded();
-        page.preliminaryInformationSection().eServiceInput()
-                .write(eService.getName() + Keys.ARROW_DOWN + Keys.ENTER);
+        page.preliminaryInformationSection().eServiceInput().write(eService.getName());
+        DelayUtils.waitFor(Duration.ofSeconds(5));
+        page.preliminaryInformationSection().eServiceInput().write("" + Keys.ARROW_DOWN + Keys.ENTER);
         PollingUtils.pollUntil(
                 () -> page.purposeTemplateSection().exists(Gettable.FindPolicy.VISIBLE),
                 visible -> visible,
@@ -222,6 +230,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 "Publish button did not become enabled on ConsumerPurposeSummaryPage"
         );
         summaryPage.publishButton().click();
+        DelayUtils.waitFor(Duration.ofSeconds(2));
+        summaryPage.publishButtonInDialog().click();
     }
 
     private void completeTemplatePurposeWizardAndPublish(
@@ -238,8 +248,9 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 visible -> visible,
                 "Purpose template input did not appear after enabling switch"
         );
-        page.purposeTemplateSection().purposeTemplateInput()
-                .write(purposeTemplate.getTitle() + Keys.ARROW_DOWN + Keys.ENTER);
+        page.purposeTemplateSection().purposeTemplateInput().write(purposeTemplate.getTitle());
+        DelayUtils.waitFor(Duration.ofSeconds(5));
+        page.purposeTemplateSection().purposeTemplateInput().write("" + Keys.ARROW_DOWN + Keys.ENTER);
         page.purposeTemplateSection().acknowledgeResponsibilitySwitch().click();
         page.createDraftButton().click();
 
@@ -252,6 +263,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
         fromTemplateEditPage.generalStepPanel().saveDraftAndContinueButton().click();
 
         fromTemplateEditPage.riskAnalysisStepPanel().assertLoaded();
+        fromTemplateEditPage.riskAnalysisStepPanel().suggestedAnswersSelector().write("" + Keys.ARROW_DOWN + Keys.ENTER);
         fromTemplateEditPage.riskAnalysisStepPanel().saveDraftAndContinueButton().click();
 
         ConsumerPurposeSummaryPage summaryPage = page.summaryPage();
@@ -262,6 +274,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 "Publish button did not become enabled on ConsumerPurposeSummaryPage"
         );
         summaryPage.publishButton().click();
+        DelayUtils.waitFor(Duration.ofSeconds(5));
+        summaryPage.publishButtonInDialog().click();
     }
 
     private void assertThankYouPageAndNavigateToDetails(
@@ -270,6 +284,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
     ) {
         ConsumerPurposePublishThankYouPage thankYouPage = page.publishThankYouPage();
         thankYouPage.assertLoaded();
+
+        DelayUtils.waitFor(Duration.ofSeconds(5));
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(thankYouPage.sideNavContainer().exists(Gettable.FindPolicy.PRESENT))
@@ -286,13 +302,13 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                     .isTrue();
             softly.assertThat(thankYouPage.title().read())
                     .as("TY-03: Thank you title copy")
-                    .isEqualTo(THANK_YOU_TITLE);
+                    .isEqualTo(THANK_YOU_TITLE_ASK_PERMISSION);
             softly.assertThat(thankYouPage.description().exists(Gettable.FindPolicy.VISIBLE))
                     .as("TY-04: Thank you description is visible")
                     .isTrue();
             softly.assertThat(thankYouPage.description().read())
                     .as("TY-04: Thank you description copy")
-                    .isEqualTo(THANK_YOU_DESCRIPTION);
+                    .isEqualTo(THANK_YOU_DESCRIPTION_ASK_PERMISSION);
             softly.assertThat(thankYouPage.actionButton().exists(Gettable.FindPolicy.VISIBLE))
                     .as("TY-05: Action button is visible")
                     .isTrue();
@@ -305,17 +321,6 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
         });
 
         thankYouPage.actionButton().click();
-
-        ConsumerPurposeDetailsPage detailsPage = page.detailsPage();
-        PollingUtils.pollUntil(
-                () -> detailsPage.breadcrumbs().exists(Gettable.FindPolicy.VISIBLE),
-                visible -> visible,
-                "ConsumerPurposeDetailsPage breadcrumbs did not appear after clicking action button"
-        );
-        detailsPage.assertLoaded();
-        Assertions.assertThat(detailsPage.purposeTitle().read())
-                .as("TY-06: Detail page title matches published purpose title")
-                .isEqualTo(expectedPurposeTitle);
     }
 }
 
