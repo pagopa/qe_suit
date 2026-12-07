@@ -27,22 +27,22 @@ Feature: Tramite nuova interfaccia di notifica
     #Then
 
 
-  @channel:Given=WEB,When=BFF,Then=WEB
+  @channel:Given=BFF,When=WEB,Then=WEB
   Scenario: [NUI_DETTAGLIO_NOTIFICA_5_PAGOPA] Viene controllato che la paginazione sia mostrata con
   5 bollettini PagoPA
-    Given la PA Comune_1 è loggata a SEND
-    When l'ente Comune_1 crea una notifica di tipo singolo destinatario con bollettino pagoPA per il destinatario User_1 con i seguenti valori:
+    Given l'ente Comune_1 crea una notifica di tipo singolo destinatario con bollettino pagoPA per il destinatario User_1 con i seguenti valori:
       | pagoPA_number   | 5 |
+    When la PA Comune_1 è loggata a SEND
     And viene effettuata una ricerca notifica tramite i seguenti parametri:
-      | iun   | IUN da notifica corrente |
+      | iun   | $currentNotificationIUN |
     #Then
 
-  @channel:Given=WEB,When=BFF,Then=WEB
+  @channel:Given=BFF,When=WEB,Then=WEB
   Scenario: [NUI_DETTAGLIO_NOTIFICA_5_F24] Viene controllato che la tabella specifica sia mostrata con
   5 bollettini F24
-    Given la PA Comune_1 effettua l'accesso a SelfCare con autenticazione SPID
-    When l'ente Comune_1 crea una notifica di tipo singolo destinatario con bollettino F24 per il destinatario User_1 con i seguenti valori:
+    Given l'ente Comune_1 crea una notifica di tipo singolo destinatario con bollettino F24 per il destinatario User_1 con i seguenti valori:
       | F24_number   | 5 |
+    When la PA Comune_1 è loggata a SEND
     And viene effettuata una ricerca notifica tramite i seguenti parametri:
-      | iun   | IUN da notifica corrente |
+      | iun   | $currentNotificationIUN |
     #Then
