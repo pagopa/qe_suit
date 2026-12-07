@@ -15,15 +15,15 @@ import org.junit.platform.suite.api.*;
 @ConfigurationParameters({
         @ConfigurationParameter(
                 key = "contract.fuzz.scenarios.exclude",
-                value = "REPLACED_WITH_URL_INJECTION,REPLACED_WITH_XSS,"
-                        + "REPLACED_WITH_EMPTY_STRING,REPLACED_WITH_BLANK_STRING,REPLACED_WITH_LONG_STRING,"
-                        + "REPLACED_WITH_NULL,REMOVED,REPLACED_WITH_WRONG_TYPE_STRING"
+                value = "REPLACED_WITH_EMPTY_STRING,REPLACED_WITH_BLANK_STRING,REPLACED_WITH_LONG_STRING,"
+                        + "REPLACED_WITH_SQL_INJECTION,REPLACED_WITH_URL_INJECTION,REPLACED_WITH_XSS"
         ),
+        // Sovrascrive eventuali inclusioni fatte al livello di configurazione globale, così che queste non cambino il comportamento di questa suite
         @ConfigurationParameter(key = "contract.fuzz.scenarios.include", value = ""),
         @ConfigurationParameter(key = "junit.jupiter.extensions.autodetection.enabled", value = "true"),
         @ConfigurationParameter(key = "junit.jupiter.execution.parallel.enabled", value = "true"),
         @ConfigurationParameter(key = "junit.jupiter.execution.parallel.mode.default", value = "concurrent"),
         @ConfigurationParameter(key = "junit.jupiter.execution.parallel.config.strategy", value = "dynamic")
 })
-public class WithoutUrlInjectionAndXssContractSuiteTest {
+public class WithoutStringRelatedRulesContractSuiteTest {
 }
