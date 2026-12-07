@@ -41,7 +41,8 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
+//@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
+@ActiveProfiles({"dev","junit"})
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {"channel.web.browser=chrome"}
@@ -51,9 +52,6 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 public class WebProducerKeychainListPageContractTest {
 
     private static final Tenant TENANT = Tenant.COMUNE_DI_MILANO;
-    private static final String EXPECTED_TITLE = "I miei portachiavi erogatore";
-    private static final String EXPECTED_DESCRIPTION =
-            "In quest’area puoi visualizzare e gestire i portachiavi associati ai tuoi e-service, caricando le chiavi pubbliche necessarie per la verifica delle risposte da parte dei fruitori.";
     private static final String EXPECTED_CREATE_BUTTON = "Crea nuovo";
     private static final String EXPECTED_NAME_FILTER_LABEL = "Cerca per nome";
     private static final String EXPECTED_KEYCHAIN_COLUMN_HEADER = "Portachiavi";
@@ -67,6 +65,7 @@ public class WebProducerKeychainListPageContractTest {
     private final AuthSession authSession;
 
     private final Queue<ProducerKeychainRef> createdKeychains = new ConcurrentLinkedQueue<>();
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Portachiavi erogatore");
 
     @AfterEach
     void cleanUpCreatedKeychains() {
@@ -127,21 +126,18 @@ public class WebProducerKeychainListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            List<String> breadcrumbItems = page.breadcrumbs().items().stream()
-                                    .map(Readable::read)
-                                    .toList();
-                            softly.assertThat(breadcrumbItems)
-                                    .as("Breadcrumbs items")
-                                    .isNotEmpty()
-                                    .allSatisfy(item -> softly.assertThat(item).isNotBlank());
-
+                            //--Start assertions for QA-18872 - QA-19844
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
-                                    .isEqualTo(EXPECTED_TITLE);
-
+                                    .isEqualTo("Portachiavi erogatore");
                             softly.assertThat(page.pageDescription().read())
                                     .as("Page description")
-                                    .isEqualTo(EXPECTED_DESCRIPTION);
+                                    .isEqualTo("Visualizza e gestisci i portachiavi associati ai tuoi e-service, e carica le chiavi pubbliche per la verifica delle risposte da parte dei fruitori.");
+                            //--End assertions for QA-18872 - QA-19844
 
                             softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.PRESENT))
                                     .as("Create new button should be present")

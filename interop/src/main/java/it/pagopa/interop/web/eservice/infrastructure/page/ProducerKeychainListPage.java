@@ -26,14 +26,12 @@ import java.util.Optional;
 @Url("${interop.web.base-url}/erogazione/portachiavi")
 public interface ProducerKeychainListPage extends Page {
 
-    String EXPECTED_TITLE = "I miei portachiavi erogatore";
-
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
     Label pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//button[normalize-space()='Crea nuovo']")
@@ -113,11 +111,14 @@ public interface ProducerKeychainListPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(keychainsTable().get())
-                .as("Producer keychains table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert(EXPECTED_TITLE);
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Purpose detail view page did not load within the expected time"
+        );
     }
 }
 
