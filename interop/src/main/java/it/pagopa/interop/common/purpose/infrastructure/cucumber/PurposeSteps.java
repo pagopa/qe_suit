@@ -94,15 +94,12 @@ public class PurposeSteps {
                     .as("Descrizione della finalita dopo la modifica")
                     .isNotEqualTo(purposeReference.getDescription());
         }
-        var comparison = assertThat(purpose)
+        assertThat(purpose)
                 .as(description)
                 .usingRecursiveComparison()
-                .ignoringFields("versions.updatedAt")
-                .ignoringFields(excludedFields.toArray(String[]::new));
-        if (!excludedFields.isEmpty()) {
-            comparison.ignoringFields("metadataVersion");
-        }
-        comparison.isEqualTo(purposeReference);
+                .ignoringFields("versions.updatedAt", "metadataVersion")
+                .ignoringFields(excludedFields.toArray(String[]::new))
+                .isEqualTo(purposeReference);
     }
 
     public enum PurposeMetadataField {

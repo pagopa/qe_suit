@@ -88,17 +88,29 @@ class PurposeStepsTest {
     }
 
     @Test
-    void allowsMetadataVersionToAdvanceOnlyInTheComparisonAfterATitleUpdate() {
+    void ignoresMetadataVersionAfterATitleUpdate() {
         var before = purpose.toBuilder().title("Nome iniziale").metadataVersion(0).build();
         var after = before.toBuilder().title("Primo nome").metadataVersion(1).build();
         when(entities.getLastOrThrow(Purpose.class)).thenReturn(before);
-        when(useCase.getPurpose(before)).thenReturn(before, after, before.toBuilder().metadataVersion(1).build());
+        when(useCase.getPurpose(before)).thenReturn(before, after);
 
         steps.savePurposeReference();
         steps.assertPurposePreservedExceptField(PurposeSteps.PurposeMetadataField.NAME);
+    }
+
+    @Test
+    void repeatingMetadataAllowsRevisionChangesButStillChecksPurposeData() {
+        var before = purpose.toBuilder().title("Primo nome").description("Prima descrizione").metadataVersion(3).build();
+        var repeated = before.toBuilder().metadataVersion(5).build();
+        var unexpectedChange = repeated.toBuilder().description("Descrizione modificata").build();
+        when(entities.getLastOrThrow(Purpose.class)).thenReturn(before);
+        when(useCase.getPurpose(before)).thenReturn(before, repeated, unexpectedChange);
+
+        steps.savePurposeReference();
+        steps.assertPurposePreserved();
         assertThatThrownBy(steps::assertPurposePreserved)
                 .isInstanceOf(AssertionError.class)
-                .hasMessageContaining("metadataVersion");
+                .hasMessageContaining("description");
     }
 
     @Test
