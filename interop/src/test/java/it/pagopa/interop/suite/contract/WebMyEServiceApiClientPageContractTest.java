@@ -7,7 +7,7 @@ import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.web.client_management.infrastructure.page.MyEServiceClientPage;
+import it.pagopa.interop.web.client_management.infrastructure.page.MyEServiceApiClientPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-public class WebMyEServiceClientPageContractTest {
+public class WebMyEServiceApiClientPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private static final String EXPECTED_BREADCRUMBS_PATH = "Gestione dei client/Client e-service";
@@ -41,7 +41,7 @@ public class WebMyEServiceClientPageContractTest {
                         User.getTenantAdmin(Tenant.COMUNE_DI_MILANO),
                         Tenant.COMUNE_DI_MILANO
                 )
-                .on(MyEServiceClientPage.class)
+                .on(MyEServiceApiClientPage.class)
                 .tests(Stream.of(
                         new WebScenario<>(
                                 "My E-service client page shows the expected content and filters",

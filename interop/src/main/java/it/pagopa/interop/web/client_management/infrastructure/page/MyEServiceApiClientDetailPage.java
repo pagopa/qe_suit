@@ -7,8 +7,8 @@ import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
-@Url("${interop.web.base-url}/gestione-client/api-e-service")
-public interface MyEServiceClientPage extends Page {
+@Url("${interop.web.base-url}/gestione-client/api-e-service/${clientId}")
+public interface MyEServiceApiClientDetailPage extends Page {
 
     Breadcrumbs breadcrumbs();
 

@@ -44,6 +44,12 @@ public class BffClientCreationCommand implements ClientCreationCommand {
     }
 
     @Override
+    public ClientCreationCommand description(String description) {
+        clientSeed.description(description);
+        return this;
+    }
+
+    @Override
     public ClientCreationCommand alias(@Nullable String alias) {
         this.alias = alias;
         return this;
