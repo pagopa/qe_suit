@@ -10,6 +10,8 @@ import it.pagopa.send.common.journey.application.SendJourney;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.legal_notification.application.LegalNotificationUseCase;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
+import it.pagopa.send.common.legal_notification.domain.LegalNotificationRequestOutcome;
+import it.pagopa.send.common.legal_notification.domain.NotificationRefusalReason;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.RecipientSpecFactory;
 import it.pagopa.send.common.user.domain.User;
@@ -55,10 +57,37 @@ public class LegalNotificationSteps {
         sendJourney.sendNotification(currentUserSession.getUser(), NotificationStatus.ACCEPTED);
     }
 
+    /** Invia la notifica predisposta con dati non conformi: la validazione la deve rifiutare (REFUSED). */
+    @When("la notifica non conforme viene sottomessa")
+    public void submitNonCompliantNotification() {
+        sendJourney.sendNotification(currentUserSession.getUser(), NotificationStatus.REFUSED);
+    }
+
     /** Attende lo stato dell'ultima notifica, creata con gli step standard o con uno step che usa il Command. */
     @And("la notifica raggiunge lo stato {notificationStatus}")
     public void waitForNotificationStatus(NotificationStatus targetStatus) {
         sendJourney.waitForNotificationStatus(targetStatus);
+    }
+
+    /**
+     * L'ultima notifica creata ha superato la validazione, letta dal canale dello step: accettata o già oltre
+     * (consegna, perfezionamento, ...), perché dopo l'accettazione lo stato può avanzare prima della lettura.
+     */
+    @Then("{legalNotification} risulta accettata")
+    public void assertNotificationAccepted(LegalNotificationDomain created) {
+        NotificationStatus status = legalNotificationUseCase.readNotification(created.getIun()).getStatus();
+        Assertions.assertThat(status.isAccepted())
+                .as("La notifica %s non risulta accettata: stato %s", created.getIun(), status)
+                .isTrue();
+    }
+
+    /** La richiesta dell'ultima notifica sottomessa è stata rifiutata, con il codice d'errore del motivo. */
+    @Then("{legalNotificationRequest} risulta rifiutata per {refusalReason}")
+    public void assertRequestRefused(LegalNotificationRequestOutcome outcome, NotificationRefusalReason reason) {
+        Assertions.assertThat(outcome.status()).isEqualTo(NotificationStatus.REFUSED);
+        Assertions.assertThat(outcome.errorCodes())
+                .as("Codici d'errore del rifiuto della richiesta %s", outcome.notificationRequestId())
+                .contains(reason.errorCode());
     }
 
     @Then("la notifica legale creata è in stato {string}")

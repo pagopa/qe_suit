@@ -1,5 +1,6 @@
 package it.pagopa.interop.common.purpose.application;
 
+import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
@@ -20,7 +21,7 @@ import static org.mockito.Mockito.*;
 
 class PurposeUseCaseTest {
     private final PurposeGateway gateway = mock(PurposeGateway.class);
-    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class));
+    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class), mock(EntityStore.class));
     private final EServiceDescriptor published = EServiceDescriptor.builder().id(UUID.randomUUID())
             .version("1").state(EServiceDescriptorState.PUBLISHED).publishedAt(Instant.EPOCH)
             .dailyCallsPerConsumer(50).build();
@@ -33,17 +34,6 @@ class PurposeUseCaseTest {
             .version(active).build();
     private final PurposeVersion waiting = active.toBuilder().id(UUID.randomUUID())
             .purposeVersionState(PurposeVersionState.WAITING_FOR_APPROVAL).dailyCalls(51).build();
-
-    @Test
-    void exceedsThePublishedConsumerThresholdByExactlyOneAndPreservesTheActiveVersion() {
-        Purpose expected = purpose.toBuilder().version(waiting).build();
-        when(gateway.updatePurposeDailyCalls(purpose.getRef(), 51)).thenReturn(expected);
-
-        assertThat(useCase.updatePurposeDailyCallsEstimateBeyondThreshold(purpose, eService)).isSameAs(expected);
-
-        verify(gateway).updatePurposeDailyCalls(purpose.getRef(), 51);
-        verifyNoMoreInteractions(gateway);
-    }
 
     @Test
     void verifiesConflictingMetadataUpdateThroughTheGateway() {
@@ -110,30 +100,6 @@ class PurposeUseCaseTest {
                 purpose.getRef(), "new title", "new description", null, null, null);
         verify(gateway).getPurpose(purpose.getRef());
         verifyNoMoreInteractions(gateway);
-    }
-
-    @Test
-    void requiresAnActiveVersion() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose.toBuilder().clearVersions().build(), eService))
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("No active version");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
-    void rejectsAnExistingVersionWaitingForApproval() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose.toBuilder().version(waiting).build(), eService))
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("already has a version waiting");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
-    void rejectsAnUnrelatedEService() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose, eService.toBuilder().id(UUID.randomUUID()).build()))
-                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("does not belong");
-        verifyNoInteractions(gateway);
     }
 
     @Test

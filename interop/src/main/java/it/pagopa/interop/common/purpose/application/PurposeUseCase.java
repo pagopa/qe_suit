@@ -1,17 +1,23 @@
 package it.pagopa.interop.common.purpose.application;
 
+import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.kernel.domain.DelegationRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisForm;
+
 import it.pagopa.utils.async.PollingUtils;
 import jakarta.annotation.Nullable;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 @Service
@@ -19,6 +25,7 @@ import java.util.function.Consumer;
 public class PurposeUseCase {
     private final PurposeGateway purposeGateway;
     private final PurposeCommandFactory purposeCommandFactory;
+    private final EntityStore entityStore;
 
     public void shouldFailLinkToReceiveEService() {
         purposeGateway.shouldFailLinkToReceiveEService();
@@ -90,20 +97,17 @@ public class PurposeUseCase {
         );
     }
 
-    public Purpose updatePurposeDailyCallsEstimateBeyondThreshold(Purpose purpose, EService eService) {
+    public Purpose updatePurposeDailyCallsEstimateBeyondConsumerThreshold(Purpose purpose, int dailyCallsDelta) {
         PurposeVersion activeVersion = purpose.getLastActiveVersion();
+        EService linkedEService = entityStore.getByIdOrThrow(purpose.getEserviceId(), EService.class);
         if (activeVersion == null) {
             throw new IllegalStateException("No active version found for purpose " + purpose.getId());
         }
         if (purpose.getLastWaitingForApprovalVersion() != null) {
             throw new IllegalStateException("Purpose already has a version waiting for approval: " + purpose.getId());
         }
-        if (!eService.getId().equals(purpose.getEserviceId())) {
-            throw new IllegalArgumentException("E-service does not belong to purpose " + purpose.getId());
-        }
-        Integer threshold = eService.getActiveDescriptor().getDailyCallsPerConsumer();
-        int dailyCalls = threshold + 1;
-        return purposeGateway.updatePurposeDailyCalls(purpose.getRef(), dailyCalls);
+        Integer threshold = linkedEService.getActiveDescriptor().getDailyCallsPerConsumer();
+        return purposeGateway.updatePurposeDailyCalls(purpose.getRef(), threshold + dailyCallsDelta);
     }
 
     public Purpose createPurpose(EService eService, Consumer<PurposeCreateCommand> commandConfig) {
@@ -151,6 +155,42 @@ public class PurposeUseCase {
 
     public Purpose archivePurpose(Purpose purpose, PurposeVersion purposeVersion) {
         return purposeGateway.archivePurpose(purpose.getRef(), purposeVersion.getRef());
+    }
+
+    public void assignRiskAnalysisReviewers(
+            Purpose purpose,
+            RiskAnalysisReviewMode reviewMode,
+            List<UUID> reviewerIds
+    ) {
+        purposeGateway.assignRiskAnalysisReviewers(purpose.getRef(), reviewMode, reviewerIds);
+    }
+
+    public void submitRiskAnalysis(Purpose purpose) {
+        purposeGateway.submitRiskAnalysis(purpose.getRef());
+    }
+
+    public void submitRiskAnalysis(Purpose purpose, RiskAnalysisForm form) {
+        purposeGateway.submitRiskAnalysis(purpose.getRef(), form);
+    }
+
+    public void signRiskAnalysis(Purpose purpose, int metadataVersionToSign) {
+        purposeGateway.signRiskAnalysis(purpose.getRef(), metadataVersionToSign);
+    }
+
+    public void signRiskAnalysis(Purpose purpose) {
+        purposeGateway.signRiskAnalysis(purpose.getRef());
+    }
+
+    public void rejectRiskAnalysis(Purpose purpose, String rejectionReason) {
+        purposeGateway.rejectRiskAnalysis(purpose.getRef(), rejectionReason);
+    }
+
+    public RiskAnalysisForm getRiskAnalysisForm(Purpose purpose) {
+        return purposeGateway.getRiskAnalysisForm(purpose.getRef());
+    }
+
+    public void saveRiskAnalysisForm(Purpose purpose, RiskAnalysisForm form) {
+        purposeGateway.saveRiskAnalysisForm(purpose.getRef(), form);
     }
 
     // Proposta di refactor: https://pagopa.atlassian.net/browse/QA-19158

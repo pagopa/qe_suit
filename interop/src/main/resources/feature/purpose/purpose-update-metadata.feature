@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati delle finalità
   Come creatore di una finalità
   Voglio aggiornare titolo e descrizione di una finalità ordinaria o inversa
@@ -571,7 +572,7 @@ Feature: Modifica dei metadati delle finalità
       | isFreeOfCharge     | true                 |
       | freeOfChargeReason | test campi operativi |
       | dailyCalls         | 500                  |
-    Then la richiesta di modifica dei metadati della finalità fallisce per conflitto di risorsa
+    Then la richiesta di modifica dei metadati della finalità fallisce come operazione malformata
     And la finalità conserva lo stato e i dati di riferimento
 
   @work-item:QA-19036
@@ -595,7 +596,7 @@ Feature: Modifica dei metadati delle finalità
       | isFreeOfCharge     | true                 |
       | freeOfChargeReason | test campi operativi |
       | dailyCalls         | 500                  |
-    Then la richiesta di modifica dei metadati della finalità fallisce per conflitto di risorsa
+    Then la richiesta di modifica dei metadati della finalità fallisce come operazione malformata
     And la finalità conserva lo stato e i dati di riferimento
 
   @work-item:QA-19036

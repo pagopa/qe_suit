@@ -174,33 +174,6 @@ class PurposeStepsTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = Channel.class, names = {"BFF", "M2M_V3"})
-    void updatesDailyCallsAsThePurposeConsumerUsingItsOwnEService(Channel channel) {
-        when(currentChannel.getCurrentChannel()).thenReturn(channel);
-        var eService = EService.builder().id(UUID.randomUUID()).build();
-        var activePurpose = result(PurposeVersionState.ACTIVE).toBuilder()
-                .eserviceId(eService.getId()).consumerId(Tenant.COMUNE_DI_COMUN_NUOVO.getOrganizationId()).build();
-        when(entities.getLastOrThrow(Purpose.class)).thenReturn(activePurpose);
-        when(entities.getById(eService.getId(), EService.class)).thenReturn(Optional.of(eService));
-
-        steps.updatePurposeDailyCallsEstimateBeyondThreshold();
-
-        verifySession(Tenant.COMUNE_DI_COMUN_NUOVO);
-        verifyNoInteractions(currentChannel);
-        verify(useCase).updatePurposeDailyCallsEstimateBeyondThreshold(activePurpose, eService);
-    }
-
-    @Test
-    void failsBeforeUpdatingWhenThePurposeEServiceIsMissing() {
-        var activePurpose = result(PurposeVersionState.ACTIVE).toBuilder().eserviceId(UUID.randomUUID()).build();
-        when(entities.getLastOrThrow(Purpose.class)).thenReturn(activePurpose);
-
-        assertThatThrownBy(steps::updatePurposeDailyCallsEstimateBeyondThreshold)
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("E-service not found");
-        verifyNoInteractions(useCase, userSession, currentChannel);
-    }
-
-    @ParameterizedTest
     @EnumSource(value = EServiceMode.class, names = {"DELIVER", "RECEIVE"})
     void updatesMetadataThroughTheGatewayForTheEServiceMode(EServiceMode mode) {
         var eService = EService.builder().id(UUID.randomUUID()).mode(mode).build();

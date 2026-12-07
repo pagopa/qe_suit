@@ -59,7 +59,8 @@ public class SendHttpContractValidator {
 
     public HttpContractStages.ApiCallSelectionStage as(UserAlias alias) {
         Objects.requireNonNull(alias, "alias must not be null");
-        HttpContractAuthentication authentication = () -> currentUserSession.setUser(userProvider.resolve(alias));
+        User resolved = userProvider.resolve(alias);
+        HttpContractAuthentication authentication = () -> currentUserSession.setUser(resolved);
         return operationSupplier -> delegate.apiCall(authentication, operationSupplier);
     }
 
