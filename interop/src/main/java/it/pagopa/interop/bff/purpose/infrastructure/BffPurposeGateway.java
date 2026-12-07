@@ -231,6 +231,16 @@ public class BffPurposeGateway implements PurposeGateway {
     }
 
     @Override
+    public Purpose activateOrAwaitApproval(PurposeRef purposeRef, PurposeVersionRef purposeVersionRef) {
+        restClient.activatePurposeVersion(purposeRef.id(), purposeVersionRef.id(), getDelegation(null))
+                .withPolling(PollingStrategy.UNTIL_SUCCESS);
+        return PollingUtils.pollUntil(() -> getPurpose(purposeRef), purpose ->
+                purpose.findVersionById(purposeVersionRef.id()).map(version ->
+                        version.getPurposeVersionState() == PurposeVersionState.ACTIVE
+                                || version.getPurposeVersionState() == PurposeVersionState.WAITING_FOR_APPROVAL).orElse(false));
+    }
+
+    @Override
     public Purpose rejectPurpose(PurposeRef purposeRef, PurposeVersionRef purposeVersionRef, String rejectionReason) {
         restClient.rejectPurposeVersion(
                 purposeRef.id(), purposeVersionRef.id(), new RejectPurposeVersionPayload().rejectionReason(rejectionReason)

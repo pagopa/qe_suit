@@ -110,6 +110,10 @@ public class PurposeUseCase {
         return purposeGateway.updatePurposeDailyCalls(purpose.getRef(), threshold + dailyCallsDelta);
     }
 
+    public Purpose updatePurposeDailyCalls(Purpose purpose, int dailyCalls) {
+        return purposeGateway.updatePurposeDailyCalls(purpose.getRef(), dailyCalls);
+    }
+
     public Purpose createPurpose(EService eService, Consumer<PurposeCreateCommand> commandConfig) {
         PurposeCreateCommand defaultCommand = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
         commandConfig.accept(defaultCommand);
@@ -139,6 +143,10 @@ public class PurposeUseCase {
 
     public Purpose activatePurpose(Purpose purpose, PurposeVersion purposeVersion, @Nullable DelegationRef delegationRef) {
         return purposeGateway.activatePurpose(purpose.getRef(), purposeVersion.getRef(), delegationRef);
+    }
+
+    public Purpose activateOrAwaitApproval(Purpose purpose, PurposeVersion version) {
+        return purposeGateway.activateOrAwaitApproval(purpose.getRef(), version.getRef());
     }
 
     public Purpose rejectPurpose(Purpose purpose, PurposeVersion purposeVersion, String rejectionReason) {

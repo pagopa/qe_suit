@@ -29,7 +29,10 @@ public enum User implements InteropActor {
     D_ALIGHIERI(SECURITY, UUID.fromString("e490f02e-9429-4b38-bb11-ddb8a561fb62"), "DanteAlighieri", "test", new Tenant[]{SOGECAP}),
     D_ALIGHIERI_SUPPORT(SUPPORT, UUID.fromString("e490f02e-9429-4b38-bb11-ddb8a561fb62"), "DanteAlighieri", "test", new Tenant[]{SOGECAP}),
     C_MARINI(REVIEWER, UUID.fromString("c1c8ec42-82b2-4ea3-8088-f18846668d23"), "cmarini", "test", new Tenant[]{SOGECAP}),
-    MICHELANGELO(VIEWER, UUID.fromString("29d47f36-85d2-42a2-aa49-f520e16d9e00"), "michelangelo", "password123", new Tenant[]{SOGECAP});
+    MICHELANGELO(VIEWER, UUID.fromString("29d47f36-85d2-42a2-aa49-f520e16d9e00"), "michelangelo", "password123", new Tenant[]{SOGECAP}),
+    DASHBOARD_01_ADMIN(ADMIN, Tenant.configuredUuid("qa.dashboard.01.admin-id"), null, null, new Tenant[]{PA_DASHBOARD_01}),
+    DASHBOARD_EMPTY_ADMIN(ADMIN, Tenant.configuredUuid("qa.dashboard.empty.admin-id"), null, null, new Tenant[]{PA_DASHBOARD_EMPTY}),
+    DASHBOARD_AGID_ADMIN(ADMIN, Tenant.configuredUuid("qa.dashboard.agid.admin-id"), null, null, new Tenant[]{AGID});
 
     private final UserRole role;
     private final UUID userId;
@@ -43,6 +46,7 @@ public enum User implements InteropActor {
 
     public static User getTenantUser(Tenant tenant, UserRole role) {
         return Arrays.stream(User.values()).filter(user -> user.getRole() == role)
+                .filter(user -> user.getUserId() != null)
                 .filter(user -> Arrays.asList(user.getTenants()).contains(tenant))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(String.format("No user found in tenant %s for role %s", tenant.name(), role.name())));
@@ -55,6 +59,7 @@ public enum User implements InteropActor {
 
     public static List<User> getTenantUsers(Tenant tenant, UserRole role) {
         List<User> users = Arrays.stream(User.values()).filter(user -> user.getRole() == role)
+                .filter(user -> user.getUserId() != null)
                 .filter(user -> Arrays.asList(user.getTenants()).contains(tenant))
                 .toList();
         if (users.isEmpty()) {

@@ -16,6 +16,10 @@ public class TenantUseCase {
         tenantGateway.ensureProducerDelegationEnabled(java.util.Objects.requireNonNull(tenantRef));
     }
 
+    public void ensureConsumerDelegationEnabled(TenantRef tenantRef) {
+        tenantGateway.ensureConsumerDelegationEnabled(java.util.Objects.requireNonNull(tenantRef));
+    }
+
     public void enableProducerDelegationAvailability(TenantRef tenantRef) {
         tenantGateway.enableProducerDelegationAvailability(tenantRef);
     }

@@ -130,6 +130,7 @@ public class EServiceDescriptorUseCase {
             command.dailyCallsTotal(descriptor.getDailyCallsTotal());
         }
         if (descriptor.getAttributes() != null) command.attributes(descriptor.getAttributes());
+        if (descriptor.getAgreementApprovalPolicy() != null) command.agreementApprovalPolicy(descriptor.getAgreementApprovalPolicy());
         if (descriptor.getInterfaceDocument() != null) {
             command.apiInterface(null);
         }

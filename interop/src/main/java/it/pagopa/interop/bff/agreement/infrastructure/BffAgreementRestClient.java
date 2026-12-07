@@ -75,4 +75,7 @@ public class BffAgreementRestClient extends RestClient {
                 Void.class
         );
     }
+    public TestChain<Agreement> upgrade(UUID agreementId) {
+        return execute(() -> agreementsApi.upgradeAgreement().agreementIdPath(agreementId).execute(Function.identity()), Agreement.class);
+    }
 }

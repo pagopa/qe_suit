@@ -37,6 +37,7 @@ public class EServiceCreationJourneySteps {
             interopJourney
                     .withProducer(configuration.getProducer(), UserRole.ADMIN)
                     .createEService(command);
+            configureDescriptor(configuration, EServiceDescriptorState.DRAFT);
         }
     }
 
@@ -48,10 +49,26 @@ public class EServiceCreationJourneySteps {
 
             interopJourney
                     .withProducer(configuration.getProducer(), UserRole.ADMIN)
-                    .createEService(command)
-                    .prepareEServiceDescriptorForPublication(1)
-                    .publishDescriptor(1);
+                    .createEService(command);
+            if (!configureDescriptor(configuration, EServiceDescriptorState.PUBLISHED)) {
+                interopJourney.prepareEServiceDescriptorForPublication(1).publishDescriptor(1);
+            }
         }
+    }
+
+    private boolean configureDescriptor(EServicePreparationConfiguration configuration, EServiceDescriptorState state) {
+        if (configuration.getDailyCallsTotal() == null && configuration.getDailyCallsPerConsumer() == null
+                && configuration.getApprovalPolicy() == null) return false;
+        interopJourney.updateDescriptor(update -> {
+            if (configuration.getDailyCallsTotal() != null) update.dailyCallsTotal(configuration.getDailyCallsTotal());
+            if (configuration.getDailyCallsPerConsumer() != null) update.dailyCallsPerConsumer(configuration.getDailyCallsPerConsumer());
+            if (configuration.getApprovalPolicy() != null) update.agreementApprovalPolicy(switch (configuration.getApprovalPolicy()) {
+                case "automatica" -> AgreementApprovalPolicy.AUTOMATIC;
+                case "manuale" -> AgreementApprovalPolicy.MANUAL;
+                default -> throw new IllegalArgumentException("Unknown approval policy: " + configuration.getApprovalPolicy());
+            });
+        }, state);
+        return true;
     }
 
     @Given("un EService/eservice creato da/dal {tenant} con una richiesta di fruizione e una finalità associate da/dal {tenant}")

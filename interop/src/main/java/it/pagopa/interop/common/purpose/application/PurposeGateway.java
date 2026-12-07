@@ -59,6 +59,10 @@ public interface PurposeGateway extends Plugin<Channel> {
 
     Purpose activatePurpose(PurposeRef purposeRef, PurposeVersionRef purposeVersionRef, @Nullable DelegationRef delegationRef);
 
+    default Purpose activateOrAwaitApproval(PurposeRef purposeRef, PurposeVersionRef versionRef) {
+        throw new UnsupportedOperationException("Activate-or-await-approval is not supported by this channel");
+    }
+
     Purpose rejectPurpose(PurposeRef purposeRef, PurposeVersionRef purposeVersionRef, String rejectionReason);
 
     Purpose askForApprovalPurpose(PurposeRef purposeRef, PurposeVersionRef purposeVersionRef, @Nullable DelegationRef delegationRef);

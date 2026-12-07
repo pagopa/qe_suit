@@ -50,4 +50,14 @@ public class EServicePreparationConfiguration {
     @JsonSetter(nulls = Nulls.FAIL)
     private ConfiguredBoolean asyncExchange = ConfiguredBoolean.DEFAULT;
 
+    @JsonAlias("chiamate giornaliere totali")
+    @jakarta.validation.constraints.Positive
+    private Integer dailyCallsTotal;
+
+    @JsonAlias("chiamate giornaliere per fruitore")
+    @jakarta.validation.constraints.Positive
+    private Integer dailyCallsPerConsumer;
+
+    @JsonAlias("approvazione richieste di fruizione")
+    private String approvalPolicy;
 }

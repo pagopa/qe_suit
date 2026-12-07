@@ -25,7 +25,7 @@ public class CommonParameterTypes {
         return M2MRole.valueOf(name);
     }
 
-    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur")
+    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur|PA Dashboard 01|PA Dashboard Vuota")
     public Tenant tenant(String tenant) {
         return Tenant.fromAlias(tenant);
     }

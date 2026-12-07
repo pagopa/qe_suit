@@ -61,10 +61,12 @@ Feature: Consultazione dei fruitori per saturazione
       | alias  | nome              |
       | ATTR-1 | Dashboard Quota A |
       | ATTR-2 | Dashboard Quota B |
+      | ATTR-BASE | Dashboard Quota Standard |
     And i seguenti attributi certificati assegnati agli enti:
       | attributo | ente   |
       | ATTR-1    | PagoPA |
       | ATTR-2    | PagoPA |
+      | ATTR-BASE | AgID |
     And i seguenti e-service in bozza:
       | alias | erogatore        | nome                     | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
       | ES-1  | Comune di Milano | Dashboard Quota Fruitore | 5000                        | 1000                              | automatica                          |
@@ -72,6 +74,7 @@ Feature: Consultazione dei fruitori per saturazione
       | attributo | chiamate giornaliere per fruitore |
       | ATTR-1    | 1500                              |
       | ATTR-2    | 2000                              |
+      | ATTR-BASE | non personalizzata |
     And la versione 1 dell'e-service "ES-1" del Comune di Milano pubblicata
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
