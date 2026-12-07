@@ -39,10 +39,11 @@ public interface AbstractOneIdPage extends AbstractPage {
     Optional<OneTrustBanner> oneTrustBanner();
 
     default void loginWithSpid(User user) {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
+        // il banner può essere ancora in dissolvenza: va atteso, altrimenti il suo sfondo copre "Entra con SPID"
+        oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
         authArea().spidButton().click();
         // il banner può comparire dopo "Entra con SPID" e coprire il dialog dei provider
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
+            oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         authArea().providerDialog().selectFakeProvider();
         loginForm().loginWith(user);
     }
