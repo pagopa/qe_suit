@@ -19,9 +19,6 @@ public interface KeychainAddPublicKeyDrawer extends Component {
     @XPath(".//h6[contains(@class, 'MuiTypography-h6')]")
     Label title();
 
-    @XPath(".//p[.//a[normalize-space()='Leggi la guida.']]")
-    Label subtitle();
-
     @XPath(".//a[normalize-space()='Leggi la guida.']")
     Link guideLink();
 

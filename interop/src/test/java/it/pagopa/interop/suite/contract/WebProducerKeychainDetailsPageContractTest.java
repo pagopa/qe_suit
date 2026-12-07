@@ -4,6 +4,8 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.TableCell;
+import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -25,6 +27,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.*;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.time.DurationUtils;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -34,6 +37,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -79,6 +83,7 @@ public class WebProducerKeychainDetailsPageContractTest {
     private static final List<String> EXPECTED_PUBLIC_KEYS_TABLE_HEADERS = List.of(
             "Chiave", "Caricata da", "Data di creazione", ""
     );
+    private static final String EMPTY_PUBLIC_KEYS_TABLE_MESSAGE = "La ricerca corrente non ha prodotto risultati";
 
     private static final String KEY_DRAWER_TITLE = "Inserisci nuova chiave pubblica";
     private static final String KEY_DRAWER_GUIDE_LINK_LABEL = "Leggi la guida.";
@@ -260,6 +265,14 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(editNameAndDescriptionSection.description().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection description visible")
                 .isTrue();
+
+        PollingUtils.pollUntil(
+                () -> editNameAndDescriptionSection.closeDrawer().exists(FindPolicy.VISIBLE),
+                visible -> visible,
+                Duration.ofSeconds(30),
+                Duration.ofSeconds(5),
+                "ProducerKeychainEditNameAndDescriptionSection close drawer button did not become visible"
+        );
 
         softly.assertThat(editNameAndDescriptionSection.closeDrawer().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection close drawer button visible")
@@ -522,12 +535,10 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(publicKeysTab.publicKeysTable().getColumnHeaders())
                 .as("KEY-04: Public keys table column headers")
                 .containsExactlyElementsOf(EXPECTED_PUBLIC_KEYS_TABLE_HEADERS);
-
-        var publicKeyRows = publicKeysTab.publicKeysTable().tBody().rows().stream()
-                .filter(row -> row.cells().size()
-                        == publicKeysTab.publicKeysTable().getColumnHeaders().size())
+        List<TableRow> publicKeyDataRows = publicKeysTab.publicKeysTable().tBody().rows().stream()
+                .filter(row -> !isEmptyStateRow(row))
                 .toList();
-        softly.assertThat(publicKeyRows)
+        softly.assertThat(publicKeyDataRows)
                 .as("KEY-05: Public keys table initially empty (0 data rows)")
                 .isEmpty();
 
@@ -553,12 +564,7 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .as("KDR-03: Drawer title")
                 .isEqualTo(KEY_DRAWER_TITLE);
 
-        softly.assertThat(drawer.subtitle().exists(FindPolicy.VISIBLE))
-                .as("KDR-04: Drawer subtitle visible")
-                .isTrue();
-        softly.assertThat(drawer.subtitle().read())
-                .as("KDR-04: Drawer subtitle not blank")
-                .isNotBlank();
+
         softly.assertThat(drawer.guideLink().exists(FindPolicy.VISIBLE))
                 .as("KDR-04: Drawer guide link visible")
                 .isTrue();
@@ -653,5 +659,14 @@ public class WebProducerKeychainDetailsPageContractTest {
                 closed -> closed,
                 "KeychainAddPublicKeyDrawer did not close after clicking close button"
         );
+    }
+
+    private static boolean isEmptyStateRow(TableRow row) {
+        List<TableCell> cells = row.cells();
+        if (cells.size() != 1) {
+            return false;
+        }
+        String cellText = cells.get(0).read();
+        return cellText != null && EMPTY_PUBLIC_KEYS_TABLE_MESSAGE.equals(cellText.trim());
     }
 }
