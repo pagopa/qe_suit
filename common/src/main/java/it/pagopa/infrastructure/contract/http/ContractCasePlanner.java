@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.fuzzing.FuzzCase;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.Node;
 import it.pagopa.infrastructure.objectgraph.NodePath;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphQuery;
@@ -47,8 +48,12 @@ final class ContractCasePlanner {
     }
 
     private List<GeneratedContractCase> planScope(RequestScope scope, ScopePlanState<?> state) {
+        Set<NodePath> personalDataTargets = scope == RequestScope.PAYLOAD
+                ? resolvePersonalDataTargets(state) : Set.of();
         List<FuzzCase> includedCases = state.fuzzCases().stream()
                 .filter(fuzzCase -> !policy.isSkipped(fuzzCase.mutation().scenario()))
+                .filter(fuzzCase -> !PersonalDataSample.isPersonalDataScenario(fuzzCase.mutation().scenario())
+                        || personalDataTargets.contains(fuzzCase.target()))
                 .toList();
         if (includedCases.isEmpty()) {
             return List.of();
@@ -66,6 +71,20 @@ final class ContractCasePlanner {
             out.add(new GeneratedContractCase(scope, fuzzCase.target(), fuzzCase.mutation(), selection.expectation(), selection.origin()));
         }
         return out;
+    }
+
+    private Set<NodePath> resolvePersonalDataTargets(ScopePlanState<?> state) {
+        Set<NodePath> paths = new LinkedHashSet<>();
+        for (TargetExpression<?> expression : state.overrides().personalDataTargets()) {
+            Node node = state.graph().find(resolveQuery(state.sourceType(), expression));
+            if (node.javaType() != String.class) {
+                throw new ContractHttpException("Personal data target must be a String: " + node.path());
+            }
+            if (!paths.add(node.path())) {
+                throw new ContractHttpException("Duplicate personal data target: " + node.path());
+            }
+        }
+        return Set.copyOf(paths);
     }
 
     /**

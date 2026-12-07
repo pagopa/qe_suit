@@ -9,6 +9,7 @@ import it.pagopa.infrastructure.fuzzing.FuzzCasePlanner;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.infrastructure.fuzzing.JacksonFuzzMutationApplier;
 import it.pagopa.infrastructure.fuzzing.NullAndMissingRule;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.fuzzing.ScalarRule;
 import it.pagopa.infrastructure.objectgraph.DefaultObjectGraphDecomposer;
 import it.pagopa.infrastructure.objectgraph.JacksonObjectDecomposer;
@@ -110,6 +111,7 @@ class PstPipelineEquivalenceTest {
                 .toList();
 
         assertEquals(runtime, pst);
+        assertTrue(pst.stream().noneMatch(tuple -> PersonalDataSample.isPersonalDataScenario(tuple.scenario())));
 
         assertTrue(pst.stream().anyMatch(tuple ->
                 tuple.validity() == ContractValidity.VALID));
@@ -378,7 +380,8 @@ class PstPipelineEquivalenceTest {
     private PstConfig loadConfig(boolean withOverride) throws Exception {
         StringBuilder yaml = new StringBuilder("successStatus: 201\nscenarioStatus:\n");
         for (FuzzScenario scenario : FuzzScenario.values()) {
-            yaml.append("  ").append(scenario).append(": ").append(400 + scenario.ordinal()).append("\n");
+            int status = PersonalDataSample.isPersonalDataScenario(scenario) ? 400 : 400 + scenario.ordinal();
+            yaml.append("  ").append(scenario).append(": ").append(status).append("\n");
         }
         if (withOverride) {
             yaml.append("overrides:\n")

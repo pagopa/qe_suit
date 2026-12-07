@@ -2,6 +2,7 @@ package it.pagopa.interop.suite.contract;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.infrastructure.contract.http.TargetExpression;
@@ -15,6 +16,7 @@ import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.contract.InteropHttpContractValidator;
+import it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -22,9 +24,13 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CatalogFilterPayload;
+import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceDescriptionUpdateSeed;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceMode;
+import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceNameUpdateSeed;
+import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceSeed;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTechnology;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PatchUpdateEServiceSeed;
+import it.pagopa.interop.generated.openapi.clients.bff.model.UpdateEServiceSeed;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
@@ -62,6 +68,8 @@ public class BffEServiceContractTest {
     private final ObjectMapper objectMapper;
 
     private static final List<String> ATTRIBUTE_GROUPS = List.of("certified", "declared", "verified");
+    // Personal-data assertions check the Italian BFF copy.
+    private static final Consumer<RequestSpecBuilder> ITALIAN = spec -> spec.addHeader("Accept-Language", "it");
 
     public BffEServiceContractTest(ApiClient apiClient,
             @Qualifier("bffInteropHttpContractValidator") InteropHttpContractValidator httpContractValidator,
@@ -75,43 +83,51 @@ public class BffEServiceContractTest {
         this.objectMapper = objectMapper;
     }
 
+    @Tag("work-item:QA-19839")
     @TestFactory
     Stream<DynamicTest> createEService() {
-        return httpContractValidator
+        var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().createEService())
-                .payload(requestFactory::creationRequest)
-                .tests();
+                .apiCall(() -> apiClient.eservices().createEService().reqSpec(ITALIAN))
+                .payload(requestFactory::creationRequest);
+        return PersonalDataContractSupport.bffBoth(stage, objectMapper, "createEService",
+                EServiceSeed::getName, EServiceSeed::getDescription).tests();
     }
 
+    @Tag("work-item:QA-19839")
     @TestFactory
     Stream<DynamicTest> updateEServiceById() {
-        return httpContractValidator
+        var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().updateEServiceById())
+                .apiCall(() -> apiClient.eservices().updateEServiceById().reqSpec(ITALIAN))
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.DRAFT)))
-                .payload(requestFactory::updateRequest)
-                .tests();
+                .payload(requestFactory::updateRequest);
+        return PersonalDataContractSupport.bffBoth(stage, objectMapper, "updateEServiceById",
+                UpdateEServiceSeed::getName, UpdateEServiceSeed::getDescription).tests();
     }
 
+    @Tag("work-item:QA-19839")
     @TestFactory
     Stream<DynamicTest> updateEServiceName() {
-        return httpContractValidator
+        var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().updateEServiceName())
+                .apiCall(() -> apiClient.eservices().updateEServiceName().reqSpec(ITALIAN))
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
-                .payload(requestFactory::updateNameRequest)
-                .tests();
+                .payload(requestFactory::updateNameRequest);
+        return PersonalDataContractSupport.bffName(stage, objectMapper, "updateEServiceName",
+                EServiceNameUpdateSeed::getName).tests();
     }
 
+    @Tag("work-item:QA-19839")
     @TestFactory
     Stream<DynamicTest> updateEServiceDescription() {
-        return httpContractValidator
+        var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().updateEServiceDescription())
+                .apiCall(() -> apiClient.eservices().updateEServiceDescription().reqSpec(ITALIAN))
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
-                .payload(requestFactory::updateDescriptionRequest)
-                .tests();
+                .payload(requestFactory::updateDescriptionRequest);
+        return PersonalDataContractSupport.bffDescription(stage, objectMapper, "updateEServiceDescription",
+                EServiceDescriptionUpdateSeed::getDescription).tests();
     }
 
     @Tag("private-catalog")
@@ -251,11 +267,12 @@ public class BffEServiceContractTest {
                 .get(EService.class);
     }
 
+    @Tag("work-item:QA-19839")
     @TestFactory
     Stream<DynamicTest> patchUpdateEServiceById() {
-        return httpContractValidator
+        var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().patchUpdateEServiceById())
+                .apiCall(() -> apiClient.eservices().patchUpdateEServiceById().reqSpec(ITALIAN))
                 .pathParams(() -> Map.of("eServiceId", createEService(EServiceDescriptorState.DRAFT).getId()))
                 .payload(() -> metadataSeed()
                         .technology(EServiceTechnology.REST)
@@ -264,7 +281,9 @@ public class BffEServiceContractTest {
                         .isConsumerDelegable(true)
                         .isClientAccessDelegable(true)
                         .personalData(false)
-                        .asyncExchange(false))
+                        .asyncExchange(false));
+        return PersonalDataContractSupport.bffBoth(stage, objectMapper, "patchUpdateEServiceById",
+                        PatchUpdateEServiceSeed::getName, PatchUpdateEServiceSeed::getDescription)
                 .targets(FuzzScenario.REMOVED, expectSuccess(), ALL_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, expectSuccess(), NULLABLE_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), NON_NULLABLE_FIELDS)

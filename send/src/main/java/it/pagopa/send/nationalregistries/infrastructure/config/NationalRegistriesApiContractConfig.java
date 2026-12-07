@@ -5,6 +5,7 @@ import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.infrastructure.fuzzing.FuzzEngine;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -44,6 +45,7 @@ public class NationalRegistriesApiContractConfig {
         return HttpContractPolicy.builder()
                 .successStatus(200)
                 .scenarioStatus(List.of(FuzzScenario.values()), 400)
+                .skipScenario(PersonalDataSample.scenarios())
                 .build();
     }
 }

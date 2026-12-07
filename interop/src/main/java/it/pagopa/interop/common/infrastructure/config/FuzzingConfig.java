@@ -81,7 +81,7 @@ public class FuzzingConfig {
 
     @Bean("payloadFuzzCasePlanner")
     FuzzCasePlanner payloadFuzzCasePlanner(InteropFuzzingProfile fuzzingProfile) {
-        return fuzzingProfile.payloadPlanner();
+        return fuzzingProfile.runtimePayloadPlanner();
     }
 
     @Bean("pathParamsFuzzCasePlanner")

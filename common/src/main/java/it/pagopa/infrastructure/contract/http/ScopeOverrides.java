@@ -14,6 +14,21 @@ import java.util.function.Consumer;
 final class ScopeOverrides {
     private final EnumMap<FuzzScenario, Consumer<Response>> scenarioOverrides = new EnumMap<>(FuzzScenario.class);
     private final List<TargetOverride> targetOverrides = new ArrayList<>();
+    private final List<TargetExpression<?>> personalDataTargets = new ArrayList<>();
+
+    void allowPersonalDataAt(List<? extends TargetExpression<?>> targets) {
+        if (targets == null || targets.isEmpty()) {
+            throw new ContractHttpException("personal data targets must not be empty");
+        }
+        if (targets.stream().anyMatch(Objects::isNull)) {
+            throw new ContractHttpException("personal data targets must not contain null elements");
+        }
+        personalDataTargets.addAll(targets);
+    }
+
+    List<TargetExpression<?>> personalDataTargets() {
+        return List.copyOf(personalDataTargets);
+    }
 
     void addScenario(List<FuzzScenario> scenarios, Consumer<Response> expectation) {
         validateScenarios(scenarios);
