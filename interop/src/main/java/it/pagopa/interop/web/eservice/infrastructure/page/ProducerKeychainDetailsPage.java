@@ -17,9 +17,6 @@ public interface ProducerKeychainDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//a[contains(@class, 'MuiButton-root') and normalize-space()='Torna ai tuoi portachiavi']")
-    Link backToKeychainsLink();
-
     @XPath(".//h1")
     Label pageTitle();
 
