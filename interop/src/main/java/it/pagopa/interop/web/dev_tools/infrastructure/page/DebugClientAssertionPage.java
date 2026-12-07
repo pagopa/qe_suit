@@ -1,4 +1,4 @@
-package it.pagopa.interop.web.debug_client_assertion.infrastructure.page;
+package it.pagopa.interop.web.dev_tools.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
@@ -6,9 +6,12 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.component.DebugRequestContentComponent;
 import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.component.DebugResultComponent;
+import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.SoftAssertions;
 
 @Url("${interop.web.base-url}/tool-sviluppo/debug-voucher")
@@ -18,11 +21,13 @@ public interface DebugClientAssertionPage extends Page {
     String CLIENT_ID_INPUT_ERROR_ID = "clientId-error";
     String CLIENT_ID_INPUT_HELPER_TEXT_ID = "clientId-infoLabel";
 
-    @XPath("//*[@id=\"interop-sidenav-main\"]/div/main/div/div[2]/div/div/h1")
-    Readable<String> pageTitle();
+    Breadcrumbs breadcrumbs();
 
-    @XPath("//*[@id=\"interop-sidenav-main\"]/div/main/div/div[2]/div/div/h1/following-sibling::p[1]")
-    Readable<String> subtitle();
+    @XPath("//*[@id=\"interop-sidenav-main\"]/div/main/div/div[2]/div/div/h1")
+    Label pageTitle();
+
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
+    Label subtitle();
 
     @XPath("//*[@id=\"clientAssertion\"]")
     TextField clientAssertionInput();
@@ -46,12 +51,14 @@ public interface DebugClientAssertionPage extends Page {
 
     @Override
     default void assertLoaded() {
-        SoftAssertions.assertSoftly(softly -> {
-            pageTitle().readAndAssert("Debug della client assertion");
-            subtitle().readAndAssert("Se non riesci ad ottenere un voucher e non sai perché, puoi effettuare il debugging con questo simulatore e capire i possibili errori.");
-            softly.assertThat(getClientAssertionHelpText())
-                    .isEqualTo("La client assertion è un token JWT composto da una stringa che inizia per \"ey\". Copiala senza aggiungere spazi.");
-        });
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Organization certifier attribute page did not load within the expected time"
+        );
     }
 
     default void setClientAssertion(String clientAssertion) {

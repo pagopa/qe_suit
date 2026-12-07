@@ -7,7 +7,7 @@ import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.DebugClientAssertionPage;
+import it.pagopa.interop.web.dev_tools.infrastructure.page.DebugClientAssertionPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -35,6 +35,8 @@ public class WebDebugClientAssertionContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    private static final String EXPECTED_BREADCRUMBS_PATH = "Strumenti per lo sviluppo/Debug client assertion";
+
     @TestFactory
     Stream<DynamicTest> shouldValidateDebugClientAssertionForm() {
         return webContractValidator
@@ -48,6 +50,24 @@ public class WebDebugClientAssertionContractTest {
 
     private Stream<WebScenario<DebugClientAssertionPage>> scenarios() {
         return Stream.of(
+                new WebScenario<>(
+                        "pagina mostra breadcrumbs, titolo e sottotitolo",
+                        page -> {
+                        },
+                        page -> {
+                            //--Start assertions for QA-18872 - QA-19844
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+
+                            Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
+                                    .as("Breadcrumbs should be present and in the correct order")
+                                    .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
+                            Assertions.assertThat(page.pageTitle().read()).as("The page title must be correct").isEqualTo("Debug della client assertion");
+                            Assertions.assertThat(page.subtitle().read()).as("The page subtitle must be correct")
+                                    .isEqualTo("Usa il simulatore per verificare la richiesta del voucher e individuare eventuali errori.");
+                            //--End assertions for QA-18872 - QA-19844
+                        }
+                ),
+
                 new WebScenario<>(
                         "client assertion vuota",
                         page -> {

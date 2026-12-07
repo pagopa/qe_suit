@@ -59,12 +59,14 @@ public class WebOrganizationCertifierAttributePageContractTest {
                                 page -> {
                                 },
                                 page -> {
+                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     backButtonAbsenceCheck();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
                                     Assertions.assertThat(page.title().read()).as("The page title must be the attribute name").isEqualTo(attribute.getName());
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

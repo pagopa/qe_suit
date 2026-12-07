@@ -2,7 +2,7 @@ package it.pagopa.interop.web.debug_client_assertion.infrastructure;
 
 import io.cucumber.spring.ScenarioScope;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
-import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.DebugClientAssertionPage;
+import it.pagopa.interop.web.dev_tools.infrastructure.page.DebugClientAssertionPage;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.context.annotation.Bean;

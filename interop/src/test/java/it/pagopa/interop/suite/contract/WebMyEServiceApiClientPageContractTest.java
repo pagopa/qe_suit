@@ -48,7 +48,6 @@ public class WebMyEServiceApiClientPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-
                                     //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())

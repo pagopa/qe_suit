@@ -63,7 +63,6 @@ public class WebMyEServiceApiClientKeyDetailPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-
                                     //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     backButtonAbsenceCheck();

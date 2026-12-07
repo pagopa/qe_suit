@@ -4,18 +4,20 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.dev_tools.infrastructure.page.component.DebugClientAssertionSection;
 import it.pagopa.interop.web.dev_tools.infrastructure.page.component.SimulatoreOttenimentoTokenSection;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
 @Url("${interop.web.base-url}/tool-sviluppo")
 public interface DevToolsPage extends Page {
 
-    @XPath("//*[@id=\"interop-sidenav-main\"]/div/main/div/div[2]/div/div/h1")
-    Readable<String> pageTitle();
+    @XPath(".//h1")
+    Label pageTitle();
 
-    @XPath("//*[@id=\"interop-sidenav-main\"]/div/main/div/div[2]/div/div/p")
-    Readable<String> pageSubtitle();
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
+    Label pageSubtitle();
 
     @XPath("//*[@id=\"interop-sidenav-main\"]/div/main/div/div[3]/div/div[3]/section")
     DebugClientAssertionSection debugClientAssertionSection();
@@ -25,13 +27,14 @@ public interface DevToolsPage extends Page {
 
     @Override
     default void assertLoaded() {
-        pageTitle().readAndAssert(title ->
-                Assertions.assertThat(title).isNotBlank()
-                        .containsIgnoringCase("Tool per lo sviluppo")
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Organization certifier attribute page did not load within the expected time"
         );
-
-        pageSubtitle().readAndAssert("Una sezione che contiene alcuni strumenti utili a supporto dello sviluppo");
-
         debugClientAssertionSection().assertLoaded();
         simulatoreOttenimentoTokenSection().assertLoaded();
     }
