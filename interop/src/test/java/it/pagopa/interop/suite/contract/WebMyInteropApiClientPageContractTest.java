@@ -48,6 +48,7 @@ public class WebMyInteropApiClientPageContractTest {
                                 page -> {
                                 },
                                 page -> {
+                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
@@ -56,7 +57,7 @@ public class WebMyInteropApiClientPageContractTest {
                                     Assertions.assertThat(page.title().read()).as("The page title must be correct").isEqualTo("I miei client Interoperabilità");
                                     Assertions.assertThat(page.description().read()).as("The page description must be present").isNotBlank();
                                     Assertions.assertThat(page.description().read()).as("The page description must be correct").isEqualTo("Crea e gestisci i client Interoperabilità che ti permettono di usare le API della piattaforma PDND.");
-
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));
