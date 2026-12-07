@@ -106,7 +106,7 @@ class BffEServiceTemplateInstanceGatewayTest {
     }
 
     @Test
-    void typedCommandReachesRealTestChainTransportAndGatewayOnlyRefreshesCreatedDraft() {
+    void typedCommandRefreshesCreatedDraftAndRegistersItOnStoredTemplate() {
         var client = mock(ApiClient.class);
         var api = mock(EservicesApi.class);
         var operation = mock(EservicesApi.CreateEServiceInstanceFromTemplateOper.class);
@@ -127,17 +127,22 @@ class BffEServiceTemplateInstanceGatewayTest {
         when(serviceGateway.getEService(EServiceRef.of(serviceId))).thenReturn(service);
         var restClient = new BffEServiceRestClient(new TestChainFactory(
                 mock(LastApiResponseStore.class), mock(EntityStore.class)), client);
-        var entities = mock(EntityStore.class);
+        var entities = new InMemoryEntityStore();
         var gateway = new BffEServiceTemplateInstanceGateway(restClient, serviceGateway, descriptorGateway, entities,
                 new BffEServiceTemplateRequestFactory());
         var template = EServiceTemplate.builder().id(UUID.randomUUID()).build();
+        var existingInstance = new EServiceTemplateInstance("existing", EServiceRef.of(UUID.randomUUID()));
+        entities.upsert(template.withUpsertedInstance(existingInstance));
         var command = new BffEServiceTemplateInstanceCreationCommand();
         command.instanceLabel("eservice-1");
 
         var created = gateway.createEServiceInstance(template, command);
         assertThat(created.getId()).isEqualTo(service.getId());
         assertThat(created.getInstanceLabel()).isEqualTo("eservice-1");
-        verify(entities).upsert(created);
+        assertThat(entities.getById(serviceId, EService.class)).contains(created);
+        assertThat(entities.getById(template.getId(), EServiceTemplate.class).orElseThrow().getInstances())
+                .containsExactlyInAnyOrder(existingInstance,
+                        new EServiceTemplateInstance("eservice-1", EServiceRef.of(serviceId)));
 
         verify(operation).templateIdPath(template.getId());
         verify(operation).body(same(command.getBffPayload()));

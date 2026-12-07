@@ -13,6 +13,7 @@ import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice_template.application.EServiceTemplateInstanceGateway;
 import it.pagopa.interop.common.eservice_template.application.command.EServiceTemplateInstanceCreationCommand;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateInstance;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateInstanceCreationFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
@@ -37,18 +38,21 @@ public class BffEServiceTemplateInstanceGateway implements EServiceTemplateInsta
         if (!(command instanceof BffEServiceTemplateInstanceCreationCommand bffCommand)) {
             throw new IllegalArgumentException("Expected BffEServiceTemplateInstanceCreationCommand");
         }
-        var created = restClient.createEServiceInstanceFromTemplate(
-                        template.getId(), bffCommand.getBffPayload()
-                )
+        var payload = bffCommand.getBffPayload();
+        var created = restClient.createEServiceInstanceFromTemplate(template.getId(), payload)
                 .withPolling(PollingStrategy.UNTIL_SUCCESS)
                 .get();
 
         EServiceRef serviceRef = EServiceRef.of(created.getId());
         EServiceDescriptorRef descriptorRef = EServiceDescriptorRef.of(created.getDescriptorId());
+        String instanceLabel = payload.getInstanceLabel();
+        EServiceTemplate storedTemplate = entityStore.getById(template.getId(), EServiceTemplate.class)
+                .orElse(template);
+        entityStore.upsert(storedTemplate.withUpsertedInstance(new EServiceTemplateInstance(instanceLabel, serviceRef)));
 
         descriptorGateway.getEServiceDescriptor(serviceRef, descriptorRef);
         EService instance = eServiceGateway.getEService(serviceRef).toBuilder()
-                .instanceLabel(bffCommand.getBffPayload().getInstanceLabel())
+                .instanceLabel(instanceLabel)
                 .build();
         entityStore.upsert(instance);
         return instance;
