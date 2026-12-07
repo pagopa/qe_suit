@@ -284,14 +284,8 @@ class WebProducerEServiceTemplateCreatePageContractTest {
                 .as("DET-01: EService details section title")
                 .isEqualTo(DETAILS_SECTION_TITLE);
         softly.assertThat(section.generalAlert().exists(FindPolicy.VISIBLE))
-                .as("DET-01: General warning alert visible")
-                .isTrue();
-        softly.assertThat(section.generalAlert().isWarning())
-                .as("DET-01: General alert has warning severity")
-                .isTrue();
-        softly.assertThat(section.generalAlert().message().read())
-                .as("DET-01: General alert copy")
-                .isEqualTo(DETAILS_ALERT_TEXT);
+                .as("DET-01: General warning alert is not visible")
+                .isFalse();
 
         softly.assertThat(section.exchangeModeQuestion().read())
                 .as("DET-02: Exchange mode question")
