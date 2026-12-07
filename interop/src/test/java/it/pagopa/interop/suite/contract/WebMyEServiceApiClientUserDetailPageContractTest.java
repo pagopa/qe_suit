@@ -14,7 +14,6 @@ import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.*;
-import it.pagopa.interop.web.client_management.infrastructure.page.MyEServiceApiClientDetailPage;
 import it.pagopa.interop.web.client_management.infrastructure.page.MyEServiceApiClientUserDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.RandomUtils;

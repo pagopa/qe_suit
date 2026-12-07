@@ -23,7 +23,7 @@ public interface MyEServiceApiClientUserDetailPage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "Purpose Template details page did not load within the expected time"
+                "My EService Api Client User detail page did not load within the expected time"
         );
     }
 }

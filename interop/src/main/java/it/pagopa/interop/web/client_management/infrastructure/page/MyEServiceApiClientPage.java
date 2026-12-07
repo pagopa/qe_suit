@@ -26,7 +26,7 @@ public interface MyEServiceApiClientPage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "Purpose Template details page did not load within the expected time"
+                "My EService Api Client page did not load within the expected time"
         );
     }
 }
