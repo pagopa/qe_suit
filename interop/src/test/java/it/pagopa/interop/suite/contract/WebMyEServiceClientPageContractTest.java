@@ -1,22 +1,14 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
-import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
-import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.client_management.infrastructure.page.MyEServiceClientPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
-import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerMyPurposeTemplateDetailsPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -27,8 +19,7 @@ import org.springframework.test.context.TestConstructor;
 
 import java.util.stream.Stream;
 
-//@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
-@ActiveProfiles({"dev","junit"})
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {
                 TestBootApp.class,
