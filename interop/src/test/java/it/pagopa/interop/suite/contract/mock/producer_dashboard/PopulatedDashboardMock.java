@@ -6,7 +6,11 @@ import it.pagopa.interop.generated.openapi.clients.bff.model.CompactEServiceLigh
 import it.pagopa.interop.generated.openapi.clients.bff.model.CompactOrganization;
 import it.pagopa.interop.generated.openapi.clients.bff.model.MonitoringArchivingRow;
 import it.pagopa.interop.generated.openapi.clients.bff.model.Pagination;
+import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboard;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardAlignment;
+import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardConsumerItem;
+import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardConsumers;
+import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardSaturation;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardEservices;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardSaturationItem;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerDashboardSaturationSummary;
@@ -15,7 +19,9 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 import java.util.UUID;
 
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_PRODUCER_DASHBOARD;
@@ -30,14 +36,15 @@ public class PopulatedDashboardMock implements ApiMockScenario {
 
     @Override
     public void configure(ApiMockBuilder mock) {
+        mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");
         mockDashboardMetrics(mock);
         mockDashboardConsumers(mock);
         mockDashboardSaturation(mock);
         mockDashboardArchiving(mock);
     }
 
-    private void mockDashboardMetrics(ApiMockBuilder mock) {
-        var dashboard = new ProducerDashboardMock()
+    protected ProducerDashboard dashboardMetrics() {
+        return new ProducerDashboardMock()
                 .eservices(new ProducerDashboardEservices()
                         .total(25)
                         .published(15)
@@ -52,52 +59,91 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                         .agreementWithoutPurposes(10)
                         .purposesWithoutAgreement(4))
                 .averageActivePurposesPerEService(3.2);
+    }
 
+    protected void mockDashboardMetrics(ApiMockBuilder mock) {
         mock.on(GET_PRODUCER_DASHBOARD)
                 .id("dashboard-metrics")
-                .respondWith(dashboard)
+                .respondWith(dashboardMetrics())
                 .mustBeCalled();
     }
 
-    private void mockDashboardConsumers(ApiMockBuilder mock) {
-        var consumer = new ProducerDashboardConsumerItemMock()
+    protected List<ProducerDashboardConsumerItem> consumerRows() {
+        var rows = new ArrayList<ProducerDashboardConsumerItem>();
+        rows.add(new ProducerDashboardConsumerItemMock()
                 .consumer(new CompactOrganization()
                         .id(Tenant.COMUNE_DI_MILANO.getOrganizationId())
                         .name("Comune di Milano"))
                 .eservicesCount(3)
-                .activePurposesCount(7);
+                .activePurposesCount(7));
+        IntStream.rangeClosed(1, 23).forEach(i -> {
+            String name = "Ente %02d".formatted(i);
+            rows.add(new ProducerDashboardConsumerItemMock()
+                    .consumer(new CompactOrganization().id(stableId("consumer:" + name)).name(name))
+                    .eservicesCount(i <= 18 ? 2 : 1)
+                    .activePurposesCount(i <= 4 ? 4 : 3));
+        });
+        return rows;
+    }
 
+    protected ProducerDashboardConsumers consumersResponse(int offset, int limit) {
+        var rows = consumerRows();
+        return new ProducerDashboardConsumersMock()
+                .totalConsumers(rows.size())
+                .results(page(rows, offset, limit))
+                .pagination(new Pagination().offset(offset).limit(limit).totalCount(rows.size()));
+    }
+
+    protected void mockDashboardConsumers(ApiMockBuilder mock) {
         mock.on(GET_PRODUCER_DASHBOARD_CONSUMERS)
                 .id("dashboard-consumers-preview")
                 .query("offset", 0)
                 .query("limit", 1)
-                .respondWith(new ProducerDashboardConsumersMock()
-                        .totalConsumers(24)
-                        .results(List.of(consumer))
-                        .pagination(new Pagination().offset(0).limit(1).totalCount(24)))
+                .respondWith(consumersResponse(0, 1))
                 .mustBeCalled();
     }
 
-    private void mockDashboardSaturation(ApiMockBuilder mock) {
-        var rows = List.of(
+    protected List<ProducerDashboardSaturationItem> saturationRows() {
+        var rows = new ArrayList<>(List.of(
                 saturation("Anagrafe", "3", 12, 600, 500, 120, 80),
                 saturation("Tributi", "2", 8, 475, 500, 95, 35),
                 saturation("Catasto", "3", 6, 400, 500, 80, 20),
                 saturation("Protocollo", "4", 4, 250, 500, 50, 0),
                 saturation("Pagamenti", "1", 3, 125, 500, 25, 0)
-        );
+        ));
+        IntStream.rangeClosed(1, 20).forEach(i -> {
+            int percentage = 25 - i;
+            rows.add(saturation("Servizio %02d".formatted(i), "1",
+                    i <= 7 ? 3 : 2, percentage * 5L, 500, percentage, 0));
+        });
+        return rows;
+    }
 
+    protected ProducerDashboardSaturation saturationResponse(int offset, int limit) {
+        var rows = saturationRows();
+        return new ProducerDashboardSaturationMock()
+                .summary(new ProducerDashboardSaturationSummary()
+                        .overThreshold(1).nearThreshold(1).total(rows.size()))
+                .results(page(rows, offset, limit))
+                .pagination(new Pagination().offset(offset).limit(limit).totalCount(rows.size()));
+    }
+
+    protected void mockDashboardSaturation(ApiMockBuilder mock) {
+        mockSaturationPage(mock, 0, 5);
+    }
+
+    protected void mockSaturationPage(ApiMockBuilder mock, int offset, int limit) {
         mock.on(GET_PRODUCER_DASHBOARD_SATURATION)
-                .id("dashboard-saturation-preview")
-                .query("offset", 0)
-                .query("limit", 5)
+                .id("dashboard-saturation-" + offset + "-" + limit)
+                .query("offset", offset)
+                .query("limit", limit)
                 .query("sortBy", "PERCENTAGE_DESC")
-                .respondWith(new ProducerDashboardSaturationMock()
-                        .summary(new ProducerDashboardSaturationSummary()
-                                .overThreshold(1).nearThreshold(1).total(25))
-                        .results(rows)
-                        .pagination(new Pagination().offset(0).limit(5).totalCount(25)))
+                .respondWith(saturationResponse(offset, limit))
                 .mustBeCalled();
+    }
+
+    private static <T> List<T> page(List<T> rows, int offset, int limit) {
+        return rows.stream().skip(offset).limit(limit).toList();
     }
 
     private void mockDashboardArchiving(ApiMockBuilder mock) {
@@ -150,15 +196,20 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                 .version(version);
     }
 
-    private CompactEServiceLight eservice(String name) {
-        return new CompactEServiceLight()
-                .id(UUID.nameUUIDFromBytes(("eservice:" + name).getBytes(StandardCharsets.UTF_8)))
-                .name(name);
+    protected CompactEServiceLight eservice(String name) {
+        return new CompactEServiceLight().id(eserviceId(name)).name(name);
     }
 
-    private UUID descriptorId(String name, String version) {
-        return UUID.nameUUIDFromBytes(("descriptor:" + name + ":" + version)
-                .getBytes(StandardCharsets.UTF_8));
+    public static UUID eserviceId(String name) {
+        return stableId("eservice:" + name);
+    }
+
+    public static UUID descriptorId(String name, String version) {
+        return stableId("descriptor:" + name + ":" + version);
+    }
+
+    protected static UUID stableId(String value) {
+        return UUID.nameUUIDFromBytes(value.getBytes(StandardCharsets.UTF_8));
     }
 
     private String archivableOn(int days) {

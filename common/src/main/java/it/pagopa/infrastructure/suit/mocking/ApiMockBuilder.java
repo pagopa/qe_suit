@@ -64,7 +64,7 @@ public final class ApiMockBuilder {
             String id = rule.id != null ? rule.id : opId.replaceAll("[^A-Za-z0-9_.-]", "_") + "-" + number;
             if (rule.mustNotBeCalled || rule.passThrough) {
                 if ((rule.mustNotBeCalled && rule.passThrough) || rule.mustBeCalled
-                        || rule.refresh != null || rule.response.configured()) {
+                        || rule.refresh != null || rule.response.configured() || !rule.sequence.isEmpty()) {
                     throw new IllegalArgumentException("mustNotBeCalled/passThrough cannot be combined with each other, "
                             + "a response, refresh or mustBeCalled: " + opId);
                 }
@@ -74,7 +74,9 @@ public final class ApiMockBuilder {
             } else {
                 // A response controls the whole operation; unexpected IDs and queries must not leak to the BFF.
                 guardedOperations.add(operationScope(rule.operation, rule.base, Map.of()));
-                mocks.add(new MockConfiguration.Rule(id, rule.request(true), rule.response.build(rule.operation), rule.mustBeCalled));
+                var subsequent = rule.sequence.stream().map(response -> response.build(rule.operation)).toList();
+                mocks.add(new MockConfiguration.Rule(id, rule.request(true), rule.response.build(rule.operation),
+                        rule.mustBeCalled, subsequent));
                 if (rule.refresh != null) refresh.put(id, rule.refresh.build(rule.operation));
             }
         }
@@ -87,6 +89,7 @@ public final class ApiMockBuilder {
         private final Map<String, List<String>> pathParams = new LinkedHashMap<>();
         private final Map<String, List<String>> query = new LinkedHashMap<>();
         private final ResponseBuilder response = new ResponseBuilder();
+        private final List<ResponseBuilder> sequence = new ArrayList<>();
         private ResponseBuilder refresh;
         private String id;
         private boolean mustBeCalled;
@@ -99,7 +102,7 @@ public final class ApiMockBuilder {
         }
 
         public RuleBuilder id(String value) { id = Objects.requireNonNull(value); return this; }
-        /** The response must be delivered at least once per browser session. */
+        /** All configured response stages must be delivered at least once per browser session. */
         public RuleBuilder mustBeCalled() { mustBeCalled = true; return this; }
         /** Forbids matching requests and fails the final quality gate if any is attempted. */
         public RuleBuilder mustNotBeCalled() { mustNotBeCalled = true; return this; }
@@ -145,9 +148,18 @@ public final class ApiMockBuilder {
             response.rawResponse(status, mediaType, body); return this;
         }
 
+        /** Advances after a successful delivery; the last response is repeated. */
+        public RuleBuilder thenRespondWith(Object payload) {
+            if (!response.configured()) throw error("Declare the initial response first");
+            if (refresh != null) throw error("Response sequence cannot be combined with onRefresh");
+            sequence.add(new ResponseBuilder().respondWith(payload));
+            return this;
+        }
+
         /** Complete replacement, not a merge, applied atomically by the existing engine on refresh. */
         public RuleBuilder onRefresh(Consumer<ResponseBuilder> configure) {
             if (refresh != null) throw error("Duplicate onRefresh response");
+            if (!sequence.isEmpty()) throw error("onRefresh cannot be combined with a response sequence");
             refresh = new ResponseBuilder();
             configure.accept(refresh);
             return this;

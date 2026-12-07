@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract.producer_dashboard;
 
+import it.pagopa.infrastructure.contract.Description;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.mocking.ApiMock;
@@ -15,6 +16,7 @@ import it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerDash
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.SoftAssertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,6 +29,13 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@DisplayName("Panoramica erogatore - Contenuti")
+@Description("""
+        Come erogatore, voglio consultare una panoramica dei miei e-service,
+        delle richieste di fruizione, delle finalità e dei consumi previsti,
+        per individuare le azioni da intraprendere e monitorare i servizi in archiviazione.
+
+        """)
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
@@ -40,6 +49,12 @@ public class WebProducerDashboardContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    @DisplayName("Rappresentazione della panoramica popolata")
+    @Description("""
+            Dato un erogatore con e-service e fruitori, quando accede alla panoramica,
+            allora le card e le tabelle mostrano correttamente i dati restituiti dal BFF.
+
+            """)
     @ApiMock(PopulatedDashboardMock.class)
     @TestFactory
     Stream<DynamicTest> producerDashboardContract() {
@@ -51,7 +66,7 @@ public class WebProducerDashboardContractTest {
 
     private Stream<WebScenario<ProducerDashboardPage>> contractScenarios() {
         return Stream.of(new WebScenario<>(
-                "FE-001/002/003: Producer dashboard displays all sections and metrics",
+                "La panoramica rappresenta le sezioni e le metriche restituite dal BFF",
                 page -> {
                 },
                 page -> assertSoftly(softly -> {

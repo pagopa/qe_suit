@@ -12,7 +12,11 @@ import java.util.StringJoiner;
 /** Session-local rule state. No Selenium, Spring or runner dependencies. */
 public final class MockingEngine {
     public enum Action { MOCK, ALLOW, OUT_OF_SCOPE, BLOCK }
-    public record Decision(Action action, String ruleId, MockConfiguration.Response response) {}
+    public record Decision(Action action, String ruleId, MockConfiguration.Response response, int responseIndex) {
+        public Decision(Action action, String ruleId, MockConfiguration.Response response) {
+            this(action, ruleId, response, 0);
+        }
+    }
     public record Entry(String outcome, String method, String ruleId, String detail) {}
 
     private final MockConfiguration configuration;
@@ -21,6 +25,8 @@ public final class MockingEngine {
     private final List<MockConfiguration.Scope> interceptionScopes;
     private final List<Entry> journal = new ArrayList<>();
     private final Set<String> delivered = new HashSet<>();
+    private final Map<String, Integer> deliveredStages = new HashMap<>();
+    private final Map<String, Long> matchedRequests = new HashMap<>();
     private int violations;
     private int droppedEntries;
 
@@ -54,7 +60,11 @@ public final class MockingEngine {
                 return new Decision(Action.BLOCK, forbidden.id(), null);
             }
             var rule = rules.values().stream().filter(r -> r.request().matches(request)).findFirst().orElse(null);
-            if (rule != null) return new Decision(Action.MOCK, rule.id(), rule.response());
+            if (rule != null) {
+                matchedRequests.merge(rule.id(), 1L, Long::sum);
+                int next = Math.min(deliveredStages.getOrDefault(rule.id(), 0), rule.responseCount() - 1);
+                return new Decision(Action.MOCK, rule.id(), rule.responseAt(next), next);
+            }
             if (allowed.stream().anyMatch(r -> r.matches(request))) return new Decision(Action.ALLOW, null, null);
             // Negative and pass-through rules do not implicitly guard unrelated IDs/queries.
             if (configuration.scope().stream().noneMatch(s -> s.contains(method, origin, requestPath))) {
@@ -85,6 +95,12 @@ public final class MockingEngine {
         switch (decision.action()) {
             case MOCK -> {
                 delivered.add(decision.ruleId());
+                // Concurrent requests selected before delivery share the current stage;
+                // a late ACK for that stage must not skip the next response.
+                int deliveredCount = deliveredStages.getOrDefault(decision.ruleId(), 0);
+                if (deliveredCount == decision.responseIndex()) {
+                    deliveredStages.put(decision.ruleId(), deliveredCount + 1);
+                }
                 record(new Entry(decision.response().networkError() ? "MOCKED_NETWORK_ERROR" : "MOCKED",
                         safeMethod(method), decision.ruleId(), ""));
             }
@@ -110,6 +126,14 @@ public final class MockingEngine {
 
     public synchronized List<Entry> journal() { return List.copyOf(journal); }
 
+    /** Counts matched requests at interception time, independently of the bounded journal. */
+    public synchronized long requestCount(String ruleId) {
+        if (configuration.mocks().stream().noneMatch(rule -> rule.id().equals(ruleId))) {
+            throw new IllegalArgumentException("Unknown mock id: " + ruleId);
+        }
+        return matchedRequests.getOrDefault(ruleId, 0L);
+    }
+
     public synchronized String report() {
         var counts = new java.util.TreeMap<String, Integer>();
         journal.forEach(e -> counts.merge(e.outcome(), 1, Integer::sum));
@@ -119,7 +143,10 @@ public final class MockingEngine {
     public synchronized void verify() {
         var missing = new StringJoiner(", ");
         configuration.mocks().stream().filter(MockConfiguration.Rule::required)
-                .filter(r -> !delivered.contains(r.id())).forEach(r -> missing.add(r.id()));
+                .filter(r -> !delivered.contains(r.id())
+                        || deliveredStages.getOrDefault(r.id(), 0) < r.responseCount())
+                .forEach(r -> missing.add(r.id() + (r.responseCount() == 1 ? "" : " (delivered "
+                        + deliveredStages.getOrDefault(r.id(), 0) + "/" + r.responseCount() + ")")));
         if (violations > 0 || missing.length() > 0) {
             var firstViolations = journal.stream().filter(e -> e.outcome().equals("UNEXPECTED") || e.outcome().equals("FORBIDDEN")
                             || e.outcome().equals("TRANSPORT_ERROR"))

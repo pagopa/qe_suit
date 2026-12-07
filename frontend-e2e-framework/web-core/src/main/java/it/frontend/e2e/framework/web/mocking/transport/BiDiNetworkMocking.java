@@ -74,6 +74,8 @@ public final class BiDiNetworkMocking {
 
     public void onRefresh() { engine.onRefresh(); }
 
+    public long requestCount(String ruleId) { return engine.requestCount(ruleId); }
+
     public boolean isClosing() { return closing; }
 
     /** Re-check the quality gate without closing the browser or resetting suite context twice. */

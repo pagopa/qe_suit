@@ -11,4 +11,8 @@ public interface BrowserOperations {
     void click(WebElement element);
     void perform(Actions actions);
     void close();
+
+    default long mockRequestCount(String ruleId) {
+        throw new UnsupportedOperationException("No API mocking is configured for this browser");
+    }
 }

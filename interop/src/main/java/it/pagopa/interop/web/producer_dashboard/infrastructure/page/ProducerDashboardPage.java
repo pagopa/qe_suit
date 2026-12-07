@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.PageSize;
+import it.pagopa.infrastructure.suit.component.Pagination;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.AgreementPurposeAlignmentCard;
@@ -63,11 +64,21 @@ public interface ProducerDashboardPage extends Page {
 
     PageSize saturationPreviewSize();
 
+    Pagination saturationPagination();
+
     @XPath(".//button[normalize-space(.)='Vai a tutti i consumi previsti']")
     Button viewAllEServicesButton();
 
     @XPath(".//table[@aria-label='E-service']//button[starts-with(@aria-label, 'Vedi la versione ')]")
     List<Button> eserviceDetailButtons();
+
+    default Button eserviceDetailButton(String eserviceName, String version) {
+        return eserviceDetailButtons().stream()
+                .filter(button -> button.get().orElseThrow().getAttributes().getOrDefault("aria-label", "")
+                        .equals("Vedi la versione " + version + " di " + eserviceName))
+                .findFirst().orElseThrow(() -> new java.util.NoSuchElementException(
+                        "No detail action for " + eserviceName + " version " + version));
+    }
 
     @XPath(".//table[@aria-label='E-service']//td[contains(normalize-space(.), '%')]")
     List<Label> saturationPercentages();
@@ -89,6 +100,14 @@ public interface ProducerDashboardPage extends Page {
 
     @XPath(".//table[@aria-label='Nome e-service']//button[starts-with(@aria-label, 'Vedi la versione ') or starts-with(@aria-label, 'Vai alla lista e-service')]")
     List<Button> archivingDetailButtons();
+
+    default Button archivingDetailButton(String eserviceName) {
+        return archivingDetailButtons().stream()
+                .filter(button -> button.get().orElseThrow().getAttributes().getOrDefault("aria-label", "")
+                        .endsWith(eserviceName))
+                .findFirst().orElseThrow(() -> new java.util.NoSuchElementException(
+                        "No archiving action for " + eserviceName));
+    }
 
     @XPath(".//*[normalize-space(text())='Non ci sono e-service o versioni in fase di archiviazione']")
     Label archivingEmptyState();

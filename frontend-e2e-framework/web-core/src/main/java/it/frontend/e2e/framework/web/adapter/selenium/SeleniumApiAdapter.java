@@ -410,6 +410,92 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
+    public String documentIdentity() {
+        if (!(driver instanceof JavascriptExecutor js)) {
+            throw new IllegalStateException("Document identity requires JavascriptExecutor");
+        }
+        return String.valueOf(js.executeScript("return performance.timeOrigin;"));
+    }
+
+    @Override
+    public long mockRequestCount(String ruleId) {
+        return operations.mockRequestCount(ruleId);
+    }
+
+    @Override
+    public Duration withPageInBackground(Runnable observation) {
+        java.util.Objects.requireNonNull(observation, "Background observation is required");
+        if (!(driver instanceof JavascriptExecutor js)) {
+            throw new IllegalStateException("Page visibility observation requires JavascriptExecutor");
+        }
+        String original = driver.getWindowHandle();
+        String key = "__suitVisibility_" + UUID.randomUUID();
+        js.executeScript("""
+                if (document.visibilityState !== 'visible') throw new Error('Page is not initially visible');
+                const state = { hiddenAt: null, visibleAt: null };
+                state.listener = () => {
+                    if (document.visibilityState === 'hidden' && state.hiddenAt === null) {
+                        state.hiddenAt = performance.now();
+                    } else if (document.visibilityState === 'visible' && state.hiddenAt !== null
+                            && state.visibleAt === null) {
+                        state.visibleAt = performance.now();
+                    }
+                };
+                window[arguments[0]] = state;
+                document.addEventListener('visibilitychange', state.listener);
+                """, key);
+        String background = null;
+        Throwable primary = null;
+        Duration hiddenFor = Duration.ZERO;
+        try {
+            // A real second tab changes visibility without changing the app or reloading it.
+            // The observation callback must use session-level state, not the DOM of the hidden tab.
+            driver.switchTo().newWindow(WindowType.TAB);
+            background = driver.getWindowHandle();
+            if (original.equals(background)) throw new IllegalStateException("A separate browser tab is required");
+            observation.run();
+        } catch (RuntimeException | Error failure) {
+            primary = failure;
+            throw failure;
+        } finally {
+            try {
+                if (background != null && !original.equals(background)
+                        && driver.getWindowHandles().contains(background)) {
+                    driver.switchTo().window(background);
+                    driver.close();
+                }
+                driver.switchTo().window(original);
+                if (primary == null) {
+                    hiddenFor = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTimeoutSeconds))
+                            .withMessage("Original page did not transition from hidden to visible")
+                            .until(ignored -> {
+                                Object elapsed = js.executeScript("""
+                                        const state = window[arguments[0]];
+                                        if (!state) throw new Error('Document was replaced during visibility observation');
+                                        if (state.hiddenAt === null || state.visibleAt === null
+                                                || document.visibilityState !== 'visible') return null;
+                                        return state.visibleAt - state.hiddenAt;
+                                        """, key);
+                                return elapsed instanceof Number millis
+                                        ? Duration.ofMillis(millis.longValue()) : null;
+                            });
+                }
+                js.executeScript("""
+                        const state = window[arguments[0]];
+                        if (state) {
+                            document.removeEventListener('visibilitychange', state.listener);
+                            delete window[arguments[0]];
+                        }
+                        """, key);
+            } catch (RuntimeException | Error cleanup) {
+                if (primary == null) throw cleanup;
+                if (primary != cleanup) primary.addSuppressed(cleanup);
+            }
+        }
+        return hiddenFor;
+    }
+
+    @Override
     public void navigateToAndAssert(Url locator, AssertionAction<Url> assertion) {
         navigateTo(locator);
         Url current = getLocation();

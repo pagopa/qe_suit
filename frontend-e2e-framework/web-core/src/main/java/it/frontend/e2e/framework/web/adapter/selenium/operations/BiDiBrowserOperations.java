@@ -81,6 +81,11 @@ final class BiDiBrowserOperations implements BrowserOperations {
     }
 
     @Override
+    public long mockRequestCount(String ruleId) {
+        return mocking.requestCount(ruleId);
+    }
+
+    @Override
     public void close() {
         if (mocking.isClosing()) {
             mocking.verifyClosed();

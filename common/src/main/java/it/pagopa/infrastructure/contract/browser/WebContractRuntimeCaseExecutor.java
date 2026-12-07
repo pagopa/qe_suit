@@ -45,8 +45,8 @@ final class WebContractRuntimeCaseExecutor {
             page.navigateTo(pathParams);
             page.assertLoaded();
 
-            scenario.action().accept(page);
-            scenario.assertion().accept(page);
+            scenario.action().accept(page, gateway);
+            scenario.assertion().accept(page, gateway);
         } catch (RuntimeException | Error failure) {
             primary = failure;
             throw failure;

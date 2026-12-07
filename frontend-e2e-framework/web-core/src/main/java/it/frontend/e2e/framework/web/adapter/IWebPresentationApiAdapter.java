@@ -32,4 +32,16 @@ public interface IWebPresentationApiAdapter
     void setLocalStorageItem(String key, String value);
     void setSessionStorageItem(String key, String value);
     default void refresh() {}
+
+    default String documentIdentity() {
+        throw new UnsupportedOperationException("Document identity observation is not supported by this adapter");
+    }
+
+    default long mockRequestCount(String ruleId) {
+        throw new UnsupportedOperationException("Mock request observation is not supported by this adapter");
+    }
+
+    default java.time.Duration withPageInBackground(Runnable observation) {
+        throw new UnsupportedOperationException("Background page observation is not supported by this adapter");
+    }
 }

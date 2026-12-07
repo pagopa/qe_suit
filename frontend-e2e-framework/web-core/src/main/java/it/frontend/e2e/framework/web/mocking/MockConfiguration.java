@@ -41,6 +41,7 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
             }
             validateDisjoint(rule.request(), requests);
             validateBody(rule.request(), rule.response());
+            rule.subsequentResponses().forEach(response -> validateBody(rule.request(), response));
         }
         for (Request request : allow) validateDisjoint(request, requests);
         var seenForbidden = new ArrayList<ForbiddenRule>();
@@ -55,6 +56,9 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         for (var entry : onRefresh.entrySet()) {
             Rule rule = mocks.stream().filter(r -> r.id().equals(entry.getKey())).findFirst()
                     .orElseThrow(() -> new IllegalArgumentException("Unknown onRefresh mock id: " + entry.getKey()));
+            if (!rule.subsequentResponses().isEmpty()) {
+                throw new IllegalArgumentException("onRefresh cannot be combined with a response sequence: " + rule.id());
+            }
             validateBody(rule.request(), entry.getValue());
         }
     }
@@ -239,11 +243,25 @@ public record MockConfiguration(List<Scope> scope, List<Request> allow, List<Rul
         }
     }
 
-    public record Rule(String id, Request request, Response response, boolean required) {
+    public record Rule(String id, Request request, Response response, boolean required,
+                       List<Response> subsequentResponses) {
+        public Rule(String id, Request request, Response response, boolean required) {
+            this(id, request, response, required, List.of());
+        }
+
         public Rule {
             validateRuleId(id);
             Objects.requireNonNull(request);
             Objects.requireNonNull(response);
+            subsequentResponses = List.copyOf(subsequentResponses);
+        }
+
+        public int responseCount() {
+            return 1 + subsequentResponses.size();
+        }
+
+        public Response responseAt(int index) {
+            return index == 0 ? response : subsequentResponses.get(index - 1);
         }
     }
 
