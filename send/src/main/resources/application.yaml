@@ -55,17 +55,23 @@ zendesk:
   api:
     base-url: ${webapi.base-url}/zendesk-authorization
 
-verification:
-  code:
-    service:
-      url: http://localhost:8887
+external-channels:
+  internal:
+    base-url: ${external-channels.tunnel.url:http://localhost:8887}
 
-# ============================================================================
-# Pn National Registries API Configuration (verifica identita' e domicili)
-# ============================================================================
-national-registries:
-  api:
-    base-url: ${delivery.tunnel.url}
+# ========================================================================================
+# Tunnel di delivery push utilizzato anche da altri servizi che stanno sotto la stessa VPC
+# ========================================================================================
+delivery-push:
+  internal:
+    base-url: ${delivery-push.tunnel.url:http://localhost:8889}
+
+# ===================================================================================
+# Tunnel di delivery utilizzato anche da altri servizi che stanno sotto la stessa VPC
+# ===================================================================================
+delivery:
+  internal:
+    base-url: ${delivery.tunnel.url:http://localhost:8886}
 
 # ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults

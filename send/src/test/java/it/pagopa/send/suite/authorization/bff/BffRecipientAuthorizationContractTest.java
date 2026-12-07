@@ -33,7 +33,7 @@ import java.util.stream.Stream;
         classes = {TestBootApp.class, JunitContextConfig.class, BffApiContractConfig.class},
         // `include` e non `spring.profiles.active`: il profilo `junit` attiva JunitContextConfig
         // aggiungendosi a quello d'ambiente (`test`), che porta le property come
-        // `delivery.api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
+        // `api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)

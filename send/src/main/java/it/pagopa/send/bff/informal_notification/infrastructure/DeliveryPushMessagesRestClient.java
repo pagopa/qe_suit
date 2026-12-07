@@ -18,7 +18,7 @@ public class DeliveryPushMessagesRestClient {
     private final String baseUrl;
 
     public DeliveryPushMessagesRestClient(
-            @Value("${delivery.push.base-url}") String baseUrl
+            @Value("${delivery-push.internal.base-url}") String baseUrl
     ) {
         this.baseUrl = baseUrl;
     }
@@ -41,7 +41,7 @@ public class DeliveryPushMessagesRestClient {
 
         if (baseUrl == null || baseUrl.isBlank()) {
             throw new IllegalStateException(
-                    "Nessun url delivery push configurato (pn.delivery.push.base-url nei secret, es. http://localhost:8889 con il tunnel)");
+                    "Nessun url delivery push configurato (delivery-push.tunnel.url, es. http://localhost:8889 con il tunnel)");
         }
 
         Response response = RestAssured.given()

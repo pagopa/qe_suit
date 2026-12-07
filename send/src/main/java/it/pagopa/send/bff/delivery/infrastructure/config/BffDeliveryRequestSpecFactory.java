@@ -17,7 +17,7 @@ public class BffDeliveryRequestSpecFactory {
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
 
-    @Value("${delivery.api.base-url}")
+    @Value("${api.base-url}")
     private String basePath;
 
     public BffDeliveryRequestSpecFactory(

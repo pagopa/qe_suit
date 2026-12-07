@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class BffExternalRegistriesClientConfig {
 
-    @Value("${external-registries.api.base-url}")
+    @Value("${api.base-url}")
     private String basePath;
 
     @Bean
