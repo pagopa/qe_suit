@@ -22,6 +22,7 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.DelegatedNotificat
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.DelegatedNotificationTimelinePGPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -29,6 +30,7 @@ import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -58,7 +60,6 @@ public class WebNotificationTimelineDelegatoContractTest {
     // testi attesi
 
     private static final String SUBJECT = "Notifica di test per lo stato della notifica PG da delega";
-    private static final String SUBJECT_PLACEHOLDER = "Dettaglio notifica";
     private static final String DEPOSITED_STATUS = "Depositata";
     private static final String DEPOSITED_DESCRIPTION = "L'ente ha depositato la notifica in piattaforma.";
     // data dell'evento, es. "22 OTT, 14:16"
@@ -109,8 +110,13 @@ public class WebNotificationTimelineDelegatoContractTest {
                                 timeline -> {
                                     timeline.title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NotificationTimelinePGPage.TITLE));
                                     timeline.notificationsBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(DelegatedNotificationPage.TITLE));
-                                    // finché l'oggetto non è caricato il portale mostra "Dettaglio notifica": sono accettati entrambi
-                                    timeline.notificationBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isIn(SUBJECT, SUBJECT_PLACEHOLDER));
+                                    // finché l'oggetto non è caricato il portale mostra "Dettaglio notifica": si attende l'oggetto
+                                    PollingUtils.pollUntil(
+                                            () -> timeline.notificationBreadcrumb().read(),
+                                            SUBJECT::equals,
+                                            Duration.ofSeconds(30),
+                                            Duration.ofSeconds(1),
+                                            "Il breadcrumb non mostra l'oggetto della notifica atteso");
                                     timeline.currentBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NotificationTimelinePGPage.TITLE));
                                 }
                         ),
