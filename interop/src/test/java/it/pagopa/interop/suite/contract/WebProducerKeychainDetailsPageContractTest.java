@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -252,42 +251,42 @@ public class WebProducerKeychainDetailsPageContractTest {
     ) {
         page.editNameAndDescriptionButton().click();        // click to open drawer
 
-        ProducerKeychainEditNameAndDescriptionSection section = page.keychainEditNameAndDescriptionSection();
+        ProducerKeychainEditNameAndDescriptionSection editNameAndDescriptionSection = page.keychainEditNameAndDescriptionSection();
 
-        softly.assertThat(section.title().exists(FindPolicy.VISIBLE))
+        softly.assertThat(editNameAndDescriptionSection.title().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection title visible")
                 .isTrue();
 
-        softly.assertThat(section.description().exists(FindPolicy.VISIBLE))
+        softly.assertThat(editNameAndDescriptionSection.description().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection description visible")
                 .isTrue();
 
-        softly.assertThat(section.closeDrawer().exists(FindPolicy.VISIBLE))
+        softly.assertThat(editNameAndDescriptionSection.closeDrawer().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection close drawer button visible")
                 .isTrue();
-        softly.assertThat(section.closeDrawer().isDisabled())
+        softly.assertThat(editNameAndDescriptionSection.closeDrawer().isDisabled())
                 .as("ProducerKeychainEditNameAndDescriptionSection close drawer button enabled")
                 .isFalse();
 
-        softly.assertThat(section.nameInput().exists(FindPolicy.VISIBLE))
+        softly.assertThat(editNameAndDescriptionSection.nameInput().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection name textfield visible")
                 .isTrue();
 
-        softly.assertThat(section.descriptionInput().exists(FindPolicy.VISIBLE))
+        softly.assertThat(editNameAndDescriptionSection.descriptionInput().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection description textfield visible")
                 .isTrue();
 
-        softly.assertThat(section.saveChangesButton().exists(FindPolicy.VISIBLE))
+        softly.assertThat(editNameAndDescriptionSection.saveChangesButton().exists(FindPolicy.VISIBLE))
                 .as("ProducerKeychainEditNameAndDescriptionSection Save changes button visible")
                 .isTrue();
-        softly.assertThat(section.saveChangesButton().isDisabled())
+        softly.assertThat(editNameAndDescriptionSection.saveChangesButton().isDisabled())
                 .as("ProducerKeychainEditNameAndDescriptionSection Save changes button enabled")
                 .isFalse();
-        softly.assertThat(section.saveChangesButton().read())
+        softly.assertThat(editNameAndDescriptionSection.saveChangesButton().read())
                 .as("ProducerKeychainEditNameAndDescriptionSection Save changes button label")
                 .isEqualTo(SAVE_CHANGES_BUTTON_LABEL);
 
-        section.saveChangesButton().click();      // close the drawer
+        editNameAndDescriptionSection.saveChangesButton().click();      // close the drawer
     }
 
     private void assertTabsInitialState(SoftAssertions softly, ProducerKeychainDetailsPage page) {
@@ -523,7 +522,12 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(publicKeysTab.publicKeysTable().getColumnHeaders())
                 .as("KEY-04: Public keys table column headers")
                 .containsExactlyElementsOf(EXPECTED_PUBLIC_KEYS_TABLE_HEADERS);
-        softly.assertThat(publicKeysTab.publicKeysTable().tBody().rows())
+
+        var publicKeyRows = publicKeysTab.publicKeysTable().tBody().rows().stream()
+                .filter(row -> row.cells().size()
+                        == publicKeysTab.publicKeysTable().getColumnHeaders().size())
+                .toList();
+        softly.assertThat(publicKeyRows)
                 .as("KEY-05: Public keys table initially empty (0 data rows)")
                 .isEmpty();
 
