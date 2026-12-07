@@ -33,8 +33,8 @@ Feature: Tramite nuova interfaccia di notifica
     Given l'ente Comune_1 crea una notifica di tipo singolo destinatario con bollettino pagoPA per il destinatario User_1 con i seguenti valori:
       | pagoPA_number   | 5 |
     When la PA Comune_1 è loggata a SEND
-    And viene effettuata una ricerca notifica tramite i seguenti parametri:
-      | iun   | $currentNotificationIUN |
+    And la PA Comune_1 cerca la notifica per IUN
+    And viene aperto il dettaglio di una notifica
     #Then
 
   @channel:Given=BFF,When=WEB,Then=WEB
@@ -43,6 +43,6 @@ Feature: Tramite nuova interfaccia di notifica
     Given l'ente Comune_1 crea una notifica di tipo singolo destinatario con bollettino F24 per il destinatario User_1 con i seguenti valori:
       | F24_number   | 5 |
     When la PA Comune_1 è loggata a SEND
-    And viene effettuata una ricerca notifica tramite i seguenti parametri:
-      | iun   | $currentNotificationIUN |
+    And la PA Comune_1 cerca la notifica per IUN
+    And viene aperto il dettaglio di una notifica
     #Then
