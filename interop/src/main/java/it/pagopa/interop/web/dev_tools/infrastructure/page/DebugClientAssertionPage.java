@@ -2,7 +2,6 @@ package it.pagopa.interop.web.dev_tools.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
@@ -12,7 +11,6 @@ import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.componen
 import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.component.DebugResultComponent;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.SoftAssertions;
 
 @Url("${interop.web.base-url}/tool-sviluppo/debug-voucher")
 public interface DebugClientAssertionPage extends Page {
