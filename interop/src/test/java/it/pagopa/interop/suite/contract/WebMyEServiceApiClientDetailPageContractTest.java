@@ -56,7 +56,7 @@ public class WebMyEServiceApiClientDetailPageContractTest {
                 .on(MyEServiceApiClientDetailPage.class, client.getId().toString())
                 .tests(Stream.of(
                         new WebScenario<>(
-                                "My E-service client page shows the expected content and filters",
+                                "My E-service client detail page shows the expected content and filters",
                                 page -> {
                                 },
                                 page -> {
