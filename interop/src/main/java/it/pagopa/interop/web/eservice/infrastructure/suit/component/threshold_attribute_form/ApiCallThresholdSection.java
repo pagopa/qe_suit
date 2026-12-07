@@ -7,15 +7,16 @@ import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.FormHelperText;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Switch;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
 
 @XPath(".//*[contains(@class, 'MuiPaper-root') and (.//h2)[1][normalize-space(.)='Soglie di chiamate API']]")
 public interface ApiCallThresholdSection extends Component {
     @XPath(".//h2")
-    Readable<String> title();
+    Label title();
 
     @XPath(".//p")
-    Readable<String> description();
+    Label description();
 
     @XPath(".//label[.//span[contains(@class, 'MuiSwitch-root')]]")
     Label thresholdsSwitchLabel();

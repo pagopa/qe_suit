@@ -3,6 +3,7 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.threshold_a
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.attribute.infrastructure.component.CertifiedAttributeTabPanel;
@@ -12,10 +13,10 @@ import it.pagopa.interop.web.attribute.infrastructure.component.VerifiedAttribut
 @XPath(".//*[contains(@class, 'MuiPaper-root') and (.//h2)[1][normalize-space(.)='Requisiti di accesso']]")
 public interface RequiredAttributeSection extends Component {
     @XPath(".//h2")
-    Readable<String> title();
+    Label title();
 
     @XPath(".//p")
-    Readable<String> description();
+    Label description();
 
     @XPath(".//a[contains(normalize-space(.), 'Scopri di più sugli attributi')]")
     Link attributeLink();
