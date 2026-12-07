@@ -7,7 +7,6 @@ import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.dev_tools.infrastructure.page.component.DebugClientAssertionSection;
 import it.pagopa.interop.web.dev_tools.infrastructure.page.component.SimulatoreOttenimentoTokenSection;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 
 @Url("${interop.web.base-url}/tool-sviluppo")
 public interface DevToolsPage extends Page {
