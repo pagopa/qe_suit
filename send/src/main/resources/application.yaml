@@ -22,6 +22,8 @@ channel:
     arguments:
       - --window-size=1920,1080
       - --incognito
+      # in CI non c'è mouse: senza, i campi data MUI passano alla versione mobile, in cui non si può scrivere
+      - --blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2
       - --lang=it-IT
 
 # ============================================================================
