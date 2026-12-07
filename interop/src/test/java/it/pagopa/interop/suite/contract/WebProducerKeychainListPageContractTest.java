@@ -41,8 +41,7 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-//@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
-@ActiveProfiles({"dev","junit"})
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {"channel.web.browser=chrome"}
