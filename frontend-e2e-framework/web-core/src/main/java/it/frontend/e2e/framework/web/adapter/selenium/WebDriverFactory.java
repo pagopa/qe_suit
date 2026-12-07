@@ -15,6 +15,7 @@ import org.openqa.selenium.safari.SafariOptions;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,6 +47,10 @@ public final class WebDriverFactory {
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
         prefs.put("profile.password_manager_leak_detection", false);
+        prefs.put("download.default_directory", Paths.get("target", "downloads").toAbsolutePath().toString());
+        prefs.put("download.prompt_for_download", false);
+        prefs.put("download.directory_upgrade", true);
+        prefs.put("safebrowsing.enabled", true);
         options.setExperimentalOption("prefs", prefs);
 
         options.addArguments("--disable-notifications");

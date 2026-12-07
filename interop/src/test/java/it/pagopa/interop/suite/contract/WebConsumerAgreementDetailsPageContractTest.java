@@ -12,6 +12,7 @@ import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -65,6 +66,8 @@ public class WebConsumerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+
                                     softly.assertThat(page.backToRequestsButton().read())
                                             .as("Back to request button")
                                             .isEqualTo("Torna alle richieste");

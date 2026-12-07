@@ -13,6 +13,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -67,6 +68,8 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+
                                     softly.assertThat(page.backToPurposesButton().read())
                                             .as("Back to purposes button")
                                             .isEqualTo("Torna alle finalità");

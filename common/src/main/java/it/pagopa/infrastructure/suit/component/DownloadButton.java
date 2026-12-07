@@ -2,17 +2,10 @@ package it.pagopa.infrastructure.suit.component;
 
 import it.pagopa.utils.async.PollingUtils;
 
-import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 public interface DownloadButton extends Button {
 
@@ -24,5 +17,20 @@ public interface DownloadButton extends Button {
                 Duration.ofSeconds(15),
                 String.format("Button is still disabled after %s minutes", pollingMinutes));
         this.click();
+
+        Path downloadDir = Paths.get("target/downloads");
+        PollingUtils.pollUntil(
+                () -> {
+                    try {
+                        return Files.list(downloadDir)
+                                .anyMatch(path -> !path.toString().endsWith(".crdownload"));
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                hasDownloadedFile -> hasDownloadedFile,
+                Duration.ofMinutes(2),
+                Duration.ofSeconds(15),
+                "No file downloaded after 2 minutes");
     }
 }

@@ -13,6 +13,7 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.mandate.infrastructure.ProducerDelegationDetailsPage;
 import lombok.RequiredArgsConstructor;
@@ -72,6 +73,8 @@ public class WebDelegationDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+
                                     softly.assertThat(page.backToDelegationsButton().read())
                                             .as("Back to delegations button")
                                             .isEqualTo("Torna a deleghe");

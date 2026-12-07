@@ -1,10 +1,15 @@
 package it.pagopa.interop.m2m.eservice_template.infrastructure;
 
+import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 public final class FileDownloadMultipartUtils {
 
@@ -77,4 +82,24 @@ public final class FileDownloadMultipartUtils {
         }
         return result;
     }
+
+    public static void createAndEmptyDownloadFolder() {
+        Path downloadDir = Paths.get("target", "downloads");
+        try {
+            Files.createDirectories(downloadDir);
+
+            try (Stream<Path> files = Files.list(downloadDir)) {
+                files.forEach(file -> {
+                    try {
+                        Files.delete(file);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                });
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }

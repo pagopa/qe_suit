@@ -15,6 +15,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.eservice.infrastructure.page.PurposeProducerDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +36,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-public class WebPurposeProducerDetailsPageContractTest {
+public class WebProducerPurposeDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -74,6 +75,8 @@ public class WebPurposeProducerDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+
                             softly.assertThat(page.backToPurposesButton().read())
                                     .as("Back to purposes button")
                                     .isEqualTo("Torna alle finalità");
