@@ -62,7 +62,6 @@ public class WebProducerKeychainDetailsPageContractTest {
 
     private static final Tenant TENANT = Tenant.COMUNE_DI_MILANO;
 
-    private static final String BACK_TO_KEYCHAINS_LABEL = "Torna ai tuoi portachiavi";
     private static final String CURRENT_BREADCRUMB_LABEL = "Gestisci portachiavi";
     private static final List<String> EXPECTED_BREADCRUMBS = List.of(
             "Erogazione", "Portachiavi erogatore", CURRENT_BREADCRUMB_LABEL
