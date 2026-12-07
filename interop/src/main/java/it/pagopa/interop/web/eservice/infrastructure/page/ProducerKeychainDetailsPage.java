@@ -32,6 +32,7 @@ public interface ProducerKeychainDetailsPage extends Page {
     @XPath("//*[@id='delete']")
     Button deleteKeychainButton();
 
+    @XPath("//div[@role='presentation']//div[3]//div")
     ProducerKeychainEditNameAndDescriptionSection keychainEditNameAndDescriptionSection();
 
     Tabs tabs();
