@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Stepper;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.additional_info_form.AdditionalInfoForm;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.GeneralDataForm;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.technical_specs_form.TechnicalSpecsForm;
@@ -18,6 +19,9 @@ public interface EServiceCreatePage extends Page {
 
     @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
     Link exitLink();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @XPath(".//h1")
     Label title();

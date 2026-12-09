@@ -20,6 +20,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.RandomUtils;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -108,6 +109,7 @@ public class WebEServiceCreatePageContractTest {
                                     assertDelegationsSection(form.delegationsSection());
                                     assertSignalHubSection(form.signalHubSection());
                                     assertSubmitAction(page);
+                                    assertExitDialog(page);
                                 }
                         )
                 ));
@@ -294,6 +296,41 @@ public class WebEServiceCreatePageContractTest {
         assertThat(section.solutionLink().get(Gettable.FindPolicy.PRESENT)).as("The link to the integrated solution must be present").isPresent();
         assertThat(section.designationPdfLink().get(Gettable.FindPolicy.PRESENT)).as("The link to the designation document must be present").isPresent();
         assertThat(section.signalHubSwitch().isChecked()).as("Signal Hub must be disabled").isFalse();
+    }
+
+    /**
+     * Verifies the exit confirmation dialog shown when leaving the page after entering data:
+     * "Torna alla compilazione" keeps the user on the page, "Esci" returns to the list.
+     * Must be the last step of a scenario because it navigates away.
+     */
+    private static void assertExitDialog(EServiceCreatePage page) {
+        String name = RandomUtils.randomAlphanumericName("eservice-exit", 12);
+        page.generalDataForm().setEServiceName(name);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        assertThat(currentUrl()).as("User must stay on the create page").contains("/crea");
+        assertThat(page.generalDataForm().getEServiceName()).as("Entered value must be preserved").isEqualTo(name);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebEServiceCreatePageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the producer e-service list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     /**

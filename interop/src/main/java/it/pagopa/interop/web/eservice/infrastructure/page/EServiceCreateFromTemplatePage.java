@@ -8,6 +8,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Stepper;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.DelegationsSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceTemplateDetailsSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceTemplateInfoSection;
@@ -23,6 +24,9 @@ public interface EServiceCreateFromTemplatePage extends Page {
 
     @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
     Link exitLink();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @XPath(".//h1")
     Label title();

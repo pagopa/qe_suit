@@ -24,6 +24,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceListPa
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.DelayUtils;
+import it.pagopa.utils.RandomUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -158,6 +159,8 @@ public class WebEServiceContractTest {
                             Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
                             //--End assertions for QA-18872 - QA-19844
 
+                            assertExitDialogBackToEditingKeepsUserOnPage(page);
+
                             page.generalDataForm().saveDraft();
                             page.thresholdAndAttributeForm().assertLoaded();
                             page.thresholdAndAttributeForm().saveDraftButton().click();
@@ -240,6 +243,28 @@ public class WebEServiceContractTest {
                         page -> page.importButton().click(),
                         page -> page.importFormatsHint().readAndAssert("Puoi caricare solo file con estensione .zip")
                 )));
+    }
+
+    private static void assertExitDialogBackToEditingKeepsUserOnPage(EServiceEditPage page) {
+        String newDescription = RandomUtils.randomAlphanumericName("descrizione-modificata", 12);
+        page.generalDataForm().setEServiceDescription(newDescription);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+
+        Assertions.assertThat(WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl())
+                .as("User must stay on the edit page")
+                .contains("/modifica");
+        Assertions.assertThat(page.generalDataForm().getEServiceDescription())
+                .as("Edited value must be preserved")
+                .isEqualTo(newDescription);
     }
 
     private static void backButtonAbsenceCheck(String text) {
