@@ -19,12 +19,15 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainFactory;
 import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainUseCase;
+import it.pagopa.interop.common.producer_keychain.domain.KeyRef;
+import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainPublicKey;
 import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PublicKey;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainPublicKeyDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -72,6 +75,8 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     private final Environment environment;
 
     private final String keyName = "producer-key-" + UUID.randomUUID();
+    private ProducerKeychainRef createdKeychain;
+    private KeyRef createdKey;
 
     @TestFactory
     Stream<DynamicTest> producerKeychainPublicKeyDetailsPageContract() {
@@ -93,8 +98,10 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
             interopJourney.withProducer(TENANT, UserRole.ADMIN);
             ProducerKeychainRef keychainRef = keychainUseCase.createProducerKeychain(
                     keychainFactory.creationCommand(List.of(ADMIN.getUserId()))).getRef();
+            createdKeychain = keychainRef;
             keychainUseCase.createProducerKey(keychainRef, keychainFactory.keyCreationCommand().name(keyName));
-            String keyId = findFixtureKey(keychainRef).getKeyId();
+            createdKey = findFixtureKey(keychainRef).getRef();
+            String keyId = createdKey.id().toString();
             PublicKey registered = keychainRestClient.getProducerKey(keychainRef.id(), keyId)
                     .withPolling(PollingStrategy.UNTIL_SUCCESS).get();
             assertThat(registered.getIsOrphan()).as("La chiave della fixture non deve essere orfana").isFalse();
@@ -112,17 +119,16 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
     }
 
-    private PublicKey findFixtureKey(ProducerKeychainRef keychainRef) {
+    private ProducerKeychainPublicKey findFixtureKey(ProducerKeychainRef keychainRef) {
         var matches = PollingUtils.pollUntil(
-                () -> keychainRestClient.getProducerKeys(keychainRef.id(), 0, 2)
-                        .withPolling(PollingStrategy.UNTIL_SUCCESS).get().getKeys().stream()
+                () -> keychainUseCase.getProducerKeys(keychainRef, 0, 2).keys().stream()
                         .filter(key -> keyName.equals(key.getName()))
                         .toList(),
                 keys -> !keys.isEmpty(),
                 "Chiave della fixture non ancora disponibile nel portachiavi " + keychainRef.id());
         assertThat(matches).as("Chiavi nel portachiavi della fixture con nome %s", keyName).hasSize(1);
-        PublicKey key = matches.get(0);
-        assertThat(key.getKeyId()).as("KID della chiave della fixture").isNotBlank();
+        ProducerKeychainPublicKey key = matches.get(0);
+        assertThat(key.getId()).as("KID della chiave della fixture").isNotNull();
         return key;
     }
 
@@ -170,6 +176,29 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
         assertThat(visibleElements(info.buttons(), "Pulsanti nella sezione Informazioni generali")).hasSize(1);
         assertExternalLink(info.documentationLink(), "Link alla documentazione tecnica", "Vai alla documentazione tecnica", TECHNICAL_GUIDE);
+    }
+
+    @AfterEach
+    void cleanUpFixture() {
+        if (createdKeychain == null) {
+            return;
+        }
+
+        Channel previous = currentChannel.getCurrentChannel();
+        interopJourney.switchChannel(Channel.BFF);
+        try (AuthSession.Snapshot ignored = authSession.snapshot()) {
+            interopJourney.withProducer(TENANT, UserRole.ADMIN);
+            if (createdKey != null) {
+                keychainUseCase.deleteProducerKey(createdKeychain, createdKey);
+            } else {
+                keychainUseCase.getProducerKeys(createdKeychain, 0, 2).keys().stream()
+                        .filter(key -> keyName.equals(key.getName()))
+                        .forEach(key -> keychainUseCase.deleteProducerKey(createdKeychain, key.getRef()));
+            }
+            keychainUseCase.deleteProducerKeychain(createdKeychain);
+        } finally {
+            interopJourney.switchChannel(previous);
+        }
     }
 
     private void assertRoute(ProducerKeychainPublicKeyDetailsPage page, Fixture fixture) {
