@@ -42,7 +42,7 @@ public class WebSideNavContractTest {
     private static final int EXPECTED_SECTION_SEPARATORS = 3;
 
     // Top-level entry -> nested entries, in rendered order. Sections are separated by horizontal lines:
-    // [Catalogo e-service, Notifiche] | [Fruizione ... Strumenti per lo sviluppo] | [Utenti, Gruppi]
+    // | [Catalogo e-service, Notifiche] | [Fruizione ... Strumenti per lo sviluppo] | [Utenti, Gruppi]
     private static final Map<String, List<String>> ADMIN_MENU = adminMenu();
 
     @TestFactory
@@ -90,29 +90,15 @@ public class WebSideNavContractTest {
         return menu;
     }
 
+    //Map definition with the expected structure of the admin menu
     private static Map<String, List<String>> adminMenu() {
         Map<String, List<String>> menu = new LinkedHashMap<>();
         menu.put("Catalogo e-service", List.of());
         menu.put("Notifiche", List.of());
-        menu.put("Fruizione", List.of(
-                "Richieste inviate",
-                "Finalità inviate",
-                "Tutti i template finalità",
-                "I miei template finalità"));
-        menu.put("Erogazione", List.of(
-                "I miei e-service",
-                "Richieste ricevute",
-                "Finalità ricevute",
-                "Tutti i template e-service",
-                "I miei template e-service",
-                "Portachiavi erogatore"));
-        menu.put("Gestione dei client", List.of(
-                "Client e-service",
-                "Client interoperabilità"));
-        menu.put("Profilo ente", List.of(
-                "Informazioni e attributi",
-                "Gestione attributi",
-                "Deleghe"));
+        menu.put("Fruizione", List.of("Richieste inviate", "Finalità inviate", "Tutti i template finalità", "I miei template finalità"));
+        menu.put("Erogazione", List.of("I miei e-service", "Richieste ricevute", "Finalità ricevute", "Tutti i template e-service", "I miei template e-service", "Portachiavi erogatore"));
+        menu.put("Gestione dei client", List.of("Client e-service", "Client interoperabilità"));
+        menu.put("Profilo ente", List.of("Informazioni e attributi", "Gestione attributi", "Deleghe"));
         menu.put("Strumenti per lo sviluppo", List.of());
         menu.put("Utenti", List.of());
         menu.put("Gruppi", List.of());

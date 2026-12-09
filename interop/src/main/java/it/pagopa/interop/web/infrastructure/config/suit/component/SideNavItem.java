@@ -71,9 +71,7 @@ public interface SideNavItem extends Component {
     }
 
     default String href() {
-        return link().exists(it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy.PRESENT)
-                ? link().getHref()
-                : null;
+        return link().exists(FindPolicy.PRESENT) ? link().getHref() : null;
     }
 
     @Override

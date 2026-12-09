@@ -45,4 +45,11 @@ public interface SideNav extends Component {
                 "Side navigation did not load within the expected time"
         );
     }
+
+    default SideNavItem item(String text) {
+        return items().stream()
+                .filter(i -> i.text().equals(text))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("No side nav item with text: " + text));
+    }
 }
