@@ -4,13 +4,18 @@ import it.pagopa.interop.common.eservice.application.command.EServiceCreationCom
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.function.Consumer;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Service
 @RequiredArgsConstructor
@@ -76,4 +81,20 @@ public class EServiceUseCase {
     public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
         eServiceGateway.assertEServiceNotPresentInProducerCatalog(eserviceName);
     }
+
+    public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
+        eServiceGateway.shouldRejectLastOperationForPersonalData(field, category);
+    }
+
+    public void shouldPreserveDescription(EService eService, String initialDescription) {
+        assertThat(initialDescription.equals(getEService(eService).getDescription()))
+                .as("The persisted description of e-service %s is unchanged", eService.getId())
+                .isTrue();
+    }
+
+    public String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                                    EServicePersonalDataCategory category) {
+        return eServiceGateway.tryImportEServiceWithPersonalData(producer, field, category);
+    }
+
 }

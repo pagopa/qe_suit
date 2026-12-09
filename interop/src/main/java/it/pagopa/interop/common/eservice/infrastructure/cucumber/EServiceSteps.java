@@ -7,8 +7,10 @@ import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceUseCase;
 import it.pagopa.interop.common.eservice.domain.*;
 import it.pagopa.interop.common.journey.application.InteropJourney;
+import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import lombok.RequiredArgsConstructor;
 
@@ -17,7 +19,19 @@ public class EServiceSteps {
     private final EServiceDescriptorUseCase descriptorUseCase;
     private final InteropJourney interopJourney;
     private final EServiceUseCase eServiceUseCase;
+    private final AuthSession authSession;
     private String lastImportedEServiceName;
+
+    @When("l'erogatore tenta di importare un e-service con dati personali di categoria {personalDataCategory} nel campo \"{personalDataField}\"")
+    public void tryImportEServiceWithPersonalData(EServicePersonalDataCategory category, EServicePersonalDataField field) {
+        var producer = TenantRef.of(authSession.getTenant().getOrganizationId());
+        lastImportedEServiceName = eServiceUseCase.tryImportEServiceWithPersonalData(producer, field, category);
+    }
+
+    @Then("l'importazione viene rifiutata per dati personali di categoria {personalDataCategory} nel campo \"{personalDataField}\"")
+    public void shouldRejectImportForPersonalData(EServicePersonalDataCategory category, EServicePersonalDataField field) {
+        eServiceUseCase.shouldRejectLastOperationForPersonalData(field, category);
+    }
 
     @Given("un e-service SOAP in bozza creato dall'erogatore")
     public void createDraftSoapEService() {

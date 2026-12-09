@@ -1,0 +1,25 @@
+{
+  "description": "Descrizione e-service",
+  "technology": "REST",
+  "mode": "DELIVER",
+  "descriptor": {
+    "interface": {
+      "prettyName": "Interfaccia",
+      "path": "origin-interface.yaml"
+    },
+    "docs": [
+      {
+        "prettyName": "Documento",
+        "path": "documents/pdf-4mb.pdf"
+      }
+    ],
+    "audience": ["api/v1"],
+    "voucherLifespan": 60,
+    "dailyCallsPerConsumer": 50,
+    "dailyCallsTotal": 1000,
+    "description": "Descrizione della versione di collaudo",
+    "agreementApprovalPolicy": "AUTOMATIC"
+  },
+  "riskAnalysis": [],
+  "name": "e-service-IMPORTED"
+}

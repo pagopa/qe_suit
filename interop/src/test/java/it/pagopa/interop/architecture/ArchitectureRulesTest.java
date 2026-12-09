@@ -36,7 +36,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 public class ArchitectureRulesTest {
 
     private static final List<String> ROOT_PACKAGES = List.of("common", "bff", "web");
-    private static final Set<String> REQUEST_CUSTOMIZERS = Set.of("reqSpec", "respSpec");
     private static final List<String> ALLOWED_VERTICAL_PACKAGES = List.of("application", "domain", "infrastructure");
     private static final List<String> ALLOWED_GLOBAL_PACKAGES = List.of("infrastructure", "kernel");
 
@@ -360,12 +359,6 @@ public class ArchitectureRulesTest {
 
                             if (!(expression instanceof MethodCallExpr operation)) {
                                 continue;
-                            }
-
-                            // Generated operations may be customized fluently, e.g. createEService().reqSpec(...)
-                            while (REQUEST_CUSTOMIZERS.contains(operation.getNameAsString())
-                                    && operation.getScope().filter(Expression::isMethodCallExpr).isPresent()) {
-                                operation = operation.getScope().get().asMethodCallExpr();
                             }
 
                             String expectedName = operation.getNameAsString();

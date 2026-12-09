@@ -2,7 +2,6 @@ package it.pagopa.interop.suite.contract;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.infrastructure.contract.http.TargetExpression;
@@ -68,8 +67,6 @@ public class BffEServiceContractTest {
     private final ObjectMapper objectMapper;
 
     private static final List<String> ATTRIBUTE_GROUPS = List.of("certified", "declared", "verified");
-    // Personal-data assertions check the Italian BFF copy.
-    private static final Consumer<RequestSpecBuilder> ITALIAN = spec -> spec.addHeader("Accept-Language", "it");
 
     public BffEServiceContractTest(ApiClient apiClient,
             @Qualifier("bffInteropHttpContractValidator") InteropHttpContractValidator httpContractValidator,
@@ -88,7 +85,7 @@ public class BffEServiceContractTest {
     Stream<DynamicTest> createEService() {
         var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().createEService().reqSpec(ITALIAN))
+                .apiCall(() -> apiClient.eservices().createEService())
                 .payload(requestFactory::creationRequest);
         return PersonalDataContractSupport.bffBoth(stage, objectMapper, "createEService",
                 EServiceSeed::getName, EServiceSeed::getDescription).tests();
@@ -99,7 +96,7 @@ public class BffEServiceContractTest {
     Stream<DynamicTest> updateEServiceById() {
         var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().updateEServiceById().reqSpec(ITALIAN))
+                .apiCall(() -> apiClient.eservices().updateEServiceById())
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.DRAFT)))
                 .payload(requestFactory::updateRequest);
         return PersonalDataContractSupport.bffBoth(stage, objectMapper, "updateEServiceById",
@@ -111,7 +108,7 @@ public class BffEServiceContractTest {
     Stream<DynamicTest> updateEServiceName() {
         var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().updateEServiceName().reqSpec(ITALIAN))
+                .apiCall(() -> apiClient.eservices().updateEServiceName())
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
                 .payload(requestFactory::updateNameRequest);
         return PersonalDataContractSupport.bffName(stage, objectMapper, "updateEServiceName",
@@ -123,7 +120,7 @@ public class BffEServiceContractTest {
     Stream<DynamicTest> updateEServiceDescription() {
         var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().updateEServiceDescription().reqSpec(ITALIAN))
+                .apiCall(() -> apiClient.eservices().updateEServiceDescription())
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
                 .payload(requestFactory::updateDescriptionRequest);
         return PersonalDataContractSupport.bffDescription(stage, objectMapper, "updateEServiceDescription",
@@ -272,7 +269,7 @@ public class BffEServiceContractTest {
     Stream<DynamicTest> patchUpdateEServiceById() {
         var stage = httpContractValidator
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().patchUpdateEServiceById().reqSpec(ITALIAN))
+                .apiCall(() -> apiClient.eservices().patchUpdateEServiceById())
                 .pathParams(() -> Map.of("eServiceId", createEService(EServiceDescriptorState.DRAFT).getId()))
                 .payload(() -> metadataSeed()
                         .technology(EServiceTechnology.REST)

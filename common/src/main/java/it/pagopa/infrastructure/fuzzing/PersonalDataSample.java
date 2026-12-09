@@ -5,6 +5,13 @@ import it.pagopa.utils.RandomUtils;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Catalog of personal-data test samples. Each constant links the expected detector category
+ * (the enum name, also used as the M2M category token) to a {@link FuzzScenario} and a base sample.
+ * {@link PersonalDataRule} decides where to generate mutations; this catalog supplies their values.
+ * The derived scenario list lets contract planners and policies recognize, configure, or skip
+ * the whole group without maintaining separate lists of scenario IDs.
+ */
 public enum PersonalDataSample {
     EMAIL_ADDRESS(FuzzScenario.REPLACED_WITH_EMAIL, "pii@example.test"),
     IT_FISCAL_CODE(FuzzScenario.REPLACED_WITH_TAX_CODE, "RSSMRA80A01H501U"),
@@ -35,6 +42,10 @@ public enum PersonalDataSample {
         return sample;
     }
 
+    /**
+     * Appends a random suffix to reduce collisions between requests without changing the base
+     * sample or the scenario ID. Uniqueness is not guaranteed.
+     */
     public String uniqueValue() {
         return sample + " " + RandomUtils.randomAlphanumericName("PD", 15);
     }
