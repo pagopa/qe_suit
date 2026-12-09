@@ -1,5 +1,9 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -19,6 +23,7 @@ import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeFromTemplateEditPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -38,6 +43,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @RequiredArgsConstructor
 public class WebConsumerPurposeFromTemplateEditPageContractTest {
 
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
@@ -77,9 +83,16 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.backToPurposesButton().read())
-                                    .as("Back to purpose button")
-                                    .isEqualTo("Torna alle finalità");
+
+                            //--Start assertions for QA-18872 - QA-19844
+                            backButtonAbsenceCheck();
+                            breadcrumbsAbsenceCheck();
+                            Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+                            Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+                            Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+                            //--End assertions for QA-18872 - QA-19844
+
+
                             softly.assertThat(page.mandatoryFieldsLabel().read())
                                     .as("Mandatory fields label")
                                     .isEqualTo("*Campi obbligatori");
@@ -300,5 +313,19 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                         })
                 )
         );
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
     }
 }

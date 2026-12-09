@@ -35,9 +35,9 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class WebExportRiskAnalysisPageContractTest {
 
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/tool-sviluppo";
     private final WebBrowserContractValidator webContractValidator;
 
-    private static final String EXPECTED_EXIT_BUTTON = "Esci";
     private static final String EXPECTED_TITLE = "Export analisi del rischio";
     private static final String EXPECTED_SUBTITLE = "Esporta in formato JSON l’analisi del rischio compilata in piattaforma e usala nelle chiamate API per creare una finalità nei flussi machine to machine.";
 
@@ -53,8 +53,9 @@ public class WebExportRiskAnalysisPageContractTest {
                                 },
                                 page -> {
                                     breadcrumbsAbsenceCheck();
-                                    Assertions.assertThat(page.exitButton().exists(Gettable.FindPolicy.VISIBLE)).as("The exit button must be visible").isTrue();
-                                    Assertions.assertThat(page.exitButton().read()).as("The exit button must be present").contains(EXPECTED_EXIT_BUTTON);
+                                    Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+                                    Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+                                    Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
                                     Assertions.assertThat(page.title().read()).as("The page title must be correct").isEqualTo(EXPECTED_TITLE);
                                     Assertions.assertThat(page.subtitle().read()).as("The page subtitle must be correct").isEqualTo(EXPECTED_SUBTITLE);
                                 }

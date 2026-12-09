@@ -4,11 +4,7 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.riskanalysis.infrastructure.component.RiskAnalysisCompleteCard;
 import it.pagopa.interop.web.riskanalysis.infrastructure.component.RiskAnalysisGeneralInfoCard;
 import it.pagopa.interop.web.riskanalysis.infrastructure.component.RejectionReasonDrawer;
@@ -17,11 +13,8 @@ import it.pagopa.utils.async.PollingUtils;
 @Url("${interop.web.base-url}/fruizione/finalita/${purposeId}/riepilogo")
 public interface ConsumerPurposeSummaryPage extends Page {
 
-    @XPath(".//a[contains(@href,'/fruizione/finalita')]")
-    Button backToPurposesButton();
-
-    @XPath(".//nav[contains(@class,'MuiBreadcrumbs-root')]")
-    Breadcrumbs breadcrumbs();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath(".//h1")
     Label pageTitle();

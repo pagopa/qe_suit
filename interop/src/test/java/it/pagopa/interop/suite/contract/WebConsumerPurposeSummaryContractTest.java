@@ -1,7 +1,9 @@
 package it.pagopa.interop.suite.contract;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -22,10 +24,12 @@ import it.pagopa.interop.web.riskanalysis.infrastructure.component.RiskAnalysisG
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.util.List;
@@ -33,6 +37,7 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+//@ActiveProfiles({"dev","junit"})
 @SpringBootTest(
         classes = {
                 TestBootApp.class,
@@ -46,11 +51,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("Consumer Purpose Summary Page Contract Tests")
 public class WebConsumerPurposeSummaryContractTest {
 
-    private static final String EXPECTED_BACK_LINK = "Torna alle finalità";
-    private static final List<String> EXPECTED_BREADCRUMBS =
-            List.of("Fruizione", "Finalità inoltrate", "Crea finalità");
-    private static final String EXPECTED_CONSUMER_HREF = "/ui/it/fruizione";
-    private static final String EXPECTED_PURPOSES_HREF = "/ui/it/fruizione/finalita";
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
 
     private static final String EXPECTED_PAGE_TITLE = "Riepilogo";
     private static final String EXPECTED_STATUS_CHIP = "in bozza";
@@ -339,25 +340,31 @@ public class WebConsumerPurposeSummaryContractTest {
     }
 
     private void assertHeaderAndNavigation(ConsumerPurposeSummaryPage page) {
-        assertThat(page.backToPurposesButton().isDisabled())
-                .as("Button enabled").isFalse();
-        page.backToPurposesButton().readAndAssert(EXPECTED_BACK_LINK);
-
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Breadcrumb href")
-                .isEqualTo(EXPECTED_CONSUMER_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("Breadcrumb href")
-                .isEqualTo(EXPECTED_PURPOSES_HREF);
+        //--Start assertions for QA-18872 - QA-19844
+        backButtonAbsenceCheck();
+        breadcrumbsAbsenceCheck();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        //--End assertions for QA-18872 - QA-19844
 
         page.pageTitle().readAndAssert(EXPECTED_PAGE_TITLE);
-
         page.statusChip().text().readAndAssert(EXPECTED_STATUS_CHIP);
 
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
     }
 
     private void assertGeneralInfoSection(RiskAnalysisGeneralInfoCard card) {

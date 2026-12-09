@@ -3,7 +3,9 @@ package it.pagopa.interop.suite.contract;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -26,6 +28,7 @@ import java.util.stream.Stream;
 
 import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.GeneralInfoStep;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -46,10 +49,7 @@ import org.springframework.test.context.TestConstructor;
 class WebConsumerPurposeEditPageContractTest {
 
     private static final String BACK_TO_PURPOSES_LABEL = "Torna alle finalità";
-    private static final List<String> EXPECTED_BREADCRUMB_LABELS =
-            List.of("Fruizione", "Finalità inoltrate", "Modifica finalità");
-    private static final String EXPECTED_PURPOSE_BREADCRUMB_HREF = "/ui/it/fruizione";
-    private static final String EXPECTED_SEND_PURPOSE_BREADCRUMB_HREF = "/ui/it/fruizione/finalita";
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
 
     private static final String PAGE_TITLE = "Modifica finalità";
     private static final String MANDATORY_FIELDS_NOTE = "*Campi obbligatori";
@@ -115,26 +115,33 @@ class WebConsumerPurposeEditPageContractTest {
     }
 
     private void assertHeaderAndStepper(ConsumerPurposeEditPage page) {
-        assertThat(page.headerBackToPurposesLink().get(Gettable.FindPolicy.CLICKABLE).isPresent())
-                .as("Header 'Back to purposes' link must be present and clickable in DOM")
-                .isTrue();
-        page.headerBackToPurposesLink().readAndAssert(BACK_TO_PURPOSES_LABEL);
+        //--Start assertions for QA-18872 - QA-19844
+        backButtonAbsenceCheck();
+        breadcrumbsAbsenceCheck();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        //--End assertions for QA-18872 - QA-19844
 
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("E-service creation breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Erogazione breadcrumb href")
-                .isEqualTo(EXPECTED_PURPOSE_BREADCRUMB_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("I miei e-service breadcrumb href")
-                .isEqualTo(EXPECTED_SEND_PURPOSE_BREADCRUMB_HREF);
         page.pageTitle().readAndAssert(PAGE_TITLE);
         page.mandatoryFieldsNote().readAndAssert(MANDATORY_FIELDS_NOTE);
 
         assertStepper(page);
 
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna ai template']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
     }
 
     private void assertStepper(ConsumerPurposeEditPage page) {

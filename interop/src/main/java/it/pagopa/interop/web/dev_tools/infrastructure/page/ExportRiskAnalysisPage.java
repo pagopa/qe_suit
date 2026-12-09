@@ -3,15 +3,15 @@ package it.pagopa.interop.web.dev_tools.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/tool-sviluppo/export-analisi-del-rischio")
 public interface ExportRiskAnalysisPage extends Page {
 
-    @XPath("//button[contains(normalize-space(), 'Esci')]")
-    Button exitButton();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath(".//h1")
     Label title();
