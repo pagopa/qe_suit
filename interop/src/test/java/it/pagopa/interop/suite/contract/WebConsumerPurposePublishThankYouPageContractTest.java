@@ -59,7 +59,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
             "La tua finalità è stata inviata all\u2019erogatore in approvazione";
 
     private static final String THANK_YOU_DESCRIPTION =
-            "La finalità è attiva. Associa il tuo primo client per accedere ai dati dell\u2019e-service.";
+            "La finalità è attiva. Associa il tuo primo client per accedere ai dati dell'e-service.";
     private static final String THANK_YOU_DESCRIPTION_ASK_PERMISSION =
             "Quando sarà approvata riceverai una notifica e potrai accedere ai dati dell\u2019e-service e associare un client.";
 
@@ -220,7 +220,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
         if (generalInfoCard.freeOfChargeSwitch().isChecked()) {
             generalInfoCard.freeOfChargeReasonInput().write("Motivazione esenzione per test automatizzato");
         }
-        editPage.generalInfoStep().apiCallsEstimateCard().dailyCallsInput().write(dailyCalls);
+        editPage.generalInfoStep().apiCallsEstimateCard().dailyCallsInput().cleanAndWrite(dailyCalls);
         editPage.saveDraftAndContinueButton().click();
 
         PollingUtils.pollUntil(
@@ -292,7 +292,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
 
         fromTemplateEditPage.generalStepPanel().assertLoaded();
         fromTemplateEditPage.generalStepPanel().instanceNameInput().write(purposeTitle);
-        fromTemplateEditPage.generalStepPanel().dailyCallsInput().write(dailyCalls);
+        fromTemplateEditPage.generalStepPanel().dailyCallsInput().cleanAndWrite(dailyCalls);
         fromTemplateEditPage.generalStepPanel().saveDraftAndContinueButton().click();
 
         fromTemplateEditPage.riskAnalysisStepPanel().assertLoaded();
