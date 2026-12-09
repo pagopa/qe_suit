@@ -28,9 +28,6 @@ public interface ConsumerPurposeEditPage extends Page {
 
     RiskAnalysisStep riskAnalysisStep();
 
-    @XPath(".//form/div[contains(@class, 'MuiStack-root')]//a[normalize-space()='Torna alle finalità']")
-    Button backToPurposesBtn();
-
     @XPath(".//button[@type='submit' and normalize-space()='Salva bozza e prosegui' and .//*[@data-testid='SaveIcon']]")
     Button saveDraftAndContinueButton();
 

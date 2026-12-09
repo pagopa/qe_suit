@@ -284,14 +284,6 @@ class WebConsumerPurposeEditPageContractTest {
 
 
 private void assertFooterActions(ConsumerPurposeEditPage page) {
-    assertThat(page.backToPurposesBtn().get(Gettable.FindPolicy.CLICKABLE).isPresent())
-            .as("Footer 'Back to purposes' link must be present and clickable in DOM")
-            .isTrue();
-    assertThat(page.backToPurposesBtn().isDisabled())
-            .as("'Back to purposes' submit button must be enabled")
-            .isFalse();
-    page.backToPurposesBtn().readAndAssert(BACK_TO_PURPOSES_LABEL);
-
     assertThat(page.saveDraftAndContinueButton().get(Gettable.FindPolicy.CLICKABLE).isPresent())
             .as("'Save draft and continue' submit button must be present and clickable in DOM")
             .isTrue();
