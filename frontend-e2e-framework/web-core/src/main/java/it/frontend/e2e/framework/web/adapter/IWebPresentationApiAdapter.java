@@ -22,6 +22,12 @@ public interface IWebPresentationApiAdapter
 
     Optional<String> getCookieValue(String name);
 
+    /**
+     * Writes a cookie for the host of the current page, with path "/". The domain is set explicitly, as a page script
+     * would do: some scripts (e.g. cookie consent banners) drop host-only cookies with their own name.
+     */
+    void setCookie(String name, String value);
+
     Optional<WebPresentationElement> findElement(XPathSelector selector, Gettable.FindPolicy findPolicy);
 
     boolean exists(XPathSelector selector, Gettable.FindPolicy policy);

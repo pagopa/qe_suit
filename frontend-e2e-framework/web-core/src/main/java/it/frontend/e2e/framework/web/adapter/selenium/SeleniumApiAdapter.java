@@ -414,6 +414,20 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
+    public void setCookie(String name, String value) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name cannot be null or blank");
+        }
+
+        try {
+            String host = java.net.URI.create(driver.getCurrentUrl()).getHost();
+            driver.manage().addCookie(new org.openqa.selenium.Cookie.Builder(name, value).domain(host).path("/").build());
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to set cookie: " + name, e);
+        }
+    }
+
+    @Override
     public Optional<String> getLocalStorageItem(String key) {
         if (key == null || key.isBlank()) {
             return Optional.empty();

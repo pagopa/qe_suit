@@ -26,6 +26,12 @@ public class WebAdapterLoggingDecorator extends AbstractAdapterLoggingDecorator<
     }
 
     @Override
+    public void setCookie(String name, String value) {
+        logger.logDebug("Set cookie: " + name);
+        webAdapter.setCookie(name, value);
+    }
+
+    @Override
     public Optional<WebPresentationElement> findElement(XPathSelector selector, Gettable.FindPolicy findPolicy) {
         logger.logDebug("Find element by selector: " + selector + " with find policy: " + findPolicy);
         return webAdapter.findElement(selector, findPolicy);
