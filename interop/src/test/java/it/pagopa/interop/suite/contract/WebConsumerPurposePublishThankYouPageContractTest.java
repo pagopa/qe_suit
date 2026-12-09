@@ -355,6 +355,12 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
         });
 
         thankYouPage.actionButton().click();
+        PollingUtils.pollUntil(
+                () -> page.detailsPage().breadcrumbs().exists(Gettable.FindPolicy.VISIBLE),
+                visible -> visible,
+                "Purpose details page did not appear after clicking Vai alla finalità"
+        );
+        page.detailsPage().assertLoaded();
     }
 }
 
