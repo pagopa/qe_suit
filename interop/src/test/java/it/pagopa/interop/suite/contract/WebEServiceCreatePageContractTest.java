@@ -1,7 +1,9 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.RadioButton;
 import it.pagopa.infrastructure.suit.component.RadioGroup;
@@ -22,7 +24,6 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -44,18 +45,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-@Tag("wait_for_qa")
 public class WebEServiceCreatePageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
     private static final String PAGE_TITLE = "Crea e-service";
     private static final String SUBMIT_BTN_TEXT = "Salva bozza e prosegui";
-    private static final List<String> EXPECTED_BREADCRUMB_LABELS = List.of(
-            "Erogazione", "I miei e-service", "Crea e-service"
-    );
-    private static final String EXPECTED_EROGAZIONE_BREADCRUMB_HREF = "/ui/it/erogazione";
-    private static final String EXPECTED_MY_ESERVICES_BREADCRUMB_HREF = "/ui/it/erogazione/e-service";
+
+
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/erogazione/e-service";
     private static final List<String> EXPECTED_STEP_LABELS = List.of(
             "Informazioni generali", "Soglie e attributi", "Specifiche tecniche", "Informazioni aggiuntive"
     );
@@ -120,23 +118,30 @@ public class WebEServiceCreatePageContractTest {
      * @param page the e-service creation page
      */
     private void assertBreadcrumbAndStepper(EServiceCreatePage page) {
-        assertThat(page.backToEServicesButton().isDisabled())
-                .as("Torna agli e-service abilitato")
-                .isFalse();
-        page.backToEServicesButton().readAndAssert(EServiceCreatePage.BTN_BACK_ESERVICE);
+        //--Start assertions for QA-18872 - QA-19844
+        backButtonAbsenceCheck();
+        breadcrumbsAbsenceCheck();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        //--End assertions for QA-18872 - QA-19844
 
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("E-service creation breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Erogazione breadcrumb href")
-                .isEqualTo(EXPECTED_EROGAZIONE_BREADCRUMB_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("I miei e-service breadcrumb href")
-                .isEqualTo(EXPECTED_MY_ESERVICES_BREADCRUMB_HREF);
         page.title().readAndAssert(PAGE_TITLE);
         assertStepper(page);
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna agli e-service']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
     }
 
     /**

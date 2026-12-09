@@ -20,21 +20,18 @@ import it.pagopa.utils.async.PollingUtils;
 public interface EServiceCreateFromTemplatePage extends Page {
 
     String PAGE_TITLE = "Crea e-service da template";
-    String BTN_BACK_ESERVICE = "Torna agli e-service";
     String SUBMIT_BTN_TEXT = "Salva bozza e prosegui";
 
-    @XPath("//a[contains(., '" + BTN_BACK_ESERVICE + "')]")
-    Button backToEServicesButton();
-
-    Breadcrumbs breadcrumbs();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath(".//h1")
     Label title();
 
-    @XPath(".//h1/following-sibling::p[1] | .//h1/parent::div[not(./p)]")
+    @XPath(".//div[./div[@data-testid='page-container-header']]")
     Label templateDescription();
 
-    @XPath(".//h1/parent::div//a[1]")
+    @XPath(".//div[./div[@data-testid='page-container-header']]//a[contains(@class, 'MuiLink-root')][1]")
     Link templateLink();
 
     @XPath(".//*[@data-testid='desktopWizardStepper']")

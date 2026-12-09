@@ -125,7 +125,7 @@ public class WebEServiceContractTest {
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
                                             .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-                                    backButtonAbsenceCheck();
+                                    backButtonAbsenceCheck("Torna alle richieste");
                                     //--End assertions for QA-18872 - QA-19844
                                 }
                         ))));
@@ -149,6 +149,15 @@ public class WebEServiceContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "formati consentiti per l'interfaccia di un e-service REST mostrati nello step specifiche tecniche",
                         page -> {
+
+                            //--Start assertions for QA-18872 - QA-19844
+                            backButtonAbsenceCheck("Torna agli e-service");
+                            breadcrumbsAbsenceCheck();
+                            Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+                            Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+                            Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
+                            //--End assertions for QA-18872 - QA-19844
+
                             page.generalDataForm().saveDraft();
                             page.thresholdAndAttributeForm().assertLoaded();
                             page.thresholdAndAttributeForm().saveDraftButton().click();
@@ -233,10 +242,17 @@ public class WebEServiceContractTest {
                 )));
     }
 
-    private static void backButtonAbsenceCheck() {
+    private static void backButtonAbsenceCheck(String text) {
         IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle richieste']"),
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='" + text + "']"),
                         Gettable.FindPolicy.PRESENT))
-                .as("Back to requests link should not be present").isFalse();
+                .as("Back to " + text + " link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
     }
 }

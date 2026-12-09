@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.additional_info_form.AdditionalInfoForm;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.GeneralDataForm;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.technical_specs_form.TechnicalSpecsForm;
@@ -18,10 +19,11 @@ import it.pagopa.utils.async.PollingUtils;
 @Url("${interop.web.base-url}/erogazione/e-service/${eserviceId}/${descriptorId}/modifica")
 public interface EServiceEditPage extends Page {
 
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
+
     @XPath(".//h1")
     Label pageTitle();
-
-    Breadcrumbs breadcrumbs();
 
     GeneralDataForm generalDataForm();
 
@@ -45,8 +47,7 @@ public interface EServiceEditPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getLastItemText().equals("Modifica e-service")
-                        && !pageTitle().read().isBlank(),
+                () -> !pageTitle().read().isBlank(),
                 isLoaded -> isLoaded,
                 "EService edit page did not load within the expected time"
         );

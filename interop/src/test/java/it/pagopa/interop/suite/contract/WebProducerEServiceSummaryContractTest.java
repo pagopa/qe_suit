@@ -1,6 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -25,6 +29,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_ese
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.ThresholdsAttributesCard.AttributeSection;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -123,27 +128,14 @@ public class WebProducerEServiceSummaryContractTest {
 
 
     private void assertHeaderAndBreadcrumbs(ProducerEServiceSummaryPage page, EService eService) {
-        // ES-SUMM-01 - Verify that the button "Torna agli e-service" is enabled
-        assertThat(page.backToEServicesButton().isDisabled())
-                .as("Torna agli e-service abilitato").isFalse();
-        page.backToEServicesButton().readAndAssert(BTN_BACK_ESERVICE);
+        //--Start assertions for QA-18872 - QA-19844
+        backButtonAbsenceCheck();
+        breadcrumbsAbsenceCheck();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
+        //--End assertions for QA-18872 - QA-19844
 
-        // ES-SUMM-02...ES-SUMM-05 - Verify that the breadcrumbs are present and correct
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("E-service creation breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-        assertThat(page.breadcrumbs().links()).hasSize(3);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Erogazione breadcrumb href")
-                .isEqualTo(EXPECTED_EROGAZIONE_BREADCRUMB_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("I miei e-service breadcrumb href")
-                .isEqualTo(EXPECTED_MY_ESERVICES_BREADCRUMB_HREF);
-        String expectedEditEServiceHref = "/erogazione/e-service/"
-                + eService.getId() + "/" + eService.getLastDraftDescriptor().getId() + "/modifica";
-        assertThat(page.breadcrumbs().links().get(2).getHref())
-                .as("Modifica e-service breadcrumb href")
-                .endsWith(expectedEditEServiceHref);
 
         // ES-SUMM-06 - Verify that the page title is present and populated
         assertThat(page.pageTitle().get().isPresent()).as("Titolo e-service presente").isTrue();
@@ -152,6 +144,20 @@ public class WebProducerEServiceSummaryContractTest {
         // ES-SUMM-07 - Verify that the draft status is present and populated
         assertThat(page.statusChip().get().isPresent()).as("Stato bozza presente").isTrue();
         page.statusChip().readAndAssert(STATUS_DRAFT);
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna agli e-service']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
     }
 
     private void assertSummaryCards(ProducerEServiceSummaryPage page) {
