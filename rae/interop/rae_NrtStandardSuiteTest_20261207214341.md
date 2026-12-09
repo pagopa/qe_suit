@@ -6754,6 +6754,8 @@ Il test fallisce in modo intermittente per una race condition legata alla genera
 
 Abbiamo analizzato lo stack trace del fallimento individuando che solo la lettura di downloadAgreementButton() restituiva null. Verificando il selettore e il framework abbiamo accertato che null indica il mancato ritrovamento dell'elemento visibile allo scadere dei 20 secondi di retry. Dopo aver eseguito il test in locale con il debugger per confermare che in condizioni normali il pulsante è presente, abbiamo esaminato i log completi della run QA fallita
 
+**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11528
+
 **ERROR LOG**
 
 ````text
@@ -6781,6 +6783,8 @@ Il test fallisce in modo intermittente per una race condition legata alla genera
 
 Abbiamo analizzato lo stack trace del fallimento individuando che solo la lettura di downloadAgreementButton() restituiva null. Verificando il selettore e il framework abbiamo accertato che null indica il mancato ritrovamento dell'elemento visibile allo scadere dei 20 secondi di retry. Dopo aver eseguito il test in locale con il debugger per confermare che in condizioni normali il pulsante è presente, abbiamo esaminato i log completi della run QA fallita
 
+**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11528
+
 **ERROR LOG**
 
 ````text
@@ -6807,6 +6811,8 @@ Il test falliva inizialmente per il titolo "Informazioni template" invece di "In
 **PROCEDURE**
 
 Abbiamo analizzato le 35 failure nel log di WebProducerEServiceTemplateDetailsPageContractTest confrontando i selettori di ProducerEServiceTemplateDetailsPage, ProducerEServiceTemplateDetailsTab, ProducerEServiceTemplateGeneralInfoSection e ProducerEServiceTemplateTechnicalInfoSection con il codice frontend su pagopa/pdnd-interop-frontend. Dopo aver corretto il titolo della sezione in "Informazioni generali" e rieseguito il test, abbiamo individuato i restanti disallineamenti di layout e copy nella sezione generale e li abbiamo documentati per la correzione.
+
+**LINK SUITE BUG:** https://pagopa.atlassian.net/browse/PIN-19955
 
 **ERROR LOG**
 
