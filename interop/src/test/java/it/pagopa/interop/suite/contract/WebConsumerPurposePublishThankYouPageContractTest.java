@@ -59,7 +59,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
             "La tua finalità è stata inviata all\u2019erogatore in approvazione";
 
     private static final String THANK_YOU_DESCRIPTION =
-            "La finalità è attiva. Associa il tuo primo client per accedere ai dati dell'e-service.";
+            "La finalità è attiva. Associa il tuo primo client per accedere ai dati dell\u2019e-service.";
     private static final String THANK_YOU_DESCRIPTION_ASK_PERMISSION =
             "Quando sarà approvata riceverai una notifica e potrai accedere ai dati dell\u2019e-service e associare un client.";
 
@@ -102,7 +102,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
     }
 
     @TestFactory
-    Stream<DynamicTest> shouldPublishCustomPurposeAndVerifyThankYouPageContract() {
+    Stream<DynamicTest> shouldPublishCustomPurposeAndVerifyThankYouPageContractWoAskPermission() {
         EService eService = preparePublishedEServiceWithActiveAgreement();
         String purposeTitle = RandomUtils.randomAlphanumericName("FinalitaCustom", 8);
 
@@ -111,13 +111,28 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 .on(ConsumerPurposeCreateWithoutTemplatePage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Pubblicazione finalita custom da wizard UI: verifica pagina di feedback e navigazione al dettaglio",
-                        page -> completeCustomPurposeWizardAndPublish(page, eService, purposeTitle),
-                        page -> assertThankYouPageAndNavigateToDetails(page, purposeTitle)
+                        page -> completeCustomPurposeWizardAndPublish(page, eService, purposeTitle, "1"),
+                        page -> assertThankYouPageAndNavigateToDetails(page, THANK_YOU_TITLE, THANK_YOU_DESCRIPTION)
                 )));
     }
 
     @TestFactory
-    Stream<DynamicTest> shouldPublishPurposeFromTemplateAndVerifyThankYouPageContract() {
+    Stream<DynamicTest> shouldPublishCustomPurposeAndVerifyThankYouPageContractWithAskPermission() {
+        EService eService = preparePublishedEServiceWithActiveAgreement();
+        String purposeTitle = RandomUtils.randomAlphanumericName("FinalitaCustom", 8);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(CONSUMER_TENANT), CONSUMER_TENANT)
+                .on(ConsumerPurposeCreateWithoutTemplatePage.class)
+                .tests(Stream.of(new WebScenario<>(
+                        "Pubblicazione finalita custom da wizard UI: verifica pagina di feedback e navigazione al dettaglio",
+                        page -> completeCustomPurposeWizardAndPublish(page, eService, purposeTitle, "10"),
+                        page -> assertThankYouPageAndNavigateToDetails(page, THANK_YOU_TITLE_ASK_PERMISSION, THANK_YOU_DESCRIPTION_ASK_PERMISSION)
+                )));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> shouldPublishPurposeFromTemplateAndVerifyThankYouPageContractWoAskPermission() {
         EService eService = preparePublishedEServiceWithActiveAgreement();
         PurposeTemplate purposeTemplate = preparePublishedPurposeTemplate(eService);
         String purposeTitle = RandomUtils.randomAlphanumericName("FinalitaTemplate", 8);
@@ -127,8 +142,24 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 .on(ConsumerPurposeCreateWithoutTemplatePage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Pubblicazione finalita con compilazione agevolata: verifica pagina di feedback e navigazione al dettaglio",
-                        page -> completeTemplatePurposeWizardAndPublish(page, eService, purposeTemplate, purposeTitle),
-                        page -> assertThankYouPageAndNavigateToDetails(page, purposeTitle)
+                        page -> completeTemplatePurposeWizardAndPublish(page, eService, purposeTemplate, purposeTitle, "1"),
+                        page -> assertThankYouPageAndNavigateToDetails(page, THANK_YOU_TITLE, THANK_YOU_DESCRIPTION)
+                )));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> shouldPublishPurposeFromTemplateAndVerifyThankYouPageContractWithAskPermission() {
+        EService eService = preparePublishedEServiceWithActiveAgreement();
+        PurposeTemplate purposeTemplate = preparePublishedPurposeTemplate(eService);
+        String purposeTitle = RandomUtils.randomAlphanumericName("FinalitaTemplate", 8);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(CONSUMER_TENANT), CONSUMER_TENANT)
+                .on(ConsumerPurposeCreateWithoutTemplatePage.class)
+                .tests(Stream.of(new WebScenario<>(
+                        "Pubblicazione finalita con compilazione agevolata: verifica pagina di feedback e navigazione al dettaglio",
+                        page -> completeTemplatePurposeWizardAndPublish(page, eService, purposeTemplate, purposeTitle, "10"),
+                        page -> assertThankYouPageAndNavigateToDetails(page, THANK_YOU_TITLE_ASK_PERMISSION, THANK_YOU_DESCRIPTION_ASK_PERMISSION)
                 )));
     }
 
@@ -171,7 +202,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
     private void completeCustomPurposeWizardAndPublish(
             ConsumerPurposeCreateWithoutTemplatePage page,
             EService eService,
-            String purposeTitle
+            String purposeTitle,
+            String dailyCalls
     ) {
         selectEServiceAndWaitTemplateSection(page, eService);
         Assertions.assertThat(page.purposeTemplateSection().usePurposeTemplateSwitch().isChecked())
@@ -188,7 +220,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
         if (generalInfoCard.freeOfChargeSwitch().isChecked()) {
             generalInfoCard.freeOfChargeReasonInput().write("Motivazione esenzione per test automatizzato");
         }
-        editPage.generalInfoStep().apiCallsEstimateCard().dailyCallsInput().write("10");
+        editPage.generalInfoStep().apiCallsEstimateCard().dailyCallsInput().write(dailyCalls);
         editPage.saveDraftAndContinueButton().click();
 
         PollingUtils.pollUntil(
@@ -238,7 +270,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
             ConsumerPurposeCreateWithoutTemplatePage page,
             EService eService,
             PurposeTemplate purposeTemplate,
-            String purposeTitle
+            String purposeTitle,
+            String dailyCalls
     ) {
         selectEServiceAndWaitTemplateSection(page, eService);
 
@@ -259,7 +292,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
 
         fromTemplateEditPage.generalStepPanel().assertLoaded();
         fromTemplateEditPage.generalStepPanel().instanceNameInput().write(purposeTitle);
-        fromTemplateEditPage.generalStepPanel().dailyCallsInput().write("10");
+        fromTemplateEditPage.generalStepPanel().dailyCallsInput().write(dailyCalls);
         fromTemplateEditPage.generalStepPanel().saveDraftAndContinueButton().click();
 
         fromTemplateEditPage.riskAnalysisStepPanel().assertLoaded();
@@ -280,7 +313,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
 
     private void assertThankYouPageAndNavigateToDetails(
             ConsumerPurposeCreateWithoutTemplatePage page,
-            String expectedPurposeTitle
+            String expectedTitle,
+            String expectedDescription
     ) {
         ConsumerPurposePublishThankYouPage thankYouPage = page.publishThankYouPage();
         thankYouPage.assertLoaded();
@@ -302,13 +336,13 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                     .isTrue();
             softly.assertThat(thankYouPage.title().read())
                     .as("TY-03: Thank you title copy")
-                    .isEqualTo(THANK_YOU_TITLE_ASK_PERMISSION);
+                    .isEqualTo(expectedTitle);
             softly.assertThat(thankYouPage.description().exists(Gettable.FindPolicy.VISIBLE))
                     .as("TY-04: Thank you description is visible")
                     .isTrue();
             softly.assertThat(thankYouPage.description().read())
                     .as("TY-04: Thank you description copy")
-                    .isEqualTo(THANK_YOU_DESCRIPTION_ASK_PERMISSION);
+                    .isEqualTo(expectedDescription);
             softly.assertThat(thankYouPage.actionButton().exists(Gettable.FindPolicy.VISIBLE))
                     .as("TY-05: Action button is visible")
                     .isTrue();
