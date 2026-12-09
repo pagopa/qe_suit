@@ -33,8 +33,10 @@ import java.util.stream.Stream;
 @DisplayName("Web Contract Test - Catalogo E-Service (/catalogo-e-service)")
 public class WebEServiceCatalogContractTest {
 
-    private static final String EXPECTED_PAGE_DESCRIPTION = "Il catalogo degli e-service contiene tutte le basi dati che altri enti hanno reso disponibili. Puoi aderire a quelli di tuo interesse.";
+    private static final String EXPECTED_PAGE_DESCRIPTION = EServiceCatalogPage.PAGE_DESCRIPTION;
     private static final String EXPECTED_CARD_BUTTON_LABEL = "Vai all'e-service";
+    private static final String KEYWORD_FOR_RELEVANCE = "dati";
+    private static final int FEATURED_PAGE_SIZE = 6;
 
     private final WebBrowserContractValidator webContractValidator;
 
@@ -166,6 +168,17 @@ public class WebEServiceCatalogContractTest {
                                             .as("Numero e-service nel drawer uguale al chip della card")
                                             .hasSize(useCaseCard.eServiceCount());
 
+                                    //USE-CASE-05b: Sezione "E-service già in fruizione" presente solo se ce ne sono
+                                    if (drawer.subscribedEServicesTitle().exists()) {
+                                        Assertions.assertThat(drawer.subscribedEServiceCards())
+                                                .as("Sezione 'già in fruizione' presente: deve contenere almeno un e-service")
+                                                .isNotEmpty();
+                                    } else {
+                                        Assertions.assertThat(drawer.subscribedEServiceCards())
+                                                .as("Sezione 'già in fruizione' assente: nessuna card già in fruizione")
+                                                .isEmpty();
+                                    }
+
                                     //USE-CASE-06: Contenuti della prima card e bottone di redirect al dettaglio
                                     var firstCard = drawer.eServiceCards().get(0);
                                     Assertions.assertThat(firstCard.header().title().read())
@@ -173,7 +186,19 @@ public class WebEServiceCatalogContractTest {
                                     Assertions.assertThat(firstCard.eServiceName().read())
                                             .as("Nome E-Service nella prima card del drawer").isNotBlank();
                                     firstCard.goToEServiceButton().readAndAssert(EXPECTED_CARD_BUTTON_LABEL);
-                                })
+                                }),
+                        // SRS: con una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
+                        new WebScenario<>("Verifica ordinamento per rilevanza dopo ricerca per parola chiave",
+                                page -> page.search(KEYWORD_FOR_RELEVANCE),
+                                page -> Assertions.assertThat(page.allEServicesPanel().sortButton().read())
+                                        .as("Dopo la ricerca l'ordinamento deve essere 'Per rilevanza'")
+                                        .contains(AllEServicesPanel.SORT_RELEVANCE)),
+                        // SRS: al massimo 12 e-service in evidenza, paginati lato client in pagine da 6
+                        new WebScenario<>("Verifica contratto e-service in evidenza",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> Assertions.assertThat(page.featuredPanel().eServicesSection().cards())
+                                        .as("Al massimo 6 e-service in evidenza per pagina")
+                                        .hasSizeLessThanOrEqualTo(FEATURED_PAGE_SIZE))
 
                 ));
     }

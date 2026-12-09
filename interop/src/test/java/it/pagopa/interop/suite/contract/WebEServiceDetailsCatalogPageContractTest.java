@@ -375,6 +375,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
                     Assertions.assertThat(panel.dataExchangeType().read()).as("Data exchange type").isNotBlank();
                     Assertions.assertThat(panel.eServiceType().read()).as("E-service type").isNotBlank();
                     Assertions.assertThat(panel.personalData().read()).as("Personal data").isNotBlank();
+                    Assertions.assertThat(panel.consumerDelegation().read()).as(EServiceGeneralInfoPanel.LABEL_CONSUMER_DELEGATION).isNotBlank();
+                    Assertions.assertThat(panel.delegatedDataAccess().read()).as(EServiceGeneralInfoPanel.LABEL_DELEGATED_DATA_ACCESS).isNotBlank();
                     Assertions.assertThat(panel.agreementApproval().read()).as("Agreement approval").isNotBlank();
                     Assertions.assertThat(panel.publicationDate().read()).as("Publication date").matches("\\d{2}/\\d{2}/\\d{4}");
                     Assertions.assertThat(panel.usefulLinks()).as("Useful links").hasSize(2);
