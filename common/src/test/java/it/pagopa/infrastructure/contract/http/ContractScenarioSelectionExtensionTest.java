@@ -12,6 +12,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.InvocationInterceptor.Invocation;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.junit.platform.engine.discovery.DiscoverySelectors;
@@ -31,7 +33,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
-import static it.pagopa.infrastructure.contract.http.ContractScenarioSelectionExtension.SCENARIOS_PARAMETER;
+import static it.pagopa.infrastructure.contract.http.ContractScenarioSelectionExtension.EXCLUDE_PARAMETER;
+import static it.pagopa.infrastructure.contract.http.ContractScenarioSelectionExtension.INCLUDE_PARAMETER;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -53,7 +56,7 @@ class ContractScenarioSelectionExtensionTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", " ", "UNKNOWN", "replaced_with_empty_string",
+    @ValueSource(strings = {"UNKNOWN", "replaced_with_empty_string",
             "REPLACED_WITH_URL_INJECTION,", ",REPLACED_WITH_EMPTY_STRING",
             "REPLACED_WITH_URL_INJECTION,,REPLACED_WITH_EMPTY_STRING"})
     void invalidSelectionFailsBeforeRunningFactory(String configured) throws Throwable {
@@ -66,7 +69,7 @@ class ContractScenarioSelectionExtensionTest {
         var error = assertThrows(IllegalArgumentException.class,
                 () -> extension.interceptTestFactoryMethod(invocation, null, context(configured)));
 
-        assertTrue(error.getMessage().contains(SCENARIOS_PARAMETER));
+        assertTrue(error.getMessage().contains(INCLUDE_PARAMETER));
         assertTrue(error.getMessage().contains("Allowed values"));
         assertEquals(0, calls.get());
     }
@@ -161,7 +164,7 @@ class ContractScenarioSelectionExtensionTest {
                 assertTrue(message.contains("[payload] REPLACED_WITH_URL_INJECTION @ /manual"));
                 assertTrue(message.contains(MixedFixture.class.getName() + ".cases()"));
                 assertTrue(message.contains("not a ScenarioExecutable"));
-                assertTrue(message.contains(SCENARIOS_PARAMETER));
+                assertTrue(message.contains(INCLUDE_PARAMETER));
             }
         } finally {
             logger.detachAppender(appender);
@@ -177,6 +180,197 @@ class ContractScenarioSelectionExtensionTest {
         assertTrue(execution.registeredNames().isEmpty());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"UNKNOWN", "replaced_with_url_injection",
+            "REPLACED_WITH_URL_INJECTION,", "REPLACED_WITH_URL_INJECTION,,REPLACED_WITH_LONG_STRING"})
+    void invalidExclusionFailsBeforeRunningFactory(String configured) throws Throwable {
+        AtomicInteger calls = new AtomicInteger();
+        Invocation<Stream<DynamicTest>> invocation = () -> {
+            calls.incrementAndGet();
+            return Stream.empty();
+        };
+
+        var error = assertThrows(IllegalArgumentException.class,
+                () -> extension.interceptTestFactoryMethod(invocation, null, context(null, configured)));
+
+        assertTrue(error.getMessage().contains(EXCLUDE_PARAMETER));
+        assertTrue(error.getMessage().contains("Allowed values"));
+        assertEquals(0, calls.get());
+    }
+
+    @Test
+    void overlappingIncludeAndExcludeFailBeforeRunningFactory() throws Throwable {
+        AtomicInteger calls = new AtomicInteger();
+        Invocation<Stream<DynamicTest>> invocation = () -> {
+            calls.incrementAndGet();
+            return Stream.empty();
+        };
+
+        var error = assertThrows(IllegalArgumentException.class, () -> extension.interceptTestFactoryMethod(
+                invocation, null, context(SELECTION, "REPLACED_WITH_LONG_STRING,REPLACED_WITH_EMPTY_STRING")));
+
+        assertTrue(error.getMessage().contains("[REPLACED_WITH_EMPTY_STRING]"));
+        assertTrue(error.getMessage().contains(INCLUDE_PARAMETER));
+        assertTrue(error.getMessage().contains(EXCLUDE_PARAMETER));
+        assertEquals(0, calls.get());
+    }
+
+    @Test
+    void exclusionOnlyRejectsUnsupportedReturnTypes() throws Throwable {
+        Invocation<List<DynamicTest>> collection = () -> List.of();
+        var error = assertThrows(IllegalArgumentException.class, () -> extension.interceptTestFactoryMethod(
+                collection, null, context(null, "REPLACED_WITH_LONG_STRING")));
+        assertTrue(error.getMessage().contains(EXCLUDE_PARAMETER));
+        assertTrue(error.getMessage().contains("Stream<DynamicTest>"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void exclusionOnlyRemovesExcludedScenariosAndKeepsUnmarkedTestsWithoutWarnings(boolean parallel) {
+        Logger logger = (Logger) LoggerFactory.getLogger(ContractScenarioSelectionExtension.class);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            var execution = launch(MixedFixture.class, null,
+                    " REPLACED_WITH_LONG_STRING , REPLACED_WITH_URL_INJECTION,REPLACED_WITH_LONG_STRING", parallel);
+
+            assertEquals(2, execution.summary().getTestsFoundCount());
+            assertEquals(2, execution.summary().getTestsSucceededCount());
+            assertEquals(0, execution.summary().getTotalFailureCount());
+            assertTrue(execution.registeredNames().containsAll(
+                    List.of("empty", "[payload] REPLACED_WITH_URL_INJECTION @ /manual")));
+            assertTrue(appender.list.isEmpty());
+        } finally {
+            logger.detachAppender(appender);
+            appender.stop();
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", " ", "\t"})
+    void emptyInclusionKeepsAllScenariosAndUnmarkedTests(String include) {
+        Logger logger = (Logger) LoggerFactory.getLogger(ContractScenarioSelectionExtension.class);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            var execution = launch(MixedFixture.class, include, null, false);
+
+            assertEquals(4, execution.summary().getTestsFoundCount());
+            assertEquals(4, execution.summary().getTestsSucceededCount());
+            assertEquals(0, execution.summary().getTotalFailureCount());
+            assertTrue(execution.registeredNames().containsAll(
+                    List.of("url", "empty", "long", "[payload] REPLACED_WITH_URL_INJECTION @ /manual")));
+            assertTrue(appender.list.isEmpty());
+        } finally {
+            logger.detachAppender(appender);
+            appender.stop();
+        }
+    }
+
+    @Test
+    void emptyInclusionKeepsExclusionEffective() {
+        var execution = launch(MixedFixture.class, "", "REPLACED_WITH_URL_INJECTION", false);
+
+        assertEquals(3, execution.summary().getTestsFoundCount());
+        assertEquals(3, execution.summary().getTestsSucceededCount());
+        assertEquals(0, execution.summary().getTotalFailureCount());
+        assertTrue(execution.registeredNames().containsAll(
+                List.of("empty", "long", "[payload] REPLACED_WITH_URL_INJECTION @ /manual")));
+        assertFalse(execution.registeredNames().contains("url"));
+    }
+
+    @Test
+    void bothEmptyParametersKeepAllTests() {
+        var execution = launch(MixedFixture.class, "", "", false);
+
+        assertEquals(4, execution.summary().getTestsFoundCount());
+        assertEquals(4, execution.summary().getTestsSucceededCount());
+        assertEquals(0, execution.summary().getTotalFailureCount());
+        assertTrue(execution.registeredNames().containsAll(
+                List.of("url", "empty", "long", "[payload] REPLACED_WITH_URL_INJECTION @ /manual")));
+    }
+
+    @Test
+    void emptyParametersStillRejectUnsupportedReturnTypes() throws Throwable {
+        Invocation<List<DynamicTest>> collection = () -> List.of();
+        var includeError = assertThrows(IllegalArgumentException.class, () -> extension.interceptTestFactoryMethod(
+                collection, null, context("", null)));
+        var excludeError = assertThrows(IllegalArgumentException.class, () -> extension.interceptTestFactoryMethod(
+                collection, null, context(null, "")));
+        assertTrue(includeError.getMessage().contains(INCLUDE_PARAMETER));
+        assertTrue(excludeError.getMessage().contains(EXCLUDE_PARAMETER));
+        assertTrue(includeError.getMessage().contains("Stream<DynamicTest>"));
+        assertTrue(excludeError.getMessage().contains("Stream<DynamicTest>"));
+    }
+
+    @Test
+    @ResourceLock(Resources.SYSTEM_PROPERTIES)
+    void emptyInclusionOverridesSystemPropertyInclusion() {
+        String previous = System.getProperty(INCLUDE_PARAMETER);
+        System.setProperty(INCLUDE_PARAMETER, "REPLACED_WITH_URL_INJECTION");
+        ExecutionResult execution;
+        try {
+            execution = launch(MixedFixture.class, "", "REPLACED_WITH_LONG_STRING", false);
+        } finally {
+            if (previous == null) {
+                System.clearProperty(INCLUDE_PARAMETER);
+            } else {
+                System.setProperty(INCLUDE_PARAMETER, previous);
+            }
+        }
+
+        assertEquals(3, execution.summary().getTestsFoundCount());
+        assertEquals(3, execution.summary().getTestsSucceededCount());
+        assertEquals(0, execution.summary().getTotalFailureCount());
+        assertTrue(execution.registeredNames().containsAll(
+                List.of("url", "empty", "[payload] REPLACED_WITH_URL_INJECTION @ /manual")));
+        assertFalse(execution.registeredNames().contains("long"));
+    }
+
+    @Test
+    @ResourceLock(Resources.SYSTEM_PROPERTIES)
+    void emptyExclusionOverridesSystemPropertyExclusion() {
+        String previous = System.getProperty(EXCLUDE_PARAMETER);
+        System.setProperty(EXCLUDE_PARAMETER, "REPLACED_WITH_URL_INJECTION");
+        ExecutionResult execution;
+        try {
+            execution = launch(MixedFixture.class, SELECTION, "", false);
+        } finally {
+            if (previous == null) {
+                System.clearProperty(EXCLUDE_PARAMETER);
+            } else {
+                System.setProperty(EXCLUDE_PARAMETER, previous);
+            }
+        }
+
+        assertEquals(2, execution.summary().getTestsFoundCount());
+        assertEquals(2, execution.summary().getTestsSucceededCount());
+        assertEquals(0, execution.summary().getTotalFailureCount());
+        assertTrue(execution.registeredNames().containsAll(List.of("url", "empty")));
+    }
+
+    @Test
+    void disjointIncludeAndExcludeAreAccepted() {
+        var execution = launch(MixedFixture.class, SELECTION, "REPLACED_WITH_NULL,REPLACED_WITH_LONG_STRING", false);
+
+        assertEquals(2, execution.summary().getTestsFoundCount());
+        assertEquals(2, execution.summary().getTestsSucceededCount());
+        assertEquals(0, execution.summary().getTotalFailureCount());
+        assertTrue(execution.registeredNames().containsAll(List.of("url", "empty")));
+    }
+
+    @Test
+    void overlapMakesSelectedFactoryFailVisibly() {
+        var execution = launch(MixedFixture.class, SELECTION, "REPLACED_WITH_EMPTY_STRING", false);
+
+        assertEquals(0, execution.summary().getTestsFoundCount());
+        assertEquals(1, execution.summary().getContainersFailedCount());
+        assertTrue(execution.summary().getFailures().get(0).getException().getMessage()
+                .contains("[REPLACED_WITH_EMPTY_STRING]"));
+    }
+
     @Test
     void factoryFailuresRemainVisible() {
         var execution = launch(FailingFixture.class, SELECTION, false);
@@ -185,13 +379,22 @@ class ContractScenarioSelectionExtensionTest {
     }
 
     private static ExtensionContext context(String configured) throws NoSuchMethodException {
+        return context(configured, null);
+    }
+
+    private static ExtensionContext context(String include, String exclude) throws NoSuchMethodException {
         ExtensionContext context = mock(ExtensionContext.class);
-        when(context.getConfigurationParameter(SCENARIOS_PARAMETER)).thenReturn(Optional.ofNullable(configured));
+        when(context.getConfigurationParameter(INCLUDE_PARAMETER)).thenReturn(Optional.ofNullable(include));
+        when(context.getConfigurationParameter(EXCLUDE_PARAMETER)).thenReturn(Optional.ofNullable(exclude));
         when(context.getRequiredTestMethod()).thenReturn(MixedFixture.class.getDeclaredMethod("cases"));
         return context;
     }
 
     private static ExecutionResult launch(Class<?> fixture, String configured, boolean parallel) {
+        return launch(fixture, configured, null, parallel);
+    }
+
+    private static ExecutionResult launch(Class<?> fixture, String configured, String excluded, boolean parallel) {
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(DiscoverySelectors.selectClass(fixture))
                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "true")
@@ -200,7 +403,10 @@ class ContractScenarioSelectionExtensionTest {
                 .configurationParameter("junit.jupiter.execution.parallel.config.strategy", "fixed")
                 .configurationParameter("junit.jupiter.execution.parallel.config.fixed.parallelism", "2");
         if (configured != null) {
-            request.configurationParameter(SCENARIOS_PARAMETER, configured);
+            request.configurationParameter(INCLUDE_PARAMETER, configured);
+        }
+        if (excluded != null) {
+            request.configurationParameter(EXCLUDE_PARAMETER, excluded);
         }
         var summary = new SummaryGeneratingListener();
         List<String> registeredNames = new CopyOnWriteArrayList<>();
