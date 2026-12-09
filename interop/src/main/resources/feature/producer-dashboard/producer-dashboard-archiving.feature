@@ -15,19 +15,19 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
-      | alias | erogatore       | nome                           | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
-      | ES-1  | PA Dashboard 01 | Dashboard Archiviazione Intera | 1000                        | 1000                              | automatica                          |
+      | alias | erogatore        | nome                           | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
+      | ES-1  | Comune di Milano | Dashboard Archiviazione Intera | 1000                        | 1000                              | automatica                          |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-1 | ES-1      | 1        | PagoPA   | attiva |
-    And la versione 2 dell'e-service "ES-1" del PA Dashboard 01 pubblicata con le seguenti soglie:
+    And la versione 2 dell'e-service "ES-1" del Comune di Milano pubblicata con le seguenti soglie:
       | chiamate giornaliere totali | chiamate giornaliere per fruitore |
       | 1000                        | 1000                              |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato   |
       | AGR-2 | ES-1      | 2        | AgID     | sospesa |
-    And l'e-service "ES-1" di PA Dashboard 01 interamente in archiviazione
-    When PA Dashboard 01 consulta gli e-service in fase di archiviazione
+    And l'e-service "ES-1" del Comune di Milano interamente in archiviazione
+    When Comune di Milano consulta gli e-service in fase di archiviazione
     Then per gli e-service indicati le righe di archiviazione sono esattamente le seguenti:
       | e-service | versione          | fruitori | data di archiviazione |
       | ES-1      | tutte le versioni | 2        | data programmata      |
