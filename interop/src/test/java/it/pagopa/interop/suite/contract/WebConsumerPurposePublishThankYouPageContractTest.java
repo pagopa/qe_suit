@@ -43,10 +43,7 @@ import java.time.Duration;
 import java.util.stream.Stream;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
-@SpringBootTest(
-        classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.headless=false"}
-)
+@SpringBootTest(classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class})
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 public class WebConsumerPurposePublishThankYouPageContractTest {
