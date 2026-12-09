@@ -6,11 +6,15 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
 @XPath("//*[@id=\"onetrust-banner-sdk\"]")
 public interface OneTrustBanner extends Component {
 
-    String BANNER_ID = "onetrust-banner-sdk";
     String ACCEPT_BUTTON_ID = "onetrust-accept-btn-handler";
+    // cookie che OneTrust scrive, per dominio, quando il banner viene chiuso: se c'è, il banner non compare
+    String CONSENT_COOKIE = "OptanonAlertBoxClosed";
     long BANNER_WAIT_MILLIS = 5000;
     long BANNER_POLL_MILLIS = 250;
 
@@ -19,6 +23,11 @@ public interface OneTrustBanner extends Component {
 
     @XPath(".//*[@id=\"onetrust-reject-all-handler\"]")
     Clickable rejectButton();
+
+    // valore del cookie come lo scrive OneTrust: la data del consenso
+    static String consentCookieValue() {
+        return Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
+    }
 
     default void accept(){
         acceptButton().click();

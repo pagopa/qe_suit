@@ -8,6 +8,7 @@ import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.web.login.infrastructure.DynamicUserTokenProvider;
 import it.pagopa.send.web.login.infrastructure.WebSelfCareSessionPayloadFactory;
+import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -60,6 +61,8 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
 
         adapter.setSessionStorageItem("lang", "it");
         adapter.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
+        // consenso ai cookie già dato: la pagina si apre senza il banner OneTrust, che altrimenti ne copre i comandi
+        adapter.setCookie(OneTrustBanner.CONSENT_COOKIE, OneTrustBanner.consentCookieValue());
 
         adapter.navigateTo(targetUrl);
         browserContext.setCurrentUrl(targetUrl);

@@ -8,8 +8,6 @@ import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
 import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteBuilder;
 import it.frontend.e2e.framework.web.model.location.Url;
-import it.pagopa.send.web.infrastructure.config.overlay.OneTrustBannerHandler;
-import it.pagopa.send.web.infrastructure.config.overlay.OverlayAwareAdapter;
 import it.pagopa.send.web.infrastructure.config.suit.AuthenticatedLocatableCapabilityHandler;
 import lombok.Getter;
 import lombok.Setter;
@@ -36,7 +34,7 @@ public class WebConfig {
     public IWebPresentationApiAdapter webAdapter() {
         BrowserSettings settings = BrowserSettings.of(browser, headless, arguments);
 
-        return OverlayAwareAdapter.wrap(new SeleniumApiAdapter(settings), new OneTrustBannerHandler());
+        return new SeleniumApiAdapter(settings);
     }
 
     @Bean

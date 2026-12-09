@@ -11,6 +11,7 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.login.infrastructure.page.PgLoginPage;
 import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
 import it.pagopa.send.web.login.infrastructure.page.TenantSelectionPage;
+import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -39,6 +40,7 @@ public class LoginService {
     public void loginAsTenant(User tenant) {
         OneIdPage loginPage = uiGateway.bind(OneIdPage.class);
         loginPage.navigateTo();
+        acceptCookiesInAdvance();
         loginPage.loginWithSpid(tenant);
         tenantSelectionPage.selectComune(tenant.getOrganization());
 
@@ -51,6 +53,7 @@ public class LoginService {
             default -> uiGateway.bind(PfLoginPage.class);
         };
         loginPage.navigateTo();
+        acceptCookiesInAdvance();
         loginPage.loginWithSpid(recipient);
 
         currentUserSession.setUser(recipient);
@@ -71,6 +74,12 @@ public class LoginService {
         forceSession(payload, landingPage);
     }
 
+    // Scrive il cookie che il portale salva quando si clicca "Accetta" sul banner dei cookie: trovandolo, il portale
+    // non mostra il banner, che altrimenti coprirebbe i comandi della pagina. Vale solo per il portale aperto.
+    private void acceptCookiesInAdvance() {
+        uiGateway.setCookie(OneTrustBanner.CONSENT_COOKIE, OneTrustBanner.consentCookieValue());
+    }
+
     private String sessionTokenFor(User user) {
         return tokenProvider.requireToken(user.getUsername());
     }
@@ -78,6 +87,7 @@ public class LoginService {
     private void forceSession(String sessionPayload, Page landingPage) {
         landingPage.navigateTo();
         uiGateway.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
+        acceptCookiesInAdvance();
 
         landingPage.navigateTo();
         landingPage.assertLoaded();
