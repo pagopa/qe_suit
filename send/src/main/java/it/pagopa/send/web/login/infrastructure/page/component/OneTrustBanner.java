@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 
+import java.net.URI;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
@@ -27,6 +28,11 @@ public interface OneTrustBanner extends Component {
     // valore del cookie come lo scrive OneTrust: la data del consenso
     static String consentCookieValue() {
         return Instant.now().truncatedTo(ChronoUnit.MILLIS).toString();
+    }
+
+    // dominio del portale a cui il cookie va scritto, dall'indirizzo di una sua pagina
+    static String consentCookieDomain(String portalUrl) {
+        return URI.create(portalUrl).getHost();
     }
 
     default void accept(){

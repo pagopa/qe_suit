@@ -53,6 +53,10 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
         String sessionToken = sessionTokenFor(currentUser);
         String sessionPayload = buildSessionPayload(currentUser, sessionToken);
 
+        // consenso ai cookie già dato, prima che la pagina si apra: il banner OneTrust non compare e non ne copre i comandi
+        adapter.setCookie(OneTrustBanner.consentCookieDomain(targetUrl.getUrl()), OneTrustBanner.CONSENT_COOKIE,
+                OneTrustBanner.consentCookieValue());
+
         // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato
         // sul portale, il payload verrebbe scritto sull'origin sbagliato.
         if (browserContext.getCurrentUrl() == null) {
@@ -61,8 +65,6 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
 
         adapter.setSessionStorageItem("lang", "it");
         adapter.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
-        // consenso ai cookie già dato: la pagina si apre senza il banner OneTrust, che altrimenti ne copre i comandi
-        adapter.setCookie(OneTrustBanner.CONSENT_COOKIE, OneTrustBanner.consentCookieValue());
 
         adapter.navigateTo(targetUrl);
         browserContext.setCurrentUrl(targetUrl);

@@ -14,6 +14,7 @@ import it.pagopa.send.web.login.infrastructure.page.TenantSelectionPage;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 
@@ -27,6 +28,10 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class LoginService {
     private static final String SESSION_STORAGE_KEY = "user";
+    private static final String MITTENTE_BASE_URL = "url.notifiche.mittente.base";
+    private static final String PARTNER_BASE_URL = "url.notifiche.partner-tecnologico.base";
+    private static final String PF_BASE_URL = "url.notifiche.cittadino.base";
+    private static final String PG_BASE_URL = "url.notifiche.persona-giuridica.base";
 
     private final WebPresentationGateway uiGateway;
     private final CurrentUserSession currentUserSession;
@@ -36,11 +41,13 @@ public class LoginService {
     private final NotificationPFPage notificationPFPage;
     private final WebSelfCareSessionPayloadFactory sessionPayloadFactory;
     private final DynamicUserTokenProvider tokenProvider;
+    private final Environment environment;
 
     public void loginAsTenant(User tenant) {
+        // dopo la scelta dell'ente si arriva sul portale mittente o, per un PT, sul BackOffice PT
+        acceptCookiesInAdvance(MITTENTE_BASE_URL, PARTNER_BASE_URL);
         OneIdPage loginPage = uiGateway.bind(OneIdPage.class);
         loginPage.navigateTo();
-        acceptCookiesInAdvance();
         loginPage.loginWithSpid(tenant);
         tenantSelectionPage.selectComune(tenant.getOrganization());
 
@@ -52,8 +59,8 @@ public class LoginService {
             case "PG" -> uiGateway.bind(PgLoginPage.class);
             default -> uiGateway.bind(PfLoginPage.class);
         };
+        acceptCookiesInAdvance(recipientBaseUrl(userType));
         loginPage.navigateTo();
-        acceptCookiesInAdvance();
         loginPage.loginWithSpid(recipient);
 
         currentUserSession.setUser(recipient);
@@ -64,6 +71,7 @@ public class LoginService {
         currentUserSession.setUser(tenant);
 
         String payload = sessionPayloadFactory.build(tenant, sessionTokenFor(tenant));
+        acceptCookiesInAdvance(MITTENTE_BASE_URL);
         forceSession(payload, dashboardPage);
     }
 
@@ -71,13 +79,22 @@ public class LoginService {
         String payload = sessionPayloadFactory.build(recipient, sessionTokenFor(recipient));
         Page landingPage = "PG".equals(userType) ? notificationPage : notificationPFPage;
         currentUserSession.setUser(recipient);
+        acceptCookiesInAdvance(recipientBaseUrl(userType));
         forceSession(payload, landingPage);
     }
 
-    // Scrive il cookie che il portale salva quando si clicca "Accetta" sul banner dei cookie: trovandolo, il portale
-    // non mostra il banner, che altrimenti coprirebbe i comandi della pagina. Vale solo per il portale aperto.
-    private void acceptCookiesInAdvance() {
-        uiGateway.setCookie(OneTrustBanner.CONSENT_COOKIE, OneTrustBanner.consentCookieValue());
+    // Scrive, prima di aprire le pagine, il cookie che un portale salva quando si clicca "Accetta" sul banner dei
+    // cookie: trovandolo, il portale non mostra il banner, che altrimenti coprirebbe i comandi della pagina.
+    // Il cookie vale per un solo portale: va scritto per ciascuno di quelli in cui il login atterra.
+    private void acceptCookiesInAdvance(String... baseUrlProperties) {
+        for (String baseUrlProperty : baseUrlProperties) {
+            String domain = OneTrustBanner.consentCookieDomain(environment.getRequiredProperty(baseUrlProperty));
+            uiGateway.setCookie(domain, OneTrustBanner.CONSENT_COOKIE, OneTrustBanner.consentCookieValue());
+        }
+    }
+
+    private static String recipientBaseUrl(String userType) {
+        return "PG".equals(userType) ? PG_BASE_URL : PF_BASE_URL;
     }
 
     private String sessionTokenFor(User user) {
@@ -87,7 +104,6 @@ public class LoginService {
     private void forceSession(String sessionPayload, Page landingPage) {
         landingPage.navigateTo();
         uiGateway.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
-        acceptCookiesInAdvance();
 
         landingPage.navigateTo();
         landingPage.assertLoaded();
