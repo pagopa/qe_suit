@@ -7971,7 +7971,7 @@ ko:
       	at it.pagopa.interop.suite.contract.WebConsumerAgreementDetailsPageContractTest.lambda$contractScenarios$2(WebConsumerAgreementDetailsPageContractTest.java:67)
     procedure: 'Abbiamo analizzato lo stack trace del fallimento individuando che solo la lettura di downloadAgreementButton() restituiva null. Verificando il selettore e il framework abbiamo accertato che null indica il mancato ritrovamento dell''elemento visibile allo scadere dei 20 secondi di retry. Dopo aver eseguito il test in locale con il debugger per confermare che in condizioni normali il pulsante è presente, abbiamo esaminato i log completi della run QA fallita'
     result: ' Il test fallisce in modo intermittente per una race condition legata alla generazione asincrona del PDF del contratto, probabilmente accentuata dal carico sull''ambiente durante l''esecuzione della suite. Durante il setup BFF, dopo il submit, l''agreement raggiunge subito lo stato ACTIVE ma con "isContractPresent":false e "isDocumentReady":false. Poiché il polling di setup controlla solo lo stato ACTIVE, il test prosegue aprendo la pagina nel browser prima che il backend abbia terminato la generazione del documento; in questo caso il frontend non renderizza il pulsante'
-    link_prod_bug: ''
+    link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11528'
     link_suite_bug: ''
   - id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
       details page shows the expected content
@@ -7986,7 +7986,7 @@ ko:
       	at it.pagopa.interop.suite.contract.WebProducerAgreementDetailsPageContractTest.lambda$contractScenarios$2(WebProducerAgreementDetailsPageContractTest.java:67)
     procedure: 'Abbiamo analizzato lo stack trace del fallimento individuando che solo la lettura di downloadAgreementButton() restituiva null. Verificando il selettore e il framework abbiamo accertato che null indica il mancato ritrovamento dell''elemento visibile allo scadere dei 20 secondi di retry. Dopo aver eseguito il test in locale con il debugger per confermare che in condizioni normali il pulsante è presente, abbiamo esaminato i log completi della run QA fallita'
     result: ' Il test fallisce in modo intermittente per una race condition legata alla generazione asincrona del PDF del contratto, probabilmente accentuata dal carico sull''ambiente durante l''esecuzione della suite. Durante il setup BFF, dopo il submit, l''agreement raggiunge subito lo stato ACTIVE ma con "isContractPresent":false e "isDocumentReady":false. Poiché il polling di setup controlla solo lo stato ACTIVE, il test prosegue aprendo la pagina nel browser prima che il backend abbia terminato la generazione del documento; in questo caso il frontend non renderizza il pulsante'
-    link_prod_bug: ''
+    link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11528'
     link_suite_bug: ''
   - id_test: WebProducerEServiceTemplateDetailsPageContractTest::producerEServiceTemplateDetailsPageContract::Producer
       e-service template details page shows expected content in Details tab
