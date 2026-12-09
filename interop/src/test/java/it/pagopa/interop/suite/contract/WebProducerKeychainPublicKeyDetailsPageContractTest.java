@@ -19,8 +19,6 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainFactory;
 import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainUseCase;
-import it.pagopa.interop.common.producer_keychain.domain.KeyRef;
-import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainPublicKey;
 import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PublicKey;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainPublicKeyDetailsPage;
@@ -76,7 +74,7 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
 
     private final String keyName = "producer-key-" + UUID.randomUUID();
     private ProducerKeychainRef createdKeychain;
-    private KeyRef createdKey;
+    private String createdKeyId;
 
     @TestFactory
     Stream<DynamicTest> producerKeychainPublicKeyDetailsPageContract() {
@@ -100,8 +98,8 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
                     keychainFactory.creationCommand(List.of(ADMIN.getUserId()))).getRef();
             createdKeychain = keychainRef;
             keychainUseCase.createProducerKey(keychainRef, keychainFactory.keyCreationCommand().name(keyName));
-            createdKey = findFixtureKey(keychainRef).getRef();
-            String keyId = createdKey.id().toString();
+            String keyId = findFixtureKey(keychainRef).getKeyId();
+            createdKeyId = keyId;
             PublicKey registered = keychainRestClient.getProducerKey(keychainRef.id(), keyId)
                     .withPolling(PollingStrategy.UNTIL_SUCCESS).get();
             assertThat(registered.getIsOrphan()).as("La chiave della fixture non deve essere orfana").isFalse();
@@ -119,16 +117,17 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
     }
 
-    private ProducerKeychainPublicKey findFixtureKey(ProducerKeychainRef keychainRef) {
+    private PublicKey findFixtureKey(ProducerKeychainRef keychainRef) {
         var matches = PollingUtils.pollUntil(
-                () -> keychainUseCase.getProducerKeys(keychainRef, 0, 2).keys().stream()
+                () -> keychainRestClient.getProducerKeys(keychainRef.id(), 0, 2)
+                        .withPolling(PollingStrategy.UNTIL_SUCCESS).get().getKeys().stream()
                         .filter(key -> keyName.equals(key.getName()))
                         .toList(),
                 keys -> !keys.isEmpty(),
                 "Chiave della fixture non ancora disponibile nel portachiavi " + keychainRef.id());
         assertThat(matches).as("Chiavi nel portachiavi della fixture con nome %s", keyName).hasSize(1);
-        ProducerKeychainPublicKey key = matches.get(0);
-        assertThat(key.getId()).as("KID della chiave della fixture").isNotNull();
+        PublicKey key = matches.get(0);
+        assertThat(key.getKeyId()).as("KID della chiave della fixture").isNotBlank();
         return key;
     }
 
@@ -188,12 +187,16 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         interopJourney.switchChannel(Channel.BFF);
         try (AuthSession.Snapshot ignored = authSession.snapshot()) {
             interopJourney.withProducer(TENANT, UserRole.ADMIN);
-            if (createdKey != null) {
-                keychainUseCase.deleteProducerKey(createdKeychain, createdKey);
-            } else {
-                keychainUseCase.getProducerKeys(createdKeychain, 0, 2).keys().stream()
-                        .filter(key -> keyName.equals(key.getName()))
-                        .forEach(key -> keychainUseCase.deleteProducerKey(createdKeychain, key.getRef()));
+            List<String> keyIds = createdKeyId != null
+                    ? List.of(createdKeyId)
+                    : keychainRestClient.getProducerKeys(createdKeychain.id(), 0, 2)
+                            .withPolling(PollingStrategy.UNTIL_SUCCESS).get().getKeys().stream()
+                            .filter(key -> keyName.equals(key.getName()))
+                            .map(PublicKey::getKeyId)
+                            .toList();
+            for (String keyId : keyIds) {
+                keychainRestClient.deleteProducerKey(createdKeychain.id(), keyId)
+                        .withPolling(PollingStrategy.UNTIL_SUCCESS).get();
             }
             keychainUseCase.deleteProducerKeychain(createdKeychain);
         } finally {
