@@ -51,7 +51,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-public class WebProducerEServiceTemplateCreatePageContractTest {
+public class WebProducerEServiceTemplateUpdatePageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
