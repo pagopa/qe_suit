@@ -17,6 +17,14 @@ public interface EServiceEntryRequirementsPanel extends Component {
     String SUBSECTION_ATTRIBUTES = "Attributi";
     String NO_ATTRIBUTES_MESSAGE = "Questo e-service non richiede attributi";
 
+    // Da Figma: con almeno un attributo richiesto la sezione si divide per tipologia
+    String SUBSECTION_CERTIFIED_ATTRIBUTES = "Attributi certificati";
+    String SUBSECTION_VERIFIED_ATTRIBUTES = "Attributi verificati";
+    String SUBSECTION_DECLARED_ATTRIBUTES = "Attributi dichiarati";
+    String CERTIFIED_ATTRIBUTES_DESCRIPTION = "Sono attributi certificati da una fonte autoritativa riconosciuta.";
+    String NO_VERIFIED_ATTRIBUTES_MESSAGE = "Questo e-service non richiede attributi verificati";
+    String NO_DECLARED_ATTRIBUTES_MESSAGE = "Questo e-service non richiede attributi dichiarati";
+
     //----------HEADER---------
     // Testo maiuscolo nel DOM: confronto case-insensitive per robustezza
     @XPath(".//h2[translate(normalize-space(), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')='" + SECTION_THRESHOLDS_AND_ATTRIBUTES + "']")
@@ -35,7 +43,7 @@ public interface EServiceEntryRequirementsPanel extends Component {
     @XPath(".//p[normalize-space()='Soglia giornaliera totale']/parent::div/following-sibling::div//span")
     Label totalDailyThreshold();
 
-    //----------SOGLIE PERSONALIZZATE (presenti solo con soglie custom sugli attributi)---------
+    //----------SOGLIE PERSONALIZZATE (presenti solo con soglie custom sugli attributi; non presenti nel Figma fruitore)---------
     @XPath(".//h3[normalize-space()='" + SUBSECTION_CUSTOM_API_THRESHOLDS + "']")
     Label customApiCallsThresholdTitle();
 
@@ -52,4 +60,23 @@ public interface EServiceEntryRequirementsPanel extends Component {
     // Card mostrata quando l'e-service non richiede attributi
     @XPath(".//section[.//h3[normalize-space()='" + SUBSECTION_ATTRIBUTES + "']]//*[contains(@class, 'MuiCardHeader-title')]")
     Label noAttributesMessage();
+
+    //----------ATTRIBUTI PER TIPOLOGIA (solo con almeno un attributo richiesto; selettori da confermare con l'HTML)---------
+    @XPath(".//h3[normalize-space()='" + SUBSECTION_CERTIFIED_ATTRIBUTES + "']")
+    Label certifiedAttributesTitle();
+
+    @XPath(".//p[normalize-space()='" + CERTIFIED_ATTRIBUTES_DESCRIPTION + "']")
+    Label certifiedAttributesDescription();
+
+    @XPath(".//h3[normalize-space()='" + SUBSECTION_VERIFIED_ATTRIBUTES + "']")
+    Label verifiedAttributesTitle();
+
+    @XPath(".//section[.//h3[normalize-space()='" + SUBSECTION_VERIFIED_ATTRIBUTES + "']]//*[contains(@class, 'MuiCardHeader-title')]")
+    Label noVerifiedAttributesMessage();
+
+    @XPath(".//h3[normalize-space()='" + SUBSECTION_DECLARED_ATTRIBUTES + "']")
+    Label declaredAttributesTitle();
+
+    @XPath(".//section[.//h3[normalize-space()='" + SUBSECTION_DECLARED_ATTRIBUTES + "']]//*[contains(@class, 'MuiCardHeader-title')]")
+    Label noDeclaredAttributesMessage();
 }

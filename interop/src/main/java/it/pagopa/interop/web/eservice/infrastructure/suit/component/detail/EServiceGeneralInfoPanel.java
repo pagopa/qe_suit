@@ -20,7 +20,6 @@ public interface EServiceGeneralInfoPanel extends Component {
 
     String SUBSECTION_DETAILS = "Dettagli";
     String SUBSECTION_CONFIGURATION = "Configurazione";
-    String SUBSECTION_CONSUMPTION_MODE = "Modalità di fruizione";
     String SUBSECTION_PROVIDER_CONTACTS = "Contatti dell'erogatore";
     String SUBSECTION_AGREEMENT_REQUESTS = "Richieste di fruizione";
     String SUBSECTION_LIFECYCLE = "Ciclo di vita";
@@ -30,13 +29,19 @@ public interface EServiceGeneralInfoPanel extends Component {
     String LABEL_PROVIDER = "Erogatore";
     String LABEL_DATA_EXCHANGE_TYPE = "Tipologia scambio dati";
     String LABEL_ESERVICE_TYPE = "Tipologia e-service";
-    String LABEL_PRACTICES_DELEGATION = "Gestione pratiche ad altra PA";
-    String LABEL_DELEGATED_DATA_ACCESS = "Accesso dati a enti delegati";
+    String LABEL_TEMPLATE_REFERENCE = "Template di riferimento";
+    // Label da Figma, nella sotto-sezione "Configurazione"
+    String LABEL_CONSUMER_DELEGATION = "Consenti la fruizione con delega";
+    String LABEL_DELEGATED_DATA_ACCESS = "Consenti l'accesso ai dati agli enti delegati";
     String LABEL_CONTACT_EMAIL = "Email di contatto";
     String LABEL_NOTES = "Note";
     String LABEL_VERSION_DESCRIPTION = "Descrizione della versione";
     String LABEL_AGREEMENT_APPROVAL = "Approvazione richieste";
     String LABEL_PUBLICATION_DATE = "Data pubblicazione";
+    String LABEL_LAST_VERSION_DATE = "Data ultima versione";
+    String LABEL_ARCHIVING_DATE = "Data archiviazione";
+    String LABEL_SUSPENSION_DATE = "Data sospensione";
+    String LABEL_DEPRECATION_DATE = "Data deprecazione";
 
     //----------TITOLI SEZIONE---------
     @XPath(".//h2[normalize-space()='" + SECTION_ESERVICE_INFO + "']")
@@ -68,11 +73,15 @@ public interface EServiceGeneralInfoPanel extends Component {
     @XPath(".//p[contains(normalize-space(), 'dati personali')]/parent::div/following-sibling::div//span")
     Label personalData();
 
-    @XPath(".//p[normalize-space()='" + LABEL_PRACTICES_DELEGATION + "']/parent::div/following-sibling::div//span")
-    Label practicesDelegation();
+    @XPath(".//p[normalize-space()='" + LABEL_CONSUMER_DELEGATION + "']/parent::div/following-sibling::div//span")
+    Label consumerDelegation();
 
-    @XPath(".//p[normalize-space()='" + LABEL_DELEGATED_DATA_ACCESS + "']/parent::div/following-sibling::div//span")
+    @XPath(".//p[normalize-space()=\"" + LABEL_DELEGATED_DATA_ACCESS + "\"]/parent::div/following-sibling::div//span")
     Label delegatedDataAccess();
+
+    // Presente solo per e-service istanziati da template
+    @XPath(".//p[normalize-space()='" + LABEL_TEMPLATE_REFERENCE + "']/parent::div/following-sibling::div//span")
+    Label templateReference();
 
     @XPath(".//p[normalize-space()='" + LABEL_CONTACT_EMAIL + "']/parent::div/following-sibling::div//span")
     Label contactEmail();
@@ -89,6 +98,19 @@ public interface EServiceGeneralInfoPanel extends Component {
 
     @XPath(".//p[normalize-space()='" + LABEL_PUBLICATION_DATE + "']/parent::div/following-sibling::div//span")
     Label publicationDate();
+
+    // Date presenti solo se la versione ha attraversato lo stato corrispondente
+    @XPath(".//p[normalize-space()='" + LABEL_LAST_VERSION_DATE + "']/parent::div/following-sibling::div//span")
+    Label lastVersionDate();
+
+    @XPath(".//p[normalize-space()='" + LABEL_ARCHIVING_DATE + "']/parent::div/following-sibling::div//span")
+    Label archivingDate();
+
+    @XPath(".//p[normalize-space()='" + LABEL_SUSPENSION_DATE + "']/parent::div/following-sibling::div//span")
+    Label suspensionDate();
+
+    @XPath(".//p[normalize-space()='" + LABEL_DEPRECATION_DATE + "']/parent::div/following-sibling::div//span")
+    Label deprecationDate();
 
     //----------LINK UTILI---------
     @XPath(".//section[.//h2[normalize-space()='" + SECTION_USEFUL_LINKS + "']]//a")

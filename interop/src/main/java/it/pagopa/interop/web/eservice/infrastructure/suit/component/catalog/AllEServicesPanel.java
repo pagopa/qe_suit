@@ -21,8 +21,11 @@ public interface AllEServicesPanel extends Component {
     String BTN_ADVANCED_FILTERS = "Filtri avanzati";
     String SORT_MOST_RECENT = "Dal più recente";
     String SORT_LEAST_RECENT = "Dal meno recente";
-    String SORT_NAME_ASC = "Nome e-service A-Z";
-    String SORT_NAME_DESC = "Nome e-service Z-A";
+    String SORT_NAME_ASC = "Nome e-service (A-Z)";
+    String SORT_NAME_DESC = "Nome e-service (Z-A)";
+    // Da SRS/Figma: dopo una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
+    String SORT_RELEVANCE = "Per rilevanza";
+    String BTN_CLEAR_ALL = "Cancella tutto";
     // Il numero di risultati è variabile: si verifica solo il formato (es. "1604 risultati")
     String RESULTS_COUNTER_PATTERN = "^\\d+ risultati$";
 
@@ -49,6 +52,10 @@ public interface AllEServicesPanel extends Component {
     @XPath(".//button[@aria-haspopup='true'][.//*[@data-testid='SortSharpIcon']]")
     Button sortButton();
 
+    // Azzera ricerca e filtri (da Figma; probabilmente visibile solo con ricerca/filtri attivi)
+    @XPath(".//button[normalize-space()='" + BTN_CLEAR_ALL + "']")
+    Button clearAllButton();
+
     //----------CONTATORE---------
     // Label "<N> risultati": ancorata alla parola fissa, mai al valore
     @XPath(".//p[contains(normalize-space(), 'risultati')]")
@@ -69,6 +76,17 @@ public interface AllEServicesPanel extends Component {
 
     default int totalResults() {
         return Integer.parseInt(resultsCount().read().trim());
+    }
+
+    /**
+     * Card raccolta del template indicato (card con nome = nome template e link "Vai alla raccolta").
+     */
+    default EServiceCatalogCard collectionCard(String templateName) {
+        return cards().stream()
+                .filter(card -> card.isCollection() && templateName.equals(card.eServiceName().read().trim()))
+                .findFirst()
+                .orElseThrow(() -> new java.util.NoSuchElementException(
+                        "Raccolta '" + templateName + "' non presente tra i risultati."));
     }
 
     default void search(String keyword) {

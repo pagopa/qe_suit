@@ -33,6 +33,10 @@ public interface EServiceDetailPage extends Page {
     @XPath(".//button[normalize-space()='Richiedi fruizione']")
     Button agreementButton();
 
+    // Error path (Figma): mostrato solo se l'ente non possiede gli attributi richiesti per la fruizione
+    @XPath(".//*[contains(@class, 'MuiAlert-root')][contains(normalize-space(), 'non possiede gli attributi necessari')]")
+    Label missingAttributesAlert();
+
     //----------HEADER VERSIONE---------
     @XPath(".//h2[normalize-space()='" + VERSION_TITLE + "']")
     Label versionTitle();

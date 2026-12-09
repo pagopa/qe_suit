@@ -12,12 +12,14 @@ import java.util.NoSuchElementException;
 
 /**
  * Drawer di dettaglio di un caso d'uso, aperto da "Scopri di più" sulla card della sezione "Esempi pratici".
- * Mappato sullo stato di un ente senza fruizioni attive (elenco unico di e-service collegati).
+ * Elenco "E-service collegati a questo caso d'uso" sempre presente; sezione "E-service già in fruizione"
+ * presente solo se l'ente ha almeno una fruizione attiva su un e-service del caso d'uso (Figma).
  */
 public interface UseCaseDrawer extends Drawer {
 
     String BTN_READ_MORE = "Leggi tutto";
     String LINKED_ESERVICES_TITLE = "E-service collegati a questo caso d'uso";
+    String SUBSCRIBED_ESERVICES_TITLE = "E-service già in fruizione";
 
     @Override
     @XPath(".//button[@aria-label='Chiudi il drawer']")
@@ -36,7 +38,16 @@ public interface UseCaseDrawer extends Drawer {
     @XPath(".//p[contains(normalize-space(), 'collegati a questo caso')]")
     Label linkedEServicesTitle();
 
+    // Tutte le card del drawer (collegati + già in fruizione)
     List<EServiceCatalogCard> eServiceCards();
+
+    //----------SEZIONE OPZIONALE "E-SERVICE GIÀ IN FRUIZIONE" (da Figma)---------
+    // Presente solo se almeno un e-service del caso d'uso è già in fruizione per l'ente
+    @XPath(".//p[normalize-space()=\"" + SUBSCRIBED_ESERVICES_TITLE + "\"]")
+    Label subscribedEServicesTitle();
+
+    @XPath(".//p[normalize-space()=\"" + SUBSCRIBED_ESERVICES_TITLE + "\"]/following-sibling::*//*[contains(@class, 'MuiCard-root')]")
+    List<EServiceCatalogCard> subscribedEServiceCards();
 
     default List<String> eServiceNames() {
         return eServiceCards().stream()

@@ -20,6 +20,11 @@ public interface EServiceTechnicalSpecsPanel extends Component {
     String SUBSECTION_INTERFACE = "Interfaccia";
     String SUBSECTION_VOUCHER = "Voucher";
     String SUBSECTION_OTHER_SPECS = "Altre specifiche";
+    // Da Figma: presente solo per e-service con scambio asincrono
+    String SUBSECTION_ASYNC_EXCHANGE = "Scambio asincrono";
+    String LABEL_CALLBACK_INTERFACE = "Interfaccia di callback";
+    String LABEL_MAX_RESPONSE_TIME = "Tempo massimo di risposta";
+    String LABEL_MAX_RESULTS_PER_RESPONSE = "Numero massimo di risultati per risposta";
 
     String LABEL_INTERFACE_FILE = "File";
     String LABEL_INTERFACE_CHECKSUM = "Checksum file di interfaccia";
@@ -81,6 +86,19 @@ public interface EServiceTechnicalSpecsPanel extends Component {
 
     @XPath(".//p[normalize-space()='" + LABEL_TECHNOLOGY + "']/parent::div/following-sibling::div//span")
     Label technology();
+
+    //----------SCAMBIO ASINCRONO (solo e-service asincroni)---------
+    @XPath(".//h3[normalize-space()='" + SUBSECTION_ASYNC_EXCHANGE + "']")
+    Label asyncExchangeTitle();
+
+    @XPath(".//p[normalize-space()='" + LABEL_CALLBACK_INTERFACE + "']/parent::div/following-sibling::div//button")
+    Button callbackInterfaceButton();
+
+    @XPath(".//p[normalize-space()='" + LABEL_MAX_RESPONSE_TIME + "']/parent::div/following-sibling::div//span")
+    Label maxResponseTime();
+
+    @XPath(".//p[normalize-space()='" + LABEL_MAX_RESULTS_PER_RESPONSE + "']/parent::div/following-sibling::div//span")
+    Label maxResultsPerResponse();
 
     //----------DOCUMENTAZIONE TECNICA---------
     // Documenti scaricabili (lista vuota se l'e-service non ha documentazione)

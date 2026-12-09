@@ -6,13 +6,15 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCollectionView;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.FeaturedEServicesPanel;
 
 @Url("${interop.web.catalog}")
 public interface EServiceCatalogPage extends Page {
 
     String PAGE_TITLE = "Catalogo degli e-service";
-    String PAGE_DESCRIPTION = "Il catalogo degli e-service contiene tutte le basi dati che altri enti hanno reso disponibili. Puoi aderire a quelli di tuo interesse.";
+    // Testo da Figma (l'HTML catturato riportava ancora la descrizione precedente al redesign)
+    String PAGE_DESCRIPTION = "Esplora gli e-service che possono interessare al tuo ente, proposti in base agli attributi o alle novità, oppure cerca tra tutti gli e-service messi a disposizione su PDND.";
     String TAB_FEATURED = "In evidenza";
     String TAB_ALL_ESERVICES = "Tutti gli e-service";
 
@@ -44,6 +46,18 @@ public interface EServiceCatalogPage extends Page {
     // Drawer "Filtri avanzati": renderizzato fuori da <main>, quindi selettore assoluto
     @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServiceCatalogFiltersDrawer.TITLE + "']]")
     EServiceCatalogFiltersDrawer filtersDrawer();
+
+    // Pagina "Visualizza raccolta" (stessa SPA, raggiunta con "Vai alla raccolta"): contenuto di <main>
+    @XPath(".//main")
+    EServiceCollectionView collectionView();
+
+    /**
+     * Cerca il template nella tab "Tutti gli e-service" e apre la sua raccolta.
+     */
+    default void openCollection(String templateName) {
+        search(templateName);
+        allEServicesPanel().collectionCard(templateName).goToCollectionButton().click();
+    }
 
     default void openFeaturedTab() {
         featuredTab().click();
