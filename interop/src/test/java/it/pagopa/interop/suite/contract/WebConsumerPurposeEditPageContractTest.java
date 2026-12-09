@@ -48,7 +48,6 @@ import org.springframework.test.context.TestConstructor;
 @RequiredArgsConstructor
 class WebConsumerPurposeEditPageContractTest {
 
-    private static final String BACK_TO_PURPOSES_LABEL = "Torna alle finalità";
     private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
 
     private static final String PAGE_TITLE = "Modifica finalità";

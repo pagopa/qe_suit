@@ -1,7 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
@@ -53,12 +52,7 @@ import static org.springframework.test.context.TestConstructor.AutowireMode.ALL;
 @DisplayName("Web E-Service Summary Contract Test")
 public class WebProducerEServiceSummaryContractTest {
 
-    private static final List<String> EXPECTED_BREADCRUMB_LABELS = List.of(
-            "Erogazione", "I miei e-service", "Modifica e-service", "Riepilogo"
-    );
-    private static final String EXPECTED_EROGAZIONE_BREADCRUMB_HREF = "/ui/it/erogazione";
-    private static final String EXPECTED_MY_ESERVICES_BREADCRUMB_HREF = "/ui/it/erogazione/e-service";
-    private static final String ESERVICE_DESCRIPTION = "Descrizione e-service per il riepilogo";
+        private static final String ESERVICE_DESCRIPTION = "Descrizione e-service per il riepilogo";
     private static final String VERSION_DESCRIPTION = "Versione per il test contrattuale del riepilogo";
     private static final EServiceTechnology ESERVICE_TECHNOLOGY = EServiceTechnology.REST;
     private static final boolean ASYNC_EXCHANGE = false;
@@ -87,7 +81,7 @@ public class WebProducerEServiceSummaryContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    assertHeaderAndBreadcrumbs(page, eService);
+                                    assertHeaderAndBreadcrumbs(page);
                                     assertSummaryCards(page);
                                     assertFooterActions(page);
                                     assertGeneralInfoCard(page);
@@ -127,7 +121,7 @@ public class WebProducerEServiceSummaryContractTest {
     }
 
 
-    private void assertHeaderAndBreadcrumbs(ProducerEServiceSummaryPage page, EService eService) {
+    private void assertHeaderAndBreadcrumbs(ProducerEServiceSummaryPage page) {
         //--Start assertions for QA-18872 - QA-19844
         backButtonAbsenceCheck();
         breadcrumbsAbsenceCheck();

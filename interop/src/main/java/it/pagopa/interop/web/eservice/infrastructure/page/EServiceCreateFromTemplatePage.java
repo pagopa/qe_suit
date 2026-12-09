@@ -13,7 +13,6 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceTemplateInfoSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.InstanceLabelSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.SignalHubSection;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/e-service/template-eservice/${eServiceTemplateId}/crea")
