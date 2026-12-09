@@ -8170,7 +8170,7 @@ ko:
     procedure: 'Abbiamo analizzato le 35 failure nel log di WebProducerEServiceTemplateDetailsPageContractTest confrontando i selettori di ProducerEServiceTemplateDetailsPage, ProducerEServiceTemplateDetailsTab, ProducerEServiceTemplateGeneralInfoSection e ProducerEServiceTemplateTechnicalInfoSection con il codice frontend su pagopa/pdnd-interop-frontend. Dopo aver corretto il titolo della sezione in "Informazioni generali" e rieseguito il test, abbiamo individuato i restanti disallineamenti di layout e copy nella sezione generale e li abbiamo documentati per la correzione.'
     result: ' Il test falliva inizialmente per il titolo "Informazioni template" invece di "Informazioni generali", che causava l''errato match di tenantsTabPanel() e 34 null a cascata. Corretto il titolo della sezione (che fa passare lo scenario sul tab Enti aderenti), permangono ulteriori disallineamenti strutturali e di testo nella sotto-sezione "Nome, descrizione e destinatari" e sul prettyName del link della specifica API, per i quali è stato necessario aprire un bug dedicato di riallineamento della codebase di test.'
     link_prod_bug: ''
-    link_suite_bug: ''
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/PIN-19955'
   - id_test: WebProducerKeychainUserDetailsPageContractTest::producerKeychainUserDetailsPageContract::Producer keychain
       user details page shows header, actions, general info and confirmation dialogs
     error_log: |
