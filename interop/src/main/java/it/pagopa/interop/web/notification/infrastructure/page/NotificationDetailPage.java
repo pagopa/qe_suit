@@ -5,20 +5,23 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
-@Url("${interop.web.base-url}/notifiche/${notificationId}")
+@Url("${interop.web.base-url}/notifiche/configurazione")
 public interface NotificationDetailPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//h4")
+    @XPath(".//h1")
     Label title();
 
-    @XPath(".//h4/following::p[contains(@class, 'MuiTypography-body1')][1]")
-    Label subtitle();
+    @XPath(".//div[./div[@data-testid='page-container-header']]")
+    Label pageDescriptionContainer();
 
+    @XPath(".//div[./div[@data-testid='page-container-header']]//a[normalize-space()='Consulta il manuale']")
+    Link manualLink();
 
     @Override
     default void assertLoaded() {
