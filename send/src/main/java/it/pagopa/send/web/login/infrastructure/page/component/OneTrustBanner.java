@@ -9,6 +9,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 @XPath("//*[@id=\"onetrust-banner-sdk\"]")
 public interface OneTrustBanner extends Component {
 
+    String BANNER_ID = "onetrust-banner-sdk";
     String ACCEPT_BUTTON_ID = "onetrust-accept-btn-handler";
     long BANNER_WAIT_MILLIS = 5000;
     long BANNER_POLL_MILLIS = 250;
