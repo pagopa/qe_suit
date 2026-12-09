@@ -1,7 +1,6 @@
 package it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -12,7 +11,7 @@ import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
  * esposto da {@code EServiceCatalogPage#collectionView()}.
  * Ricerca solo per parola chiave ed erogatore: nessun filtro avanzato (SRS).
  */
-public interface EServiceCollectionView extends Component {
+public interface EServiceCollectionView extends AllEServicesPanel {
 
     String BREADCRUMB_LAST = "Visualizza raccolta";
     String ALERT_TITLE = "Questa è una raccolta di e-service";
@@ -42,9 +41,11 @@ public interface EServiceCollectionView extends Component {
     Button viewTemplateLink();
 
     //----------RICERCA, CONTATORE, ORDINAMENTO, ISTANZE, PAGINAZIONE---------
-    // Stessa struttura della tab "Tutti gli e-service": riuso del pannello (qui "Filtri avanzati" è assente)
-    @XPath(".")
-    AllEServicesPanel instancesPanel();
+    // Stessa struttura della tab "Tutti gli e-service": selettori ereditati da AllEServicesPanel
+    // (qui "Filtri avanzati" è assente). Alias per leggibilità nei test.
+    default AllEServicesPanel instancesPanel() {
+        return this;
+    }
 
     default void assertLoaded() {
         org.assertj.core.api.Assertions.assertThat(breadcrumbs().getLastItemText())
