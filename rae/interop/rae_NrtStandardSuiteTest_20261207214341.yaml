@@ -800,7 +800,7 @@ ko:
       	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
       	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
       	... 8 more
-    procedure: 'Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswer su POST /purposeTemplates/{purposeTemplateId}/riskAnalysis/answers. Sostituire text con una stringa composta da spazi vuoti, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore'
+    procedure: "Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswer su POST /purposeTemplates/{purposeTemplateId}/riskAnalysis/answers. Sostituire text con una stringa composta da spazi vuoti, mantenendo la proprietà presente. Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale errore"
     result: 'La suite attende HTTP 400; il BFF restituisce HTTP 200.La richiesta viene accettata con text vuoto da soli spazi. Il valore deve essere rifiutato.'
     link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11767'
     link_suite_bug: ''
