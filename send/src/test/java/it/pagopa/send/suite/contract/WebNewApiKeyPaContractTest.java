@@ -7,6 +7,7 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.mittente.infrastructure.page.APIKeyPage;
 import it.pagopa.send.web.mittente.infrastructure.page.NewAPIKeyPage;
 import lombok.RequiredArgsConstructor;
@@ -239,7 +240,11 @@ public class WebNewApiKeyPaContractTest {
                 .tests(Stream.of(
                         new WebScenario<>(
                                 "genera una api key aperta da api key con genera api key",
-                                apiKeys -> apiKeys.generateApiKeyButton().click(),
+                                apiKeys -> {
+                                    // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
+                                    apiKeys.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
+                                    apiKeys.generateApiKeyButton().click();
+                                },
                                 apiKeys -> apiKeys.newApiKey().assertLoaded()
                         )
                 ));
