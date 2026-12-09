@@ -68,6 +68,12 @@ class HttpContractValidatorCaseGenerationTest {
                 .toList();
 
         assertEquals(2, tests.size());
+        assertEquals("[payload] REPLACED_WITH_EMPTY_STRING @ /name", tests.get(0).getDisplayName());
+        assertEquals(FuzzScenario.REPLACED_WITH_EMPTY_STRING,
+                assertInstanceOf(ScenarioExecutable.class, tests.get(0).getExecutable()).scenario());
+        assertEquals(FuzzScenario.REPLACED_WITH_MALFORMED_UUID,
+                assertInstanceOf(ScenarioExecutable.class, tests.get(1).getExecutable()).scenario());
+        assertTrue(tests.stream().allMatch(test -> test.getTestSourceUri().isEmpty()));
 
         tests.get(0).getExecutable().execute();
         tests.get(1).getExecutable().execute();
