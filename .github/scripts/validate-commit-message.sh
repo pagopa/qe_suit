@@ -24,7 +24,7 @@ if [[ ! "$MSG" =~ $COMMIT_REGEX ]]; then
 
   echo "" >&2
   echo "========================================" >&2
-  echo "Invalid commit message format" >&2
+  echo "Commit message non conforme allo standard" >&2
   echo "========================================" >&2
   echo "Message: '$MSG'" >&2
   echo "Supported types: $SUPPORTED_TYPES" >&2

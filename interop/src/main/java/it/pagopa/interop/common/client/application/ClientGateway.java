@@ -6,6 +6,7 @@ import it.pagopa.interop.common.client.domain.Client;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.ClientRef;
 import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.kernel.domain.UserRef;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import org.springframework.plugin.core.Plugin;
 
@@ -26,5 +27,18 @@ public interface ClientGateway extends Plugin<Channel> {
         return addUsersToClient(client, List.of(user));
     }
 
+    /**
+     * Returns the refreshed client only after the requested purpose association is visible.
+     */
     Client addPurpose(Client client, Purpose purpose);
+
+    Client updateMetadata(Client client, String name, String description);
+
+    void tryToUpdateMetadata(Client client, String name, String description);
+
+    void shouldFailToUpdateMetadataAsForbidden();
+
+    void shouldFailToUpdateMetadataAsMalformed();
+
+    Client setAdmin(Client client, UserRef admin);
 }

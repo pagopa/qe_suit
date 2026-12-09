@@ -1,24 +1,79 @@
 package it.pagopa.interop.common.eservice.application;
 
 import it.pagopa.interop.common.eservice.application.command.UpdateEServiceDescriptorCommand;
-import it.pagopa.interop.common.eservice.domain.EService;
-import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
+import it.pagopa.interop.common.eservice.domain.*;
+import it.pagopa.interop.common.kernel.domain.ApiInterface;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import org.springframework.plugin.core.Plugin;
 
-import java.io.File;
+import java.util.List;
 
 public interface EServiceDescriptorGateway extends Plugin<Channel> {
 
     EServiceDescriptor getEServiceDescriptor(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);
 
+    EServiceDescriptor awaitDescriptorState(
+            EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, EServiceDescriptorState expectedState
+    );
+
     EServiceDescriptor addDescriptor(EServiceRef eServiceRef);
 
     EServiceDescriptor publishDescriptor(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);
 
+    EServiceDescriptor publishDescriptorAwaitingApproval(
+            EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef
+    );
+
+    EServiceDescriptor suspendDescriptor(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);
+
     EServiceDescriptor updateDescriptor(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, UpdateEServiceDescriptorCommand command);
 
-    EServiceDescriptor linkOpenApiInterface(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String openApiInterfacePath);
+    EServiceDescriptor linkOpenApiInterface(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, ApiInterface apiInterface);
+
+    void shouldFailToUploadInterface(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef,
+            String interfaceResourcePath,
+            SoapInterfaceUploadFailureReason reason
+    );
+
+    EServiceDescriptor linkOpenApiCallbackInterface(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, ApiInterface apiInterface);
+
+    void archiveDescriptor(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, GracePeriodDays gracePeriodDays);
+
+    EServiceDescriptor configureTemplateInstanceSOAPInterface(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef,
+            List<SoapAddressConfiguration> addresses
+    );
+
+    void shouldFailToConfigureSOAPInterface(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef,
+            List<SoapAddressConfiguration> addresses,
+            EServiceTemplateSOAPInterfaceFailureReason reason
+    );
+
+    EServiceDescriptor configureTemplateInstanceRESTInterface(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef,
+            RestInterfaceConfiguration configuration
+    );
+
+    EServiceDescriptor downloadInterface(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef
+    );
+
+    java.util.Optional<EServiceDescriptorInterface> readInterfaceSnapshot(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef
+    );
+
+    java.util.Optional<EServiceDescriptorInterface> readInterfaceSnapshotAfterDelay(
+            EServiceRef eServiceRef,
+            EServiceDescriptorRef descriptorRef
+    );
 }

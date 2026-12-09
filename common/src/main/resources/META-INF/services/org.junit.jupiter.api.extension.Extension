@@ -1,0 +1,2 @@
+it.pagopa.infrastructure.logging.MdcTestContextExtension
+it.pagopa.infrastructure.contract.http.ContractScenarioSelectionExtension

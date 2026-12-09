@@ -1,18 +1,27 @@
 package it.pagopa.interop.common.journey.infrastructure;
 
+import it.pagopa.application.context.EntityStore;
+import it.pagopa.interop.common.eservice.application.EServiceDescriptorLifecycleUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
+import it.pagopa.interop.common.eservice.application.EServiceRequestFactory;
+import it.pagopa.interop.common.eservice.application.EServiceRiskAnalysisUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceUseCase;
+import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
+import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
+import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
 import it.pagopa.interop.common.journey.application.EServiceJourney;
-import it.pagopa.application.context.EntityStore;
+import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 @Component
@@ -21,32 +30,74 @@ public class EServiceJourneyImpl implements EServiceJourney<EServiceJourneyImpl>
 
     private final EServiceUseCase eServiceUseCase;
     private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
+    private final EServiceDescriptorLifecycleUseCase lifecycle;
     private final EntityStore entityStore;
+    private final EServiceRiskAnalysisUseCase eServiceRiskAnalysisUseCase;
+    private final AuthSession authSession;
+    private final EServiceRequestFactory requestFactory;
 
     @Override
     public EServiceJourneyImpl createEService(EServiceCreationCommand command, EServiceDescriptorState targetState) {
-        EService draftEService = eServiceUseCase.createEService(command);
-        return processLifecycle(draftEService, draftEService.getLastDraftDescriptor(), targetState);
+        rejectUnattendedApprovalSetup(targetState);
+        lifecycle.validateCanReachState(EServiceDescriptorState.DRAFT, targetState);
+        EService eService = eServiceUseCase.createEService(command);
+        return bringDescriptorToState(eService, targetState);
     }
 
     @Override
-    public EServiceJourneyImpl createEService(EServiceDescriptorState targetState) {
-        EService draftEService = eServiceUseCase.createEService(cmd -> {
-        });
-        return processLifecycle(draftEService, draftEService.getLastDraftDescriptor(), targetState);
+    public EServiceJourneyImpl createEService(Consumer<EServiceCreationCommand> commandConfig, EServiceDescriptorState targetState) {
+        var defaultCommand = requestFactory.defaultCreationEServiceCommand();
+        commandConfig.accept(defaultCommand);
+        return createEService(defaultCommand, targetState);
     }
 
     @Override
-    public EServiceJourneyImpl addDescriptor(EServiceDescriptorState state) {
+    public EServiceJourneyImpl updateEServiceMetadata(Consumer<EServiceUpdateCommand> commandConfig) {
+        EServiceUpdateCommand command = requestFactory.defaultUpdateEServiceCommand();
+        commandConfig.accept(command);
+        return updateEServiceMetadata(command);
+    }
+
+    @Override
+    public EServiceJourneyImpl updateEServiceMetadata(EServiceUpdateCommand command) {
+        String alias = command.getAlias();
+        EService eService = alias != null
+                ? entityStore.getByAliasOrThrow(alias, EService.class)
+                : entityStore.getLastOrThrow(EService.class);
+        eServiceUseCase.updateEServiceMetadata(eService, command);
+        return this;
+    }
+
+    @Override
+    public EServiceJourneyImpl tryUpdateEServiceMetadata(EServiceUpdateCommand command) {
+        String alias = command.getAlias();
+        EService eService = alias != null
+                ? entityStore.getByAliasOrThrow(alias, EService.class)
+                : entityStore.getLastOrThrow(EService.class);
+        eServiceUseCase.tryUpdateEServiceMetadata(eService, command);
+        return this;
+    }
+
+    @Override
+    public EServiceJourneyImpl tryUpdateEServiceMetadata(Consumer<EServiceUpdateCommand> command) {
+        EServiceUpdateCommand defaultCommand = requestFactory.defaultUpdateEServiceCommand();
+        command.accept(defaultCommand);
+        return tryUpdateEServiceMetadata(defaultCommand);
+    }
+
+    @Override
+    public EServiceJourneyImpl shouldFailToUpdateEServiceMetadata(EServiceUpdateFailureReason reason) {
+        eServiceUseCase.shouldFailToUpdateEServiceMetadata(reason);
+        return this;
+    }
+
+    @Override
+    public EServiceJourneyImpl addRiskAnalysis() {
         EService eService = entityStore.getLastOrThrow(EService.class);
-        EServiceDescriptor eServiceDescriptor = eServiceDescriptorUseCase.addDescriptor(eService);
-        return processLifecycle(eService, eServiceDescriptor, state);
-    }
-
-    @Override
-    public EServiceJourneyImpl addDescriptor(EService eService, EServiceDescriptorState state) {
-        EServiceDescriptor eServiceDescriptor = eServiceDescriptorUseCase.addDescriptor(eService);
-        return processLifecycle(eService, eServiceDescriptor, state);
+        EServiceRiskAnalysis riskAnalysis =
+                eServiceRiskAnalysisUseCase.addLatestRiskAnalysis(authSession.getTenant(), eService, true);
+        entityStore.upsert(riskAnalysis);
+        return this;
     }
 
     @Override
@@ -57,42 +108,62 @@ public class EServiceJourneyImpl implements EServiceJourney<EServiceJourneyImpl>
     }
 
     @Override
+    public EServiceJourneyImpl cloneEService() {
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        eServiceUseCase.cloneEService(eService);
+        return this;
+    }
+
+    @Override
     public EServiceJourneyImpl waitUntilEService(Predicate<EService> predicate) {
         EService eService = entityStore.getLastOrThrow(EService.class);
+        PollingUtils.pollUntil(() -> {
+            eService.getDescriptors().forEach(descriptor -> eServiceDescriptorUseCase.getDescriptor(eService, descriptor));
+            return eServiceUseCase.getEService(eService);
+        }, predicate);
+        return this;
+    }
 
-        PollingUtils.pollUntil(
-                () -> {
-                    eService.getDescriptors().forEach(
-                            descriptor -> eServiceDescriptorUseCase.getDescriptor(eService, descriptor)
-                    );
-                    return eServiceUseCase.getEService(eService);
-                },
-                predicate
+    @Override
+    public EServiceJourneyImpl waitUntilEService(String alias, Predicate<EService> predicate) {
+        EService eService = entityStore.getByAliasOrThrow(alias, EService.class);
+        PollingUtils.pollUntil(() -> {
+            eService.getDescriptors().forEach(descriptor -> eServiceDescriptorUseCase.getDescriptor(eService, descriptor));
+            return eServiceUseCase.getEService(eService);
+        }, predicate);
+        return this;
+    }
+
+    @Override
+    public EServiceJourneyImpl shouldFailToImportSOAPEService(
+            String eserviceName,
+            String wsdlResourcePath,
+            SoapInterfaceUploadFailureReason reason
+    ) {
+        eServiceUseCase.shouldFailToImportSOAPEService(eserviceName, wsdlResourcePath, reason);
+        return this;
+    }
+
+    @Override
+    public EServiceJourneyImpl assertEServiceNotPresentInProducerCatalog(String eserviceName) {
+        eServiceUseCase.assertEServiceNotPresentInProducerCatalog(eserviceName);
+        return this;
+    }
+
+    private EServiceJourneyImpl bringDescriptorToState(EService eService, EServiceDescriptorState targetState) {
+        EServiceDescriptor updated = lifecycle.bringToState(
+                eService, eService.getLastDraftDescriptor(), targetState
         );
-
-        return this;
-    }
-
-    private EServiceJourneyImpl processLifecycle(EService eService, EServiceDescriptor eServiceDescriptor, EServiceDescriptorState targetState) {
+        eService.upsertDescriptor(updated);
         entityStore.upsert(eService);
-
-        return switch (targetState) {
-            case DRAFT -> this;
-
-            case PUBLISHED -> publishPipeline(eService, eServiceDescriptor);
-
-            // Facilmente estensibile in futuro senza toccare i metodi pubblici:
-            // case SUSPENDED -> publishPipeline(eService).suspendPipeline(eService);
-
-            default -> throw new UnsupportedOperationException(
-                    String.format("La transizione allo stato %s non è ancora supportata nel Journey.", targetState)
-            );
-        };
+        return this;
     }
 
-    private EServiceJourneyImpl publishPipeline(EService eService, EServiceDescriptor eServiceDescriptor) {
-        eServiceDescriptorUseCase.prepareDescriptorForPublication(eService, eServiceDescriptor);
-        eServiceDescriptorUseCase.publishDescriptor(eService, eServiceDescriptor);
-        return this;
+    private static void rejectUnattendedApprovalSetup(EServiceDescriptorState targetState) {
+        if (targetState == EServiceDescriptorState.WAITING_FOR_APPROVAL) {
+            throw new UnsupportedOperationException(
+                    "WAITING_FOR_APPROVAL requires an active producer delegation and the delegate actor"
+            );
+        }
     }
 }

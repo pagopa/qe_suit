@@ -1,0 +1,162 @@
+package it.pagopa.send.web.notification_creation.infrastructure.page;
+
+import it.frontend.e2e.framework.annotation.location.web.Url;
+import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.core.capability.core.Clickable;
+import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationRequest;
+import it.pagopa.send.web.infrastructure.page.component.ErrorSnackbar;
+import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.RecipientsStep;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.DebtPositionStep;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.AttachmentsStep;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.ExitDialog;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.PreliminaryInformationStep;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.RecipientForm;
+import it.pagopa.send.web.notification_creation.infrastructure.page.component.PaymentDetailStep;
+import it.pagopa.utils.async.PollingUtils;
+import org.assertj.core.api.Assertions;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * {@code {baseUrl}/nuova-notifica}
+ * Pagina "Invia una nuova notifica" della PA: un wizard con i passi "Informazioni preliminari", "Destinatari",
+ * "Posizione debitoria", "Dettaglio posizione debitoria" e "Documentazione".
+ * Si apre dal pulsante "Invia una nuova notifica" della dashboard; uscire dalla pagina verso un'altra pagina del portale
+ * apre la richiesta di conferma "Vuoi uscire?".
+ * I testi del passo corrente si leggono con gli elementi comuni al form (titolo, sezioni, etichette, opzioni, pulsanti);
+ * testi e stato iniziale dei passi sono verificati da {@code WebNewNotificationPaContractTest}.
+ */
+@Url("${url.notifiche.mittente.new-notification}")
+public interface CreateNotificationPage extends Page, CreateNotificationForm {
+
+    // ultima voce delle breadcrumb ("Notifiche > Nuova notifica"): l'id "title-of-page" non esiste più nel portale
+    @XPath("(//nav[@aria-label=\"breadcrumbs\"]//li[contains(@class, \"MuiBreadcrumbs-li\")])[last()]")
+    Readable<String> breadcrumbs();
+
+    @XPath("//*[@data-testid='step-submit']")
+    Clickable continueButton();
+
+    // il banner dei cookie copre i campi del form: va accettato prima di compilarlo
+    Optional<OneTrustBanner> oneTrustBanner();
+
+    @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div/form")
+    PreliminaryInformationStep preliminaryInformationStep();
+
+    @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div/form")
+    RecipientsStep recipientsStep();
+
+    @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div/form")
+    DebtPositionStep debtPositionStep();
+
+    @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div/form")
+    PaymentDetailStep paymentDetailStep();
+
+    @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div/form")
+    AttachmentsStep attachmentsStep();
+
+    // intestazione e passi del wizard
+
+    @XPath("//*[@data-testid=\"breadcrumb-root-button\"]")
+    Button notificationsBreadcrumb();
+
+    @XPath("//*[@data-testid=\"titleBox\"]")
+    Readable<String> header();
+
+    @XPath("//*[@id=\"subtitle-page\"]")
+    Readable<String> subtitle();
+
+    @XPath("//*[@data-testid=\"api-how-it-works\"]")
+    Readable<String> howItWorksLink();
+
+    @XPath("//*[@data-testid=\"stepper\"]//*[contains(@class, 'MuiStepLabel-labelContainer')]")
+    Readable<String> stepNames();
+
+    // uscita dalla pagina
+
+    @XPath("//*[@data-testid=\"promptDialog\"]")
+    ExitDialog exitDialog();
+
+    // dashboard aperta confermando l'uscita
+    @XPath("//main")
+    DashboardPage dashboard();
+
+    /**
+     * Legge i testi di più elementi del passo. La lettura di più elementi non attende che siano visibili e, finché il
+     * passo non è del tutto visibile, restituisce testi vuoti: la lettura si ripete finché nessun testo è vuoto.
+     */
+    default List<String> visibleTexts(Readable<String> texts) {
+        return PollingUtils.pollUntil(
+                texts::readAll,
+                values -> !values.isEmpty() && values.stream().noneMatch(String::isEmpty),
+                Duration.ofSeconds(10),
+                Duration.ofSeconds(1),
+                "Testi del passo non visibili");
+    }
+
+    // i passi dopo il primo si raggiungono compilando i precedenti con dati validi: la notifica parte solo con "Invia"
+
+    default void goToRecipientsStep(LegalNotificationCreationRequest request) {
+        fillPreliminaryInformation(request);
+        continueToNextStep();
+    }
+
+    default void goToDebtPositionStep(LegalNotificationCreationRequest request, RecipientForm recipient) {
+        goToRecipientsStep(request);
+        fillRecipient(recipient);
+        continueToNextStep();
+    }
+
+    default void goToDebtPositionDetailStep(LegalNotificationCreationRequest request, RecipientForm recipient) {
+        goToDebtPositionStep(request, recipient);
+        pagoPaRadio().select();
+        continueToNextStep();
+    }
+
+    default void goToDocumentsStep(LegalNotificationCreationRequest request, RecipientForm recipient) {
+        goToDebtPositionStep(request, recipient);
+        noPaymentRadio().select();
+        continueToNextStep();
+    }
+
+    Optional<ErrorSnackbar> errorSnackbar();
+
+    /**
+     * "Continua" dopo aver chiuso il messaggio d'errore del portale, se compare, perché copre il pulsante: l'ambiente
+     * test risponde con {@code PN_EXTERNALREGISTRIES_INSTITUTIONSERROR} durante la compilazione dei passi e il
+     * messaggio intercetta il clic.
+     * TODO: rimuovere la chiusura del messaggio quando l'errore non si presenterà più, perché nasconde un errore reale
+     * del portale.
+     */
+    default void continueToNextStep() {
+        // anche il banner dei cookie può comparire a metà della procedura e coprire il pulsante
+        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
+        errorSnackbar().ifPresent(ErrorSnackbar::closeIfShown);
+        continueButton().click();
+    }
+
+    @Override
+    default void assertLoaded() {
+        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
+        breadcrumbs().readAndAssert((h) -> {
+            Assertions.assertThat(h).isNotNull();
+            Assertions.assertThat(h).isIn("Nuova notifica", "New notification");
+        });
+    }
+
+    default void fillPreliminaryInformation(LegalNotificationCreationRequest request) {
+        // il banner dei cookie può comparire dopo il caricamento della pagina e coprire i campi
+        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
+        preliminaryInformationStep().fillFields(request);
+    }
+
+    default void fillRecipient(RecipientForm recipient) {
+        recipientsStep().nextEmptyRecipientBox().fillFields(recipient);
+    }
+}

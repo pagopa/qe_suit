@@ -1,13 +1,19 @@
 package it.pagopa.interop.common.infrastructure.cucumber.parameter_type;
 
 import io.cucumber.java.ParameterType;
+import it.pagopa.application.context.EntityStore;
+import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.client.domain.Client;
 import it.pagopa.interop.common.client.domain.ClientAssertion;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
-import it.pagopa.application.context.EntityStore;
-import it.pagopa.interop.common.kernel.security.DPoPProof;
+import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateUpdateFailureReason;
 import it.pagopa.interop.common.purpose.domain.Purpose;
+import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
+import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
+import it.pagopa.kernel.security.DPoPProof;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -32,14 +38,24 @@ public class ScenarioParameterTypes {
         return entityStore.getLastOrThrow(Purpose.class);
     }
 
+    @ParameterType("template di finalità|template finalità|purpose template")
+    public PurposeTemplate currentPurposeTemplate(String token) {
+        return entityStore.getLastOrThrow(PurposeTemplate.class);
+    }
+
     @ParameterType("client assertion|client assertion creata")
     public ClientAssertion currentClientAssertion(String token) {
         return entityStore.getLastOrThrow(ClientAssertion.class);
     }
 
-    @ParameterType("e-service|EService|e-service creato|EService creato")
+    @ParameterType("e-service|EService|e-service creato|EService creato|e-service appena creato|e-service appena istanziato")
     public EService currentEService(String token) {
         return entityStore.getLastOrThrow(EService.class);
+    }
+
+    @ParameterType("e-service template|template e-service")
+    public EServiceTemplate currentEServiceTemplate(String token) {
+        return entityStore.getLastOrThrow(EServiceTemplate.class);
     }
 
     @ParameterType("versione deprecata")
@@ -52,5 +68,20 @@ public class ScenarioParameterTypes {
     public EServiceDescriptor currentArchivedEServiceDescriptor(String token) {
         EService eService = entityStore.getLastOrThrow(EService.class);
         return eService.getLastArchivedDescriptor();
+    }
+
+    @ParameterType("richiesta di fruizione|agreement|richiesta di fruizione creata")
+    public Agreement currentAgreement(String token) {
+        return entityStore.getLastOrThrow(Agreement.class);
+    }
+
+    @ParameterType("CONFLICT|OUT_OF_DRAFT_OPERATION_FIELD|INVALID_DATA|NOT_ALLOWED|UNAUTHORIZED")
+    public EServiceUpdateFailureReason eServiceUpdateFailureReason(String reason) {
+        return EServiceUpdateFailureReason.valueOf(reason);
+    }
+
+    @ParameterType("CONFLICT|OUT_OF_DRAFT_OPERATION_FIELD|INVALID_DATA|UNAUTHORIZED")
+    public EServiceTemplateUpdateFailureReason eServiceTemplateUpdateFailureReason(String reason) {
+        return EServiceTemplateUpdateFailureReason.valueOf(reason);
     }
 }

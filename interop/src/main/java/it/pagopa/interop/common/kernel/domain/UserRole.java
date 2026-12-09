@@ -3,12 +3,14 @@ package it.pagopa.interop.common.kernel.domain;
 import lombok.Getter;
 
 @Getter
-public enum UserRole {
+public enum UserRole implements InteropRole {
     ADMIN("admin"),
     API("api"),
     SECURITY("security"),
     API_SECURITY("api,security"),
-    SUPPORT("support");
+    SUPPORT("support"),
+    REVIEWER("reviewer"),
+    VIEWER("viewer");
 
     private final String name;
 

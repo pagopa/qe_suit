@@ -17,13 +17,15 @@ import jakarta.validation.constraints.NotEmpty;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
-final class JacksonMutationValidityResolver implements MutationValidityResolver {
+public final class JacksonMutationValidityResolver implements MutationValidityResolver {
     private final ObjectMapper objectMapper;
     private final Class<?> rootType;
 
-    JacksonMutationValidityResolver(ObjectMapper objectMapper, Class<?> rootType) {
+    public JacksonMutationValidityResolver(ObjectMapper objectMapper, Class<?> rootType) {
         this.objectMapper = objectMapper;
         this.rootType = rootType;
     }
@@ -54,7 +56,18 @@ final class JacksonMutationValidityResolver implements MutationValidityResolver 
         if (meta.minSize != null && value.length() < meta.minSize) return ContractValidity.INVALID;
         if (meta.maxSize != null && value.length() > meta.maxSize) return ContractValidity.INVALID;
 
-        if (meta.notBlank || meta.notEmpty || meta.minSize != null || meta.maxSize != null) return ContractValidity.VALID;
+        if (mutation.scenario() == FuzzScenario.REPLACED_WITH_XSS
+                || mutation.scenario() == FuzzScenario.REPLACED_WITH_SQL_INJECTION
+                || mutation.scenario() == FuzzScenario.REPLACED_WITH_URL_INJECTION) {
+            return ContractValidity.UNKNOWN;
+        }
+
+        if (mutation.scenario() == FuzzScenario.REPLACED_WITH_LONG_STRING || mutation.scenario() == FuzzScenario.REPLACED_WITH_BLANK_STRING || mutation.scenario() == FuzzScenario.REPLACED_WITH_EMPTY_STRING) {
+            return ContractValidity.UNKNOWN;
+        }
+
+        if (meta.notBlank || meta.notEmpty || meta.minSize != null || meta.maxSize != null)
+            return ContractValidity.VALID;
 
         return ContractValidity.UNKNOWN;
     }
@@ -135,7 +148,10 @@ final class JacksonMutationValidityResolver implements MutationValidityResolver 
         }
 
         static PropertyMeta from(BeanPropertyDefinition property) {
-            List<AnnotatedMember> members = List.of(property.getAccessor(), property.getField(), property.getGetter()).stream().filter(java.util.Objects::nonNull).toList();
+            List<AnnotatedMember> members = Stream.of(property.getAccessor(), property.getField(), property.getGetter())
+                    .filter(Objects::nonNull)
+                    .distinct()
+                    .toList();
             JsonProperty jsonProperty = firstAnnotation(members, JsonProperty.class);
             jakarta.validation.constraints.Size size = firstAnnotation(members, jakarta.validation.constraints.Size.class);
             boolean notNull = hasAny(members, Nonnull.class, NotNull.class);

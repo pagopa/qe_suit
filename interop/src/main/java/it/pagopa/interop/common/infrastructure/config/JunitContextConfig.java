@@ -1,36 +1,23 @@
 package it.pagopa.interop.common.infrastructure.config;
 
+import it.pagopa.application.context.BrowserContext;
+import it.pagopa.application.context.EntityStore;
+import it.pagopa.application.context.LastApiResponseStore;
+import it.pagopa.application.context.TestContext;
+import it.pagopa.infrastructure.channel.CurrentChannel;
 import it.pagopa.infrastructure.context.InMemoryBrowserContext;
 import it.pagopa.infrastructure.context.InMemoryCurrentChannel;
 import it.pagopa.infrastructure.context.InMemoryEntityStore;
 import it.pagopa.infrastructure.context.InMemoryTestContext;
-import it.pagopa.interop.common.infrastructure.context.InMemoryCurrentUserSession;
+import it.pagopa.interop.common.infrastructure.context.InMemoryUserSession;
 import it.pagopa.interop.common.kernel.domain.Channel;
-import it.pagopa.application.context.BrowserContext;
-import it.pagopa.infrastructure.channel.CurrentChannel;
-import it.pagopa.interop.common.kernel.context.CurrentUserSession;
-import it.pagopa.application.context.EntityStore;
-import it.pagopa.application.context.LastApiResponseStore;
-import it.pagopa.application.context.TestContext;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.TestInfo;
-import org.slf4j.MDC;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Scope;
 
 @TestConfiguration
 public class JunitContextConfig {
-
-    @BeforeEach
-    void beforeEach(TestInfo testInfo) {
-        MDC.put("scenario", testInfo.getDisplayName());
-    }
-
-    @AfterEach
-    void afterEach() {
-        MDC.remove("scenario");
-    }
 
     @Bean
     CurrentChannel<Channel> currentChannel() {
@@ -44,12 +31,13 @@ public class JunitContextConfig {
         return new InMemoryTestContext();
     }
 
-    @Bean
-    CurrentUserSession currentUserSession() {
-        return new InMemoryCurrentUserSession();
+    @Bean("userAuthSession")
+    InMemoryUserSession currentUserSession() {
+        return new InMemoryUserSession();
     }
 
     @Bean
+    @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
     BrowserContext browserContext() {
         return new InMemoryBrowserContext();
     }

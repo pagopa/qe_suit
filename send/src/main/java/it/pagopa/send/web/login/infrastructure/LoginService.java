@@ -2,21 +2,19 @@ package it.pagopa.send.web.login.infrastructure;
 
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.send.common.domain.Recipient;
-import it.pagopa.send.common.domain.Tenant;
-import it.pagopa.send.common.domain.User;
-import it.pagopa.send.domain.web.commons.pages.login.AbstractOneIdPage;
-import it.pagopa.send.domain.web.commons.pages.login.OneIdPage;
-import it.pagopa.send.domain.web.pages.destinatario.pf.NotificationPFPage;
-import it.pagopa.send.domain.web.pages.destinatario.pf.login.PfLoginPage;
-import it.pagopa.send.domain.web.pages.destinatario.pg.NotificationPage;
-import it.pagopa.send.domain.web.pages.destinatario.pg.login.PgLoginPage;
-import it.pagopa.send.domain.web.pages.mittente.DashboardPage;
-import it.pagopa.send.domain.web.pages.mittente.login.TenantSelectionPage;
-import it.pagopa.send.web.infrastructure.cucumber.WebBrowserContext;
+import it.pagopa.send.common.user.domain.User;
+import it.pagopa.send.web.login.infrastructure.page.AbstractOneIdPage;
+import it.pagopa.send.web.login.infrastructure.page.OneIdPage;
+import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationPFPage;
+import it.pagopa.send.web.login.infrastructure.page.PfLoginPage;
+import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
+import it.pagopa.send.web.login.infrastructure.page.PgLoginPage;
+import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
+import it.pagopa.send.web.login.infrastructure.page.TenantSelectionPage;
+import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
+
 
 /**
  * Azioni di login sul browser: nessun servizio esterno coinvolto, solo interazione con le pagine.
@@ -28,28 +26,26 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class LoginService {
     private static final String SESSION_STORAGE_KEY = "user";
-    private static final String SESSION_TOKEN_PROPERTY = "token.session.%s";
 
     private final WebPresentationGateway uiGateway;
-    private final WebBrowserContext webBrowserContext;
+    private final CurrentUserSession currentUserSession;
     private final TenantSelectionPage tenantSelectionPage;
     private final DashboardPage dashboardPage;
     private final NotificationPage notificationPage;
     private final NotificationPFPage notificationPFPage;
-    private final SelfCareSessionPayloadFactory sessionPayloadFactory;
-    private final Environment environment;
+    private final WebSelfCareSessionPayloadFactory sessionPayloadFactory;
+    private final DynamicUserTokenProvider tokenProvider;
 
-    public void loginAsTenant(Tenant tenant) {
+    public void loginAsTenant(User tenant) {
         OneIdPage loginPage = uiGateway.bind(OneIdPage.class);
         loginPage.navigateTo();
         loginPage.loginWithSpid(tenant);
         tenantSelectionPage.selectComune(tenant.getOrganization());
 
-        webBrowserContext.setTenant(tenant);
-        webBrowserContext.setCurrentUser(tenant);
+        currentUserSession.setUser(tenant);
     }
 
-    public void loginAsRecipient(String userType, Recipient recipient) {
+    public void loginAsRecipient(String userType, User recipient) {
         AbstractOneIdPage loginPage = switch (userType) {
             case "PG" -> uiGateway.bind(PgLoginPage.class);
             default -> uiGateway.bind(PfLoginPage.class);
@@ -57,35 +53,31 @@ public class LoginService {
         loginPage.navigateTo();
         loginPage.loginWithSpid(recipient);
 
-        webBrowserContext.setRecipient(recipient);
-        webBrowserContext.setCurrentUser(recipient);
+        currentUserSession.setUser(recipient);
     }
 
-    public void forceTenantSession(Tenant tenant) {
-        String payload = sessionPayloadFactory.buildForTenant(tenant, sessionTokenFor(tenant));
+    public void forceTenantSession(User tenant) {
+        // prima di navigare: ogni navigazione riscrive il sessionStorage con l'utente della sessione
+        currentUserSession.setUser(tenant);
+
+        String payload = sessionPayloadFactory.build(tenant, sessionTokenFor(tenant));
         forceSession(payload, dashboardPage);
-
-        webBrowserContext.setTenant(tenant);
-        webBrowserContext.setCurrentUser(tenant);
     }
 
-    public void forceRecipientSession(String userType, Recipient recipient) {
-        String payload = sessionPayloadFactory.buildForRecipient(recipient, sessionTokenFor(recipient));
+    public void forceRecipientSession(String userType, User recipient) {
+        String payload = sessionPayloadFactory.build(recipient, sessionTokenFor(recipient));
         Page landingPage = "PG".equals(userType) ? notificationPage : notificationPFPage;
+        currentUserSession.setUser(recipient);
         forceSession(payload, landingPage);
-
-        webBrowserContext.setRecipient(recipient);
-        webBrowserContext.setCurrentUser(recipient);
     }
 
     private String sessionTokenFor(User user) {
-        return environment.getProperty(SESSION_TOKEN_PROPERTY.formatted(user.getUsername().toLowerCase()));
+        return tokenProvider.requireToken(user.getUsername());
     }
 
     private void forceSession(String sessionPayload, Page landingPage) {
         landingPage.navigateTo();
         uiGateway.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
-
 
         landingPage.navigateTo();
         landingPage.assertLoaded();

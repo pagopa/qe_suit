@@ -14,6 +14,7 @@ spring:
       on-profile: uat
     import:
       - optional:classpath:secrets/bearer-token-uat.properties
+      - classpath:users/application-users-uat.yaml
 
 # ============================================================================
 # URLs Configuration
@@ -24,20 +25,41 @@ url:
     cittadino:
       base: https://cittadini.uat.notifichedigitali.it
       notifiche: ${url.notifiche.cittadino.base}/notifiche
+      notifiche-dettaglio: ${url.notifiche.cittadino.base}/notifiche/${iun}/dettaglio
+      notifiche-dettaglio-timeline: ${url.notifiche.cittadino.base}/notifiche/${iun}/dettaglio/timeline
       recapiti: ${url.notifiche.cittadino.base}/recapiti
+      recapiti-domicilio-digitale-attivazione: ${url.notifiche.cittadino.base}/recapiti/domicilio-digitale/attivazione
+      recapiti-domicilio-digitale-gestione: ${url.notifiche.cittadino.base}/recapiti/domicilio-digitale/gestione
       deleghe: ${url.notifiche.cittadino.base}/deleghe
       add-deleghe: ${url.notifiche.cittadino.base}/deleghe/nuova
       app-status: ${url.notifiche.cittadino.base}/app-status
+      onboarding: ${url.notifiche.cittadino.base}/onboarding
+      onboarding-domicilio-digitale: ${url.notifiche.cittadino.base}/onboarding/domicilio-digitale
+      onboarding-domicilio-avvisi: ${url.notifiche.cittadino.base}/onboarding/avvisi
+      onboarding-domicilio-io: ${url.notifiche.cittadino.base}/onboarding/io
+      informativa-privacy: ${url.notifiche.cittadino.base}/informativa-privacy
+      termini-di-servizio: ${url.notifiche.cittadino.base}/termini-di-servizio
+      termini-di-servizio-sercq-send: ${url.notifiche.cittadino.base}/termini-di-servizio/sercq-send
+      assistenza: ${url.notifiche.cittadino.base}/assistenza
+      profilo: ${url.notifiche.cittadino.base}/profilo
     persona-giuridica:
       base: https://imprese.uat.notifichedigitali.it
       notifiche: ${url.notifiche.persona-giuridica.base}/notifiche
+      notifiche-dettaglio: ${url.notifiche.persona-giuridica.base}/notifiche/${iun}/dettaglio
+      notifiche-dettaglio-timeline: ${url.notifiche.persona-giuridica.base}/notifiche/${iun}/dettaglio/timeline
       notifiche-delegato: ${url.notifiche.persona-giuridica.base}/notifiche-delegato
+      notifiche-delegato-dettaglio: ${url.notifiche.persona-giuridica.notifiche-delegato}/${mandateId}/${iun}/dettaglio
+      notifiche-delegato-dettaglio-timeline: ${url.notifiche.persona-giuridica.notifiche-delegato-dettaglio}/timeline
       app-status: ${url.notifiche.persona-giuridica.base}/app-status
       integrazione-api: ${url.notifiche.persona-giuridica.base}/integrazione-api
       recapiti: ${url.notifiche.persona-giuridica.base}/recapiti
       deleghe-a-carico: ${url.notifiche.persona-giuridica.base}/deleghe/a-carico
       delegati: ${url.notifiche.persona-giuridica.base}/deleghe/delegati
       add-delegati: ${url.notifiche.persona-giuridica.base}/deleghe/delegati/nuova
+      termini-di-servizio: ${url.notifiche.persona-giuridica.base}/termini-di-servizio
+      termini-di-servizio-sercq-send: ${url.notifiche.persona-giuridica.termini-di-servizio}/sercq-send
+      termini-di-servizio-b2b: ${url.notifiche.persona-giuridica.termini-di-servizio}/b2b
+      informativa-privacy: ${url.notifiche.persona-giuridica.base}/informativa-privacy
     mittente:
       base: https://selfcare.uat.notifichedigitali.it
       dashboard: ${url.notifiche.mittente.base}/dashboard
@@ -46,16 +68,37 @@ url:
       new-api-key: ${url.notifiche.mittente.api-keys}/nuova-api-key
       app-status: ${url.notifiche.mittente.base}/app-status
       statistics: ${url.notifiche.mittente.base}/statistiche
+      campaigns: ${url.notifiche.mittente.base}/campaigns
+    partner-tecnologico:
+      base: https://partner.uat.notifichedigitali.it
+    # link "Accessibilità" del footer dei portali, diverso per ambiente
+    accessibilita: https://form.agid.gov.it/view/94c974e0-9858-11f0-932b-b1f629ca861e
     supporto:
       base: https://uat.selfcare.pagopa.it
+
+# BackOffice dei Partner Tecnologici: abilita i test del portale PT in questo ambiente
+partner-tecnologico:
+  enabled: true
+
+# API di test di Selfcare per creare le deleghe PA -> PT: le deleghe di tutti gli ambienti SEND stanno sul
+# Selfcare di uat, ognuno con il suo prodotto (prod-pn)
+selfcare:
+  delegations-test:
+    base-url: https://api.uat.selfcare.pagopa.it/external/test/v1
+    product-id: prod-pn
+    # subscription key APIM delle API di test di Selfcare (header Ocp-Apim-Subscription-Key), nei secrets
+    subscription-key: ${pn.external.selfcare-subscription-key:REPLACE_ME}
 
 # Selettori XPath da properties
 selettore:
   login:
     pg:
       area-riservata-selettore-env: '//*[@id="root"]/div/div[2]/div[2]/main/div/div[3]/div[2]/div[7]/div/div/div/div[3]/button'
+    pa:
+      area-riservata-selettore-env: '//*[@id="forward_prod-pn"]'
   supporto:
-    area-riservata-selettore-env: '//*[@id="root"]/div/div[2]/div[2]/main/div/div[3]/div[3]/table/tbody/tr[3]/td[5]/button'
+    area-riservata-selettore-env: '//*[@id="root"]/div/div[2]/div[2]/main/div/div[2]/div[3]/table/tbody/tr[3]/td[5]
+'
 
 
 
@@ -63,21 +106,31 @@ selettore:
 # Bearer token for users
 # ============================================================================
 token:
-  mittente: ${pn.external.bearer-token.tokentestMittente}
   supporto: ${pn.external.bearer-token.tokenSupporto}
   session:
-    grossini: REPLACE_ME
-    francescopetrarca: REPLACE_ME
-    lucrezia: REPLACE_ME
+    lucrezia: ${pn.external.session-token.lucrezia:REPLACE_ME}
+    garibaldi: ${pn.external.session-token.garibaldi:REPLACE_ME}
+    dantealighieri: ${pn.external.session-token.dantealighieri:REPLACE_ME}
+    francescopetrarca: ${pn.external.session-token.francescopetrarca:REPLACE_ME}
+    lucioanneoseneca: ${pn.external.session-token.lucioanneoseneca:REPLACE_ME}
+    grossini: ${pn.external.session-token.grossini:REPLACE_ME}
+    albino63: ${pn.external.session-token.albino63:REPLACE_ME}
+    m.curie: ${pn.external.session-token.m.curie:REPLACE_ME}
+    msisti: ${pn.external.session-token.msisti:REPLACE_ME}
+
+# ============================================================================
+# WebAPI Configuration (host condiviso da BFF e client mandate)
+# ============================================================================
+webapi:
+  base-url: https://webapi.uat.notifichedigitali.it
 
 # ============================================================================
 # BFF API Configuration (notifiche legali via API)
 # ============================================================================
 bff:
   api:
-    # REPLACE_ME: host BFF reale per l'ambiente uat
-    base-url: REPLACE_ME
-    bearer-token: ${token.mittente}
+    base-url: ${webapi.base-url}/bff
+    bearer-token: ${pn.external.bearer-token.tokenBffApiUat:REPLACE_ME}
 
 # ============================================================================
 # GPD API Configuration (posizioni debitorie)
@@ -93,24 +146,25 @@ gpd:
 # ============================================================================
 external-registries:
   api:
-    # REPLACE_ME: host reale per l'ambiente uat
-    base-url: REPLACE_ME
+    base-url: https://api.uat.notifichedigitali.it
 
 # ============================================================================
 # Pn Delivery B2B API Configuration (lettura notifiche via SenderReadB2BApi)
 # ============================================================================
 delivery:
+  push:
+    base-url: ${pn.delivery.push.base-url:} # es. http://localhost:8889 con il tunnel
   api:
-    # REPLACE_ME: host reale per l'ambiente uat
-    base-url: REPLACE_ME
+    base-url: https://api.uat.notifichedigitali.it
+  informal:
+    api:
+      base-url: https://api.uat.notifichedigitali.it/informal
 
-# api-key per la chiamata GET /ext-registry-b2b/pa/v1/groups (header x-api-key), una entry per
-# ogni costante di Tenant, univoca per PA e per ambiente (qui: uat)
-pa:
-  groups-api-key:
-    GROSSINI: REPLACE_ME
-
-# api-key per le API B2B delivery (header x-api-key), una entry per ogni costante di Tenant,
-# univoca per PA e per ambiente (qui: uat)
-  delivery-api-key:
-    GROSSINI: REPLACE_ME
+# ============================================================================
+# Pn National Registries API Configuration (verifica identita' e domicili)
+# ============================================================================
+# Stesso host/tunnel di "delivery" (vedi sopra): i path national-registries-private
+# sono esposti dallo stesso gateway.
+national-registries:
+  api:
+    base-url: http://localhost:8886
