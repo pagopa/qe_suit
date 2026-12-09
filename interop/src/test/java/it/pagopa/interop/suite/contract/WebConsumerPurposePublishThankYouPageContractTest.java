@@ -177,6 +177,8 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 .switchChannel(Channel.BFF)
                 .withProducer(PRODUCER_TENANT, UserRole.ADMIN)
                 .createPurposeTemplate(CONSUMER_TENANT, PurposeTemplateState.PUBLISHED)
+                .get(PurposeTemplate.class);
+        createdPurposeTemplate = interopJourney
                 .linkEServiceToPurposeTemplate(eService)
                 .get(PurposeTemplate.class);
         return createdPurposeTemplate;
