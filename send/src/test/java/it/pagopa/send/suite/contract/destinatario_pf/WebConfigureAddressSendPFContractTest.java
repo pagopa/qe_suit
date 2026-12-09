@@ -8,7 +8,6 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.send.web.infrastructure.page.ConfigureAddressSendPage;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -134,7 +133,6 @@ public class WebConfigureAddressSendPFContractTest {
                 new WebScenario<>(
                         "attiva il meglio di SEND apre il wizard il meglio di SEND",
                         page -> {
-                            page.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);  // il banner dei cookie copre le card
                             page.digitalDomicileButton().click();
                         },
                         page -> page.digitalDomicileWizard().assertLoaded()
@@ -143,7 +141,6 @@ public class WebConfigureAddressSendPFContractTest {
                 new WebScenario<>(
                         "attiva solo gli avvisi apre il wizard attivazione avvisi",
                         page -> {
-                            page.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);  // il banner dei cookie copre le card
                             page.courtesyButton().click();
                         },
                         page -> page.alertsWizard().assertLoaded()

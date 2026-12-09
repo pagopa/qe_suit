@@ -17,8 +17,7 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.send.web.legal_notification.infrastructure.WebRecipientFormMapper;
-    import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
-import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
+    import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.component.ExitDialog;
 import it.pagopa.send.web.notification_creation.infrastructure.page.component.RecipientForm;
@@ -452,8 +451,6 @@ public class WebNewNotificationPaContractTest {
                         new WebScenario<>(
                                 "richiesta di conferma dell'uscita",
                                 page -> {
-                                    // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                                    page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                                     page.notificationsBreadcrumb().click();
                                 },
                                 page -> {
@@ -468,8 +465,6 @@ public class WebNewNotificationPaContractTest {
                         new WebScenario<>(
                                 "annulla chiude la richiesta e lascia il form utilizzabile",
                                 page -> {
-                                    // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                                    page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                                     page.notificationsBreadcrumb().click();
                                     page.exitDialog().cancelButton().click();
                                 },
@@ -483,8 +478,6 @@ public class WebNewNotificationPaContractTest {
                         new WebScenario<>(
                                 "esci apre la dashboard",
                                 page -> {
-                                    // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                                    page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                                     page.notificationsBreadcrumb().click();
                                     page.exitDialog().exitButton().click();
                                 },

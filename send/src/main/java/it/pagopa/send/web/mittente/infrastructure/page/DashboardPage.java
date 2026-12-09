@@ -10,7 +10,6 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.send.web.infrastructure.page.component.Footer;
 import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.mittente.infrastructure.page.component.MittentiSidebar;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.send.web.notification_search.infrastructure.suit.NotificationSearchPage;
@@ -20,7 +19,6 @@ import org.assertj.core.api.Assertions;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/dashboard}
@@ -96,8 +94,6 @@ public interface DashboardPage extends NotificationSearchPage {
     @XPath("//*[@data-testid=\"emptyState\"]")
     Component emptyState();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @XPath("//footer[contains(@class, 'MuiBox-root')]")
     Footer footer();
 
@@ -110,7 +106,6 @@ public interface DashboardPage extends NotificationSearchPage {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         header().readAndAssert((h) -> {
            Assertions.assertThat(h).isNotNull();
            Assertions.assertThat(h).isIn("Notifiche", "Notifications");
@@ -129,8 +124,6 @@ public interface DashboardPage extends NotificationSearchPage {
      */
     @Override
     default void searchNotification(Map<String, String> searchParams) {
-        // dopo il login SelfCare il banner può comparire tardi e coprire il pulsante "Filtra"
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         searchParams.forEach(this::applySearchParam);
         filterButton().click();
     }

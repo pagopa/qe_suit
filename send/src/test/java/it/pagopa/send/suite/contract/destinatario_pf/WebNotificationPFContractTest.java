@@ -10,7 +10,6 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.utils.async.PollingUtils;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationPFPage;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -99,8 +98,6 @@ public class WebNotificationPFContractTest {
                         new WebScenario<>(
                                 "tipologia propone notifiche a valore legale e comunicazioni",
                                 page -> {
-                                    // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                                    page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                                     page.communicationTypeSelect().click();
                                 },
                                 page -> page.communicationTypeOptions().readAllAndAssert(h -> Assertions.assertThat(h).containsExactlyElementsOf(COMMUNICATION_TYPES))

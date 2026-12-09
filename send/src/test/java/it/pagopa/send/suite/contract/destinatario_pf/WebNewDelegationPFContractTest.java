@@ -10,7 +10,6 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.utils.async.PollingUtils;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NewDelegationPFPage;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -184,8 +183,6 @@ public class WebNewDelegationPFContractTest {
                 new WebScenario<>(
                         "persona giuridica: ragione sociale al posto di nome e cognome",
                         page -> {
-                            // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                            page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                             page.legalPersonRadio().select();
                         },
                         page -> page.businessNameLabel().readAndAssert(h -> Assertions.assertThat(h).contains("Ragione Sociale"))
@@ -194,8 +191,6 @@ public class WebNewDelegationPFContractTest {
                 new WebScenario<>(
                         "solo enti selezionati: compare la scelta degli enti",
                         page -> {
-                            // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                            page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                             page.selectedEntitiesRadio().select();
                         },
                         page -> page.selectedEntitiesLabel().readAndAssert(h -> Assertions.assertThat(h).contains("Seleziona enti"))
@@ -204,8 +199,6 @@ public class WebNewDelegationPFContractTest {
                 new WebScenario<>(
                         "solo enti selezionati: l'elenco degli enti contiene almeno un ente",
                         page -> {
-                            // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                            page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                             page.selectedEntitiesRadio().select();
                             page.selectedEntitiesDropdown().click();
                         },
@@ -268,8 +261,6 @@ public class WebNewDelegationPFContractTest {
                 new WebScenario<>(
                         "codice fiscale non valido",
                         page -> {
-                            // il banner dei cookie compare in dissolvenza e il suo filtro intercetta il clic: lo si accetta quando è visibile
-                            page.oneTrustBanner().ifPresent(OneTrustBanner::acceptWhenVisible);
                             page.firstNameInput().fill(FIRST_NAME);
                             page.lastNameInput().fill(LAST_NAME);
                             page.taxIdInput().fill(INVALID_TAX_ID);

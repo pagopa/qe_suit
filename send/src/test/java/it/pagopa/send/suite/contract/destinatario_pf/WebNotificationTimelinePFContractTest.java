@@ -18,7 +18,6 @@ import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationDetailsPFPage;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationTimelinePFPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -132,7 +131,6 @@ public class WebNotificationTimelinePFContractTest {
                         new WebScenario<>(
                                 "stato della notifica aperto dal dettaglio con vai al dettaglio",
                                 detail -> {
-                                    detail.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
                                     detail.timelineDetailsButton().click();
                                 },
                                 detail -> {

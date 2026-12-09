@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.notification_details.infrastructure.page.component.NotificationDetailsDrawer;
 import it.pagopa.send.web.notification_details.infrastructure.suit.NotificationDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.page.section.MittenteNotificationStatusSection;
@@ -16,7 +15,6 @@ import it.pagopa.send.web.notification_details.infrastructure.page.timeline.Time
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/dashboard/:iun/dettaglio}
@@ -75,11 +73,8 @@ public interface MittenteNotificationDetailsPage extends NotificationDetailsPage
     @Override
     MittenteNotificationStatusSection notificationStatusSection();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         notificationSummarySection().iunHeader().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
     }
 

@@ -19,7 +19,6 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetail
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -119,8 +118,6 @@ public class WebNotificationTimelinePGContractTest {
                         new WebScenario<>(
                                 "stato della notifica aperto dal dettaglio con vai al dettaglio",
                                 detail -> {
-                                    // il velo del banner cookie può comparire in ritardo e intercettare il clic
-                                    detail.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
                                     detail.timelineDetailsButton().click();
                                 },
                                 detail -> {

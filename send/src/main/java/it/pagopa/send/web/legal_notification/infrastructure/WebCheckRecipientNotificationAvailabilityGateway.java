@@ -8,7 +8,6 @@ import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAvai
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationDetailsPFPage;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationTimelinePFPage;
 import it.pagopa.send.web.infrastructure.WebBrowserLocation;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -77,8 +76,6 @@ public class WebCheckRecipientNotificationAvailabilityGateway implements CheckRe
 
     // dal dettaglio della notifica, con "Vai al dettaglio", fino alle attestazioni della cronologia
     private NotificationTimelinePFPage openTimeline(String iun) {
-        // il banner dei cookie copre "Vai al dettaglio"
-        notificationDetailsPage.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         notificationDetailsPage.timelineDetailsButton().click();
         NotificationTimelinePFPage timeline = notificationDetailsPage.notificationTimeline();
         PollingUtils.pollUntil(
