@@ -122,7 +122,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 .as(User.getTenantAdmin(CONSUMER_TENANT), CONSUMER_TENANT)
                 .on(ConsumerPurposeCreateWithoutTemplatePage.class)
                 .tests(Stream.of(new WebScenario<>(
-                        "Pubblicazione finalita custom da wizard UI: verifica pagina di feedback e navigazione al dettaglio",
+                        "Pubblicazione finalita custom da wizard UI: verifica pagina di feedback e navigazione al dettaglio con richiesta ad erogatore",
                         page -> completeCustomPurposeWizardAndPublish(page, eService, purposeTitle, "10"),
                         page -> assertThankYouPageAndNavigateToDetails(page, THANK_YOU_TITLE_ASK_PERMISSION, THANK_YOU_DESCRIPTION_ASK_PERMISSION)
                 )));
@@ -154,7 +154,7 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 .as(User.getTenantAdmin(CONSUMER_TENANT), CONSUMER_TENANT)
                 .on(ConsumerPurposeCreateWithoutTemplatePage.class)
                 .tests(Stream.of(new WebScenario<>(
-                        "Pubblicazione finalita con compilazione agevolata: verifica pagina di feedback e navigazione al dettaglio",
+                        "Pubblicazione finalita con compilazione agevolata: verifica pagina di feedback e navigazione al dettaglio con richiesta ad erogatore",
                         page -> completeTemplatePurposeWizardAndPublish(page, eService, purposeTemplate, purposeTitle, "10"),
                         page -> assertThankYouPageAndNavigateToDetails(page, THANK_YOU_TITLE_ASK_PERMISSION, THANK_YOU_DESCRIPTION_ASK_PERMISSION)
                 )));
