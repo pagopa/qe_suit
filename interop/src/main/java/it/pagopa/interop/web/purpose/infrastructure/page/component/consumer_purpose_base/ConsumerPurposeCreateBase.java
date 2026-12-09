@@ -6,7 +6,6 @@ import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposePreliminaryInformationSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposeTemplateSection;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 
 public interface ConsumerPurposeCreateBase {
     @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
