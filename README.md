@@ -1,73 +1,79 @@
 # qe_suit
 
-## Struttura Maven
+## Maven structure
 
-Il repository è organizzato con un POM root aggregatore (`pom.xml`) che raccoglie i moduli principali della suite:
+The repository is organized with a root aggregator POM (`pom.xml`) that collects the main modules of the suite:
 
-- `frontend-e2e-framework` (progetto separato, con un proprio POM aggregatore)
+- `frontend-e2e-framework` (separate project with its own aggregator POM)
 - `common`
 - `interop`
 - `send`
+- `pst-maven-plugin` (Maven plugin for PST generator orchestration via `pst:generate`)
 
-I moduli `common`, `interop` e `send` possono essere compilati anche in modo selettivo, lasciando che Maven risolva automaticamente le dipendenze necessarie nel reactor.
+The `common`, `interop`, and `send` modules can also be compiled selectively, allowing Maven to automatically resolve the dependencies required by the reactor.
 
-### Compilare un modulo specifico
+## Documentation
 
-L’approccio consigliato è partire dal POM root e usare `-pl` insieme a `-am`:
+The repository's technical documentation is available in the [`docs/`](docs/) directory:
+
+- [`docs/architecture/repository-map.md`](docs/architecture/repository-map.md): module and dependency map
+- [`docs/architecture/component-responsibilities.md`](docs/architecture/component-responsibilities.md): component responsibilities and architectural rules
+- [`docs/flows/test-implementation-flow.md`](docs/flows/test-implementation-flow.md): workflow for implementing and verifying tests
+
+### Compile a specific module
+
+The recommended approach is to start from the root POM and use `-pl` together with `-am`:
 
 ```powershell
 mvn -f "C:\path\to\qe_suit\pom.xml" -pl :interop-suite -am clean install -DskipTests
 ```
 
-In questo esempio:
+In this example:
 
-- `-f` indica a Maven quale `pom.xml` usare
-- `-pl :interop-suite` seleziona il modulo `interop`
-- `-am` costruisce anche i moduli da cui `interop` dipende
+- `-f` tells Maven which `pom.xml` to use
+- `-pl :interop-suite` selects the `interop` module
+- `-am` also builds the modules that `interop` depends on
 
-Se sei già nella directory che contiene il POM root, puoi omettere `-f`:
+If you are already in the directory containing the root POM, you can omit `-f`:
 
 ```powershell
 mvn -pl :interop-suite -am clean install -DskipTests
 ```
 
-Per lavorare invece dalla directory del singolo modulo, senza passare dal reactor root, puoi lanciare Maven direttamente lì; in quel caso però le dipendenze devono essere già risolte nel repository locale o remoto.
+To work from a single module directory instead, without going through the root reactor, you can run Maven directly in that directory. In this case, however, the dependencies must already be resolved in the local or remote repository.
 
+## Git hooks setup
 
-## Setup Git hooks
+The `./.github/scripts/setup-hooks.sh` script configures the repository's local Git hooks.
 
-Lo script `./.github/scripts/setup-hooks.sh` configura i Git hooks locali del repository.
+In particular, it:
 
-In particolare:
+- sets `core.hooksPath` to `.githooks` (a local setting in `.git/config`)
+- makes the `.githooks/commit-msg` and `.githooks/pre-push` files executable
 
-- imposta `core.hooksPath` a `.githooks` (configurazione locale in `.git/config`)
-- rende eseguibili i file `.githooks/commit-msg` e `.githooks/pre-push`
+This configuration does not change Git's global settings; it applies only to this working copy.
 
-Questa configurazione non modifica le impostazioni globali di Git: vale solo per questa working copy.
+### Execution on Windows
 
-### Esecuzione su Windows
-
-Esegui lo script da Git Bash (consigliato), partendo dalla root del repository:
+Run the script from Git Bash (recommended), starting from the repository root:
 
 ```bash
 cd /c/path/to/qe_suit
 bash .github/scripts/setup-hooks.sh
 ```
 
-_[TODO]_ istruzioni su come eseguire lo script da PowerShell.
+_[TODO]_ instructions for running the script from PowerShell.
 
-### Verifica rapida
+### Quick verification
 
-Controlla che il path dei hooks sia stato impostato correttamente:
+Check that the hooks path was set correctly:
 
 ```powershell
 git config --local --get core.hooksPath
 ```
 
-L'output atteso e `.githooks`.
+The expected output is `.githooks`.
 
-### Uso con IntelliJ
+### IntelliJ usage
 
-Dato che la configurazione e salvata nel repository locale (`.git/config`), anche i commit/push eseguiti da IntelliJ usano normalmente questi hooks, salvo configurazioni esplicite dell'IDE o del client Git che ne disabilitino l'esecuzione.
-
-
+Because the configuration is saved in the local repository (`.git/config`), commits and pushes performed from IntelliJ normally use these hooks as well, unless the IDE or Git client explicitly disables their execution.
