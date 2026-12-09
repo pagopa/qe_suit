@@ -165,9 +165,10 @@ public class WebConsumerPurposePublishThankYouPageContractTest {
                 .switchChannel(Channel.BFF)
                 .withProducer(PRODUCER_TENANT, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(CONSUMER_TENANT, UserRole.ADMIN)
-                .linkAgreement(AgreementState.ACTIVE)
                 .get(EService.class);
+        interopJourney
+                .withConsumer(CONSUMER_TENANT, UserRole.ADMIN)
+                .linkAgreement(AgreementState.ACTIVE);
         return createdEService;
     }
 
