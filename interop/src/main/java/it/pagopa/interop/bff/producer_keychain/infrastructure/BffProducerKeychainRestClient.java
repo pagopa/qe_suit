@@ -62,8 +62,12 @@ public class BffProducerKeychainRestClient extends RestClient {
     }
 
     public TestChain<PublicKey> getProducerKey(UUID keychainId, UUID keyId) {
+        return getProducerKey(keychainId, keyId.toString());
+    }
+
+    public TestChain<PublicKey> getProducerKey(UUID keychainId, String keyId) {
         return execute(() -> api.getProducerKeyById().producerKeychainIdPath(keychainId)
-                .keyIdPath(keyId.toString()).execute(Function.identity()), PublicKey.class);
+                .keyIdPath(keyId).execute(Function.identity()), PublicKey.class);
     }
 
     public TestChain<PublicKeys> getProducerKeys(UUID keychainId, int offset, int limit) {
