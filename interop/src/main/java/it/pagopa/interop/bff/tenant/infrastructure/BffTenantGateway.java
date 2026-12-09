@@ -1,5 +1,7 @@
 package it.pagopa.interop.bff.tenant.infrastructure;
 
+import it.pagopa.application.context.LastApiResponseStore;
+import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.TestChain;
 import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
 import it.pagopa.interop.bff.tenant.application.*;
@@ -10,6 +12,7 @@ import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.tenant.application.TenantGateway;
 import it.pagopa.interop.generated.openapi.clients.bff.model.Tenant;
+import it.pagopa.interop.generated.openapi.clients.bff.model.TenantContactSeed;
 import it.pagopa.interop.generated.openapi.clients.bff.model.TenantDelegatedFeaturesFlagsUpdateSeed;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -26,8 +29,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 @RequiredArgsConstructor
 public class BffTenantGateway implements TenantGateway {
 
+    private static final int CONTACT_NOT_IMPLEMENTED_STATUS = 501;
+
     private final BffTenantRestClient restClient;
     private final BffTenantRequestFactory requestFactory;
+    private final LastApiResponseStore lastApiResponseStore;
+
+    @Override
+    public void trySetTenantContact(@NonNull TenantRef tenantRef, @NonNull String address) {
+        restClient.setTenantContact(tenantRef.id(), new TenantContactSeed().address(address))
+                .withoutPolling();
+    }
+
+    @Override
+    public void tryDeleteTenantContact(@NonNull TenantRef tenantRef) {
+        restClient.deleteTenantContact(tenantRef.id()).withoutPolling();
+    }
+
+    @Override
+    public void shouldFailBecauseContactOperationIsNotImplemented() {
+        assertThat(lastApiResponseStore.getLastResponse())
+                .as("Risposta al tentativo sul contatto del tenant")
+                .isNotNull()
+                .extracting(ApiResponse::getStatusCode)
+                .as("Status HTTP del tentativo sul contatto del tenant")
+                .isEqualTo(CONTACT_NOT_IMPLEMENTED_STATUS);
+    }
 
     @Override
     public void ensureProducerDelegationEnabled(@NonNull TenantRef tenantRef) {

@@ -1,0 +1,14 @@
+@tenant-contact-unavailable
+@channel:Given=BFF,When=BFF,Then=BFF
+Feature: Operazioni sul contatto del tenant non ancora disponibili
+
+  Background:
+    Given un utente autenticato con ruolo admin del tenant Comune di Pozzallo
+
+  Scenario: [TENANT_CONTACT_01] Impostazione del contatto non ancora disponibile
+    When l'admin tenta di impostare il contatto "contatto-qa@example.com" del tenant Comune di Pozzallo
+    Then il tentativo sul contatto fallisce perché l'operazione non è ancora implementata
+
+  Scenario: [TENANT_CONTACT_02] Rimozione del contatto non ancora disponibile
+    When l'admin tenta di rimuovere il contatto del tenant Comune di Pozzallo
+    Then il tentativo sul contatto fallisce perché l'operazione non è ancora implementata

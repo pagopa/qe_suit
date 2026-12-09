@@ -39,9 +39,10 @@ class BffTenantDelegationSettingsTest {
         when(read.tenantIdPath(TENANT_ID)).thenReturn(read);
         when(api.updateTenantDelegatedFeatures()).thenReturn(update);
         when(update.body(any())).thenReturn(update);
+        var responseStore = mock(LastApiResponseStore.class);
         gateway = new BffTenantGateway(new BffTenantRestClient(
-                new TestChainFactory(mock(LastApiResponseStore.class), store), client),
-                mock(BffTenantRequestFactory.class));
+                new TestChainFactory(responseStore, store), client),
+                mock(BffTenantRequestFactory.class), responseStore);
     }
 
     @Test

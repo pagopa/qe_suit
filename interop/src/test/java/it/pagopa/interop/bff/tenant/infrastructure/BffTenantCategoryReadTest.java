@@ -28,8 +28,8 @@ import static org.mockito.Mockito.*;
 
 class BffTenantCategoryReadTest {
     private final ApiClient apiClient = mock(ApiClient.class);
-    private final TestChainFactory chains =
-            new TestChainFactory(mock(LastApiResponseStore.class), mock(EntityStore.class));
+    private final LastApiResponseStore responseStore = mock(LastApiResponseStore.class);
+    private final TestChainFactory chains = new TestChainFactory(responseStore, mock(EntityStore.class));
 
     @Test
     void readsOnlyActiveCertifiedAssignmentsThroughTheRealChain() {
@@ -51,7 +51,7 @@ class BffTenantCategoryReadTest {
                     """.formatted(active, revoked)));
         });
         var gateway = new BffTenantGateway(
-                new BffTenantRestClient(chains, apiClient), mock(BffTenantRequestFactory.class));
+                new BffTenantRestClient(chains, apiClient), mock(BffTenantRequestFactory.class), responseStore);
 
         assertThat(gateway.getActiveCertifiedAttributeIds(TenantRef.of(tenantId))).containsExactly(active);
         verify(operation).tenantIdPath(tenantId);
@@ -104,7 +104,7 @@ class BffTenantCategoryReadTest {
                     expiredVerified, UUID.randomUUID())));
         });
         var gateway = new BffTenantGateway(
-                new BffTenantRestClient(chains, apiClient), mock(BffTenantRequestFactory.class));
+                new BffTenantRestClient(chains, apiClient), mock(BffTenantRequestFactory.class), responseStore);
 
         TenantRef ref = TenantRef.of(tenantId);
         assertThat(gateway.getActiveAttributeIds(ref, AttributeKind.CERTIFIED)).containsExactly(certified);
