@@ -1,11 +1,14 @@
 package it.pagopa.send.suite.contract.destinatario_pf;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
+import it.pagopa.utils.async.PollingUtils;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NewDelegationPFPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +19,7 @@ import org.openqa.selenium.Keys;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Stream;
@@ -178,13 +182,17 @@ public class WebNewDelegationPFContractTest {
 
                 new WebScenario<>(
                         "persona giuridica: ragione sociale al posto di nome e cognome",
-                        page -> page.legalPersonRadio().select(),
+                        page -> {
+                            page.legalPersonRadio().select();
+                        },
                         page -> page.businessNameLabel().readAndAssert(h -> Assertions.assertThat(h).contains("Ragione Sociale"))
                 ),
 
                 new WebScenario<>(
                         "solo enti selezionati: compare la scelta degli enti",
-                        page -> page.selectedEntitiesRadio().select(),
+                        page -> {
+                            page.selectedEntitiesRadio().select();
+                        },
                         page -> page.selectedEntitiesLabel().readAndAssert(h -> Assertions.assertThat(h).contains("Seleziona enti"))
                 ),
 
@@ -330,11 +338,18 @@ public class WebNewDelegationPFContractTest {
         return new WebScenario<>(
                 name,
                 page -> {
-                    page.expirationDateInput().write(Keys.chord(Keys.CONTROL, "a") + Keys.DELETE);
+                    writeWhenClickable(page.expirationDateInput(), Keys.chord(Keys.CONTROL, "a") + Keys.DELETE);
                     page.expirationDateInput().write(digits);
                     page.expirationDateInput().write(Keys.TAB.toString());
                 },
                 page -> Assertions.assertThat(page.getExpirationDateErrorMessage()).isEqualTo(INVALID_DATE_MESSAGE)
         );
+    }
+
+    // sotto carico i campi data compaiono prima di accettare i tasti: si scrive solo quando il campo è cliccabile
+    private static void writeWhenClickable(TextField field, String text) {
+        PollingUtils.pollUntil(() -> field.exists(FindPolicy.CLICKABLE), clickable -> clickable,
+                Duration.ofSeconds(30), Duration.ofSeconds(1), "Il campo data non è diventato interagibile");
+        field.write(text);
     }
 }

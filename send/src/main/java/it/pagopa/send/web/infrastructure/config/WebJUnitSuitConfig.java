@@ -14,6 +14,8 @@ import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.web.infrastructure.config.WebConfig;
 import it.pagopa.send.web.infrastructure.config.suit.AuthenticatedLocatableCapabilityHandler;
 import it.pagopa.send.web.infrastructure.config.suit.AuthenticatedLocatableCapabilityImpl;
+import it.pagopa.send.web.infrastructure.config.overlay.OneTrustBannerHandler;
+import it.pagopa.send.web.infrastructure.config.overlay.OverlayAwareAdapter;
 import it.pagopa.send.web.login.infrastructure.DynamicUserTokenProvider;
 import it.pagopa.send.web.login.infrastructure.WebSelfCareSessionPayloadFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -69,7 +71,8 @@ public class WebJUnitSuitConfig {
                 webConfig.isHeadless(),
                 webConfig.getArguments()
         );
-        IWebPresentationApiAdapter adapter = new SeleniumApiAdapter(settings);
+        IWebPresentationApiAdapter adapter =
+                OverlayAwareAdapter.wrap(new SeleniumApiAdapter(settings), new OneTrustBannerHandler());
 
         AuthenticatedLocatableCapabilityImpl capability = new AuthenticatedLocatableCapabilityImpl(
                 adapter, currentUserSession, new InMemoryBrowserContext(), sessionPayloadFactory, tokenProvider);

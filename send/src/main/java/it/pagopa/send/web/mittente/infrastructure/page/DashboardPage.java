@@ -3,13 +3,13 @@ package it.pagopa.send.web.mittente.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.send.web.infrastructure.page.component.Footer;
 import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.mittente.infrastructure.page.component.MittentiSidebar;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.send.web.notification_search.infrastructure.suit.NotificationSearchPage;
@@ -19,7 +19,6 @@ import org.assertj.core.api.Assertions;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/dashboard}
@@ -95,8 +94,6 @@ public interface DashboardPage extends NotificationSearchPage {
     @XPath("//*[@data-testid=\"emptyState\"]")
     Component emptyState();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @XPath("//footer[contains(@class, 'MuiBox-root')]")
     Footer footer();
 
@@ -109,7 +106,6 @@ public interface DashboardPage extends NotificationSearchPage {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         header().readAndAssert((h) -> {
            Assertions.assertThat(h).isNotNull();
            Assertions.assertThat(h).isIn("Notifiche", "Notifications");
@@ -149,11 +145,22 @@ public interface DashboardPage extends NotificationSearchPage {
 
     private void applySearchParam(String key, String value) {
         switch (key) {
-            case "iun" -> iunSearchInput().cleanAndWrite(value);
-            case "startDate" -> startDateSearchInput().cleanAndWrite(value);
-            case "endDate" -> endDateSearchInput().cleanAndWrite(value);
-            case "recipientId" -> recipientIdSearchInput().cleanAndWrite(value);
+            case "iun" -> writeWhenClickable(iunSearchInput(), key, value);
+            case "startDate" -> writeWhenClickable(startDateSearchInput(), key, value);
+            case "endDate" -> writeWhenClickable(endDateSearchInput(), key, value);
+            case "recipientId" -> writeWhenClickable(recipientIdSearchInput(), key, value);
             default -> throw new IllegalArgumentException("Parametro di ricerca notifica non supportato: " + key);
         }
+    }
+
+    // sotto carico i filtri compaiono prima di essere interagibili: si scrive solo quando il campo è cliccabile
+    private void writeWhenClickable(TextField field, String key, String value) {
+        PollingUtils.pollUntil(
+                () -> field.exists(FindPolicy.CLICKABLE),
+                clickable -> clickable,
+                Duration.ofSeconds(30),
+                Duration.ofSeconds(1),
+                "Il filtro " + key + " della dashboard non è diventato interagibile");
+        field.cleanAndWrite(value);
     }
 }

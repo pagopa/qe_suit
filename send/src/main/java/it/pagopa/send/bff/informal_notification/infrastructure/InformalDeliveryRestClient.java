@@ -17,7 +17,7 @@ public class InformalDeliveryRestClient {
     private final String baseUrl;
 
     public InformalDeliveryRestClient(
-            @Value("${delivery.api.base-url:${delivery.api.base-url:https://api.dev.notifichedigitali.it}}") String baseUrl
+            @Value("${api.base-url}") String baseUrl
     ) {
         this.baseUrl = baseUrl;
     }

@@ -5,9 +5,11 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.user.domain.User;
 import org.assertj.core.api.Assertions;
-import it.pagopa.send.web.login.infrastructure.page.AbstractOneIdPage;
+
+import java.util.List;
 
 /**
  * Pagina di login del portale imprese.
@@ -22,19 +24,29 @@ public interface PgLoginPage extends AbstractOneIdPage, Page {
     @XPath("//h3[normalize-space()=\"" + TITLE + "\"]")
     Readable<String> title();
 
-    @XPath("//*[@id=\"root\"]/div/div[2]/div[2]/div/div[2]/div/div/div/div/div/div[2]/div/div")
-    Clickable pgSelector();
+    // card delle imprese dell'utente nella pagina "Le tue imprese su SEND", una per ragione sociale
+    @XPath("//*[starts-with(@data-testid,\"PartyItemContainer: \")]")
+    List<Button> partyItems();
 
-    @XPath("//*[@id=\"root\"]/div/div[2]/div[2]/div/div[3]/div/button")
+    @XPath("//button[normalize-space()=\"Accedi\"]")
     Clickable pgLoginButton();
 
+    // riquadro del prodotto SEND dell'ambiente nella Panoramica dell'impresa
     @XPath("${selettore.login.pg.area-riservata-selettore-env}")
     Clickable reservedAreaEnvSelector();
 
     @Override
     default void loginWithSpid(User user) {
         AbstractOneIdPage.super.loginWithSpid(user);
-        pgSelector().click();
+        List<Button> parties = partyItems();
+        // con una sola impresa la card è già selezionata e coperta da un altro elemento: si sceglie solo tra più imprese
+        if (parties.size() > 1) {
+            parties.stream()
+                    .filter(party -> party.read().lines().anyMatch(line -> line.strip().equals(user.getOrganization())))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("Impresa " + user.getOrganization() + " non trovata tra quelle dell'utente"))
+                    .click();
+        }
         pgLoginButton().click();
         reservedAreaEnvSelector().click();
     }

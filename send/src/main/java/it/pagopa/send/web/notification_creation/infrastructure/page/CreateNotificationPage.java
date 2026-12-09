@@ -8,7 +8,6 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationRequest;
 import it.pagopa.send.web.infrastructure.page.component.ErrorSnackbar;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.component.RecipientsStep;
 import it.pagopa.send.web.notification_creation.infrastructure.page.component.DebtPositionStep;
@@ -42,9 +41,6 @@ public interface CreateNotificationPage extends Page, CreateNotificationForm {
 
     @XPath("//*[@data-testid='step-submit']")
     Clickable continueButton();
-
-    // il banner dei cookie copre i campi del form: va accettato prima di compilarlo
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div/form")
     PreliminaryInformationStep preliminaryInformationStep();
@@ -135,15 +131,12 @@ public interface CreateNotificationPage extends Page, CreateNotificationForm {
      * del portale.
      */
     default void continueToNextStep() {
-        // anche il banner dei cookie può comparire a metà della procedura e coprire il pulsante
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         errorSnackbar().ifPresent(ErrorSnackbar::closeIfShown);
         continueButton().click();
     }
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         breadcrumbs().readAndAssert((h) -> {
             Assertions.assertThat(h).isNotNull();
             Assertions.assertThat(h).isIn("Nuova notifica", "New notification");
@@ -151,8 +144,6 @@ public interface CreateNotificationPage extends Page, CreateNotificationForm {
     }
 
     default void fillPreliminaryInformation(LegalNotificationCreationRequest request) {
-        // il banner dei cookie può comparire dopo il caricamento della pagina e coprire i campi
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         preliminaryInformationStep().fillFields(request);
     }
 

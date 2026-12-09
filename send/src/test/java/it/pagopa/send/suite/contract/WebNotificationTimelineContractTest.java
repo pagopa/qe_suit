@@ -55,8 +55,10 @@ public class WebNotificationTimelineContractTest {
                 "pagoPA_number", "0",
                 "F24_number", "0"
         ));
-        // IMPRESA_1: stesso codice fiscale numerico (12666810299) del destinatario PG usato finora
+        // IMPRESA_1: stesso codice fiscale numerico (12666810299) del destinatario PG usato finora. Il domicilio digitale
+        // la fa andare in PEC come la PF: con la sola raccomandata i suoi eventi arriverebbero dopo decine di minuti
         RecipientSpec recipient = recipientSpecFactory.build(userProvider.resolve(UserAlias.IMPRESA_1), Map.of(
+                "digitalDomicile", "test@pec.it",
                 "physicalAddress_address", "Via@FAIL-Irreperibile_890",
                 "physicalAddress_municipality", "COLLELUNGO",
                 "physicalAddress_province", "TR",
@@ -83,9 +85,10 @@ public class WebNotificationTimelineContractTest {
 
     }
 
-    // il destinatario compare in timeline come "<denominazione> - <codice fiscale>"
-    private static String recipientPhrase(User recipient) {
-        return recipient.getName() + " - " + recipient.getTaxId();
+    // il destinatario compare in timeline come "<denominazione> - <codice fiscale>" del destinatario della notifica:
+    // per la PF il nome, per l'impresa la ragione sociale
+    private static String recipientPhrase(String denomination, String taxId) {
+        return denomination + " - " + taxId;
     }
 
     private Stream<WebScenario<TimelineDetailsPage>> scenarios(User pfRecipient, User pgRecipient) {
@@ -101,10 +104,10 @@ public class WebNotificationTimelineContractTest {
                                     .itemTitled("Invio in corso")
                                     .orElseThrow(() -> new AssertionError("Componente 'Invio in corso' non trovato in timeline"));
 
-                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pfRecipient)),
+                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pfRecipient.getName(), pfRecipient.getTaxId())),
                                     "Il componente 'Invio in corso' non contiene il destinatario atteso");
-                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pgRecipient)),
-                                    "Il componente 'Invio in corso' non contiene il destinatario atteso");
+                            Assertions.assertTrue(invioInCorso.containsPhrase(recipientPhrase(pgRecipient.getOrganization(), pgRecipient.getTaxId())),
+                                    "Il componente 'Invio in corso' non contiene l'impresa destinataria");
                         }
                 ),
                 new WebScenario<>(

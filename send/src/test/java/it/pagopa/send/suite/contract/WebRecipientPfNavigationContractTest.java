@@ -109,7 +109,7 @@ public class WebRecipientPfNavigationContractTest {
 
     /**
      * "Configura SEND" ({@code /onboarding}): {@code assertLoaded()} controlla il titolo, i pulsanti delle due card
-     * mostrate a tutti e "Salta e vai alle tue notifiche".
+     * mostrate a tutti e "Salta e vai alle notifiche SEND".
      */
     @TestFactory
     Stream<DynamicTest> shouldReachOnboardingPF() {

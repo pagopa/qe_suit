@@ -7,12 +7,10 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.partner_tecnologico.infrastructure.page.component.PtFooter;
 import it.pagopa.send.web.partner_tecnologico.infrastructure.page.component.PtHeader;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}}
@@ -87,17 +85,13 @@ public interface PtInstitutionsPage extends Page {
 
     PtFooter footer();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     default void searchInstitutions(String text) {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         searchInput().fill(text);
         searchButton().click();
     }
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TITLE));
     }
 }

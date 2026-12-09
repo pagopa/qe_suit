@@ -7,10 +7,8 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.notification_search.infrastructure.suit.component.AddDomicileBanner;
 
-import java.util.Optional;
 
 /**
  * Elementi comuni alla pagina "In arrivo" del cittadino ({@code NotificationPFPage}) e dell'impresa
@@ -27,8 +25,6 @@ import java.util.Optional;
  */
 @Url("about:blank")
 public interface RecipientNotificationsPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> title();

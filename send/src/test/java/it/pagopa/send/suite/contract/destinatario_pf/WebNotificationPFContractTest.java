@@ -2,11 +2,13 @@ package it.pagopa.send.suite.contract.destinatario_pf;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
+import it.pagopa.utils.async.PollingUtils;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationPFPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +19,7 @@ import org.openqa.selenium.Keys;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -94,7 +97,9 @@ public class WebNotificationPFContractTest {
 
                         new WebScenario<>(
                                 "tipologia propone notifiche a valore legale e comunicazioni",
-                                page -> page.communicationTypeSelect().click(),
+                                page -> {
+                                    page.communicationTypeSelect().click();
+                                },
                                 page -> page.communicationTypeOptions().readAllAndAssert(h -> Assertions.assertThat(h).containsExactlyElementsOf(COMMUNICATION_TYPES))
                         )
                 ));
@@ -124,7 +129,7 @@ public class WebNotificationPFContractTest {
                                 page -> {},
                                 page -> {
                                     // i campi data accettano il testo solo dopo essere stati svuotati
-                                    page.startDateSearchInput().write(Keys.chord(Keys.CONTROL, "a") + Keys.DELETE + TOO_OLD_DATE);
+                                    writeWhenClickable(page.startDateSearchInput(), Keys.chord(Keys.CONTROL, "a") + Keys.DELETE + TOO_OLD_DATE);
                                     page.startDateErrorMessage().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(dateRangeMessage()));
                                 }
                         ),
@@ -133,7 +138,7 @@ public class WebNotificationPFContractTest {
                                 "data al nel futuro",
                                 page -> {},
                                 page -> {
-                                    page.endDateSearchInput().write(Keys.chord(Keys.CONTROL, "a") + Keys.DELETE + FUTURE_DATE);
+                                    writeWhenClickable(page.endDateSearchInput(), Keys.chord(Keys.CONTROL, "a") + Keys.DELETE + FUTURE_DATE);
                                     page.endDateErrorMessage().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(dateRangeMessage()));
                                 }
                         )
@@ -144,5 +149,12 @@ public class WebNotificationPFContractTest {
     private static String dateRangeMessage() {
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Rome"));
         return "Inserisci una data compresa tra " + today.minusYears(10).format(DATE_FORMAT) + " e " + today.format(DATE_FORMAT);
+    }
+
+    // sotto carico i campi data compaiono prima di accettare i tasti: si scrive solo quando il campo è cliccabile
+    private static void writeWhenClickable(TextField field, String text) {
+        PollingUtils.pollUntil(() -> field.exists(FindPolicy.CLICKABLE), clickable -> clickable,
+                Duration.ofSeconds(30), Duration.ofSeconds(1), "Il campo data non è diventato interagibile");
+        field.write(text);
     }
 }

@@ -15,20 +15,20 @@ import static io.restassured.config.RestAssuredConfig.config;
 
 /**
  * national-registries-private e' esposto dallo stesso gateway/tunnel di "delivery" (vedi
- * {@code national-registries.api.base-url} nei file di ambiente): sperimentalmente il gateway
+ * {@code delivery.internal.base-url} in application.yaml): sperimentalmente il gateway
  * risponde 403 senza x-api-key, quindi qui si riusa la stessa deliveryApiKey dell'utenza corrente
  * (vedi {@link it.pagopa.send.bff.delivery.infrastructure.config.DeliveryRequestSpecFactory}).
  */
 @Component
-public class NationalRegistriesRequestSpecFactory {
+public class NationalregistriesRequestSpecFactory {
 
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
 
-    @Value("${national-registries.api.base-url}")
+    @Value("${delivery.internal.base-url}")
     private String baseUrl;
 
-    public NationalRegistriesRequestSpecFactory(
+    public NationalregistriesRequestSpecFactory(
             ObjectProvider<CurrentUserSession> currentUserSessionProvider,
             UsersProperties usersProperties
     ) {

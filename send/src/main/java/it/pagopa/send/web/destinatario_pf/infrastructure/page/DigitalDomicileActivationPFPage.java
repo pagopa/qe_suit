@@ -7,10 +7,8 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.DigitalDomicileEmailSection;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/recapiti/domicilio-digitale/attivazione}
@@ -25,8 +23,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.recapiti-domicilio-digitale-attivazione}")
 public interface DigitalDomicileActivationPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"wizard-title\"]")
     Readable<String> wizardTitle();
@@ -153,7 +149,6 @@ public interface DigitalDomicileActivationPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         wizardTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Attiva domicilio digitale su SEND"));
         howItWorksProgressLabel().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
         insertEmailProgressLabel().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());

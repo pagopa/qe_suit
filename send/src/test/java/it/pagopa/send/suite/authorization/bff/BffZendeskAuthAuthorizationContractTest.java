@@ -1,7 +1,7 @@
 package it.pagopa.send.suite.authorization.bff;
 
 import it.pagopa.send.TestBootApp;
-import it.pagopa.send.bff.infrastructure.config.ZendeskAuthClientConfig;
+import it.pagopa.send.bff.infrastructure.config.BffZendeskAuthClientConfig;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
@@ -24,7 +24,7 @@ import java.util.stream.Stream;
  * elencate qui; metodo e URI effettivi sono nei log e nel messaggio di fallimento.
  */
 @SpringBootTest(
-        classes = {TestBootApp.class, JunitContextConfig.class, ZendeskAuthClientConfig.class},
+        classes = {TestBootApp.class, JunitContextConfig.class, BffZendeskAuthClientConfig.class},
         // `include` e non `spring.profiles.active`: il profilo `junit` attiva JunitContextConfig
         // aggiungendosi a quello d'ambiente (`test`), che porta le property come
         // `zendesk.api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.

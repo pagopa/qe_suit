@@ -9,10 +9,8 @@ import it.pagopa.send.web.mittente.infrastructure.page.component.StatisticsFilte
 import it.pagopa.send.web.mittente.infrastructure.page.component.StatisticsGraphCardComponent;
 import org.assertj.core.api.Assertions;
 
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 
 import java.util.List;
-import java.util.Optional;
 
 @Url("${url.notifiche.mittente.statistics}")
 public interface StatisticsPage extends Page {
@@ -52,11 +50,8 @@ public interface StatisticsPage extends Page {
     @XPath("//ul[@role='listbox']/li")
     List<Readable<String>> graphTypeOptions();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @Override
     default void assertLoaded() {
-       oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
        header().readAndAssert((h) -> {
            Assertions.assertThat(h).isNotNull();
            Assertions.assertThat(h).isIn("Statistiche", "Statistics");;

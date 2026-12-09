@@ -93,7 +93,7 @@ selfcare:
 selettore:
   login:
     pg:
-      area-riservata-selettore-env: '//*[@id="root"]/div/div[2]/div[2]/main/div/div[3]/div[2]/div[8]/div/div/div/div[3]/button'
+      area-riservata-selettore-env: '//*[normalize-space(text())="SEND - Notifiche Digitali TEST"]/ancestor::div[.//button][1]//button'
     pa:
       area-riservata-selettore-env: '//*[@id="forward_prod-pn-test"]'
   supporto:
@@ -142,23 +142,11 @@ gpd:
     subscription-key: REPLACE_ME
 
 # ============================================================================
-# Pn External Registries API Configuration (gruppi notifica per PA)
+# API
 # ============================================================================
-external-registries:
-  api:
-    base-url: https://api.test.notifichedigitali.it
-
-# ============================================================================
-# Pn Delivery B2B API Configuration (lettura notifiche via SenderReadB2BApi)
-# ============================================================================
-delivery:
-  push:
-    base-url: ${pn.delivery.push.base-url:} # es. http://localhost:8889 con il tunnel
-  api:
-    base-url: https://api.test.notifichedigitali.it
-  informal:
-    api:
-      base-url: https://api.test.notifichedigitali.it/informal
+api:
+  base-url: https://api.test.notifichedigitali.it
+  informal: ${api.base-url}/informal
 
 # ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration for Test
@@ -205,12 +193,3 @@ combo:
       flow-io-fail-analog: ${COMBO_IUN_MESSAMORA_PF:NPZE-HEAE-PKWJ-202608-V-A}
       flow-io-ok-analog: ${COMBO_IUN_MESSAMORA_PF_ANALOG:VGAK-PKJE-DGYR-202609-R-A}
       viewed: ${COMBO_IUN_MESSAMORA_VIEWED:MRGH-DEJL-VYEA-202609-M-A}
-
-# ============================================================================
-# Pn National Registries API Configuration (verifica identita' e domicili)
-# ============================================================================
-# Stesso host/tunnel di "delivery" (vedi sopra): i path national-registries-private
-# sono esposti dallo stesso gateway.
-national-registries:
-  api:
-    base-url: http://localhost:8886
