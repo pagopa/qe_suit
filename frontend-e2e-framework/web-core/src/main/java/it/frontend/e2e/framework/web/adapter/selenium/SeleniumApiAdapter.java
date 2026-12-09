@@ -414,16 +414,27 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
-    public void setCookie(String name, String value) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("name cannot be null or blank");
+    public void setCookie(String domain, String name, String value) {
+        if (domain == null || domain.isBlank() || name == null || name.isBlank()) {
+            throw new IllegalArgumentException("domain and name cannot be null or blank");
+        }
+
+        // via CDP: WebDriver's addCookie only writes cookies for the domain of the page currently open
+        if (!(driver instanceof org.openqa.selenium.chromium.HasCdp cdp)) {
+            throw new IllegalStateException("Driver does not support the Chrome DevTools Protocol");
         }
 
         try {
-            String host = java.net.URI.create(driver.getCurrentUrl()).getHost();
-            driver.manage().addCookie(new org.openqa.selenium.Cookie.Builder(name, value).domain(host).path("/").build());
+            cdp.executeCdpCommand("Network.setCookie", Map.of(
+                    "name", name,
+                    "value", value,
+                    // the leading dot makes it a domain cookie: a plain host would give a host-only cookie
+                    "domain", domain.startsWith(".") ? domain : "." + domain,
+                    "path", "/",
+                    "secure", true
+            ));
         } catch (Exception e) {
-            throw new RuntimeException("Unable to set cookie: " + name, e);
+            throw new RuntimeException("Unable to set cookie: " + name + " for domain: " + domain, e);
         }
     }
 

@@ -26,9 +26,9 @@ public class WebAdapterLoggingDecorator extends AbstractAdapterLoggingDecorator<
     }
 
     @Override
-    public void setCookie(String name, String value) {
-        logger.logDebug("Set cookie: " + name);
-        webAdapter.setCookie(name, value);
+    public void setCookie(String domain, String name, String value) {
+        logger.logDebug("Set cookie: " + name + " for domain: " + domain);
+        webAdapter.setCookie(domain, name, value);
     }
 
     @Override
