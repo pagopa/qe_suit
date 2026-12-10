@@ -21,9 +21,8 @@ public interface DownloadButton extends Button {
         Path downloadDir = Paths.get("target/downloads");
         PollingUtils.pollUntil(
                 () -> {
-                    try {
-                        return Files.list(downloadDir)
-                                .anyMatch(path -> !path.toString().endsWith(".crdownload"));
+                    try (var files = Files.list(downloadDir)) {
+                        return files.anyMatch(path -> !path.toString().endsWith(".crdownload"));
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
