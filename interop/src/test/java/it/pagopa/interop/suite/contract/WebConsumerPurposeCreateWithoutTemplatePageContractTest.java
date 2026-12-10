@@ -32,7 +32,6 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-@ActiveProfiles({"dev","junit"})
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {"spring.profiles.include=junit", "channel.web.browser=chrome"}
@@ -187,7 +186,7 @@ public class WebConsumerPurposeCreateWithoutTemplatePageContractTest {
         dialog.awaitOpened();
         dialog.exitButton().click();
         PollingUtils.pollUntil(
-                () -> currentUrl(),
+                WebConsumerPurposeCreateWithoutTemplatePageContractTest::currentUrl,
                 url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
                 "User was not redirected to the consumer purposes list"
         );

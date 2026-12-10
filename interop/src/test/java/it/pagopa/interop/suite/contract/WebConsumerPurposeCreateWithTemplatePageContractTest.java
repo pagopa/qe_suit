@@ -181,7 +181,7 @@ public class WebConsumerPurposeCreateWithTemplatePageContractTest {
         dialog.awaitOpened();
         dialog.exitButton().click();
         PollingUtils.pollUntil(
-                () -> currentUrl(),
+                WebConsumerPurposeCreateWithTemplatePageContractTest::currentUrl,
                 url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
                 "User was not redirected to the consumer purposes list"
         );
