@@ -52,8 +52,8 @@ public class WebAooUoNameComponentsContractTest {
     private final EntityStore entityStore;
 
     @TestFactory
-    @DisplayName("Verifica componenti dropdown e titolo card con nomi AOO e UO")
-    Stream<DynamicTest> dropdownWithAooUoNamesContractTests() {
+    @DisplayName("Verifica nomi AOO-UO in pagina catalogo e-service")
+    Stream<DynamicTest> aooUoNamesInEServiceCatalogContractTests() {
         // TODO Data preparation: servono nel catalogo e-service di AOO e UO, tenant connesso è secondario
         Tenant consumer = Tenant.COMUNE_DI_MILANO;
         return webContractValidator
@@ -62,9 +62,9 @@ public class WebAooUoNameComponentsContractTest {
                 .tests(Stream.of(
                         new WebScenario<>("Verifica componenti dropdown e titolo card con nomi AOO e UO",
                                 page -> {
-                                    // Cliccare sulla tab tutti gli e-service
-                                    // TODO valutare filtro per mostrare e-service di AOO e UO
-                                    // Clicca su cerca per erogatore
+                                    page.searchByName().fill("nome AOO");
+                                    page.searchButton().click();
+                                    page.searchByProvider().openButton().click();
                                 },
                                 page -> {
                                     // Verifica che il dropdown contenga i nomi AOO e UO su 2 righe
