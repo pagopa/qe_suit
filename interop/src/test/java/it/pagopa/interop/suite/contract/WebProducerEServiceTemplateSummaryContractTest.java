@@ -1,7 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
@@ -32,7 +31,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
-import java.util.List;
 import java.util.stream.Stream;
 
 import static it.pagopa.interop.web.eservice.infrastructure.suit.page.ProducerEServiceSummaryPage.*;

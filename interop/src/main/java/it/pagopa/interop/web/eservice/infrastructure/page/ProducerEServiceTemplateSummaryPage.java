@@ -11,7 +11,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.template_ese
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_summary_card.TechnicalSpecsTemplateEServiceCard;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_summary_card.ThresholdsAttributesTemplateEServiceCard;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.EServiceSummaryCard;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 import java.util.List;
