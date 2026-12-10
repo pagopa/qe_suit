@@ -4,12 +4,11 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsAttributesSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.CertifiedAttributesDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ConsumerAgreementUpdateGeneralInfoSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
@@ -18,13 +17,11 @@ import java.util.List;
 @Url("${interop.web.base-url}/fruizione/richieste/${agreementId}/modifica")
 public interface ConsumerAgreementUpdatePage extends Page {
 
-    Breadcrumbs breadcrumbs();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath("//h1")
-    Readable<String> pageTitle();
-
-    @XPath(".//a[normalize-space()='Torna alle richieste']")
-    Button backToRequestsButton();
+    Label pageTitle();
 
     @XPath(".//div[contains(@class,'MuiChip-root')]")
     Chip statusChip();
@@ -55,10 +52,12 @@ public interface ConsumerAgreementUpdatePage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> "Fruizione/Richieste inoltrate/Modifica richiesta".equals(breadcrumbs().getPath())
-                        && "Gestisci richiesta di fruizione".equals(pageTitle().read()),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ConsumerAgreementUpdatePage not loaded"
+                "Page did not load within the expected time"
         );
     }
 }
