@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_summary_card.AdditionalInfoTemplateEServiceCard;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_summary_card.GeneralInfoTemplateEServiceCard;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_summary_card.TechnicalSpecsTemplateEServiceCard;
@@ -18,10 +19,8 @@ import java.util.List;
 @Url("${interop.web.base-url}/erogazione/template-eservice/${eserviceId}/${descriptorId}/modifica/riepilogo")
 public interface ProducerEServiceTemplateSummaryPage extends Page {
 
-    @XPath("//a[contains(., 'Torna ai template')]")
-    Button backToTemplatesButton();
-
-    Breadcrumbs breadcrumbs();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath("//h1")
     Label pageTitle();
