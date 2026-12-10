@@ -78,7 +78,7 @@ Feature: Filtri sui template nel catalogo privato
       | istanza del template | TPL-1  |
     Then l'e-service "ES-1" non è presente tra i risultati della ricerca
 
-  # Non è specificato quale istanza rappresenti il gruppo: si verifica che ne compaia esattamente una.
+  # Il gruppo è restituito come un'unica raccolta con il nome del template: le singole istanze non compaiono.
   # La presenza di ES-3 è attesa per prima, così da dare tempo all'indicizzazione delle risorse predisposte.
   @work-item:QA-19657
   Scenario: [PRIVATE_CATALOG_TEMPLATE_FILTERS_5] Le istanze dello stesso template sono raggruppate in un unico risultato
@@ -96,10 +96,9 @@ Feature: Filtri sui template nel catalogo privato
       | filtro                      | valore |
       | raggruppamento per template | sì     |
     Then l'e-service "ES-3" è presente tra i risultati della ricerca
-    And tra i risultati della ricerca, considerando tutte le pagine, compare uno solo dei seguenti e-service:
-      | alias |
-      | ES-1  |
-      | ES-2  |
+    And il template "TPL-1" compare come un'unica raccolta tra i risultati della ricerca
+    And l'e-service "ES-1" non è presente tra i risultati della ricerca
+    And l'e-service "ES-2" non è presente tra i risultati della ricerca
 
   @work-item:QA-19657
   Scenario: [PRIVATE_CATALOG_TEMPLATE_FILTERS_6] Senza raggruppamento compaiono tutte le istanze dello stesso template

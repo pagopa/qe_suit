@@ -3,6 +3,7 @@ package it.pagopa.interop.common.eservice.application;
 import it.pagopa.interop.common.eservice.application.command.SearchEServiceCatalogCommand;
 import it.pagopa.interop.common.eservice.domain.EServiceCatalog;
 import it.pagopa.interop.common.eservice.domain.EService;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -112,16 +113,21 @@ public class EServiceCatalogUseCase {
                 .isEqualTo(1);
     }
 
-    public void shouldContainExactlyOneOf(List<EServiceCatalog> pages, List<EService> candidates) {
-        assertThat(candidates).as("E-services of which exactly one is expected").hasSizeGreaterThan(1);
-        List<UUID> candidateIds = candidates.stream().map(EService::getId).toList();
-        List<UUID> found = pages.stream()
+    /**
+     * Con il raggruppamento per template le istanze sono restituite come un'unica raccolta che porta il nome del template.
+     */
+    public void shouldContainCollectionOnce(List<EServiceCatalog> pages, EServiceTemplate template) {
+        List<EServiceCatalog.Entry> collections = pages.stream()
                 .flatMap(page -> page.getResults().stream())
-                .map(EServiceCatalog.Entry::getId)
-                .filter(candidateIds::contains)
+                .filter(entry -> template.getName().equals(entry.getName()))
                 .toList();
-        assertThat(found)
-                .as("Catalog results among %s across pages (exactly one expected)", candidateIds)
+        List<String> observed = pages.stream()
+                .flatMap(page -> page.getResults().stream())
+                .map(entry -> entry.getId() + " '" + entry.getName() + "'")
+                .toList();
+        assertThat(collections)
+                .as("Collection of template '%s' across pages (exactly one expected); observed results: %s",
+                        template.getName(), observed)
                 .hasSize(1);
     }
 
