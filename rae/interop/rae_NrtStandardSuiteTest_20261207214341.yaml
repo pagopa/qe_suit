@@ -6127,9 +6127,19 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 8 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_BLANK_STRING.
+    Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale
+    errore.
+  result: |
+    La suite attende HTTP 400. Il BFF restituisce HTTP 200 e riporta il
+    valore suggerito con tutti e tre gli spazi. L'asserzione fallisce per la
+    differenza tra lo status atteso e quello effettivo. Il 200 è coerente
+    con il contratto OpenAPI attuale, che impone una lunghezza da 1 a 250
+    caratteri per valore suggerito. Il problema è la mancata gestione delle 
+    stringhe blank. L'atteso proposto è rifiutare con HTTP 400 i valori composti solo da spazi 
+    e aggiornare il contratto OpenAPI.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11599
   link_suite_bug: ''
 - id_test: BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswerAnnotation::[payload] REPLACED_WITH_BLANK_STRING
     @ /text
@@ -6173,9 +6183,19 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_BLANK_STRING.
+    Confrontare lo status atteso con la risposta e leggere codice e dettaglio dell'eventuale
+    errore.
+  result: |
+    La suite attende HTTP 400. Il BFF restituisce HTTP 200 e riporta il
+    valore suggerito con tutti e tre gli spazi. L'asserzione fallisce per la
+    differenza tra lo status atteso e quello effettivo. Il 200 è coerente
+    con il contratto OpenAPI attuale, che impone una lunghezza da 1 a 250
+    caratteri per valore suggerito. Il problema è la mancata gestione delle 
+    stringhe blank. L'atteso proposto è rifiutare con HTTP 400 i valori composti solo da spazi 
+    e aggiornare il contratto OpenAPI.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11599
   link_suite_bug: ''
 - id_test: BffClientContractTest::createKey::[payload] REPLACED_WITH_BLANK_STRING @ /alg
   error_log: |
@@ -6218,12 +6238,13 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: 'Log analizzato. Test ripetuto in locale e il problema si riscontra anche in locale nella medesima
+  procedure: |
+    Log analizzato. Test ripetuto in locale e il problema si riscontra anche in locale nella medesima
     forma ottenendo un responseBody: {"type":"about:blank","title":"Key already exists","status":409,"detail":"Key
     with kid vKsqTFUc3iYp033uYUYMLDJW8fecdV5ZGZUvYVsCxXI already exists","correlationId":"30f14697-2a8b-4b93-940d-1f4af85c42fb","errors":[{"code":"006-0017","detail":"Key
     with kid vKsqTFUc3iYp033uYUYMLDJW8fecdV5ZGZUvYVsCxXI already exists"}],"userMessage":"Hai inserito una chiave
     già registrata su PDND. Se te ne serve una nuova, genera una coppia RSA da almeno 2048 bit e inserisci la chiave
-    pubblica in formato PEM."}.'
+    pubblica in formato PEM."}.
   result: Il problema è legato al fatto che per un atto di creazione della chiave, questa risulta già essere stata
     creata prima, facendo scaturire un errore 409 di CONFLICT per "Key with kid X already exists"
   link_prod_bug: ''
@@ -6250,9 +6271,15 @@ ko:
      but was: null
     at WebConsumerAgreementDetailsPageContractTest.lambda$contractScenarios$1(WebConsumerAgreementDetailsPageContractTest.java:107)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementDetailsPageContractTest.lambda$contractScenarios$2(WebConsumerAgreementDetailsPageContractTest.java:67)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il test in locale sfruttando la modalità headless a false. Verificare la presenza
+    del button oggetto del test.
+  result: |
+    La presenza del button è funzione della disponibilità del documento prodotto dal componente 
+    document-generator di PDND. Sotto carico il componente può metterci tempo a generare il documento 
+    e la UI non mostra nessun feedback all'utente riguardo la possibilità di scaricarlo, anche in
+    seguito.
+  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11528
   link_suite_bug: ''
 - id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
     details page shows the expected content
@@ -6265,9 +6292,15 @@ ko:
      but was: null
     at WebProducerAgreementDetailsPageContractTest.lambda$contractScenarios$1(WebProducerAgreementDetailsPageContractTest.java:96)
     	at it.pagopa.interop.suite.contract.WebProducerAgreementDetailsPageContractTest.lambda$contractScenarios$2(WebProducerAgreementDetailsPageContractTest.java:67)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il test in locale sfruttando la modalità headless a false. Verificare la presenza
+    del button oggetto del test.
+  result: |
+    La presenza del button è funzione della disponibilità del documento prodotto dal componente 
+    document-generator di PDND. Sotto carico il componente può metterci tempo a generare il documento 
+    e la UI non mostra nessun feedback all'utente riguardo la possibilità di scaricarlo, anche in
+    seguito.
+  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11528
   link_suite_bug: ''
 - id_test: WebProducerEServiceTemplateDetailsPageContractTest::producerEServiceTemplateDetailsPageContract::Producer
     e-service template details page shows expected content in Details tab
@@ -6448,10 +6481,15 @@ ko:
      but was: null
     at WebProducerEServiceTemplateDetailsPageContractTest.lambda$contractScenarios$2(WebProducerEServiceTemplateDetailsPageContractTest.java:240)
     	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplateDetailsPageContractTest.lambda$contractScenarios$3(WebProducerEServiceTemplateDetailsPageContractTest.java:79)
-  procedure: ''
-  result: ''
+  procedure: |
+    Ripetere il test in locale con modalità headless a false ed osservare le asserzioni 
+    fallite riguardo i componenti richiesti dallo scenario. Verificare che tali componenti
+    siano effettivamente presenti nella pagina.
+  result: |
+    Il test fallisce poichè l'XPath specificato per alcuni componenti non risulta essere più
+    consistente. I componenti risultano comunque visivamente presenti nella pagina web.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20090
 - id_test: WebProducerKeychainUserDetailsPageContractTest::producerKeychainUserDetailsPageContract::Producer keychain
     user details page shows header, actions, general info and confirmation dialogs
   error_log: |
@@ -6483,7 +6521,11 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 17 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire in locale il test e verificare il caricamento della pagina
+  result: |
+    Il test fallisce per via di una errata condizione ritardo nel caricamento della pagina
+    durante l'esecuzione, in particolare per la Breadcrumb e per il path finale Gestione utente 
+    da correggere in Gestione utente del portachiavi
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20089
