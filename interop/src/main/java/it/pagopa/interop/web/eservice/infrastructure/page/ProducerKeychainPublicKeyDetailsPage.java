@@ -20,7 +20,7 @@ public interface ProducerKeychainPublicKeyDetailsPage extends Page {
     String HEADER_BUTTON = "button[not(ancestor::section or ancestor::nav or ancestor::*[@role='dialog'])]";
     String ACTIONS = TITLE + "/ancestor::*[.//" + HEADER_BUTTON + "][1]//" + HEADER_BUTTON;
     String EXPECTED_BREADCRUMB =
-            "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci chiave pubblica del portachiavi";
+            "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci chiave";
 
     Breadcrumbs breadcrumbs();
 
@@ -29,9 +29,6 @@ public interface ProducerKeychainPublicKeyDetailsPage extends Page {
 
     @XPath(ACTIONS)
     Button headerActions();
-
-    @XPath(".//main//a[not(ancestor::nav) and contains(@href, '?tab=publicKeys')]")
-    Link backToPublicKeysLink();
 
     @XPath(".//*[@role='alert' and contains(concat(' ', normalize-space(@class), ' '), ' MuiAlert-standardWarning ')]")
     Label orphanWarning();

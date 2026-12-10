@@ -1,6 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
 import it.pagopa.infrastructure.channel.CurrentChannel;
@@ -25,6 +29,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainPublic
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -132,6 +137,11 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     }
 
     private void assertInitialState(ProducerKeychainPublicKeyDetailsPage page, Fixture fixture) {
+        //--Start assertions for QA-18872 - QA-19844
+        page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+        backButtonAbsenceCheck();
+
+
         assertThat(page.pageTitle().read())
                 .as("Titolo del dettaglio della chiave caricata")
                 .isEqualTo(fixture.keyName());
@@ -141,11 +151,6 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
                 .map(link -> resolvedHref(visible(link, "Link del breadcrumb"))).toList())
                 .as("Destinazioni dei link del breadcrumb")
                 .containsExactly(webUri(PROVIDE), webUri(KEYCHAINS), webUri(fixture.keychainPath()));
-        var backLinks = visibleElements(page.backToPublicKeysLink(), "Link di ritorno alle chiavi pubbliche");
-        assertThat(backLinks).as("Numero di link di ritorno").hasSize(1);
-        assertThat(backLinks.get(0).getText()).as("Testo del link di ritorno").isEqualTo("Torna ai tuoi portachiavi");
-        assertThat(resolvedHref(backLinks.get(0))).as("Destinazione del link di ritorno")
-                .isEqualTo(webUri(fixture.keychainPath() + "?tab=publicKeys"));
         assertThat(visibleElements(page.pageTitle(), "Titolo principale")).hasSize(1);
         assertThat(visibleElements(page.headerActions(), "Azioni nell'intestazione"))
                 .extracting(WebPresentationElement::getText)
@@ -175,6 +180,13 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
         assertThat(visibleElements(info.buttons(), "Pulsanti nella sezione Informazioni generali")).hasSize(1);
         assertExternalLink(info.documentationLink(), "Link alla documentazione tecnica", "Vai alla documentazione tecnica", TECHNICAL_GUIDE);
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna ai tuoi portachiavi']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
     }
 
     @AfterEach
