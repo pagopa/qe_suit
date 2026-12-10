@@ -112,7 +112,7 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                             softly.assertThat(generalInfo).isNotNull();
                             softly.assertThat(generalInfo.sectionTitle().read())
                                     .as("General info section title")
-                                    .isEqualTo("Informazioni template");
+                                    .isEqualTo("Informazioni generali");
                             softly.assertThat(generalInfo.versionLabel().read())
                                     .as("Version label")
                                     .isEqualTo("Stai vedendo la versione");
