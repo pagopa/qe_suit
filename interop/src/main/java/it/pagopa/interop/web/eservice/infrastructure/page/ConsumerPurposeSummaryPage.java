@@ -40,6 +40,9 @@ public interface ConsumerPurposeSummaryPage extends Page {
     @XPath(".//button[contains(@class,'MuiButton-containedPrimary') and normalize-space(.)='Pubblica']")
     Button publishButton();
 
+    @XPath("//div[@role='dialog']//button[normalize-space()='Pubblica']")
+    Button publishButtonInDialog();
+
     @XPath(".//div[contains(@class,'MuiAlert-root')]")
     Alert pageAlert();
 

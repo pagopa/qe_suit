@@ -35,6 +35,7 @@ public interface ConsumerPurposeFromTemplateEditPage extends Page {
     @XPath("//form[@novalidate]")
     PurposeTemplateRiskAnalysisStepPanel riskAnalysisStepPanel();
 
+
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(

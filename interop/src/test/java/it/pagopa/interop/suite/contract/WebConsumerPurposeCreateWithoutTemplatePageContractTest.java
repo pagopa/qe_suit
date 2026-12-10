@@ -16,7 +16,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
-import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerPurposeCreateWithoutTemplatePage;
+import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeCreateWithoutTemplatePage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
@@ -134,12 +134,12 @@ public class WebConsumerPurposeCreateWithoutTemplatePageContractTest {
                                     softly.assertThat(page.purposeTemplateSection().showOnlySuggestedTemplatesSwitch().isChecked())
                                             .as("Show only suggested templates switch")
                                             .isFalse();
-                                    softly.assertThat(page.purposeTemplateSection().purposeTemplateLabel().read())
+                                    softly.assertThat(page.purposeTemplateSection().purposeTemplateInput().getLabelText())
                                             .as("Purpose template input label")
                                             .startsWith("Template per la compilazione agevolata della finalità");
                                     softly.assertThat(page.purposeTemplateSection().purposeTemplateInput().read())
                                             .as("Purpose template input value")
-                                            .isNotBlank();
+                                            .isBlank();
                                     softly.assertThat(page.purposeTemplateSection().acknowledgeResponsibilityLabel().read())
                                             .as("Acknowledge responsibility label")
                                             .isEqualTo("Dichiaro di aver compreso che, anche in presenza di suggerimenti precompilati, è mia responsabilità verificare e validare tutte le informazioni prima della pubblicazione.");
