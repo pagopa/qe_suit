@@ -107,9 +107,10 @@ public class WebHelpdeskAggregatesContractTest {
                             AggregatesPage page = login.aggregates();
                             // la lista è vuota anche durante il caricamento o se la chiamata fallisce
                             page.waitUntilAggregatesLoaded();
-                            Assumptions.assumeTrue(page.aggregateRows().isEmpty(), "l'ambiente ha delle aggregazioni");
+                            // subito dopo il caricamento: la notifica si chiude dopo 5 secondi
                             Assertions.assertThat(page.errorAlert().exists(FindPolicy.PRESENT))
-                                    .as("notifica di errore: la lista è vuota perché la chiamata è fallita").isFalse();
+                                    .as("notifica di errore: la chiamata delle aggregazioni è fallita").isFalse();
+                            Assumptions.assumeTrue(page.aggregateRows().isEmpty(), "l'ambiente ha delle aggregazioni");
                             Assertions.assertThat(page.aggregatesTable().readCurrentRows()).containsExactly(List.of(EMPTY_LIST));
                         }
                 ),
