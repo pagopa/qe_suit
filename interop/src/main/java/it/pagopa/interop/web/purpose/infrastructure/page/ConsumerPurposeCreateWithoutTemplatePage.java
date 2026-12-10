@@ -7,6 +7,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeFromTem
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposePublishThankYouPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeSummaryPage;
 import it.pagopa.interop.web.purpose.infrastructure.page.component.consumer_purpose_base.ConsumerPurposeCreateBase;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
 
@@ -25,10 +26,21 @@ public interface ConsumerPurposeCreateWithoutTemplatePage extends Page, Consumer
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Fruizione", "Finalità inoltrate", "Crea finalità");
-        pageTitle().readAndAssert("Crea finalità");
+        PollingUtils.pollUntil(
+                () -> {
+                    try {
+                        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
+                                .as("Breadcrumbs")
+                                .containsExactly("Fruizione", "Finalità inoltrate", "Crea finalità");
+                        pageTitle().readAndAssert("Crea finalità");
+                        return true;
+                    } catch (AssertionError | RuntimeException e) {
+                        return false;
+                    }
+                },
+                Boolean.TRUE::equals,
+                "ConsumerPurposeCreateWithoutTemplatePage not loaded: expected breadcrumbs [Fruizione, Finalità inoltrate, Crea finalità] and title 'Crea finalità'"
+        );
     }
 
 }
