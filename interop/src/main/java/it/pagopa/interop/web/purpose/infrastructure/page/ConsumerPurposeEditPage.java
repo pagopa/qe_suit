@@ -4,6 +4,7 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.AssignmentStep;
 import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.GeneralInfoStep;
 import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.RiskAnalysisStep;
@@ -27,6 +28,9 @@ public interface ConsumerPurposeEditPage extends Page {
     AssignmentStep assignmentStep();
 
     RiskAnalysisStep riskAnalysisStep();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @XPath(".//button[@type='submit' and normalize-space()='Salva bozza e prosegui' and .//*[@data-testid='SaveIcon']]")
     Button saveDraftAndContinueButton();
