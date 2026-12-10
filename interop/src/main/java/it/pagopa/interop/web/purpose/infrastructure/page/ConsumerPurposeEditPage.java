@@ -10,7 +10,7 @@ import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.Gene
 import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.RiskAnalysisStep;
 import it.pagopa.utils.async.PollingUtils;
 
-@Url(" ${interop.web.base-url}/fruizione/finalita/${purposeId}/modifica")
+@Url("${interop.web.base-url}/fruizione/finalita/${purposeId}/modifica")
 public interface ConsumerPurposeEditPage extends Page {
 
     @XPath(".//a[contains(@class, 'MuiButton-root') and normalize-space()='Torna alle finalità']")
@@ -37,6 +37,7 @@ public interface ConsumerPurposeEditPage extends Page {
 
     @XPath(".//button[@type='submit' and normalize-space()='Salva bozza e prosegui' and .//*[@data-testid='SaveIcon']]")
     Button saveDraftAndContinueButton();
+
 
     @Override
     default void assertLoaded() {
