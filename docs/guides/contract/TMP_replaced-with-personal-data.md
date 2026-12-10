@@ -21,27 +21,35 @@ La sezione 0 si concentra sui contract test; per i Cucumber vedere le sezioni 13
 | Catalogo e regola PII in `common` (`PersonalDataSample`, `PersonalDataRule`, 8 valori in `FuzzScenario`) | Fatto |
 | Meccanismo generico del core: scenari pianificati solo sui target dichiarati (`onlyOnDeclaredTargets`) | Fatto |
 | Contract test BFF: 5 factory di `BffEServiceContractTest`, 64 casi PII | Fatto, mai eseguito live |
-| Contract test M2M v3: nuova `M2Mv3EServiceContractTest`, 4 factory, 48 casi PII | Fatto, mai eseguito live |
+| Contract test M2M v3: nuova `M2Mv3EServiceContractTest`, 4 factory, 48 casi PII | Eseguiti live in DEV il 10/12/2026: 48 fallimenti; correzioni applicate e verificate localmente, non ancora rivalidate live |
 | Contract test M2M v2 | **Fuori perimetro**: il framework Interop supporta M2M v3, non v2; non si aggiunge il supporto v2 in questo lavoro |
-| Esclusione globale PII, runner `PersonalDataContractSuiteTest`, suite mista `PersonalDataSuiteTest` | Fatto |
+| Esclusione globale PII, runner `PersonalDataContractSuiteTest`, suite mista `PersonalDataSuiteTest` | Runner presenti; esclusione globale configurata |
 | Isolamento SEND (solo skip nella policy StreamLegacy) | Fatto |
 | PST set A (status negli YAML) | Fatto; set B rinviato |
 | Cucumber sezioni 13–15 | Implementati, marcati `@wait_for_qa`, mai eseguiti live |
-| Testi del fallback generico (BFF e M2M) | **Segnaposto**, da sostituire dopo la prima esecuzione live |
+| Testi del fallback generico (BFF e M2M) | **Segnaposto**; nessun testo reale di fallback confermato |
+
+**Esecuzione M2M v3 del 10/12/2026.** Dei 48 casi, 12 si sono fermati per il canale BFF sul thread del test, 32 hanno ricevuto HTTP `415` sulle PATCH, 3 hanno ricevuto il `400` PII atteso ma con un dettaglio diverso da quello verificato, e il caso patente su `/description` ha ricevuto `201`. Il mancato riconoscimento della patente è un bug di piattaforma noto e già segnalato: non modificare fixture o aspettativa per far passare il caso.
+
+Sono state applicate tre correzioni: impostazione di `M2M_V3` nel setup di ogni caso, con `try/finally` per il setup BFF; UTF-8 per `application/merge-patch+json` nella request factory M2M v3; dettaglio arricchito M2M aggiornato al suffisso osservato `. Edit the text and try again.`, mantenendo rigorosi status, codice, campo e categoria. I fallback generici restano separati e non verificati. Le regressioni locali coprono autenticazione su un thread diverso, ripristino dopo errore e trasporto UTF-8 con client generato e server locale; la suite live non è stata ripetuta. Dettagli ed effetti sull'ambiente sono in [`interop\REPORT-M2M-V3-PERSONAL-DATA.md`](../../../interop/REPORT-M2M-V3-PERSONAL-DATA.md).
+
+La suite live può creare e-service già in pianificazione, oltre che durante i casi: prima di ripeterla serve una richiesta esplicita e va concordata la gestione delle risorse nell'ambiente condiviso. Non eliminare risorse senza identificarle e verificarne la proprietà.
+
+Il problema del canale dipende dal parallelismo, non dal tipo di worker: JUnit può costruire il test su un thread e far eseguire un `DynamicTest` su un altro. Il costruttore imposta `M2M_V3` nel `ThreadLocal` del primo thread; il secondo, se non ha impostato alcun canale, legge il default `BFF` e il validatore blocca il caso prima dell'autenticazione. Per questo il setup imposta `M2M_V3` sul thread che esegue il caso.
 
 ### 0.3 Decisioni prese con l'utente (non rimettere in discussione senza chiedere)
 
-1. **NRT senza PII.** Le suite ordinarie non eseguono casi PII: l'esclusione è globale in `interop\src\main\resources\junit-platform.properties` (`contract.fuzz.scenarios.exclude`). I PII si eseguono solo con i runner dedicati.
+1. **Fuzz PII nella NRT standard.** Per eseguire il fuzz ordinario e quello PII insieme basta `NrtStandardSuiteTest`, purché non erediti filtri fuzz effettivi. `onlyOnDeclaredTargets` limita i PII alle coppie scenario/campo dichiarate. I filtri delle suite dedicate e quelli Cucumber restano indipendenti.
 2. **Tag sui metodi, non sulle classi.** `@Tag("work-item:QA-19839")` solo sulle `@TestFactory` della matrice, così il runner non esegue il setup di factory estranee.
 3. **Factory M2M come contract test completi (opzione C, da ridiscutere).** In NRT eseguono tutte le mutazioni tranne le PII, nel runner solo le PII. Niente tag `pii-only` né filtri di scenario nella DSL.
-4. **Core indipendente dalla semantica.** Nessuna classe del planner HTTP conosce i PII. Le policy Interop BFF e M2M v3 dichiarano `.onlyOnDeclaredTargets(PersonalDataSample.scenarios())`; le factory dichiarano i campi con `.targets(...)` tramite `PersonalDataContractSupport`. L'utente ha chiesto esplicitamente di non aggiungere casi particolari al core.
+4. **Core indipendente dalla semantica.** Nessuna classe del planner HTTP conosce i PII. Le policy Interop BFF e M2M v3 dichiarano `.onlyOnDeclaredTargets(PersonalDataSample.scenarios())`; le factory dichiarano campi e aspettative con `.targets(...)`, ciclando su `PersonalDataSample` e usando le aspettative di `PersonalDataContractSupport`. L'utente ha chiesto esplicitamente di non aggiungere casi particolari al core.
 5. **SEND minimamente impattato.** Unica modifica di produzione: lo skip PII in `StreamLegacyApiContractConfig` (obbligatorio per la completezza della policy). Le policy SEND BFF e NationalRegistries restano identiche a `develop`.
 6. **Solo copia italiana BFF, senza `Accept-Language`.** Le asserzioni verificano il messaggio italiano di default. Copertura inglese rinviata.
 7. **PST solo set A.** Gli YAML contengono gli status PII per la sola completezza; il PST non genera righe PII (`PersonalDataRule` è registrata solo nel planner runtime). Set B rinviato.
 8. **Import solo Cucumber.** Nessun contract test né riga PST PII per `POST /import/eservices`.
 9. **Fallback generico come segnaposto.** Un fallback reale fa fallire il caso finché il testo osservato non sostituisce il segnaposto. Non allargare il controllo per farlo passare.
 10. **Scenari Cucumber indipendenti.** `ESERVICE_DPIA_01` è uno Scenario Outline con un e-service per riga, così l'esito di una categoria non dipende dalle altre.
-11. **Lista degli otto scenari ripetuta in tre punti** (`junit-platform.properties`, `PersonalDataContractSuiteTest.PII_SCENARIOS`, `WithoutStringRelatedRulesContractSuiteTest`), protetta dal test di guardia `PersonalDataSuiteSelectionTest`. Un alias di gruppo nell'estensione è stato scartato per ora.
+11. **Lista degli otto scenari prevista in tre punti** (`junit-platform.properties`, `PersonalDataContractSuiteTest.PII_SCENARIOS`, `WithoutStringRelatedRulesContractSuiteTest`), protetta dal test di guardia `PersonalDataSuiteSelectionTest`. Un alias di gruppo nell'estensione è stato scartato per ora.
 12. **Unit test non committati, tranne due test di guardia**: `PersonalDataSuiteSelectionTest` (Interop) e `SendFuzzingProfilePersonalDataTest` (SEND). Gli altri unit test elencati in 0.4 restano locali.
 13. **M2M v2 fuori perimetro.** Il framework Interop supporta il canale M2M v3, non v2; per questo lavoro non si intendono introdurre il supporto v2 né i relativi contract test PII.
 
@@ -59,10 +67,11 @@ Produzione, da committare:
 | `common\...\contract\http\ContractCasePlanner.java` | Pianifica gli scenari chiusi solo su `(scenario, target)` dichiarati con `.targets(...)`; errore se un target dichiarato non genera casi. |
 | `interop\...\common\infrastructure\contract\InteropFuzzingProfile.java` | `runtimePayloadPlanner()` = `payloadPlanner()` + `PersonalDataRule`. |
 | `interop\...\common\infrastructure\config\FuzzingConfig.java` | Il bean `payloadFuzzCasePlanner` usa `runtimePayloadPlanner()`. |
-| `interop\...\common\infrastructure\contract\PersonalDataContractSupport.java` | Helper: `bff(...)`/`m2m(...)` con `nameAt(...)`/`descriptionAt(...)`; registra le aspettative PII; segnaposto `BFF_GENERIC`, `M2M_GENERIC`. Riusa `PersonalDataProblem` e `BffPersonalDataProblemValidator` (dei Cucumber). |
+| `interop\...\common\infrastructure\contract\PersonalDataContractSupport.java` | Aspettative PII: `bffRejectsPersonalData(...)`/`m2mRejectsPersonalData(...)` restituiscono il `Consumer<Response>` da passare a `.targets(...)`; le factory iterano su `PersonalDataSample.values()` e dichiarano esplicitamente scenario, aspettativa e campo. Segnaposto `BFF_GENERIC`, `M2M_GENERIC`. Riusa `PersonalDataProblem` e `BffPersonalDataProblemValidator` (dei Cucumber). |
 | `interop\...\bff\infrastructure\config\BffApiContractConfig.java`, `interop\...\m2m\v3\infrastructure\config\M2Mv3ApiContractConfig.java` | Status `400` per i PII e `.onlyOnDeclaredTargets(PersonalDataSample.scenarios())`. |
-| `interop\src\test\java\...\suite\contract\BffEServiceContractTest.java` | Cinque factory taggate e configurate con `bff(...)`. |
-| `interop\src\test\java\...\suite\contract\M2Mv3EServiceContractTest.java` | Nuova classe: 4 factory taggate; override locali per la PATCH di bozza (`REMOVED` → `200`, `REPLACED_WITH_NULL` → `400`). |
+| `interop\src\test\java\...\suite\contract\BffEServiceContractTest.java` | Cinque factory taggate; ciascuna dichiara le aspettative PII con un ciclo su `PersonalDataSample` e `.targets(...)`. |
+| `interop\src\test\java\...\suite\contract\M2Mv3EServiceContractTest.java` | Quattro factory taggate; setup sul canale M2M per ogni caso, con ripristino anche dopo errore BFF; override locali per la PATCH di bozza (`REMOVED` → `200`, `REPLACED_WITH_NULL` → `400`). |
+| `interop\...\m2m\v3\infrastructure\auth\M2Mv3AuthenticatedRequestFactory.java` | Configura UTF-8 per il media type `application/merge-patch+json` senza modificare il client generato. |
 | `interop\src\test\java\...\suite\PersonalDataContractSuiteTest.java` | Runner contract PII: engine JUnit, tag, `exclude=""`, `include=` otto PII. |
 | `interop\src\test\java\...\suite\PersonalDataSuiteTest.java` | Suite mista Cucumber + contract PII. |
 | `interop\src\test\java\...\suite\WithoutStringRelatedRulesContractSuiteTest.java` | Ripete gli otto PII nel proprio `exclude`. |
@@ -87,14 +96,16 @@ mvn -o -q -f send\pom.xml "-Dtest=SendFuzzingProfilePersonalDataTest,StreamLegac
 mvn -o -q -f pst-maven-plugin\pom.xml verify
 ```
 
-**Non** lanciare `mvn test` senza selettori su Interop, né i runner `PersonalDataContractSuiteTest`/`PersonalDataSuiteTest`/`NrtStandardSuiteTest`: chiamano l'ambiente QA e creano e-service. Le esecuzioni live vanno fatte solo su richiesta esplicita dell'utente.
+Per le correzioni M2M sono passati localmente `M2Mv3AuthenticatedRequestFactoryTest`, `PersonalDataContractMatrixTest`, `PersonalDataContractSupportTest`, `InteropHttpContractValidatorTest` e `ArchitectureRulesTest`. I tre errori precedenti di `PersonalDataSuiteSelectionTest` erano dovuti all'assenza temporanea dell'esclusione globale nel worktree.
+
+**Non** lanciare `mvn test` senza selettori su Interop, né i runner `PersonalDataContractSuiteTest`/`PersonalDataSuiteTest`/`PersonalDataM2Mv3SuiteTest`/`NrtStandardSuiteTest` senza autorizzazione: chiamano l'ambiente configurato e possono creare e-service. Le esecuzioni live vanno fatte solo su richiesta esplicita dell'utente.
 
 ### 0.6 Avvertenze pratiche
 
 - **PowerShell 5.** Niente `&&`/`||`; `Set-Content -Encoding utf8NoBOM` non esiste (usare `[IO.File]::WriteAllText` con `UTF8Encoding($false)`). Maven scrive su stderr: valutare l'esito con `$LASTEXITCODE`, non con l'exit code della shell, e leggere i risultati in `<modulo>\target\surefire-reports\*.txt`, perché `-q` lascia comunque molti log.
 - **`ContractHttpException` è package-private** in `common`: i test di altri moduli non possono usarla in `assertThrows`.
 - **`ArchitectureRulesTest`** richiede che il nome di ogni `@TestFactory` BFF/M2M coincida con l'operazione invocata in `.apiCall(...)`. Una chiamata concatenata (per esempio `.reqSpec(...)`) viola la regola.
-- **L'estensione `ContractScenarioSelectionExtension` è attiva su tutte le `@TestFactory` di Interop**, perché l'esclusione globale è sempre presente: ogni factory deve restituire `Stream<DynamicTest>`, senza `DynamicContainer`.
+- **Quando è configurato un filtro `ContractScenarioSelectionExtension`**, ogni factory interessata deve restituire `Stream<DynamicTest>`, senza `DynamicContainer`.
 - **`.targets(...)` di norma cambia solo l'aspettativa**, non dove si applica la mutazione. Solo per gli scenari chiusi (`onlyOnDeclaredTargets`) decide anche i campi.
 - **I supplier creano risorse anche in pianificazione**: generare lo stream di una factory live non è una verifica offline.
 - **Nomi univoci nei Cucumber**: la colonna `nome` di `i seguenti e-service in bozza:` è resa univoca a runtime (modalità RANDOM), quindi più righe di uno Scenario Outline possono girare in parallelo.
@@ -102,7 +113,7 @@ mvn -o -q -f pst-maven-plugin\pom.xml verify
 
 ### 0.7 Lavoro residuo, in ordine di priorità
 
-1. **Prima esecuzione live autorizzata** del runner PII: registrare per ogni caso rifiuto osservato e classificazione verificata; sostituire i segnaposto del fallback con i testi reali; verificare le aspettative della matrice M2M ordinaria (mai eseguita live) e il rilevamento dei campioni della sezione 1.
+1. **Verifica live solo su richiesta esplicita:** dopo aver concordato la gestione delle risorse, ripetere la suite M2M v3 e classificare ogni esito, distinguendo il bug noto della patente dagli altri problemi. La prima esecuzione BFF resta da effettuare. Per ogni caso distinguere rifiuto e classificazione verificata; sostituire i segnaposto dei fallback solo quando i testi reali sono confermati. La matrice M2M ordinaria non PII resta da verificare live.
 2. **Rimozione di `@wait_for_qa`** dagli scenari Cucumber, solo dopo la verifica live.
 3. **Punti aperti da ridiscutere con l'utente:** opzione C per le factory M2M in NRT; copertura inglese BFF; set B del PST; un eventuale test di guardia che verifichi che le policy Interop dichiarino `onlyOnDeclaredTargets` (oggi, se rimosso, il runner PII proverebbe i PII su tutti i campi testo).
 4. **Documentazione** elencata in fondo al piano.
@@ -251,7 +262,7 @@ Il **valore mutato** termina con ` PD-` e 15 caratteri alfanumerici casuali. Gen
 
 ## 4. Selezione per endpoint e aspettative HTTP
 
-Il core del fuzzing non conosce i dati personali. Espone un meccanismo generico: `HttpContractPolicy.Builder.onlyOnDeclaredTargets(List<FuzzScenario>)` marca alcuni scenari come **chiusi per default**. `ContractCasePlanner.planScope()` pianifica uno scenario chiuso solo sui target per cui l'invocazione dichiara un'aspettativa specifica con il già esistente `.targets(scenario, expectation, targets)`, e lo scarta altrove prima di risolvere l'aspettativa e creare i `DynamicTest`. Gli skip di policy e i casi degli scenari non chiusi restano invariati. Un target dichiarato per uno scenario chiuso, non saltato, su cui il motore non genera alcun caso (per esempio un campo non `String`) fa fallire la factory, così un refuso non produce silenziosamente zero casi. Le policy Interop BFF e M2M v3 dichiarano `.onlyOnDeclaredTargets(PersonalDataSample.scenarios())`; `PersonalDataContractSupport` registra un `.targets(...)` per ciascun campo e categoria, quindi la dichiarazione del target coincide con quella dell'aspettativa. Un futuro caso con le stesse esigenze si aggiunge alla policy, senza modificare il core. Il meccanismo è verificato in `common` da `HttpContractDeclaredTargetsTest` con uno scenario non PII.
+Il core del fuzzing non conosce i dati personali. Espone un meccanismo generico: `HttpContractPolicy.Builder.onlyOnDeclaredTargets(List<FuzzScenario>)` marca alcuni scenari come **chiusi per default**. `ContractCasePlanner.planScope()` pianifica uno scenario chiuso solo sui target per cui l'invocazione dichiara un'aspettativa specifica con il già esistente `.targets(scenario, expectation, targets)`, e lo scarta altrove prima di risolvere l'aspettativa e creare i `DynamicTest`. Gli skip di policy e i casi degli scenari non chiusi restano invariati. Un target dichiarato per uno scenario chiuso, non saltato, su cui il motore non genera alcun caso (per esempio un campo non `String`) fa fallire la factory, così un refuso non produce silenziosamente zero casi. Le policy Interop BFF e M2M v3 dichiarano `.onlyOnDeclaredTargets(PersonalDataSample.scenarios())`; le factory registrano un `.targets(...)` per ciascun campo e categoria, quindi la dichiarazione del target coincide con quella dell'aspettativa. Un futuro caso con le stesse esigenze si aggiunge alla policy, senza modificare il core. Il meccanismo è verificato in `common` da `HttpContractDeclaredTargetsTest` con uno scenario non PII.
 
 Fuori dalla matrice della sezione 5 non devono comparire nuovi `DynamicTest`, richieste di mutazione o righe PST PII. Il motore può generare mutazioni intermedie poi scartate. Restano esclusi ricerche e parametri path/query, l'import (coperto dal Cucumber della sezione 14), flussi da template, descrizione del singolo descriptor/versione, altri campi e altre API. SEND non genera mutazioni PII grazie al proprio profilo (sezione 3). La modalità `authorization()` resta separata.
 
@@ -454,13 +465,13 @@ Per v3 usare `generate-m2m-v3-client` e `src\test\resources\pst\m2m-v3.yaml`; pe
 
 **Estensione JUnit.** `ContractScenarioSelectionExtension` è su develop con il contratto parametrico `contract.fuzz.scenarios.include`/`.exclude`, globale o per suite.
 
-In `interop\src\main\resources\junit-platform.properties` aggiungere gli otto scenari al default escluso, mantenendo eventuali altri valori intenzionali:
+La configurazione in `interop\src\main\resources\junit-platform.properties` esclude gli otto scenari per default:
 
 ```properties
 contract.fuzz.scenarios.exclude=REPLACED_WITH_EMAIL,REPLACED_WITH_TAX_CODE,REPLACED_WITH_VAT_CODE,REPLACED_WITH_IBAN,REPLACED_WITH_CREDIT_CARD,REPLACED_WITH_PHONE_NUMBER,REPLACED_WITH_CIE,REPLACED_WITH_DRIVER_LICENSE
 ```
 
-`-D` può sovrascrivere il file e `@ConfigurationParameter` su `@Suite` può sovrascrivere il valore ereditato. La precedenza è **per chiave**, senza merge: una suite che ridefinisce `exclude` deve ripetere gli otto scenari se non vuole eseguirli. Oggi nessuna suite di regressione lo fa: `NrtStandardSuiteTest` non ridefinisce né `include` né `exclude` ed eredita quindi l'esclusione globale. `WithoutStringRelatedRulesContractSuiteTest` ridefinisce `exclude`: è stata adeguata ripetendo gli otto scenari PII, altrimenti li eseguirebbe. `UrlInjectionAndEmptyStringContractSuiteTest` azzera `exclude` ma include solo due scenari non PII, quindi non esegue i PII. `include=""` e `exclude=""` azzerano il rispettivo filtro; anche un valore di soli spazi è vuoto, mentre nomi ignoti o elementi vuoti in una lista non vuota sono errori. Uno scenario in entrambe le liste effettive fa fallire la factory prima dell'invocazione. L'inclusione non vuota rimuove i test non marcati con warning; la sola esclusione li conserva. Con autodetection attiva, la presenza di un parametro, anche vuoto, richiede `Stream<DynamicTest>` e non ammette `DynamicContainer`.
+`-D` può sovrascrivere il file e `@ConfigurationParameter` su `@Suite` può sovrascrivere il valore ereditato. La precedenza è **per chiave**, senza merge: una suite che ridefinisce `exclude` deve ripetere gli otto scenari se non vuole eseguirli. `NrtStandardSuiteTest` non ridefinisce né `include` né `exclude`: eredita l'esclusione globale solo se questa è configurata. `WithoutStringRelatedRulesContractSuiteTest` ridefinisce `exclude`: è stata adeguata ripetendo gli otto scenari PII, altrimenti li eseguirebbe. `UrlInjectionAndEmptyStringContractSuiteTest` azzera `exclude` ma include solo due scenari non PII, quindi non esegue i PII. `include=""` e `exclude=""` azzerano il rispettivo filtro; anche un valore di soli spazi è vuoto, mentre nomi ignoti o elementi vuoti in una lista non vuota sono errori. Uno scenario in entrambe le liste effettive fa fallire la factory prima dell'invocazione. L'inclusione non vuota rimuove i test non marcati con warning; la sola esclusione li conserva. Con autodetection attiva, la presenza di un parametro, anche vuoto, richiede `Stream<DynamicTest>` e non ammette `DynamicContainer`.
 
 Il filtro è lazy sul risultato di `.tests()`: non evita setup, supplier, generazione intermedia né risoluzione delle attese. Per non eseguire il setup di factory estranee si usa il tag della sezione 12, che seleziona i metodi prima dell'invocazione. Il filtro non può riattivare `skipScenario()` (che elimina anche l'aspettativa), non filtra per target e non influenza il PST. Per questo la selezione per JUnit è indipendente dalla chiusura sui target dichiarati della sezione 4: l'`exclude` decide **se** i PII vengono eseguiti in una suite, la chiusura decide **su quali campi**.
 
@@ -547,6 +558,10 @@ Una riga di `Examples` per ciascuno di `IT_FISCAL_CODE`, `EMAIL_ADDRESS`, `IT_IB
 4. **Persistenza.** Aggiungere nella stessa classe il `Then`/`And` della descrizione persistita, con alias e valore iniziale espliciti. Delegare a un'asserzione applicativa che rilegga per ID tramite `EServiceUseCase.getEService()` → `BffEServiceGateway.getEService()` → `BffEServiceRestClient.readEService()` e confronti solo la descrizione. Il Gateway aggiorna l'`EntityStore`; lo step non legge una copia vecchia come risultato né riscrive la descrizione per ripristinarla. Il confronto è con la stessa fixture dichiarata in creazione, non con un valore catturato dopo una mutazione né con un polling che aspetti semplicemente di rivedere il valore vecchio. Eseguire la GET dopo gli otto `Then`, non al posto della verifica di ciascuna risposta.
 5. **Selezione e prerequisiti.** Mantenere QA-19839 e `@channel:Given=BFF,When=BFF,Then=BFF`; prevedere `@clean-up` per riusare `EServiceHooks` sulle bozze create dallo scenario. `MetadataUpdateSuiteTest` è filtrata su QA-19036 e non seleziona questa feature: usare una selezione mirata per QA-19839 a partire da `feature-expanded`, verificando che il profilo includa davvero lo scenario. Prima della prova live autorizzata, verificare ruolo/proprietà, descrittore `DRAFT`, feature flag e disponibilità del detector. Una risposta di successo fa fallire il test; il fail-open documentato va indagato come possibile condizione ambientale, non contato come rifiuto.
 6. **Accettazione locale e live.** In locale verificare parsing/espansione e binding senza chiamate remote, otto coppie con categorie distinte, inoltro della descrizione letterale, singola PATCH, assenza degli altri campi, esito associato al tentativo corretto e rilettura per lo stesso ID. Coprire con stub Problem arricchito valido, fallback generico respinto, codice assente, `400` estraneo, campo/categoria errati, successo inatteso, risposta di un tentativo precedente e GET con valore cambiato anche se la cache mostra ancora quello iniziale. In QA confermare il rifiuto classificato per ciascuna fixture, la lettura finale e il cleanup. Un test locale non dimostra il riconoscimento dei campioni dal detector.
+
+### 13.3 Variante WEB — `ESERVICE_DPIA_01_FE`
+
+La feature sorgente contiene un solo caso WEB, per `IT_FISCAL_CODE`. Il `Given` crea la bozza via BFF; il `When` modifica soltanto la descrizione nel form della bozza e tenta un solo salvataggio via browser. Il `Then` legge subito la snackbar di errore e verifica che associ il codice fiscale al campo descrizione. Il matcher testuale è condiviso con il BFF; i controlli HTTP e la rilettura della descrizione persistita restano nel caso BFF. La variante WEB mantiene `@clean-up` e `@wait_for_qa`.
 
 ## 14. Piano Cucumber BFF — import di e-service con dati personali (QA-19839)
 

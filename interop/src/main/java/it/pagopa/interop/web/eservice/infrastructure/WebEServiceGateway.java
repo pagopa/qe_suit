@@ -12,11 +12,13 @@ import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
+import it.pagopa.interop.common.eservice.infrastructure.PersonalDataUserMessage;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.web.eservice.application.WebEServiceCreationCommand;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
@@ -35,6 +37,7 @@ public class WebEServiceGateway implements EServiceGateway {
     private final EntityStore entityStore;
     private final WebEServiceGeneralDataGateway generalDataGateway;
     private final ProducerEServiceDetailPage producerEServiceDetailPage;
+    private final EServiceEditPage eServiceEditPage;
     private final Snackbar snackbar;
 
 
@@ -56,6 +59,14 @@ public class WebEServiceGateway implements EServiceGateway {
     @Override
     public void tryUpdateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        eServiceEditPage.navigateTo(eServiceRef.id().toString(), descriptorRef.id().toString());
+        eServiceEditPage.assertLoaded();
+        eServiceEditPage.generalDataForm().setEServiceDescription(description);
+        eServiceEditPage.saveDraftAndProceed();
     }
 
     @Override
@@ -131,7 +142,9 @@ public class WebEServiceGateway implements EServiceGateway {
 
     @Override
     public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
-        throw new UnsupportedOperationException("Personal-data rejection is not supported on the WEB channel");
+        assertThat(PersonalDataUserMessage.matches(snackbar.getErrorMessage(), field, category))
+                .as("Expected an error snackbar reporting personal data in %s for %s", field.property(), category)
+                .isTrue();
     }
 
     @Override

@@ -47,6 +47,11 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        throw new UnsupportedOperationException("Draft description attempt is not supported on the M2M channel; use the metadata update");
+    }
+
+    @Override
     public void updateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command) {
         M2MEServiceUpdateCommand m2mCommand = requireM2MCommand(command);
         executeUpdate(eServiceRef, m2mCommand, true);

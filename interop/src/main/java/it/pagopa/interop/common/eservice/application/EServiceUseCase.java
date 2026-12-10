@@ -38,6 +38,12 @@ public class EServiceUseCase {
         eServiceGateway.tryUpdateEServiceMetadata(eService.getRef(), command);
     }
 
+    public void tryUpdateDraftDescription(EService eService, String description) {
+        var draft = eService.findDraftDescriptor().orElseThrow(() ->
+                new IllegalStateException("No draft descriptor for e-service " + eService.getId()));
+        eServiceGateway.tryUpdateDraftDescription(eService.getRef(), draft.getRef(), description);
+    }
+
     public void updateEServiceMetadata(EService eService, EServiceUpdateCommand command) {
         eServiceGateway.updateEServiceMetadata(eService.getRef(), command);
     }

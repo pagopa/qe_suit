@@ -20,6 +20,8 @@ public interface EServiceGateway extends Plugin<Channel> {
 
     void tryUpdateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command);
 
+    void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description);
+
     void updateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command);
 
     void shouldFailToUpdateEServiceMetadata(EServiceUpdateFailureReason reason);

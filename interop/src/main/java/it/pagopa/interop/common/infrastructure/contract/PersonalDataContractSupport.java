@@ -4,10 +4,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
-import it.pagopa.interop.bff.eservice.infrastructure.BffPersonalDataProblemValidator;
 import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
 import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.infrastructure.PersonalDataProblem;
+import it.pagopa.interop.common.eservice.infrastructure.PersonalDataUserMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -52,7 +52,7 @@ public final class PersonalDataContractSupport {
             throw new AssertionError("BFF personal-data Problem must contain a userMessage");
         }
         String message = messageNode.textValue();
-        if (BffPersonalDataProblemValidator.matches(message, field,
+        if (PersonalDataUserMessage.matches(message, field,
                 EServicePersonalDataCategory.valueOf(sample.name()))) {
             return;
         }

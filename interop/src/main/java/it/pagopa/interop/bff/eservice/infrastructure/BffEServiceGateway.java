@@ -91,6 +91,11 @@ public class BffEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        throw new UnsupportedOperationException("Draft description attempt is not supported on the BFF channel; use the metadata update");
+    }
+
+    @Override
     public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
         var response = lastApiResponseStore.getLastResponse();
         assertThat(response).as("Response of the e-service operation under test").isNotNull();

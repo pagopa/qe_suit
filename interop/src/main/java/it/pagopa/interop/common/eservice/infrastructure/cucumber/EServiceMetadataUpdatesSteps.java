@@ -39,6 +39,13 @@ public class EServiceMetadataUpdatesSteps {
     private EService initialEService;
     private Map<String, String> requestedMetadata = Map.of();
 
+    @When("un {userRole} di/del {tenant} tenta di salvare la descrizione {string} per la bozza dell'e-service {string}")
+    public void tryUpdateDraftDescription(InteropRole role, Tenant producer, String description, String alias) {
+        EService eService = entityStore.getByAliasOrThrow(alias, EService.class);
+        interopJourney.withProducer(producer, role);
+        eServiceUseCase.tryUpdateDraftDescription(eService, description);
+    }
+
     @Then("la modifica della descrizione dell'e-service viene rifiutata per dati personali di categoria {personalDataCategory}")
     public void shouldRejectDescriptionForPersonalData(EServicePersonalDataCategory category) {
         eServiceUseCase.shouldRejectLastOperationForPersonalData(EServicePersonalDataField.DESCRIPTION, category);
