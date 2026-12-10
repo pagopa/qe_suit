@@ -40,7 +40,7 @@ public interface ProducerKeychainCreatePage extends Page {
         PollingUtils.pollUntil(
                 () -> !pageTitle().read().isBlank(),
                 isLoaded -> isLoaded,
-                "EService edit page did not load within the expected time"
+                "Producer Keychain Create page did not load within the expected time"
         );
     }
 }

@@ -33,7 +33,7 @@ public interface ProducerEServiceListPage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "EService view page did not load within the expected time"
+                "Producer EService List page did not load within the expected time"
         );
 
     }

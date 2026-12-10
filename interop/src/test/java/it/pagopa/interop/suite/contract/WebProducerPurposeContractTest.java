@@ -84,8 +84,8 @@ public class WebProducerPurposeContractTest {
 
     private static void backButtonAbsenceCheck() {
         IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle richieste']"),
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
                         Gettable.FindPolicy.PRESENT))
-                .as("Back to requests link should not be present").isFalse();
+                .as("Link should not be present").isFalse();
     }
 }

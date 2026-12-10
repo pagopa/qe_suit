@@ -294,9 +294,9 @@ public class WebConsumerEServiceTemplateDetailsPageContractTest {
 
     private static void backButtonAbsenceCheck(SoftAssertions softly) {
         IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        softly.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle richieste']"),
+        softly.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna al catalogo']"),
                         Gettable.FindPolicy.PRESENT))
-                .as("Back to requests link should not be present").isFalse();
+                .as("Link should not be present").isFalse();
     }
 }
 

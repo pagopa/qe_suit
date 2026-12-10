@@ -37,7 +37,7 @@ public interface ProducerEServiceTemplateCreatePage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "Purpose edit page did not load within the expected time"
+                "Producer EService Template Create page did not load within the expected time"
         );
     }
 }

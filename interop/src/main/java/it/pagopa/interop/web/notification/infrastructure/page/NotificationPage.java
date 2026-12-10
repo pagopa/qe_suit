@@ -27,7 +27,7 @@ public interface NotificationPage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "Organization certifier attribute page did not load within the expected time"
+                "Notification page did not load within the expected time"
         );
     }
 }

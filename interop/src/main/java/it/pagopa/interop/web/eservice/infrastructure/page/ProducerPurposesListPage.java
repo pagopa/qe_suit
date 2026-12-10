@@ -62,7 +62,7 @@ public interface ProducerPurposesListPage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "EService view page did not load within the expected time"
+                "Producer Purposes List page did not load within the expected time"
         );
     }
 }
