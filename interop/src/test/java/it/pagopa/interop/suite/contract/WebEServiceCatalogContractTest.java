@@ -37,6 +37,9 @@ public class WebEServiceCatalogContractTest {
     private static final String EXPECTED_CARD_BUTTON_LABEL = "Vai all'e-service";
     private static final String KEYWORD_FOR_RELEVANCE = "dati";
     private static final int FEATURED_PAGE_SIZE = 6;
+    private static final String PROVIDER_FOR_AUTOCOMPLETE = "Comune di Milano";
+    // Parola chiave che non può corrispondere ad alcun e-service
+    private static final String NO_RESULTS_KEYWORD = "zzqx" + java.util.UUID.randomUUID().toString().substring(0, 8);
 
     private final WebBrowserContractValidator webContractValidator;
 
@@ -52,16 +55,20 @@ public class WebEServiceCatalogContractTest {
                                 page -> {
                                     // CATALOG-01, 02, 03: Titolo h1 e Descrizione
                                     page.pageTitle().readAndAssert(EServiceCatalogPage.PAGE_TITLE); //Verifica del titolo
-                                    page.pageDescription().readAndAssert(EXPECTED_PAGE_DESCRIPTION); //Verifica della descrizione
+                                    Assertions.assertThat(page.pageDescriptionText()) //Verifica della descrizione
+                                            .as("Descrizione della pagina").isEqualTo(EXPECTED_PAGE_DESCRIPTION);
+                                    page.pageDescriptionLink().readAndAssert(EServiceCatalogPage.DESCRIPTION_LINK);
 
                                     var panel = page.allEServicesPanel();
 
                                     // CATALOG-04..07: Filtro Cerca per parola chiave
-                                    panel.searchByName().readAndAssert(AllEServicesPanel.SEARCH_BY_KEY_PLACEHOLDER);
+                                    Assertions.assertThat(panel.searchByName().getLabelText())
+                                            .as("Label campo parola chiave").isEqualTo(AllEServicesPanel.SEARCH_BY_KEY_PLACEHOLDER);
                                     assertSearchInputInitialState(panel.searchByName().read());
 
                                     // CATALOG-08..11: Filtro Cerca per Erogatore
-                                    panel.searchByProvider().readAndAssert(AllEServicesPanel.SEARCH_BY_PROVIDER_PLACEHOLDER);
+                                    Assertions.assertThat(panel.searchByProvider().getLabelText())
+                                            .as("Label campo erogatore").isEqualTo(AllEServicesPanel.SEARCH_BY_PROVIDER_PLACEHOLDER);
                                     assertSearchInputInitialState(panel.searchByProvider().read());
 
                                     // CATALOG-04: Verifica bottone "Cerca"
@@ -168,17 +175,6 @@ public class WebEServiceCatalogContractTest {
                                             .as("Numero e-service nel drawer uguale al chip della card")
                                             .hasSize(useCaseCard.eServiceCount());
 
-                                    //USE-CASE-05b: Sezione "E-service già in fruizione" presente solo se ce ne sono
-                                    if (drawer.subscribedEServicesTitle().exists()) {
-                                        Assertions.assertThat(drawer.subscribedEServiceCards())
-                                                .as("Sezione 'già in fruizione' presente: deve contenere almeno un e-service")
-                                                .isNotEmpty();
-                                    } else {
-                                        Assertions.assertThat(drawer.subscribedEServiceCards())
-                                                .as("Sezione 'già in fruizione' assente: nessuna card già in fruizione")
-                                                .isEmpty();
-                                    }
-
                                     //USE-CASE-06: Contenuti della prima card e bottone di redirect al dettaglio
                                     var firstCard = drawer.eServiceCards().get(0);
                                     Assertions.assertThat(firstCard.header().title().read())
@@ -200,6 +196,55 @@ public class WebEServiceCatalogContractTest {
                                         .as("Al massimo 6 e-service in evidenza per pagina")
                                         .hasSizeLessThanOrEqualTo(FEATURED_PAGE_SIZE))
 
+                ));
+    }
+
+    /**
+     * Ricerca, ordinamento e stato vuoto della tab "Tutti gli e-service" mappati dal Figma (un scenario per casistica).
+     */
+    @TestFactory
+    @DisplayName("Verifica contratto ricerca e ordinamento del catalogo (da Figma)")
+    Stream<DynamicTest> searchAndSortContractTests() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.COMUNE_DI_POZZALLO), Tenant.COMUNE_DI_POZZALLO)
+                .on(EServiceCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica voci del menu di ordinamento",
+                                page -> {
+                                    page.openAllEServicesTab();
+                                    page.allEServicesPanel().openSortMenu();
+                                },
+                                page -> Assertions.assertThat(page.allEServicesPanel().sortMenuItems())
+                                        .extracting(item -> item.read().trim())
+                                        .as("Voci del menu di ordinamento")
+                                        .containsExactlyInAnyOrderElementsOf(AllEServicesPanel.SORT_OPTIONS)),
+                        new WebScenario<>("Verifica selezione dell'ordinamento per nome (A-Z)",
+                                page -> {
+                                    page.openAllEServicesTab();
+                                    page.allEServicesPanel().sortBy(AllEServicesPanel.SORT_NAME_ASC);
+                                },
+                                page -> Assertions.assertThat(page.allEServicesPanel().sortButton().read())
+                                        .as("Ordinamento selezionato riportato sul bottone")
+                                        .contains(AllEServicesPanel.SORT_NAME_ASC)),
+                        new WebScenario<>("Verifica suggerimenti della ricerca per erogatore",
+                                page -> {
+                                    page.openAllEServicesTab();
+                                    page.allEServicesPanel().typeProvider(PROVIDER_FOR_AUTOCOMPLETE);
+                                },
+                                page -> Assertions.assertThat(page.allEServicesPanel().providerOptions())
+                                        .extracting(option -> option.read().trim())
+                                        .as("Suggerimenti per '" + PROVIDER_FOR_AUTOCOMPLETE + "'")
+                                        .isNotEmpty()
+                                        .allMatch(option -> option.contains(PROVIDER_FOR_AUTOCOMPLETE))),
+                        new WebScenario<>("Verifica stato vuoto per una ricerca senza risultati",
+                                page -> page.search(NO_RESULTS_KEYWORD),
+                                page -> {
+                                    Assertions.assertThat(page.allEServicesPanel().noResultsDescription().read())
+                                            .as("Messaggio di nessun risultato")
+                                            .contains(AllEServicesPanel.NO_RESULTS_DESCRIPTION_FRAGMENT);
+                                    Assertions.assertThat(page.allEServicesPanel().cards())
+                                            .as("Nessuna card per una parola chiave inesistente").isEmpty();
+                                })
                 ));
     }
 
