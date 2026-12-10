@@ -2,14 +2,18 @@ package it.pagopa.send.web.helpdesk.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -70,6 +74,28 @@ public interface AggregatesPage extends Page {
         // il cestino con la sua icona
         @XPath(".//button[@aria-label=\"Cancella aggregato\" and .//*[@data-testid=\"DeleteIcon\"]]")
         Button deleteButton();
+    }
+
+    // spinner a tutta pagina, aperto durante le chiamate al backend (l'attributo è "dataid-test" nel front)
+    @XPath("//*[@dataid-test=\"spinner\"]")
+    Component spinner();
+
+    // notifica di errore mostrata quando la chiamata fallisce; si chiude da sola dopo 5 secondi
+    @XPath("//*[contains(@class, 'MuiAlert-filledError')]")
+    Component errorAlert();
+
+    /**
+     * Attende la fine del caricamento delle aggregazioni, cioè la chiusura dello spinner. Se il backend non risponde
+     * (es. ambiente spento) lo spinner resta aperto e l'attesa fallisce.
+     */
+    default void waitUntilAggregatesLoaded() {
+        PollingUtils.pollUntil(
+                () -> spinner().exists(FindPolicy.VISIBLE),
+                visible -> !visible,
+                Duration.ofSeconds(30),
+                Duration.ofMillis(250),
+                "Caricamento delle aggregazioni non concluso: il backend non ha risposto"
+        );
     }
 
     @Override

@@ -1,5 +1,6 @@
 package it.pagopa.send.suite.contract;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.infrastructure.contract.browser.WebContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.TableCell;
@@ -52,7 +53,6 @@ public class WebHelpdeskAggregatesContractTest {
     private static final String EMPTY_LIST = "Non ci sono elementi da visualizzare";
     // gg/mm/aaaa hh:mm:ss
     private static final String DATE_TIME = "\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}";
-
     private final WebContractValidator webContractValidator;
     private final CurrentUserSession currentUserSession;
     private final Environment environment;
@@ -105,7 +105,11 @@ public class WebHelpdeskAggregatesContractTest {
                         openAggregates(),
                         login -> {
                             AggregatesPage page = login.aggregates();
+                            // la lista è vuota anche durante il caricamento o se la chiamata fallisce
+                            page.waitUntilAggregatesLoaded();
                             Assumptions.assumeTrue(page.aggregateRows().isEmpty(), "l'ambiente ha delle aggregazioni");
+                            Assertions.assertThat(page.errorAlert().exists(FindPolicy.PRESENT))
+                                    .as("notifica di errore: la lista è vuota perché la chiamata è fallita").isFalse();
                             Assertions.assertThat(page.aggregatesTable().readCurrentRows()).containsExactly(List.of(EMPTY_LIST));
                         }
                 ),
