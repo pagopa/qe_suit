@@ -706,7 +706,23 @@ public class WebEServiceDetailsCatalogPageContractTest {
                         },
                         page -> Assertions.assertThat(page.purposeTemplatesPanel().filtersButton().read().trim())
                                 .as("Advanced filters badge")
-                                .matches(EServicePurposeTemplatesPanel.BTN_ADVANCED_FILTERS + "\\s*1"))
+                                .matches(EServicePurposeTemplatesPanel.BTN_ADVANCED_FILTERS + "\\s*1")),
+                // Figma p35: filtro attivo senza risultati. Il template ha come destinatari i privati
+                // (creato per PagoPA, GSP), quindi il filtro "Pubbliche amministrazioni" lo esclude.
+                new WebScenario<>("Should show the empty state when the target tenant filter excludes every template",
+                        page -> {
+                            page.openPurposeTemplatesTab();
+                            page.purposeTemplatesPanel().filtersButton().click();
+                            page.purposeTemplatesFiltersDrawer()
+                                    .applyTargetTenantFilter(EServicePurposeTemplatesFiltersDrawer.TARGET_TENANT_PA);
+                        },
+                        page -> {
+                            EServicePurposeTemplatesPanel panel = page.purposeTemplatesPanel();
+                            panel.emptyStateTitle().readAndAssert(EServicePurposeTemplatesPanel.EMPTY_STATE_TITLE);
+                            Assertions.assertThat(panel.emptyStateDescription().read())
+                                    .as("Empty state description")
+                                    .contains(EServicePurposeTemplatesPanel.EMPTY_STATE_DESCRIPTION);
+                        })
         ));
     }
 
