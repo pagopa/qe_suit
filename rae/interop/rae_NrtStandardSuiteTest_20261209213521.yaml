@@ -1,7 +1,7 @@
 rae:
-  release: ''
+  release: '[RELEASE 2.26.0]'
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-20084'
   data_ora: '2026-12-09T21:10:58Z'
   durata: 00:23:46
   numero_ko: 500
