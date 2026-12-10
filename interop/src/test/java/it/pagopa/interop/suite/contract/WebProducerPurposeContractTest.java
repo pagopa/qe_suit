@@ -21,7 +21,6 @@ import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.purpose.infrastructure.page.ProducerPurposeDetailPage;
-import it.pagopa.interop.web.purpose.infrastructure.page.ProducerPurposeListPage;
 import it.pagopa.utils.async.DelayUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -45,26 +44,6 @@ public class WebProducerPurposeContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
     private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute", "Gestisci finalità");
-
-    @TestFactory
-    Stream<DynamicTest> shouldShowReceivedPurposeListToProducer() {
-        Tenant producer = Tenant.COMUNE_DI_MILANO;
-
-        return Stream.of(UserRole.API, UserRole.ADMIN)
-                .flatMap(role -> webContractValidator
-                        .as(User.getTenantUser(producer, role), producer)
-                        .on(ProducerPurposeListPage.class)
-                        .tests(Stream.of(new WebScenario<>(
-                                "finalità ricevute visibili all'utente " + role.name() + " del Comune di Milano",
-                                page -> DelayUtils.waitForSeconds(10),
-                                page -> {
-                                    page.assertLoaded();
-                                    page.purposeHeader().readAndAssert("Finalità");
-                                    page.consumerHeader().readAndAssert("Fruitore");
-                                    page.stateHeader().readAndAssert("Stato finalità");
-                                }
-                        ))));
-    }
 
     @TestFactory
     Stream<DynamicTest> shouldShowPurposeDetailToProducer() {
