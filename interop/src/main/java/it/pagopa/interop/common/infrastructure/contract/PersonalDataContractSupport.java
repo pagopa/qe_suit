@@ -3,8 +3,6 @@ package it.pagopa.interop.common.infrastructure.contract;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
-import it.pagopa.infrastructure.contract.http.HttpContractStages;
-import it.pagopa.infrastructure.contract.http.TargetExpression;
 import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.interop.bff.eservice.infrastructure.BffPersonalDataProblemValidator;
 import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
@@ -17,15 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static it.pagopa.interop.common.eservice.domain.EServicePersonalDataField.DESCRIPTION;
-import static it.pagopa.interop.common.eservice.domain.EServicePersonalDataField.NAME;
-
 /**
- * Declares a personal-data expectation for each supplied e-service name and/or description target and
- * category. Because the Interop policies plan personal-data scenarios only on declared targets, these
- * declarations also select where the mutations are sent. Each expectation checks HTTP 400, error code
+ * Expectations for personal-data rejections, to be declared with {@code .targets(...)} for each category
+ * and e-service field. Because the Interop policies plan personal-data scenarios only on declared targets,
+ * those declarations also select where the mutations are sent. Each expectation checks HTTP 400, error code
  * {@code 001-0079} and, for enriched responses, the expected field and category in BFF {@code userMessage}
- * or M2M {@code errors[].detail}. Other mutations and their expectations are unchanged.
+ * or M2M {@code errors[].detail}.
  * BFF assertions expect the default Italian copy returned without an {@code Accept-Language} preference.
  */
 public final class PersonalDataContractSupport {
@@ -39,47 +34,14 @@ public final class PersonalDataContractSupport {
     private PersonalDataContractSupport() {
     }
 
-    /** A payload target and the e-service field it represents. */
-    public record PersonalDataTarget<T>(EServicePersonalDataField field, TargetExpression<T> expression) {
+    public static Consumer<Response> bffRejectsPersonalData(
+            ObjectMapper mapper, String operation, EServicePersonalDataField field, PersonalDataSample sample) {
+        return response -> assertBff(response, mapper, operation, field, sample);
     }
 
-    public static <T> PersonalDataTarget<T> nameAt(TargetExpression<T> expression) {
-        return new PersonalDataTarget<>(NAME, expression);
-    }
-
-    public static <T> PersonalDataTarget<T> descriptionAt(TargetExpression<T> expression) {
-        return new PersonalDataTarget<>(DESCRIPTION, expression);
-    }
-
-    @SafeVarargs
-    public static <T> HttpContractStages.PayloadStage<T> bff(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            PersonalDataTarget<T>... targets
-    ) {
-        return configure(stage, mapper, operation, Channel.BFF, targets);
-    }
-
-    @SafeVarargs
-    public static <T> HttpContractStages.PayloadStage<T> m2m(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            PersonalDataTarget<T>... targets
-    ) {
-        return configure(stage, mapper, operation, Channel.M2M, targets);
-    }
-
-    private static <T> HttpContractStages.PayloadStage<T> configure(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            Channel channel, PersonalDataTarget<T>[] targets
-    ) {
-        for (PersonalDataTarget<T> target : targets) {
-            for (PersonalDataSample sample : PersonalDataSample.values()) {
-                Consumer<Response> expectation = channel == Channel.BFF
-                        ? response -> assertBff(response, mapper, operation, target.field(), sample)
-                        : response -> assertM2m(response, mapper, operation, target.field(), sample);
-                stage.targets(sample.scenario(), expectation, List.of(target.expression()));
-            }
-        }
-        return stage;
+    public static Consumer<Response> m2mRejectsPersonalData(
+            ObjectMapper mapper, String operation, EServicePersonalDataField field, PersonalDataSample sample) {
+        return response -> assertM2m(response, mapper, operation, field, sample);
     }
 
     public static void assertBff(Response response, ObjectMapper mapper, String operation, EServicePersonalDataField field,
@@ -128,7 +90,7 @@ public final class PersonalDataContractSupport {
 
     private static boolean matchesM2mDetail(String detail, EServicePersonalDataField field, PersonalDataSample sample) {
         String prefix = "The field \"" + field.property() + "\" contains personal data: ";
-        String suffix = ". Remove this information and retry.";
+        String suffix = ". Edit the text and try again.";
         if (!detail.startsWith(prefix) || !detail.endsWith(suffix)) {
             return false;
         }
@@ -140,6 +102,4 @@ public final class PersonalDataContractSupport {
         LOG.warn("Personal-data rejection accepted; classificazione non verificata: operation={}, field={}, scenario={}",
                 operation, field.property(), sample.scenario());
     }
-
-    private enum Channel { BFF, M2M }
 }

@@ -31,7 +31,6 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
         @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "json:target/cucumber-reports/dpia-report.json," + "html:target/cucumber-reports/dpia-report.html"),
         @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "it.pagopa.interop"),
 
-        @ConfigurationParameter(key = "contract.fuzz.scenarios.exclude", value = ""),
         @ConfigurationParameter(
                 key = "contract.fuzz.scenarios.include",
                 value = PersonalDataContractSuiteTest.PII_SCENARIOS

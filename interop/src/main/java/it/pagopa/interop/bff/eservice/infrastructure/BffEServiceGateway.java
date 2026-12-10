@@ -29,6 +29,7 @@ import it.pagopa.interop.generated.openapi.clients.bff.model.PresignedUrl;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerEServices;
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
+import java.time.Duration;
 import lombok.RequiredArgsConstructor;
 import org.instancio.Instancio;
 import org.springframework.stereotype.Service;
@@ -217,8 +218,10 @@ public class BffEServiceGateway implements EServiceGateway {
         PresignedUrl presignedUrl = restClient.getImportEservicePresignedUrl(zipFileName)
                 .withPolling(PollingStrategy.UNTIL_SUCCESS)
                 .get();
+        // DEV. NOTE 10/12/2026: timeout allargato poiché spesso si riscontrava timeout
+        // durante le esecuzioni in parallelo
         restClient.uploadToPresignedUrl(presignedUrl.getUrl(), zipBytes)
-                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .withPolling(PollingStrategy.UNTIL_SUCCESS, Duration.ofSeconds(90), Duration.ofSeconds(1))
                 .get();
         FileResource fileResource = new FileResource().filename(zipFileName).url(presignedUrl.getUrl());
         return restClient.importEService(fileResource).withoutPolling();
