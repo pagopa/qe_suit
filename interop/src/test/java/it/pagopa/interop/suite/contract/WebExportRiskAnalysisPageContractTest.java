@@ -13,6 +13,7 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.web.dev_tools.infrastructure.page.ExportRiskAnalysisPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -58,9 +59,41 @@ public class WebExportRiskAnalysisPageContractTest {
                                     Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
                                     Assertions.assertThat(page.title().read()).as("The page title must be correct").isEqualTo(EXPECTED_TITLE);
                                     Assertions.assertThat(page.subtitle().read()).as("The page subtitle must be correct").isEqualTo(EXPECTED_SUBTITLE);
+                                    assertExitDialog(page);
                                 }
                         )
                 ));
+    }
+
+    /** Must be the last step of a scenario because "Esci" navigates away. */
+    private void assertExitDialog(ExportRiskAnalysisPage page) {
+        String value = "test-exit-dialog";
+        page.institutionalPurposeInput().cleanAndWriteAndAssert(value);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the page").endsWith("/export-analisi-del-rischio");
+        Assertions.assertThat(page.institutionalPurposeInput().read()).as("Entered value must be preserved").isEqualTo(value);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                () -> currentUrl(),
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the dev tools page"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private static void breadcrumbsAbsenceCheck() {

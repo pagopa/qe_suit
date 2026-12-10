@@ -5,6 +5,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/tool-sviluppo/export-analisi-del-rischio")
@@ -12,6 +14,12 @@ public interface ExportRiskAnalysisPage extends Page {
 
     @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
     Link exitLink();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
+
+    @XPath(".//input[@id='answers.institutionalPurpose']")
+    TextField institutionalPurposeInput();
 
     @XPath(".//h1")
     Label title();
