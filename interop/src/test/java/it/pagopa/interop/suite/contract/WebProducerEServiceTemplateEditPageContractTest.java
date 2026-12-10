@@ -3,7 +3,6 @@ package it.pagopa.interop.suite.contract;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;

@@ -8,7 +8,6 @@ import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Stepper;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.GeneralInfoCreateStep;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/template-eservice/crea")
