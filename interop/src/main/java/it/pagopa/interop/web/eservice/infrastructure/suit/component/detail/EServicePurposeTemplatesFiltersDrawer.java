@@ -17,6 +17,8 @@ public interface EServicePurposeTemplatesFiltersDrawer extends Component {
     String SECTION_TARGET_TENANT = "Ente destinatario";
     String BTN_REMOVE_FILTERS = "Rimuovi filtri";
     String BTN_APPLY_FILTERS = "Applica filtri";
+    // Opzione "Ente destinatario" per le PA (testo dal Figma, cards template p33)
+    String TARGET_TENANT_PA = "Pubbliche amministrazioni";
 
     @XPath(".//*[self::h5 or self::h6 or self::h2][normalize-space()='" + TITLE + "']")
     Label title();
@@ -39,6 +41,18 @@ public interface EServicePurposeTemplatesFiltersDrawer extends Component {
      */
     default void applyFirstTargetTenantFilter() {
         targetTenantOptions().get(0).click();
+        applyFiltersButton().click();
+    }
+
+    /**
+     * Seleziona l'opzione di "Ente destinatario" con il testo indicato e applica i filtri.
+     */
+    default void applyTargetTenantFilter(String option) {
+        targetTenantOptions().stream()
+                .filter(label -> label.read() != null && label.read().trim().equals(option))
+                .findFirst()
+                .orElseThrow(() -> new java.util.NoSuchElementException("Opzione 'Ente destinatario' non trovata: " + option))
+                .click();
         applyFiltersButton().click();
     }
 }
