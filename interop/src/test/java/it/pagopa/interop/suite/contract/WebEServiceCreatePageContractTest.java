@@ -109,7 +109,9 @@ public class WebEServiceCreatePageContractTest {
                                     assertDelegationsSection(form.delegationsSection());
                                     assertSignalHubSection(form.signalHubSection());
                                     assertSubmitAction(page);
+                                    //--Start assertions for QA-18872 - QA-19844
                                     assertExitDialog(page);
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

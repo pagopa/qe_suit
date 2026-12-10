@@ -25,6 +25,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.RandomUtils;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -159,8 +160,6 @@ public class WebEServiceContractTest {
                             Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
                             //--End assertions for QA-18872 - QA-19844
 
-                            assertExitDialogBackToEditingKeepsUserOnPage(page);
-
                             page.generalDataForm().saveDraft();
                             page.thresholdAndAttributeForm().assertLoaded();
                             page.thresholdAndAttributeForm().saveDraftButton().click();
@@ -169,6 +168,13 @@ public class WebEServiceContractTest {
                         page -> page.technicalSpecsForm()
                                 .formatsHint()
                                 .readAndAssert("Puoi caricare solo file con estensione .yaml, .json")
+                ), new WebScenario<>(
+                        "modale di uscita nella pagina di modifica: 'Torna alla compilazione' mantiene la pagina, 'Esci' riporta alla lista",
+                        page -> {},
+                        //--Start assertions for QA-18872 - QA-19844
+                        WebEServiceContractTest::assertExitDialog
+                        //--End assertions for QA-18872 - QA-19844
+
                 )));
     }
 
@@ -245,7 +251,12 @@ public class WebEServiceContractTest {
                 )));
     }
 
-    private static void assertExitDialogBackToEditingKeepsUserOnPage(EServiceEditPage page) {
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
+    }
+
+    /** Must be the last step of a scenario because "Esci" navigates away. */
+    private static void assertExitDialog(EServiceEditPage page) {
         String newDescription = RandomUtils.randomAlphanumericName("descrizione-modificata", 12);
         page.generalDataForm().setEServiceDescription(newDescription);
         page.exitLink().click();
@@ -259,12 +270,19 @@ public class WebEServiceContractTest {
         dialog.backToEditingButton().click();
         dialog.awaitClosed();
 
-        Assertions.assertThat(WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl())
-                .as("User must stay on the edit page")
-                .contains("/modifica");
+        Assertions.assertThat(currentUrl()).as("User must stay on the edit page").contains("/modifica");
         Assertions.assertThat(page.generalDataForm().getEServiceDescription())
                 .as("Edited value must be preserved")
                 .isEqualTo(newDescription);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebEServiceContractTest::currentUrl,
+                url -> url.endsWith("/erogazione/e-service"),
+                "User was not redirected to the producer e-service list"
+        );
     }
 
     private static void backButtonAbsenceCheck(String text) {

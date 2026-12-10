@@ -23,6 +23,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.SignalHubSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.EServiceSummaryCard.Field;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -87,9 +88,46 @@ public class WebEServiceCreateFromTemplateContractTest {
                                     assertSignalHubSection(page.signalHubSection());
                                     assertInstanceLabelSection(page.instanceLabelSection(), template);
                                     assertSubmitAction(page);
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    assertExitDialog(page);
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));
+    }
+
+    /**
+     * Verifies the exit confirmation dialog after entering data. Must be the last step of the scenario
+     * because "Esci" navigates away.
+     */
+    private static void assertExitDialog(EServiceCreateFromTemplatePage page) {
+        var input = page.instanceLabelSection().instanceLabelInput();
+        input.fill(SAMPLE_INSTANCE_LABEL);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        assertThat(currentUrl()).as("User must stay on the create from template page").contains("/crea");
+        assertThat(input.read()).as("Entered value must be preserved").isEqualTo(SAMPLE_INSTANCE_LABEL);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebEServiceCreateFromTemplateContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the producer e-service list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private EServiceTemplate preparePublishedTemplate() {
