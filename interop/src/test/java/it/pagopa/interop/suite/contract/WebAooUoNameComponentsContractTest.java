@@ -122,7 +122,7 @@ public class WebAooUoNameComponentsContractTest {
         Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
 
         return webContractValidator
-                .as(User.getTenantAdmin(producer), producer)
+                .as(User.getTenantAdmin(consumer), consumer)
                 .on(ConsumerAgreementDetailsPage.class, agreement.getId().toString())
                 .tests(Stream.of(
                         new WebScenario<>("Verifica campo con nome AOO e UO",
