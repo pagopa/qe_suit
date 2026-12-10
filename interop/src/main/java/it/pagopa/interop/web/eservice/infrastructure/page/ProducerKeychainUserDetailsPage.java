@@ -41,7 +41,7 @@ public interface ProducerKeychainUserDetailsPage extends Page {
     default void assertLoaded() {
         PollingUtils.pollUntil(
                 () -> breadcrumbs().exists(FindPolicy.VISIBLE)
-                        && "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci utente" //--Start assertions for QA-18872 - QA-19844
+                        && "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci utente del portachiavi" //--Start assertions for QA-18872 - QA-19844
                         .equals(breadcrumbs().getPath())
                         && pageTitle().get(FindPolicy.VISIBLE).isPresent()
                         && !pageTitle().read().isBlank()
