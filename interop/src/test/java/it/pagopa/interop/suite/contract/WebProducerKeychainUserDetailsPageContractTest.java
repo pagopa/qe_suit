@@ -61,7 +61,7 @@ public class WebProducerKeychainUserDetailsPageContractTest {
             "Erogazione",
             "Portachiavi erogatore",
             "Gestisci portachiavi",
-            "Gestisci utente del portachiavi"           //--Start assertions for QA-18872 - QA-19844
+            "Gestisci utente del portachiavi"
     );
 
     private static final String REMOVE_FROM_KEYCHAIN_LABEL = "Rimuovi dal portachiavi";
