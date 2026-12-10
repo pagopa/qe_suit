@@ -4,6 +4,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Label;
 
+import java.util.List;
+
 /**
  * Pannello della tab "Requisiti di accesso" del dettaglio e-service (catalogo, lato fruitore):
  * soglie di chiamate API (standard e personalizzate) e attributi richiesti.
@@ -79,4 +81,15 @@ public interface EServiceEntryRequirementsPanel extends Component {
 
     @XPath(".//section[.//h3[normalize-space()='" + SUBSECTION_DECLARED_ATTRIBUTES + "']]//*[contains(@class, 'MuiCardHeader-title')]")
     Label noDeclaredAttributesMessage();
+
+    //----------REQUISITI CERTIFICATI (Figma p31: "Requisito N | Attributi certificati", attributi in OR)---------
+    // Da confermare al primo run (mappato da Figma, senza HTML): card ancorata al testo "Requisito",
+    // il testo letto contiene titolo, indicazione, nomi degli attributi e separatori "OPPURE".
+    String REQUIREMENT_PREFIX = "Requisito";
+    // Da Figma, ricostruito dal text layer ("Possiedi almeno uno di questi attributi.")
+    String REQUIREMENT_HINT_FRAGMENT = "almeno uno di questi attributi";
+    String OR_SEPARATOR = "OPPURE";
+
+    @XPath(".//*[contains(@class, 'MuiCard-root')][.//*[starts-with(normalize-space(), '" + REQUIREMENT_PREFIX + "')]]")
+    List<Label> certifiedRequirementCards();
 }

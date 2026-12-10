@@ -6,10 +6,11 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
 
+import java.util.List;
+
 /**
  * Pannello della tab "Template finalità" del dettaglio e-service (catalogo, lato fruitore).
- * Mappato sullo stato di un e-service senza template finalità collegati (lista vuota):
- * righe dei template e drawer "Filtri avanzati" da aggiungere con l'HTML di un e-service con template.
+ * Lista vuota mappata da HTML; risultati e badge filtri mappati da Figma (p33-35), da confermare al primo run.
  */
 public interface EServicePurposeTemplatesPanel extends Component {
 
@@ -32,11 +33,12 @@ public interface EServicePurposeTemplatesPanel extends Component {
     Label description();
 
     //----------RICERCA---------
-    @XPath(".//label[@for='q']")
+    // Selettori sull'input (non sulla label); il testo della label si legge con getLabelText()
+    @XPath(".//input[@id='q' or @name='q']")
     TextField searchByName();
 
-    // Autocomplete con id dinamico: ancorato alla label
-    @XPath(".//label[normalize-space()='" + SEARCH_BY_CREATOR_LABEL + "']")
+    // Autocomplete con id dinamico: input ancorato alla label
+    @XPath(".//label[normalize-space()='" + SEARCH_BY_CREATOR_LABEL + "']/following::input[@role='combobox'][1]")
     TextField searchByCreator();
 
     @XPath(".//button[@aria-label='Open the dropdown menu']")
@@ -45,8 +47,13 @@ public interface EServicePurposeTemplatesPanel extends Component {
     @XPath(".//form//button[@type='submit'][normalize-space()='" + BTN_SEARCH + "']")
     Button searchButton();
 
-    @XPath(".//button[normalize-space()='" + BTN_ADVANCED_FILTERS + "']")
+    // starts-with: con filtri applicati il testo diventa "Filtri avanzati N" (Figma p35)
+    @XPath(".//button[starts-with(normalize-space(), '" + BTN_ADVANCED_FILTERS + "')]")
     Button filtersButton();
+
+    //----------RISULTATI (Figma p33; da confermare al primo run)---------
+    @XPath(".//*[contains(@class, 'MuiCard-root')]")
+    List<Label> templateCards();
 
     //----------CONTATORE---------
     // Label "<N> risultati": ancorata alla parola fissa, mai al valore
