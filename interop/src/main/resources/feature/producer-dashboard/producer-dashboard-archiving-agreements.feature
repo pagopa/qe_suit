@@ -39,6 +39,8 @@ Feature: Consultazione dei fruitori di una versione in archiviazione
       | data archiviazione | data programmata |
 
   @work-item:QA-19755
+  @ignore
+  # Il seguente scenario è riproducibile ad-hoc solo a seguito di una data-preparation
   Scenario: [PRODUCER_DASHBOARD_ARCHIVING_AGREEMENTS_EMPTY_1] Versione in archiviazione senza fruitori
 
     Come ente erogatore
