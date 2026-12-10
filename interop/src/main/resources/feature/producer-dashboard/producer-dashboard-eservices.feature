@@ -9,6 +9,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
 
   @producer-delegation-settings
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SCOPE_1] Corretta determinazione del perimetro di erogazione
 
     Come ente erogatore
@@ -47,6 +48,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | e-service sospesi in archiviazione | 0          |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ESERVICE_STATE_1] Classificazione secondo l'ultima versione non in bozza
 
     Come ente erogatore
@@ -80,6 +82,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | e-service sospesi in archiviazione | 1          |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_PENDING_AGREEMENTS_1] Conteggio delle sole richieste in attesa nel perimetro
 
     Come ente erogatore
@@ -103,6 +106,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | richieste di fruizione in attesa | 1          |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_PENDING_PURPOSES_1] Conteggio delle finalità con approvazione pendente
 
     Come ente erogatore
@@ -131,6 +135,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | finalità in attesa di approvazione | 2          |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ACTIVE_AGREEMENTS_1] Conteggio per fruizione attiva e non per ente distinto
 
     Come ente erogatore
@@ -155,6 +160,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | fruizioni attive | 2          |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ALIGNMENT_1] Classificazione disgiunta delle fruizioni per allineamento
 
     Come ente erogatore
@@ -190,6 +196,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | finalità senza fruizione        | 1          |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_AVERAGE_1] Media delle finalità attive per e-service
 
     Come ente erogatore
@@ -215,6 +222,8 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
     Then la media delle finalità attive per e-service corrisponde al rapporto arrotondato a una cifra decimale tra i conteggi iniziali con 2 finalità attive e 3 e-service aggiuntivi
 
   @work-item:QA-19755
+  @ignore
+  # Questo scenario non è riproducibile in NRT, se non dopo una data preparation
   Scenario: [PRODUCER_DASHBOARD_EMPTY_1] Panoramica di un ente senza e-service
 
     Come ente erogatore
@@ -240,6 +249,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
 
   @producer-delegation-settings
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SCOPE_INDICATORS_1] Perimetro delle fruizioni e finalità della panoramica
 
     Come ente erogatore

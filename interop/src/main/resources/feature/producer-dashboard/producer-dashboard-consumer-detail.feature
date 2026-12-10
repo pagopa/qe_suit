@@ -8,6 +8,7 @@ Feature: Consultazione del dettaglio di un fruitore nella panoramica
   Per monitorare la mia erogazione.
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_RELATION_1] Fruizioni del solo fruitore selezionato
 
     Come ente erogatore
@@ -46,6 +47,7 @@ Feature: Consultazione del dettaglio di un fruitore nella panoramica
 
   @producer-delegation-settings
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_SCOPE_1] Perimetro delle fruizioni del fruitore
 
     Come ente erogatore
@@ -97,6 +99,7 @@ Feature: Consultazione del dettaglio di un fruitore nella panoramica
     And l'elenco consultato è vuoto
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_LIST_1] Ricerca del dettaglio senza alterare il totale delle fruizioni
 
     Come ente erogatore

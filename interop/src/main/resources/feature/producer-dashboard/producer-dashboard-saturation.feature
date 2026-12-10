@@ -75,6 +75,7 @@ Feature: Consultazione della saturazione per versione degli e-service
 
   @producer-delegation-settings
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SATURATION_SCOPE_1] Perimetro delle versioni di competenza
 
     Come ente erogatore
@@ -106,6 +107,7 @@ Feature: Consultazione della saturazione per versione degli e-service
       | ES-4      | 1        | sì       |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SATURATION_SUMMARY_1] Riepilogo delle soglie indipendente dalla ricerca
 
     Come ente erogatore
@@ -144,6 +146,7 @@ Feature: Consultazione della saturazione per versione degli e-service
       | ES-2      | 1        |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SATURATION_LIST_1] Ricerca e paginazione dell'elenco per saturazione
 
     Come ente erogatore

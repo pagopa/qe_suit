@@ -4,6 +4,10 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
+import it.pagopa.interop.common.kernel.context.AuthSession;
+import it.pagopa.interop.common.kernel.domain.Delegation;
+import it.pagopa.interop.common.kernel.domain.DelegationTenant;
+import it.pagopa.interop.common.kernel.domain.Tenant;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -19,7 +23,8 @@ import static org.mockito.Mockito.*;
 class EServiceArchivingUseCaseTest {
     private final EServiceUseCase services = mock(EServiceUseCase.class);
     private final EServiceDescriptorUseCase descriptors = mock(EServiceDescriptorUseCase.class);
-    private final EServiceArchivingUseCase archiving = new EServiceArchivingUseCase(services, descriptors);
+    private final AuthSession session = mock(AuthSession.class);
+    private final EServiceArchivingUseCase archiving = new EServiceArchivingUseCase(services, descriptors, session);
 
     @ParameterizedTest
     @CsvSource({"PUBLISHED,ARCHIVING", "SUSPENDED,ARCHIVING_SUSPENDED"})
@@ -39,6 +44,9 @@ class EServiceArchivingUseCaseTest {
         order.verify(descriptors).awaitState(service, version, expected);
         order.verifyNoMoreInteractions();
         assertThat(version.getState()).isEqualTo(source);
+        verifyNoInteractions(session);
+        verify(services, never()).submitDelegatedEServiceArchiving(any(), any());
+        verify(services, never()).approveDelegatedEServiceArchiving(any());
     }
 
     @Test
@@ -132,6 +140,82 @@ class EServiceArchivingUseCaseTest {
 
         assertThatThrownBy(() -> archiving.archiveEntireEService(service)).isSameAs(failure);
         verify(descriptors, never()).awaitState(any(), any(), any());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"PUBLISHED,ARCHIVING", "SUSPENDED,ARCHIVING_SUSPENDED"})
+    void delegatesArchivingToTheActualDelegateAndApprovesAsOwner(
+            EServiceDescriptorState source, EServiceDescriptorState expected) {
+        var owner = Tenant.COMUNE_DI_POZZALLO;
+        var delegate = Tenant.COMUNE_DI_COMUN_NUOVO;
+        var original = descriptor(1, source);
+        var fresh = original.toBuilder().delegation(delegation(owner, delegate)).build();
+        var service = service(original);
+        var snapshot = mock(AuthSession.Snapshot.class);
+        when(session.snapshot()).thenReturn(snapshot);
+        when(descriptors.getDescriptor(service, original)).thenReturn(fresh);
+        when(descriptors.awaitState(service, fresh, expected))
+                .thenReturn(fresh.toBuilder().state(expected).build());
+
+        archiving.archiveEntireEService(service);
+
+        var order = inOrder(descriptors, session, services, snapshot);
+        order.verify(descriptors).getDescriptor(service, original);
+        order.verify(session).snapshot();
+        order.verify(session).set(delegate);
+        order.verify(services).submitDelegatedEServiceArchiving(service, GracePeriodDays.NUMBER_60);
+        order.verify(session).set(owner);
+        order.verify(services).approveDelegatedEServiceArchiving(service);
+        order.verify(snapshot).close();
+        order.verify(descriptors).awaitState(service, fresh, expected);
+        order.verifyNoMoreInteractions();
+        verify(services, never()).archiveEService(any(), any());
+    }
+
+    @Test
+    void restoresTheSessionAndDoesNotApproveWhenSubmissionFails() {
+        var version = descriptor(1, PUBLISHED).toBuilder()
+                .delegation(delegation(Tenant.COMUNE_DI_MILANO, Tenant.COMUNE_DI_POZZALLO)).build();
+        var service = service(version);
+        var snapshot = mock(AuthSession.Snapshot.class);
+        when(session.snapshot()).thenReturn(snapshot);
+        when(descriptors.getDescriptor(service, version)).thenReturn(version);
+        var failure = new IllegalStateException("Submission rejected");
+        doThrow(failure).when(services).submitDelegatedEServiceArchiving(service, GracePeriodDays.NUMBER_60);
+
+        assertThatThrownBy(() -> archiving.archiveEntireEService(service)).isSameAs(failure);
+
+        verify(session).set(Tenant.COMUNE_DI_POZZALLO);
+        verify(snapshot).close();
+        verify(services, never()).approveDelegatedEServiceArchiving(any());
+        verify(services, never()).archiveEService(any(), any());
+        verify(descriptors, never()).awaitState(any(), any(), any());
+    }
+
+    @Test
+    void restoresTheSessionAndDoesNotWaitForArchivingWhenApprovalFails() {
+        var version = descriptor(1, PUBLISHED).toBuilder()
+                .delegation(delegation(Tenant.COMUNE_DI_MILANO, Tenant.COMUNE_DI_POZZALLO)).build();
+        var service = service(version);
+        var snapshot = mock(AuthSession.Snapshot.class);
+        when(session.snapshot()).thenReturn(snapshot);
+        when(descriptors.getDescriptor(service, version)).thenReturn(version);
+        var failure = new IllegalStateException("Approval rejected");
+        doThrow(failure).when(services).approveDelegatedEServiceArchiving(service);
+
+        assertThatThrownBy(() -> archiving.archiveEntireEService(service)).isSameAs(failure);
+
+        verify(session).set(Tenant.COMUNE_DI_MILANO);
+        verify(snapshot).close();
+        verify(services, never()).archiveEService(any(), any());
+        verify(descriptors, never()).awaitState(any(), any(), any());
+    }
+
+    private Delegation delegation(Tenant owner, Tenant delegate) {
+        return Delegation.builder().id(UUID.randomUUID())
+                .delegator(DelegationTenant.builder().id(owner.getOrganizationId()).build())
+                .delegate(DelegationTenant.builder().id(delegate.getOrganizationId()).build())
+                .build();
     }
 
     private EService service(EServiceDescriptor... versions) {

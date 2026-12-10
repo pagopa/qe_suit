@@ -8,6 +8,7 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Per monitorare la mia erogazione.
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ARCHIVING_ALL_1] Archiviazione dell'intero e-service in Panoramica
 
   Come ente erogatore
@@ -59,6 +60,7 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
       | ES-1      | 2        | 1        | data programmata      |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ARCHIVING_PARTIAL_1] Archiviazione di una singola versione
 
   Come ente erogatore
@@ -66,19 +68,19 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
-      | alias | erogatore       | nome                             | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
-      | ES-1  | PA Dashboard 01 | Dashboard Archiviazione Parziale | 1000                        | 1000                              | automatica                          |
+      | alias | erogatore | nome                             | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
+      | ES-1  | PagoPA    | Dashboard Archiviazione Parziale | 1000                        | 1000                              | automatica                          |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-1 | ES-1      | 1        | PagoPA   | attiva |
-    And la versione 2 dell'e-service "ES-1" del PA Dashboard 01 pubblicata con le seguenti soglie:
+    And la versione 2 dell'e-service "ES-1" del PagoPA pubblicata con le seguenti soglie:
       | chiamate giornaliere totali | chiamate giornaliere per fruitore |
       | 1000                        | 1000                              |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-2 | ES-1      | 2        | AgID     | attiva |
-    And la versione 1 dell'e-service "ES-1" di PA Dashboard 01 in archiviazione
-    When PA Dashboard 01 consulta gli e-service in fase di archiviazione
+    And la versione 1 dell'e-service "ES-1" di PagoPA in archiviazione
+    When PagoPA consulta gli e-service in fase di archiviazione
     Then per gli e-service indicati le righe di archiviazione sono esattamente le seguenti:
       | e-service | versione | fruitori | data di archiviazione |
       | ES-1      | 1        | 1        | data programmata      |
@@ -88,27 +90,27 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Scenario: [PRODUCER_DASHBOARD_ARCHIVING_SCOPE_1] Perimetro degli e-service in archiviazione
 
   Come ente erogatore
-  Voglio visualizzare gli e-service in archiviazione di mia competenza, anche quelli propri ceduti in delega
+  Voglio visualizzare gli e-service in archiviazione di mia competenza, inclusi quelli ricevuti in delega attiva ed esclusi quelli ceduti in delega attiva
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti enti abilitati a ricevere deleghe di erogazione:
       | ente                  |
-      | PA Dashboard 01       |
+      | Comune di Pozzallo    |
       | Comune di Comun Nuovo |
     And i seguenti e-service pubblicati:
-      | alias | erogatore        | nome                             |
-      | ES-1  | PA Dashboard 01  | Dashboard Archiviazione Ceduto   |
-      | ES-2  | Comune di Milano | Dashboard Archiviazione Ricevuto |
-      | ES-3  | Comune di Milano | Dashboard Archiviazione Estraneo |
-    And l'e-service "ES-1" delegato in erogazione da PA Dashboard 01 al Comune di Comun Nuovo con delega attiva
-    And l'e-service "ES-2" delegato in erogazione dal Comune di Milano a PA Dashboard 01 con delega attiva
-    And l'e-service "ES-1" di PA Dashboard 01 interamente in archiviazione
+      | alias | erogatore          | nome                             |
+      | ES-1  | Comune di Pozzallo | Dashboard Archiviazione Ceduto   |
+      | ES-2  | Comune di Milano   | Dashboard Archiviazione Ricevuto |
+      | ES-3  | Comune di Milano   | Dashboard Archiviazione Estraneo |
+    And l'e-service "ES-1" delegato in erogazione da Comune di Pozzallo al Comune di Comun Nuovo con delega attiva
+    And l'e-service "ES-2" delegato in erogazione dal Comune di Milano a Comune di Pozzallo con delega attiva
+    And l'e-service "ES-1" di Comune di Pozzallo interamente in archiviazione
     And l'e-service "ES-2" del Comune di Milano interamente in archiviazione
     And l'e-service "ES-3" del Comune di Milano interamente in archiviazione
-    When PA Dashboard 01 consulta gli e-service in fase di archiviazione
+    When Comune di Pozzallo consulta gli e-service in fase di archiviazione
     Then i seguenti e-service sono presenti o assenti nell'elenco di archiviazione:
       | e-service | presente |
-      | ES-1      | sì       |
+      | ES-1      | no       |
       | ES-2      | sì       |
       | ES-3      | no       |
 
@@ -120,8 +122,8 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
-      | alias | erogatore        | nome                                          | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
-      | ES-1  | Comune di Milano | Dashboard Monitoraggio Archiviazione Parziale | 1000                        | 1000                              | automatica                          |
+      | alias | erogatore        | nome                             | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
+      | ES-1  | Comune di Milano | Dashboard Archiviazione Parziale | 1000                        | 1000                              | automatica                          |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-1 | ES-1      | 1        | PagoPA   | attiva |

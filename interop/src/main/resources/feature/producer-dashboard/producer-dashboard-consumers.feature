@@ -8,6 +8,7 @@ Feature: Consultazione dei fruitori degli e-service
   Per monitorare la mia erogazione.
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_CONSUMERS_DISTINCT_1] Una riga per ente con conteggi distinti
 
     Come ente erogatore
@@ -39,6 +40,7 @@ Feature: Consultazione dei fruitori degli e-service
 
   @producer-delegation-settings
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_CONSUMERS_SCOPE_1] Fruitori degli e-service di competenza
 
     Come ente erogatore
@@ -74,6 +76,7 @@ Feature: Consultazione dei fruitori degli e-service
       | AgID     | 0                | 0               |
 
   @work-item:QA-19755
+  @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_CONSUMERS_TOTAL_1] Totale di enti distinti indipendente dalla ricerca
 
     Come ente erogatore
