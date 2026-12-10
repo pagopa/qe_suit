@@ -42,14 +42,8 @@ public interface EServiceTemplateTechnicalSpecsForm extends Component {
     @XPath(".//h2[normalize-space(.)='Voucher']")
     Label voucherTitle();
 
-    @XPath(".//label[@id='voucherLifespan-label']")
-    Label voucherLifespanLabel();
-
     @XPath(".//input[@name='voucherLifespan']")
     TextField voucherLifespanInput();
-
-    @XPath(".//span[@id='voucherLifespan-infoLabel']")
-    FormHelperText voucherLifespanHelperText();
 
     @XPath(".//form[.//button[contains(normalize-space(.), 'Salva bozza e prosegui')]]//button[normalize-space(.)='Indietro']")
     Button backButton();

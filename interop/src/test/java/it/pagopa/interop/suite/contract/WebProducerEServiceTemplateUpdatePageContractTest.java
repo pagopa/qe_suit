@@ -101,7 +101,7 @@ public class WebProducerEServiceTemplateUpdatePageContractTest {
             "https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/attributi/gli-attributi-piu-utilizzati";
 
     private static final String OPENAPI_FIXTURE_RESOURCE = "assets/eservice-template/openapi3-riferimenti.yaml";
-    private static final String OPENAPI_FIXTURE_FILENAME = "openapi3-riferimenti.yaml";
+    private static final String OPENAPI_FIXTURE_FILENAME = "Specifica API";
 
     @TestFactory
     @DisplayName("Verify visual and contractual state along the entire DRAFT e-service template wizard (Step 1 to Step 4)")
@@ -416,14 +416,14 @@ public class WebProducerEServiceTemplateUpdatePageContractTest {
                 .isEqualTo("Puoi caricare un file senza dati di contatto, Termini e Condizioni e indirizzi dei server: queste informazioni saranno inserite in una fase successiva da chi userà il template.");
 
         form.uploadInterface(resolveAssetAbsolutePath(OPENAPI_FIXTURE_RESOURCE));
-//        assertThat(form.uploadedInterfaceDocument().read())
-//                .as("Uploaded OpenAPI interface document name")
-//                .contains(OPENAPI_FIXTURE_FILENAME);
+        assertThat(form.uploadedInterfaceDocument().read())
+                .as("Uploaded OpenAPI interface document name")
+                .contains(OPENAPI_FIXTURE_FILENAME);
 
         assertThat(form.voucherTitle().read()).isEqualTo("Voucher");
-        assertThat(form.voucherLifespanLabel().read())
+        assertThat(form.voucherLifespanInput().getLabelText())
                 .contains("Durata validità (in minuti)");
-        assertThat(form.voucherLifespanHelperText().read())
+        assertThat(form.voucherLifespanInput().getHelperText("voucherLifespan-infoLabel"))
                 .isEqualTo("Valore massimo: 1440 minuti (24 ore)");
         assertThat(form.voucherLifespanInput().get(Gettable.FindPolicy.CLICKABLE)).isPresent();
         assertThat(form.voucherLifespanInput().read())
