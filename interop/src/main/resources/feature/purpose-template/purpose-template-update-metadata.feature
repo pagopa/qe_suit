@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati dei template finalità
   Come creatore di un template finalità
   Voglio modificare titolo, descrizione e destinatari

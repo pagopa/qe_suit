@@ -59,6 +59,13 @@ verification:
       url: http://localhost:8887
 
 # ============================================================================
+# Pn National Registries API Configuration (verifica identita' e domicili)
+# ============================================================================
+national-registries:
+  api:
+    base-url: ${delivery.tunnel.url}
+
+# ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults
 # ============================================================================
 combo:
@@ -102,4 +109,12 @@ contract-report:
     web:
       label: WEB
       class-prefix: Web
+      target-type: TEST_FACTORY
+    payment:
+      label: PAYMENT
+      class-prefix: Payment
+      target-type: TEST_FACTORY
+    stream:
+      label: STREAM
+      class-prefix: Stream
       target-type: TEST_FACTORY

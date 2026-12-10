@@ -1,3 +1,4 @@
 PyYAML>=6.0,<7
 scikit-learn>=1.5,<2
 drain3>=0.9.11,<1
+cryptography>=42,<50
