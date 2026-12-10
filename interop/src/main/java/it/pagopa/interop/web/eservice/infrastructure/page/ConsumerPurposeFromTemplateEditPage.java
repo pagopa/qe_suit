@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Stepper;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposeTemplateGeneralStepPanel;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposeTemplateRiskAnalysisStepPanel;
 import it.pagopa.utils.async.PollingUtils;
@@ -15,6 +16,9 @@ import it.pagopa.utils.async.PollingUtils;
 public interface ConsumerPurposeFromTemplateEditPage extends Page {
     @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
     Link exitLink();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @XPath(".//h1")
     Label pageTitle();

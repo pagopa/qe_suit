@@ -22,6 +22,8 @@ import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeFromTemplateEditPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.RandomUtils;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -310,9 +312,49 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                             softly.assertThat(page.stepper().steps().get(1).label().read())
                                     .as("Stepper 2 label")
                                     .isEqualTo("Analisi del rischio");
-                        })
+                        })),
+                new WebScenario<>(
+                        "Consumer purpose from template edit page exit dialog: 'Torna alla compilazione' keeps the page, 'Esci' returns to the list",
+                        page -> {
+                        },
+                        //--Start assertions for QA-18872 - QA-19844
+                        WebConsumerPurposeFromTemplateEditPageContractTest::assertExitDialog
+                        //--End assertions for QA-18872 - QA-19844
                 )
         );
+    }
+
+    /** Must be the last step of a scenario because "Esci" navigates away. */
+    private static void assertExitDialog(ConsumerPurposeFromTemplateEditPage page) {
+        String newName = RandomUtils.randomAlphanumericName("istanza", 8);
+        page.generalStepPanel().instanceNameInput().fill(newName);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the edit page").contains("/modifica");
+        Assertions.assertThat(page.generalStepPanel().instanceNameInput().read())
+                .as("Edited value must be preserved")
+                .isEqualTo(newName);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebConsumerPurposeFromTemplateEditPageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the consumer purposes list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private static void backButtonAbsenceCheck (){

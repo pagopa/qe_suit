@@ -4,6 +4,7 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposePreliminaryInformationSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.PurposeTemplateSection;
 
@@ -26,4 +27,6 @@ public interface ConsumerPurposeCreateBase {
     @XPath(".//button[normalize-space()='Crea bozza']")
     Button createDraftButton();
 
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 }

@@ -18,6 +18,7 @@ import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeCreateWithTemplatePage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -70,7 +71,8 @@ public class WebConsumerPurposeCreateWithTemplatePageContractTest {
                         "Consumer purpose create page shows the expected content",
                         page -> {
                         },
-                        page -> assertSoftly(softly -> {
+                        page -> {
+                            assertSoftly(softly -> {
                                     //--Start assertions for QA-18872 - QA-19844
                                     backButtonAbsenceCheck();
                                     breadcrumbsAbsenceCheck();
@@ -148,8 +150,45 @@ public class WebConsumerPurposeCreateWithTemplatePageContractTest {
                                     softly.assertThat(page.createDraftButton().read())
                                             .as("Create draft button")
                                             .isEqualTo("Crea bozza");
-                                }
-                        )));
+                                });
+                            //--Start assertions for QA-18872 - QA-19844
+                            assertExitDialog(page);
+                            //--End assertions for QA-18872 - QA-19844
+                        }
+                        ));
+    }
+
+    /**
+     * Verifies the exit confirmation dialog after editing a field: "Torna alla compilazione" keeps the user
+     * on the page, "Esci" returns to the purposes list. Must be the last step of a scenario because it navigates away.
+     */
+    private void assertExitDialog(ConsumerPurposeCreateWithTemplatePage page) {
+        String pageUrl = currentUrl();
+        page.preliminaryInformationSection().consumerInput().fill("a");
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the same page").isEqualTo(pageUrl);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                () -> currentUrl(),
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the consumer purposes list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private static void backButtonAbsenceCheck (){
