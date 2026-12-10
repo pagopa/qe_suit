@@ -15,6 +15,8 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.threshold_at
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Url("${interop.web.producer-e-service-template-list}/${eserviceTemplateId}/${versionId}/modifica")
@@ -50,16 +52,20 @@ public interface ProducerEServiceTemplateUpdatePage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> title().read(),
-                name -> name != null && !name.isBlank(),
-                "Producer E-Service Template Update Page is not loaded yet. Page title is blank"
+                () -> {
+                    String name = title().read();
+                    List<String> breadcrumbLabels = breadcrumbs().items().stream()
+                            .map(Readable::read)
+                            .toList();
+                    boolean stepperPresent = upsertStepper().get(Gettable.FindPolicy.PRESENT).isPresent();
+
+                    return name != null && !name.isBlank()
+                            && breadcrumbLabels.equals(List.of("Erogazione", "I miei template e-service", "Modifica Template E-Service"))
+                            && stepperPresent;
+                },
+                Boolean.TRUE::equals,
+                "Producer E-Service Template Update Page is not loaded yet"
         );
-        assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "I miei template e-service", "Modifica Template E-Service");
-        assertThat(upsertStepper().get(Gettable.FindPolicy.PRESENT))
-                .as("The e-service template update stepper must be present")
-                .isPresent();
     }
 }
 
