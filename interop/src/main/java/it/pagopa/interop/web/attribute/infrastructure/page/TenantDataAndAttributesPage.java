@@ -11,7 +11,7 @@ import org.assertj.core.api.Assertions;
 import java.util.List;
 
 
-@Url("${interop.web.base-url}/erogazione/richieste")
+@Url("${interop.web.base-url}/aderente/anagrafica")
 public interface TenantDataAndAttributesPage extends Page {
 
     Breadcrumbs breadcrumbs();
