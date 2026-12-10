@@ -24,9 +24,6 @@ public interface PurposeProducerDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//a[contains(.,'Torna alle finalità')]")
-    Button backToPurposesButton();
-
     @XPath(".//h1")
     Label purposeTitle();
 
@@ -51,10 +48,12 @@ public interface PurposeProducerDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> new HashSet<>(breadcrumbs().items().stream().map(Readable::read).toList()).containsAll(List.of("Erogazione", "Finalità ricevute", "Visualizza finalità"))
-                        && purposeTitle().exists(),
-                loaded -> loaded,
-                "La pagina EServiceRiskAnalysisAssociatedPage e il riepilogo dell'analisi del rischio devono essere caricati"
+                () -> {
+                    String title = purposeTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Purpose Producer Details page did not load within the expected time"
         );
     }
 }

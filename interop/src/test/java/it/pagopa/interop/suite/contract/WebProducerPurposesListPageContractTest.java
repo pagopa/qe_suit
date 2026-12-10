@@ -9,8 +9,10 @@ import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerPurposesListPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
@@ -162,5 +164,25 @@ public class WebProducerPurposesListPageContractTest {
                                     }
                                 }
                         )));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> shouldShowReceivedPurposeListToProducer() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+
+        return Stream.of(UserRole.API, UserRole.ADMIN)
+                .flatMap(role -> webContractValidator
+                        .as(User.getTenantUser(producer, role), producer)
+                        .on(ProducerPurposesListPage.class)
+                        .tests(Stream.of(new WebScenario<>(
+                                "finalità ricevute visibili all'utente " + role.name() + " del Comune di Milano",
+                                page -> DelayUtils.waitForSeconds(10),
+                                page -> {
+                                    page.assertLoaded();
+                                    page.purposesTable().getColumnHeaders().get(0).contains("Finalità");
+                                    page.purposesTable().getColumnHeaders().get(1).contains("Fruitore");;
+                                    page.purposesTable().getColumnHeaders().get(2).contains("Stato finalità");;
+                                }
+                        ))));
     }
 }

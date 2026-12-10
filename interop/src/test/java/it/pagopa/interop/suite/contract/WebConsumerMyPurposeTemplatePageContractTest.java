@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-public class WebConsumerMyPurposeTemplatePageContactTest {
+public class WebConsumerMyPurposeTemplatePageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private static final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/I miei template finalità";
     /**

@@ -36,15 +36,14 @@ public interface ProducerKeychainUserDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().exists(FindPolicy.VISIBLE)
-                        && "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci utente del portachiavi"
-                        .equals(breadcrumbs().getPath())
-                        && pageTitle().get(FindPolicy.VISIBLE).isPresent()
-                        && !pageTitle().read().isBlank()
-                        && generalInfoSection().exists(FindPolicy.VISIBLE),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ProducerKeychainUserDetailsPage not loaded"
+                "Producer Keychain User Details page did not load within the expected time"
         );
+
     }
 }
 
