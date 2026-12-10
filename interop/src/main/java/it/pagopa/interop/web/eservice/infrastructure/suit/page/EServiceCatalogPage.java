@@ -3,6 +3,7 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
@@ -15,14 +16,31 @@ public interface EServiceCatalogPage extends Page {
     String PAGE_TITLE = "Catalogo degli e-service";
     // Testo da Figma (l'HTML catturato riportava ancora la descrizione precedente al redesign)
     String PAGE_DESCRIPTION = "Esplora gli e-service che possono interessare al tuo ente, proposti in base agli attributi o alle novità, oppure cerca tra tutti gli e-service messi a disposizione su PDND.";
+    String DESCRIPTION_LINK = "cerca tra tutti gli e-service";
     String TAB_FEATURED = "In evidenza";
     String TAB_ALL_ESERVICES = "Tutti gli e-service";
 
     @XPath(".//h1")
     Label pageTitle();
 
-    @XPath(".//*[@data-testid='page-container-header']/following-sibling::p")
+    // La descrizione non ha un proprio elemento: è testo diretto del contenitore dell'header,
+    // insieme al titolo h1 e al link "cerca tra tutti gli e-service". Usare pageDescriptionText() per il solo testo.
+    @XPath(".//*[@data-testid='page-container-header']/parent::div")
     Label pageDescription();
+
+    // Link nella descrizione che porta alla tab "Tutti gli e-service"
+    @XPath(".//*[@data-testid='page-container-header']/parent::div/button[normalize-space()='" + DESCRIPTION_LINK + "']")
+    Button pageDescriptionLink();
+
+    /**
+     * Testo della descrizione senza il titolo h1, con spazi normalizzati.
+     */
+    default String pageDescriptionText() {
+        return pageDescription().read()
+                .replace(pageTitle().read(), "")
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
 
     //----------TAB---------
     @XPath(".//button[@role='tab'][normalize-space()='" + TAB_FEATURED + "']")

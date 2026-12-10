@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Card;
-import it.pagopa.infrastructure.suit.component.Chip;
 import it.pagopa.infrastructure.suit.component.Label;
 
 
@@ -31,9 +30,11 @@ public interface EServiceCatalogCard extends Card {
     Label eServiceDescription();
 
     //----------CARD RACCOLTA (da Figma; selettori da confermare con l'HTML della card)---------
-    // Chip "N E-SERVICE": numero di istanze del template nella raccolta
-    @XPath(".//*[contains(@class, 'MuiChip-root')]")
-    Chip collectionChip();
+    // Contatore "N E-SERVICE": ancorato al testo (elemento foglia che inizia con una cifra e contiene "e-service",
+    // case-insensitive perché il maiuscolo del Figma può essere solo CSS)
+    @XPath(".//*[not(*)][contains(translate(normalize-space(), 'ESRVIC', 'esrvic'), 'e-service')]"
+            + "[translate(substring(normalize-space(), 1, 1), '0123456789', '') = '']")
+    Label collectionCountLabel();
 
     @XPath(".//a[normalize-space()='" + BTN_GO_TO_COLLECTION + "']")
     Button goToCollectionButton();
@@ -43,7 +44,15 @@ public interface EServiceCatalogCard extends Card {
     }
 
     default int collectionSize() {
-        return Integer.parseInt(collectionChip().text().read().trim().split("\\s+")[0]);
+        String text = collectionCountLabel().read();
+        if (text == null) {
+            throw new java.util.NoSuchElementException("Contatore raccolta ('N E-SERVICE') non trovato nella card.");
+        }
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("^(\\d+)").matcher(text.trim());
+        if (!matcher.find()) {
+            throw new IllegalStateException("Contatore raccolta non numerico: '" + text + "'");
+        }
+        return Integer.parseInt(matcher.group(1));
     }
 
     public interface Header extends Component {

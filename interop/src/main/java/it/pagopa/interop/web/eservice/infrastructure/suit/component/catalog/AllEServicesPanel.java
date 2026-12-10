@@ -28,12 +28,16 @@ public interface AllEServicesPanel extends Component {
     String BTN_CLEAR_ALL = "Cancella tutto";
     // Il numero di risultati è variabile: si verifica solo il formato (es. "1604 risultati")
     String RESULTS_COUNTER_PATTERN = "^\\d+ risultati$";
+    List<String> SORT_OPTIONS = List.of(SORT_MOST_RECENT, SORT_LEAST_RECENT, SORT_NAME_ASC, SORT_NAME_DESC, SORT_RELEVANCE);
+    String NO_RESULTS_DESCRIPTION_FRAGMENT = "Intanto puoi esplorare gli e-service suggeriti";
 
     //----------RICERCA---------
-    @XPath(".//label[@for='keyword']")
+    // Selettori sull'input (non sulla label): scrittura e pulizia agiscono sul valore del campo.
+    // Il testo della label ("placeholder" MUI) si legge con getLabelText().
+    @XPath(".//input[@id='keyword' or @name='keyword']")
     TextField searchByName();
 
-    @XPath(".//label[normalize-space()='" + SEARCH_BY_PROVIDER_PLACEHOLDER + "']")
+    @XPath(".//label[normalize-space()='" + SEARCH_BY_PROVIDER_PLACEHOLDER + "']/following::input[@role='combobox'][1]")
     TextField searchByProvider();
 
     // Apre la tendina dell'autocomplete "Cerca per erogatore"
@@ -55,6 +59,22 @@ public interface AllEServicesPanel extends Component {
     // Azzera ricerca e filtri (da Figma; probabilmente visibile solo con ricerca/filtri attivi)
     @XPath(".//button[normalize-space()='" + BTN_CLEAR_ALL + "']")
     Button clearAllButton();
+
+    // Voci del menu di ordinamento (Figma p16-17). Popover renderizzato fuori dal pannello: selettore assoluto.
+    // Da confermare al primo run (mappato da Figma, senza HTML).
+    @XPath("//ul[@role='menu']//li[@role='menuitem']")
+    List<Button> sortMenuItems();
+
+    // Opzioni della tendina "Cerca per erogatore" (Figma p11-12). Listbox MUI fuori dal pannello.
+    // Da confermare al primo run (mappato da Figma, senza HTML).
+    @XPath("//ul[@role='listbox']//li[@role='option']")
+    List<Label> providerOptions();
+
+    //----------STATO VUOTO---------
+    // Ricerca senza risultati (Figma p29): il titolo non è leggibile dal PDF, si ancora alla descrizione.
+    // Da confermare al primo run (mappato da Figma, senza HTML).
+    @XPath(".//*[self::p or self::span][contains(normalize-space(), '" + NO_RESULTS_DESCRIPTION_FRAGMENT + "')]")
+    Label noResultsDescription();
 
     //----------CONTATORE---------
     // Label "<N> risultati": ancorata alla parola fissa, mai al valore
@@ -87,6 +107,29 @@ public interface AllEServicesPanel extends Component {
                 .findFirst()
                 .orElseThrow(() -> new java.util.NoSuchElementException(
                         "Raccolta '" + templateName + "' non presente tra i risultati."));
+    }
+
+    default void openSortMenu() {
+        sortButton().click();
+    }
+
+    /**
+     * Apre il menu di ordinamento e seleziona la voce indicata (es. {@link #SORT_NAME_ASC}).
+     */
+    default void sortBy(String option) {
+        openSortMenu();
+        sortMenuItems().stream()
+                .filter(item -> option.equals(item.read().trim()))
+                .findFirst()
+                .orElseThrow(() -> new java.util.NoSuchElementException("Voce di ordinamento '" + option + "' non presente."))
+                .click();
+    }
+
+    /**
+     * Digita nel campo "Cerca per erogatore" per aprire la tendina dei suggerimenti.
+     */
+    default void typeProvider(String text) {
+        searchByProvider().cleanAndWrite(text);
     }
 
     default void search(String keyword) {
