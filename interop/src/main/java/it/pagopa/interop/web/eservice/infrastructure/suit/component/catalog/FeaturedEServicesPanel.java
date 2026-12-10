@@ -15,6 +15,18 @@ public interface FeaturedEServicesPanel extends Component {
 
     String USE_CASES_TITLE = "Esempi pratici";
     String USE_CASES_DESCRIPTION = "Esplora una raccolta di casi d'uso e scopri come gli e-service aiutano gli enti a semplificare processi e rispondere a bisogni reali.";
+    // Stato vuoto "In evidenza" (Figma p27): testo ancorato all'inizio del messaggio, la parte finale può contenere un link
+    String NO_SUGGESTIONS_FRAGMENT = "Per ora non ci sono suggerimenti da mostrarti";
+    String BTN_GO_TO_ESERVICE = "Vai all'e-service";
+
+    //----------STATO VUOTO (Figma p27; mappato senza HTML, da confermare al primo run)---------
+    // Elemento più interno che contiene il messaggio
+    @XPath("(.//*[contains(normalize-space(), '" + NO_SUGGESTIONS_FRAGMENT + "')])[last()]")
+    Label noSuggestionsMessage();
+
+    // Link "Vai all'e-service" delle card degli e-service in evidenza (le card dei casi d'uso non lo hanno)
+    @XPath(".//a[normalize-space()=\"" + BTN_GO_TO_ESERVICE + "\"]")
+    List<Label> goToEServiceLinks();
 
     // Stack con griglia come figlio diretto: le griglie interne alle card dei casi d'uso sono figlie di CardContent
     @XPath(".//div[contains(@class, 'MuiStack-root')][./div[contains(@class, 'MuiGrid-container')]]")
