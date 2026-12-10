@@ -24,7 +24,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposePublish
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeSummaryPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeEditPage;
-import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerPurposeCreateWithoutTemplatePage;
+import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeCreateWithoutTemplatePage;
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
