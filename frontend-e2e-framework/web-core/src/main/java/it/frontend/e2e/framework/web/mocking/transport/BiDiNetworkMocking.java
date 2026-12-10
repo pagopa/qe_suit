@@ -35,15 +35,25 @@ public final class BiDiNetworkMocking {
     private final Object lifecycle = new Object();
     private volatile String interceptId;
     private volatile boolean closing;
-    private int activeCallbacks;
+    private boolean auditClosed; // guarded by lifecycle
+    private int activeCommands;
     private volatile boolean cleanupFailed;
 
     public BiDiNetworkMocking(WebDriver driver, MockConfiguration config) {
-        this.engine = new MockingEngine(config);
+        this(config, requireNetwork(driver));
+    }
+
+    private static Network requireNetwork(WebDriver driver) {
         if (!(driver instanceof HasBiDi bidi) || bidi.maybeGetBiDi().isEmpty()) {
             throw new IllegalStateException("API mocking requires an active WebDriver BiDi session");
         }
-        this.network = new Network(driver);
+        return new Network(driver);
+    }
+
+    // Package-private transport seam for deterministic lifecycle tests.
+    BiDiNetworkMocking(MockConfiguration config, Network network) {
+        this.engine = new MockingEngine(config);
+        this.network = java.util.Objects.requireNonNull(network);
         delayed.setRemoveOnCancelPolicy(true);
         delayed.setExecuteExistingDelayedTasksAfterShutdownPolicy(false);
         try {
@@ -84,17 +94,17 @@ public final class BiDiNetworkMocking {
         if (cleanupFailed) throw new IllegalStateException("Previous mocked browser cleanup failed");
     }
 
-    private boolean beginCallback() {
+    private boolean beginCommand() {
         synchronized (lifecycle) {
             if (closing) return false;
-            activeCallbacks++;
+            activeCommands++;
             return true;
         }
     }
 
-    private void endCallback() {
+    private void endCommand() {
         synchronized (lifecycle) {
-            activeCallbacks--;
+            activeCommands--;
             lifecycle.notifyAll();
         }
     }
@@ -103,14 +113,20 @@ public final class BiDiNetworkMocking {
         if (!event.isBlocked()) return;
         String ownIntercept = interceptId;
         if (ownIntercept != null && !event.getIntercepts().contains(ownIntercept)) return;
-        if (!beginCallback()) return;
-        try {
+        // Auditing is independent of command admission. Keep classifying delivered events
+        // while quit is in progress, even though no new protocol commands may be scheduled.
+        // This lock also makes sealing the audit and the final verification ordered.
+        synchronized (lifecycle) {
+            if (auditClosed) return;
             var request = event.getRequest();
             String requestId = request.getRequestId();
             String method = request.getMethod();
             MockingEngine.Decision decision = null;
             try {
                 decision = engine.decide(method, request.getUrl());
+                // Leave late requests suspended until quit destroys the intercept.
+                // Never count an undelivered mock as a successful response.
+                if (closing) return;
                 var selected = decision;
                 long delayMs = selected.action() == MockingEngine.Action.MOCK
                         ? selected.response().delayMs() : 0L;
@@ -119,23 +135,22 @@ public final class BiDiNetworkMocking {
             } catch (RuntimeException | AssertionError failure) {
                 String ruleId = decision == null ? null : decision.ruleId();
                 recordTransportFailure(method, ruleId, failure);
-                try {
-                    schedule(() -> abortRequest(requestId), 0);
-                } catch (RuntimeException rejected) {
-                    // A concurrent session shutdown releases any remaining suspended request.
-                    LOG.debug("Could not schedule failed request cleanup ({})", rejected.getClass().getSimpleName());
+                if (!closing) {
+                    try {
+                        schedule(() -> abortRequest(requestId), 0);
+                    } catch (RuntimeException rejected) {
+                        LOG.debug("Could not schedule failed request cleanup ({})", rejected.getClass().getSimpleName());
+                    }
                 }
             }
-        } finally {
-            endCallback();
         }
     }
 
     private void schedule(Runnable command, long delayMs) {
         delayed.schedule(() -> {
-            if (!beginCallback()) return;
+            if (!beginCommand()) return;
             try { command.run(); }
-            finally { endCallback(); }
+            finally { endCommand(); }
         }, delayMs, TimeUnit.MILLISECONDS);
     }
 
@@ -195,7 +210,7 @@ public final class BiDiNetworkMocking {
         // avoids a required mock being missed just because the browser rendered before the ACK.
         synchronized (lifecycle) {
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
-            while (activeCallbacks > 0) {
+            while (activeCommands > 0) {
                 long remaining = deadline - System.nanoTime();
                 if (remaining <= 0) {
                     engine.transportFailure("UNKNOWN", null);
@@ -214,7 +229,12 @@ public final class BiDiNetworkMocking {
         Throwable failure = null;
         try { quitBrowser.run(); }
         catch (RuntimeException | Error e) { cleanupFailed = true; failure = e; }
-        finally { delayed.shutdownNow(); }
+        finally {
+            synchronized (lifecycle) {
+                auditClosed = true;
+            }
+            delayed.shutdownNow();
+        }
         // quit closes the BiDi connection and destroys its intercepts/listeners/cache state.
         // Network.close() alone does NOT remove intercepts in Selenium 4.44.0.
         LOG.info("{}", engine.report());
