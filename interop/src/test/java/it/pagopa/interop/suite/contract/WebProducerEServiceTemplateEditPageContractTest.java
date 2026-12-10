@@ -4,6 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.core.model.selector.XPathSelector;
+import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
@@ -23,13 +26,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
-
 
 @SpringBootTest(classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = "spring.profiles.include=junit")
@@ -40,8 +44,7 @@ class WebProducerEServiceTemplateEditPageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
-    private static final List<String> EXPECTED_BREADCRUMB_LABELS =
-            List.of("Erogazione", "I miei template e-service", "Modifica Template E-Service");
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/erogazione/template-eservice";
     private static final List<String> EXPECTED_STEP_LABELS = List.of(
             "Informazioni generali", "Soglie e attributi", "Specifiche tecniche", "Informazioni aggiuntive");
 
@@ -76,6 +79,10 @@ class WebProducerEServiceTemplateEditPageContractTest {
                                             assertBreadcrumbs(page);
                                             assertStepper(page);
                                             assertInfoStep(page.generalInfoStep());
+                                            //--Start assertions for QA-18872 - QA-19844
+                                            assertExitDialog(page);
+                                            //--End assertions for QA-18872 - QA-19844
+
                                         })));
     }
 
@@ -180,25 +187,67 @@ class WebProducerEServiceTemplateEditPageContractTest {
     }
 
     private void assertBreadcrumbs(ProducerEServiceTemplateEditPage page) {
-        assertThat(page.breadcrumbs().get().isPresent())
-                .as("Breadcrumbs navigation must be present in DOM")
-                .isTrue();
-        assertThat(page.breadcrumbs().get(Gettable.FindPolicy.VISIBLE))
-                .as("Breadcrumbs navigation must be visible")
-                .isPresent();
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Verify breadcrumbs labels match approved contract")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-        assertThat(page.breadcrumbs().links())
-                .as("Breadcrumbs must contain navigation links")
-                .isNotEmpty();
-
+        //--Start assertions for QA-18872 - QA-19844
+        backButtonAbsenceCheck();
+        breadcrumbsAbsenceCheck();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        //--End assertions for QA-18872 - QA-19844
         assertThat(page.pageTitle().get(Gettable.FindPolicy.VISIBLE))
                 .as("Page title must be present and VISIBLE in DOM")
                 .isPresent();
         assertThat(page.pageDescription().get(Gettable.FindPolicy.VISIBLE))
                 .as("Page description must be present and VISIBLE in DOM")
                 .isPresent();
+    }
+
+    private static void backButtonAbsenceCheck (){
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna ai template']"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Back to purposes link should not be present").isFalse();
+    }
+
+    private static void breadcrumbsAbsenceCheck() {
+        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
+        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
+                        Gettable.FindPolicy.PRESENT))
+                .as("Breadcrumbs should not be present").isFalse();
+    }
+
+    /**
+     * Verifies the exit confirmation dialog after editing a field: "Torna alla compilazione" keeps the user
+     * on the page, "Esci" returns to the purposes list. Must be the last step of a scenario because it navigates away.
+     */
+    private void assertExitDialog(ProducerEServiceTemplateEditPage page) {
+        String pageUrl = currentUrl();
+        page.generalInfoStep().saveDraftButton().click();
+        page.thresholdsAndAttributesStep().apiCallThresholdCard().dailyCallsPerConsumerInput().fill("10");
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the same page").isEqualTo(pageUrl);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebProducerEServiceTemplateEditPageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the consumer purposes list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private void assertStepper(ProducerEServiceTemplateEditPage page) {

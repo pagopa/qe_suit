@@ -4,15 +4,17 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.AdditionalInfoStep;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.GeneralInfoStep;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.TechnicalSpecsStep;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.ThresholdsAndAttributesStep;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 
 @Url("${interop.web.base-url}/erogazione/template-eservice/${eserviceTemplateId}/${versionId}/modifica")
 public interface ProducerEServiceTemplateEditPage extends Page {
-    Breadcrumbs breadcrumbs();
+
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath(".//h1")
     Label pageTitle();
@@ -32,6 +34,9 @@ public interface ProducerEServiceTemplateEditPage extends Page {
     TechnicalSpecsStep technicalSpecsStep();
 
     AdditionalInfoStep additionalInfoStep();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @Override
     default void assertLoaded() {

@@ -70,7 +70,7 @@ public interface GeneralInfoStep extends Component {
         Label templateScopeLabel();
 
         @XPath(".//p[normalize-space()='A chi è rivolto questo template?']/ancestor::div[contains(@class, 'MuiStack-root')][1]/div[contains(@class, 'MuiBox-root')][2]//span")
-        Label templateScopeValue();
+        TextField templateScopeValue();
 
         @XPath(".//p[normalize-space()='Cosa permette di fare questo template?']")
         Label templateUseLabel();
