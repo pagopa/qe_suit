@@ -6279,7 +6279,7 @@ ko:
     document-generator di PDND. Sotto carico il componente può metterci tempo a generare il documento 
     e la UI non mostra nessun feedback all'utente riguardo la possibilità di scaricarlo, anche in
     seguito.
-  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11528
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11528
   link_suite_bug: ''
 - id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
     details page shows the expected content
@@ -6300,7 +6300,7 @@ ko:
     document-generator di PDND. Sotto carico il componente può metterci tempo a generare il documento 
     e la UI non mostra nessun feedback all'utente riguardo la possibilità di scaricarlo, anche in
     seguito.
-  link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11528
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11528
   link_suite_bug: ''
 - id_test: WebProducerEServiceTemplateDetailsPageContractTest::producerEServiceTemplateDetailsPageContract::Producer
     e-service template details page shows expected content in Details tab
