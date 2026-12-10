@@ -2,14 +2,11 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsAttributesSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.CertifiedAttributesDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ConsumerAgreementUpdateGeneralInfoSection;
-import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 import java.util.List;
