@@ -180,8 +180,8 @@ public class WebProducerPurposesListPageContractTest {
                                 page -> {
                                     page.assertLoaded();
                                     page.purposesTable().getColumnHeaders().get(0).contains("Finalità");
-                                    page.purposesTable().getColumnHeaders().get(1).contains("Fruitore");;
-                                    page.purposesTable().getColumnHeaders().get(2).contains("Stato finalità");;
+                                    page.purposesTable().getColumnHeaders().get(1).contains("Fruitore");
+                                    page.purposesTable().getColumnHeaders().get(2).contains("Stato finalità");
                                 }
                         ))));
     }
