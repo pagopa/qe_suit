@@ -24,6 +24,8 @@
         <jjwt.version>0.12.6</jjwt.version>
         <spring-plugin.version>4.1.0</spring-plugin.version>
         <rest-assured.version>6.0.1</rest-assured.version>
+        <!-- Allinea Selenium al framework di mocking BiDi (web-core): il BOM di Spring Boot 4.0.3 imporrebbe 4.37.0 -->
+        <selenium.version>4.44.0</selenium.version>
         <swagger-request-validator.version>2.46.1</swagger-request-validator.version>
         <auth.openapi.url>
             https://raw.githubusercontent.com/pagopa/interop-be-monorepo/refs/tags/2.25.0-RC2/packages/api-clients/open-api/authorizationServerApi.yml
