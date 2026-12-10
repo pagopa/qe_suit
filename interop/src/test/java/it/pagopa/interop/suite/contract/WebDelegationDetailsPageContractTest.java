@@ -2,7 +2,9 @@ package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
 import it.pagopa.interop.common.delegation.domain.Delegation;
+import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -10,7 +12,6 @@ import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
-import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
@@ -33,7 +34,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.headless=false"}
+        properties = {"channel.web.browser=chrome"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -51,12 +52,14 @@ public class WebDelegationDetailsPageContractTest {
                 .withProducer(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
                 .get(EService.class);
-        Delegation delegation = interopJourney
-                .createConsumerDelegation(TenantRef.of(Tenant.COMUNE_DI_POZZALLO.getOrganizationId()), eService.getRef())
+        Delegation delegation = interopJourney.createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(Tenant.COMUNE_DI_MILANO)
+                        .delegate(Tenant.COMUNE_DI_POZZALLO)
+                        .eServiceRef(eService.getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build())
                 .get(Delegation.class);
-        interopJourney
-                .withConsumer(Tenant.COMUNE_DI_POZZALLO)
-                .approveConsumerDelegation(delegation.getRef());
+
         return webContractValidator
                 .as(
                         User.getTenantAdmin(Tenant.COMUNE_DI_MILANO),
@@ -101,7 +104,7 @@ public class WebDelegationDetailsPageContractTest {
                                             .isEqualTo("Tipologia");
                                     softly.assertThat(page.typeValue().read())
                                             .as("Type value")
-                                            .isEqualTo("Delega alla fruizione");
+                                            .isEqualTo("Delega all’erogazione");
                                     softly.assertThat(page.delegateLabel().read())
                                             .as("Delegate label")
                                             .isEqualTo("Delegato");
