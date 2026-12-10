@@ -10,7 +10,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.AddUsersToKe
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainGeneralInfoSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainMembersSection;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/portachiavi/crea")
