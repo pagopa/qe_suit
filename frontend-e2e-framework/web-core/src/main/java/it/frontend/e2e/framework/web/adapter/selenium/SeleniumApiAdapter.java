@@ -660,7 +660,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
 
             try {
                 return action.get();
-            } catch (StaleElementReferenceException | ElementClickInterceptedException | TimeoutException e) {
+            } catch (StaleElementReferenceException | ElementNotInteractableException | TimeoutException e) {
                 lastException = e;
                 try {
                     Thread.sleep(500);
