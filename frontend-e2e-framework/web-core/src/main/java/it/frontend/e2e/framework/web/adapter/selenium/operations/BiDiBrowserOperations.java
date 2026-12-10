@@ -2,6 +2,7 @@ package it.frontend.e2e.framework.web.adapter.selenium.operations;
 
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.bidi.browsingcontext.BrowsingContext;
@@ -72,6 +73,14 @@ final class BiDiBrowserOperations implements BrowserOperations {
 
     @Override
     public void click(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("""
+            arguments[0].scrollIntoView({
+                block: 'center',
+                inline: 'nearest',
+                behavior: 'instant'
+            });
+            """, element);
+
         perform(new Actions(driver).click(element));
     }
 

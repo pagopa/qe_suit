@@ -110,6 +110,18 @@ public final class BiDiNetworkMocking {
     }
 
     private void onRequest(BeforeRequestSent event) {
+        var url = event.getRequest().getUrl();
+
+        if (url.contains("/producers/dashboard/consumers?")) {
+            LOG.info(
+                    "[PAGING DEBUG] offset10={}, blocked={}, owned={}",
+                    url.matches(".*[?&]offset=10(?:&.*)?$"),
+                    event.isBlocked(),
+                    interceptId != null
+                            && event.getIntercepts().contains(interceptId)
+            );
+        }
+
         if (!event.isBlocked()) return;
         String ownIntercept = interceptId;
         if (ownIntercept != null && !event.getIntercepts().contains(ownIntercept)) return;
