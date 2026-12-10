@@ -219,24 +219,32 @@ public class WebProducerEServiceTemplateUpdatePageContractTest {
     private void assertAboutEServiceTemplateSection(AboutEServiceTemplateSection section, EServiceTemplate template) {
         assertThat(section.title().read()).isEqualTo(ABOUT_TEMPLATE_SECTION_TITLE);
 
-        assertThat(section.nameLabel().read()).contains(TEMPLATE_NAME_LABEL);
+        assertThat(section.nameInput().getLabelText()).contains(TEMPLATE_NAME_LABEL);
         assertThat(section.nameInput().get(Gettable.FindPolicy.CLICKABLE)).as("The name field must be present and enabled").isPresent();
         assertThat(section.nameInput().read()).as("Prefilled template name").isEqualTo(template.getName());
         section.nameHelperText().readAndAssert(TEMPLATE_NAME_HELPER_TEXT);
 
-        assertThat(section.intendedTargetLabel().read()).contains(TEMPLATE_INTENDED_TARGET_LABEL);
+        assertThat(section.intendedTargetInput().getLabelText()).contains(TEMPLATE_INTENDED_TARGET_LABEL);
         assertThat(section.intendedTargetInput().get(Gettable.FindPolicy.CLICKABLE))
-                .as("The intendedTarget field must be present and enabled").isPresent();
+                .as("The intendedTarget field must be present and enabled")
+                .isPresent();
         assertThat(section.intendedTargetInput().read())
-                .as("Prefilled template intendedTarget").isEqualTo(template.getIntendedTarget());
-        section.intendedTargetHelperText().readAndAssert(TEMPLATE_INTENDED_TARGET_HELPER_TEXT);
+                .as("Prefilled template intendedTarget")
+                .isEqualTo(template.getIntendedTarget());
+        assertThat(section.intendedTargetInput().getHelperText("intendedTarget-infoLabel"))
+                .as("Intended target helper text")
+                .isEqualTo(TEMPLATE_INTENDED_TARGET_HELPER_TEXT);
 
-        assertThat(section.descriptionLabel().read()).contains(TEMPLATE_DESCRIPTION_LABEL);
+        assertThat(section.descriptionInput().getLabelText()).contains(TEMPLATE_DESCRIPTION_LABEL);
         assertThat(section.descriptionInput().get(Gettable.FindPolicy.CLICKABLE))
-                .as("The description field must be present and enabled").isPresent();
+                .as("The description field must be present and enabled")
+                .isPresent();
         assertThat(section.descriptionInput().read())
-                .as("Prefilled template description").isEqualTo(template.getDescription());
-        section.descriptionHelperText().readAndAssert(TEMPLATE_DESCRIPTION_HELPER_TEXT);
+                .as("Prefilled template description")
+                .isEqualTo(template.getDescription());
+        assertThat(section.descriptionInput().getHelperText("description-infoLabel"))
+                .as("Description helper text")
+                .isEqualTo(TEMPLATE_DESCRIPTION_HELPER_TEXT);
     }
 
     private void assertEServiceDetailsSection(EServiceDetailsSection section, EServiceTemplate template) {
