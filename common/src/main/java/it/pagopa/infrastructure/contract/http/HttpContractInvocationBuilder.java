@@ -91,13 +91,16 @@ final class HttpContractInvocationBuilder implements HttpContractStages.ApiCallS
 
         return dynamicTest(
                 name,
-                () -> runtimeCaseExecutor.execute(
-                        name,
-                        testCase,
-                        payloadState,
-                        pathState,
-                        queryState,
-                        operationSupplier
+                new ScenarioExecutable(
+                        testCase.mutation().scenario(),
+                        () -> runtimeCaseExecutor.execute(
+                                name,
+                                testCase,
+                                payloadState,
+                                pathState,
+                                queryState,
+                                operationSupplier
+                        )
                 )
         );
     }
