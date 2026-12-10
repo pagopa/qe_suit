@@ -810,6 +810,29 @@ import java.io.File;
                 <version>3.5.1</version>
 
                 <executions>
+                    <!-- Generate operation metadata after the existing OpenAPI client generation,
+                         before javac. The generated Java root is already registered by OpenAPI Generator. -->
+                    <execution>
+                        <id>generate-bff-mock-operations</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>it.pagopa.infrastructure.openapi.codegen.OpenApiOperationEnumGenerator</mainClass>
+                            <classpathScope>compile</classpathScope>
+                            <includeProjectDependencies>true</includeProjectDependencies>
+                            <includePluginDependencies>false</includePluginDependencies>
+                            <addOutputToClasspath>false</addOutputToClasspath>
+                            <arguments>
+                                <argument>${bff.openapi.url}</argument>
+                                <argument>${project.build.directory}/generated-sources/openapi/src/main/java</argument>
+                                <argument>it.pagopa.interop.generated.openapi.clients.bff.api</argument>
+                                <argument>BffOperation</argument>
+                                <argument>it.pagopa.interop.generated.openapi.clients.bff.model</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>expand-channel-features</id>
                         <phase>generate-test-resources</phase>
