@@ -1,0 +1,92 @@
+package it.pagopa.interop.suite.contract;
+
+import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.mocking.ApiMock;
+import it.pagopa.infrastructure.suit.mocking.ApiMockBuilder;
+import it.pagopa.infrastructure.suit.mocking.ApiMockScenario;
+import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
+import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.FeaturedEServicesPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
+import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.TestFactory;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestConstructor;
+
+import java.util.List;
+import java.util.stream.Stream;
+
+import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_FEATURED_ESERVICES_CATALOG;
+
+/**
+ * Stati del catalogo e-service non riproducibili con dati reali, ottenuti con risposte BFF sintetiche (mock).
+ * Solo gli stati presenti nel Figma.
+ */
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
+@SpringBootTest(
+        classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
+        properties = "channel.web.browser=chrome"
+)
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
+@Tag("private-catalog")
+@DisplayName("Web Contract Test - Catalogo E-Service con mock BFF")
+public class WebEServiceCatalogMockContractTest {
+
+    private static final Tenant PORTAL_USER = Tenant.COMUNE_DI_MILANO;
+
+    private final WebBrowserContractValidator webContractValidator;
+
+    /**
+     * Figma p27: tab "In evidenza" senza e-service suggeriti per l'ente.
+     */
+    @ApiMock(NoFeaturedEServicesMock.class)
+    @TestFactory
+    @DisplayName("Verifica contratto tab 'In evidenza' senza suggerimenti (mock)")
+    Stream<DynamicTest> featuredTabWithoutSuggestions() {
+        return webContractValidator
+                .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
+                .on(EServiceCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Should show the no suggestions message",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> Assertions.assertThat(page.featuredPanel().noSuggestionsMessage().read())
+                                        .as("No suggestions message")
+                                        .isNotNull()
+                                        .startsWith(FeaturedEServicesPanel.NO_SUGGESTIONS_FRAGMENT)),
+                        new WebScenario<>("Should not show any featured e-service card",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> Assertions.assertThat(page.featuredPanel().goToEServiceLinks())
+                                        .as("Featured e-service cards")
+                                        .isEmpty()),
+                        new WebScenario<>("Should still show the use cases section",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> page.featuredPanel().useCasesSection().title()
+                                        .readAndAssert(FeaturedEServicesPanel.USE_CASES_TITLE))
+                ));
+    }
+
+    /**
+     * Nessun e-service in evidenza. I casi d'uso non sono mockati e arrivano dal BFF reale.
+     */
+    public static final class NoFeaturedEServicesMock implements ApiMockScenario {
+        @Override
+        public void configure(ApiMockBuilder mock) {
+            mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");
+            mock.on(GET_FEATURED_ESERVICES_CATALOG)
+                    .id("featured-eservices-empty")
+                    .respondWith(List.of())
+                    .mustBeCalled();
+        }
+    }
+}
