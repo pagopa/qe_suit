@@ -7,7 +7,9 @@ from __future__ import annotations
 from collections import defaultdict
 import re
 from .qa_confirmation import is_qa_confirmed
-from .qa_invariant_engine import Approval, Observation, QALearningMatcher, FRAME
+from .qa_invariant_engine import Approval, Observation, QALearningMatcher, FRAME, Reason
+from .qa_runtime_normalization import (normalize_runtime_log, equivalent_procedure,
+                                       runtime_semantic_signature)
 
 
 # Cucumber step frames contain spaces and do not match Java FRAME.
@@ -17,6 +19,20 @@ _CUCUMBER_FRAME = re.compile(r"^\s*at\s+✽\..+\(classpath:[^()\n]+\)\s*$")
 def _key(row):
     return (str(row.get('_source_file', '')),
             str(row.get('id_test', '')).strip().casefold())
+
+
+def _normalized_error(test_id, error, ignore_rules):
+    return normalize_runtime_log(test_id, ignore_rules.normalize(error) if ignore_rules else error)
+
+
+def _runtime_guard(group, observation):
+    signature = runtime_semantic_signature(observation.test_id, observation.error)
+    if signature is None:
+        return True
+    if signature[0] == 'collision':
+        return False
+    return any(signature == runtime_semantic_signature(a.observation.test_id, a.observation.error)
+               for a in group.approvals)
 
 
 def build_learning(history, ignore_rules=None):
@@ -127,7 +143,7 @@ def build_learning(history, ignore_rules=None):
         for row in rows:
             try:
                 engine.approve(Approval(
-                    Observation(suite, test, ignore_rules.normalize(str(row['error_log'])) if ignore_rules else str(row['error_log'])),
+                    Observation(suite, test, _normalized_error(test, str(row['error_log']), ignore_rules)),
                     ticket, group_id, 'approved-history', '|'.join(_key(row))))
             except ValueError:
                 break
@@ -144,23 +160,32 @@ def evaluate(engine, candidates, test_id, error, suite, ignore_rules=None):
     if not any(s == suite and t.casefold() == test_id.strip().casefold()
                for s, t, _ in candidates):
         return None
-    decision = engine.classify(Observation(suite, test_id, ignore_rules.normalize(error) if ignore_rules else error))
+    observation = Observation(suite, test_id, _normalized_error(test_id, error, ignore_rules))
+    decision = engine.classify(observation)
     historical = candidates.get((suite, test_id, decision.group_id)) if decision.group_id else None
     if historical is None and decision.status == 'proposed' and decision.group_id:
         historical = next((r for (s, t, gid), r in candidates.items()
                            if s == suite and t.casefold() == test_id.strip().casefold()
                            and gid == decision.group_id), None)
+    # Runtime aliases do not authorize a new semantic diagnostic. Keep the
+    # QA gate fail-closed even if an older generic token mask would match.
+    if decision.status == 'known':
+        group = engine.groups.get((suite, test_id, decision.group_id))
+        if group is None or not _runtime_guard(group, observation):
+            return 'proposed', historical, (Reason(
+                'RUNTIME_SEMANTICS_CHANGED', 'approved canonical diagnostic',
+                'unapproved canonical diagnostic',
+                'Il log canonico contiene dati funzionali non equivalenti allo storico QA'),)
     # Resolve same-ticket ambiguity only when QA-authored analyses are exactly
-    # equivalent (apart from whitespace) and >=2 independent QA approvals exist.
+    # equivalent (apart from whitespace and explicit scoped redaction policy)
+    # and >=2 independent QA approvals exist.
     # Do NOT merge groups, train on today's KO, or suppress other veto reasons.
     if (decision.status == 'proposed' and
             any(r.code == 'MULTIPLE_QA_GROUPS_SAME_TICKET' for r in decision.reasons)):
-        observation = Observation(
-            suite, test_id, ignore_rules.normalize(error) if ignore_rules else error)
         compatible = [g for g in engine.groups.values()
                       if (g.suite, g.test_id) == (suite, test_id) and
                       g.evaluate(observation)[0]]
-        if len(compatible) >= 2:
+        if len(compatible) >= 2 and all(_runtime_guard(g, observation) for g in compatible):
             def normalized(value):
                 return ' '.join(str(value or '').split())
             equivalent = []
@@ -168,7 +193,7 @@ def evaluate(engine, candidates, test_id, error, suite, ignore_rules=None):
                 row = candidates.get((suite, test_id, group.group_id))
                 if row is None:
                     break
-                procedure = normalized(row.get('procedure'))
+                procedure = equivalent_procedure(row)
                 result = normalized(row.get('result'))
                 if not procedure or not result:
                     break

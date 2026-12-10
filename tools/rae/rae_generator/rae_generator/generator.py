@@ -5,7 +5,7 @@ import logging
 import re
 import yaml
 from yaml.emitter import ScalarAnalysis
-from .history import load_history
+from .history import load_history_views
 from .progressive import ProgressiveMatcher, analysis_digest
 from .parsers import collect_reports
 from .ignore_rules import IgnoreRules
@@ -26,8 +26,11 @@ def create_rae(report_root: Path, history_dir: Path, *, suite: str, environment:
         ignore_rules_path = Path(__file__).resolve().parents[1] / 'config' / 'ignore_rules.yaml'
     rules = IgnoreRules.load(ignore_rules_path)
     failures = collect_reports(report_root, append_report_name=append_report_name)
-    history = load_history(history_dir, suite)
-    matcher = ProgressiveMatcher(history, ignore_rules=rules) if history and failures else None
+    history, qa_history = load_history_views(
+        history_dir, suite, archive_test_ids=(f.id_test for f in failures),
+        archive_environment=environment)
+    matcher = (ProgressiveMatcher(history, ignore_rules=rules, qa_history=qa_history)
+               if (history or qa_history) and failures else None)
     data = {
         'rae': {'release': '', 'scope': 'NIGHTLY', 'issue_jira': '', 'data_ora': data_ora,
                 'durata': durata, 'numero_ko': len(failures), 'run': run_url,
