@@ -51,6 +51,13 @@ public class DelegationJourneyImpl implements DelegationJourney<DelegationJourne
     }
 
     @Override
+    public DelegationJourneyImpl approveProducerDelegation(DelegationRef delegationRef) {
+        delegationUseCase.approveProducerDelegation(delegationRef);
+        delegationUseCase.waitForProducerDelegationState(delegationRef, ProducerDelegationState.ACTIVE);
+        return this;
+    }
+
+    @Override
     public DelegationJourneyImpl setUpProducerDelegation(ProducerDelegationSetupCommand command) {
         InteropActor originalActor = authSession.getActor();
         Tenant originalTenant = authSession.getTenant();
