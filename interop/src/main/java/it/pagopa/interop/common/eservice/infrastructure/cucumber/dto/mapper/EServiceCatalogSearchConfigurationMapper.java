@@ -115,6 +115,7 @@ public interface EServiceCatalogSearchConfigurationMapper {
             case "nome decrescente" -> EServiceCatalogSortBy.NAME_DESC;
             case "data di creazione crescente" -> EServiceCatalogSortBy.CREATED_AT_ASC;
             case "data di creazione decrescente" -> EServiceCatalogSortBy.CREATED_AT_DESC;
+            case "rilevanza" -> EServiceCatalogSortBy.RELEVANCE;
             default -> throw new IllegalArgumentException("Ordinamento catalogo non supportato: " + value);
         };
     }
