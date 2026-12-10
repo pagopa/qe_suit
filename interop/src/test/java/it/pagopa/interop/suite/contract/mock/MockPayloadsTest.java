@@ -40,7 +40,6 @@ class MockPayloadsTest {
                 .state(AgreementState.ACTIVE).verifiedAttributes(List.of()).certifiedAttributes(List.of())
                 .certifiedDiscreteAttributes(List.of()).declaredAttributes(List.of())
                 .suspendedByConsumer(false).suspendedByProducer(false).suspendedByPlatform(false)
-                .isContractPresent(false).consumerDocuments(List.of()).createdAt("2026-10-02T10:00:00Z")
                 .updatedAt("2026-12-01T11:00:00Z").isDocumentReady(false);
 
         assertThat((JsonNode) JSON.valueToTree(new AgreementMock()))

@@ -20,7 +20,6 @@ public class AgreementMock extends Agreement {
         suspendedByConsumer(false);
         suspendedByProducer(false);
         suspendedByPlatform(false);
-        isContractPresent(false);
         consumerDocuments(new ArrayList<>());
         createdAt("2026-10-02T10:00:00Z");
         updatedAt("2026-12-01T11:00:00Z");
