@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.fuzzing.FuzzCase;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
-import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.Node;
 import it.pagopa.infrastructure.objectgraph.NodePath;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphQuery;
@@ -48,19 +47,18 @@ final class ContractCasePlanner {
     }
 
     private List<GeneratedContractCase> planScope(RequestScope scope, ScopePlanState<?> state) {
-        Set<NodePath> personalDataTargets = scope == RequestScope.PAYLOAD
-                ? resolvePersonalDataTargets(state) : Set.of();
+        Map<Key, Consumer<Response>> targetOverrides = resolveTargetOverrides(state);
+        rejectDeclaredTargetsWithoutCases(state, targetOverrides.keySet());
         List<FuzzCase> includedCases = state.fuzzCases().stream()
                 .filter(fuzzCase -> !policy.isSkipped(fuzzCase.mutation().scenario()))
-                .filter(fuzzCase -> !PersonalDataSample.isPersonalDataScenario(fuzzCase.mutation().scenario())
-                        || personalDataTargets.contains(fuzzCase.target()))
+                .filter(fuzzCase -> !policy.isOnlyOnDeclaredTargets(fuzzCase.mutation().scenario())
+                        || targetOverrides.containsKey(new Key(fuzzCase.mutation().scenario(), fuzzCase.target())))
                 .toList();
         if (includedCases.isEmpty()) {
             return List.of();
         }
 
         MutationValidityResolver validityResolver = validityResolver(scope, state);
-        Map<Key, Consumer<Response>> targetOverrides = resolveTargetOverrides(state);
         List<GeneratedContractCase> out = new ArrayList<>();
 
         for (FuzzCase fuzzCase : includedCases) {
@@ -73,18 +71,20 @@ final class ContractCasePlanner {
         return out;
     }
 
-    private Set<NodePath> resolvePersonalDataTargets(ScopePlanState<?> state) {
-        Set<NodePath> paths = new LinkedHashSet<>();
-        for (TargetExpression<?> expression : state.overrides().personalDataTargets()) {
-            Node node = state.graph().find(resolveQuery(state.sourceType(), expression));
-            if (node.javaType() != String.class) {
-                throw new ContractHttpException("Personal data target must be a String: " + node.path());
-            }
-            if (!paths.add(node.path())) {
-                throw new ContractHttpException("Duplicate personal data target: " + node.path());
+    // A declared-targets-only scenario must be generated at every target that declares it: otherwise a
+    // misconfigured target (e.g. a field of the wrong type) would silently produce no case.
+    private void rejectDeclaredTargetsWithoutCases(ScopePlanState<?> state, Set<Key> declared) {
+        Set<Key> generated = new HashSet<>();
+        for (FuzzCase fuzzCase : state.fuzzCases()) {
+            generated.add(new Key(fuzzCase.mutation().scenario(), fuzzCase.target()));
+        }
+        for (Key key : declared) {
+            if (policy.isOnlyOnDeclaredTargets(key.scenario()) && !policy.isSkipped(key.scenario())
+                    && !generated.contains(key)) {
+                throw new ContractHttpException("No case generated for declared-targets-only scenario "
+                        + key.scenario() + " @ " + key.path());
             }
         }
-        return Set.copyOf(paths);
     }
 
     /**

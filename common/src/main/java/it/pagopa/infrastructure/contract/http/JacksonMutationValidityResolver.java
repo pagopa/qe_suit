@@ -9,7 +9,6 @@ import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
 import jakarta.validation.constraints.NotNull;
 import it.pagopa.infrastructure.fuzzing.FuzzMutation;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
-import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.Node;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
@@ -59,8 +58,7 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
 
         if (mutation.scenario() == FuzzScenario.REPLACED_WITH_XSS
                 || mutation.scenario() == FuzzScenario.REPLACED_WITH_SQL_INJECTION
-                || mutation.scenario() == FuzzScenario.REPLACED_WITH_URL_INJECTION
-                || PersonalDataSample.isPersonalDataScenario(mutation.scenario())) {
+                || mutation.scenario() == FuzzScenario.REPLACED_WITH_URL_INJECTION) {
             return ContractValidity.UNKNOWN;
         }
 

@@ -9,7 +9,7 @@ import java.util.List;
  * Catalog of personal-data test samples. Each constant links the expected detector category
  * (the enum name, also used as the M2M category token) to a {@link FuzzScenario} and a base sample.
  * {@link PersonalDataRule} decides where to generate mutations; this catalog supplies their values.
- * The derived scenario list lets contract planners and policies recognize, configure, or skip
+ * The derived scenario list lets product policies configure, restrict to declared targets, or skip
  * the whole group without maintaining separate lists of scenario IDs.
  */
 public enum PersonalDataSample {
@@ -18,9 +18,9 @@ public enum PersonalDataSample {
     IT_VAT_CODE(FuzzScenario.REPLACED_WITH_VAT_CODE, "00000000018"),
     IT_IBAN_CODE(FuzzScenario.REPLACED_WITH_IBAN, "IT30L0000000000000000000000"),
     CREDIT_CARD(FuzzScenario.REPLACED_WITH_CREDIT_CARD, "4242424242424242"),
-    IT_PHONE_NUMBER(FuzzScenario.REPLACED_WITH_PHONE_NUMBER, "+39 06 0000 0000"),
-    IT_CIE(FuzzScenario.REPLACED_WITH_CIE, "CA00000AA"),
-    IT_DRIVER_LICENSE(FuzzScenario.REPLACED_WITH_DRIVER_LICENSE, "XX0000000X");
+    IT_PHONE_NUMBER(FuzzScenario.REPLACED_WITH_PHONE_NUMBER, "+393123456789"),
+    IT_CIE(FuzzScenario.REPLACED_WITH_CIE, "CA00001AA"),
+    IT_DRIVER_LICENSE(FuzzScenario.REPLACED_WITH_DRIVER_LICENSE, "U1QA00001X");
 
     private static final List<FuzzScenario> SCENARIOS = Arrays.stream(values())
             .map(PersonalDataSample::scenario)

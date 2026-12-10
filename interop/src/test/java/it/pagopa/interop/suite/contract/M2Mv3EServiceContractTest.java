@@ -11,7 +11,6 @@ import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.contract.InteropHttpContractValidator;
-import it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -41,6 +40,9 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import static it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport.descriptionAt;
+import static it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport.m2m;
+import static it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport.nameAt;
 import static it.pagopa.utils.RandomUtils.randomAlphanumericName;
 import static org.hamcrest.Matchers.is;
 
@@ -73,8 +75,8 @@ public class M2Mv3EServiceContractTest {
         var stage = validator.as(Tenant.COMUNE_DI_MILANO, M2MRole.M2M_ADMIN)
                 .apiCall(() -> apiClient.eservices().createEService())
                 .payload(M2Mv3EServiceContractTest::creationSeed);
-        return PersonalDataContractSupport.m2mBoth(stage, objectMapper, "m2mV3.createEService",
-                EServiceSeed::getName, EServiceSeed::getDescription).tests();
+        return m2m(stage, objectMapper, "m2mV3.createEService",
+                nameAt(EServiceSeed::getName), descriptionAt(EServiceSeed::getDescription)).tests();
     }
 
     @Tag("work-item:QA-19839")
@@ -86,8 +88,8 @@ public class M2Mv3EServiceContractTest {
                 .payload(() -> new EServiceDraftUpdateSeed().name(name()).description(description()));
         // The policy success status is 201, while this PATCH answers 200: an omitted field is left unchanged.
         // Null on name/description is rejected, as for the non-nullable fields of the BFF PATCH.
-        return PersonalDataContractSupport.m2mBoth(stage, objectMapper, "m2mV3.updateDraftEService",
-                        EServiceDraftUpdateSeed::getName, EServiceDraftUpdateSeed::getDescription)
+        return m2m(stage, objectMapper, "m2mV3.updateDraftEService",
+                        nameAt(EServiceDraftUpdateSeed::getName), descriptionAt(EServiceDraftUpdateSeed::getDescription))
                 .targets(FuzzScenario.REMOVED, expectStatus(200), DRAFT_UPDATE_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, expectStatus(400), DRAFT_UPDATE_FIELDS)
                 .tests();
@@ -100,8 +102,8 @@ public class M2Mv3EServiceContractTest {
                 .apiCall(() -> apiClient.eservices().updatePublishedEServiceName())
                 .pathParams(() -> Map.of("eserviceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
                 .payload(() -> new EServiceNameUpdateSeed().name(name()));
-        return PersonalDataContractSupport.m2mName(stage, objectMapper, "m2mV3.updatePublishedEServiceName",
-                EServiceNameUpdateSeed::getName).tests();
+        return m2m(stage, objectMapper, "m2mV3.updatePublishedEServiceName",
+                nameAt(EServiceNameUpdateSeed::getName)).tests();
     }
 
     @Tag("work-item:QA-19839")
@@ -111,8 +113,8 @@ public class M2Mv3EServiceContractTest {
                 .apiCall(() -> apiClient.eservices().updatePublishedEServiceDescription())
                 .pathParams(() -> Map.of("eserviceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
                 .payload(() -> new EServiceDescriptionUpdateSeed().description(description()));
-        return PersonalDataContractSupport.m2mDescription(stage, objectMapper, "m2mV3.updatePublishedEServiceDescription",
-                EServiceDescriptionUpdateSeed::getDescription).tests();
+        return m2m(stage, objectMapper, "m2mV3.updatePublishedEServiceDescription",
+                descriptionAt(EServiceDescriptionUpdateSeed::getDescription)).tests();
     }
 
     private static final List<TargetExpression<EServiceDraftUpdateSeed>> DRAFT_UPDATE_FIELDS =

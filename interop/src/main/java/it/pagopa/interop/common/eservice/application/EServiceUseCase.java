@@ -86,9 +86,9 @@ public class EServiceUseCase {
         eServiceGateway.shouldRejectLastOperationForPersonalData(field, category);
     }
 
-    public void shouldPreserveDescription(EService eService, String initialDescription) {
-        assertThat(initialDescription.equals(getEService(eService).getDescription()))
-                .as("The persisted description of e-service %s is unchanged", eService.getId())
+    public void shouldHavePersistedDescription(EService eService, String expectedDescription) {
+        assertThat(expectedDescription.equals(getEService(eService).getDescription()))
+                .as("The persisted description of e-service %s matches the expected value", eService.getId())
                 .isTrue();
     }
 

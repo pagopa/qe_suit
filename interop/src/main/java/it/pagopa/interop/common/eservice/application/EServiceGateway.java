@@ -44,13 +44,9 @@ public interface EServiceGateway extends Plugin<Channel> {
 
     void assertEServiceNotPresentInProducerCatalog(String eserviceName);
 
-    default void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
-        throw new UnsupportedOperationException("Personal-data rejection of e-service operations is not supported on this channel");
-    }
+    void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category);
 
-    default String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
-                                                     EServicePersonalDataCategory category) {
-        throw new UnsupportedOperationException("Personal-data import is not supported on this channel");
-    }
+    String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                            EServicePersonalDataCategory category);
 
 }

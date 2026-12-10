@@ -71,6 +71,7 @@ public class M2Mv3ApiContractConfig {
                         FuzzScenario.REPLACED_WITH_UNKNOWN_ENUM
                 ), 400)
                 .scenarioStatus(PersonalDataSample.scenarios(), 400)
+                .onlyOnDeclaredTargets(PersonalDataSample.scenarios())
                 .skipScenario(FuzzScenario.REPLACED_WITH_SQL_INJECTION)
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_NIL_UUID, 404)
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_XSS, 403)

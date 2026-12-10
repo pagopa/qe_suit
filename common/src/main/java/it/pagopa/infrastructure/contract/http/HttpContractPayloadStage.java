@@ -19,12 +19,6 @@ final class HttpContractPayloadStage<T> implements HttpContractStages.PayloadSta
     }
 
     @Override
-    public HttpContractPayloadStage<T> allowPersonalDataAt(List<TargetExpression<T>> targets) {
-        overrides.allowPersonalDataAt(targets);
-        return this;
-    }
-
-    @Override
     public HttpContractPayloadStage<T> scenario(FuzzScenario scenario, Consumer<Response> expectation) {
         return scenario(List.of(scenario), expectation);
     }

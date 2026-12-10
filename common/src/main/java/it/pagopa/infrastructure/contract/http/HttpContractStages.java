@@ -75,12 +75,6 @@ public interface HttpContractStages {
     }
 
     interface PayloadStage<T> extends TestsStage {
-        /**
-         * Allows personal-data scenarios only at the given payload targets. They are excluded
-         * from all targets by default and from path and query scopes.
-         */
-        PayloadStage<T> allowPersonalDataAt(List<TargetExpression<T>> targets);
-
         PayloadStage<T> scenario(FuzzScenario scenario, Consumer<Response> expectation);
 
         PayloadStage<T> scenario(List<FuzzScenario> scenarios, Consumer<Response> expectation);

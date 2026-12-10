@@ -15,7 +15,6 @@ import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.contract.InteropHttpContractValidator;
-import it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -53,6 +52,9 @@ import static org.hamcrest.Matchers.containsStringIgnoringCase;
 import static it.pagopa.utils.RandomUtils.randomAlphanumericName;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.DynamicTest.dynamicTest;
+import static it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport.bff;
+import static it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport.descriptionAt;
+import static it.pagopa.interop.common.infrastructure.contract.PersonalDataContractSupport.nameAt;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(classes = {TestBootApp.class, JunitContextConfig.class, BffApiContractConfig.class})
@@ -87,8 +89,8 @@ public class BffEServiceContractTest {
                 .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
                 .apiCall(() -> apiClient.eservices().createEService())
                 .payload(requestFactory::creationRequest);
-        return PersonalDataContractSupport.bffBoth(stage, objectMapper, "createEService",
-                EServiceSeed::getName, EServiceSeed::getDescription).tests();
+        return bff(stage, objectMapper, "createEService",
+                nameAt(EServiceSeed::getName), descriptionAt(EServiceSeed::getDescription)).tests();
     }
 
     @Tag("work-item:QA-19839")
@@ -99,8 +101,8 @@ public class BffEServiceContractTest {
                 .apiCall(() -> apiClient.eservices().updateEServiceById())
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.DRAFT)))
                 .payload(requestFactory::updateRequest);
-        return PersonalDataContractSupport.bffBoth(stage, objectMapper, "updateEServiceById",
-                UpdateEServiceSeed::getName, UpdateEServiceSeed::getDescription).tests();
+        return bff(stage, objectMapper, "updateEServiceById",
+                nameAt(UpdateEServiceSeed::getName), descriptionAt(UpdateEServiceSeed::getDescription)).tests();
     }
 
     @Tag("work-item:QA-19839")
@@ -111,8 +113,8 @@ public class BffEServiceContractTest {
                 .apiCall(() -> apiClient.eservices().updateEServiceName())
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
                 .payload(requestFactory::updateNameRequest);
-        return PersonalDataContractSupport.bffName(stage, objectMapper, "updateEServiceName",
-                EServiceNameUpdateSeed::getName).tests();
+        return bff(stage, objectMapper, "updateEServiceName",
+                nameAt(EServiceNameUpdateSeed::getName)).tests();
     }
 
     @Tag("work-item:QA-19839")
@@ -123,8 +125,8 @@ public class BffEServiceContractTest {
                 .apiCall(() -> apiClient.eservices().updateEServiceDescription())
                 .pathParams(() -> Map.of("eServiceId", createEServiceId(EServiceDescriptorState.PUBLISHED)))
                 .payload(requestFactory::updateDescriptionRequest);
-        return PersonalDataContractSupport.bffDescription(stage, objectMapper, "updateEServiceDescription",
-                EServiceDescriptionUpdateSeed::getDescription).tests();
+        return bff(stage, objectMapper, "updateEServiceDescription",
+                descriptionAt(EServiceDescriptionUpdateSeed::getDescription)).tests();
     }
 
     @Tag("private-catalog")
@@ -279,8 +281,8 @@ public class BffEServiceContractTest {
                         .isClientAccessDelegable(true)
                         .personalData(false)
                         .asyncExchange(false));
-        return PersonalDataContractSupport.bffBoth(stage, objectMapper, "patchUpdateEServiceById",
-                        PatchUpdateEServiceSeed::getName, PatchUpdateEServiceSeed::getDescription)
+        return bff(stage, objectMapper, "patchUpdateEServiceById",
+                        nameAt(PatchUpdateEServiceSeed::getName), descriptionAt(PatchUpdateEServiceSeed::getDescription))
                 .targets(FuzzScenario.REMOVED, expectSuccess(), ALL_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, expectSuccess(), NULLABLE_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, expectValidationError(), NON_NULLABLE_FIELDS)

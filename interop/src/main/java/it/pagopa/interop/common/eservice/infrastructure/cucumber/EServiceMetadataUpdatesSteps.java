@@ -46,7 +46,12 @@ public class EServiceMetadataUpdatesSteps {
 
     @Then("la descrizione persistita dell'e-service {string} è ancora {string}")
     public void shouldPreserveDescription(String alias, String initialDescription) {
-        eServiceUseCase.shouldPreserveDescription(entityStore.getByAliasOrThrow(alias, EService.class), initialDescription);
+        shouldHavePersistedDescription(alias, initialDescription);
+    }
+
+    @Then("la descrizione persistita dell'e-service {string} è {string}")
+    public void shouldHavePersistedDescription(String alias, String expectedDescription) {
+        eServiceUseCase.shouldHavePersistedDescription(entityStore.getByAliasOrThrow(alias, EService.class), expectedDescription);
     }
 
     @When("un {userRole} di/del {tenant} richiede la modifica dei metadati dell'e-service {string}:")

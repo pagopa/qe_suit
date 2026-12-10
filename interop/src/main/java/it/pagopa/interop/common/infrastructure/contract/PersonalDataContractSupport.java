@@ -15,17 +15,17 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
 import static it.pagopa.interop.common.eservice.domain.EServicePersonalDataField.DESCRIPTION;
 import static it.pagopa.interop.common.eservice.domain.EServicePersonalDataField.NAME;
 
 /**
- * Enables personal-data mutations only on the supplied e-service name and/or description targets.
- * Registers assertions for each permitted field and category: HTTP 400, error code {@code 001-0079},
- * and, for enriched responses, the expected field and category in BFF {@code userMessage} or M2M
- * {@code errors[].detail}. Other mutations and their expectations are unchanged.
+ * Declares a personal-data expectation for each supplied e-service name and/or description target and
+ * category. Because the Interop policies plan personal-data scenarios only on declared targets, these
+ * declarations also select where the mutations are sent. Each expectation checks HTTP 400, error code
+ * {@code 001-0079} and, for enriched responses, the expected field and category in BFF {@code userMessage}
+ * or M2M {@code errors[].detail}. Other mutations and their expectations are unchanged.
  * BFF assertions expect the default Italian copy returned without an {@code Accept-Language} preference.
  */
 public final class PersonalDataContractSupport {
@@ -39,59 +39,44 @@ public final class PersonalDataContractSupport {
     private PersonalDataContractSupport() {
     }
 
-    public static <T> HttpContractStages.PayloadStage<T> bffBoth(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            TargetExpression<T> name, TargetExpression<T> description
-    ) {
-        return configure(stage, mapper, operation, Channel.BFF, Map.of(NAME, name, DESCRIPTION, description));
+    /** A payload target and the e-service field it represents. */
+    public record PersonalDataTarget<T>(EServicePersonalDataField field, TargetExpression<T> expression) {
     }
 
-    public static <T> HttpContractStages.PayloadStage<T> bffName(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            TargetExpression<T> name
-    ) {
-        return configure(stage, mapper, operation, Channel.BFF, Map.of(NAME, name));
+    public static <T> PersonalDataTarget<T> nameAt(TargetExpression<T> expression) {
+        return new PersonalDataTarget<>(NAME, expression);
     }
 
-    public static <T> HttpContractStages.PayloadStage<T> bffDescription(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            TargetExpression<T> description
-    ) {
-        return configure(stage, mapper, operation, Channel.BFF, Map.of(DESCRIPTION, description));
+    public static <T> PersonalDataTarget<T> descriptionAt(TargetExpression<T> expression) {
+        return new PersonalDataTarget<>(DESCRIPTION, expression);
     }
 
-    public static <T> HttpContractStages.PayloadStage<T> m2mBoth(
+    @SafeVarargs
+    public static <T> HttpContractStages.PayloadStage<T> bff(
             HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            TargetExpression<T> name, TargetExpression<T> description
+            PersonalDataTarget<T>... targets
     ) {
-        return configure(stage, mapper, operation, Channel.M2M, Map.of(NAME, name, DESCRIPTION, description));
+        return configure(stage, mapper, operation, Channel.BFF, targets);
     }
 
-    public static <T> HttpContractStages.PayloadStage<T> m2mName(
+    @SafeVarargs
+    public static <T> HttpContractStages.PayloadStage<T> m2m(
             HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            TargetExpression<T> name
+            PersonalDataTarget<T>... targets
     ) {
-        return configure(stage, mapper, operation, Channel.M2M, Map.of(NAME, name));
-    }
-
-    public static <T> HttpContractStages.PayloadStage<T> m2mDescription(
-            HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            TargetExpression<T> description
-    ) {
-        return configure(stage, mapper, operation, Channel.M2M, Map.of(DESCRIPTION, description));
+        return configure(stage, mapper, operation, Channel.M2M, targets);
     }
 
     private static <T> HttpContractStages.PayloadStage<T> configure(
             HttpContractStages.PayloadStage<T> stage, ObjectMapper mapper, String operation,
-            Channel channel, Map<EServicePersonalDataField, TargetExpression<T>> targets
+            Channel channel, PersonalDataTarget<T>[] targets
     ) {
-        stage.allowPersonalDataAt(new ArrayList<>(targets.values()));
-        for (var entry : targets.entrySet()) {
+        for (PersonalDataTarget<T> target : targets) {
             for (PersonalDataSample sample : PersonalDataSample.values()) {
                 Consumer<Response> expectation = channel == Channel.BFF
-                        ? response -> assertBff(response, mapper, operation, entry.getKey(), sample)
-                        : response -> assertM2m(response, mapper, operation, entry.getKey(), sample);
-                stage.targets(sample.scenario(), expectation, List.of(entry.getValue()));
+                        ? response -> assertBff(response, mapper, operation, target.field(), sample)
+                        : response -> assertM2m(response, mapper, operation, target.field(), sample);
+                stage.targets(sample.scenario(), expectation, List.of(target.expression()));
             }
         }
         return stage;
