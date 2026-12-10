@@ -56,8 +56,8 @@ public class WebEServiceCatalogContractTest {
                                     assertSearchInputInitialState(page.searchByName().read());
 
                                     // CATALOG-08..11: Filtro Cerca per Erogatore
-                                    page.searchByProvider().readAndAssert(EServiceCatalogPage.SEARCH_BY_PROVIDER_PLACEHOLDER);
-                                    assertSearchInputInitialState(page.searchByProvider().read());
+                                    page.searchByProvider().label().readAndAssert(EServiceCatalogPage.SEARCH_BY_PROVIDER_PLACEHOLDER);
+                                    assertSearchInputInitialState(page.searchByProvider().label().read());
 
                                     // CATALOG-04: Verifica bottone "Cerca"
                                     Assertions.assertThat(page.searchButton().get().isPresent())

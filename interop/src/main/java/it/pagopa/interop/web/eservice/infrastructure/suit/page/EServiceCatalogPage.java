@@ -3,10 +3,7 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
 
 import java.util.List;
@@ -30,8 +27,8 @@ public interface EServiceCatalogPage extends Page {
     @XPath(".//label[@for='keyword']")
     TextField searchByName();
 
-    @XPath(".//label[normalize-space()='Cerca per erogatore']")
-    TextField searchByProvider();
+    @XPath(".//label[normalize-space()='Cerca per erogatore']/parent::div[contains(@class,'MuiFormControl-root')]")
+    Dropdown searchByProvider();
 
     //Bottone di ricerca
     @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root'))]")
@@ -72,7 +69,7 @@ public interface EServiceCatalogPage extends Page {
     @Override
     default void assertLoaded() {
         searchByName().readAndAssert(SEARCH_BY_KEY_PLACEHOLDER);
-        searchByProvider().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
+        searchByProvider().label().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
         pageTitle().readAndAssert(PAGE_TITLE);
     }
 }
