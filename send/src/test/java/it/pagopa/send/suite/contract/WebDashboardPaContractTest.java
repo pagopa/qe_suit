@@ -172,7 +172,7 @@ public class WebDashboardPaContractTest {
                                 page -> page.searchByIun(notification.getIun()),
                                 page -> {
                                     // la tabella filtrata ha solo la riga della notifica, con le colonne nell'ordine delle intestazioni
-                                    List<TableCell> cells = page.notificationsTable().tBody().rows().get(0).cells();
+                                    List<TableCell> cells = page.notificationsTable().tBody().rows().get(0).cellComponents();
                                     Assertions.assertThat(cells.get(0).read()).as("data").isEqualTo(TODAY);
                                     // nella pagina della PA la seconda colonna è il codice fiscale del destinatario
                                     Assertions.assertThat(cells.get(1).read()).as("codice fiscale").isEqualTo(recipientUser.getTaxId());

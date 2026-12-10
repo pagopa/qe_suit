@@ -93,42 +93,42 @@ public class WebConsumerPurposesListPageContractTest {
                                     softly.assertThat(page.purposesTable().get().isPresent()).isTrue();
                                     TableRow header = page.purposesTable().tHead().rows().get(0);
 
-                                    softly.assertThat(header.cells().get(0).read())
+                                    softly.assertThat(header.cellComponents().get(0).read())
                                             .as("Purpose column")
                                             .isEqualTo("Finalità");
 
-                                    softly.assertThat(header.cells().get(1).read())
+                                    softly.assertThat(header.cellComponents().get(1).read())
                                             .as("E-Service column")
                                             .isEqualTo("E-service");
 
-                                    softly.assertThat(header.cells().get(2).read())
+                                    softly.assertThat(header.cellComponents().get(2).read())
                                             .as("Erogatore column")
                                             .isEqualTo("Erogatore");
 
-                                    softly.assertThat(header.cells().get(3).read())
+                                    softly.assertThat(header.cellComponents().get(3).read())
                                             .as("Status column")
                                             .isEqualTo("Stato finalità");
 
                                     List<TableRow> rows = page.purposesTable().tBody().rows();
                                     AtomicInteger rowCounter = new AtomicInteger(1);
                                     rows.forEach(row -> {
-                                        softly.assertThat(row.cells().get(0).read())
+                                        softly.assertThat(row.cellComponents().get(0).read())
                                                 .as("Purpose cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(1).read())
+                                        softly.assertThat(row.cellComponents().get(1).read())
                                                 .as("E-Service cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(2).read())
+                                        softly.assertThat(row.cellComponents().get(2).read())
                                                 .as("Provider cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(3).read())
+                                        softly.assertThat(row.cellComponents().get(3).read())
                                                 .as("Status cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(4).read())
+                                        softly.assertThat(row.cellComponents().get(4).read())
                                                 .as("Cell with detail button at row %s", rowCounter)
                                                 .isNotBlank();
                                         rowCounter.getAndIncrement();

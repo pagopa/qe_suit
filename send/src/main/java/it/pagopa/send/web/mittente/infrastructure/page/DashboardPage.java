@@ -140,7 +140,7 @@ public interface DashboardPage extends NotificationSearchPage {
         searchNotification(Map.of("iun", iun));
         PollingUtils.pollUntil(
                 // lo IUN è la quarta colonna
-                () -> notificationsTable().tBody().rows().stream().map(row -> row.cells().get(3).read()).toList(),
+                () -> notificationsTable().tBody().rows().stream().map(row -> row.cellComponents().get(3).read()).toList(),
                 iuns -> iuns.equals(List.of(iun)),
                 Duration.ofSeconds(30),
                 Duration.ofSeconds(1),

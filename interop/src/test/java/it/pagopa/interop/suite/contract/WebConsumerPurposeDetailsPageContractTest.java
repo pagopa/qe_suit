@@ -188,10 +188,10 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                     softly.assertThat(page.clientsTabPanel().addButton().read())
                                             .as("Add button")
                                             .isEqualTo("Aggiungi");
-                                    softly.assertThat(page.clientsTabPanel().clientsTable().tHead().rows().get(0).cells().get(0).read())
+                                    softly.assertThat(page.clientsTabPanel().clientsTable().tHead().rows().get(0).cellComponents().get(0).read())
                                             .as("Client Table header")
                                             .isEqualTo("Client");
-                                    softly.assertThat(page.clientsTabPanel().clientsTable().tBody().rows().get(0).cells().get(0).read())
+                                    softly.assertThat(page.clientsTabPanel().clientsTable().tBody().rows().get(0).cellComponents().get(0).read())
                                             .as("Client Table empty row")
                                             .isEqualTo("Non ci sono client associati a questa finalità");
                                 }

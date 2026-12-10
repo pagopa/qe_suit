@@ -45,7 +45,7 @@ public class WebSearchNotificationGateway implements SearchNotificationGateway {
         Table table = dashboardPage.notificationsTable();
         List<String> headers = table.getColumnHeaders();
         return table.tBody().rows().stream()
-                .map(TableRow::cells)
+                .map(TableRow::cellComponents)
                 .filter(cells -> cells.size() == headers.size())
                 .map(cells -> toNotification(headers, cells))
                 .toList();
@@ -69,7 +69,7 @@ public class WebSearchNotificationGateway implements SearchNotificationGateway {
         List<String> headers = table.getColumnHeaders();
         int iunColumn = column(headers, IUN_HEADER);
         return table.tBody().rows().stream()
-                .map(TableRow::cells)
+                .map(TableRow::cellComponents)
                 .filter(cells -> cells.size() == headers.size() && iun.equals(cells.get(iunColumn).read()))
                 .findFirst()
                 .map(cells -> toNotification(headers, cells));

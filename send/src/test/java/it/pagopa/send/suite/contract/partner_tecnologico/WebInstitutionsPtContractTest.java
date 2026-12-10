@@ -165,7 +165,7 @@ public class WebInstitutionsPtContractTest {
     private record InstitutionRow(String name, String taxCode, String delegation) {
 
         static InstitutionRow of(TableRow row) {
-            List<TableCell> cells = row.cells();
+            List<TableCell> cells = row.cellComponents();
             return new InstitutionRow(cells.get(0).read(), cells.get(1).read(), cells.get(2).read());
         }
 
