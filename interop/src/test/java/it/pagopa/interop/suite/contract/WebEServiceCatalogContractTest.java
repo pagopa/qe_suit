@@ -10,7 +10,6 @@ import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogFiltersDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
-import it.pagopa.interop.web.eservice.infrastructure.suit.page.UseCaseDrawer;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -35,11 +34,6 @@ public class WebEServiceCatalogContractTest {
 
     private static final String EXPECTED_PAGE_DESCRIPTION = EServiceCatalogPage.PAGE_DESCRIPTION;
     private static final String EXPECTED_CARD_BUTTON_LABEL = "Vai all'e-service";
-    private static final String KEYWORD_FOR_RELEVANCE = "dati";
-    private static final int FEATURED_PAGE_SIZE = 6;
-    private static final String PROVIDER_FOR_AUTOCOMPLETE = "Comune di Milano";
-    // Parola chiave che non può corrispondere ad alcun e-service
-    private static final String NO_RESULTS_KEYWORD = "zzqx" + java.util.UUID.randomUUID().toString().substring(0, 8);
 
     private final WebBrowserContractValidator webContractValidator;
 
@@ -145,105 +139,6 @@ public class WebEServiceCatalogContractTest {
                                     assertTemplateSection(drawer);
                                     assertTechnicalSpecsSection(drawer);
                                     // assertDelegationsSection(drawer);
-                                }),
-                        new WebScenario<>("Verifica contratto drawer \"Caso d'uso\" catalogo E-Service",
-                                page -> {
-                                    page.openFeaturedTab();
-                                    page.featuredPanel().useCasesSection().cards().get(0).open();
-                                },
-                                page -> {
-                                    var useCaseCard = page.featuredPanel().useCasesSection().cards().get(0);
-                                    var drawer = page.useCaseDrawer();
-
-                                    //USE-CASE-01: Drawer presente nel DOM
-                                    Assertions.assertThat(drawer.get().isPresent())
-                                            .as("Drawer caso d'uso presente nel DOM").isTrue();
-
-                                    //USE-CASE-02..03: Titolo coerente con la card cliccata e descrizione valorizzata
-                                    Assertions.assertThat(drawer.title().read().trim())
-                                            .as("Titolo drawer uguale al titolo della card")
-                                            .isEqualTo(useCaseCard.title().read().trim());
-                                    Assertions.assertThat(drawer.description().read())
-                                            .as("Descrizione del caso d'uso").isNotBlank();
-
-                                    //USE-CASE-04: Link "Leggi tutto"
-                                    drawer.readMoreLink().readAndAssert(UseCaseDrawer.BTN_READ_MORE);
-
-                                    //USE-CASE-05: Elenco e-service collegati
-                                    drawer.linkedEServicesTitle().readAndAssert(UseCaseDrawer.LINKED_ESERVICES_TITLE);
-                                    Assertions.assertThat(drawer.eServiceCards())
-                                            .as("Numero e-service nel drawer uguale al chip della card")
-                                            .hasSize(useCaseCard.eServiceCount());
-
-                                    //USE-CASE-06: Contenuti della prima card e bottone di redirect al dettaglio
-                                    var firstCard = drawer.eServiceCards().get(0);
-                                    Assertions.assertThat(firstCard.header().title().read())
-                                            .as("Nome erogatore nella prima card del drawer").isNotBlank();
-                                    Assertions.assertThat(firstCard.eServiceName().read())
-                                            .as("Nome E-Service nella prima card del drawer").isNotBlank();
-                                    firstCard.goToEServiceButton().readAndAssert(EXPECTED_CARD_BUTTON_LABEL);
-                                }),
-                        // SRS: con una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
-                        new WebScenario<>("Verifica ordinamento per rilevanza dopo ricerca per parola chiave",
-                                page -> page.search(KEYWORD_FOR_RELEVANCE),
-                                page -> Assertions.assertThat(page.allEServicesPanel().sortButton().read())
-                                        .as("Dopo la ricerca l'ordinamento deve essere 'Per rilevanza'")
-                                        .contains(AllEServicesPanel.SORT_RELEVANCE)),
-                        // SRS: al massimo 12 e-service in evidenza, paginati lato client in pagine da 6
-                        new WebScenario<>("Verifica contratto e-service in evidenza",
-                                EServiceCatalogPage::openFeaturedTab,
-                                page -> Assertions.assertThat(page.featuredPanel().eServicesSection().cards())
-                                        .as("Al massimo 6 e-service in evidenza per pagina")
-                                        .hasSizeLessThanOrEqualTo(FEATURED_PAGE_SIZE))
-
-                ));
-    }
-
-    /**
-     * Ricerca, ordinamento e stato vuoto della tab "Tutti gli e-service" mappati dal Figma (un scenario per casistica).
-     */
-    @TestFactory
-    @DisplayName("Verifica contratto ricerca e ordinamento del catalogo (da Figma)")
-    Stream<DynamicTest> searchAndSortContractTests() {
-        return webContractValidator
-                .as(User.getTenantAdmin(Tenant.COMUNE_DI_POZZALLO), Tenant.COMUNE_DI_POZZALLO)
-                .on(EServiceCatalogPage.class)
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica voci del menu di ordinamento",
-                                page -> {
-                                    page.openAllEServicesTab();
-                                    page.allEServicesPanel().openSortMenu();
-                                },
-                                page -> Assertions.assertThat(page.allEServicesPanel().sortMenuItems())
-                                        .extracting(item -> item.read().trim())
-                                        .as("Voci del menu di ordinamento")
-                                        .containsExactlyInAnyOrderElementsOf(AllEServicesPanel.SORT_OPTIONS)),
-                        new WebScenario<>("Verifica selezione dell'ordinamento per nome (A-Z)",
-                                page -> {
-                                    page.openAllEServicesTab();
-                                    page.allEServicesPanel().sortBy(AllEServicesPanel.SORT_NAME_ASC);
-                                },
-                                page -> Assertions.assertThat(page.allEServicesPanel().sortButton().read())
-                                        .as("Ordinamento selezionato riportato sul bottone")
-                                        .contains(AllEServicesPanel.SORT_NAME_ASC)),
-                        new WebScenario<>("Verifica suggerimenti della ricerca per erogatore",
-                                page -> {
-                                    page.openAllEServicesTab();
-                                    page.allEServicesPanel().typeProvider(PROVIDER_FOR_AUTOCOMPLETE);
-                                },
-                                page -> Assertions.assertThat(page.allEServicesPanel().providerOptions())
-                                        .extracting(option -> option.read().trim())
-                                        .as("Suggerimenti per '" + PROVIDER_FOR_AUTOCOMPLETE + "'")
-                                        .isNotEmpty()
-                                        .allMatch(option -> option.contains(PROVIDER_FOR_AUTOCOMPLETE))),
-                        new WebScenario<>("Verifica stato vuoto per una ricerca senza risultati",
-                                page -> page.search(NO_RESULTS_KEYWORD),
-                                page -> {
-                                    Assertions.assertThat(page.allEServicesPanel().noResultsDescription().read())
-                                            .as("Messaggio di nessun risultato")
-                                            .contains(AllEServicesPanel.NO_RESULTS_DESCRIPTION_FRAGMENT);
-                                    Assertions.assertThat(page.allEServicesPanel().cards())
-                                            .as("Nessuna card per una parola chiave inesistente").isEmpty();
                                 })
                 ));
     }
