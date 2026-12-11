@@ -4,9 +4,12 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.eservice.application.EServiceRequestFactory;
+import it.pagopa.interop.common.eservice.application.EServiceUseCase;
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceMode;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceTechnology;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.EServiceMetadataUpdateConfiguration;
@@ -14,8 +17,6 @@ import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.mapper.ESer
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.InteropRole;
 import it.pagopa.interop.common.kernel.domain.Tenant;
-import it.pagopa.interop.common.kernel.domain.UserRole;
-import it.pagopa.interop.m2m.kernel.domain.M2MRole;
 import it.pagopa.utils.RandomUtils;
 import lombok.RequiredArgsConstructor;
 
@@ -34,8 +35,31 @@ public class EServiceMetadataUpdatesSteps {
     private final EServiceRequestFactory requestFactory;
     private final EntityStore entityStore;
     private final EServiceMetadataUpdateConfigurationMapper configurationMapper;
+    private final EServiceUseCase eServiceUseCase;
     private EService initialEService;
     private Map<String, String> requestedMetadata = Map.of();
+
+    @When("un {userRole} di/del {tenant} tenta di salvare la descrizione {string} per la bozza dell'e-service {string}")
+    public void tryUpdateDraftDescription(InteropRole role, Tenant producer, String description, String alias) {
+        EService eService = entityStore.getByAliasOrThrow(alias, EService.class);
+        interopJourney.withProducer(producer, role);
+        eServiceUseCase.tryUpdateDraftDescription(eService, description);
+    }
+
+    @Then("la modifica della descrizione dell'e-service viene rifiutata per dati personali di categoria {personalDataCategory}")
+    public void shouldRejectDescriptionForPersonalData(EServicePersonalDataCategory category) {
+        eServiceUseCase.shouldRejectLastOperationForPersonalData(EServicePersonalDataField.DESCRIPTION, category);
+    }
+
+    @Then("la descrizione persistita dell'e-service {string} è ancora {string}")
+    public void shouldPreserveDescription(String alias, String initialDescription) {
+        shouldHavePersistedDescription(alias, initialDescription);
+    }
+
+    @Then("la descrizione persistita dell'e-service {string} è {string}")
+    public void shouldHavePersistedDescription(String alias, String expectedDescription) {
+        eServiceUseCase.shouldHavePersistedDescription(entityStore.getByAliasOrThrow(alias, EService.class), expectedDescription);
+    }
 
     @When("un {userRole} di/del {tenant} richiede la modifica dei metadati dell'e-service {string}:")
     @When("un sistema informatico autenticato con ruolo {userM2MRole} per conto del {tenant} richiede la modifica dei metadati dell'e-service {string}:")

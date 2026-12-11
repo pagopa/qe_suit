@@ -11,15 +11,18 @@ final class DefaultHttpContractPolicy implements HttpContractPolicy {
     private final Consumer<Response> success;
     private final EnumMap<FuzzScenario, Consumer<Response>> scenarioExpectations;
     private final Set<FuzzScenario> skippedScenarios;
+    private final Set<FuzzScenario> onlyOnDeclaredTargets;
 
     private DefaultHttpContractPolicy(
             Consumer<Response> success,
             EnumMap<FuzzScenario, Consumer<Response>> scenarioExpectations,
-            Set<FuzzScenario> skippedScenarios
+            Set<FuzzScenario> skippedScenarios,
+            Set<FuzzScenario> onlyOnDeclaredTargets
     ) {
         this.success = success;
         this.scenarioExpectations = scenarioExpectations;
         this.skippedScenarios = skippedScenarios;
+        this.onlyOnDeclaredTargets = onlyOnDeclaredTargets;
     }
 
     @Override
@@ -45,10 +48,16 @@ final class DefaultHttpContractPolicy implements HttpContractPolicy {
         return skippedScenarios.contains(Objects.requireNonNull(scenario, "scenario must not be null"));
     }
 
+    @Override
+    public boolean isOnlyOnDeclaredTargets(FuzzScenario scenario) {
+        return onlyOnDeclaredTargets.contains(Objects.requireNonNull(scenario, "scenario must not be null"));
+    }
+
     static final class BuilderImpl implements HttpContractPolicy.Builder {
         private Consumer<Response> success;
         private final EnumMap<FuzzScenario, Consumer<Response>> scenarioExpectations = new EnumMap<>(FuzzScenario.class);
         private final Set<FuzzScenario> skippedScenarios = EnumSet.noneOf(FuzzScenario.class);
+        private final Set<FuzzScenario> onlyOnDeclaredTargets = EnumSet.noneOf(FuzzScenario.class);
 
         @Override
         public HttpContractPolicy.Builder success(Consumer<Response> expectation) {
@@ -114,6 +123,17 @@ final class DefaultHttpContractPolicy implements HttpContractPolicy {
         }
 
         @Override
+        public HttpContractPolicy.Builder onlyOnDeclaredTargets(List<FuzzScenario> scenarios) {
+            validateScenarioList(scenarios);
+            for (FuzzScenario scenario : scenarios) {
+                if (!onlyOnDeclaredTargets.add(scenario)) {
+                    throw new ContractHttpException("Duplicate declared-targets-only scenario: " + scenario);
+                }
+            }
+            return this;
+        }
+
+        @Override
         public HttpContractPolicy build() {
             if (success == null) {
                 throw new ContractHttpException("Missing success expectation");
@@ -127,7 +147,8 @@ final class DefaultHttpContractPolicy implements HttpContractPolicy {
             return new DefaultHttpContractPolicy(
                     success,
                     new EnumMap<>(scenarioExpectations),
-                    EnumSet.copyOf(skippedScenarios)
+                    EnumSet.copyOf(skippedScenarios),
+                    EnumSet.copyOf(onlyOnDeclaredTargets)
             );
         }
 

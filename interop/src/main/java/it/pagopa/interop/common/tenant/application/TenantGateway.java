@@ -12,6 +12,12 @@ import java.util.UUID;
 
 public interface TenantGateway extends Plugin<Channel> {
 
+    void trySetTenantContact(TenantRef tenantRef, String address);
+
+    void tryDeleteTenantContact(TenantRef tenantRef);
+
+    void shouldFailBecauseContactOperationIsNotImplemented();
+
     void enableProducerDelegationAvailability(TenantRef tenantRef);
 
     void ensureProducerDelegationEnabled(TenantRef tenantRef);

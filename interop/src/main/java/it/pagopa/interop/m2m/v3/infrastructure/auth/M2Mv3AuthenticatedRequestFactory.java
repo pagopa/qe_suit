@@ -17,14 +17,17 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 
+import static io.restassured.config.EncoderConfig.encoderConfig;
 import static io.restassured.config.ObjectMapperConfig.objectMapperConfig;
 import static io.restassured.config.RestAssuredConfig.config;
 import static it.pagopa.interop.generated.openapi.clients.bff.JacksonObjectMapper.jackson;
 
 @Component
 public class M2Mv3AuthenticatedRequestFactory {
+    private static final String MERGE_PATCH_JSON = "application/merge-patch+json";
 
     @Value("${interop.api.base-url.m2m.v3}")
     private String basePath;
@@ -75,6 +78,11 @@ public class M2Mv3AuthenticatedRequestFactory {
                                 config().objectMapperConfig(
                                         objectMapperConfig()
                                                 .defaultObjectMapper(jackson())
+                                ).encoderConfig(
+                                        // Rest Assured would otherwise append charset=ISO-8859-1, rejected with 415.
+                                        encoderConfig().defaultCharsetForContentType(
+                                                StandardCharsets.UTF_8, MERGE_PATCH_JSON
+                                        )
                                 )
                         );
 

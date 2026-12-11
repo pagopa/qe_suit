@@ -5,6 +5,7 @@ import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.infrastructure.fuzzing.FuzzEngine;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -65,6 +66,7 @@ public class StreamLegacyApiContractConfig {
                         FuzzScenario.REPLACED_WITH_MALFORMED_UUID,
                         FuzzScenario.REPLACED_WITH_UNKNOWN_ENUM
                 ), 400)
+                .skipScenario(PersonalDataSample.scenarios())
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_NIL_UUID, 404)
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_XSS, 403)
                 .build();

@@ -8,12 +8,15 @@ import it.pagopa.interop.common.eservice.application.command.EServiceCreationCom
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.EServiceDraftUpdateSeed;
 import it.pagopa.interop.m2m.eservice.application.M2MEServiceUpdateCommand;
 import it.pagopa.utils.async.PollingUtils;
@@ -41,6 +44,11 @@ public class M2MEServiceGateway implements EServiceGateway {
     @Override
     public void tryUpdateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command) {
         executeUpdate(eServiceRef, requireM2MCommand(command), false);
+    }
+
+    @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        throw new UnsupportedOperationException("Draft description attempt is not supported on the M2M channel; use the metadata update");
     }
 
     @Override
@@ -121,6 +129,17 @@ public class M2MEServiceGateway implements EServiceGateway {
 
     @Override
     public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                                   EServicePersonalDataCategory category) {
         throw unsupportedOperation();
     }
 

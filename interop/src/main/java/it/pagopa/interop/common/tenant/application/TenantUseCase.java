@@ -12,6 +12,18 @@ public class TenantUseCase {
 
     private final TenantGateway tenantGateway;
 
+    public void trySetTenantContact(TenantRef tenantRef, String address) {
+        tenantGateway.trySetTenantContact(tenantRef, address);
+    }
+
+    public void tryDeleteTenantContact(TenantRef tenantRef) {
+        tenantGateway.tryDeleteTenantContact(tenantRef);
+    }
+
+    public void shouldFailBecauseContactOperationIsNotImplemented() {
+        tenantGateway.shouldFailBecauseContactOperationIsNotImplemented();
+    }
+
     public void ensureProducerDelegationEnabled(TenantRef tenantRef) {
         tenantGateway.ensureProducerDelegationEnabled(java.util.Objects.requireNonNull(tenantRef));
     }
