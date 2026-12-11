@@ -61,13 +61,13 @@ public class WebProducerDashboardSaturationContractTest {
                         "Rendering iniziale della lista dei consumi per e-service",
                         page -> {},
                         page -> {
-                            var actual = awaitRows(page.eservicesTable(), 10, "Anagrafe");
+                            var actual = awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             assertSoftly(softly -> {
                                 softly.assertThat(awaitLabel(page.totalVersionsValue(), "25")).isEqualTo("25");
                                 softly.assertThat(page.overThresholdValue().read()).isEqualTo("1");
                                 softly.assertThat(page.nearThresholdValue().read()).isEqualTo("1");
-                                softly.assertThat(actual.get(0)).containsExactly("Anagrafe VERSIONE 3", "12", "120%", "600/500", "80");
-                                softly.assertThat(actual.get(1)).containsExactly("Tributi VERSIONE 2", "8", "95%", "475/500", "35");
+                                softly.assertThat(actual.get(0)).containsExactly("Servizio 20 VERSIONE 1", "2", "5%", "25/500", "0");
+                                softly.assertThat(actual.get(1)).containsExactly("Servizio 19 VERSIONE 1", "2", "6%", "30/500", "0");
                                 softly.assertThat(page.saturationIndicators()).hasSize(10).allMatch(indicator -> indicator.chart().exists());
                                 softly.assertThat(page.eserviceDetailButtons()).hasSize(10);
                             });
@@ -89,7 +89,7 @@ public class WebProducerDashboardSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista dei consumi per e-service",
                         (page, browser) -> {
-                            awaitRows(page.eservicesTable(), 10, "Anagrafe");
+                            awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             page.searchInput().fill("Anagrafe");
                             page.searchButton().click();
                             assertThat(awaitRows(page.eservicesTable(), 1, "Anagrafe")).hasSize(1);
@@ -101,13 +101,13 @@ public class WebProducerDashboardSaturationContractTest {
                             assertThat(page.totalVersionsValue().read()).isEqualTo("25");
                             assertThat(page.overThresholdValue().read()).isEqualTo("1");
                             assertThat(page.nearThresholdValue().read()).isEqualTo("1");
-                            long requestsBeforeReset = browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_DESC");
+                            long requestsBeforeReset = browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_ASC");
                             page.resetFiltersButton().click();
-                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_DESC"),
+                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_ASC"),
                                     count -> count > requestsBeforeReset, "La richiesta senza ricerca non è stata inviata dopo il reset");
                         },
                         (page, browser) -> {
-                            assertThat(awaitRows(page.eservicesTable(), 10, "Anagrafe")).hasSize(10);
+                            assertThat(awaitRows(page.eservicesTable(), 10, "Servizio 20")).hasSize(10);
                             assertThat(page.searchInput().read()).isBlank();
                             assertThat(java.util.Objects.toString(java.net.URI.create(browser.getLocation().getUrl()).getQuery(), ""))
                                     .doesNotContain("q=");
@@ -132,14 +132,16 @@ public class WebProducerDashboardSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista dei consumi per e-service",
                         page -> {
-                            awaitRows(page.eservicesTable(), 10, "Anagrafe");
+                            awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             page.sortingMenu().click();
-                            page.sortingMenu().find("Percentuale (crescente)").orElseThrow().click();
+                            page.sortingMenu().find("Percentuale (decrescente)").orElseThrow().click();
                         },
                         page -> {
-                            var actual = awaitRows(page.eservicesTable(), 10, "Servizio 20");
+                            var actual = awaitRows(page.eservicesTable(), 10, "Anagrafe");
                             assertThat(actual.stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())
-                                    .containsExactly("Servizio 20", "Servizio 19", "Servizio 18", "Servizio 17", "Servizio 16", "Servizio 15", "Servizio 14", "Servizio 13", "Servizio 12", "Servizio 11");
+                                    .containsExactly("Anagrafe", "Tributi", "Catasto", "Protocollo", "Pagamenti", "Servizio 01", "Servizio 02", "Servizio 03", "Servizio 04", "Servizio 05");
+                            assertThat(actual.get(0)).containsExactly("Anagrafe VERSIONE 3", "12", "120%", "600/500", "80");
+                            assertThat(actual.get(1)).containsExactly("Tributi VERSIONE 2", "8", "95%", "475/500", "35");
                         })));
     }
 
@@ -158,15 +160,15 @@ public class WebProducerDashboardSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della lista dei consumi per e-service",
                         page -> {
-                            awaitRows(page.eservicesTable(), 10, "Anagrafe");
+                            awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             page.pagination().goNext();
-                            assertThat(awaitRows(page.eservicesTable(), 10, "Servizio 06").stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())
-                                    .containsExactly("Servizio 06", "Servizio 07", "Servizio 08", "Servizio 09", "Servizio 10", "Servizio 11", "Servizio 12", "Servizio 13", "Servizio 14", "Servizio 15");
+                            assertThat(awaitRows(page.eservicesTable(), 10, "Servizio 10").stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())
+                                    .containsExactly("Servizio 10", "Servizio 09", "Servizio 08", "Servizio 07", "Servizio 06", "Servizio 05", "Servizio 04", "Servizio 03", "Servizio 02", "Servizio 01");
                             page.pageSize().setSize(24);
                         },
                         page -> {
-                            assertThat(awaitRows(page.eservicesTable(), 24, "Anagrafe").stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())
-                                    .containsExactly("Anagrafe", "Tributi", "Catasto", "Protocollo", "Pagamenti", "Servizio 01", "Servizio 02", "Servizio 03", "Servizio 04", "Servizio 05", "Servizio 06", "Servizio 07", "Servizio 08", "Servizio 09", "Servizio 10", "Servizio 11", "Servizio 12", "Servizio 13", "Servizio 14", "Servizio 15", "Servizio 16", "Servizio 17", "Servizio 18", "Servizio 19");
+                            assertThat(awaitRows(page.eservicesTable(), 24, "Servizio 20").stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())
+                                    .containsExactly("Servizio 20", "Servizio 19", "Servizio 18", "Servizio 17", "Servizio 16", "Servizio 15", "Servizio 14", "Servizio 13", "Servizio 12", "Servizio 11", "Servizio 10", "Servizio 09", "Servizio 08", "Servizio 07", "Servizio 06", "Servizio 05", "Servizio 04", "Servizio 03", "Servizio 02", "Servizio 01", "Pagamenti", "Protocollo", "Catasto", "Tributi");
                             assertThat(page.pagination().hasPrevious()).isFalse();
                         })));
     }

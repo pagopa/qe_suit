@@ -76,7 +76,7 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
     protected static String defaultSort(Kind kind) {
         return switch (kind) {
             case CONSUMERS, CONSUMER_DETAIL -> "NAME_ASC";
-            case SATURATION, MONITORING_SATURATION -> "PERCENTAGE_DESC";
+            case SATURATION, MONITORING_SATURATION -> "PERCENTAGE_ASC";
             case ARCHIVING, PURPOSES -> "DATE_DESC";
         };
     }
@@ -84,7 +84,7 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
     private static String reverseSort(Kind kind) {
         return switch (kind) {
             case CONSUMERS, CONSUMER_DETAIL -> "NAME_DESC";
-            case SATURATION, MONITORING_SATURATION -> "PERCENTAGE_ASC";
+            case SATURATION, MONITORING_SATURATION -> "PERCENTAGE_DESC";
             case ARCHIVING, PURPOSES -> "DATE_ASC";
         };
     }

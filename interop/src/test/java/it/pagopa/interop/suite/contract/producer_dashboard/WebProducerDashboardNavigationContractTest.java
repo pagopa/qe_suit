@@ -176,7 +176,7 @@ public class WebProducerDashboardNavigationContractTest {
     @DisplayName("Accesso alla lista dei consumi previsti")
     @Description("""
             Dall'anteprima dei consumi previsti, l'erogatore accede alla lista completa
-            delle versioni degli e-service ordinate per saturazione decrescente.
+            delle versioni degli e-service ordinate per saturazione crescente.
             """)
     Stream<DynamicTest> navigateToSaturationRate() {
         return webContractValidator

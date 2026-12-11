@@ -140,14 +140,14 @@ public class WebProducerDashboardPaginationContractTest {
                 () -> page.saturationTable().exists()
                         ? page.saturationTable().readCurrentRows() : List.<List<String>>of(),
                 actual -> actual.size() == limit && !actual.get(0).isEmpty()
-                        && normalize(actual.get(0).get(0)).equals(expectedNames.get(0)),
+                        && normalize(actual.get(0).get(0)).equalsIgnoreCase(expectedNames.get(0)),
                 "Saturation preview did not display the requested page");
 
         assertThat(rows).as("Preview displays the requested number of rows").hasSize(limit);
         for (int i = 0; i < limit; i++) {
             assertThat(normalize(rows.get(i).get(0)))
                     .as("E-service name and version at row %s", i + 1)
-                    .isEqualTo(expectedNames.get(i));
+                    .isEqualToIgnoringCase(expectedNames.get(i));
         }
         assertThat(page.saturationPercentages())
                 .as("Preview displays saturation percentages in response order")

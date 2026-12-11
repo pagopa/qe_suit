@@ -52,7 +52,7 @@ public abstract class DashboardFlowMock extends DashboardListsMock {
         @Override public void configure(ApiMockBuilder mock) {
             configureBase(mock);
             descriptorSupport(mock);
-            registerList(mock, Kind.MONITORING_SATURATION, Mode.RENDER);
+            registerList(mock, Kind.MONITORING_SATURATION, Mode.SORT);
             registerList(mock, Kind.PURPOSES, Mode.RENDER);
         }
     }

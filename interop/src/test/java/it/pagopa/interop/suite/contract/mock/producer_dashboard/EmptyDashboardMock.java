@@ -27,7 +27,8 @@ public class EmptyDashboardMock extends PopulatedDashboardMock {
                         .summary(new ProducerDashboardSaturationSummary().total(0).overThreshold(0).nearThreshold(0))
                         .results(List.of()).pagination(new Pagination().offset(0).limit(5).totalCount(0)))
                 .mustBeCalled();
-        mock.on(GET_PRODUCER_DASHBOARD_ARCHIVING).query("offset", 0).query("limit", 50)
-                .respondWith(new MonitoringArchivingMock()).mustBeCalled();
+        mock.on(GET_PRODUCER_DASHBOARD_ARCHIVING).query("offset", 0).query("limit", 5)
+                .respondWith(new MonitoringArchivingMock()
+                        .pagination(new Pagination().offset(0).limit(5).totalCount(0))).mustBeCalled();
     }
 }

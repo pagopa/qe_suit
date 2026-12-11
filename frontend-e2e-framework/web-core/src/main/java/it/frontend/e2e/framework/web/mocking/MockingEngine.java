@@ -75,6 +75,14 @@ public final class MockingEngine {
                     .map(MockConfiguration.Rule::id).sorted().toList();
             detail = candidates.isEmpty() ? "no rule for requested endpoint in configured scope"
                     : "method or query mismatch; candidate mock IDs=" + candidates;
+            detail += "; actual query=" + diagnosticQuery(request.query());
+            if (!candidates.isEmpty()) {
+                detail += "; expected=" + rules.values().stream()
+                        .filter(r -> candidates.contains(r.id()))
+                        .sorted(java.util.Comparator.comparing(MockConfiguration.Rule::id))
+                        .map(r -> r.id() + ":" + r.request().method() + " " + diagnosticQuery(r.request().query()))
+                        .toList();
+            }
         } catch (IllegalArgumentException ex) {
             // Fail closed on malformed HTTP requests; never log raw URL or exception content.
         }
@@ -118,6 +126,32 @@ public final class MockingEngine {
         // Bounded diagnostics; quality-gate counts and required IDs are never truncated.
         if (journal.size() < 10_000) journal.add(entry);
         else droppedEntries++;
+    }
+
+    /** Allowlist diagnostic fields; never include arbitrary query names or values. */
+    private static Map<String, Object> diagnosticQuery(Map<String, List<String>> query) {
+        Map<String, Object> safe = new java.util.TreeMap<>();
+        Set<String> allowedKeys = Set.of("offset", "limit", "sortBy", "states", "includeArchived",
+                "q", "keyword", "eservicesIds", "producersIds", "consumersIds", "delegationIds",
+                "consumerIds", "producerIds", "attributeIds");
+        query.forEach((key, values) -> {
+            if (!allowedKeys.contains(key)) return;
+            safe.put(key, values.stream().map(value -> {
+                boolean show = switch (key) {
+                    case "offset", "limit" -> value.matches("[0-9]{1,7}");
+                    case "sortBy" -> Set.of("PERCENTAGE_ASC", "PERCENTAGE_DESC", "DATE_ASC", "DATE_DESC",
+                            "NAME_ASC", "NAME_DESC", "CREATED_AT_ASC", "CREATED_AT_DESC").contains(value);
+                    case "states" -> Set.of("ACTIVE", "ARCHIVED", "PENDING", "SUSPENDED", "REJECTED", "DRAFT",
+                            "WAITING_FOR_APPROVAL", "PUBLISHED", "DEPRECATED", "ARCHIVING").contains(value);
+                    case "includeArchived" -> Set.of("true", "false").contains(value);
+                    default -> false;
+                };
+                return show ? value : "<redacted>";
+            }).toList());
+        });
+        long otherKeys = query.keySet().stream().filter(key -> !allowedKeys.contains(key)).count();
+        if (otherKeys > 0) safe.put("otherKeys", otherKeys);
+        return safe;
     }
 
     private static String safeMethod(String method) {

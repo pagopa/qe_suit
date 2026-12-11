@@ -136,6 +136,13 @@ public final class BiDiNetworkMocking {
             MockingEngine.Decision decision = null;
             try {
                 decision = engine.decide(method, request.getUrl());
+                if (decision.action() == MockingEngine.Action.MOCK && decision.ruleId() != null
+                        && (decision.ruleId().equals("dashboard-metrics")
+                        || decision.ruleId().equals("dashboard-consumers-preview")
+                        || decision.ruleId().startsWith("monitoring-metrics-")
+                        || decision.ruleId().startsWith("monitoring-saturation-"))) {
+                    LOG.info("[MOCK POLLING] rule={} stage={}", decision.ruleId(), decision.responseIndex());
+                }
                 // Leave late requests suspended until quit destroys the intercept.
                 // Never count an undelivered mock as a successful response.
                 if (closing) return;

@@ -97,7 +97,18 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
         @Override
         public void configure(ApiMockBuilder mock) {
             super.configure(mock);
-            mockSaturationPage(mock, 0, LIST_LIMIT);
+            var rows = new java.util.ArrayList<>(saturationRows());
+            java.util.Collections.reverse(rows);
+            mock.on(GET_PRODUCER_DASHBOARD_SATURATION)
+                    .id("destination-saturation")
+                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .query("sortBy", "PERCENTAGE_ASC")
+                    .respondWith(new ProducerDashboardSaturationMock()
+                            .summary(new ProducerDashboardSaturationSummary()
+                                    .overThreshold(1).nearThreshold(1).total(rows.size()))
+                            .results(rows.stream().limit(LIST_LIMIT).toList())
+                            .pagination(pagination(rows.size())))
+                    .mustBeCalled();
         }
     }
 

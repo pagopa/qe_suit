@@ -249,7 +249,7 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
     public static final class FullSaturationMock extends DashboardMonitoringMock {
         @Override public void configure(ApiMockBuilder mock) {
             super.configure(mock);
-            mockMonitoringSaturation(mock, "3", 0, 10, "PERCENTAGE_DESC", null, false, true);
+            mockMonitoringSaturation(mock, "3", 0, 10, "PERCENTAGE_ASC", null, false, true);
         }
     }
 

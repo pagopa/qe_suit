@@ -71,7 +71,7 @@ public class WebProducerEServiceMonitoringContractTest {
                                 softly.assertThat(awaitLabel(page.pendingQuotaChangesCard().pendingQuotaChanges(), "3")).isEqualTo("3");
                                 softly.assertThat(awaitLabel(page.consumersByVersionCard().totalConsumers(), "28")).isEqualTo("28");
                                 softly.assertThat(page.consumersByVersionCard().versionLabels()).extracting(Label::read)
-                                        .containsExactly("Versione 3", "Versione 2", "Versione 1");
+                                        .containsExactly("VERSIONE 3", "VERSIONE 2", "VERSIONE 1");
                                 softly.assertThat(page.consumersByVersionCard().consumersPerVersion()).extracting(Label::read)
                                         .containsExactly("25", "2", "1");
                                 softly.assertThat(page.consumersByVersionCard().medianUpgradeTime().read()).contains("8 giorni");
@@ -104,7 +104,7 @@ public class WebProducerEServiceMonitoringContractTest {
                             awaitLabel(page.consumersByVersionCard().totalConsumers(), "30");
                             assertSoftly(softly -> {
                                 softly.assertThat(page.consumersByVersionCard().versionLabels()).extracting(Label::read)
-                                        .containsExactly("Versione 4", "Versione 3");
+                                        .containsExactly("VERSIONE 4", "VERSIONE 3");
                                 softly.assertThat(page.consumersByVersionCard().consumersPerVersion()).extracting(Label::read)
                                         .containsExactly("2", "25");
                                 softly.assertThat(page.consumersByVersionCard().olderVersionsConsumers().read()).isEqualTo("3");

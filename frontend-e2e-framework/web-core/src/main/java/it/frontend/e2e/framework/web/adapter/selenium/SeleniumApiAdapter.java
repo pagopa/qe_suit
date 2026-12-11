@@ -432,8 +432,11 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         String key = "__suitVisibility_" + UUID.randomUUID();
         js.executeScript("""
                 if (document.visibilityState !== 'visible') throw new Error('Page is not initially visible');
-                const state = { hiddenAt: null, visibleAt: null };
+                const state = { hiddenAt: null, visibleAt: null, transitions: [] };
                 state.listener = () => {
+                    if (state.transitions.length < 32) {
+                        state.transitions.push({ state: document.visibilityState, at: Date.now() });
+                    }
                     if (document.visibilityState === 'hidden' && state.hiddenAt === null) {
                         state.hiddenAt = performance.now();
                     } else if (document.visibilityState === 'visible' && state.hiddenAt !== null
@@ -465,6 +468,16 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
                     driver.close();
                 }
                 driver.switchTo().window(original);
+                try {
+                    Object visibility = js.executeScript("""
+                            const state = window[arguments[0]];
+                            return state ? { transitions: state.transitions, current: document.visibilityState,
+                                hiddenAt: state.hiddenAt, visibleAt: state.visibleAt } : { documentReplaced: true };
+                            """, key);
+                    log.info("[POLLING VISIBILITY] context={} history={}", original, visibility);
+                } catch (RuntimeException diagnosticFailure) {
+                    log.debug("Visibility diagnostics unavailable ({})", diagnosticFailure.getClass().getSimpleName());
+                }
                 if (primary == null) {
                     hiddenFor = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTimeoutSeconds))
                             .withMessage("Original page did not transition from hidden to visible")
@@ -604,9 +617,43 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         }
     }
 
+    private void logBrowserDiagnostics() {
+        if (!(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) return;
+        try {
+            Map<String, Long> categories = new java.util.TreeMap<>();
+            for (var entry : driver.manage().logs().get("browser")) {
+                if (entry.getLevel().intValue() < java.util.logging.Level.WARNING.intValue()) continue;
+                String message = entry.getMessage();
+                String category = "other";
+                for (String known : List.of("TypeError", "ReferenceError", "SyntaxError", "RangeError",
+                        "ChunkLoadError", "ZodError", "AxiosError", "ERR_FAILED", "ERR_BLOCKED_BY_CLIENT",
+                        "Failed to load resource", "Cannot read properties of undefined", "Cannot read properties of null")) {
+                    if (message.contains(known)) { category = known; break; }
+                }
+                categories.merge(category, 1L, Long::sum);
+            }
+            if (!categories.isEmpty()) log.info("[BROWSER CONSOLE] warning/error categories={}", categories);
+            if (driver instanceof JavascriptExecutor js) {
+                Object page = js.executeScript("""
+                        const title = document.querySelector('h1')?.textContent?.trim() || '';
+                        return { ready: document.readyState, hasTitle: !!title,
+                            catalogTitle: title === 'Catalogo degli e-service',
+                            errorTitle: title === 'Errore inaspettato',
+                            keywordLabel: !!document.querySelector('label[for=keyword]'),
+                            allServicesTab: [...document.querySelectorAll('[role=tab]')].some(tab =>
+                                tab.getAttribute('aria-selected') === 'true' && tab.textContent.trim() === 'Tutti gli e-service') };
+                        """);
+                log.info("[BROWSER PAGE] {}", page);
+            }
+        } catch (RuntimeException diagnosticFailure) {
+            log.debug("Browser diagnostics unavailable ({})", diagnosticFailure.getClass().getSimpleName());
+        }
+    }
+
     @Override
     public synchronized void close() {
         try {
+            if (!contextReset) logBrowserDiagnostics();
             log.info("Closing Chrome WebDriver: {}", driver);
             operations.close();
             log.info("Chrome WebDriver closed: {}", driver);

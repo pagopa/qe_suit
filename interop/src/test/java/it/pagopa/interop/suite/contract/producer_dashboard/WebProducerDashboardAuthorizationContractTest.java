@@ -34,7 +34,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceListPage;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.DashboardMenuLink;
-import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.DashboardReviewerCatalogPage;
 import it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent;
 
 @DisplayName("Dashboard erogatore - Autorizzazioni")
@@ -109,7 +109,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                         "Azioni di modifica non disponibili al viewer",
                         page -> {},
                         page -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             assertThat(page.modifyPerConsumerThresholdButton().exists()).isFalse();
                             assertThat(page.modifyTotalThresholdButton().exists()).isFalse();
                         })));
@@ -125,7 +125,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessOverview() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: panoramica",
                         (page, browser) -> {
@@ -146,7 +146,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessMonitoring() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: monitoraggio",
                         (page, browser) -> {
@@ -167,7 +167,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessConsumers() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: elenco fruitori",
                         (page, browser) -> {
@@ -188,7 +188,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessConsumerDetail() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: dettaglio fruitore",
                         (page, browser) -> {
@@ -209,7 +209,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessSaturation() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: saturazione degli e-service",
                         (page, browser) -> {
@@ -230,7 +230,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessMonitoringSaturation() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: saturazione dei fruitori",
                         (page, browser) -> {
@@ -251,7 +251,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessArchiving() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: fruitori in archiviazione",
                         (page, browser) -> {
@@ -272,7 +272,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessMonitoringPurposes() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: finalità dal monitoraggio",
                         (page, browser) -> {
@@ -293,7 +293,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotAccessDashboardPurposes() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: finalità dalla panoramica",
                         (page, browser) -> {
@@ -411,7 +411,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
                         page -> {},
-                        page -> { awaitRows(page.eservicesTable(), 10, "Anagrafe"); })));
+                        page -> { awaitRows(page.eservicesTable(), 10, "Servizio 20"); })));
     }
 
     @TestFactory
@@ -463,7 +463,7 @@ public class WebProducerDashboardAuthorizationContractTest {
     Stream<DynamicTest> reviewerCannotSeeOverviewMenu() {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
-                .on(EServiceCatalogPage.class)
+                .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Voce Panoramica non disponibile al reviewer",
                         page -> {},

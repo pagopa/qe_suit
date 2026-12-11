@@ -164,7 +164,7 @@ public class WebProducerDashboardRecoveryContractTest {
                             page.searchButton().click();
                             var retry = browser.bind(DashboardRetryButton.class);
                             PollingUtils.pollUntil(() -> retry.exists() || browser.mockRequestCount(
-                                            "list-saturation-3-0-10-PERCENTAGE_DESC-q-d3486fd8-4801-3f6e-bcb5-dd4153e38097") >= 2L,
+                                            "list-saturation-3-0-10-PERCENTAGE_ASC-q-d3486fd8-4801-3f6e-bcb5-dd4153e38097") >= 2L,
                                     Boolean.TRUE::equals, java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "Non è disponibile il recupero della ricerca");
                             if (retry.exists()) retry.click();
@@ -176,7 +176,7 @@ public class WebProducerDashboardRecoveryContractTest {
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
                             assertThat(actual).hasSize(1);
-                            assertThat(browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_DESC-q-d3486fd8-4801-3f6e-bcb5-dd4153e38097"))
+                            assertThat(browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_ASC-q-d3486fd8-4801-3f6e-bcb5-dd4153e38097"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
                         })));
@@ -201,7 +201,7 @@ public class WebProducerDashboardRecoveryContractTest {
                             page.searchButton().click();
                             var retry = browser.bind(DashboardRetryButton.class);
                             PollingUtils.pollUntil(() -> retry.exists() || browser.mockRequestCount(
-                                            "list-monitoring_saturation-3-0-10-PERCENTAGE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59") >= 2L,
+                                            "list-monitoring_saturation-3-0-10-PERCENTAGE_ASC-q-716943d3-d480-32cc-b18c-5e8c37163b59") >= 2L,
                                     Boolean.TRUE::equals, java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "Non è disponibile il recupero della ricerca");
                             if (retry.exists()) retry.click();
@@ -213,7 +213,7 @@ public class WebProducerDashboardRecoveryContractTest {
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
                             assertThat(actual).hasSize(1);
-                            assertThat(browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59"))
+                            assertThat(browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_ASC-q-716943d3-d480-32cc-b18c-5e8c37163b59"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
                         })));

@@ -206,7 +206,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var destination = browser.bind(ProducerEServiceMonitoringSaturationPage.class);
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
-                            awaitRows(destination.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(destination.consumersTable(), 10, "Ente 24");
                             assertThat(destination.versionValue().read()).contains("Anagrafe", "3");
                             assertThat(normalize(destination.customThresholdsValue().read())).contains("1/25");
                             destination.breadcrumbs().links().stream()
@@ -267,6 +267,9 @@ public class WebProducerDashboardDetailNavigationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso alle finalità del fruitore dalla lista completa",
                         page -> {
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
+                            page.sortingMenu().click();
+                            page.sortingMenu().find("Percentuale (decrescente)").orElseThrow().click();
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.consumerDetailButtons().get(0).click();
                         },
@@ -403,7 +406,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Modifica della soglia per fruitore",
                         page -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.modifyPerConsumerThresholdButton().click();
                         },
                         page -> {
@@ -429,7 +432,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Modifica della soglia totale",
                         page -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.modifyTotalThresholdButton().click();
                         },
                         page -> {

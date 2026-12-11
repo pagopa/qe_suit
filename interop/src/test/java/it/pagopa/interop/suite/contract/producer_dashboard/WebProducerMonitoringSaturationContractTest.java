@@ -61,14 +61,14 @@ public class WebProducerMonitoringSaturationContractTest {
                         "Rendering iniziale della lista dei consumi per fruitore",
                         page -> {},
                         page -> {
-                            var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            var actual = awaitRows(page.consumersTable(), 10, "Ente 24");
                             assertSoftly(softly -> {
                                 softly.assertThat(page.versionValue().read()).contains("Anagrafe", "3");
                                 softly.assertThat(normalize(page.perConsumerThresholdValue().read())).contains("100");
                                 softly.assertThat(normalize(page.totalThresholdValue().read())).contains("650");
                                 softly.assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
-                                softly.assertThat(actual.get(0)).containsExactly("Comune di Milano", "2", "120%", "240/200", "30");
-                                softly.assertThat(actual.get(1)).containsExactly("Ente 01", "2", "95%", "95/100", "20");
+                                softly.assertThat(actual.get(0)).containsExactly("Ente 24", "1", "5%", "5/100", "0");
+                                softly.assertThat(actual.get(1)).containsExactly("Ente 23", "1", "6%", "6/100", "0");
                                 softly.assertThat(page.saturationIndicators()).hasSize(10).allMatch(indicator -> indicator.chart().exists());
                                 softly.assertThat(page.consumerDetailButtons()).hasSize(10);
                             });
@@ -90,7 +90,7 @@ public class WebProducerMonitoringSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista dei consumi per fruitore",
                         (page, browser) -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.searchInput().fill("Comune di Milano");
                             page.searchButton().click();
                             assertThat(awaitRows(page.consumersTable(), 1, "Comune di Milano")).hasSize(1);
@@ -101,13 +101,13 @@ public class WebProducerMonitoringSaturationContractTest {
                             assertThat(rows(page.consumersTable())).isEmpty();
                             assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
                             assertThat(page.totalThresholdValue().read()).contains("650");
-                            long requestsBeforeReset = browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_DESC");
+                            long requestsBeforeReset = browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_ASC");
                             page.resetFiltersButton().click();
-                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_DESC"),
+                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_ASC"),
                                     count -> count > requestsBeforeReset, "La richiesta senza ricerca non è stata inviata dopo il reset");
                         },
                         (page, browser) -> {
-                            assertThat(awaitRows(page.consumersTable(), 10, "Comune di Milano")).hasSize(10);
+                            assertThat(awaitRows(page.consumersTable(), 10, "Ente 24")).hasSize(10);
                             assertThat(page.searchInput().read()).isBlank();
                             assertThat(java.util.Objects.toString(java.net.URI.create(browser.getLocation().getUrl()).getQuery(), ""))
                                     .doesNotContain("q=");
@@ -131,14 +131,16 @@ public class WebProducerMonitoringSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista dei consumi per fruitore",
                         page -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.sortingMenu().click();
-                            page.sortingMenu().find("Percentuale (crescente)").orElseThrow().click();
+                            page.sortingMenu().find("Percentuale (decrescente)").orElseThrow().click();
                         },
                         page -> {
-                            var actual = awaitRows(page.consumersTable(), 10, "Ente 24");
+                            var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             assertThat(actual.stream().map(row -> row.get(0)).toList())
-                                    .containsExactly("Ente 24", "Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15");
+                                    .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04", "Ente 05", "Ente 06", "Ente 07", "Ente 08", "Ente 09");
+                            assertThat(actual.get(0)).containsExactly("Comune di Milano", "2", "120%", "240/200", "30");
+                            assertThat(actual.get(1)).containsExactly("Ente 01", "2", "95%", "95/100", "20");
                         })));
     }
 
@@ -157,15 +159,15 @@ public class WebProducerMonitoringSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della lista dei consumi per fruitore",
                         page -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.pagination().goNext();
-                            assertThat(awaitRows(page.consumersTable(), 10, "Ente 10").stream().map(row -> row.get(0)).toList())
-                                    .containsExactly("Ente 10", "Ente 11", "Ente 12", "Ente 13", "Ente 14", "Ente 15", "Ente 16", "Ente 17", "Ente 18", "Ente 19");
+                            assertThat(awaitRows(page.consumersTable(), 10, "Ente 14").stream().map(row -> row.get(0)).toList())
+                                    .containsExactly("Ente 14", "Ente 13", "Ente 12", "Ente 11", "Ente 10", "Ente 09", "Ente 08", "Ente 07", "Ente 06", "Ente 05");
                             page.pageSize().setSize(24);
                         },
                         page -> {
-                            assertThat(awaitRows(page.consumersTable(), 24, "Comune di Milano").stream().map(row -> row.get(0)).toList())
-                                    .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04", "Ente 05", "Ente 06", "Ente 07", "Ente 08", "Ente 09", "Ente 10", "Ente 11", "Ente 12", "Ente 13", "Ente 14", "Ente 15", "Ente 16", "Ente 17", "Ente 18", "Ente 19", "Ente 20", "Ente 21", "Ente 22", "Ente 23");
+                            assertThat(awaitRows(page.consumersTable(), 24, "Ente 24").stream().map(row -> row.get(0)).toList())
+                                    .containsExactly("Ente 24", "Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15", "Ente 14", "Ente 13", "Ente 12", "Ente 11", "Ente 10", "Ente 09", "Ente 08", "Ente 07", "Ente 06", "Ente 05", "Ente 04", "Ente 03", "Ente 02", "Ente 01");
                             assertThat(page.pagination().hasPrevious()).isFalse();
                         })));
     }
@@ -184,7 +186,7 @@ public class WebProducerMonitoringSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Cambio della versione selezionata",
                         page -> {
-                            awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.changeVersionButton().click();
                             var drawer = page.versionSelectorDrawer();
                             drawer.versionSelect().click();
@@ -193,7 +195,7 @@ public class WebProducerMonitoringSaturationContractTest {
                             drawer.confirmButton().click();
                         },
                         page -> {
-                            assertThat(awaitRows(page.consumersTable(), 2, "Versione precedente A")).hasSize(2);
+                            assertThat(awaitRows(page.consumersTable(), 2, "Versione precedente B")).hasSize(2);
                             assertThat(page.versionValue().read()).contains("2");
                             assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
                             assertThat(page.totalThresholdValue().read()).contains("800");
