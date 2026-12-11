@@ -82,12 +82,31 @@ public enum Tenant {
             "IVASS",              // TODO confermare da config reale
             "TODO_EXTERNAL_ID"    // TODO sostituire con valore reale
     ),
-    PA_DASHBOARD_01(PA, "PA Dashboard 01", "PA Dashboard 01",
-            configuredUuid("qa.dashboard.01.organization-id"), configuredUuid("qa.dashboard.01.selfcare-id"),
-            System.getProperty("qa.dashboard.01.external-origin"), System.getProperty("qa.dashboard.01.external-id")),
-    PA_DASHBOARD_EMPTY(PA, "PA Dashboard Vuota", "PA Dashboard Vuota",
-            configuredUuid("qa.dashboard.empty.organization-id"), configuredUuid("qa.dashboard.empty.selfcare-id"),
-            System.getProperty("qa.dashboard.empty.external-origin"), System.getProperty("qa.dashboard.empty.external-id"));
+    PA_DASHBOARD_01(
+            PA,
+            "PA Dashboard 01",
+            "PA Dashboard 01",
+            UUID.fromString("80bc8c2a-0f36-47b5-9b7f-7b74c73d2b20"),
+            UUID.fromString("0294041f-e0f8-451e-a21e-bc4aa4f6a8ca"),
+            "IPA",
+            "c_g953"
+    ),
+    PA_DASHBOARD_EMPTY(
+            PA,
+            "PA Dashboard Vuota",
+            "PA Dashboard Vuota",
+            UUID.fromString("80bc8c2a-0f36-47b5-9b7f-7b74c73d2b20"),
+            UUID.fromString("0294041f-e0f8-451e-a21e-bc4aa4f6a8ca"),
+            "IPA",
+            "c_g953"
+    );
+
+//    PA_DASHBOARD_01(PA, "PA Dashboard 01", "PA Dashboard 01",
+//            configuredUuid("qa.dashboard.01.organization-id"), configuredUuid("qa.dashboard.01.selfcare-id"),
+//            System.getProperty("qa.dashboard.01.external-origin"), System.getProperty("qa.dashboard.01.external-id")),
+//    PA_DASHBOARD_EMPTY(PA, "PA Dashboard Vuota", "PA Dashboard Vuota",
+//            configuredUuid("qa.dashboard.empty.organization-id"), configuredUuid("qa.dashboard.empty.selfcare-id"),
+//            System.getProperty("qa.dashboard.empty.external-origin"), System.getProperty("qa.dashboard.empty.external-id"));
 
     static UUID configuredUuid(String key) {
         String value = System.getProperty(key);

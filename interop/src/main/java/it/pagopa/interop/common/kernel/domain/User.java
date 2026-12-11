@@ -31,9 +31,9 @@ public enum User implements InteropActor {
     C_MARINI(REVIEWER, UUID.fromString("c1c8ec42-82b2-4ea3-8088-f18846668d23"), "cmarini", "test", new Tenant[]{SOGECAP}),
     MICHELANGELO(VIEWER, UUID.fromString("29d47f36-85d2-42a2-aa49-f520e16d9e00"), "michelangelo", "password123", new Tenant[]{SOGECAP}),
     A_BIANCHI(ADMIN, UUID.fromString("4ea722c3-defd-4372-a0c4-b4613072b632"), "andrea.bianchi", "CPE*FOM(WI.f7", new Tenant[]{AGID}),
-    DASHBOARD_01_ADMIN(ADMIN, Tenant.configuredUuid("qa.dashboard.01.admin-id"), null, null, new Tenant[]{PA_DASHBOARD_01}),
-    DASHBOARD_EMPTY_ADMIN(ADMIN, Tenant.configuredUuid("qa.dashboard.empty.admin-id"), null, null, new Tenant[]{PA_DASHBOARD_EMPTY}),
-    DASHBOARD_AGID_ADMIN(ADMIN, Tenant.configuredUuid("qa.dashboard.agid.admin-id"), null, null, new Tenant[]{AGID});
+    DASHBOARD_01_ADMIN(ADMIN, UUID.fromString("5d717b97-5308-49a5-8682-187663278f24"), "s.mattia", "test",  new Tenant[]{PA_DASHBOARD_01}),
+    DASHBOARD_EMPTY_ADMIN(ADMIN, UUID.fromString("5d717b97-5308-49a5-8682-187663278f24"), "s.mattia", "test", new Tenant[]{PA_DASHBOARD_EMPTY}),
+    DASHBOARD_AGID_ADMIN(ADMIN, UUID.fromString("5d717b97-5308-49a5-8682-187663278f24"), "s.mattia", "test", new Tenant[]{AGID});
 
     private final UserRole role;
     private final UUID userId;
