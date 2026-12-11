@@ -12,7 +12,14 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.generated.openapi.clients.bff.model.AgreementState;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ArchivingScope;
+import it.pagopa.interop.generated.openapi.clients.bff.model.AttributeKind;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CatalogEServiceDescriptor;
+import it.pagopa.interop.generated.openapi.clients.bff.model.CertifiedAttributesResponse;
+import it.pagopa.interop.generated.openapi.clients.bff.model.CertifiedTenantAttribute;
+import it.pagopa.interop.generated.openapi.clients.bff.model.DeclaredAttributesResponse;
+import it.pagopa.interop.generated.openapi.clients.bff.model.DescriptorAttribute;
+import it.pagopa.interop.generated.openapi.clients.bff.model.DescriptorAttributes;
+import it.pagopa.interop.generated.openapi.clients.bff.model.VerifiedAttributesResponse;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CompactAgreement;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CompactDescriptor;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceDescriptorState;
@@ -24,6 +31,7 @@ import it.pagopa.interop.suite.contract.mock.CompactDescriptorMock;
 import it.pagopa.interop.suite.contract.mock.EServiceDocMock;
 import it.pagopa.interop.suite.contract.mock.MockIds;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementUpgradeDialog;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -42,6 +50,9 @@ import java.util.stream.Stream;
 
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.CREATE_AGREEMENT;
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_CATALOG_ESERVICE_DESCRIPTOR;
+import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_CERTIFIED_ATTRIBUTES;
+import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_DECLARED_ATTRIBUTES;
+import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_VERIFIED_ATTRIBUTES;
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.UPGRADE_AGREEMENT;
 
 /**
@@ -67,6 +78,10 @@ public class WebEServiceDetailMockContractTest {
     private static final UUID V1 = MockIds.DESCRIPTOR_V1_ID;
     private static final UUID V2 = MockIds.DESCRIPTOR_V2_ID;
     private static final String ARCHIVABLE_ON = "2027-01-30T00:00:00Z";
+    private static final UUID CERTIFIED_ATTRIBUTE_1 = UUID.fromString("19657000-0000-4000-8000-000000000011");
+    private static final UUID CERTIFIED_ATTRIBUTE_2 = UUID.fromString("19657000-0000-4000-8000-000000000012");
+    private static final UUID VERIFIED_ATTRIBUTE_1 = UUID.fromString("19657000-0000-4000-8000-000000000021");
+    private static final UUID VERIFIED_ATTRIBUTE_2 = UUID.fromString("19657000-0000-4000-8000-000000000022");
 
     private final WebBrowserContractValidator webContractValidator;
 
@@ -169,6 +184,61 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
+    //----------Requisiti di accesso: requisito certificato posseduto (Figma: verde)---------
+    @ApiMock(CertifiedRequirementOwnedMock.class)
+    @TestFactory
+    @DisplayName("Verifica requisito certificato posseduto (Figma: stato verde)")
+    Stream<DynamicTest> certifiedRequirementOwned() {
+        return onDetail(V1, Stream.of(
+                new WebScenario<>("Should tell the tenant it owns at least one of the attributes",
+                        EServiceDetailPage::openEntryRequirementsTab,
+                        page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_SATISFIED_HINT)),
+                new WebScenario<>("Should mark only the owned attribute",
+                        EServiceDetailPage::openEntryRequirementsTab,
+                        page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
+                                .as("Owned attribute marks").hasSize(1))
+        ));
+    }
+
+    //----------Requisiti di accesso: requisito certificato non posseduto (Figma: rosso)---------
+    @ApiMock(CertifiedRequirementMissingMock.class)
+    @TestFactory
+    @DisplayName("Verifica requisito certificato non posseduto (Figma: stato rosso)")
+    Stream<DynamicTest> certifiedRequirementMissing() {
+        return onDetail(V1, Stream.of(
+                new WebScenario<>("Should tell the tenant it owns none of the attributes",
+                        EServiceDetailPage::openEntryRequirementsTab,
+                        page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_MISSING_HINT)),
+                new WebScenario<>("Should not mark any attribute as owned",
+                        EServiceDetailPage::openEntryRequirementsTab,
+                        page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
+                                .as("Owned attribute marks").isEmpty())
+        ));
+    }
+
+    //----------Requisiti di accesso: requisito verificato da verificare (Figma: giallo)---------
+    @ApiMock(VerifiedRequirementToVerifyMock.class)
+    @TestFactory
+    @DisplayName("Verifica requisito verificato da verificare (Figma: stato giallo)")
+    Stream<DynamicTest> verifiedRequirementToVerify() {
+        return onDetail(V1, Stream.of(
+                new WebScenario<>("Should tell the tenant the producer has to verify the attributes",
+                        EServiceDetailPage::openEntryRequirementsTab,
+                        page -> Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
+                                .extracting(card -> card.read())
+                                .as("Requirement cards")
+                                .anyMatch(text -> text.contains(EServiceEntryRequirementsPanel.VERIFIED_REQUIREMENT_LABEL)
+                                        && text.contains(EServiceEntryRequirementsPanel.REQUIREMENT_TO_VERIFY_HINT_FRAGMENT)))
+        ));
+    }
+
+    private static void assertRequirementHint(EServiceDetailPage page, String hint) {
+        Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
+                .extracting(card -> card.read())
+                .as("Requirement cards")
+                .anyMatch(text -> text.contains(hint));
+    }
+
     private Stream<DynamicTest> onDetail(UUID descriptorId, Stream<WebScenario<EServiceDetailPage>> scenarios) {
         return webContractValidator
                 .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
@@ -177,6 +247,82 @@ public class WebEServiceDetailMockContractTest {
     }
 
     //==========MOCK==========
+
+    /**
+     * Requisito certificato con due attributi in OPPURE; il tenant connesso possiede il primo.
+     */
+    public static final class CertifiedRequirementOwnedMock implements ApiMockScenario {
+        @Override
+        public void configure(ApiMockBuilder mock) {
+            requirementsDetail(mock, new DescriptorAttributes()
+                    .certified(List.of(List.of(
+                            requiredAttribute(CERTIFIED_ATTRIBUTE_1, "QA-19657 certified attribute 1", AttributeKind.CERTIFIED),
+                            requiredAttribute(CERTIFIED_ATTRIBUTE_2, "QA-19657 certified attribute 2", AttributeKind.CERTIFIED))))
+                    .declared(List.of()).verified(List.of()));
+            tenantAttributes(mock, List.of(new CertifiedTenantAttribute()
+                    .kind(CertifiedTenantAttribute.KindEnum.CERTIFIED)
+                    .id(CERTIFIED_ATTRIBUTE_1).name("QA-19657 certified attribute 1")
+                    .description("Synthetic certified attribute")
+                    .assignmentTimestamp("2026-10-01T10:00:00Z")));
+        }
+    }
+
+    /**
+     * Stesso requisito certificato; il tenant connesso non possiede nessuno dei due attributi.
+     */
+    public static final class CertifiedRequirementMissingMock implements ApiMockScenario {
+        @Override
+        public void configure(ApiMockBuilder mock) {
+            requirementsDetail(mock, new DescriptorAttributes()
+                    .certified(List.of(List.of(
+                            requiredAttribute(CERTIFIED_ATTRIBUTE_1, "QA-19657 certified attribute 1", AttributeKind.CERTIFIED),
+                            requiredAttribute(CERTIFIED_ATTRIBUTE_2, "QA-19657 certified attribute 2", AttributeKind.CERTIFIED))))
+                    .declared(List.of()).verified(List.of()));
+            tenantAttributes(mock, List.of());
+        }
+    }
+
+    /**
+     * Requisito verificato con due attributi in OPPURE; il tenant connesso non ha attributi verificati.
+     */
+    public static final class VerifiedRequirementToVerifyMock implements ApiMockScenario {
+        @Override
+        public void configure(ApiMockBuilder mock) {
+            requirementsDetail(mock, new DescriptorAttributes()
+                    .verified(List.of(List.of(
+                            requiredAttribute(VERIFIED_ATTRIBUTE_1, "QA-19657 verified attribute 1", AttributeKind.VERIFIED),
+                            requiredAttribute(VERIFIED_ATTRIBUTE_2, "QA-19657 verified attribute 2", AttributeKind.VERIFIED))))
+                    .certified(List.of()).declared(List.of()));
+            tenantAttributes(mock, List.of());
+        }
+    }
+
+    /**
+     * Descrittore V1 pubblicato senza richieste, con gli attributi richiesti indicati.
+     */
+    private static void requirementsDetail(ApiMockBuilder mock, DescriptorAttributes attributes) {
+        common(mock);
+        var v1 = new CompactDescriptorMock().id(V1).version("1").state(EServiceDescriptorState.PUBLISHED);
+        descriptor(mock, V1, publishedDescriptor(V1, "1", List.of(v1), v1, false, List.of()).attributes(attributes));
+    }
+
+    /**
+     * Attributi del tenant connesso (Comune di Milano): certificati indicati, nessun verificato o dichiarato.
+     */
+    private static void tenantAttributes(ApiMockBuilder mock, List<CertifiedTenantAttribute> certified) {
+        UUID tenantId = PORTAL_USER.getOrganizationId();
+        mock.on(GET_CERTIFIED_ATTRIBUTES).id("tenant-certified-attributes")
+                .pathParam("tenantId", tenantId).respondWith(new CertifiedAttributesResponse().attributes(certified));
+        mock.on(GET_VERIFIED_ATTRIBUTES).id("tenant-verified-attributes")
+                .pathParam("tenantId", tenantId).respondWith(new VerifiedAttributesResponse().attributes(List.of()));
+        mock.on(GET_DECLARED_ATTRIBUTES).id("tenant-declared-attributes")
+                .pathParam("tenantId", tenantId).respondWith(new DeclaredAttributesResponse().attributes(List.of()));
+    }
+
+    private static DescriptorAttribute requiredAttribute(UUID id, String name, AttributeKind kind) {
+        return new DescriptorAttribute().id(id).name(name).description("Synthetic required attribute")
+                .explicitAttributeVerification(false).kind(kind);
+    }
 
     public static final class DraftAgreementMock implements ApiMockScenario {
         @Override
