@@ -123,11 +123,13 @@ public class EServiceTemplateInstanceSteps {
     }
 
     @When("l'erogatore tenta di aggiornare i dati dell'{currentEService} con la parola identificativa {string}")
+    @When("l'utente tenta di aggiornare i dati dell'{currentEService} con la parola identificativa {string}")
     public void attemptGeneralDataUpdate(EService instance, String instanceLabel) {
         instanceUseCase.attemptGeneralDataUpdate(instance, instanceLabel);
     }
 
     @When("l'erogatore tenta di modificare la sola parola identificativa del{eServiceByAlias} in {string}")
+    @When("l'utente tenta di modificare la sola parola identificativa del{eServiceByAlias} in {string}")
     public void attemptInstanceLabelUpdate(EService instance, String instanceLabel) {
         instanceUseCase.attemptInstanceLabelUpdate(instance, instanceLabel);
     }
@@ -141,6 +143,7 @@ public class EServiceTemplateInstanceSteps {
     }
 
     @When("l'erogatore tenta di configurare l'interfaccia SOAP della versione {int} dell'{currentEService} con indirizzi validi")
+    @When("l'utente tenta di configurare l'interfaccia SOAP della versione {int} dell'{currentEService} con indirizzi validi")
     public void attemptConfigureSoapInterfaceWithValidAddresses(int version, EService instance) {
         List<SoapAddressConfiguration> addresses = entities.getLast(EServiceTemplate.class)
                 .map(EServiceTemplate::getLastPublishedVersion)
@@ -156,6 +159,7 @@ public class EServiceTemplateInstanceSteps {
     }
 
     @When("l'erogatore tenta di configurare l'interfaccia REST della versione {int} dell'{currentEService} con dati validi")
+    @When("l'utente tenta di configurare l'interfaccia REST della versione {int} dell'{currentEService} con dati validi")
     public void attemptConfigureRestInterfaceWithValidData(int version, EService instance) {
         descriptorUseCase.attemptTemplateInstanceRESTInterfaceConfiguration(
                 instance, instance.getDescriptorOrThrow(version)

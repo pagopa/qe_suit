@@ -42,12 +42,14 @@ public class EServiceDocumentSteps {
     }
 
     @When("l'erogatore tenta di rinominare il documento {string} del{eServiceDescriptorByVersionAndAlias} in {string}")
+    @When("l'utente tenta di rinominare il documento {string} del{eServiceDescriptorByVersionAndAlias} in {string}")
     public void attemptDocumentRename(String documentName, SelectedEServiceDescriptor selection, String newName) {
         EService service = selection.getEService();
         useCase.attemptDocumentRename(service, service.getDescriptorOrThrow(selection.getVersion()), documentName, newName);
     }
 
     @When("l'erogatore tenta di eliminare il documento {string} della versione dell'{currentEService}")
+    @When("l'utente tenta di eliminare il documento {string} della versione dell'{currentEService}")
     public void attemptDocumentDeletion(String documentName, EService service) {
         useCase.attemptDocumentDeletion(service, service.getLatestDescriptor(), documentName);
     }

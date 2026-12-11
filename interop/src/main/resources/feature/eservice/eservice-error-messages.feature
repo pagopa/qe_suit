@@ -239,7 +239,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And l'e-service appena istanziato delegato in erogazione dal Comune di Milano al Comune di Pozzallo con una delega in stato ACTIVE
     And la delega in erogazione viene revocata dal Comune di Milano
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di aggiornare i dati dell'e-service appena istanziato con la parola identificativa "Disponibile"
+    When l'utente tenta di aggiornare i dati dell'e-service appena istanziato con la parola identificativa "Disponibile"
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID"
 
   # NON REPLICABILE A FRONTEND
@@ -253,7 +253,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di eliminare l'e-service in bozza
+    When l'utente tenta di eliminare l'e-service in bozza
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID"
 
   # NON REPLICABILE A FRONTEND
@@ -346,7 +346,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | Allegato A | assets/origin-interface.yaml |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di eliminare il documento "Allegato A" della versione dell'e-service
+    When l'utente tenta di eliminare il documento "Allegato A" della versione dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS_DOCUMENT_ID"
 
   # NON REPLICABILE A FRONTEND
@@ -363,7 +363,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | Allegato A | assets/origin-interface.yaml |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di rinominare il documento "Allegato A" della versione 1 dell'e-service "ES-1" in "Allegato B"
+    When l'utente tenta di rinominare il documento "Allegato A" della versione 1 dell'e-service "ES-1" in "Allegato B"
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_DOCUMENTS_DOCUMENT_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -377,7 +377,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di creare una nuova versione dell'e-service
+    When l'utente tenta di creare una nuova versione dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS"
 
   # NON REPLICABILE A FRONTEND
@@ -391,7 +391,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di eliminare la versione 1 dell'e-service
+    When l'utente tenta di eliminare la versione 1 dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID"
 
   # NON REPLICABILE A FRONTEND
@@ -407,7 +407,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And l'e-service appena istanziato delegato in erogazione dal Comune di Milano al Comune di Pozzallo con una delega in stato ACTIVE
     And la delega in erogazione viene revocata dal Comune di Milano
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare la configurazione della versione 1 dell'e-service appena istanziato con dati validi
+    When l'utente tenta di modificare la configurazione della versione 1 dell'e-service appena istanziato con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID"
 
   # NON REPLICABILE A FRONTEND
@@ -422,7 +422,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And la versione 1 dell'e-service predisposta per la pubblicazione
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di pubblicare la versione 1 dell'e-service
+    When l'utente tenta di pubblicare la versione 1 dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_PUBLISH"
 
   # NON REPLICABILE A FRONTEND
@@ -436,7 +436,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di sospendere la versione 1 dell'e-service
+    When l'utente tenta di sospendere la versione 1 dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_SUSPEND"
 
   # NON REPLICABILE A FRONTEND
@@ -451,7 +451,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And la versione 1 dell'e-service "ES-1" del Comune di Milano sospesa
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di riattivare la versione 1 dell'e-service
+    When l'utente tenta di riattivare la versione 1 dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_ACTIVATE"
 
   # NON REPLICABILE A FRONTEND
@@ -468,7 +468,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di impostare per la versione 1 dell'e-service le soglie giornaliere a 20 per fruitore e 100 totali
+    When l'utente tenta di impostare per la versione 1 dell'e-service le soglie giornaliere a 20 per fruitore e 100 totali
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -482,7 +482,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare la modalità di approvazione delle richieste di fruizione della versione 1 dell'e-service con dati validi
+    When l'utente tenta di modificare la modalità di approvazione delle richieste di fruizione della versione 1 dell'e-service con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_AGREEMENT_APPROVAL_POLICY_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -496,7 +496,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare la descrizione dell'e-service in "Descrizione aggiornata"
+    When l'utente tenta di modificare la descrizione dell'e-service in "Descrizione aggiornata"
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTION_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -510,7 +510,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare le impostazioni di delega dell'e-service con dati validi
+    When l'utente tenta di modificare le impostazioni di delega dell'e-service con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DELEGATION_FLAGS_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -524,7 +524,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare il nome dell'e-service con un nome disponibile
+    When l'utente tenta di modificare il nome dell'e-service con un nome disponibile
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_NAME_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -538,7 +538,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare l'adesione dell'e-service a Signal Hub con dati validi
+    When l'utente tenta di modificare l'adesione dell'e-service a Signal Hub con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_SIGNALHUB_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -552,7 +552,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare gli attributi richiesti dalla versione 1 dell'e-service con dati validi
+    When l'utente tenta di modificare gli attributi richiesti dalla versione 1 dell'e-service con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_ATTRIBUTES_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -570,7 +570,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And una nuova versione del template pubblicata e disponibile per l'aggiornamento dell'e-service
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di aggiornare l'e-service alla nuova versione del template
+    When l'utente tenta di aggiornare l'e-service alla nuova versione del template
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_UPGRADE"
 
   # NON REPLICABILE A FRONTEND
@@ -586,7 +586,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And l'e-service delegato in erogazione dal Comune di Milano al Comune di Pozzallo con una delega in stato ACTIVE
     And la delega in erogazione viene revocata dal Comune di Milano
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di configurare l'interfaccia SOAP della versione 1 dell'e-service con indirizzi validi
+    When l'utente tenta di configurare l'interfaccia SOAP della versione 1 dell'e-service con indirizzi validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_INTERFACE_SOAP"
 
   # NON REPLICABILE A FRONTEND
@@ -602,7 +602,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And l'e-service delegato in erogazione dal Comune di Milano al Comune di Pozzallo con una delega in stato ACTIVE
     And la delega in erogazione viene revocata dal Comune di Milano
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di configurare l'interfaccia REST della versione 1 dell'e-service con dati validi
+    When l'utente tenta di configurare l'interfaccia REST della versione 1 dell'e-service con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_INTERFACE_REST"
 
   # NON REPLICABILE A FRONTEND
@@ -619,7 +619,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | T-1      | Modificare |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare la configurazione della versione 1 dell'istanza "ES-1" con dati validi
+    When l'utente tenta di modificare la configurazione della versione 1 dell'istanza "ES-1" con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_UPDATE"
 
   # NON REPLICABILE A FRONTEND
@@ -633,7 +633,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare l'indicazione sul trattamento dei dati personali dell'e-service con dati validi
+    When l'utente tenta di modificare l'indicazione sul trattamento dei dati personali dell'e-service con dati validi
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_PERSONAL_DATA_FLAG"
 
   # NON REPLICABILE A FRONTEND
@@ -650,7 +650,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | T-1      | Modificare |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega revocata
     And un admin appartenente al delegato Comune di Pozzallo
-    When l'erogatore tenta di modificare la sola parola identificativa dell'istanza "ES-1" in "Disponibile"
+    When l'utente tenta di modificare la sola parola identificativa dell'istanza "ES-1" in "Disponibile"
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_TEMPLATES_ESERVICES_E_SERVICE_ID_INSTANCE_LABEL_UPDATE"
 
   # NON REPLICABILE A FRONTEND
