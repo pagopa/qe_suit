@@ -1,7 +1,7 @@
 rae:
   release: ''
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: https://pagopa.atlassian.net/browse/QA-20091
   data_ora: '2026-12-10T21:10:47Z'
   durata: 00:36:33
   numero_ko: 119
