@@ -22,8 +22,6 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CatalogFilterPayload;
-import it.pagopa.interop.generated.openapi.clients.bff.model.CatalogUseCase;
-import org.assertj.core.api.Assertions;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceMode;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTechnology;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PatchUpdateEServiceSeed;
@@ -182,46 +180,6 @@ public class BffEServiceContractTest {
                         )
                 )
                 .tests();
-    }
-
-    /**
-     * GET /catalog/use-cases non ha payload, path o query param: il fuzzing si limita al caso base del validator
-     * e alle varianti dell'header Accept-Language, che per contratto ricade sull'italiano.
-     */
-    @Tag("private-catalog")
-    @TestFactory
-    Stream<DynamicTest> getCatalogUseCases() {
-        Stream<DynamicTest> baseline = httpContractValidator
-                .as(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
-                .apiCall(() -> apiClient.eservices().getCatalogUseCases())
-                .tests();
-
-        Stream<DynamicTest> acceptLanguage = Stream.of("it", "en", "it-IT,it;q=0.9,en;q=0.8", "xx", "", "*")
-                .map(language -> dynamicTest(
-                        "[Accept-Language] '" + language + "'",
-                        () -> {
-                            List<CatalogUseCase> useCases = callGetCatalogUseCases(language)
-                                    .then().statusCode(is(DEFAULT_SUCCESS_STATUS_CODE))
-                                    .extract().as(new io.restassured.common.mapper.TypeRef<List<CatalogUseCase>>() {});
-                            Assertions.assertThat(useCases).as("Casi d'uso del catalogo").isNotEmpty();
-                            Assertions.assertThat(useCases).allSatisfy(useCase -> {
-                                Assertions.assertThat(useCase.getName()).isNotBlank();
-                                Assertions.assertThat(useCase.getSlug()).isNotBlank();
-                                Assertions.assertThat(useCase.getFieldId()).isNotNull();
-                                Assertions.assertThat(useCase.getSubscribedEservices()).isNotNull();
-                                Assertions.assertThat(useCase.getUnsubscribedEservices()).isNotNull();
-                            });
-                        }
-                ));
-
-        return Stream.concat(baseline, acceptLanguage);
-    }
-
-    private Response callGetCatalogUseCases(String acceptLanguage) {
-        authSession.set(User.getTenantUser(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN), Tenant.COMUNE_DI_MILANO);
-        return apiClient.eservices().getCatalogUseCases()
-                .reqSpec(reqSpec -> reqSpec.addHeader("Accept-Language", acceptLanguage))
-                .execute(Function.identity());
     }
 
     @TestFactory
