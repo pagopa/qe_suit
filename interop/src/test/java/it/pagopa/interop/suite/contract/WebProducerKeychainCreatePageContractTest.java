@@ -47,11 +47,7 @@ public class WebProducerKeychainCreatePageContractTest {
     private static final Tenant TARGET_TENANT = Tenant.COMUNE_DI_MILANO;
 
     private static final String BACK_TO_KEYCHAINS_LABEL = "Torna ai portachiavi";
-    private static final String PROVIDE_HREF = "/ui/it/erogazione";
     private static final String PROVIDE_KEYCHAINS_HREF = "/ui/it/erogazione/portachiavi";
-    private static final List<String> EXPECTED_BREADCRUMBS = List.of(
-            "Erogazione", "Portachiavi erogatore", "Crea portachiavi"
-    );
     private static final String PAGE_TITLE = "Crea portachiavi";
 
     private static final String GENERAL_INFO_TITLE = "Informazioni generali";
