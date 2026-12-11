@@ -39,7 +39,7 @@ public class LoginSteps {
     }
 
     // entra con il session token direttamente nel BackOffice PT, senza passare dal login SPID
-    @Given("il partner tecnologico: {user} è (nuovamente )loggato a SEND")
+    @Given("il partner tecnologico: {user} è loggato a SEND")
     public void forcePartnerSession(User partner) {
         loginUseCase.forceTenantSession(partner);
     }
