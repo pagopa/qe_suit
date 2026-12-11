@@ -74,32 +74,6 @@ public interface OneTrustBanner extends Component {
         }
     }
 
-    /**
-     * Come {@link #acceptIfShown()}, ma prima attende che il pulsante sia visibile, per al massimo
-     * {@value #BANNER_WAIT_MILLIS} ms: sia se il banner non è ancora nel DOM sia se è in dissolvenza. Da usare solo dove
-     * il banner compare a ogni apertura della pagina, perché un banner assente costerebbe l'attesa intera.
-     */
-    default void acceptWhenVisible() {
-        long deadline = System.currentTimeMillis() + BANNER_WAIT_MILLIS;
-        while (!acceptButtonVisible() && System.currentTimeMillis() < deadline) {
-            try {
-                Thread.sleep(BANNER_POLL_MILLIS);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-        }
-        acceptIfShown();
-    }
-
-    // pulsante nel DOM e visibile: Selenium ne restituisce il testo solo se è visibile
-    private boolean acceptButtonVisible() {
-        return acceptButtonOrBody().get(FindPolicy.PRESENT)
-                .filter(element -> ACCEPT_BUTTON_ID.equals(element.getAttributes().get("id")))
-                .map(element -> element.getText() != null && !element.getText().isBlank())
-                .orElse(false);
-    }
-
     default void reject(){
         rejectButton().click();
     }
