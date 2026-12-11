@@ -1,9 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.attribute.domain.Attribute;
@@ -61,7 +58,7 @@ public class WebOrganizationCertifierAttributePageContractTest {
                                 page -> {
                                     //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-                                    backButtonAbsenceCheck();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alla lista degli attributi");
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
@@ -79,13 +76,6 @@ public class WebOrganizationCertifierAttributePageContractTest {
                     .withProducer(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
                     .createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED");
         }
-    }
-
-    private static void backButtonAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alla lista degli attributi']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back link should not be present").isFalse();
     }
 
 }

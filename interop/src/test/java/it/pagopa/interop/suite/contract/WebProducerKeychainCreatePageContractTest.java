@@ -1,8 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
@@ -113,8 +112,8 @@ public class WebProducerKeychainCreatePageContractTest {
                     assertDrawerAndMembersTableInteraction(softly, page);
                     assertClientSideValidations(softly, page);
                     //--Start assertions for QA-18872 - QA-19844
-                    backButtonAbsenceCheck();
-                    breadcrumbsAbsenceCheck();
+                    WebNavigationAssertions.isActionLinkAbsent(BACK_TO_KEYCHAINS_LABEL);
+                    WebNavigationAssertions.isBreadcrumbsAbsent();
                     Assertions.assertThat(page.exitLink().exists(FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                     Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                     Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(PROVIDE_KEYCHAINS_HREF);
@@ -156,20 +155,6 @@ public class WebProducerKeychainCreatePageContractTest {
 
     private static String currentUrl() {
         return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
-    }
-
-    private static void backButtonAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='" + BACK_TO_KEYCHAINS_LABEL + "']"),
-                        FindPolicy.PRESENT))
-                .as("Back to keychains link should not be present").isFalse();
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
     }
 
     private void assertHeaderAndBreadcrumbs(SoftAssertions softly, ProducerKeychainCreatePage page) {

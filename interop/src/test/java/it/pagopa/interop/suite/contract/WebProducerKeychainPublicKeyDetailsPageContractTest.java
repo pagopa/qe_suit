@@ -1,10 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
 import it.pagopa.infrastructure.channel.CurrentChannel;
@@ -29,7 +26,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainPublic
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -139,8 +135,7 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     private void assertInitialState(ProducerKeychainPublicKeyDetailsPage page, Fixture fixture) {
         //--Start assertions for QA-18872 - QA-19844
         page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-        backButtonAbsenceCheck();
-
+        WebNavigationAssertions.isActionLinkAbsent("Torna ai tuoi portachiavi");
 
         assertThat(page.pageTitle().read())
                 .as("Titolo del dettaglio della chiave caricata")
@@ -180,13 +175,6 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
         assertThat(visibleElements(info.buttons(), "Pulsanti nella sezione Informazioni generali")).hasSize(1);
         assertExternalLink(info.documentationLink(), "Link alla documentazione tecnica", "Vai alla documentazione tecnica", TECHNICAL_GUIDE);
-    }
-
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna ai tuoi portachiavi']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
     }
 
     @AfterEach

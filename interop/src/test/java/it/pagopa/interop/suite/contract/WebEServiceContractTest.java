@@ -1,9 +1,8 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Readable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
@@ -76,9 +75,7 @@ public class WebEServiceContractTest {
                                             .isEqualTo("Crea e gestisci i tuoi e-service.");
                                     //--End assertions for QA-18872 - QA-19844
 
-
                                 }
-
 
                         ))));
     }
@@ -127,7 +124,7 @@ public class WebEServiceContractTest {
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
                                             .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-                                    backButtonAbsenceCheck("Torna alle richieste");
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste");
                                     //--End assertions for QA-18872 - QA-19844
                                 }
                         ))));
@@ -153,8 +150,8 @@ public class WebEServiceContractTest {
                         page -> {
 
                             //--Start assertions for QA-18872 - QA-19844
-                            backButtonAbsenceCheck("Torna agli e-service");
-                            breadcrumbsAbsenceCheck();
+                            WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
+                            WebNavigationAssertions.isBreadcrumbsAbsent();
                             Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                             Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                             Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
@@ -285,17 +282,4 @@ public class WebEServiceContractTest {
         );
     }
 
-    private static void backButtonAbsenceCheck(String text) {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='" + text + "']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to " + text + " link should not be present").isFalse();
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
-    }
 }

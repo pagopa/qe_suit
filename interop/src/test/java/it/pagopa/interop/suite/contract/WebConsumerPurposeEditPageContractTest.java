@@ -1,10 +1,9 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
@@ -119,8 +118,8 @@ class WebConsumerPurposeEditPageContractTest {
 
     private void assertHeaderAndStepper(ConsumerPurposeEditPage page) {
         //--Start assertions for QA-18872 - QA-19844
-        backButtonAbsenceCheck();
-        breadcrumbsAbsenceCheck();
+        WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
@@ -131,20 +130,6 @@ class WebConsumerPurposeEditPageContractTest {
 
         assertStepper(page);
 
-    }
-
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna ai template']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
     }
 
     /**
@@ -281,8 +266,6 @@ class WebConsumerPurposeEditPageContractTest {
                 .isFalse();
     }
 
-
-
     private void assertApiCallsEstimateCard(ConsumerPurposeEditPage page) {
         GeneralInfoStep.ApiCallsEstimateCard card = page.generalInfoStep().apiCallsEstimateCard();
 
@@ -317,7 +300,6 @@ class WebConsumerPurposeEditPageContractTest {
 
         alert.disclaimerNote().readAndAssert(ALERT_DISCLAIMER);
     }
-
 
 private void assertFooterActions(ConsumerPurposeEditPage page) {
     assertThat(page.saveDraftAndContinueButton().get(Gettable.FindPolicy.CLICKABLE).isPresent())

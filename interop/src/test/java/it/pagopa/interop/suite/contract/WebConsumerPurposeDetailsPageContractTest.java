@@ -1,9 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -20,7 +17,6 @@ import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -78,12 +74,11 @@ public class WebConsumerPurposeDetailsPageContractTest {
 
                             //--Start assertions for QA-18872 - QA-19844
                             page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-                            backButtonAbsenceCheck(softly);
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
                             softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                     .as("Breadcrumbs should be present and in the correct order")
                                     .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
                             //--End assertions for QA-18872 - QA-19844
-
 
                             softly.assertThat(page.purposeTitle().read())
                                             .as("Purpose title")
@@ -207,10 +202,4 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         )));
     }
 
-    private static void backButtonAbsenceCheck(SoftAssertions softly) {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        softly.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
 }

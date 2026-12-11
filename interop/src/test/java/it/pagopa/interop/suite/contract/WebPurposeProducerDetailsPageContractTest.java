@@ -1,10 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Readable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -50,7 +47,6 @@ public class WebPurposeProducerDetailsPageContractTest {
     private final InteropJourney interopJourney;
     private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute", "Gestisci finalità");
 
-
     /**
      * Verifies that the producer purpose details page shows the expected header, actions,
      * general information, technical specifications and load estimate sections for the producer tenant administrator.
@@ -90,7 +86,7 @@ public class WebPurposeProducerDetailsPageContractTest {
                             Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                     .as("E-service creation breadcrumb labels in order")
                                     .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-                            backButtonAbsenceCheck();
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
                             //--End assertions for QA-18872 - QA-19844
                             softly.assertThat(page.purposeTitle().read())
                                     .as("Purpose title")
@@ -222,11 +218,5 @@ public class WebPurposeProducerDetailsPageContractTest {
         );
     }
 
-    private static void backButtonAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Link should not be present").isFalse();
-    }
 }
 

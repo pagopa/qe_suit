@@ -115,7 +115,7 @@ public interface ProducerKeychainListPage extends Page {
                     return title != null && !title.isBlank();
                 },
                 isLoaded -> isLoaded,
-                "Producer Keychaing List page did not load within the expected time"
+                "Producer Keychain List page did not load within the expected time"
         );
     }
 }

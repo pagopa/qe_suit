@@ -1,7 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
@@ -140,13 +139,12 @@ public class WebEServiceCreateFromTemplateContractTest {
 
     private void assertHeaderBreadcrumbsAndStepper(EServiceCreateFromTemplatePage page, EServiceTemplate template) {
         //--Start assertions for QA-18872 - QA-19844
-        backButtonAbsenceCheck();
-        breadcrumbsAbsenceCheck();
+        WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
         //--End assertions for QA-18872 - QA-19844
-
 
         // ES-TPL-05 - Page title
         assertThat(page.title().get(Gettable.FindPolicy.VISIBLE))
@@ -174,20 +172,6 @@ public class WebEServiceCreateFromTemplateContractTest {
 
         // ES-TPL-08..10 - Stepper
         assertStepper(page);
-    }
-
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna agli e-service']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
     }
 
     private void assertStepper(EServiceCreateFromTemplatePage page) {

@@ -1,11 +1,8 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.TestBootApp;
@@ -169,7 +166,7 @@ public class WebProducerKeychainUserDetailsPageContractTest {
             String keychainId
     ) {
         //--Start assertions for QA-18872 - QA-19844
-        backButtonAbsenceCheck(softly);
+        WebNavigationAssertions.isActionLinkAbsent("Torna alla lista membri", softly);
         page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
         //--End assertions for QA-18872 - QA-19844
         softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
@@ -360,11 +357,5 @@ public class WebProducerKeychainUserDetailsPageContractTest {
         }
     }
 
-    private static void backButtonAbsenceCheck(SoftAssertions softly) {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        softly.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alla lista membri']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to requests link should not be present").isFalse();
-    }
 }
 

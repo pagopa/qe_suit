@@ -1,11 +1,8 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TableCell;
@@ -31,7 +28,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.*;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -183,7 +179,7 @@ public class WebProducerKeychainDetailsPageContractTest {
     ) {
         //--Start assertions for QA-18872 - QA-19844
         page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-        backButtonAbsenceCheck();
+        WebNavigationAssertions.isActionLinkAbsent("Torna ai tuoi portachiavi");
         //--End assertions for QA-18872 - QA-19844
         softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
                 .as("HDR-02: Breadcrumbs visible")
@@ -202,7 +198,6 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .as("HDR-04: Page title matches created keychain name")
                 .isEqualTo(createdKeychain.getName());
     }
-
 
     private void assertOptionMenu(
             SoftAssertions softly,
@@ -319,14 +314,6 @@ public class WebProducerKeychainDetailsPageContractTest {
                     .isFalse();
         }
     }
-
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna ai tuoi portachiavi']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
-
 
     private void assertMembersTabAndDrawer(
             SoftAssertions softly,
@@ -559,7 +546,6 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(drawer.title().read())
                 .as("KDR-03: Drawer title")
                 .isEqualTo(KEY_DRAWER_TITLE);
-
 
         softly.assertThat(drawer.guideLink().exists(FindPolicy.VISIBLE))
                 .as("KDR-04: Drawer guide link visible")

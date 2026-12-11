@@ -1,9 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -51,20 +48,13 @@ public class WebDevToolsPageContractTest {
                                 },
                                 page -> {
                                     //--Start assertions for QA-18872 - QA-19844
-                                    breadcrumbsAbsenceCheck();
+                                    WebNavigationAssertions.isBreadcrumbsAbsent();
                                     Assertions.assertThat(page.pageTitle().read()).as("The page title must be correct").isEqualTo(EXPECTED_TITLE);
                                     Assertions.assertThat(page.pageSubtitle().read()).as("The page subtitle must be correct").isEqualTo(EXPECTED_SUBTITLE);
                                     //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
     }
 
 }

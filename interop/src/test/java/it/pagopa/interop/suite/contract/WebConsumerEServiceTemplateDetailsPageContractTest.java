@@ -1,10 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Readable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice.domain.EServiceMode;
@@ -21,7 +18,6 @@ import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerEServiceTemplateDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -95,7 +91,7 @@ public class WebConsumerEServiceTemplateDetailsPageContractTest {
                             softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                     .as("E-service creation breadcrumb labels in order")
                                     .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-                            backButtonAbsenceCheck(softly);
+                            WebNavigationAssertions.isActionLinkAbsent("Torna al catalogo", softly);
                             //--End assertions for QA-18872 - QA-19844
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
@@ -292,11 +288,5 @@ public class WebConsumerEServiceTemplateDetailsPageContractTest {
         return mode == EServiceMode.RECEIVE ? "Riceve" : "Eroga";
     }
 
-    private static void backButtonAbsenceCheck(SoftAssertions softly) {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        softly.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna al catalogo']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Link should not be present").isFalse();
-    }
 }
 

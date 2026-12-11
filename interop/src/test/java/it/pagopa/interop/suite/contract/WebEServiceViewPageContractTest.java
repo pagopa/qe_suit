@@ -1,9 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice.domain.EService;
@@ -71,7 +68,7 @@ public class WebEServiceViewPageContractTest {
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
-                                    backButtonAbsenceCheck();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
                                     String pageTitle = page.pageTitle().read();
                                     Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo(eService.getName());
                                     //--End assertions for QA-18872 - QA-19844
@@ -81,10 +78,4 @@ public class WebEServiceViewPageContractTest {
                 ));
     }
 
-    private static void backButtonAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna agli e-service']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
 }

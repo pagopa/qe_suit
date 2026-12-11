@@ -1,8 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
@@ -87,13 +86,12 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                         page -> assertSoftly(softly -> {
 
                             //--Start assertions for QA-18872 - QA-19844
-                            backButtonAbsenceCheck();
-                            breadcrumbsAbsenceCheck();
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
+                            WebNavigationAssertions.isBreadcrumbsAbsent();
                             Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                             Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                             Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
                             //--End assertions for QA-18872 - QA-19844
-
 
                             softly.assertThat(page.mandatoryFieldsLabel().read())
                                     .as("Mandatory fields label")
@@ -110,7 +108,6 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                             softly.assertThat(page.stepper().steps().get(0).label().read())
                                     .as("Stepper 1 label")
                                     .isEqualTo("Generale");
-
 
                             softly.assertThat(page.generalStepPanel().get().isPresent())
                                     .as("General step panel must be present")
@@ -357,17 +354,4 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
         return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
-    }
 }

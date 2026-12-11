@@ -1,9 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.model.selector.XPathSelector;
-import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -78,7 +76,6 @@ public class WebConsumerPurposeSummaryContractTest {
 
     private static final String EXPECTED_TOCOMPILE_ALERT_TEXT = "Quando il valutatore avrà compilato e approvato l’analisi del rischio, potrai pubblicare la finalità." ;
     private static final String EXPECTED_TOAPPROVE_ALERT_TEXT = "Quando il valutatore avrà approvato l’analisi del rischio, potrai pubblicare la finalità." ;
-
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -186,7 +183,6 @@ public class WebConsumerPurposeSummaryContractTest {
                                     assertThat(page.riskAnalysisCard().statusChip().get(Gettable.FindPolicy.PRESENT).isPresent())
                                             .as("Status chip should be present").isTrue();
                                     page.riskAnalysisCard().statusChip().text().readAndAssert("Approvata");
-
 
                                     assertFooterActions(page);
                                     assertThat(page.publishButton().isDisabled())
@@ -339,8 +335,8 @@ public class WebConsumerPurposeSummaryContractTest {
 
     private void assertHeaderAndNavigation(ConsumerPurposeSummaryPage page) {
         //--Start assertions for QA-18872 - QA-19844
-        backButtonAbsenceCheck();
-        breadcrumbsAbsenceCheck();
+        WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
@@ -349,20 +345,6 @@ public class WebConsumerPurposeSummaryContractTest {
         page.pageTitle().readAndAssert(EXPECTED_PAGE_TITLE);
         page.statusChip().text().readAndAssert(EXPECTED_STATUS_CHIP);
 
-    }
-
-    private static void backButtonAbsenceCheck (){
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//a[normalize-space()='Torna alle finalità']"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Back to purposes link should not be present").isFalse();
-    }
-
-    private static void breadcrumbsAbsenceCheck() {
-        IWebPresentationApiAdapter adapter = WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0);
-        Assertions.assertThat(adapter.exists(XPathSelector.of("//nav[contains(@class, 'MuiBreadcrumbs-root')]"),
-                        Gettable.FindPolicy.PRESENT))
-                .as("Breadcrumbs should not be present").isFalse();
     }
 
     private void assertGeneralInfoSection(RiskAnalysisGeneralInfoCard card) {
@@ -420,7 +402,6 @@ public class WebConsumerPurposeSummaryContractTest {
                 .as("Assignment accordion should be collapsed initially")
                 .containsEntry(ARIA_EXPANDED, EXPANDED_FALSE);
 
-
         if (card.header().get(Gettable.FindPolicy.PRESENT).isPresent()) {
             card.header().click();
             PollingUtils.pollUntil(
@@ -464,7 +445,6 @@ public class WebConsumerPurposeSummaryContractTest {
                 .getAttributes())
                 .as("Assignment accordion should be collapsed initially")
                 .containsEntry(ARIA_EXPANDED, EXPANDED_FALSE);
-
 
         if (card.header().get(Gettable.FindPolicy.PRESENT).isPresent()) {
             card.header().click();
@@ -513,7 +493,6 @@ public class WebConsumerPurposeSummaryContractTest {
                 .as("Status chip should be present").isTrue();
         card.statusChip().text().readAndAssert("In attesa di compilazione");
     }
-
 
     private void assertFooterActions(ConsumerPurposeSummaryPage page) {
         assertThat(page.deleteDraftButton().isDisabled())
