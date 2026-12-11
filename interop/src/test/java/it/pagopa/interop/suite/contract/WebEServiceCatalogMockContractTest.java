@@ -31,7 +31,6 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.G
 
 /**
  * Stati del catalogo e-service non riproducibili con dati reali, ottenuti con risposte BFF sintetiche (mock).
- * Solo gli stati presenti nel Figma.
  */
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
@@ -49,7 +48,7 @@ public class WebEServiceCatalogMockContractTest {
     private final WebBrowserContractValidator webContractValidator;
 
     /**
-     * Figma p27: tab "In evidenza" senza e-service suggeriti per l'ente.
+     * Tab "In evidenza" senza e-service suggeriti per l'ente.
      */
     @ApiMock(NoFeaturedEServicesMock.class)
     @TestFactory
@@ -83,7 +82,7 @@ public class WebEServiceCatalogMockContractTest {
     }
 
     /**
-     * Figma p29: tab "In evidenza" quando i casi d'uso non si possono caricare.
+     * Tab "In evidenza" quando i casi d'uso non si possono caricare.
      */
     @ApiMock(UseCasesUnavailableMock.class)
     @TestFactory

@@ -141,7 +141,7 @@ public class WebEServiceDetailAgreementRequestContractTest {
                         page -> Assertions.assertThat(page.missingAttributesAlert().read())
                                 .as("Alert attributi mancanti")
                                 .contains(EServiceDetailPage.MISSING_ATTRIBUTES_FRAGMENT)),
-                // Figma p36/p62: senza attributi richiesti il bottone "Richiedi fruizione" non è presente
+                // Senza attributi richiesti il bottone "Richiedi fruizione" non è presente
                 new WebScenario<>("Verifica assenza di Richiedi fruizione senza gli attributi richiesti",
                         page -> {
                         },

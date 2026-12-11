@@ -30,9 +30,8 @@ import org.springframework.test.context.TestConstructor;
 import java.util.stream.Stream;
 
 /**
- * Ciclo di vita visto dal fruitore nel dettaglio e-service del catalogo (Figma p68-p73), con dati reali:
+ * Ciclo di vita visto dal fruitore nel dettaglio e-service del catalogo, con dati reali:
  * versione sospesa ed e-service in archiviazione, con e senza richiesta di fruizione.
- * Testi degli avvisi e selettori mappati dal Figma, da confermare al primo run.
  */
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
@@ -58,9 +57,9 @@ public class WebEServiceDetailLifecycleContractTest {
     private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
     private final EntityStore entityStore;
 
-    //----------p68: versione sospesa, nessuna richiesta---------
+    //----------versione sospesa, nessuna richiesta---------
     @TestFactory
-    @DisplayName("Verifica dettaglio con versione sospesa senza richiesta di fruizione (Figma p68)")
+    @DisplayName("Verifica dettaglio con versione sospesa senza richiesta di fruizione")
     Stream<DynamicTest> suspendedVersionWithoutAgreement() {
         EService published = publishEService();
         interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
@@ -77,9 +76,9 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
-    //----------p69: versione sospesa, con richiesta---------
+    //----------versione sospesa, con richiesta---------
     @TestFactory
-    @DisplayName("Verifica dettaglio con versione sospesa e richiesta di fruizione attiva (Figma p69)")
+    @DisplayName("Verifica dettaglio con versione sospesa e richiesta di fruizione attiva")
     Stream<DynamicTest> suspendedVersionWithAgreement() {
         EService published = publishEService();
         interopJourney.withConsumer(PORTAL_USER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
@@ -97,9 +96,9 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
-    //----------p70: e-service in archiviazione, nessuna richiesta---------
+    //----------e-service in archiviazione, nessuna richiesta---------
     @TestFactory
-    @DisplayName("Verifica dettaglio con e-service in archiviazione senza richiesta di fruizione (Figma p70)")
+    @DisplayName("Verifica dettaglio con e-service in archiviazione senza richiesta di fruizione")
     Stream<DynamicTest> archivingEServiceWithoutAgreement() {
         publishEService();
         interopJourney.withProducer(PRODUCER, UserRole.ADMIN).archiveEService(GracePeriodDays.NUMBER_30);
@@ -115,7 +114,7 @@ public class WebEServiceDetailLifecycleContractTest {
                 new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
                         page -> {},
                         page -> assertRequestAgreementAbsent(page)),
-                // Figma "Versione attiva di e-service in archiviazione", non fruitore: testo completo ed etichetta
+                // Non fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
                 new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per un non fruitore",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
@@ -128,9 +127,9 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
-    //----------p71: e-service in archiviazione, con richiesta---------
+    //----------e-service in archiviazione, con richiesta---------
     @TestFactory
-    @DisplayName("Verifica dettaglio con e-service in archiviazione e richiesta di fruizione attiva (Figma p71)")
+    @DisplayName("Verifica dettaglio con e-service in archiviazione e richiesta di fruizione attiva")
     Stream<DynamicTest> archivingEServiceWithAgreement() {
         EService published = publishEService();
         interopJourney.withConsumer(PORTAL_USER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
@@ -147,7 +146,7 @@ public class WebEServiceDetailLifecycleContractTest {
                                 .as("Avvisi della pagina")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
                                         && !message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
-                // Figma "Versione attiva di e-service in archiviazione", fruitore: testo completo ed etichetta
+                // Fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
                 new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per il fruitore",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
@@ -160,9 +159,9 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
-    //----------p72: versione obsoleta di e-service in archiviazione, nessuna richiesta---------
+    //----------versione obsoleta di e-service in archiviazione, nessuna richiesta---------
     @TestFactory
-    @DisplayName("Verifica versione obsoleta di e-service in archiviazione senza richiesta di fruizione (Figma p72)")
+    @DisplayName("Verifica versione obsoleta di e-service in archiviazione senza richiesta di fruizione")
     Stream<DynamicTest> deprecatedVersionOfArchivingEServiceWithoutAgreement() {
         EService published = publishEService();
         interopJourney.withConsumer(OTHER_CONSUMER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
@@ -175,7 +174,7 @@ public class WebEServiceDetailLifecycleContractTest {
                 new WebScenario<>("Verifica avviso e-service in archiviazione",
                         page -> {},
                         page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
-                // Figma "Versione obsoleta di e-service in archiviazione", non fruitore: testo completo ed etichetta
+                // Non fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
                 new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per un non fruitore",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
@@ -188,9 +187,9 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
-    //----------p73: versione obsoleta di e-service in archiviazione, con richiesta---------
+    //----------versione obsoleta di e-service in archiviazione, con richiesta---------
     @TestFactory
-    @DisplayName("Verifica versione obsoleta di e-service in archiviazione con richiesta di fruizione (Figma p73)")
+    @DisplayName("Verifica versione obsoleta di e-service in archiviazione con richiesta di fruizione")
     Stream<DynamicTest> deprecatedVersionOfArchivingEServiceWithAgreement() {
         EService published = publishEService();
         interopJourney.withConsumer(PORTAL_USER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
@@ -206,7 +205,7 @@ public class WebEServiceDetailLifecycleContractTest {
                 new WebScenario<>("Verifica avviso e-service in archiviazione",
                         page -> {},
                         page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
-                // Figma "Versione obsoleta di e-service in archiviazione", fruitore: testo completo ed etichetta
+                // Fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
                 new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
@@ -219,7 +218,7 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
-    //----------versione obsoleta in archiviazione, non fruitore (Figma "Versione obsoleta in archiviazione")---------
+    //----------versione obsoleta in archiviazione, non fruitore---------
     /**
      * Archiviazione della sola versione obsoleta (non dell'intero e-service): un altro fruitore ha una richiesta attiva
      * sulla v1, la v2 è pubblicata e la v1 viene messa in archiviazione. L'utente, senza richiesta, apre la v1.
@@ -330,7 +329,7 @@ public class WebEServiceDetailLifecycleContractTest {
     }
 
     /**
-     * Apre il dettaglio della versione 1: unica versione per p68-p71, versione obsoleta per p72-p73.
+     * Apre il dettaglio della versione 1 (unica versione o versione obsoleta).
      */
     private Stream<DynamicTest> onFirstVersion(EService eService, Stream<WebScenario<EServiceDetailPage>> scenarios) {
         return webContractValidator
