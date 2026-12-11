@@ -19,7 +19,9 @@ import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
+import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.AgreementProducerPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementsListPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.EServiceViewPage;
@@ -228,6 +230,55 @@ public class WebAooUoNameComponentsContractTest {
                                     // TODO inserire nomi esatti attesi
                                     page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
                                     page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("AOO - Ente");
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina richieste fruizione ricevute")
+    Stream<DynamicTest> aooUoNamesInProducerAgreementListContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                )
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                )
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(ProducerAgreementListPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e colonna tabella",
+                                page -> {
+                                    page.eServiceFilterInput().selectOption(eService.getName());
+                                    page.consumerFilterInput().openButton().click();
+                                },
+                                page -> {
+                                    // Verificare nomi UO e AOO nel dropdown menu aperto
+                                    // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
+                                    //page.resultList().readCurrentRows().get(0).get(1).
+                                    // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
+                                    // da controllare in tabella
                                 }
                         )
                 ));
