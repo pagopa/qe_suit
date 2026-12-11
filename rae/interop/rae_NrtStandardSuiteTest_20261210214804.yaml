@@ -5853,9 +5853,30 @@ ko:
     	at it.pagopa.interop.common.eservice.application.EServiceCatalogPaginationUseCase.shouldContainInRelativeOrder(EServiceCatalogPaginationUseCase.java:82)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCatalogAssertionSteps.shouldContainEServicesInRelativeOrder(EServiceCatalogAssertionSteps.java:63)
     	at ✽.tra i risultati della ricerca, considerando tutte le pagine, i seguenti e-service compaiono in quest'ordine relativo:(classpath:feature-expanded/catalog/private-catalog-ordering-pagination.feature:43)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Rieseguire in locale PRIVATE_CATALOG_ORDERING_PAGINATION_2 per
+    l'esempio in KO, con un breakpoint all'inizio dell'hook After, prima che
+    il teardown archivi o elimini gli e-service. Con l'esecuzione in pausa,
+    consultare i log della riesecuzione e risalire ai nomi dei tre e-service
+    a partire dagli ID riportati nell'asserzione. Confrontare il loro ordine
+    relativo con quello atteso per il criterio selezionato. Mantenere
+    l'esecuzione in pausa e ripetere da frontend la ricerca del Gherkin nel
+    catalogo autenticato come PagoPA. Cercare «Sorte», filtrare per
+    erogatore «Comune di Milano» e selezionare lo stesso ordinamento
+    dell'esempio in KO. Scorrere tutte le pagine e verificare l'ordine
+    relativo dei tre e-service identificati nei log. Ripetere la ricerca con
+    gli stessi dati, filtri e ordinamento per verificare se la sequenza
+    resta stabile.
+  result: |
+    Nel KO analizzato sono presenti tutti e tre gli e-service attesi, ma il
+    loro ordine relativo è diverso da quello previsto. La ri-esecuzione ha
+    restituito una sequenza diversa da quella del KO iniziale. In QA il
+    disallineamento è stato osservato per tutti e quattro i criteri
+    espliciti di ordinamento per nome e data di creazione, sia crescente sia
+    decrescente. L'ordine relativo deve rispettare il criterio selezionato
+    sull'insieme dei risultati paginati e restare stabile a parità di dati,
+    filtri e criterio. La causa tecnica resta da accertare.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11313
   link_suite_bug: ''
 - id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_2] Ordinamenti richiesti esplicitamente [Given=BFF,When=BFF,Then=BFF]
     [Examples: (senza nome) | Example #3 | line: 53]'
@@ -6629,10 +6650,19 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 4 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Analisi del log e riesecuzione in locale del test
+    WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page.
+    Il problema non si ripresenta in locale e lo scenario termina con successo.
+  result: |
+    Il polling di 20 secondi va in timeout durante il ripristino della dimensione
+    iniziale della paginazione nella tabella delle richieste di fruizione
+    (la tabella continua a restituire 10 righe invece del conteggio iniziale atteso).
+    Dato l'esito positivo della riesecuzione in locale, il KO è classificato come
+    flakiness dovuta a un mancato aggiornamento/caricamento tempestivo degli
+    elementi frontend sotto carico in esecuzione in remoto.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/jira/browse/QA-20093'
 - id_test: WebProducerEServiceTemplateDetailsPageContractTest::producerEServiceTemplateDetailsPageContract::Producer
     e-service template details page shows expected content in Details tab
   error_log: |
