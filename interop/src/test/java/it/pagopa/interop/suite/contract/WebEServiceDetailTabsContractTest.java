@@ -277,7 +277,6 @@ public class WebEServiceDetailTabsContractTest {
                             EServicePurposeTemplatesFiltersDrawer drawer = page.purposeTemplatesFiltersDrawer();
                             drawer.title().readAndAssert(EServicePurposeTemplatesFiltersDrawer.TITLE);
                             drawer.description().readAndAssert(EServicePurposeTemplatesFiltersDrawer.DESCRIPTION);
-                            // Testo del Figma ("Ente destinatario"): oggi la UI mostra "Destinatario" → difetto da segnalare
                             drawer.targetTenantTitle().readAndAssert(EServicePurposeTemplatesFiltersDrawer.SECTION_TARGET_TENANT);
                             drawer.removeFiltersButton().readAndAssert(EServicePurposeTemplatesFiltersDrawer.BTN_REMOVE_FILTERS);
                             drawer.applyFiltersButton().readAndAssert(EServicePurposeTemplatesFiltersDrawer.BTN_APPLY_FILTERS);
@@ -291,7 +290,7 @@ public class WebEServiceDetailTabsContractTest {
                         page -> Assertions.assertThat(page.purposeTemplatesPanel().filtersBadge().read().trim())
                                 .as("Badge Filtri avanzati")
                                 .isEqualTo("1")),
-                // Figma p35: filtro attivo senza risultati. Il template ha come destinatari i privati
+                // Filtro attivo senza risultati: il template ha come destinatari i privati
                 // (creato per PagoPA, GSP), quindi il filtro "Pubbliche amministrazioni" lo esclude.
                 new WebScenario<>("Verifica stato vuoto quando il filtro destinatario esclude tutti i template",
                         page -> {

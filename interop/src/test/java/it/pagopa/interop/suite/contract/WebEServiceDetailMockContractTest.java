@@ -56,10 +56,9 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.G
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.UPGRADE_AGREEMENT;
 
 /**
- * Combinazioni della richiesta di fruizione nel dettaglio e-service del catalogo (Figma p59-p67),
+ * Combinazioni della richiesta di fruizione nel dettaglio e-service del catalogo,
  * ottenute con risposte BFF sintetiche: lo stato di e-service, versioni e richiesta arriva tutto da
  * GET_CATALOG_ESERVICE_DESCRIPTOR. Un mock per stato, uno scenario per obiettivo.
- * Selettori e testi degli avvisi mappati da Figma, da confermare al primo run.
  */
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
@@ -85,10 +84,10 @@ public class WebEServiceDetailMockContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
-    //----------p59: richiesta in bozza---------
+    //----------richiesta in bozza---------
     @ApiMock(DraftAgreementMock.class)
     @TestFactory
-    @DisplayName("Verifica dettaglio con richiesta di fruizione in bozza (Figma p59)")
+    @DisplayName("Verifica dettaglio con richiesta di fruizione in bozza")
     Stream<DynamicTest> draftAgreement() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica bottone Completa richiesta",
@@ -100,10 +99,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------p61: richiesta attiva---------
+    //----------richiesta attiva---------
     @ApiMock(ActiveAgreementMock.class)
     @TestFactory
-    @DisplayName("Verifica dettaglio con richiesta di fruizione attiva (Figma p61)")
+    @DisplayName("Verifica dettaglio con richiesta di fruizione attiva")
     Stream<DynamicTest> activeAgreement() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica bottone Visualizza richiesta",
@@ -116,10 +115,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------p64-p65: versione obsoleta, richiesta aggiornabile---------
+    //----------versione obsoleta, richiesta aggiornabile---------
     @ApiMock(UpgradableAgreementMock.class)
     @TestFactory
-    @DisplayName("Verifica dettaglio con richiesta aggiornabile a nuova versione (Figma p64-p65)")
+    @DisplayName("Verifica dettaglio con richiesta aggiornabile a nuova versione")
     Stream<DynamicTest> upgradableAgreement() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica bottone Visualizza richiesta",
@@ -146,10 +145,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------p66: versione in archiviazione, nessuna richiesta---------
+    //----------versione in archiviazione, nessuna richiesta---------
     @ApiMock(ArchivingVersionWithoutAgreementMock.class)
     @TestFactory
-    @DisplayName("Verifica dettaglio di versione in archiviazione senza richiesta (Figma p66)")
+    @DisplayName("Verifica dettaglio di versione in archiviazione senza richiesta")
     Stream<DynamicTest> archivingVersionWithoutAgreement() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica avviso di archiviazione che blocca nuove richieste",
@@ -167,10 +166,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------p67: versione in archiviazione, richiesta aggiornabile---------
+    //----------versione in archiviazione, richiesta aggiornabile---------
     @ApiMock(ArchivingVersionUpgradableMock.class)
     @TestFactory
-    @DisplayName("Verifica dettaglio di versione in archiviazione con richiesta aggiornabile (Figma p67)")
+    @DisplayName("Verifica dettaglio di versione in archiviazione con richiesta aggiornabile")
     Stream<DynamicTest> archivingVersionWithUpgradableAgreement() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
@@ -184,10 +183,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------Requisiti di accesso: requisito certificato posseduto (Figma: verde)---------
+    //----------Requisiti di accesso: requisito certificato posseduto (verde)---------
     @ApiMock(CertifiedRequirementOwnedMock.class)
     @TestFactory
-    @DisplayName("Verifica requisito certificato posseduto (Figma: stato verde)")
+    @DisplayName("Verifica requisito certificato posseduto (stato verde)")
     Stream<DynamicTest> certifiedRequirementOwned() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica messaggio attributo posseduto (verde)",
@@ -200,10 +199,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------Requisiti di accesso: requisito certificato non posseduto (Figma: rosso)---------
+    //----------Requisiti di accesso: requisito certificato non posseduto (rosso)---------
     @ApiMock(CertifiedRequirementMissingMock.class)
     @TestFactory
-    @DisplayName("Verifica requisito certificato non posseduto (Figma: stato rosso)")
+    @DisplayName("Verifica requisito certificato non posseduto (stato rosso)")
     Stream<DynamicTest> certifiedRequirementMissing() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica messaggio nessun attributo posseduto (rosso)",
@@ -216,10 +215,10 @@ public class WebEServiceDetailMockContractTest {
         ));
     }
 
-    //----------Requisiti di accesso: requisito verificato da verificare (Figma: giallo)---------
+    //----------Requisiti di accesso: requisito verificato da verificare (giallo)---------
     @ApiMock(VerifiedRequirementToVerifyMock.class)
     @TestFactory
-    @DisplayName("Verifica requisito verificato da verificare (Figma: stato giallo)")
+    @DisplayName("Verifica requisito verificato da verificare (stato giallo)")
     Stream<DynamicTest> verifiedRequirementToVerify() {
         return onDetail(V1, Stream.of(
                 new WebScenario<>("Verifica messaggio attributi da verificare dall’erogatore (giallo)",

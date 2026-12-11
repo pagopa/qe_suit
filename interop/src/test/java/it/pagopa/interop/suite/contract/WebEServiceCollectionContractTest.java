@@ -59,7 +59,7 @@ public class WebEServiceCollectionContractTest {
     Stream<DynamicTest> collectionContractTests() {
         String templateName = "Raccolta QA " + UUID.randomUUID().toString().substring(0, 8);
         EServiceTemplate template = publishTemplateWithTwoInstances(templateName);
-        // Nome istanza: "<nome template> - <etichetta istanza>" (come da HTML della raccolta)
+        // Nome istanza: "<nome template> - <etichetta istanza>"
         String instanceA = template.getName() + " - " + INSTANCE_LABEL_A;
         String instanceB = template.getName() + " - " + INSTANCE_LABEL_B;
 
@@ -109,7 +109,7 @@ public class WebEServiceCollectionContractTest {
 //                                page -> page.openCollection(templateName),
 //                                page -> Assertions.assertThat(page.collectionView().instancesPanel().sortButton().read())
 //                                        .as("Ordinamento di default").contains(AllEServicesPanel.SORT_MOST_RECENT)),
-//                        // SRS: nella raccolta non sono previsti i filtri avanzati
+//                        // Nella raccolta non sono previsti i filtri avanzati
 //                        new WebScenario<>("Verifica assenza dei filtri avanzati nella raccolta",
 //                                page -> page.openCollection(templateName),
 //                                page -> Assertions.assertThat(page.collectionView().instancesPanel().filtersButton().exists())

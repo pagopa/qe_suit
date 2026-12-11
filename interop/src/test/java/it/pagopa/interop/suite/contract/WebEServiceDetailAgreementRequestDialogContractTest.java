@@ -39,8 +39,8 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
- * Percorsi del dialog "Richiedi fruizione dell'e-service" (Figma "Interop — Delivery FE & QA"), non presenti nel
- * Figma del catalogo privato: ente senza deleghe e delegato che sceglie l'ente fruitore tra sé stesso e il delegante.
+ * Percorsi del dialog "Richiedi fruizione dell'e-service" e dei dialog collegati (completa, visualizza, aggiorna):
+ * ente senza deleghe, delegato che sceglie l'ente fruitore tra sé stesso e i deleganti, e-service dell'ente stesso.
  * Dati reali preparati tramite journey: ogni factory crea e-service, attributo certificato richiesto e delega.
  */
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -416,7 +416,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
-     * Versione obsoleta in archiviazione (Figma "Versione obsoleta in archiviazione", fruitore): richieste attive del
+     * Versione obsoleta in archiviazione, fruitore: richieste attive del
      * delegato sulla v1 per sé e per Comun Nuovo, v2 pubblicata, v1 messa in archiviazione. Si apre la v1.
      */
     @TestFactory
@@ -455,7 +455,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
-     * Versione sospesa (Figma "Versione sospesa", fruitore): richieste attive del delegato sulla v1 per sé e per
+     * Versione sospesa, fruitore: richieste attive del delegato sulla v1 per sé e per
      * Comun Nuovo, poi l'erogatore sospende la v1. Con più richieste "Visualizza richiesta" apre il dialog di scelta
      * dell'ente. Lo scenario che clicca "Visualizza richiesta" nel dialog è l'ultimo perché lascia la pagina.
      */
@@ -495,7 +495,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
-     * Versione attiva di e-service in archiviazione (Figma "Versione attiva di e-service in archiviazione", fruitore):
+     * Versione attiva di e-service in archiviazione, fruitore:
      * richieste attive del delegato per sé e per Comun Nuovo, poi l'erogatore mette in archiviazione l'e-service.
      * Con più richieste "Visualizza richiesta" apre il dialog di scelta dell'ente; lo scenario che clicca
      * "Visualizza richiesta" nel dialog è l'ultimo perché lascia la pagina.
@@ -540,7 +540,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
-     * Versione obsoleta di e-service in archiviazione (Figma "Versione obsoleta di e-service in archiviazione", fruitore):
+     * Versione obsoleta di e-service in archiviazione, fruitore:
      * richieste attive del delegato sulla v1 per sé e per Comun Nuovo, v2 pubblicata (la v1 resta obsoleta), poi
      * l'erogatore mette in archiviazione l'intero e-service. Si apre la v1. Lo scenario che clicca "Visualizza richiesta"
      * nel dialog è l'ultimo perché lascia la pagina.
@@ -720,7 +720,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
-     * Con un ente privo degli attributi "Conferma" non è cliccabile: HTML con disabled e Mui-disabled,
+     * Con un ente privo degli attributi "Conferma" non è cliccabile (disabilitato),
      * anche se il bottone resta rosso e non grigio.
      */
     private static void assertConfirmNotClickable(EServiceDetailPage page) {

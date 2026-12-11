@@ -39,16 +39,16 @@ public class WebEServiceCatalogSearchContractTest {
     private final WebBrowserContractValidator webContractValidator;
 
     /**
-     * Ricerca, ordinamento e stato vuoto della tab "Tutti gli e-service" mappati dal Figma (un scenario per casistica).
+     * Ricerca, ordinamento e stato vuoto della tab "Tutti gli e-service" (uno scenario per casistica).
      */
     @TestFactory
-    @DisplayName("Verifica contratto ricerca e ordinamento del catalogo (da Figma)")
+    @DisplayName("Verifica contratto ricerca e ordinamento del catalogo")
     Stream<DynamicTest> searchAndSortContractTests() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.COMUNE_DI_POZZALLO), Tenant.COMUNE_DI_POZZALLO)
                 .on(EServiceCatalogPage.class)
                 .tests(Stream.of(
-                        // SRS: con una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
+                        // Con una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
                         new WebScenario<>("Verifica ordinamento per rilevanza dopo ricerca per parola chiave",
                                 page -> page.search(KEYWORD_FOR_RELEVANCE),
                                 page -> Assertions.assertThat(page.allEServicesPanel().sortButton().read())

@@ -32,8 +32,7 @@ import org.springframework.test.context.TestConstructor;
 import java.util.stream.Stream;
 
 /**
- * Contract test del redesign del dettaglio e-service lato erogatore (Figma p38-56, PST 3.1).
- * Componenti mappati da Figma senza HTML: i selettori sono da confermare al primo run.
+ * Contract test del redesign del dettaglio e-service lato erogatore.
  * Stato prodotto dal test; uno scenario per casistica.
  */
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)

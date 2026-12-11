@@ -82,7 +82,7 @@ public class WebEServiceCatalogFeaturedContractTest {
                                             .as("Nome E-Service nella prima card del drawer").isNotBlank();
                                     firstCard.goToEServiceButton().readAndAssert(EXPECTED_CARD_BUTTON_LABEL);
                                 }),
-                        // SRS: al massimo 12 e-service in evidenza, paginati lato client in pagine da 6
+                        // Al massimo 12 e-service in evidenza, paginati lato client in pagine da 6
                         new WebScenario<>("Verifica contratto e-service in evidenza",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> Assertions.assertThat(page.featuredPanel().eServicesSection().cards())
