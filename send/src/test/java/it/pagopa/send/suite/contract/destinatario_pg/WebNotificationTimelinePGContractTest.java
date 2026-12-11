@@ -19,7 +19,6 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetail
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
-import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -27,7 +26,6 @@ import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
-import java.time.Duration;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -90,13 +88,7 @@ public class WebNotificationTimelinePGContractTest {
                                 timeline -> {},
                                 timeline -> {
                                     timeline.notificationsBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(notificationsBreadcrumb));
-                                    // finché l'oggetto non è caricato il portale mostra "Dettaglio notifica": si attende l'oggetto
-                                    PollingUtils.pollUntil(
-                                            () -> timeline.notificationBreadcrumb().read(),
-                                            SUBJECT::equals,
-                                            Duration.ofSeconds(30),
-                                            Duration.ofSeconds(1),
-                                            "Il breadcrumb non mostra l'oggetto della notifica atteso");
+                                    timeline.notificationBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).as("Oggetto nel breadcrumb").isEqualTo(SUBJECT));
                                     timeline.currentBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NotificationTimelinePGPage.TITLE));
                                 }
                         ),

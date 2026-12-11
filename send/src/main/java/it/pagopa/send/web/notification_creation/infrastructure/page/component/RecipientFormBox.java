@@ -4,9 +4,6 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.RadioButton;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.utils.async.PollingUtils;
-
-import java.time.Duration;
 
 /**
  * Blocco di un destinatario nel passo "Destinatari" di "Invia una nuova notifica": il blocco si ripete per ogni
@@ -71,7 +68,11 @@ public interface RecipientFormBox extends Component {
     }
 
     default void fillFields(RecipientForm form) {
-        selectAndWait(form.legalPerson() ? legalPerson() : naturalPerson());
+        if (form.legalPerson()) {
+            legalPerson().select();
+        } else {
+            naturalPerson().select();
+        }
         firstName().write(form.firstName());
         if (form.lastName() != null) {
             lastName().write(form.lastName());
@@ -101,16 +102,5 @@ public interface RecipientFormBox extends Component {
         if (address.foreignState() != null) {
             foreignState().cleanAndWrite(address.foreignState());
         }
-    }
-
-    // sotto carico React aggiorna lo stato del radio dopo il clic: si attende che risulti selezionato
-    private void selectAndWait(RadioButton radio) {
-        radio.radio().click();
-        PollingUtils.pollUntil(
-                radio::isSelected,
-                selected -> selected,
-                Duration.ofSeconds(10),
-                Duration.ofMillis(500),
-                "Il tipo di destinatario " + radio.getLabel() + " non risulta selezionato");
     }
 }
