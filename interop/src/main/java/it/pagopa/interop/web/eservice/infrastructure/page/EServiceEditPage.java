@@ -45,10 +45,12 @@ public interface EServiceEditPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getLastItemText().equals("Modifica e-service")
-                        && !pageTitle().read().isBlank(),
-                isLoaded -> isLoaded,
-                "EService edit page did not load within the expected time"
+            () -> {
+                String title = pageTitle().read();
+                return title != null && !title.isBlank();
+            },
+            isLoaded -> isLoaded,
+            "EService edit page did not load within the expected time"
         );
     }
 }

@@ -11,6 +11,8 @@ import it.frontend.e2e.framework.web.model.WebPresentationElement;
 import it.frontend.e2e.framework.web.model.location.Url;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.*;
+import org.openqa.selenium.devtools.NetworkInterceptor;
+import org.openqa.selenium.remote.http.Filter;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -72,6 +74,10 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         this.defaultWaitTimeoutSeconds = settings.defaultWaitTimeoutSeconds();
         this.retryWaitTimeoutSeconds = settings.retryWaitTimeoutSeconds();
         this.existsTimeoutSeconds = settings.existsTimeoutSeconds();
+    }
+
+    public AutoCloseable interceptNetwork(Filter filter) {
+        return new NetworkInterceptor(driver, filter);
     }
 
     @Override

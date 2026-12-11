@@ -22,6 +22,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
+import it.pagopa.interop.web.infrastructure.SnackbarErrorText;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -142,7 +143,8 @@ public class WebEServiceGateway implements EServiceGateway {
 
     @Override
     public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
-        assertThat(PersonalDataUserMessage.matches(snackbar.getErrorMessage(), field, category))
+        String message = SnackbarErrorText.mainMessage(snackbar.getErrorMessage());
+        assertThat(PersonalDataUserMessage.matches(message, field, category))
                 .as("Expected an error snackbar reporting personal data in %s for %s", field.property(), category)
                 .isTrue();
     }
