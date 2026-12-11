@@ -1411,19 +1411,25 @@ ko:
       		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
       		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
     procedure: |
-      Individuare l’asserzione fallita (riga 499) e verificare nei log che la card «Finalità in
-      attesa di approvazione» sia stata risolta prima del controllo isDisabled. Confrontare lo
-      stato osservato con il codice frontend dev di ProviderEServiceMonitoringTab.tsx, righe
-      64-69, 111-114 e 130-133 (commit 9fea92b), distinguendo un pulsante disabilitato da un
-      errore di click o di mocking.
+      Individuare l’asserzione fallita (riga 499) e correlare il controllo isDisabled con
+      i log delle richieste iniziali e con il sorgente ProviderEServiceMonitoringTab.tsx
+      (commit 9fea92b, righe 64-69 e 111-114). Riprodurre manualmente in DEV come
+      amministratore del Comune di Milano, aprendo il monitoraggio della versione 1
+      dell’e-service «Demo per Agenzia delle Entrate - AdE (997)». Verificare il
+      contatore delle finalità in attesa di approvazione e tentare il click sul
+      collegamento «Vai alle finalità da approvare». Confrontare il riscontro manuale
+      con il KO automatico, distinguendo l’abilitazione del controllo dal matching API.
     result: |
-      Il pulsante di accesso alle nuove finalità risulta disabilitato: isDisabled restituisce true
-      anziché false. Le quattro richieste iniziali sono soddisfatte senza violazioni;
-      monitoring-pending-purposes non viene raggiunto perché il click non è eseguito. Il sorgente
-      frontend configura esplicitamente unavailablePurposesAction con disabled: true e un TODO sui
-      filtri. Poiché il requisito prevede la navigazione, il KO è funzionale e l’asserzione deve
-      rimanere attiva. Segnalazione dedicata da aprire; non collegare a PIN-11838.
-    link_prod_bug: ''
+      Il controllo isDisabled restituisce true anziché false. Le quattro richieste
+      iniziali sono soddisfatte senza violazioni; monitoring-pending-purposes non
+      viene raggiunto perché il click non è eseguito. In DEV, il 11/12/2026, la prova
+      manuale sul monitoraggio di «Demo per Agenzia delle Entrate - AdE (997)»,
+      versione 1, mostra una finalità in attesa di approvazione e il collegamento
+      «Vai alle finalità da approvare», graficamente blu ma non cliccabile. Il
+      sorgente configura unavailablePurposesAction con disabled: true e un TODO
+      sui filtri. Difetto funzionale riprodotto manualmente e associato a PIN-11841.
+      La navigazione e le verifiche successive non sono state raggiunte.
+    link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11841
     link_suite_bug: ''
   - id_test: WebProducerDashboardNavigationContractTest::navigateToPendingPurposes::L'erogatore consulta le finalità
       ricevute filtrate per stato in attesa
@@ -1698,19 +1704,24 @@ ko:
       		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
       		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
     procedure: |
-      Individuare l’asserzione fallita (riga 526) e verificare nei log che la card «Richieste di
-      cambio stima in attesa di approvazione» sia stata risolta prima del controllo isDisabled.
-      Confrontare lo stato osservato con il codice frontend dev di
-      ProviderEServiceMonitoringTab.tsx, righe 64-69, 111-114 e 130-133 (commit 9fea92b),
-      distinguendo un pulsante disabilitato da un errore di click o di mocking.
+      Individuare l’asserzione fallita (riga 526) e correlare il controllo isDisabled
+      con i log delle richieste iniziali. Confrontare il codice della card dei cambi
+      stima con quello delle nuove finalità in ProviderEServiceMonitoringTab.tsx
+      (commit 9fea92b, righe 64-69 e 130-133), verificando l’uso della stessa azione
+      disabilitata. Confrontare con la riproduzione manuale del pulsante delle nuove
+      finalità del 11/12/2026; distinguere la causa comune riscontrata nel sorgente
+      dalla verifica manuale specifica dei cambi stima, non ancora effettuata.
     result: |
-      Il pulsante di accesso alle cambi stima risulta disabilitato: isDisabled restituisce true
-      anziché false. Le quattro richieste iniziali sono soddisfatte senza violazioni;
-      monitoring-pending-purposes non viene raggiunto perché il click non è eseguito. Il sorgente
-      frontend configura esplicitamente unavailablePurposesAction con disabled: true e un TODO sui
-      filtri. Poiché il requisito prevede la navigazione, il KO è funzionale e l’asserzione deve
-      rimanere attiva. Segnalazione dedicata da aprire; non collegare a PIN-11838.
-    link_prod_bug: ''
+      Il controllo isDisabled del pulsante delle richieste di cambio stima restituisce
+      true anziché false. Le quattro richieste iniziali sono soddisfatte senza
+      violazioni; monitoring-pending-purposes non viene raggiunto perché il click
+      non è eseguito. Il sorgente configura la stessa unavailablePurposesAction
+      con disabled: true utilizzata per le nuove finalità. Il KO funzionale è
+      associato a PIN-11841 per la causa comune. La riproduzione manuale è confermata
+      solo per le nuove finalità: l’e-service verificato non aveva richieste di
+      cambio stima in attesa. La navigazione dei cambi stima resta non verificata
+      manualmente.
+    link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11841
     link_suite_bug: ''
   - id_test: WebProducerDashboardNavigationContractTest::navigateToReceivedPurposes::L'erogatore consulta tutte le
       finalità ricevute
