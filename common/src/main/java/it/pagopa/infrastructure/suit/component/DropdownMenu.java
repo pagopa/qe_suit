@@ -15,4 +15,12 @@ public interface DropdownMenu extends Component {
             return this.description().read();
         }
     }
+
+    default void checkItem(String value) {
+        for (MenuListItem item : items()) {
+            if (item.getMenuText().equals(value)) {
+                item.check();
+            }
+        }
+    }
 }
