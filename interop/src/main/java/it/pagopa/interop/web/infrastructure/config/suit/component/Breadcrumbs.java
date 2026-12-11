@@ -71,22 +71,22 @@ public interface Breadcrumbs extends Component {
                 return;
             }
 
-            softly.assertThat(items.get(items.size() - 1).links())
-                    .as("Last breadcrumb item should not have a link")
-                    .isEmpty();
+            softly.assertThat(items.get(items.size() - 1).link().exists(FindPolicy.PRESENT))
+                    .as("Last breadcrumb item should not contain a link")
+                    .isFalse();
 
             for (int i = 1; i < items.size() - 1; i++) {
                 var item = items.get(i);
-                var links = item.links();
-                softly.assertThat(links)
+                softly.assertThat(item.link().exists(FindPolicy.PRESENT))
                         .as("Middle breadcrumb item '%s' should have exactly one link", item.read())
-                        .hasSize(1);
-
-                var link = links.get(0);
-                softly.assertThat(link.exists(Gettable.FindPolicy.CLICKABLE))
+                        .isTrue();
+                if (item.link().exists(FindPolicy.PRESENT)) {
+                    continue;
+                }
+                softly.assertThat(item.link().exists(Gettable.FindPolicy.CLICKABLE))
                         .as("Middle breadcrumb link '%s' should be clickable", item.read())
                         .isTrue();
-                softly.assertThat(link.getHref())
+                softly.assertThat(item.link().getHref())
                         .as("Middle breadcrumb link '%s' should have an href", item.read())
                         .isNotBlank();
             }

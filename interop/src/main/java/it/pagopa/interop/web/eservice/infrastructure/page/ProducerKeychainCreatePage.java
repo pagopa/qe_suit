@@ -38,7 +38,10 @@ public interface ProducerKeychainCreatePage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> !pageTitle().read().isBlank(),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
                 "Producer Keychain Create page did not load within the expected time"
         );

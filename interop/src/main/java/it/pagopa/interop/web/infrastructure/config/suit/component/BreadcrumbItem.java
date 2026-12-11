@@ -13,8 +13,8 @@ import java.util.List;
 public interface BreadcrumbItem extends Component, Readable<String> {
 
     /**
-     * Returns the links rendered inside this breadcrumb entry.
+     * Returns the link rendered inside this breadcrumb entry.
      */
     @XPath(".//a")
-    List<Link> links();
+    Link link();
 }

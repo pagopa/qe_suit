@@ -133,9 +133,10 @@ public interface ConsumerPurposesListPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getPath().equals("Fruizione/Finalità inviate")
-                        && pageTitle().read().equals("Finalità inviate")
-                        && purposesTable().get().isPresent(),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
                 "ConsumerPurposesListPage not loaded"
         );

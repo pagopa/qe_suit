@@ -18,7 +18,10 @@ public interface PurposeTemplateCreationSummaryPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> !pageTitle().read().isBlank(),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
                 "Page did not load within the expected time"
         );
