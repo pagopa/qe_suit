@@ -6,7 +6,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.*;
 
 @XPath(".//form")
-public interface GeneralInfoStep extends Component {
+public interface EServiceTemplateGeneralDataCompiledStep extends Component {
 
     String SUBMIT_BTN_TEXT = "Salva bozza e prosegui";
 

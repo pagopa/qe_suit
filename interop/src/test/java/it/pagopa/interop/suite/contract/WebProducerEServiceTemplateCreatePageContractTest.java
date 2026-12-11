@@ -19,7 +19,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceTempla
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.GeneralInfoCreateStep;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.SignalHubCreateSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.TemplateInfoSection;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceDetailsSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.EServiceDetailsSection;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;

@@ -3,7 +3,7 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component.template_es
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceDetailsSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.EServiceDetailsSection;
 
 @XPath(".//form")
 public interface GeneralInfoCreateStep extends Component {

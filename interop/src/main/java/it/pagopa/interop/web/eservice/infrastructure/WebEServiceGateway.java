@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Service
 @RequiredArgsConstructor
-public class WebEServiceGateway implements EServiceGateway {
+public class  WebEServiceGateway implements EServiceGateway {
 
     private static final String DEFAULT_ARCHIVING_REASON = "Archiviazione per sostituzione dell'e-service.";
 

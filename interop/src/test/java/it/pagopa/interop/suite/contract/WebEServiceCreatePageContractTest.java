@@ -13,7 +13,7 @@ import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.DelegationsSection;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceDetailsSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.EServiceDetailsSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.AboutEServiceSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.SignalHubSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
