@@ -2,6 +2,7 @@ package it.pagopa.interop.common.purpose.domain;
 
 import it.pagopa.domain.Identifiable;
 import it.pagopa.interop.common.kernel.domain.PurposeRef;
+import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
 import lombok.Builder;
 import lombok.Singular;
 import lombok.Value;
@@ -28,6 +29,9 @@ public class Purpose implements Identifiable {
     Boolean isFreeOfCharge;
     String freeOfChargeReason;
     UUID delegationId;
+    RiskAnalysisReviewMode riskAnalysisReviewMode;
+    RiskAnalysisSigningState riskAnalysisSigningState;
+    Integer metadataVersion;
 
     @Singular("version")
     List<PurposeVersion> versions;
