@@ -114,7 +114,17 @@ public class WebEServiceDetailLifecycleContractTest {
                                         && message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
                 new WebScenario<>("Should not show the request agreement button",
                         page -> {},
-                        page -> assertRequestAgreementAbsent(page))
+                        page -> assertRequestAgreementAbsent(page)),
+                // Figma "Versione attiva di e-service in archiviazione", non fruitore: testo completo ed etichetta
+                new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per un non fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.alertMessages())
+                                .as("Avvisi della pagina")
+                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN))),
+                new WebScenario<>("Verifica etichetta in archiviazione della versione attiva per un non fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.versionStateChipTexts())
+                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
         ));
     }
 
@@ -136,7 +146,17 @@ public class WebEServiceDetailLifecycleContractTest {
                         page -> Assertions.assertThat(page.alertMessages())
                                 .as("Detail alerts")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
-                                        && !message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT)))
+                                        && !message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
+                // Figma "Versione attiva di e-service in archiviazione", fruitore: testo completo ed etichetta
+                new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per il fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.alertMessages())
+                                .as("Avvisi della pagina")
+                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN))),
+                new WebScenario<>("Verifica etichetta in archiviazione della versione attiva per il fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.versionStateChipTexts())
+                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
         ));
     }
 
@@ -154,7 +174,17 @@ public class WebEServiceDetailLifecycleContractTest {
                         page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
                 new WebScenario<>("Should show the e-service archiving alert",
                         page -> {},
-                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT))
+                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
+                // Figma "Versione obsoleta di e-service in archiviazione", non fruitore: testo completo ed etichetta
+                new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per un non fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.alertMessages())
+                                .as("Avvisi della pagina")
+                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN))),
+                new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta per un non fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.versionStateChipTexts())
+                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
         ));
     }
 
@@ -175,7 +205,49 @@ public class WebEServiceDetailLifecycleContractTest {
                         page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
                 new WebScenario<>("Should show the e-service archiving alert",
                         page -> {},
-                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT))
+                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
+                // Figma "Versione obsoleta di e-service in archiviazione", fruitore: testo completo ed etichetta
+                new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.alertMessages())
+                                .as("Avvisi della pagina")
+                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN))),
+                new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta per il fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.versionStateChipTexts())
+                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
+        ));
+    }
+
+    //----------versione obsoleta in archiviazione, non fruitore (Figma "Versione obsoleta in archiviazione")---------
+    /**
+     * Archiviazione della sola versione obsoleta (non dell'intero e-service): un altro fruitore ha una richiesta attiva
+     * sulla v1, la v2 è pubblicata e la v1 viene messa in archiviazione. L'utente, senza richiesta, apre la v1.
+     */
+    @TestFactory
+    @DisplayName("Verifica versione obsoleta in archiviazione per un non fruitore")
+    Stream<DynamicTest> archivingDeprecatedVersionNotConsumer() {
+        EService published = publishEService();
+        interopJourney.withConsumer(OTHER_CONSUMER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
+        EService eService = publishSecondVersionAndArchiveFirst(published);
+
+        return onFirstVersion(eService, Stream.of(
+                new WebScenario<>("Verifica etichetta in archiviazione della versione",
+                        page -> {},
+                        page -> Assertions.assertThat(page.versionStateChipTexts())
+                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
+                new WebScenario<>("Verifica link Vedi ultima versione sulla versione in archiviazione",
+                        page -> {},
+                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                new WebScenario<>("Verifica avviso di versione in archiviazione per un non fruitore",
+                        page -> {},
+                        page -> Assertions.assertThat(page.alertMessages())
+                                .as("Avvisi della pagina")
+                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_VERSION_NOT_CONSUMER_PATTERN))),
+                new WebScenario<>("Verifica assenza di Richiedi fruizione sulla versione in archiviazione",
+                        page -> {},
+                        page -> Assertions.assertThat(page.agreementButton().exists())
+                                .as("Pulsante 'Richiedi fruizione'").isFalse())
         ));
     }
 
@@ -244,6 +316,16 @@ public class WebEServiceDetailLifecycleContractTest {
         interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
                 .addDescriptor(published, EServiceDescriptorState.PUBLISHED)
                 .archiveEService(GracePeriodDays.NUMBER_30);
+        return entityStore.getLastOrThrow(EService.class);
+    }
+
+    /**
+     * Pubblica la v2 (la v1 con una richiesta attiva diventa obsoleta) e mette in archiviazione la sola v1.
+     */
+    private EService publishSecondVersionAndArchiveFirst(EService published) {
+        interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
+                .addDescriptor(published, EServiceDescriptorState.PUBLISHED)
+                .archiveFirstEServiceDescriptor(GracePeriodDays.NUMBER_30);
         return entityStore.getLastOrThrow(EService.class);
     }
 
