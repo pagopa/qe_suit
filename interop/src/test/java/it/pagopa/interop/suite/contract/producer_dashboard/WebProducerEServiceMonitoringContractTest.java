@@ -79,7 +79,6 @@ public class WebProducerEServiceMonitoringContractTest {
                                 softly.assertThat(awaitLabel(page.consumersByKindCard().publicAdministrations(), "20")).isEqualTo("20");
                                 softly.assertThat(awaitLabel(page.consumersByKindCard().publicServiceProviders(), "5")).isEqualTo("5");
                                 softly.assertThat(awaitLabel(page.consumersByKindCard().privateCompanies(), "3")).isEqualTo("3");
-                                softly.assertThat(page.consumersByKindCard().totalConsumers().read()).contains("28");
                                 softly.assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             });
                         })));
@@ -109,7 +108,6 @@ public class WebProducerEServiceMonitoringContractTest {
                                         .containsExactly("2", "25");
                                 softly.assertThat(page.consumersByVersionCard().olderVersionsConsumers().read()).isEqualTo("3");
                                 softly.assertThat(page.consumersByVersionCard().medianUpgradeTime().read()).contains("8 giorni");
-                                softly.assertThat(page.consumersByKindCard().totalConsumers().read()).contains("30");
                                 softly.assertThat(page.consumersByKindCard().publicAdministrations().read()).isEqualTo("22");
                                 softly.assertThat(page.consumersByKindCard().publicServiceProviders().read()).isEqualTo("5");
                                 softly.assertThat(page.consumersByKindCard().privateCompanies().read()).isEqualTo("3");

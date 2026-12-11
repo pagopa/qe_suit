@@ -33,19 +33,19 @@ public interface ProducerSaturationRatePage extends Page {
     @XPath(".//*[normalize-space(text())='Versioni di e-service sopra la soglia totale']")
     Label overThresholdLabel();
 
-    @XPath(".//*[normalize-space(text())='Versioni di e-service sopra la soglia totale']/following-sibling::*[1]")
+    @XPath(".//*[normalize-space(text())='Versioni di e-service sopra la soglia totale']/parent::*/following-sibling::*[1]")
     Label overThresholdValue();
 
     @XPath(".//*[starts-with(normalize-space(text()), 'Versioni di e-service vicin')]")
     Label nearThresholdLabel();
 
-    @XPath(".//*[starts-with(normalize-space(text()), 'Versioni di e-service vicin')]/following-sibling::*[1]")
+    @XPath(".//*[starts-with(normalize-space(text()), 'Versioni di e-service vicin')]/parent::*/following-sibling::*[1]")
     Label nearThresholdValue();
 
     @XPath(".//*[normalize-space(text())='Totale versioni di e-service']")
     Label totalVersionsLabel();
 
-    @XPath(".//*[normalize-space(text())='Totale versioni di e-service']/following-sibling::*[1]")
+    @XPath(".//*[normalize-space(text())='Totale versioni di e-service']/parent::*/following-sibling::*[1]")
     Label totalVersionsValue();
 
     @XPath(".//input[@id = //label[normalize-space(.)='Cerca per nome e-service']/@for]")

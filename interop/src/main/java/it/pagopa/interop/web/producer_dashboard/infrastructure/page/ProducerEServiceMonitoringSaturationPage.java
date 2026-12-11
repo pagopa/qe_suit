@@ -36,7 +36,7 @@ public interface ProducerEServiceMonitoringSaturationPage extends Page {
     @XPath(".//*[normalize-space(text())='E-service']")
     Label versionLabel();
 
-    @XPath(".//*[normalize-space(text())='E-service']/following-sibling::*[1]")
+    @XPath(".//dl//*[normalize-space(text())='E-service']/parent::*/following-sibling::*[1]")
     Label versionValue();
 
     @XPath(".//*[self::button or self::a][contains(normalize-space(.), 'altra versione')]")
@@ -47,25 +47,25 @@ public interface ProducerEServiceMonitoringSaturationPage extends Page {
     @XPath(".//*[normalize-space(text())='Soglia per fruitore']")
     Label perConsumerThresholdLabel();
 
-    @XPath(".//*[normalize-space(text())='Soglia per fruitore']/following-sibling::*[1]")
+    @XPath(".//dl//*[normalize-space(text())='Soglia per fruitore']/parent::*/following-sibling::*[1]")
     Label perConsumerThresholdValue();
 
     @XPath(".//*[normalize-space(text())='Soglie personalizzate/numero totale di fruitori']")
     Label customThresholdsLabel();
 
-    @XPath(".//*[normalize-space(text())='Soglie personalizzate/numero totale di fruitori']/following-sibling::*[1]")
+    @XPath(".//dl//*[normalize-space(text())='Soglie personalizzate/numero totale di fruitori']/parent::*/following-sibling::*[1]")
     Label customThresholdsValue();
 
     @XPath(".//*[normalize-space(text())='Soglia totale']")
     Label totalThresholdLabel();
 
-    @XPath(".//*[normalize-space(text())='Soglia totale']/following-sibling::*[1]")
+    @XPath(".//dl//*[normalize-space(text())='Soglia totale']/parent::*/following-sibling::*[1]")
     Label totalThresholdValue();
 
-    @XPath(".//*[normalize-space(text())='Soglia per fruitore']/following-sibling::*[1]//button[normalize-space(.)='Modifica soglia']")
+    @XPath(".//dl//*[normalize-space(text())='Soglia per fruitore']/parent::*/following-sibling::*[1]//button[normalize-space(.)='Modifica soglia']")
     Button modifyPerConsumerThresholdButton();
 
-    @XPath(".//*[normalize-space(text())='Soglia totale']/following-sibling::*[1]//button[normalize-space(.)='Modifica soglia']")
+    @XPath(".//dl//*[normalize-space(text())='Soglia totale']/parent::*/following-sibling::*[1]//button[normalize-space(.)='Modifica soglia']")
     Button modifyTotalThresholdButton();
 
     ThresholdEditorDrawer thresholdEditorDrawer();

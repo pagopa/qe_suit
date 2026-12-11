@@ -1,7 +1,6 @@
 package it.pagopa.interop.suite.contract.mock.producer_dashboard;
 
 import it.pagopa.infrastructure.suit.mocking.ApiMockBuilder;
-import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import it.pagopa.interop.suite.contract.mock.CompactAgreementMock;
 import it.pagopa.interop.suite.contract.mock.CompactDescriptorMock;
@@ -62,7 +61,6 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
                     .id("destination-pending-purposes")
                     .query("offset", 0).query("limit", DESTINATION_LIMIT)
                     .query("states", "WAITING_FOR_APPROVAL")
-                    .query("producersIds", Tenant.PAGO_PA.getOrganizationId())
                     .respondWith(new Purposes().results(purposes(true, DESTINATION_LIMIT))
                             .pagination(destinationPagination(12)))
                     .mustBeCalled();
@@ -76,7 +74,6 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             mock.on(GET_PRODUCER_PURPOSES)
                     .id("destination-received-purposes")
                     .query("offset", 0).query("limit", DESTINATION_LIMIT)
-                    .query("producersIds", Tenant.PAGO_PA.getOrganizationId())
                     .respondWith(new Purposes().results(purposes(false, DESTINATION_LIMIT))
                             .pagination(destinationPagination(92)))
                     .mustBeCalled();
