@@ -11,9 +11,8 @@ import java.util.NoSuchElementException;
 
 /**
  * Dialog "Richiedi fruizione dell'e-service" aperto dal bottone "Richiedi fruizione" del dettaglio e-service
- * (Figma "Interop — Delivery FE & QA", percorsi del fruitore). Per l'ente senza deleghe chiede solo conferma;
+ * del dettaglio e-service. Per l'ente senza deleghe chiede solo conferma;
  * per il delegato chiede di scegliere l'ente fruitore tra sé stesso e gli enti deleganti.
- * Testi dal Figma (fonte di verità); selettori mappati senza HTML, da confermare al primo run.
  */
 public interface AgreementRequestDialog extends Component {
 
@@ -46,7 +45,7 @@ public interface AgreementRequestDialog extends Component {
 
     // Dialog "Completa richiesta" (stessa struttura): aperto dal bottone "Completa richiesta" con più richieste in bozza
     String COMPLETE_TITLE = "Completa richiesta di fruizione dell’e-service";
-    // Prefisso per individuare il dialog: la UI mostra "Completa richiesta di fruizione" (senza "dell’e-service" del Figma)
+    // Prefisso per individuare il dialog "Completa richiesta di fruizione"
     String COMPLETE_TITLE_PREFIX = "Completa richiesta di fruizione";
     String DESCRIPTION_COMPLETE = "Seleziona l’ente per cui vuoi completare una richiesta di fruizione.";
 

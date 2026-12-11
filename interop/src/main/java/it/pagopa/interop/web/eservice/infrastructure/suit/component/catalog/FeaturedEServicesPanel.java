@@ -15,16 +15,16 @@ public interface FeaturedEServicesPanel extends Component {
 
     String USE_CASES_TITLE = "Esempi pratici";
     String USE_CASES_DESCRIPTION = "Esplora una raccolta di casi d'uso e scopri come gli e-service aiutano gli enti a semplificare processi e rispondere a bisogni reali.";
-    // Stato vuoto "In evidenza" (Figma p27): testo ancorato all'inizio del messaggio, la parte finale può contenere un link
+    // Stato vuoto "In evidenza": testo ancorato all'inizio del messaggio, la parte finale può contenere un link
     String NO_SUGGESTIONS_TITLE = "Qui troverai gli e-service suggeriti";
     String NO_SUGGESTIONS_FRAGMENT = "Per ora non ci sono suggerimenti da mostrarti";
     String BTN_GO_TO_ESERVICE = "Vai all'e-service";
-    // Errore di caricamento dei casi d'uso (Figma p29)
+    // Errore di caricamento dei casi d'uso
     String USE_CASES_ERROR_TITLE = "Gli esempi pratici di uso degli e-service non sono disponibili";
     String USE_CASES_ERROR_FRAGMENT = "Al momento non riusciamo a caricare esempi";
     String SUGGESTIONS_HINT_FRAGMENT = "Intanto puoi esplorare gli e-service suggeriti";
 
-    //----------ERRORE CASI D'USO (Figma p29; mappato senza HTML, da confermare al primo run)---------
+    //----------ERRORE CASI D'USO---------
     @XPath(".//*[normalize-space()='" + USE_CASES_ERROR_TITLE + "']")
     Label useCasesErrorTitle();
 
@@ -35,7 +35,7 @@ public interface FeaturedEServicesPanel extends Component {
     @XPath("(//main//*[text()[contains(normalize-space(.), '" + SUGGESTIONS_HINT_FRAGMENT + "')]])[1]")
     Label suggestionsHint();
 
-    //----------STATO VUOTO (HTML: card fuori dal tabpanel, selettori assoluti)---------
+    //----------STATO VUOTO (card fuori dal tabpanel, selettori assoluti)---------
     @XPath("//span[contains(@class, 'MuiCardHeader-title')][normalize-space()='" + NO_SUGGESTIONS_TITLE + "']")
     Label noSuggestionsTitle();
 

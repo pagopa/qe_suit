@@ -29,9 +29,9 @@ public interface EServiceCatalogCard extends Card {
     @XPath(".//p")
     Label eServiceDescription();
 
-    //----------CARD RACCOLTA (da Figma; selettori da confermare con l'HTML della card)---------
+    //----------CARD RACCOLTA---------
     // Contatore "N E-SERVICE": ancorato al testo (elemento foglia che inizia con una cifra e contiene "e-service",
-    // case-insensitive perché il maiuscolo del Figma può essere solo CSS)
+    // case-insensitive perché il maiuscolo può essere solo CSS)
     @XPath(".//*[not(*)][contains(translate(normalize-space(), 'ESRVIC', 'esrvic'), 'e-service')]"
             + "[translate(substring(normalize-space(), 1, 1), '0123456789', '') = '']")
     Label collectionCountLabel();

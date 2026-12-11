@@ -6,9 +6,8 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 
 /**
- * Tab "Specifiche tecniche" del dettaglio e-service lato erogatore (redesign, Figma p39).
+ * Tab "Specifiche tecniche" del dettaglio e-service lato erogatore.
  * Rispetto al fruitore aggiunge Identificativi e Portachiavi associati.
- * Mappato da Figma senza HTML: selettori ancorati ai testi, da confermare al primo run.
  */
 public interface ProducerEServiceTechnicalSpecsPanel extends Component {
 
@@ -21,7 +20,6 @@ public interface ProducerEServiceTechnicalSpecsPanel extends Component {
     String LABEL_TECHNOLOGY = "Tecnologia";
     String SECTION_KEYCHAINS = "Portachiavi associati";
     String BTN_ADD = "Aggiungi";
-    // Da Figma, ricostruito dal text layer ("Attivazione del servizio")
     String LABEL_SIGNAL_HUB_ACTIVATION = "Attivazione del servizio";
     String CHECKSUM_PATTERN = "^[0-9a-f]{64}$";
     String UUID_PATTERN = "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$";

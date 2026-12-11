@@ -30,7 +30,7 @@ public interface EServiceGeneralInfoPanel extends Component {
     String LABEL_DATA_EXCHANGE_TYPE = "Tipologia scambio dati";
     String LABEL_ESERVICE_TYPE = "Tipologia e-service";
     String LABEL_TEMPLATE_REFERENCE = "Template di riferimento";
-    // Label da Figma, nella sotto-sezione "Configurazione"
+    // Label nella sotto-sezione "Configurazione"
     String LABEL_CONSUMER_DELEGATION = "Consenti la fruizione con delega";
     String LABEL_DELEGATED_DATA_ACCESS = "Consenti l'accesso ai dati agli enti delegati";
     String LABEL_CONTACT_EMAIL = "Email di contatto";

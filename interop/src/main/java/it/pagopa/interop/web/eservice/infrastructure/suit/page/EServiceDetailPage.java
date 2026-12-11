@@ -30,31 +30,31 @@ public interface EServiceDetailPage extends Page {
     String TAB_PURPOSE_TEMPLATES = "Template finalità";
     String VERSION_TITLE = "Versione";
     String SEE_LATEST_VERSION = "Vedi ultima versione";
-    // Alert (Figma): "Il tuo ente non possiede gli attributi necessari per richiedere la fruizione. Verifica i requisiti di accesso"
+    // Alert "Il tuo ente non possiede gli attributi necessari per richiedere la fruizione. Verifica i requisiti di accesso"
     String MISSING_ATTRIBUTES_FRAGMENT = "non possiede gli attributi necessari";
-    // Stati versione da Figma (p66-73): versione superata da una più recente e versione sospesa
+    // Stati della versione: superata da una più recente e sospesa
     String VERSION_STATE_DEPRECATED = "obsoleta";
     String VERSION_STATE_SUSPENDED = "sospesa";
     String BTN_REQUEST_AGREEMENT = "Richiedi fruizione";
     String BTN_VIEW_AGREEMENT = "Visualizza richiesta";
     String BTN_COMPLETE_AGREEMENT = "Completa richiesta";
     String BTN_UPGRADE_AGREEMENT = "Aggiorna a nuova versione";
-    // Frammenti degli avvisi (Figma p64, p66, p67)
+    // Frammenti degli avvisi su nuova versione e archiviazione della versione
     String ALERT_NEW_VERSION_AVAILABLE_FRAGMENT = "disponibile una nuova versione";
     String ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT = "non può accettare nuove richieste di fruizione";
     String ALERT_ARCHIVING_ONLY_NEW_VERSION_FRAGMENT = "potrai utilizzare solo la nuova versione";
-    // Frammenti degli avvisi di sospensione e archiviazione dell'e-service (Figma p68-p73)
+    // Frammenti degli avvisi di sospensione e archiviazione dell'e-service
     String ALERT_SUSPENDED_NO_NEW_REQUESTS_FRAGMENT = "Fino alla sua riattivazione non può accettare nuove richieste";
     String ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT = "Fino alla sua riattivazione non potrai scambiare dati";
     String ALERT_ESERVICE_ARCHIVING_FRAGMENT = "Questo e-service è in fase di archiviazione";
-    // Versione obsoleta in archiviazione (Figma "Versione obsoleta in archiviazione"): etichetta e avvisi con data variabile
+    // Versione obsoleta in archiviazione: etichetta e avvisi con data variabile
     String VERSION_STATE_ARCHIVING = "in archiviazione";
-    // Versione attiva di e-service in archiviazione (Figma "Versione attiva di e-service in archiviazione"): data variabile
+    // Versione attiva di e-service in archiviazione: avvisi con data variabile
     String ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN = "Questo e-service è in fase di archiviazione\\. "
             + "Sarà archiviato il giorno \\d{2}/\\d{2}/\\d{4} e non può accettare nuove richieste di fruizione\\.";
     String ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN = "Questo e-service è in fase di archiviazione "
             + "e sarà archiviato il giorno \\d{2}/\\d{2}/\\d{4}\\.";
-    // Versione obsoleta di e-service in archiviazione, fruitore (Figma "Versione obsoleta di e-service in archiviazione").
+    // Versione obsoleta di e-service in archiviazione, fruitore.
     // Il non fruitore ha lo stesso testo della versione attiva (ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN).
     String ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN = "Questo e-service è in fase di archiviazione\\. "
             + "Sarà archiviato il giorno \\d{2}/\\d{2}/\\d{4}\\.";
@@ -62,7 +62,7 @@ public interface EServiceDetailPage extends Page {
             + "Sarà archiviata il giorno \\d{2}/\\d{2}/\\d{4} e non può accettare nuove richieste di fruizione\\.";
     String ALERT_ARCHIVING_VERSION_CONSUMER_PATTERN = "Questa versione dell’e-service sarà archiviata il giorno "
             + "\\d{2}/\\d{2}/\\d{4}\\. Dopo questa data potrai utilizzare solo la nuova versione per scambiare dati con l’e-service\\.";
-    // Avviso della versione obsoleta (Figma "Versione obsoleta", fruitore)
+    // Avviso della versione obsoleta per il fruitore
     String ALERT_DEPRECATED_VERSION = "Questa versione dell’e-service è obsoleta, ma è ancora attiva. "
             + "È disponibile una nuova versione.";
 
@@ -74,7 +74,7 @@ public interface EServiceDetailPage extends Page {
     @XPath(".//button[normalize-space()='" + BTN_REQUEST_AGREEMENT + "']")
     Button agreementButton();
 
-    //----------AZIONI SULLA RICHIESTA DI FRUIZIONE (Figma p59-p67; mappate senza HTML, da confermare al primo run)---------
+    //----------AZIONI SULLA RICHIESTA DI FRUIZIONE---------
     @XPath(".//*[self::a or self::button][normalize-space()='" + BTN_VIEW_AGREEMENT + "']")
     Button viewAgreementButton();
 
@@ -85,7 +85,6 @@ public interface EServiceDetailPage extends Page {
     Button upgradeAgreementButton();
 
     // Con 3 o più azioni: pulsante principale "Visualizza richiesta" + pulsante menu con le altre azioni
-    // (Figma "Visualizza richiesta fruizione + Richiedi fruizione + Completa richiesta"; mappato senza HTML, da confermare)
     @XPath(".//*[self::a or self::button][normalize-space()='" + BTN_VIEW_AGREEMENT + "']/following::button[1]")
     Button actionsMenuButton();
 
@@ -103,11 +102,11 @@ public interface EServiceDetailPage extends Page {
     @XPath(".//*[contains(@class, 'MuiAlert-root')]")
     List<Label> alerts();
 
-    // Error path (Figma): mostrato solo se l'ente non possiede gli attributi richiesti per la fruizione
+    // Mostrato solo se l'ente non possiede gli attributi richiesti per la fruizione
     @XPath(".//*[contains(@class, 'MuiAlert-root')][contains(normalize-space(), '" + MISSING_ATTRIBUTES_FRAGMENT + "')]")
     Label missingAttributesAlert();
 
-    // Link "Verifica i requisiti di accesso" nell'alert (Figma p36/p62). Da confermare al primo run (mappato senza HTML).
+    // Link "Verifica i requisiti di accesso" nell'alert degli attributi mancanti
     @XPath(".//*[contains(@class, 'MuiAlert-root')][contains(normalize-space(), '" + MISSING_ATTRIBUTES_FRAGMENT + "')]"
             + "//*[self::a or self::button][contains(normalize-space(), 'requisiti di accesso')]")
     Button missingAttributesLink();
@@ -133,8 +132,7 @@ public interface EServiceDetailPage extends Page {
                 .map(text -> text.replaceAll("\\s+", " ").trim()).toList();
     }
 
-    // Link alla versione più recente, presente quando si visualizza una versione non ultima (Figma p66-67, p72-73).
-    // Da confermare al primo run (mappato da Figma, senza HTML).
+    // Link alla versione più recente, presente quando si visualizza una versione non ultima
     @XPath(".//*[self::a or self::button][normalize-space()='" + SEE_LATEST_VERSION + "']")
     Button seeLatestVersionLink();
 
@@ -159,7 +157,7 @@ public interface EServiceDetailPage extends Page {
     @XPath("//div[@role='dialog'][.//h2[starts-with(normalize-space(), '" + AgreementRequestDialog.UPGRADE_TITLE_PREFIX + "')]]")
     AgreementRequestDialog agreementUpgradeRequestDialog();
 
-    // Individuato da titolo e bottone (non dall'etichetta del campo, che differisce dal Figma)
+    // Individuato da titolo e bottone
     @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServicePurposeTemplatesFiltersDrawer.TITLE + "']]"
             + "[.//button[normalize-space()='" + EServicePurposeTemplatesFiltersDrawer.BTN_APPLY_FILTERS + "']]")
     EServicePurposeTemplatesFiltersDrawer purposeTemplatesFiltersDrawer();
@@ -247,7 +245,7 @@ public interface EServiceDetailPage extends Page {
 
     /**
      * Criterio di pagina caricata valido in ogni stato della richiesta di fruizione: "Richiedi fruizione"
-     * non è presente con richiesta attiva o con versione in archiviazione (Figma p61, p66, p67).
+     * non è presente con richiesta attiva o con versione in archiviazione.
      */
     @Override
     default void assertLoaded() {

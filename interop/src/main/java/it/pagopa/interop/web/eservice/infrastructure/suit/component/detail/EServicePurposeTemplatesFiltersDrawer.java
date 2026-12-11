@@ -9,17 +9,16 @@ import java.util.List;
 
 /**
  * Drawer "Filtri avanzati" della tab "Template finalità" del dettaglio e-service.
- * Testi attesi dal Figma (p34, fonte di verità); selettori di interazione dall'HTML reale (autocomplete MUI).
  */
 public interface EServicePurposeTemplatesFiltersDrawer extends Component {
 
-    // Testi Figma
+    // Testi del drawer
     String TITLE = "Filtri avanzati";
     String DESCRIPTION = "Usa i filtri per una ricerca più specifica.";
     String SECTION_TARGET_TENANT = "Ente destinatario";
     String BTN_REMOVE_FILTERS = "Rimuovi filtri";
     String BTN_APPLY_FILTERS = "Applica filtri";
-    // Opzione per le PA (testo dal Figma, colonna "Destinatario" della tabella p33): confronto per contenuto
+    // Opzione per le PA: confronto per contenuto
     String TARGET_TENANT_PA = "Pubbliche amministrazioni";
 
     @XPath(".//h5[normalize-space()='" + TITLE + "']")
@@ -28,7 +27,7 @@ public interface EServicePurposeTemplatesFiltersDrawer extends Component {
     @XPath(".//p[normalize-space()='" + DESCRIPTION + "']")
     Label description();
 
-    // Etichetta del campo di filtro (autocomplete): letta e confrontata con il testo del Figma
+    // Etichetta del campo di filtro (autocomplete)
     @XPath(".//label[contains(@class, 'MuiInputLabel-root')]")
     Label targetTenantTitle();
 

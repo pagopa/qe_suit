@@ -10,7 +10,6 @@ import java.util.List;
 
 /**
  * Pannello della tab "Template finalità" del dettaglio e-service (catalogo, lato fruitore).
- * Lista vuota mappata da HTML; risultati e badge filtri mappati da Figma (p33-35), da confermare al primo run.
  */
 public interface EServicePurposeTemplatesPanel extends Component {
 
@@ -56,11 +55,11 @@ public interface EServicePurposeTemplatesPanel extends Component {
     @XPath(".//button[contains(normalize-space(), '" + BTN_ADVANCED_FILTERS + "')]")
     Button filtersButton();
 
-    // Badge con il numero dei filtri attivi (HTML: span.MuiBadge-badge accanto a "Filtri avanzati")
+    // Badge con il numero dei filtri attivi accanto a "Filtri avanzati"
     @XPath(".//span[contains(@class, 'MuiBadge-badge')]")
     Label filtersBadge();
 
-    //----------RISULTATI (HTML: tabella con nome, creatore, destinatario e bottone "Vai al template")---------
+    //----------RISULTATI (tabella con nome, creatore, destinatario e bottone "Vai al template")---------
     @XPath(".//table//thead//th")
     List<Label> tableHeaders();
 

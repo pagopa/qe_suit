@@ -9,7 +9,7 @@ import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
  * Pagina "Visualizza raccolta": istanze di un template e-service raggruppate nel catalogo.
  * Raggiunta dal catalogo tramite "Vai alla raccolta" (l'URL non è noto), quindi mappata come Component
  * esposto da {@code EServiceCatalogPage#collectionView()}.
- * Ricerca solo per parola chiave ed erogatore: nessun filtro avanzato (SRS).
+ * Ricerca solo per parola chiave ed erogatore: nessun filtro avanzato.
  */
 public interface EServiceCollectionView extends AllEServicesPanel {
 

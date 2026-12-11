@@ -9,9 +9,8 @@ import it.pagopa.infrastructure.suit.component.Label;
 import java.util.List;
 
 /**
- * Dialog "Aggiornamento richiesta di fruizione" (Figma p65): il fruitore conferma di aver verificato
+ * Dialog "Aggiornamento richiesta di fruizione": il fruitore conferma di aver verificato
  * requisiti e integrazione prima di aggiornare la richiesta alla nuova versione dell'e-service.
- * Mappato da Figma senza HTML: selettori ancorati ai testi, da confermare al primo run.
  */
 public interface AgreementUpgradeDialog extends Component {
 

@@ -14,7 +14,6 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.Feat
 public interface EServiceCatalogPage extends Page {
 
     String PAGE_TITLE = "Catalogo degli e-service";
-    // Testo da Figma (l'HTML catturato riportava ancora la descrizione precedente al redesign)
     String PAGE_DESCRIPTION = "Esplora gli e-service che possono interessare al tuo ente, proposti in base agli attributi o alle novità, oppure cerca tra tutti gli e-service messi a disposizione su PDND.";
     String DESCRIPTION_LINK = "cerca tra tutti gli e-service";
     String TAB_FEATURED = "In evidenza";

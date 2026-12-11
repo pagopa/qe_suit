@@ -20,7 +20,7 @@ public interface EServiceTechnicalSpecsPanel extends Component {
     String SUBSECTION_INTERFACE = "Interfaccia";
     String SUBSECTION_VOUCHER = "Voucher";
     String SUBSECTION_OTHER_SPECS = "Altre specifiche";
-    // Da Figma: presente solo per e-service con scambio asincrono
+    // Presente solo per e-service con scambio asincrono
     String SUBSECTION_ASYNC_EXCHANGE = "Scambio asincrono";
     String LABEL_CALLBACK_INTERFACE = "Interfaccia di callback";
     String LABEL_MAX_RESPONSE_TIME = "Tempo massimo di risposta";
