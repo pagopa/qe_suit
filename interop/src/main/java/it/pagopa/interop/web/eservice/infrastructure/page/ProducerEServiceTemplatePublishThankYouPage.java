@@ -38,13 +38,15 @@ public interface ProducerEServiceTemplatePublishThankYouPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> title().read(),
-                text -> text != null && !text.isBlank(),
-                "Producer E-Service Template Publish Thank You Page is not loaded yet. Title is blank"
+                () -> {
+                    String text = title().read();
+                    return text != null
+                            && !text.isBlank()
+                            && goToTemplateButton().exists(Gettable.FindPolicy.PRESENT);
+                },
+                Boolean.TRUE::equals,
+                "Producer E-Service Template Publish Thank You Page is not loaded yet (title blank or 'Vai al template' button missing)"
         );
-        Assertions.assertThat(goToTemplateButton().get(Gettable.FindPolicy.PRESENT))
-                .as("Go to template button should be present")
-                .isPresent();
     }
 }
 
