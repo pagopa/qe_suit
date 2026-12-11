@@ -17,14 +17,12 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.AgreementProducerPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementsListPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.EServiceViewPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.*;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.ConsumerPurposeTemplateCatalogPage;
@@ -275,6 +273,44 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Verificare nomi UO e AOO nel dropdown menu aperto
+                                    // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
+                                    //page.resultList().readCurrentRows().get(0).get(1).
+                                    // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
+                                    // da controllare in tabella
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina finalità ricevute")
+    Stream<DynamicTest> aooUoNamesInProducerPurposeListContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE)
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE)
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE);
+
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(ProducerPurposesListPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e colonna tabella",
+                                page -> {
+                                    page.eServiceFilterInput().selectOption(eService.getName());
+                                },
+                                page -> {
                                     // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
                                     //page.resultList().readCurrentRows().get(0).get(1).
                                     // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
