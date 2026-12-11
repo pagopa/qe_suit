@@ -12,9 +12,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SCOPE_1] Corretta determinazione del perimetro di erogazione
 
-    Come ente erogatore
-    Voglio conteggiare gli e-service propri, anche ceduti, e quelli ricevuti con delega attiva di erogazione, escludendo gli altri
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio conteggiare gli e-service propri, anche ceduti, e quelli ricevuti con delega attiva di erogazione, escludendo gli altri
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti enti abilitati a ricevere deleghe di erogazione:
       | ente                  |
@@ -51,9 +51,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ESERVICE_STATE_1] Classificazione secondo l'ultima versione non in bozza
 
-    Come ente erogatore
-    Voglio classificare ciascun e-service una sola volta secondo l'ultima versione non in bozza
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio classificare ciascun e-service una sola volta secondo l'ultima versione non in bozza
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given gli indicatori iniziali della panoramica di erogazione di PA Dashboard 01 rilevati
     And i seguenti e-service pubblicati:
@@ -81,37 +81,60 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | e-service in archiviazione         | 1          |
       | e-service sospesi in archiviazione | 1          |
 
+  @producer-delegation-settings
   @work-item:QA-19755
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_PENDING_AGREEMENTS_1] Conteggio delle sole richieste in attesa nel perimetro
 
-    Come ente erogatore
-    Voglio conteggiare le richieste in attesa di approvazione relative agli e-service di mia competenza
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio conteggiare le richieste in attesa di approvazione relative agli e-service di mia competenza,
+  inclusi quelli ricevuti in delega attiva ed esclusi quelli ceduti in delega attiva
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
-    Given gli indicatori iniziali della panoramica di erogazione di PA Dashboard 01 rilevati
+    Given i seguenti enti abilitati a ricevere deleghe di erogazione:
+      | ente                  |
+      | PA Dashboard 01       |
+      | Comune di Comun Nuovo |
+    And gli indicatori iniziali della panoramica di erogazione di PA Dashboard 01 rilevati
     And i seguenti e-service pubblicati:
-      | alias | erogatore        | nome                       | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
-      | ES-1  | PA Dashboard 01  | Dashboard Pending          | 1000                        | 1000                              | manuale                             |
-      | ES-2  | Comune di Milano | Dashboard Pending Estraneo | 1000                        | 1000                              | manuale                             |
+      | alias | erogatore        | nome                                | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
+      | ES-1  | PA Dashboard 01  | Dashboard Pending Proprio           | 1000                        | 1000                              | manuale                             |
+      | ES-2  | Comune di Milano | Dashboard Pending Estraneo          | 1000                        | 1000                              | manuale                             |
+      | ES-3  | Comune di Milano | Dashboard Pending Ricevuto          | 1000                        | 1000                              | manuale                             |
+      | ES-4  | PA Dashboard 01  | Dashboard Pending Ceduto            | 1000                        | 1000                              | manuale                             |
+      | ES-5  | Comune di Milano | Dashboard Pending Ricevuto Revocato | 1000                        | 1000                              | manuale                             |
+      | ES-6  | PA Dashboard 01  | Dashboard Pending Ceduto Revocato   | 1000                        | 1000                              | manuale                             |
+      | ES-7  | Comune di Milano | Dashboard Pending Delegato a Terzi  | 1000                        | 1000                              | manuale                             |
     And le seguenti richieste di fruizione predisposte:
-      | alias | e-service | versione | fruitore           | stato                     |
-      | AGR-1 | ES-1      | 1        | PagoPA             | in attesa di approvazione |
-      | AGR-2 | ES-1      | 1        | AgID               | attiva                    |
-      | AGR-3 | ES-2      | 1        | PagoPA             | in attesa di approvazione |
-      | AGR-4 | ES-1      | 1        | Comune di Pozzallo | in bozza                  |
+      | alias  | e-service | versione | fruitore           | stato                     |
+      | AGR-1  | ES-1      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-2  | ES-1      | 1        | AgID               | attiva                    |
+      | AGR-3  | ES-2      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-4  | ES-1      | 1        | Comune di Pozzallo | in bozza                  |
+      | AGR-5  | ES-3      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-6  | ES-3      | 1        | AgID               | in attesa di approvazione |
+      | AGR-7  | ES-4      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-8  | ES-5      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-9  | ES-6      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-10 | ES-7      | 1        | PagoPA             | in attesa di approvazione |
+      | AGR-11 | ES-1      | 1        | Comune di Milano   | sospesa                   |
+    And l'e-service "ES-3" delegato in erogazione dal Comune di Milano a PA Dashboard 01 con delega attiva
+    And l'e-service "ES-4" delegato in erogazione da PA Dashboard 01 al Comune di Comun Nuovo con delega attiva
+    And l'e-service "ES-5" delegato in erogazione dal Comune di Milano a PA Dashboard 01 con delega revocata
+    And l'e-service "ES-6" delegato in erogazione da PA Dashboard 01 al Comune di Comun Nuovo con delega revocata
+    And l'e-service "ES-7" delegato in erogazione dal Comune di Milano al Comune di Comun Nuovo con delega attiva
     When PA Dashboard 01 consulta la panoramica di erogazione
     Then gli indicatori della panoramica di erogazione presentano le seguenti variazioni:
       | indicatore                       | variazione |
-      | richieste di fruizione in attesa | 1          |
+      | richieste di fruizione in attesa | 4          |
 
   @work-item:QA-19755
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_PENDING_PURPOSES_1] Conteggio delle finalità con approvazione pendente
 
-    Come ente erogatore
-    Voglio conteggiare ogni finalità con una versione in attesa, anche in caso di cambio stima
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio conteggiare ogni finalità con una versione in attesa, anche in caso di cambio stima
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given gli indicatori iniziali della panoramica di erogazione di PA Dashboard 01 rilevati
     And i seguenti e-service pubblicati:
@@ -138,9 +161,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ACTIVE_AGREEMENTS_1] Conteggio per fruizione attiva e non per ente distinto
 
-    Come ente erogatore
-    Voglio conteggiare una fruizione attiva per ogni coppia fruitore ed e-service
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio conteggiare una fruizione attiva per ogni coppia fruitore ed e-service
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given gli indicatori iniziali della panoramica di erogazione di PA Dashboard 01 rilevati
     And i seguenti e-service pubblicati:
@@ -163,9 +186,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_ALIGNMENT_1] Classificazione disgiunta delle fruizioni per allineamento
 
-    Come ente erogatore
-    Voglio classificare le fruizioni in base allo stato della richiesta e alla presenza di almeno una finalità attiva
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio classificare le fruizioni in base allo stato della richiesta e alla presenza di almeno una finalità attiva
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given gli indicatori iniziali della panoramica di erogazione di PA Dashboard 01 rilevati
     And i seguenti e-service pubblicati:
@@ -199,9 +222,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_AVERAGE_1] Media delle finalità attive per e-service
 
-    Come ente erogatore
-    Voglio calcolare la media delle finalità attive considerando anche gli e-service senza finalità e arrotondando a una cifra decimale
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio calcolare la media delle finalità attive considerando anche gli e-service senza finalità e arrotondando a una cifra decimale
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given il numero di e-service e di finalità attive nel perimetro di PA Dashboard 01 rilevato indipendentemente dagli indicatori della panoramica
     And i seguenti e-service pubblicati:
@@ -226,9 +249,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   # Questo scenario non è riproducibile in NRT, se non dopo una data preparation
   Scenario: [PRODUCER_DASHBOARD_EMPTY_1] Panoramica di un ente senza e-service
 
-    Come ente erogatore
-    Voglio visualizzare indicatori a zero in assenza di e-service di mia competenza
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio visualizzare indicatori a zero in assenza di e-service di mia competenza
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given PA Dashboard Vuota priva di e-service propri e di deleghe attive ricevute in erogazione
     When PA Dashboard Vuota consulta la panoramica di erogazione
@@ -252,9 +275,9 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
   @producer-dashboard-tenant
   Scenario: [PRODUCER_DASHBOARD_SCOPE_INDICATORS_1] Perimetro delle fruizioni e finalità della panoramica
 
-    Come ente erogatore
-    Voglio limitare al perimetro di erogazione tutti i contatori relativi a fruizioni e finalità
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio limitare al perimetro di erogazione tutti i contatori relativi a fruizioni e finalità
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti enti abilitati a ricevere deleghe di erogazione:
       | ente                  |
