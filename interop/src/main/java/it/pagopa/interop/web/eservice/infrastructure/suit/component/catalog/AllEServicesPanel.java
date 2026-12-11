@@ -29,7 +29,10 @@ public interface AllEServicesPanel extends Component {
     // Il numero di risultati è variabile: si verifica solo il formato (es. "1604 risultati")
     String RESULTS_COUNTER_PATTERN = "^\\d+ risultati$";
     List<String> SORT_OPTIONS = List.of(SORT_MOST_RECENT, SORT_LEAST_RECENT, SORT_NAME_ASC, SORT_NAME_DESC, SORT_RELEVANCE);
-    String NO_RESULTS_DESCRIPTION_FRAGMENT = "Intanto puoi esplorare gli e-service suggeriti";
+    // Ricerca senza risultati (testi della UI: nel Figma non c'è una schermata dedicata)
+    String NO_RESULTS_TITLE = "Non ci sono risultati per questa ricerca";
+    // "Cerca con un’altra parola o usa altri filtri.": frammento senza l'apostrofo tipografico
+    String NO_RESULTS_DESCRIPTION_FRAGMENT = "Cerca con un";
 
     //----------RICERCA---------
     // Selettori sull'input (non sulla label): scrittura e pulizia agiscono sul valore del campo.
@@ -67,13 +70,24 @@ public interface AllEServicesPanel extends Component {
 
     // Opzioni della tendina "Cerca per erogatore" (Figma p11-12). Listbox MUI fuori dal pannello.
     // Da confermare al primo run (mappato da Figma, senza HTML).
-    @XPath("//ul[@role='listbox']//li[@role='option']")
+    @XPath("//*[@role='listbox']//*[@role='option']")
     List<Label> providerOptions();
 
+    // Prima opzione della tendina: elemento singolo, letto con i retry del framework per attendere il caricamento
+    @XPath("(//*[@role='listbox']//*[@role='option'])[1]")
+    Label firstProviderOption();
+
+    // Input "Cerca per erogatore" con la tendina aperta (autocomplete MUI: aria-expanded="true")
+    @XPath(".//label[normalize-space()='" + SEARCH_BY_PROVIDER_PLACEHOLDER + "']/following::input[@role='combobox'][1][@aria-expanded='true']")
+    Label providerListExpanded();
+
     //----------STATO VUOTO---------
-    // Ricerca senza risultati (Figma p29): il titolo non è leggibile dal PDF, si ancora alla descrizione.
-    // Da confermare al primo run (mappato da Figma, senza HTML).
-    @XPath(".//*[self::p or self::span][contains(normalize-space(), '" + NO_RESULTS_DESCRIPTION_FRAGMENT + "')]")
+    // Ricerca senza risultati (HTML): contenitore role="status" con <p> titolo e <span> descrizione.
+    // Selettore assoluto: lo stato vuoto è renderizzato fuori dal tabpanel.
+    @XPath("//*[@role='status']//p[normalize-space()='" + NO_RESULTS_TITLE + "']")
+    Label noResultsTitle();
+
+    @XPath("//*[@role='status']//span[contains(normalize-space(), '" + NO_RESULTS_DESCRIPTION_FRAGMENT + "')]")
     Label noResultsDescription();
 
     //----------CONTATORE---------
@@ -130,6 +144,12 @@ public interface AllEServicesPanel extends Component {
      */
     default void typeProvider(String text) {
         searchByProvider().cleanAndWrite(text);
+        // La scrittura può chiudere il popup dell'autocomplete: se è chiuso lo si riapre con la freccia
+        if (!providerListExpanded().exists()) {
+            providerDropdownButton().click();
+        }
+        // Le opzioni arrivano in modo asincrono: si attende la prima prima di leggere la lista
+        firstProviderOption().read();
     }
 
     default void search(String keyword) {

@@ -16,12 +16,30 @@ public interface FeaturedEServicesPanel extends Component {
     String USE_CASES_TITLE = "Esempi pratici";
     String USE_CASES_DESCRIPTION = "Esplora una raccolta di casi d'uso e scopri come gli e-service aiutano gli enti a semplificare processi e rispondere a bisogni reali.";
     // Stato vuoto "In evidenza" (Figma p27): testo ancorato all'inizio del messaggio, la parte finale può contenere un link
+    String NO_SUGGESTIONS_TITLE = "Qui troverai gli e-service suggeriti";
     String NO_SUGGESTIONS_FRAGMENT = "Per ora non ci sono suggerimenti da mostrarti";
     String BTN_GO_TO_ESERVICE = "Vai all'e-service";
+    // Errore di caricamento dei casi d'uso (Figma p29)
+    String USE_CASES_ERROR_TITLE = "Gli esempi pratici di uso degli e-service non sono disponibili";
+    String USE_CASES_ERROR_FRAGMENT = "Al momento non riusciamo a caricare esempi";
+    String SUGGESTIONS_HINT_FRAGMENT = "Intanto puoi esplorare gli e-service suggeriti";
 
-    //----------STATO VUOTO (Figma p27; mappato senza HTML, da confermare al primo run)---------
-    // Elemento più interno che contiene il messaggio
-    @XPath("(.//*[contains(normalize-space(), '" + NO_SUGGESTIONS_FRAGMENT + "')])[last()]")
+    //----------ERRORE CASI D'USO (Figma p29; mappato senza HTML, da confermare al primo run)---------
+    @XPath(".//*[normalize-space()='" + USE_CASES_ERROR_TITLE + "']")
+    Label useCasesErrorTitle();
+
+    // Selettori assoluti sul nodo di testo diretto: come lo stato vuoto, il messaggio può essere fuori dal tabpanel
+    @XPath("(//main//*[text()[contains(normalize-space(.), '" + USE_CASES_ERROR_FRAGMENT + "')]])[1]")
+    Label useCasesErrorMessage();
+
+    @XPath("(//main//*[text()[contains(normalize-space(.), '" + SUGGESTIONS_HINT_FRAGMENT + "')]])[1]")
+    Label suggestionsHint();
+
+    //----------STATO VUOTO (HTML: card fuori dal tabpanel, selettori assoluti)---------
+    @XPath("//span[contains(@class, 'MuiCardHeader-title')][normalize-space()='" + NO_SUGGESTIONS_TITLE + "']")
+    Label noSuggestionsTitle();
+
+    @XPath("//div[contains(@class, 'MuiCardContent-root')]/p[starts-with(normalize-space(), '" + NO_SUGGESTIONS_FRAGMENT + "')]")
     Label noSuggestionsMessage();
 
     // Link "Vai all'e-service" delle card degli e-service in evidenza (le card dei casi d'uso non lo hanno)
