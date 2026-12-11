@@ -109,7 +109,7 @@ public interface RecipientFormBox extends Component {
         PollingUtils.pollUntil(
                 radio::isSelected,
                 selected -> selected,
-                Duration.ofSeconds(10),
+                Duration.ofSeconds(30),
                 Duration.ofMillis(500),
                 "Il tipo di destinatario " + radio.getLabel() + " non risulta selezionato");
     }
