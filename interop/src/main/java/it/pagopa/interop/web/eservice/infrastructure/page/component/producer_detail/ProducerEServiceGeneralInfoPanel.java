@@ -8,8 +8,7 @@ import it.pagopa.infrastructure.suit.component.Label;
 import java.util.List;
 
 /**
- * Tab "Informazioni generali" del dettaglio e-service lato erogatore (redesign, Figma p38).
- * Mappato da Figma senza HTML: selettori ancorati ai testi, da confermare al primo run.
+ * Tab "Informazioni generali" del dettaglio e-service lato erogatore.
  * I valori dei campi seguono il pattern del dettaglio fruitore (label in un div, valore nel div successivo).
  */
 public interface ProducerEServiceGeneralInfoPanel extends Component {
@@ -26,7 +25,7 @@ public interface ProducerEServiceGeneralInfoPanel extends Component {
     String LABEL_VERSION_DESCRIPTION = "Descrizione della versione";
     String LABEL_AGREEMENT_APPROVAL = "Approvazione richieste";
     String LABEL_PUBLICATION_DATE = "Data pubblicazione";
-    // Da Figma, ricostruiti dal text layer ("Scarica questa versione", "Scarica elenco dei fruitori")
+    // Frammenti dei bottoni "Scarica questa versione" e "Scarica elenco dei fruitori"
     String DOWNLOAD_VERSION_FRAGMENT = "questa versione";
     String DOWNLOAD_CONSUMERS_FRAGMENT = "elenco dei fruitori";
     String BTN_EDIT = "Modifica";

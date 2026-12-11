@@ -13,7 +13,7 @@ import java.util.NoSuchElementException;
 /**
  * Drawer di dettaglio di un caso d'uso, aperto da "Scopri di più" sulla card della sezione "Esempi pratici".
  * Elenco "E-service collegati a questo caso d'uso" sempre presente; sezione "E-service già in fruizione"
- * presente solo se l'ente ha almeno una fruizione attiva su un e-service del caso d'uso (Figma).
+ * presente solo se l'ente ha almeno una fruizione attiva su un e-service del caso d'uso.
  */
 public interface UseCaseDrawer extends Drawer {
 
@@ -41,7 +41,7 @@ public interface UseCaseDrawer extends Drawer {
     // Tutte le card del drawer (collegati + già in fruizione)
     List<EServiceCatalogCard> eServiceCards();
 
-    //----------SEZIONE OPZIONALE "E-SERVICE GIÀ IN FRUIZIONE" (da Figma)---------
+    //----------SEZIONE OPZIONALE "E-SERVICE GIÀ IN FRUIZIONE"---------
     // Presente solo se almeno un e-service del caso d'uso è già in fruizione per l'ente
     @XPath(".//p[normalize-space()=\"" + SUBSCRIBED_ESERVICES_TITLE + "\"]")
     Label subscribedEServicesTitle();

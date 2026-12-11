@@ -23,13 +23,13 @@ public interface AllEServicesPanel extends Component {
     String SORT_LEAST_RECENT = "Dal meno recente";
     String SORT_NAME_ASC = "Nome e-service (A-Z)";
     String SORT_NAME_DESC = "Nome e-service (Z-A)";
-    // Da SRS/Figma: dopo una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
+    // Dopo una ricerca per parola chiave l'ordinamento passa automaticamente a "Per rilevanza"
     String SORT_RELEVANCE = "Per rilevanza";
     String BTN_CLEAR_ALL = "Cancella tutto";
     // Il numero di risultati è variabile: si verifica solo il formato (es. "1604 risultati")
     String RESULTS_COUNTER_PATTERN = "^\\d+ risultati$";
     List<String> SORT_OPTIONS = List.of(SORT_MOST_RECENT, SORT_LEAST_RECENT, SORT_NAME_ASC, SORT_NAME_DESC, SORT_RELEVANCE);
-    // Ricerca senza risultati (testi della UI: nel Figma non c'è una schermata dedicata)
+    // Ricerca senza risultati
     String NO_RESULTS_TITLE = "Non ci sono risultati per questa ricerca";
     // "Cerca con un’altra parola o usa altri filtri.": frammento senza l'apostrofo tipografico
     String NO_RESULTS_DESCRIPTION_FRAGMENT = "Cerca con un";
@@ -59,17 +59,15 @@ public interface AllEServicesPanel extends Component {
     @XPath(".//button[@aria-haspopup='true'][.//*[@data-testid='SortSharpIcon']]")
     Button sortButton();
 
-    // Azzera ricerca e filtri (da Figma; probabilmente visibile solo con ricerca/filtri attivi)
+    // Azzera ricerca e filtri (visibile con ricerca o filtri attivi)
     @XPath(".//button[normalize-space()='" + BTN_CLEAR_ALL + "']")
     Button clearAllButton();
 
-    // Voci del menu di ordinamento (Figma p16-17). Popover renderizzato fuori dal pannello: selettore assoluto.
-    // Da confermare al primo run (mappato da Figma, senza HTML).
+    // Voci del menu di ordinamento: popover renderizzato fuori dal pannello, selettore assoluto
     @XPath("//ul[@role='menu']//li[@role='menuitem']")
     List<Button> sortMenuItems();
 
-    // Opzioni della tendina "Cerca per erogatore" (Figma p11-12). Listbox MUI fuori dal pannello.
-    // Da confermare al primo run (mappato da Figma, senza HTML).
+    // Opzioni della tendina "Cerca per erogatore": listbox MUI fuori dal pannello
     @XPath("//*[@role='listbox']//*[@role='option']")
     List<Label> providerOptions();
 
@@ -82,7 +80,7 @@ public interface AllEServicesPanel extends Component {
     Label providerListExpanded();
 
     //----------STATO VUOTO---------
-    // Ricerca senza risultati (HTML): contenitore role="status" con <p> titolo e <span> descrizione.
+    // Ricerca senza risultati: contenitore role="status" con <p> titolo e <span> descrizione.
     // Selettore assoluto: lo stato vuoto è renderizzato fuori dal tabpanel.
     @XPath("//*[@role='status']//p[normalize-space()='" + NO_RESULTS_TITLE + "']")
     Label noResultsTitle();

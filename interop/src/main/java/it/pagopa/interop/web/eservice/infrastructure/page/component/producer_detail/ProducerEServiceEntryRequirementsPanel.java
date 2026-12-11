@@ -6,8 +6,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 
 /**
- * Tab "Requisiti di accesso" del dettaglio e-service lato erogatore (redesign, Figma p40).
- * Mappato da Figma senza HTML: selettori ancorati ai testi, da confermare al primo run.
+ * Tab "Requisiti di accesso" del dettaglio e-service lato erogatore.
  */
 public interface ProducerEServiceEntryRequirementsPanel extends Component {
 

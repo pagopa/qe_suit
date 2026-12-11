@@ -19,7 +19,7 @@ public interface EServiceEntryRequirementsPanel extends Component {
     String SUBSECTION_ATTRIBUTES = "Attributi";
     String NO_ATTRIBUTES_MESSAGE = "Questo e-service non richiede attributi";
 
-    // Da Figma: con almeno un attributo richiesto la sezione si divide per tipologia
+    // Con almeno un attributo richiesto la sezione si divide per tipologia
     String SUBSECTION_CERTIFIED_ATTRIBUTES = "Attributi certificati";
     String SUBSECTION_VERIFIED_ATTRIBUTES = "Attributi verificati";
     String SUBSECTION_DECLARED_ATTRIBUTES = "Attributi dichiarati";
@@ -45,7 +45,7 @@ public interface EServiceEntryRequirementsPanel extends Component {
     @XPath(".//p[normalize-space()='Soglia giornaliera totale']/parent::div/following-sibling::div//span")
     Label totalDailyThreshold();
 
-    //----------SOGLIE PERSONALIZZATE (presenti solo con soglie custom sugli attributi; non presenti nel Figma fruitore)---------
+    //----------SOGLIE PERSONALIZZATE (presenti solo con soglie custom sugli attributi)---------
     @XPath(".//h3[normalize-space()='" + SUBSECTION_CUSTOM_API_THRESHOLDS + "']")
     Label customApiCallsThresholdTitle();
 
@@ -63,7 +63,7 @@ public interface EServiceEntryRequirementsPanel extends Component {
     @XPath(".//section[.//h3[normalize-space()='" + SUBSECTION_ATTRIBUTES + "']]//*[contains(@class, 'MuiCardHeader-title')]")
     Label noAttributesMessage();
 
-    //----------ATTRIBUTI PER TIPOLOGIA (solo con almeno un attributo richiesto; selettori da confermare con l'HTML)---------
+    //----------ATTRIBUTI PER TIPOLOGIA (solo con almeno un attributo richiesto)---------
     @XPath(".//h3[normalize-space()='" + SUBSECTION_CERTIFIED_ATTRIBUTES + "']")
     Label certifiedAttributesTitle();
 
@@ -82,25 +82,24 @@ public interface EServiceEntryRequirementsPanel extends Component {
     @XPath(".//section[.//h3[normalize-space()='" + SUBSECTION_DECLARED_ATTRIBUTES + "']]//*[contains(@class, 'MuiCardHeader-title')]")
     Label noDeclaredAttributesMessage();
 
-    //----------REQUISITI CERTIFICATI (Figma p31: "Requisito N | Attributi certificati", attributi in OR)---------
-    // Da confermare al primo run (mappato da Figma, senza HTML): card ancorata al testo "Requisito",
+    //----------REQUISITI CERTIFICATI ("Requisito N | Attributi certificati", attributi in OR)---------
+    // Card ancorata al testo "Requisito":
     // il testo letto contiene titolo, indicazione, nomi degli attributi e separatori "OPPURE".
     String REQUIREMENT_PREFIX = "Requisito";
-    // Da Figma, ricostruito dal text layer ("Possiedi almeno uno di questi attributi.")
     String REQUIREMENT_HINT_FRAGMENT = "almeno uno di questi attributi";
     String OR_SEPARATOR = "OPPURE";
 
     @XPath(".//*[contains(@class, 'MuiCard-root')][.//*[starts-with(normalize-space(), '" + REQUIREMENT_PREFIX + "')]]")
     List<Label> certifiedRequirementCards();
 
-    //----------STATI DEL REQUISITO (Figma: verde posseduto, giallo da verificare, rosso non posseduto)---------
-    // Il colore è CSS: lo stato si riconosce dal testo che il Figma associa a ciascun colore
+    //----------STATI DEL REQUISITO (verde posseduto, giallo da verificare, rosso non posseduto)---------
+    // Il colore è CSS: lo stato si riconosce dal testo associato a ciascun colore
     String REQUIREMENT_SATISFIED_HINT = "Possiedi almeno uno di questi attributi";
     String REQUIREMENT_TO_VERIFY_HINT_FRAGMENT = "deve verificare se possiedi almeno uno di questi attributi";
     String REQUIREMENT_MISSING_HINT = "Per ora non possiedi nessuno di questi attributi";
     String VERIFIED_REQUIREMENT_LABEL = "Attributi Verificati";
 
-    // Spunta verde sugli attributi posseduti (Figma, mappata senza HTML: da confermare al primo run)
+    // Spunta verde sugli attributi posseduti
     @XPath(".//*[contains(@class, 'MuiCard-root')]//*[@data-testid='CheckCircleIcon' or @data-testid='CheckCircleRoundedIcon']")
     List<Label> ownedAttributeMarks();
 }
