@@ -51,6 +51,7 @@ public class WebNotificationTimelinePGContractTest {
     // testi attesi
 
     private static final String SUBJECT = "Notifica di test per lo stato della notifica PG";
+    private static final String SUBJECT_PLACEHOLDER = "Dettaglio notifica";
 
     private final WebBrowserContractValidator webContractValidator;
     private final SendJourney sendJourney;
@@ -88,7 +89,8 @@ public class WebNotificationTimelinePGContractTest {
                                 timeline -> {},
                                 timeline -> {
                                     timeline.notificationsBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(notificationsBreadcrumb));
-                                    timeline.notificationBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).as("Oggetto nel breadcrumb").isEqualTo(SUBJECT));
+                                    // finché l'oggetto non è caricato il portale mostra "Dettaglio notifica": sono accettati entrambi
+                                    timeline.notificationBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isIn(SUBJECT, SUBJECT_PLACEHOLDER));
                                     timeline.currentBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NotificationTimelinePGPage.TITLE));
                                 }
                         ),

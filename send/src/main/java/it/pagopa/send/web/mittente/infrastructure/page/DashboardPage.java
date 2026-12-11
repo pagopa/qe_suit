@@ -3,6 +3,7 @@ package it.pagopa.send.web.mittente.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
@@ -124,6 +125,20 @@ public interface DashboardPage extends NotificationSearchPage {
     @Override
     default void searchNotification(Map<String, String> searchParams) {
         searchParams.forEach(this::applySearchParam);
+        // "Filtra" si abilita solo se i valori del modulo non sono più quelli iniziali: subito dopo il caricamento il
+        // portale può azzerare il modulo e perdere i filtri scritti, quindi finché non si abilita si riscrivono
+        PollingUtils.pollUntil(
+                () -> {
+                    if (filterButton().exists(FindPolicy.CLICKABLE)) {
+                        return true;
+                    }
+                    searchParams.forEach(this::applySearchParam);
+                    return false;
+                },
+                enabled -> enabled,
+                Duration.ofSeconds(30),
+                Duration.ofSeconds(2),
+                "\"Filtra\" non si è abilitato dopo aver scritto i filtri " + searchParams);
         filterButton().click();
     }
 
