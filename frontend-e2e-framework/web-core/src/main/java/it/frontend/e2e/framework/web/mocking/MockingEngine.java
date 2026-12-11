@@ -133,7 +133,7 @@ public final class MockingEngine {
         Map<String, Object> safe = new java.util.TreeMap<>();
         Set<String> allowedKeys = Set.of("offset", "limit", "sortBy", "states", "includeArchived",
                 "q", "keyword", "eservicesIds", "producersIds", "consumersIds", "delegationIds",
-                "consumerIds", "producerIds", "attributeIds");
+                "consumerIds", "producerIds", "attributeIds", "eserviceId", "descriptorId");
         query.forEach((key, values) -> {
             if (!allowedKeys.contains(key)) return;
             safe.put(key, values.stream().map(value -> {

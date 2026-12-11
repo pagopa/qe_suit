@@ -14,6 +14,10 @@ import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperatio
 import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperationsFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.*;
+import org.openqa.selenium.bidi.HasBiDi;
+import org.openqa.selenium.bidi.browsingcontext.BrowsingContext;
+import org.openqa.selenium.bidi.module.Script;
+import org.openqa.selenium.bidi.script.EvaluateResultSuccess;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -456,7 +460,23 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
             driver.switchTo().newWindow(WindowType.TAB);
             background = driver.getWindowHandle();
             if (original.equals(background)) throw new IllegalStateException("A separate browser tab is required");
-            observation.run();
+            if (driver instanceof HasBiDi bidi && bidi.maybeGetBiDi().isPresent()) {
+                // Switching the WebDriver handle alone need not activate the new tab.
+                new BrowsingContext(driver, background).activate();
+                // Inspect the original context without switching back or changing visibility.
+                try (Script script = new Script(original, driver)) {
+                    new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTimeoutSeconds))
+                            .withMessage("Polling setup failed: original page did not become hidden")
+                            .until(ignored -> isContinuouslyHidden(script, original, key));
+                    log.info("[POLLING VISIBILITY] observation started with original context hidden");
+                    observation.run();
+                    if (!isContinuouslyHidden(script, original, key)) {
+                        throw new AssertionError("Polling setup failed: original page became visible during observation");
+                    }
+                }
+            } else {
+                observation.run();
+            }
         } catch (RuntimeException | Error failure) {
             primary = failure;
             throw failure;
@@ -506,6 +526,16 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
             }
         }
         return hiddenFor;
+    }
+
+    private static boolean isContinuouslyHidden(Script script, String context, String key) {
+        // key is generated locally from a UUID, never from application/user input.
+        String expression = "(() => { const state = window['" + key + "']; "
+                + "return !!state && state.hiddenAt !== null && state.visibleAt === null "
+                + "&& document.visibilityState === 'hidden'; })()";
+        var result = script.evaluateFunctionInBrowsingContext(context, expression, false, Optional.empty());
+        return result instanceof EvaluateResultSuccess success
+                && Boolean.TRUE.equals(success.getResult().getValue().orElse(null));
     }
 
     @Override
@@ -625,7 +655,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
                 if (entry.getLevel().intValue() < java.util.logging.Level.WARNING.intValue()) continue;
                 String message = entry.getMessage();
                 String category = "other";
-                for (String known : List.of("TypeError", "ReferenceError", "SyntaxError", "RangeError",
+                for (String known : List.of("Invalid time value", "TypeError", "ReferenceError", "SyntaxError", "RangeError",
                         "ChunkLoadError", "ZodError", "AxiosError", "ERR_FAILED", "ERR_BLOCKED_BY_CLIENT",
                         "Failed to load resource", "Cannot read properties of undefined", "Cannot read properties of null")) {
                     if (message.contains(known)) { category = known; break; }

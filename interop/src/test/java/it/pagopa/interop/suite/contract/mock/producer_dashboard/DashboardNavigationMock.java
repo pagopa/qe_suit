@@ -15,13 +15,14 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.*
 public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
 
     private static final int LIST_LIMIT = 10;
+    protected static final int DESTINATION_LIMIT = 12;
     private static final String PUBLISHED_AT = "2026-10-01T10:00:00Z";
 
     public static final class EServicesMock extends DashboardNavigationMock {
         @Override
         public void configure(ApiMockBuilder mock) {
             super.configure(mock);
-            var rows = saturationRows().stream().limit(LIST_LIMIT)
+            var rows = saturationRows().stream().limit(DESTINATION_LIMIT)
                     .map(row -> new ProducerEService()
                             .id(row.getEservice().getId()).name(row.getEservice().getName())
                             .mode(EServiceMode.DELIVER).isTemplateInstance(false)
@@ -32,9 +33,9 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
                     .toList();
             mock.on(GET_PRODUCER_ESERVICES)
                     .id("destination-eservices")
-                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
                     .respondWith(new ProducerEServices().results(rows)
-                            .pagination(pagination(25)))
+                            .pagination(destinationPagination(25)))
                     .mustBeCalled();
         }
     }
@@ -45,10 +46,10 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             super.configure(mock);
             mock.on(GET_PRODUCER_AGREEMENTS)
                     .id("destination-pending-agreements")
-                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
                     .query("states", "PENDING")
                     .respondWith(new Agreements().results(agreements("Anagrafe", "3", 7, AgreementState.PENDING))
-                            .pagination(pagination(7)))
+                            .pagination(destinationPagination(7)))
                     .mustBeCalled();
         }
     }
@@ -59,10 +60,11 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             super.configure(mock);
             mock.on(GET_PRODUCER_PURPOSES)
                     .id("destination-pending-purposes")
-                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
                     .query("states", "WAITING_FOR_APPROVAL")
-                    .respondWith(new Purposes().results(purposes(true))
-                            .pagination(pagination(12)))
+                    .query("producersIds", Tenant.PAGO_PA.getOrganizationId())
+                    .respondWith(new Purposes().results(purposes(true, DESTINATION_LIMIT))
+                            .pagination(destinationPagination(12)))
                     .mustBeCalled();
         }
     }
@@ -73,9 +75,10 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             super.configure(mock);
             mock.on(GET_PRODUCER_PURPOSES)
                     .id("destination-received-purposes")
-                    .query("offset", 0).query("limit", LIST_LIMIT)
-                    .respondWith(new Purposes().results(purposes(false))
-                            .pagination(pagination(92)))
+                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
+                    .query("producersIds", Tenant.PAGO_PA.getOrganizationId())
+                    .respondWith(new Purposes().results(purposes(false, DESTINATION_LIMIT))
+                            .pagination(destinationPagination(92)))
                     .mustBeCalled();
         }
     }
@@ -139,6 +142,10 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
         return new Pagination().offset(0).limit(LIST_LIMIT).totalCount(total);
     }
 
+    protected static Pagination destinationPagination(int total) {
+        return new Pagination().offset(0).limit(DESTINATION_LIMIT).totalCount(total);
+    }
+
     protected List<AgreementListEntry> agreements(String name, String version, int count, AgreementState state) {
         return consumerRows().stream().limit(count)
                 .map(row -> new AgreementListEntry()
@@ -152,8 +159,12 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
     }
 
     protected List<Purpose> purposes(boolean pending) {
+        return purposes(pending, LIST_LIMIT);
+    }
+
+    protected List<Purpose> purposes(boolean pending, int limit) {
         var consumers = consumerRows();
-        return IntStream.rangeClosed(1, LIST_LIMIT).mapToObj(i -> {
+        return IntStream.rangeClosed(1, limit).mapToObj(i -> {
             var consumer = consumers.get(i - 1).getConsumer();
             var version = new PurposeVersion().id(stableId("purpose-version:" + i))
                     .state(pending ? PurposeVersionState.WAITING_FOR_APPROVAL : PurposeVersionState.ACTIVE)

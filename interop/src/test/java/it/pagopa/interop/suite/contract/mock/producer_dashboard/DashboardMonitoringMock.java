@@ -257,10 +257,10 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
         @Override public void configure(ApiMockBuilder mock) {
             super.configure(mock);
             mock.on(GET_PRODUCER_AGREEMENTS).id("monitoring-pending-agreements")
-                    .query("offset", 0).query("limit", 10).query("eservicesIds", ESERVICE_ID)
+                    .query("offset", 0).query("limit", DESTINATION_LIMIT).query("eservicesIds", ESERVICE_ID)
                     .query("states", "PENDING")
                     .respondWith(new Agreements().results(agreements(SERVICE, "3", 7, AgreementState.PENDING))
-                            .pagination(new Pagination().offset(0).limit(10).totalCount(7))).mustBeCalled();
+                            .pagination(destinationPagination(7))).mustBeCalled();
         }
     }
     public static final class WholeEServiceArchivingMock extends DashboardMonitoringMock {
