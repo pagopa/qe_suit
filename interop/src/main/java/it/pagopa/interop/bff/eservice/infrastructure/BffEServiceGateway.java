@@ -3,6 +3,7 @@ package it.pagopa.interop.bff.eservice.infrastructure;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.application.context.LastApiResponseStore;
+import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
 import it.pagopa.interop.bff.eservice.application.BffEServiceCreationCommand;
 import it.pagopa.interop.bff.eservice.application.BffEServiceUpdateCommand;
@@ -19,12 +20,15 @@ import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
+import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceArchivingSeed;
 import it.pagopa.interop.generated.openapi.clients.bff.model.FileResource;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PresignedUrl;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerEServices;
 import it.pagopa.utils.FileUtils;
+import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.instancio.Instancio;
 import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
@@ -42,6 +46,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.instancio.Select.field;
 
 @Service
 @RequiredArgsConstructor
@@ -135,11 +140,37 @@ public class BffEServiceGateway implements EServiceGateway {
 
     @Override
     public void archiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        restClient.scheduleArchiveEservice(eServiceRef.id(), archivingSeed(gracePeriodDays))
+                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .get();
+    }
+
+    @Override
+    public void tryToArchiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
         var payload = requestFactory.archivingRequest(gracePeriodDays);
 
         restClient.scheduleArchiveEservice(eServiceRef.id(), payload)
                 .withoutPolling()
                 .get();
+    }
+
+    @Override
+    public void requestEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        var response = restClient.submitDelegatedEServiceArchiving(eServiceRef.id(), archivingSeed(gracePeriodDays))
+                .withoutPolling().getRaw();
+        if (!response.isSuccess()) {
+            String status = response instanceof ApiResponse apiResponse
+                    ? Integer.toString(apiResponse.getStatusCode()) : "unknown";
+            throw new IllegalStateException("Delegated archiving request for e-service "
+                    + eServiceRef.id() + " failed (HTTP " + status + ")");
+        }
+    }
+
+    private EServiceArchivingSeed archivingSeed(GracePeriodDays gracePeriodDays) {
+        return Instancio.of(EServiceArchivingSeed.class)
+                .set(field(EServiceArchivingSeed::getGracePeriodDays), it.pagopa.interop.generated.openapi.clients.bff.model.GracePeriodDays.fromValue(gracePeriodDays.getDays()))
+                .set(field(EServiceArchivingSeed::getArchivingReason), RandomUtils.randomAlphanumericName("archiving-reason"))
+                .create();
     }
 
     @Override

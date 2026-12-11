@@ -21,6 +21,39 @@ class EServiceArchivingUseCaseTest {
     private final EServiceDescriptorUseCase descriptors = mock(EServiceDescriptorUseCase.class);
     private final EServiceArchivingUseCase archiving = new EServiceArchivingUseCase(services, descriptors);
 
+    @Test
+    void requestsArchivingWithoutWaitingForActualArchiving() {
+        var service = service(descriptor(1, PUBLISHED));
+
+        archiving.requestEntireEServiceArchiving(service);
+
+        verify(services).requestEServiceArchiving(service, GracePeriodDays.NUMBER_60);
+        verifyNoMoreInteractions(services);
+        verifyNoInteractions(descriptors);
+    }
+
+    @Test
+    void propagatesArchivingRequestFailure() {
+        var service = service(descriptor(1, PUBLISHED));
+        var failure = new IllegalStateException("Request rejected");
+        doThrow(failure).when(services).requestEServiceArchiving(service, GracePeriodDays.NUMBER_60);
+
+        assertThatThrownBy(() -> archiving.requestEntireEServiceArchiving(service)).isSameAs(failure);
+        verifyNoInteractions(descriptors);
+    }
+
+    @Test
+    void passesTheServiceReferenceAndGracePeriodToTheGateway() {
+        var gateway = mock(EServiceGateway.class);
+        var useCase = new EServiceUseCase(gateway, mock(EServiceRequestFactory.class));
+        var service = service(descriptor(1, PUBLISHED));
+
+        useCase.requestEServiceArchiving(service, GracePeriodDays.NUMBER_90);
+
+        verify(gateway).requestEServiceArchiving(service.getRef(), GracePeriodDays.NUMBER_90);
+        verifyNoMoreInteractions(gateway);
+    }
+
     @ParameterizedTest
     @CsvSource({"PUBLISHED,ARCHIVING", "SUSPENDED,ARCHIVING_SUSPENDED"})
     void archivesTheEntireServiceIncludingItsOnlyLatestVersion(

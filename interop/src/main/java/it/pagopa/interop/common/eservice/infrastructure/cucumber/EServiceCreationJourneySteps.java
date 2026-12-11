@@ -2,8 +2,11 @@ package it.pagopa.interop.common.eservice.infrastructure.cucumber;
 
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
+import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.agreement.domain.AgreementApprovalPolicy;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.attribute.domain.Attributes;
+import it.pagopa.interop.common.attribute.application.AttributeUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.application.EServiceRequestFactory;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
@@ -11,6 +14,7 @@ import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.EServiceTechnology;
 import it.pagopa.interop.common.journey.application.InteropJourney;
+import it.pagopa.interop.common.attribute.domain.Attribute;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.EServicePreparationConfiguration;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.mapper.EServicePreparationConfigurationMapper;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -28,6 +32,8 @@ public class EServiceCreationJourneySteps {
     private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
     private final EServiceRequestFactory eServiceRequestFactory;
     private final EServicePreparationConfigurationMapper eServicePreparationConfigurationMapper;
+    private final EntityStore entityStore;
+    private final AttributeUseCase attributeUseCase;
 
     @Given("un e-service pubblicato da/dal {tenant} con approvazione manuale delle richieste di fruizione")
     public void createPublishedEServiceWithManualAgreementApproval(Tenant producer) {
@@ -129,8 +135,7 @@ public class EServiceCreationJourneySteps {
                 .archiveEService(GracePeriodDays.NUMBER_60);
     }
 
-
-    @Given("un e-service in {eServiceDescriptorState}, creato dal {tenant}, con un attributo certificato e una soglia personalizzata per fruitore pari a {int}")
+    @Given("un e-service (in ){eServiceDescriptorState}, creato dal {tenant}, con un attributo certificato e una soglia personalizzata per fruitore pari a {int}")
     public void createEService(EServiceDescriptorState state, Tenant producer, int customThreshold, DataTable defaultThresholds) {
 
         Map<String, Integer> thresholdsMap = defaultThresholds.asMap(String.class, Integer.class);
@@ -149,6 +154,20 @@ public class EServiceCreationJourneySteps {
                 .waitUntilEService(eService ->
                         eService.getLatestDescriptor().getState() == state
                 );
+    }
+
+    @Given("un e-service (in ){eServiceDescriptorState}, creato da/dal {tenant}, con l'attributo certificato {string}")
+    public void createEService(EServiceDescriptorState state, Tenant producer, String attributeName) {
+        interopJourney.withProducer(producer);
+        Attribute attribute = attributeUseCase.getCertifiedAttributeByName(attributeName);
+
+        interopJourney
+                .createEService(EServiceDescriptorState.DRAFT)
+                .updateDescriptor(
+                        command -> command.attributes(Attributes.builder().certified(attribute).build()),
+                        state
+                )
+                .waitUntilEService(eService -> eService.getLatestDescriptor().getState() == state);
     }
 
     @Given("un e-service in stato {eServiceDescriptorState}, creato dal {tenant}, con soglie base:")

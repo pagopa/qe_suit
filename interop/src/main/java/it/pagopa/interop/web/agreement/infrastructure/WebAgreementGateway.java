@@ -76,6 +76,11 @@ public class WebAgreementGateway implements AgreementGateway, WebAgreementSecuri
     }
 
     @Override
+    public void tryToCreateAgreement(EService eService, EServiceDescriptor descriptor) {
+        throw new UnsupportedOperationException("WebAgreementGateway does not support tryToCreateAgreement operation");
+    }
+
+    @Override
     public void shouldFailToCreateAgreement(EService eService, EServiceDescriptor descriptor, @Nullable Delegation delegation, AgreementCreationFailureReason reason) {
         eServiceDetailPage.navigateTo(eService.getId().toString(), descriptor.getId().toString());
         eServiceDetailPage.assertLoaded();
@@ -93,6 +98,11 @@ public class WebAgreementGateway implements AgreementGateway, WebAgreementSecuri
     @Override
     public Agreement submitAgreement(Agreement agreement) {
         throw new UnsupportedOperationException("WebAgreementGateway does not support submitAgreement operation");
+    }
+
+    @Override
+    public void shouldFailToCreateAgreementAsMalformed() {
+        throw new UnsupportedOperationException("WebAgreementGateway does not support shouldFailToCreateAgreementAsMalformed operation");
     }
 
     @Override

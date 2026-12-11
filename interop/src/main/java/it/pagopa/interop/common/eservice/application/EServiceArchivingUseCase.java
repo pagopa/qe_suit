@@ -46,6 +46,10 @@ public class EServiceArchivingUseCase {
         }
     }
 
+    public void requestEntireEServiceArchiving(EService eService) {
+        services.requestEServiceArchiving(eService, GracePeriodDays.NUMBER_60);
+    }
+
     private static EServiceDescriptorState archivingState(EServiceDescriptorState state) {
         return switch (state) {
             case PUBLISHED, DEPRECATED -> ARCHIVING;

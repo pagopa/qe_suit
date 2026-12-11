@@ -1,5 +1,7 @@
 package it.pagopa.interop.bff.agreement.infrastructure;
 
+import it.pagopa.application.context.LastApiResponseStore;
+import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
 import it.pagopa.interop.common.agreement.application.AgreementGateway;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -25,6 +27,8 @@ import java.io.File;
 import java.util.Optional;
 import java.util.Set;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @Service
 @RequiredArgsConstructor
 public class BffAgreementGateway implements AgreementGateway {
@@ -33,6 +37,7 @@ public class BffAgreementGateway implements AgreementGateway {
     private final BffAgreementMapper mapper;
     private final BffAgreementRequestFactory agreementRequestFactory;
     private final BffAgreementPrerequisiteGateway prerequisiteGateway;
+    private final LastApiResponseStore lastApiResponseStore;
 
     @Override
     public void ensureActiveAgreement(EService eService, EServiceDescriptor descriptor) {
@@ -70,6 +75,13 @@ public class BffAgreementGateway implements AgreementGateway {
     }
 
     @Override
+    public void tryToCreateAgreement(EService eService, EServiceDescriptor descriptor) {
+        AgreementPayload payload = agreementRequestFactory.creationRequest(eService, descriptor, null);
+        restClient.create(payload)
+                .withoutPolling();
+    }
+
+    @Override
     public void shouldFailToCreateAgreement(EService eService, EServiceDescriptor descriptor, @Nullable Delegation delegation, AgreementCreationFailureReason reason) {
         AgreementPayload payload = agreementRequestFactory.creationRequest(eService, descriptor, delegation);
 
@@ -98,6 +110,16 @@ public class BffAgreementGateway implements AgreementGateway {
                 .map(mapper::toAgreement)
                 .updateContext()
                 .get();
+    }
+
+    @Override
+    public void shouldFailToCreateAgreementAsMalformed() {
+        assertThat(lastApiResponseStore.getLastResponse())
+                .as("Risposta al tentativo di creazione della richiesta di fruizione")
+                .isNotNull()
+                .extracting(ApiResponse::getStatusCode)
+                .as("Creazione della richiesta di fruizione errata")
+                .isEqualTo(400);
     }
 
     @Override

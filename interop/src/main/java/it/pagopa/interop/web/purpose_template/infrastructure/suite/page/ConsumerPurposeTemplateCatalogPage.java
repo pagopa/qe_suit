@@ -4,6 +4,9 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Card;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.component.PurposeTemplateCatalogFilter;
 
@@ -29,6 +32,33 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
 
     @XPath("(.//input[@role='combobox'])[3]/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
     PurposeTemplateCatalogFilter targetTenantKindFilter();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root')]")
+    PurposeTemplateCard purposeTemplateCard();
+
+    interface PurposeTemplateCard extends Card {
+        @XPath(".//h6")
+        Label title();
+
+        @XPath(".//*[contains(@class, 'MuiCardHeader-content')]")
+        Label header();
+
+        @XPath(".//*[contains(@class, 'MuiCardActions-root')]")
+        PurposeTemplateCardFooter footer();
+    }
+
+    interface PurposeTemplateCardFooter extends Card {
+        // TODO il nome su 2 righe può cambiare gli xpath
+
+        @XPath(".//*[contains(@class, 'MuiTypography-root')][1]")
+        Label nameFirstRow();
+
+        @XPath(".//*[contains(@class, 'MuiTypography-root')][2]")
+        Label nameSecondRow();
+
+        @XPath(".//*[contains(@class, 'MuiButton-containedPrimary')]")
+        Button viewButton();
+    }
 
     default ConsumerPurposeTemplateCatalogPage setNameFilter(String name) {
         nameFilter().input().fill(name);

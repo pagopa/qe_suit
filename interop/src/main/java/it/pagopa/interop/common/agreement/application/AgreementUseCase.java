@@ -103,6 +103,14 @@ public class AgreementUseCase {
         return agreementGateway.submitAgreement(agreement);
     }
 
+    public void tryToCreateAgreement(EService eService, EServiceDescriptor descriptor) {
+        agreementGateway.tryToCreateAgreement(eService, descriptor);
+    }
+
+    public void shouldFailToCreateAgreementAsMalformed() {
+        agreementGateway.shouldFailToCreateAgreementAsMalformed();
+    }
+
     public void attemptAgreementSubmission(Agreement agreement) {
         agreementGateway.attemptAgreementSubmission(agreement);
     }

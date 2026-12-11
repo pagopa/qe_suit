@@ -7,4 +7,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 public interface Dialog extends Component {
     @XPath(".//button[normalize-space()='Conferma']")
     Button confirmBtn();
+
+    @XPath(".//*[contains(@class,'MuiDialogContent-root')]")
+    Label messageContent();
 }

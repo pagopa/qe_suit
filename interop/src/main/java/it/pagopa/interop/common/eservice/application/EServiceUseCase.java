@@ -56,7 +56,18 @@ public class EServiceUseCase {
     }
 
     public void archiveEService(EService eService, GracePeriodDays gracePeriodDays) {
-        eServiceGateway.archiveEService(eService.getRef(), gracePeriodDays);
+        // TODO durante un merge c'erano 2 metodi archiveEService uno con e uno senza polling success.
+        // Per maggiore retro compatibilità conviene chiamare tryToArchiveEService, ma andrebbe gestita
+        // meglio questa incoerenza semantica
+        eServiceGateway.tryToArchiveEService(eService.getRef(), gracePeriodDays);
+    }
+
+    public void tryToArchiveEService(EService eService, GracePeriodDays gracePeriodDays) {
+        eServiceGateway.tryToArchiveEService(eService.getRef(), gracePeriodDays);
+    }
+
+    public void requestEServiceArchiving(EService eService, GracePeriodDays gracePeriodDays) {
+        eServiceGateway.requestEServiceArchiving(eService.getRef(), gracePeriodDays);
     }
 
     public void cloneEService(EService eService) {

@@ -1,0 +1,423 @@
+package it.pagopa.interop.suite.contract;
+
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
+import it.pagopa.application.context.EntityStore;
+import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.agreement.domain.Agreement;
+import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
+import it.pagopa.interop.common.delegation.domain.DelegationState;
+import it.pagopa.interop.common.eservice.domain.EService;
+import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.journey.application.InteropJourney;
+import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
+import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
+import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
+import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
+import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
+import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.*;
+import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
+import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.ConsumerPurposeTemplateCatalogPage;
+import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestConstructor;
+
+import java.util.stream.Stream;
+
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
+@SpringBootTest(classes = {
+        TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class })
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
+@Tag("aoo-uo-attributes")
+@DisplayName("Web Contract Test - AOO and UO names on web components")
+public class WebAooUoNameComponentsContractTest {
+
+    private final WebBrowserContractValidator webContractValidator;
+    private final InteropJourney interopJourney;
+    private final EntityStore entityStore;
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO-UO in pagina catalogo e-service")
+    Stream<DynamicTest> aooUoNamesInEServiceCatalogContractTests() {
+        // TODO Data preparation: servono nel catalogo e-service di AOO e UO, tenant connesso è secondario
+        Tenant consumer = Tenant.COMUNE_DI_MILANO;
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(EServiceCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica componenti dropdown e titolo card con nomi AOO e UO",
+                                page -> {
+                                    page.searchByName().fill("nome AOO");
+                                    page.searchButton().click();
+                                    page.searchByProvider().openButton().click();
+                                },
+                                page -> {
+                                    // Verifica che il dropdown contenga i nomi AOO e UO su 2 righe
+                                    //page.searchByProvider()
+                                    // Scorri le card degli e-service e controlla nome AOO e UO nel titolo
+                                    //page.eServiceCards().get(i)
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO-UO in pagina richieste fruizione inoltrate")
+    Stream<DynamicTest> aooUoNamesInConsumerAgreementListContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+
+        String eServiceName = entityStore.getLastOrThrow(EService.class).getName();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerAgreementsListPage.class, "")
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
+                                page -> {
+                                    page.eServiceFilterInput().fill(eServiceName);
+                                },
+                                page -> {
+                                    // Verifica colonna Erogatore con nomi AOO e UO su 2 righe
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO sotto ente in pagina dettagli accordo fruizione")
+    Stream<DynamicTest> aooUoUnderTenantNamesInConsumerAgreementDetailsContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO
+        Tenant uoConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(uoConsumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+        Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(uoConsumer), uoConsumer)
+                .on(ConsumerAgreementDetailsPage.class, agreement.getId().toString())
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica campo con nome AOO e UO sotto ente",
+                                page -> {
+                                },
+                                page -> {
+                                    page.producerNameLabel().readAndAssert("AOO - Ente");
+                                    page.consumerNameLabel().readAndAssert("UO - Ente");
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO sotto AOO in pagina dettagli accordo fruizione")
+    Stream<DynamicTest> aooUoUnderAooNamesInConsumerAgreementDetailsContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO
+        Tenant uoConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(uoConsumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+        Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(uoConsumer), uoConsumer)
+                .on(ConsumerAgreementDetailsPage.class, agreement.getId().toString())
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica campo con nome AOO e UO sotto AOO",
+                                page -> {
+                                },
+                                page -> {
+                                    page.producerNameLabel().readAndAssert("AOO - Ente");
+                                    page.consumerNameLabel().readAndAssert("UO - AOO - Ente");
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina fruizione template finalità")
+    Stream<DynamicTest> aooUoNamesOnConsumerPurposeTemplateCatalogContractTests() {
+        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .createPurposeTemplate(aooConsumer, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate aooPurposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+
+        interopJourney
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .createPurposeTemplate(uoConsumer1, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate uoPurposeTemplate1 = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+        interopJourney
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .createPurposeTemplate(uoConsumer2, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate uoPurposeTemplate2 = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(aooConsumer), aooConsumer)
+                .on(ConsumerPurposeTemplateCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica footer card con nome AOO",
+                                page -> {
+                                    page.setNameFilter(aooPurposeTemplate.getTitle());
+                                    page.nameFilter().button().click();
+                                },
+                                page -> {
+                                    // TODO inserire nomi esatti attesi
+                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("AOO");
+                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("Ente");
+                                }
+                        ),
+                        new WebScenario<>("Verifica footer card con nome UO sotto ente",
+                                page -> {
+                                    page.setNameFilter(uoPurposeTemplate1.getTitle());
+                                    page.nameFilter().button().click();
+                                },
+                                page -> {
+                                    // TODO inserire nomi esatti attesi
+                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
+                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("Ente");
+                                }
+                        ),
+                        new WebScenario<>("Verifica footer card con nome UO sotto AOO",
+                                page -> {
+                                    page.setNameFilter(uoPurposeTemplate2.getTitle());
+                                    page.nameFilter().button().click();
+                                },
+                                page -> {
+                                    // TODO inserire nomi esatti attesi
+                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
+                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("AOO - Ente");
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina richieste fruizione ricevute")
+    Stream<DynamicTest> aooUoNamesInProducerAgreementListContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                )
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                )
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(ProducerAgreementListPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e colonna tabella",
+                                page -> {
+                                    page.eServiceFilterInput().selectOption(eService.getName());
+                                    page.consumerFilterInput().openButton().click();
+                                },
+                                page -> {
+                                    // Verificare nomi UO e AOO nel dropdown menu aperto
+                                    // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
+                                    //page.resultList().readCurrentRows().get(0).get(1).
+                                    // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
+                                    // da controllare in tabella
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina finalità ricevute")
+    Stream<DynamicTest> aooUoNamesInProducerPurposeListContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE)
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE)
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE);
+
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(ProducerPurposesListPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e colonna tabella",
+                                page -> {
+                                    page.eServiceFilterInput().selectOption(eService.getName());
+                                },
+                                page -> {
+                                    // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
+                                    //page.resultList().readCurrentRows().get(0).get(1).
+                                    // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
+                                    // da controllare in tabella
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
+    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(aooProducer)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .withProducer(uoProducer1)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .withProducer(uoProducer2)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(aooProducer), aooProducer)
+                .on(ProducerEServiceTemplatesCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
+                                page -> {
+                                    // TODO selezionare 3 creatori: AOO e UO, lasciare il menu aperto
+                                    page.creatorFilterInput().openButton();
+                                    page.creatorFilterInput().menu().checkItem("AOO");
+                                    page.creatorFilterInput().menu().checkItem("UO sotto ente");
+                                    page.creatorFilterInput().menu().checkItem("UO sotto AOO");
+                                },
+                                page -> {
+                                    // TODO controllare che il dropdown menu ha i nomi attesi AOO e UO su 2 righe
+                                    // Controllare intestazione della card per i nomi attesi AOO e UO
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Modale richiesta di archiviazione con nome AOO e UO")
+    @ResourceLock("producer-delegation-availability:COMUNE_DI_POZZALLO")
+    Stream<DynamicTest> archivingRequestModalWithAooUoNamesContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO e UO
+        Tenant delegate = Tenant.COMUNE_DI_POZZALLO;
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        interopJourney.createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                .delegator(producer)
+                .delegate(delegate)
+                .eServiceRef(eService.getRef())
+                .targetState(DelegationState.ACTIVE)
+                .build());
+
+        return webContractValidator
+                .as(User.getTenantAdmin(delegate), delegate)
+                .on(EServiceViewPage.class,
+                        eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString()
+                )
+                .tests(Stream.of(
+                        new WebScenario<>("Modale richiesta di archiviazione con nome AOO e UO",
+                                page -> {
+                                    page.openArchivingConfirmationDialog();
+                                },
+                                page -> {
+                                    // Verifica creatore nel footer nome composto su 2 righe
+                                    String subunitName = "Nome della AOO / UO";
+                                    Assertions.assertThat(
+                                            page.archivingConfirmationDialog().messageContent().read()
+                                    ).as("Messaggio della conferma di richiesta di archiviazione")
+                                            .contains(subunitName);
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica badge attributo esteso IPA per AOO e UO")
+    Stream<DynamicTest> extendedAttributeBadgeForAooUoContractTests() {
+        Tenant tenant = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        String ipaAttributeName = "IPA-1"; // TODO Data preparation scoprire quale sarà il nome esatto
+        return webContractValidator
+                .as(User.getTenantAdmin(tenant), tenant)
+                .on(TenantDataAndAttributesPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica badge attributo esteso IPA per AOO e UO",
+                                page -> {
+                                },
+                                page -> {
+                                    var attribute = page.certifiedAttributeItems().stream()
+                                            .filter(item -> ipaAttributeName.equals(item.name().read()))
+                                            .findFirst()
+                                            .orElseThrow(() -> new AssertionError("Attributo certificato " + ipaAttributeName + " non trovato"));
+                                    Assertions.assertThat(attribute.extendedAttributeBadge().exists(FindPolicy.PRESENT))
+                                            .as("Badge Attributo esteso per " + ipaAttributeName)
+                                            .isTrue();
+                                }
+                        )
+                ));
+    }
+}

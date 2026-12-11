@@ -1,5 +1,7 @@
 package it.pagopa.interop.common.eservice.infrastructure.cucumber;
 
+import it.pagopa.application.context.EntityStore;
+import it.pagopa.interop.common.attribute.application.AttributeUseCase;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.datatable.DataTableTypeRegistry;
 import io.cucumber.datatable.DataTableTypeRegistryTableConverter;
@@ -202,7 +204,7 @@ class EServiceCreationJourneyStepsTest {
         var factory = mock(EServiceRequestFactory.class);
         var useCase = mock(EServiceDescriptorUseCase.class);
         var configurationMapper = mock(EServicePreparationConfigurationMapper.class);
-        var steps = new EServiceCreationJourneySteps(journey, useCase, factory, configurationMapper);
+        var steps = new EServiceCreationJourneySteps(journey, useCase, factory, configurationMapper, mock(EntityStore.class), mock(AttributeUseCase.class));
         var command = mock(UpdateEServiceDescriptorCommand.class, RETURNS_SELF);
         doAnswer(invocation -> {
             Consumer<UpdateEServiceDescriptorCommand> commandConfig = invocation.getArgument(0);
@@ -234,5 +236,53 @@ class EServiceCreationJourneyStepsTest {
     public static class OtherConfiguration {
         public Tenant producer;
         public EServiceMode mode;
+    }
+
+    @Test
+    void createsEServiceRequiringCertifiedAttributeRetrievedByName() {
+        var journey = mock(InteropJourney.class, RETURNS_SELF);
+        var useCase = mock(AttributeUseCase.class);
+        var attribute = it.pagopa.interop.common.attribute.domain.Attribute.builder()
+                .id(java.util.UUID.randomUUID())
+                .name("IPA")
+                .kind(it.pagopa.interop.common.attribute.domain.AttributeKind.CERTIFIED)
+                .build();
+        when(useCase.getCertifiedAttributeByName("IPA")).thenReturn(attribute);
+        var steps = new EServiceCreationJourneySteps(journey, mock(EServiceDescriptorUseCase.class),
+                mock(EServiceRequestFactory.class), mock(EServicePreparationConfigurationMapper.class),
+                mock(EntityStore.class), useCase);
+        var command = new it.pagopa.interop.bff.eservice.application.BffUpdateEServiceDescriptorCommand();
+        doAnswer(invocation -> {
+            Consumer<UpdateEServiceDescriptorCommand> commandConfig = invocation.getArgument(0);
+            commandConfig.accept(command);
+            return journey;
+        }).when(journey).updateDescriptor(any(Consumer.class), eq(EServiceDescriptorState.PUBLISHED));
+
+        steps.createEService(EServiceDescriptorState.PUBLISHED, Tenant.COMUNE_DI_MILANO, "IPA");
+
+        var order = inOrder(journey, useCase);
+        order.verify(journey).withProducer(Tenant.COMUNE_DI_MILANO);
+        order.verify(useCase).getCertifiedAttributeByName("IPA");
+        order.verify(journey).createEService(EServiceDescriptorState.DRAFT);
+        verify(journey, never()).createCertifiedAttribute();
+        assertThat(command.getBffPayload().getAttributes().getCertified()).singleElement()
+                .satisfies(group -> assertThat(group).singleElement()
+                        .satisfies(seed -> assertThat(seed.getId()).isEqualTo(attribute.getId())));
+    }
+
+    @Test
+    void doesNotCreateEServiceWhenCertifiedAttributeLookupFails() {
+        var journey = mock(InteropJourney.class, RETURNS_SELF);
+        var attributes = mock(AttributeUseCase.class);
+        when(attributes.getCertifiedAttributeByName("missing"))
+                .thenThrow(new IllegalStateException("missing attribute"));
+        var steps = new EServiceCreationJourneySteps(journey, mock(EServiceDescriptorUseCase.class),
+                mock(EServiceRequestFactory.class), mock(EServicePreparationConfigurationMapper.class),
+                mock(EntityStore.class), attributes);
+
+        assertThatThrownBy(() -> steps.createEService(
+                EServiceDescriptorState.PUBLISHED, Tenant.COMUNE_DI_MILANO, "missing"))
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining("missing attribute");
+        verify(journey, never()).createEService(any(EServiceDescriptorState.class));
     }
 }
