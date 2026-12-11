@@ -59,23 +59,23 @@ public class WebEServiceCatalogMockContractTest {
                 .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
                 .on(EServiceCatalogPage.class)
                 .tests(Stream.of(
-                        new WebScenario<>("Should show the no suggestions card title",
+                        new WebScenario<>("Verifica titolo della card senza suggerimenti",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> page.featuredPanel().noSuggestionsTitle()
                                         .readAndAssert(FeaturedEServicesPanel.NO_SUGGESTIONS_TITLE)),
-                        new WebScenario<>("Should show the no suggestions message",
+                        new WebScenario<>("Verifica messaggio senza suggerimenti",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page ->
                             Assertions.assertThat(page.featuredPanel().noSuggestionsMessage().read())
-                                        .as("No suggestions message")
+                                        .as("Messaggio senza suggerimenti")
                                         .isNotNull()
                                         .startsWith(FeaturedEServicesPanel.NO_SUGGESTIONS_FRAGMENT)),
-                        new WebScenario<>("Should not show any featured e-service card",
+                        new WebScenario<>("Verifica assenza di card di e-service in evidenza",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> Assertions.assertThat(page.featuredPanel().goToEServiceLinks())
-                                        .as("Featured e-service cards")
+                                        .as("Card degli e-service in evidenza")
                                         .isEmpty()),
-                        new WebScenario<>("Should still show the use cases section",
+                        new WebScenario<>("Verifica presenza della sezione casi d’uso",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> page.featuredPanel().useCasesSection().title()
                                         .readAndAssert(FeaturedEServicesPanel.USE_CASES_TITLE))
@@ -93,20 +93,20 @@ public class WebEServiceCatalogMockContractTest {
                 .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
                 .on(EServiceCatalogPage.class)
                 .tests(Stream.of(
-                        new WebScenario<>("Should show the use cases error title",
+                        new WebScenario<>("Verifica titolo di errore dei casi d’uso",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> page.featuredPanel().useCasesErrorTitle()
                                         .readAndAssert(FeaturedEServicesPanel.USE_CASES_ERROR_TITLE)),
-                        new WebScenario<>("Should show the temporary loading error message",
+                        new WebScenario<>("Verifica messaggio di errore temporaneo di caricamento",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> Assertions.assertThat(page.featuredPanel().useCasesErrorMessage().read())
-                                        .as("Use cases error message")
+                                        .as("Messaggio di errore dei casi d’uso")
                                         .isNotNull()
                                         .contains(FeaturedEServicesPanel.USE_CASES_ERROR_FRAGMENT)),
-                        new WebScenario<>("Should invite to explore the suggested e-services",
+                        new WebScenario<>("Verifica invito a esplorare gli e-service suggeriti",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> Assertions.assertThat(page.featuredPanel().suggestionsHint().read())
-                                        .as("Suggestions hint")
+                                        .as("Invito ai suggerimenti")
                                         .isNotNull()
                                         .contains(FeaturedEServicesPanel.SUGGESTIONS_HINT_FRAGMENT))
                 ));

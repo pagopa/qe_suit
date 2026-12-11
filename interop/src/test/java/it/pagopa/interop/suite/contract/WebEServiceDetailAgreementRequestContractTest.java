@@ -90,10 +90,10 @@ public class WebEServiceDetailAgreementRequestContractTest {
 
         // La verifica dei bottoni è fatta dal delegato (Comune B)
         return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Should show the request agreement button to the delegate",
+                new WebScenario<>("Verifica bottone Richiedi fruizione per il delegato",
                         page -> {},
                         page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
-                new WebScenario<>("Should show the view request button to the delegate",
+                new WebScenario<>("Verifica bottone Visualizza richiesta per il delegato",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT))
         ));
@@ -107,11 +107,11 @@ public class WebEServiceDetailAgreementRequestContractTest {
         EService eService = publishEService();
 
         return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Should be able to request the agreement when requirements are met",
+                new WebScenario<>("Verifica Richiedi fruizione abilitato con requisiti soddisfatti",
                         page -> {},
                         page -> Assertions.assertThat(page.agreementButton().isDisabled())
                                 .as("'Richiedi fruizione' abilitato").isFalse()),
-                new WebScenario<>("Should not see the missing attributes alert when requirements are met",
+                new WebScenario<>("Verifica assenza dell’avviso attributi mancanti con requisiti soddisfatti",
                         page -> {},
                         page -> Assertions.assertThat(page.missingAttributesAlert().exists())
                                 .as("Alert attributi mancanti").isFalse())
@@ -136,18 +136,18 @@ public class WebEServiceDetailAgreementRequestContractTest {
         EService eService = entityStore.getLastOrThrow(EService.class);
 
         return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Should see the missing attributes alert",
+                new WebScenario<>("Verifica avviso attributi mancanti",
                         page -> {},
                         page -> Assertions.assertThat(page.missingAttributesAlert().read())
                                 .as("Alert attributi mancanti")
                                 .contains(EServiceDetailPage.MISSING_ATTRIBUTES_FRAGMENT)),
                 // Figma p36/p62: senza attributi richiesti il bottone "Richiedi fruizione" non è presente
-                new WebScenario<>("Should not show the agreement request button without the required attributes",
+                new WebScenario<>("Verifica assenza di Richiedi fruizione senza gli attributi richiesti",
                         page -> {
                         },
                         page -> Assertions.assertThat(page.agreementButton().exists())
                                 .as("Bottone 'Richiedi fruizione'").isFalse()),
-                new WebScenario<>("Should open the entry requirements tab from the missing attributes alert",
+                new WebScenario<>("Verifica apertura della tab Requisiti di accesso dall’avviso attributi mancanti",
                         page -> page.missingAttributesLink().click(),
                         page -> Assertions.assertThat(page.entryRequirementsTab().isActive())
                                 .as("Tab 'Requisiti di accesso' attiva").isTrue())

@@ -91,10 +91,10 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica dettaglio con richiesta di fruizione in bozza (Figma p59)")
     Stream<DynamicTest> draftAgreement() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should show the complete request button",
+                new WebScenario<>("Verifica bottone Completa richiesta",
                         page -> {},
                         page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
-                new WebScenario<>("Should still show the request agreement button",
+                new WebScenario<>("Verifica presenza del bottone Richiedi fruizione",
                         page -> {},
                         page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT))
         ));
@@ -106,13 +106,13 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica dettaglio con richiesta di fruizione attiva (Figma p61)")
     Stream<DynamicTest> activeAgreement() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should show the view request button",
+                new WebScenario<>("Verifica bottone Visualizza richiesta",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Should not show the request agreement button",
+                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
                         page -> {},
                         page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Request agreement button").isFalse())
+                                .as("Bottone Richiedi fruizione").isFalse())
         ));
     }
 
@@ -122,21 +122,21 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica dettaglio con richiesta aggiornabile a nuova versione (Figma p64-p65)")
     Stream<DynamicTest> upgradableAgreement() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should show the view request button",
+                new WebScenario<>("Verifica bottone Visualizza richiesta",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Should show the upgrade to new version button",
+                new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
                         page -> {},
                         page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                new WebScenario<>("Should show the new version available alert",
+                new WebScenario<>("Verifica avviso nuova versione disponibile",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
-                                .as("Detail alerts")
+                                .as("Avvisi della pagina")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_NEW_VERSION_AVAILABLE_FRAGMENT))),
-                new WebScenario<>("Should open the agreement upgrade dialog",
+                new WebScenario<>("Verifica apertura del dialog di aggiornamento della richiesta",
                         page -> page.upgradeAgreementButton().click(),
                         page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
-                new WebScenario<>("Should show cancel and upgrade actions in the upgrade dialog",
+                new WebScenario<>("Verifica azioni Annulla e Aggiorna nel dialog di aggiornamento",
                         page -> page.upgradeAgreementButton().click(),
                         page -> {
                             AgreementUpgradeDialog dialog = page.agreementUpgradeDialog();
@@ -152,16 +152,16 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica dettaglio di versione in archiviazione senza richiesta (Figma p66)")
     Stream<DynamicTest> archivingVersionWithoutAgreement() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should show the archiving alert that blocks new requests",
+                new WebScenario<>("Verifica avviso di archiviazione che blocca nuove richieste",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
-                                .as("Detail alerts")
+                                .as("Avvisi della pagina")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
-                new WebScenario<>("Should not show the request agreement button",
+                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
                         page -> {},
                         page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Request agreement button").isFalse()),
-                new WebScenario<>("Should show the link to the latest version",
+                                .as("Bottone Richiedi fruizione").isFalse()),
+                new WebScenario<>("Verifica link Vedi ultima versione",
                         page -> {},
                         page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION))
         ));
@@ -173,13 +173,13 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica dettaglio di versione in archiviazione con richiesta aggiornabile (Figma p67)")
     Stream<DynamicTest> archivingVersionWithUpgradableAgreement() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should show the upgrade to new version button",
+                new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
                         page -> {},
                         page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                new WebScenario<>("Should show the archiving alert pointing to the new version",
+                new WebScenario<>("Verifica avviso di archiviazione che rimanda alla nuova versione",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
-                                .as("Detail alerts")
+                                .as("Avvisi della pagina")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_ONLY_NEW_VERSION_FRAGMENT)))
         ));
     }
@@ -190,13 +190,13 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica requisito certificato posseduto (Figma: stato verde)")
     Stream<DynamicTest> certifiedRequirementOwned() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should tell the tenant it owns at least one of the attributes",
+                new WebScenario<>("Verifica messaggio attributo posseduto (verde)",
                         EServiceDetailPage::openEntryRequirementsTab,
                         page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_SATISFIED_HINT)),
-                new WebScenario<>("Should mark only the owned attribute",
+                new WebScenario<>("Verifica segno solo sull’attributo posseduto",
                         EServiceDetailPage::openEntryRequirementsTab,
                         page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
-                                .as("Owned attribute marks").hasSize(1))
+                                .as("Segni degli attributi posseduti").hasSize(1))
         ));
     }
 
@@ -206,13 +206,13 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica requisito certificato non posseduto (Figma: stato rosso)")
     Stream<DynamicTest> certifiedRequirementMissing() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should tell the tenant it owns none of the attributes",
+                new WebScenario<>("Verifica messaggio nessun attributo posseduto (rosso)",
                         EServiceDetailPage::openEntryRequirementsTab,
                         page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_MISSING_HINT)),
-                new WebScenario<>("Should not mark any attribute as owned",
+                new WebScenario<>("Verifica nessun attributo segnato come posseduto",
                         EServiceDetailPage::openEntryRequirementsTab,
                         page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
-                                .as("Owned attribute marks").isEmpty())
+                                .as("Segni degli attributi posseduti").isEmpty())
         ));
     }
 
@@ -222,11 +222,11 @@ public class WebEServiceDetailMockContractTest {
     @DisplayName("Verifica requisito verificato da verificare (Figma: stato giallo)")
     Stream<DynamicTest> verifiedRequirementToVerify() {
         return onDetail(V1, Stream.of(
-                new WebScenario<>("Should tell the tenant the producer has to verify the attributes",
+                new WebScenario<>("Verifica messaggio attributi da verificare dall’erogatore (giallo)",
                         EServiceDetailPage::openEntryRequirementsTab,
                         page -> Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
                                 .extracting(card -> card.read())
-                                .as("Requirement cards")
+                                .as("Card dei requisiti")
                                 .anyMatch(text -> text.contains(EServiceEntryRequirementsPanel.VERIFIED_REQUIREMENT_LABEL)
                                         && text.contains(EServiceEntryRequirementsPanel.REQUIREMENT_TO_VERIFY_HINT_FRAGMENT)))
         ));
@@ -235,7 +235,7 @@ public class WebEServiceDetailMockContractTest {
     private static void assertRequirementHint(EServiceDetailPage page, String hint) {
         Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
                 .extracting(card -> card.read())
-                .as("Requirement cards")
+                .as("Card dei requisiti")
                 .anyMatch(text -> text.contains(hint));
     }
 
