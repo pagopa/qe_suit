@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.mittente.infrastructure.page.component.ComboChannelsSection;
 import it.pagopa.send.web.mittente.infrastructure.page.component.ComboDocumentsSection;
 import it.pagopa.send.web.mittente.infrastructure.page.component.ComboOverviewSection;
@@ -38,12 +37,8 @@ public interface MittenteComboDetailsPage extends Page {
 
     ComboChannelsSection channelsSection();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @Override
     default void assertLoaded() {
-        oneTrustBanner().filter(b -> b.get().isPresent()).ifPresent(OneTrustBanner::accept);
-
         SoftAssertions softly = new SoftAssertions();
         softly.assertThatCode(() -> overviewSection().assertLoaded())
                 .as("Caricamento Sezione Overview")
