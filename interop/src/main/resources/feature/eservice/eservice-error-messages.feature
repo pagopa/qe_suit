@@ -267,7 +267,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega attiva
     And un admin appartenente all'erogatore PagoPA
-    When il delegato richiede al delegante l'archiviazione dell'e-service con un periodo di preavviso di 60 giorni e una motivazione valida
+    When l'utente richiede al delegante l'archiviazione dell'e-service con un periodo di preavviso di 60 giorni e una motivazione valida
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND
@@ -283,7 +283,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And un admin appartenente al delegato Comune di Pozzallo
     And una richiesta di archiviazione dell'intero e-service inoltrata al delegante con 60 giorni di preavviso e una motivazione valida
     And un admin appartenente all'erogatore PagoPA
-    When il delegato tenta di annullare la richiesta di archiviazione dell'intero e-service
+    When l'utente tenta di annullare la richiesta di archiviazione dell'intero e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND
@@ -297,7 +297,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" delegato in erogazione dal Comune di Milano al Comune di Pozzallo con delega attiva
     And un admin appartenente all'erogatore PagoPA
-    When il delegato richiede al delegante l'archiviazione della versione 1 dell'e-service con 60 giorni di preavviso e una motivazione valida
+    When l'utente richiede al delegante l'archiviazione della versione 1 dell'e-service con 60 giorni di preavviso e una motivazione valida
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__POST_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND
@@ -315,7 +315,7 @@ Feature: Messaggi di errore durante la gestione degli e-service
     And un admin appartenente al delegato Comune di Pozzallo
     And una richiesta di archiviazione della versione 1 dell'e-service inoltrata al delegante con 60 giorni di preavviso e una motivazione valida
     And un admin appartenente all'erogatore PagoPA
-    When il delegato tenta di annullare la richiesta di archiviazione della versione 1 dell'e-service
+    When l'utente tenta di annullare la richiesta di archiviazione della versione 1 dell'e-service
     Then il messaggio di errore corrisponde al caso "CATALOG_OPERATION_FORBIDDEN__DELETE_ESERVICES_E_SERVICE_ID_DESCRIPTORS_DESCRIPTOR_ID_SUBMIT_DELEGATED_ARCHIVING"
 
   # NON REPLICABILE A FRONTEND

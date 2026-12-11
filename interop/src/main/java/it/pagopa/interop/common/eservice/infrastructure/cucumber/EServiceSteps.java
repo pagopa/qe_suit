@@ -176,6 +176,7 @@ public class EServiceSteps {
     }
 
     @When("il delegato richiede al delegante l'archiviazione dell'{currentEService} con un periodo di preavviso di {gracePeriodDays} giorni e una motivazione valida")
+    @When("l'utente richiede al delegante l'archiviazione dell'{currentEService} con un periodo di preavviso di {gracePeriodDays} giorni e una motivazione valida")
     public void attemptDelegatedArchivingRequest(EService eService, GracePeriodDays gracePeriodDays) {
         eServiceUseCase.attemptDelegatedArchivingRequest(eService, gracePeriodDays);
     }
@@ -213,11 +214,13 @@ public class EServiceSteps {
     }
 
     @When("il delegato tenta di annullare la richiesta di archiviazione dell'intero {currentEService}")
+    @When("l'utente tenta di annullare la richiesta di archiviazione dell'intero {currentEService}")
     public void attemptCancelDelegatedEntireEServiceArchivingRequest(EService eService) {
         eServiceUseCase.attemptCancelDelegatedArchivingRequest(eService);
     }
 
     @When("il delegato richiede al delegante l'archiviazione della versione {int} dell'{currentEService} con {gracePeriodDays} giorni di preavviso e una motivazione valida")
+    @When("l'utente richiede al delegante l'archiviazione della versione {int} dell'{currentEService} con {gracePeriodDays} giorni di preavviso e una motivazione valida")
     public void attemptDelegatedDescriptorArchivingRequest(
             int version, EService eService, GracePeriodDays gracePeriodDays
     ) {
@@ -236,6 +239,7 @@ public class EServiceSteps {
     }
 
     @When("il delegato tenta di annullare la richiesta di archiviazione della versione {int} dell'{currentEService}")
+    @When("l'utente tenta di annullare la richiesta di archiviazione della versione {int} dell'{currentEService}")
     public void attemptCancelDelegatedDescriptorArchivingRequest(int version, EService eService) {
         descriptorUseCase.attemptCancelDelegatedArchivingRequest(eService, eService.getDescriptorOrThrow(version));
     }
