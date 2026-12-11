@@ -42,7 +42,6 @@ public interface ProducerEServiceTemplateEditPage extends Page {
 
     EServiceTemplateGeneralDataCompiledStep generalInfoStep();
 
-
     @XPath("//div[@role='dialog']")
     ExitConfirmationDialog exitConfirmationDialog();
 
