@@ -92,4 +92,15 @@ public interface EServiceEntryRequirementsPanel extends Component {
 
     @XPath(".//*[contains(@class, 'MuiCard-root')][.//*[starts-with(normalize-space(), '" + REQUIREMENT_PREFIX + "')]]")
     List<Label> certifiedRequirementCards();
+
+    //----------STATI DEL REQUISITO (Figma: verde posseduto, giallo da verificare, rosso non posseduto)---------
+    // Il colore è CSS: lo stato si riconosce dal testo che il Figma associa a ciascun colore
+    String REQUIREMENT_SATISFIED_HINT = "Possiedi almeno uno di questi attributi";
+    String REQUIREMENT_TO_VERIFY_HINT_FRAGMENT = "deve verificare se possiedi almeno uno di questi attributi";
+    String REQUIREMENT_MISSING_HINT = "Per ora non possiedi nessuno di questi attributi";
+    String VERIFIED_REQUIREMENT_LABEL = "Attributi Verificati";
+
+    // Spunta verde sugli attributi posseduti (Figma, mappata senza HTML: da confermare al primo run)
+    @XPath(".//*[contains(@class, 'MuiCard-root')]//*[@data-testid='CheckCircleIcon' or @data-testid='CheckCircleRoundedIcon']")
+    List<Label> ownedAttributeMarks();
 }

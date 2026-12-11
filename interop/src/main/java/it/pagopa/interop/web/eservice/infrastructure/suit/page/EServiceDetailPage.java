@@ -33,7 +33,7 @@ public interface EServiceDetailPage extends Page {
     String MISSING_ATTRIBUTES_FRAGMENT = "non possiede gli attributi necessari";
     // Stati versione da Figma (p66-73): versione superata da una più recente e versione sospesa
     String VERSION_STATE_DEPRECATED = "obsoleta";
-    String VERSION_STATE_SUSPENDED = "sospeso";
+    String VERSION_STATE_SUSPENDED = "sospesa";
     String BTN_REQUEST_AGREEMENT = "Richiedi fruizione";
     String BTN_VIEW_AGREEMENT = "Visualizza richiesta";
     String BTN_COMPLETE_AGREEMENT = "Completa richiesta";
@@ -99,7 +99,9 @@ public interface EServiceDetailPage extends Page {
     @XPath("//div[@role='dialog'][.//*[normalize-space()='" + AgreementUpgradeDialog.TITLE + "']]")
     AgreementUpgradeDialog agreementUpgradeDialog();
 
-    @XPath("//div[contains(@class, 'MuiDrawer-root')][.//*[normalize-space()='" + EServicePurposeTemplatesFiltersDrawer.SECTION_TARGET_TENANT + "']]")
+    // Individuato da titolo e bottone (non dall'etichetta del campo, che differisce dal Figma)
+    @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServicePurposeTemplatesFiltersDrawer.TITLE + "']]"
+            + "[.//button[normalize-space()='" + EServicePurposeTemplatesFiltersDrawer.BTN_APPLY_FILTERS + "']]")
     EServicePurposeTemplatesFiltersDrawer purposeTemplatesFiltersDrawer();
 
     //----------TAB (id stabili per suffisso: -T-<key> / -P-<key>)---------
@@ -133,7 +135,6 @@ public interface EServiceDetailPage extends Page {
     default void openPurposeTemplatesTab() {
         purposeTemplatesTab().click();
     }
-
     @XPath(".//div[@role='tabpanel'][contains(@id, '-P-entryRequirements')]")
     EServiceEntryRequirementsPanel entryRequirementsPanel();
 

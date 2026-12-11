@@ -24,6 +24,11 @@ public interface EServicePurposeTemplatesPanel extends Component {
     String RESULTS_COUNTER_PATTERN = "^\\d+ risultati$";
     String EMPTY_STATE_TITLE = "Non ci sono elementi da mostrare";
     String EMPTY_STATE_DESCRIPTION = "Al momento non è disponibile nessun template finalità";
+    // Intestazioni della tabella dei risultati (la quarta colonna, del bottone, è vuota)
+    String COLUMN_TEMPLATE_NAME = "Nome template finalità";
+    String COLUMN_CREATOR = "Nome creatore";
+    String COLUMN_TARGET = "Destinatario";
+    String BTN_GO_TO_TEMPLATE_PREFIX = "Vai al template";
 
     //----------HEADER---------
     @XPath(".//h2")
@@ -47,13 +52,38 @@ public interface EServicePurposeTemplatesPanel extends Component {
     @XPath(".//form//button[@type='submit'][normalize-space()='" + BTN_SEARCH + "']")
     Button searchButton();
 
-    // starts-with: con filtri applicati il testo diventa "Filtri avanzati N" (Figma p35)
-    @XPath(".//button[starts-with(normalize-space(), '" + BTN_ADVANCED_FILTERS + "')]")
+    // contains: con filtri applicati compare il badge numerico accanto alla scritta (es. "1 Filtri avanzati")
+    @XPath(".//button[contains(normalize-space(), '" + BTN_ADVANCED_FILTERS + "')]")
     Button filtersButton();
 
-    //----------RISULTATI (Figma p33; da confermare al primo run)---------
-    @XPath(".//*[contains(@class, 'MuiCard-root')]")
-    List<Label> templateCards();
+    // Badge con il numero dei filtri attivi (HTML: span.MuiBadge-badge accanto a "Filtri avanzati")
+    @XPath(".//span[contains(@class, 'MuiBadge-badge')]")
+    Label filtersBadge();
+
+    //----------RISULTATI (HTML: tabella con nome, creatore, destinatario e bottone "Vai al template")---------
+    @XPath(".//table//thead//th")
+    List<Label> tableHeaders();
+
+    @XPath(".//table//tbody/tr")
+    List<TemplateRow> templateRows();
+
+    // Prima riga: elemento singolo, letto con i retry del framework per attendere il caricamento della tabella
+    @XPath("(.//table//tbody/tr)[1]")
+    TemplateRow firstTemplateRow();
+
+    interface TemplateRow extends Component {
+        @XPath("./td[1]")
+        Label name();
+
+        @XPath("./td[2]")
+        Label creator();
+
+        @XPath("./td[3]")
+        Label target();
+
+        @XPath(".//button[starts-with(@aria-label, '" + BTN_GO_TO_TEMPLATE_PREFIX + "')]")
+        Button goToTemplateButton();
+    }
 
     //----------CONTATORE---------
     // Label "<N> risultati": ancorata alla parola fissa, mai al valore
