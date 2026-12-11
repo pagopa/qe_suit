@@ -7,9 +7,6 @@ Feature: Messaggi di errore durante il download del documento firmato e il caric
   Voglio sapere perché il download del documento firmato o il caricamento di un allegato sono stati rifiutati
   Per capire se il documento è disponibile o se devo correggere il file da allegare.
 
-  Background:
-    Given un admin appartenente al fruitore PagoPA
-
   Scenario: [ERROR_168] - Impossibilità di scaricare un documento firmato non ancora disponibile
   Data una richiesta di fruizione del fruitore attiva con un contratto generato e il documento firmato non ancora disponibile
   Quando l'erogatore tenta di scaricare il documento firmato della richiesta
