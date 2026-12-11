@@ -10,7 +10,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDet
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsGeneralInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 
 @Url("${interop.web.base-url}/erogazione/richieste/${agreementId}")
 public interface ProducerAgreementDetailsPage extends Page {

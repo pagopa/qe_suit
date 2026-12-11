@@ -15,11 +15,13 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.eservice.infrastructure.page.PurposeProducerDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -31,16 +33,17 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {
-                "channel.web.browser=chrome"
-        }
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webProducerPurposeDetailPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-public class WebPurposeProducerDetailsPageContractTest {
+public class WebProducerPurposeDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+
+    @Value("${channel.web.downloadDirectory}")
+    private String downloadFolder;
 
     /**
      * Verifies that the producer purpose details page shows the expected header, actions,
@@ -76,6 +79,8 @@ public class WebPurposeProducerDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+
                             softly.assertThat(page.backToPurposesButton().read())
                                     .as("Back to purposes button")
                                     .isEqualTo("Torna alle finalità");
@@ -123,6 +128,10 @@ public class WebPurposeProducerDetailsPageContractTest {
                             softly.assertThat(page.generalInfoSection().purposeDescriptionValue().read())
                                     .as("General info purpose description value")
                                     .isEqualTo(purpose.getDescription());
+                            softly.assertThat(page.generalInfoSection().downloadRiskAnalysisButton().read())
+                                    .as("General Info download risk analysis button")
+                                    .isEqualTo("Scarica analisi del rischio");
+                            page.generalInfoSection().downloadRiskAnalysisButton().testDownload(downloadFolder, 5);
                             softly.assertThat(page.generalInfoSection().goToAgreementLink().read())
                                     .as("General info agreement link text")
                                     .isEqualTo("Vai a richiesta di fruizione");

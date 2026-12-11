@@ -56,6 +56,7 @@ public class WebJUnitSuitConfig {
         BrowserSettings settings = BrowserSettings.of(
                 webSuitConfig.getBrowser(),
                 webSuitConfig.isHeadless(),
+                webSuitConfig.getDownloadDirectory(),
                 webSuitConfig.getArguments(),
                 webSuitConfig.getWaits().toSettings()
         );
