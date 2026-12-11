@@ -4,6 +4,7 @@ import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.bidi.browsingcontext.BrowsingContext;
@@ -89,18 +90,33 @@ class BrowserOperationsTest {
 
     @Test
     void bidiInputUsesNativeActionsWithoutClassicClickOrPerform() {
-        var driver = mock(WebDriver.class);
+        var driver = mock(
+                WebDriver.class,
+                withSettings().extraInterfaces(JavascriptExecutor.class)
+        );
+
         when(driver.getWindowHandle()).thenReturn("context");
+
         var input = mock(Input.class);
         var element = new RemoteWebElement();
         element.setId("test-element");
-        var operations = new BiDiBrowserOperations(driver, mock(BiDiNetworkMocking.class),
-                id -> mock(BrowsingContext.class), input);
+
+        var operations = new BiDiBrowserOperations(
+                driver,
+                mock(BiDiNetworkMocking.class),
+                id -> mock(BrowsingContext.class),
+                input
+        );
+
         operations.click(element);
+
         verify(input).perform(eq("context"), anyCollection());
+
         var actions = mock(Actions.class);
         when(actions.getSequences()).thenReturn(List.of());
+
         operations.perform(actions);
+
         verify(input).perform("context", List.of());
         verify(actions, never()).perform();
     }
