@@ -26,6 +26,7 @@ import org.springframework.test.context.TestConstructor;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_CATALOG_USE_CASES;
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_FEATURED_ESERVICES_CATALOG;
 
 /**
@@ -58,9 +59,14 @@ public class WebEServiceCatalogMockContractTest {
                 .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
                 .on(EServiceCatalogPage.class)
                 .tests(Stream.of(
+                        new WebScenario<>("Should show the no suggestions card title",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> page.featuredPanel().noSuggestionsTitle()
+                                        .readAndAssert(FeaturedEServicesPanel.NO_SUGGESTIONS_TITLE)),
                         new WebScenario<>("Should show the no suggestions message",
                                 EServiceCatalogPage::openFeaturedTab,
-                                page -> Assertions.assertThat(page.featuredPanel().noSuggestionsMessage().read())
+                                page ->
+                            Assertions.assertThat(page.featuredPanel().noSuggestionsMessage().read())
                                         .as("No suggestions message")
                                         .isNotNull()
                                         .startsWith(FeaturedEServicesPanel.NO_SUGGESTIONS_FRAGMENT)),
@@ -74,6 +80,50 @@ public class WebEServiceCatalogMockContractTest {
                                 page -> page.featuredPanel().useCasesSection().title()
                                         .readAndAssert(FeaturedEServicesPanel.USE_CASES_TITLE))
                 ));
+    }
+
+    /**
+     * Figma p29: tab "In evidenza" quando i casi d'uso non si possono caricare.
+     */
+    @ApiMock(UseCasesUnavailableMock.class)
+    @TestFactory
+    @DisplayName("Verifica contratto tab 'In evidenza' con casi d'uso non disponibili (mock)")
+    Stream<DynamicTest> featuredTabWithUseCasesUnavailable() {
+        return webContractValidator
+                .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
+                .on(EServiceCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Should show the use cases error title",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> page.featuredPanel().useCasesErrorTitle()
+                                        .readAndAssert(FeaturedEServicesPanel.USE_CASES_ERROR_TITLE)),
+                        new WebScenario<>("Should show the temporary loading error message",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> Assertions.assertThat(page.featuredPanel().useCasesErrorMessage().read())
+                                        .as("Use cases error message")
+                                        .isNotNull()
+                                        .contains(FeaturedEServicesPanel.USE_CASES_ERROR_FRAGMENT)),
+                        new WebScenario<>("Should invite to explore the suggested e-services",
+                                EServiceCatalogPage::openFeaturedTab,
+                                page -> Assertions.assertThat(page.featuredPanel().suggestionsHint().read())
+                                        .as("Suggestions hint")
+                                        .isNotNull()
+                                        .contains(FeaturedEServicesPanel.SUGGESTIONS_HINT_FRAGMENT))
+                ));
+    }
+
+    /**
+     * Casi d'uso non raggiungibili (errore di rete). Gli e-service in evidenza non sono mockati e arrivano dal BFF reale.
+     */
+    public static final class UseCasesUnavailableMock implements ApiMockScenario {
+        @Override
+        public void configure(ApiMockBuilder mock) {
+            mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");
+            mock.on(GET_CATALOG_USE_CASES)
+                    .id("use-cases-unavailable")
+                    .simulateNetworkError()
+                    .mustBeCalled();
+        }
     }
 
     /**
