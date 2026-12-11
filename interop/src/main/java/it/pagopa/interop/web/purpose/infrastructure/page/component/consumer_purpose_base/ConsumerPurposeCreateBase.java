@@ -14,7 +14,7 @@ public interface ConsumerPurposeCreateBase {
     Button backToPurposesButton();
 
     @XPath(".//h1")
-    it.frontend.e2e.framework.web.capability.core.Readable<String> pageTitle();
+    Label pageTitle();
 
     @XPath(".//p[normalize-space()='*Campi obbligatori']")
     Label mandatoryFieldsLabel();
