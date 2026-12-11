@@ -150,7 +150,7 @@ def _signatures(history: list[dict]) -> list[Signature]:
 class ProgressiveMatcher:
     """Learn from approved history and classify without training on current KO."""
 
-    def __init__(self, history: list[dict], *, ignore_rules=None):
+    def __init__(self, history: list[dict], *, ignore_rules=None, qa_history=None):
         self.history = [r for r in history if r.get('id_test') and r.get('error_log')]
         self.miner = _miner()
         self.cluster_members: dict[int, list[dict]] = defaultdict(list)
@@ -162,7 +162,8 @@ class ProgressiveMatcher:
                 self.cluster_members[cluster.cluster_id].append(row)
         self.signatures = _signatures(self.history)
         self.ignore_rules = ignore_rules
-        self.qa_engine, self.qa_candidates = build_learning(self.history, ignore_rules=ignore_rules)
+        self.qa_engine, self.qa_candidates = build_learning(
+            self.history if qa_history is None else qa_history, ignore_rules=ignore_rules)
         self.last_review_reasons = ()
 
     def classify(self, test_id: str, error: str, *, suite: str | None = None) -> tuple[str, dict | None]:
