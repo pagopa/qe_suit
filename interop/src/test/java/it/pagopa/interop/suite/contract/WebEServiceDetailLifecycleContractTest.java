@@ -179,6 +179,53 @@ public class WebEServiceDetailLifecycleContractTest {
         ));
     }
 
+    /**
+     * Versione 1 superata dalla versione 2: un accordo attivo di un altro fruitore sulla v1
+     * fa sì che alla pubblicazione della v2 la v1 resti consultabile come "obsoleta" invece di essere archiviata.
+     */
+    @TestFactory
+    Stream<DynamicTest> checkDeprecatedVersionOnCatalog() {
+        EService published = publishEService();
+        interopJourney.withConsumer(Tenant.PAGO_PA, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
+        interopJourney.withProducer(PRODUCER, UserRole.ADMIN).addDescriptor(published, EServiceDescriptorState.PUBLISHED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        String firstVersionId = eService.getDescriptorOrThrow(1).getId().toString();
+
+        return webContractValidator
+                .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
+                .on(EServiceDetailPage.class, eService.getId().toString(), firstVersionId)
+                .tests(Stream.of(
+                        new WebScenario<>("Should see the deprecated state on a superseded version",
+                                page -> {},
+                                page -> {
+                                    Assertions.assertThat(page.versionButton().read().trim()).as("Version number").isEqualTo("1");
+                                    Assertions.assertThat(page.versionStateChip().text().read()).as("Version state")
+                                            .contains(EServiceDetailPage.VERSION_STATE_DEPRECATED);
+                                }),
+                        new WebScenario<>("Should see the link to the latest version on a superseded version",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                        new WebScenario<>("Should open the latest version from the link",
+                                page -> page.seeLatestVersionLink().click(),
+                                page -> Assertions.assertThat(page.versionButton().read().trim()).as("Version number").isEqualTo("2"))
+                ));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> checkSuspendedVersionOnCatalog() {
+        EService published = publishEService();
+        interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
+                .bringEServiceDescriptorToState(published, 1, EServiceDescriptorState.SUSPENDED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return onFirstVersion(eService, Stream.of(
+                new WebScenario<>("Should see the suspended state of the version",
+                        page -> {},
+                        page -> Assertions.assertThat(page.versionStateChip().text().read()).as("Version state")
+                                .isEqualTo(EServiceDetailPage.VERSION_STATE_SUSPENDED))
+        ));
+    }
+
     //==========SUPPORTO==========
 
     private EService publishEService() {
