@@ -89,6 +89,7 @@ class BffEServiceArchivingTransportTest {
         });
         when(api.approveDelegatedEServiceArchiving()).thenReturn(approve);
         when(approve.eServiceIdPath(ref.id())).thenReturn(approve);
+        when(approve.reqSpec(any())).thenReturn(approve);
         when(approve.execute(any())).thenAnswer(invocation -> {
             Function<Response, Response> handler = invocation.getArgument(0);
             return handler.apply(new ResponseBuilder().setStatusCode(204).build());
@@ -110,6 +111,7 @@ class BffEServiceArchivingTransportTest {
         var order = inOrder(submit, details, approve);
         order.verify(submit).execute(any());
         order.verify(details, times(2)).execute(any());
+        order.verify(approve).reqSpec(any());
         order.verify(approve).execute(any());
         assertThat(EservicesApi.SubmitDelegatedEServiceArchivingOper.REQ_URI)
                 .isEqualTo("/eservices/{eServiceId}/submitDelegatedArchiving");
