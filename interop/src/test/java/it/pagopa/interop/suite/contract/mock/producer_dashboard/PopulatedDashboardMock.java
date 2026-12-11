@@ -155,7 +155,7 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                 versionArchiving("Archivio", "2", 4, 62)
         );
 
-        int limit = 50;
+        int limit = 5;
         mock.on(GET_PRODUCER_DASHBOARD_ARCHIVING)
                 .id("dashboard-archiving")
                 .query("offset", 0)
