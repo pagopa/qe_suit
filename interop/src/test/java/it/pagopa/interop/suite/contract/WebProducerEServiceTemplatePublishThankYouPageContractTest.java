@@ -4,6 +4,7 @@ import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice_template.application.EServiceTemplateVersionUseCase;
+import it.pagopa.interop.common.eservice_template.application.command.PrepareEServiceTemplateForPublishingCommand;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -127,9 +128,12 @@ public class WebProducerEServiceTemplatePublishThankYouPageContractTest {
                 .withProducer(TENANT, UserRole.ADMIN)
                 .createEServiceTemplate(EServiceTemplateVersionState.DRAFT)
                 .get(EServiceTemplate.class);
+
         eServiceTemplateVersionUseCase.prepareVersionForPublishing(
-                eServiceTemplate,
-                eServiceTemplate.getLatestVersion()
+                new PrepareEServiceTemplateForPublishingCommand(
+                        eServiceTemplate,
+                        eServiceTemplate.getLatestVersion()
+                )
         );
         return eServiceTemplate;
     }
