@@ -20,6 +20,19 @@ class BffTenantRequestFactoryTest {
     private final TenantRequestFactory factory = new BffTenantRequestFactory();
 
     @Test
+    void delegationAvailabilityPayloadsAreIndependentAndKeepBothExplicitFlags() {
+        var requests = new BffTenantRequestFactory();
+        var producerDisabled = requests.delegationAvailabilityPayload(false, true);
+        var consumerDisabled = requests.delegationAvailabilityPayload(true, false);
+        assertThat(producerDisabled).isNotSameAs(consumerDisabled);
+        assertThat(producerDisabled.getIsDelegatedProducerFeatureEnabled()).isFalse();
+        assertThat(producerDisabled.getIsDelegatedConsumerFeatureEnabled()).isTrue();
+        assertThat(consumerDisabled.getIsDelegatedProducerFeatureEnabled()).isTrue();
+        assertThat(consumerDisabled.getIsDelegatedConsumerFeatureEnabled()).isFalse();
+        assertThat(requests.enableProducerDelegationPayload(false)).isEqualTo(consumerDisabled);
+    }
+
+    @Test
     @DisplayName("Il comando certified incapsula il payload e consente di modificare l'attributo")
     void shouldBuildCertifiedAttributeSeed() {
         UUID attrId = UUID.randomUUID();

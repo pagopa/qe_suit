@@ -8,6 +8,10 @@ public interface TenantJourney<SELF extends TenantJourney<SELF>> extends Journey
 
     SELF ensureProducerDelegationEnabled(Tenant tenant);
 
+    SELF ensureProducerDelegationDisabled(Tenant tenant);
+
+    SELF ensureConsumerDelegationDisabled(Tenant tenant);
+
     SELF assignCertifiedAttribute(TenantRef tenantRef);
 
     SELF assignCertifiedAttribute(TenantRef tenantRef, int nthAttribute);
