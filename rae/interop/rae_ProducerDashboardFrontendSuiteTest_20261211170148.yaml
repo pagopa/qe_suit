@@ -1294,13 +1294,29 @@ ko:
       Verificare nello stack trace quale asserzione fallisce dopo il passaggio al dettaglio dei
       consumi per fruitore. Esaminare la risoluzione dell’XPath relativo a E-service e confrontare
       il riepilogo delle richieste con il caricamento della lista.
+
+      Aggiornamento 11/12/2026:
+      Applicare QA-19755-run4-suite-only.patch per correggere gli XPath del riepilogo. Rieseguire lo
+      scenario in locale e confrontare il nuovo stack trace con quello della nightly. Verificare il
+      ritorno tramite breadcrumb Gestisci e-service dalla lista completa dei consumi per fruitore alla tab
+      Monitoraggio. Riprodurre manualmente in DEV il medesimo percorso.
     result: |
       La destinazione ha un titolo e vengono soddisfatte sei richieste senza violazioni. Dopo il
       caricamento delle righe, la lettura del valore E-service tramite versionValue restituisce
       null (riga 210 del test). Il KO è circoscritto alla lettura del riepilogo e non dimostra il
       mancato accesso alla lista. Probabile disallineamento del Page Object; verificare il DOM e
       il valore effettivamente mostrato prima di modificare il selettore.
-    link_prod_bug: ''
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 2: KO alle 19:44:50 CET, dopo il superamento delle
+      verifiche di versione e soglie personalizzate. Il test raggiunge il click sul breadcrumb;
+      assertLoaded fallisce alla riga 216 del test con timeout di 20 secondi e
+      ProducerEServiceMonitoringPage not loaded. MOCKED=7, violations=0 (log locale gruppo 2, righe
+      2922-2937). La prova manuale confermata dall’utente riproduce il ritorno alla tab predefinita invece
+      del Monitoraggio. Bug funzionale FE confermato; possibile perdita di tab=monitoring, non verificata
+      nell’URL finale. Bug di prodotto PIN-11842. Non alterare
+      l’asserzione di ritorno.
+    link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
     link_suite_bug: ''
   - id_test: WebProducerDashboardNavigationContractTest::navigateToMonitoring::L'erogatore accede al monitoraggio
       di Anagrafe, versione 3
@@ -1488,6 +1504,14 @@ ko:
       mock in DashboardNavigationMock. Confrontare il parametro producersIds aggiunto nella patch
       precedente con i parametri ammessi dalla GET getProducerPurposes dell’OpenAPI BFF develop
       (commit 3423dd2). Confrontare anche il mismatch della run precedente.
+
+      Aggiornamento 11/12/2026:
+      Applicare QA-19755-run4-suite-only.patch, rimuovendo producersIds dal mock
+      destination-pending-purposes e mantenendo limit=12 e matching rigoroso. Rieseguire in locale su DEV
+      senza parallelismo. Confrontare la query intercettata con GET /producers/purposes in bffApi.yml
+      (develop, commit 3423dd2, righe 5712-5766), ProviderPurposesList.page.tsx (dev, commit 9fea92b,
+      righe 84-94), purposeRouter.ts (116-132) e purposeService.ts (623-648). Verificare manualmente la
+      richiesta della lista Finalità ricevute in Network.
     result: |
       Il framework non inizializza junitWebPresentationGateway: getProducerPurposes: Unknown query
       parameter producersIds. Il parametro inserito nel mock destination-pending-purposes non è
@@ -1496,7 +1520,19 @@ ko:
       rimuovere soltanto producersIds dal mock mantenendo limit=12. Se il frontend continuerà a
       inviare il parametro extra, il matching dovrà rilevare la difformità; il risultato
       funzionale resta da accertare.
-    link_prod_bug: ''
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 4 (termine 19:56:51 CET): KO. Il setup ora riesce; la
+      richiesta GET contiene {limit=[12], offset=[0], producersIds=[<redacted>],
+      states=[WAITING_FOR_APPROVAL]}. Il mock destination-pending-purposes non viene soddisfatto:
+      MOCKED=4, UNEXPECTED=1, violations=1 (log locale gruppo 4, riga 2601). Il parametro producersIds non
+      è dichiarato in OpenAPI; il FE lo aggiunge esplicitamente, mentre il router non lo legge e il
+      servizio usa authData.organizationId. La GET reale della lista non filtrata in DEV conferma
+      producersIds=e79a24cd-8edc-441e-ae8d-e87c3aea0059 (correlationId
+      25828474-abb6-422f-8e11-04a03fe817c6). La variante con filtro stato è confermata dal log automatico;
+      non è stata fornita una cattura manuale separata. Difformità contrattuale FE confermata, senza
+      evidenza di malfunzionamento della risposta BFF. Bug di prodotto PIN-11843; non ampliare il mock.
+    link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11843
     link_suite_bug: ''
   - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToPurpose::Accesso al dettaglio della finalità
       selezionata
@@ -1782,6 +1818,14 @@ ko:
       mock in DashboardNavigationMock. Confrontare il parametro producersIds aggiunto nella patch
       precedente con i parametri ammessi dalla GET getProducerPurposes dell’OpenAPI BFF develop
       (commit 3423dd2). Confrontare anche il mismatch della run precedente.
+
+      Aggiornamento 11/12/2026:
+      Applicare QA-19755-run4-suite-only.patch, rimuovendo producersIds dal mock
+      destination-received-purposes e mantenendo limit=12 e matching rigoroso. Rieseguire in locale su DEV
+      senza parallelismo. Confrontare la query intercettata con GET /producers/purposes in bffApi.yml
+      (develop, commit 3423dd2, righe 5712-5766), ProviderPurposesList.page.tsx (dev, commit 9fea92b,
+      righe 84-94), purposeRouter.ts (116-132) e purposeService.ts (623-648). Verificare manualmente la
+      richiesta della lista Finalità ricevute in Network.
     result: |
       Il framework non inizializza junitWebPresentationGateway: getProducerPurposes: Unknown query
       parameter producersIds. Il parametro inserito nel mock destination-received-purposes non è
@@ -1790,7 +1834,18 @@ ko:
       rimuovere soltanto producersIds dal mock mantenendo limit=12. Se il frontend continuerà a
       inviare il parametro extra, il matching dovrà rilevare la difformità; il risultato
       funzionale resta da accertare.
-    link_prod_bug: ''
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 4 (termine 19:56:51 CET): KO. Il setup ora riesce; la
+      richiesta GET contiene {limit=[12], offset=[0], producersIds=[<redacted>]}. Il mock
+      destination-received-purposes non viene soddisfatto: MOCKED=4, UNEXPECTED=1, violations=1 (log
+      locale gruppo 4, riga 2513). Il parametro producersIds non è dichiarato in OpenAPI; il FE lo
+      aggiunge esplicitamente, mentre il router non lo legge e il servizio usa authData.organizationId. La
+      GET reale della lista non filtrata in DEV conferma producersIds=e79a24cd-8edc-441e-ae8d-e87c3aea0059
+      (correlationId 25828474-abb6-422f-8e11-04a03fe817c6). La variante con filtro stato è confermata dal
+      log automatico; non è stata fornita una cattura manuale separata. Difformità contrattuale FE
+      confermata, senza evidenza di malfunzionamento della risposta BFF. Bug di prodotto PIN-11843; non ampliare il mock.
+    link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11843
     link_suite_bug: ''
   - id_test: WebProducerDashboardNavigationContractTest::navigateToSaturationRate::L'erogatore consulta l'elenco completo
       dei consumi previsti
@@ -1815,12 +1870,25 @@ ko:
       Seguire il click verso la lista completa di saturazione e identificare il campo letto dal
       polling. Confrontare il selettore totalVersionsValue con il riepilogo del mocking e con il
       componente InformationContainer del frontend dev.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerSaturationRatePage. Applicare QA-19755-run4-suite-only.patch,
+      risalendo al contenitore padre dell’etichetta prima di selezionare il contenitore fratello del
+      valore. Rieseguire lo scenario in locale su DEV con parallelismo disabilitato, mantenendo le
+      asserzioni funzionali.
     result: |
       Dopo il click la pagina di destinazione ha un titolo; cinque richieste risultano soddisfatte
       senza violazioni. Il supplier del polling del totale delle versioni restituisce null e
       interrompe la verifica. Non è stato osservato un totale numerico errato. Probabile
       disallineamento dell’XPath o del rendering del riepilogo; acquisire DOM e valore
       visualizzato.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 2 (termine 19:45:01 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a riepilogo della saturazione e completare lo
+      scenario. Falso positivo della suite risolto localmente; da confermare nella prossima run completa.
+      Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerDashboardPaginationContractTest::nextPreviewPage::L'erogatore consulta le successive cinque
@@ -2034,12 +2102,25 @@ ko:
       Confrontare l’XPath relativo a «Soglia per fruitore» e «Modifica soglia» con la struttura
       InformationContainer prevista dal sorgente frontend dev e con i mock della lista già
       soddisfatti.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerEServiceMonitoringSaturationPage. Applicare
+      QA-19755-run4-suite-only.patch, risalendo al contenitore padre dell’etichetta prima di selezionare
+      il contenitore fratello del valore. Rieseguire lo scenario in locale su DEV con parallelismo
+      disabilitato, mantenendo le asserzioni funzionali.
     result: |
       Il selettore che cerca il pulsante «Modifica soglia» nel sibling di «Soglia per fruitore»
       non risolve un elemento cliccabile dopo i retry. MOCKED=2, violations=0. Il drawer non è
       stato aperto, quindi la modifica non è stata verificata. Il sorgente frontend prevede il
       pulsante per utenti non viewer; probabile disallineamento del selettore, da confermare con
       DOM e ruolo effettivo. Non rimuovere il controllo funzionale.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 2 (termine 19:45:01 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a apertura del drawer di modifica soglia e
+      completare lo scenario. Falso positivo della suite risolto localmente; da confermare nella prossima
+      run completa. Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerDashboardDetailNavigationContractTest::openTotalThresholdEditor::Modifica della soglia totale
@@ -2075,12 +2156,25 @@ ko:
       Confrontare l’XPath relativo a «Soglia totale» e «Modifica soglia» con la struttura
       InformationContainer prevista dal sorgente frontend dev e con i mock della lista già
       soddisfatti.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerEServiceMonitoringSaturationPage. Applicare
+      QA-19755-run4-suite-only.patch, risalendo al contenitore padre dell’etichetta prima di selezionare
+      il contenitore fratello del valore. Rieseguire lo scenario in locale su DEV con parallelismo
+      disabilitato, mantenendo le asserzioni funzionali.
     result: |
       Il selettore che cerca il pulsante «Modifica soglia» nel sibling di «Soglia totale» non
       risolve un elemento cliccabile dopo i retry. MOCKED=2, violations=0. Il drawer non è stato
       aperto, quindi la modifica non è stata verificata. Il sorgente frontend prevede il pulsante
       per utenti non viewer; probabile disallineamento del selettore, da confermare con DOM e
       ruolo effettivo. Non rimuovere il controllo funzionale.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 2 (termine 19:45:01 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a apertura del drawer di modifica soglia e
+      completare lo scenario. Falso positivo della suite risolto localmente; da confermare nella prossima
+      run completa. Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerMonitoringPollingContractTest::pauseAndResumeMonitoring::Sospensione e ripresa del polling
@@ -2424,11 +2518,24 @@ ko:
       Individuare la lettura che causa la NullPointerException nello stack trace e nel log di
       binding. Confrontare il selettore perConsumerThresholdValue con il componente
       InformationContainer del frontend dev e il riepilogo delle richieste della lista.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerEServiceMonitoringSaturationPage. Applicare
+      QA-19755-run4-suite-only.patch, risalendo al contenitore padre dell’etichetta prima di selezionare
+      il contenitore fratello del valore. Rieseguire lo scenario in locale su DEV con parallelismo
+      disabilitato, mantenendo le asserzioni funzionali.
     result: |
       Il valore della Soglia per fruitore è letto come null e normalize invoca String.replace sul
       valore nullo (riga 67 del test). MOCKED=2, violations=0. Il test si arresta nella verifica
       del riepilogo, non per un valore numerico effettivo difforme. Probabile problema di
       risoluzione dell’XPath; acquisire DOM e valore visibile per confermarlo.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 1 (termine 19:42:26 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a riepilogo della saturazione e completare lo
+      scenario. Falso positivo della suite risolto localmente; da confermare nella prossima run completa.
+      Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerDashboardSaturationContractTest::renderDefaultList::Rendering iniziale della lista dei consumi
@@ -2455,12 +2562,25 @@ ko:
       Correlare il timeout di awaitLabel con il selettore totalVersionsValue e l’ultimo valore
       letto. Confrontare la richiesta mockata della lista con il riepilogo atteso e la struttura
       InformationContainer nel frontend dev.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerSaturationRatePage. Applicare QA-19755-run4-suite-only.patch,
+      risalendo al contenitore padre dell’etichetta prima di selezionare il contenitore fratello del
+      valore. Rieseguire lo scenario in locale su DEV con parallelismo disabilitato, mantenendo le
+      asserzioni funzionali.
     result: |
       La lista iniziale è servita dal mock (MOCKED=1, violations=0) ma il polling non rileva il
       totale atteso 25 entro 20 secondi. Il selettore della label «Totale versioni di e-service» e
       del sibling non consente di confermare il valore. Probabile disallineamento del Page Object;
       non è dimostrato che il frontend rappresenti un totale numerico errato. Verificare DOM e
       contenuto visibile.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 1 (termine 19:42:26 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a riepilogo della saturazione e completare lo
+      scenario. Falso positivo della suite risolto localmente; da confermare nella prossima run completa.
+      Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerMonitoringArchivingContractTest::renderDefaultList::Rendering iniziale della fruitori della
@@ -2650,12 +2770,24 @@ ko:
       binding ConsumersByKindCard.totalConsumers e confrontare la configurazione della card nel
       frontend dev con i valori restituiti dal mock. Distinguere il totale della card dalle tre
       categorie di fruitori.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la card Dettaglio fruitori per tipologia con il Figma condiviso e il sorgente frontend.
+      Applicare QA-19755-run4-suite-only.patch, eliminando soltanto l’asserzione sul totale duplicato
+      nella card per tipologia e mantenendo la verifica del totale 30 nella card dedicata, le categorie e
+      i valori per versione. Rieseguire in locale su DEV senza parallelismo.
     result: |
       Nel test delle versioni raggruppate l’unica asserzione fallita riguarda il totale fruitori
       per tipologia: la lettura restituisce null. MOCKED=4, violations=0; le altre asserzioni del
       blocco non risultano fallite. Il sorgente frontend dev configura le tre categorie ma non il
       totale in questa card. Verificare se il requisito richieda la visualizzazione del totale;
       non rimuovere l’asserzione finché non è chiarito l’atteso.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 3 (termine 19:49:30 CET): PASS. Il Figma conferma che il
+      totale appartiene alla card Fruitori dell’e-service e non alla card per tipologia. Restano
+      verificate le tre categorie e le metriche della card dedicata. Falso positivo della suite risolto
+      localmente; da confermare nella prossima run completa.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerEServiceMonitoringContractTest::renderMonitoringCards::Rappresentazione delle metriche del
@@ -2672,12 +2804,24 @@ ko:
       binding ConsumersByKindCard.totalConsumers e confrontare la configurazione della card nel
       frontend dev con i valori restituiti dal mock. Distinguere il totale della card dalle tre
       categorie di fruitori.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la card Dettaglio fruitori per tipologia con il Figma condiviso e il sorgente frontend.
+      Applicare QA-19755-run4-suite-only.patch, eliminando soltanto l’asserzione sul totale duplicato
+      nella card per tipologia e mantenendo la verifica del totale 28 nella card dedicata, le categorie e
+      i valori per versione. Rieseguire in locale su DEV senza parallelismo.
     result: |
       Nel test delle card di monitoraggio l’unica asserzione fallita riguarda il totale fruitori
       per tipologia: la lettura restituisce null. MOCKED=4, violations=0; le altre asserzioni del
       blocco non risultano fallite. Il sorgente frontend dev configura le tre categorie ma non il
       totale in questa card. Verificare se il requisito richieda la visualizzazione del totale;
       non rimuovere l’asserzione finché non è chiarito l’atteso.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 3 (termine 19:49:30 CET): PASS. Il Figma conferma che il
+      totale appartiene alla card Fruitori dell’e-service e non alla card per tipologia. Restano
+      verificate le tre categorie e le metriche della card dedicata. Falso positivo della suite risolto
+      localmente; da confermare nella prossima run completa.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerMonitoringArchivingContractTest::renderNoConsumers::Versione in archiviazione senza fruitori
@@ -2987,12 +3131,25 @@ ko:
       Esaminare la sequenza delle richieste di ricerca fino allo stato senza risultati.
       Identificare il valore nullo nello stack trace e nel log di binding, confrontando il
       riepilogo globale atteso con la struttura del Page Object.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerEServiceMonitoringSaturationPage. Applicare
+      QA-19755-run4-suite-only.patch, risalendo al contenitore padre dell’etichetta prima di selezionare
+      il contenitore fratello del valore. Rieseguire lo scenario in locale su DEV con parallelismo
+      disabilitato, mantenendo le asserzioni funzionali.
     result: |
       Dopo la ricerca senza corrispondenze viene letto il riepilogo «Soglie personalizzate/numero
       totale di fruitori»; normalize riceve null e genera NullPointerException (riga 102).
       MOCKED=4, violations=0. Il reset non viene raggiunto. Probabile problema di selettore o di
       rappresentazione del riepilogo in stato vuoto; verificare DOM e valore visibile prima di
       cambiare il test.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 1 (termine 19:42:26 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a riepilogo della saturazione e completare lo
+      scenario. Falso positivo della suite risolto localmente; da confermare nella prossima run completa.
+      Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerDashboardSaturationContractTest::searchAndReset::Ricerca e ripristino della lista dei consumi
@@ -3006,11 +3163,24 @@ ko:
       Ricostruire la ricerca senza corrispondenze e individuare l’asserzione del riepilogo
       eseguita prima del reset. Confrontare valore atteso, valore letto e log del mocking;
       verificare il selettore del totale versioni.
+
+      Aggiornamento 11/12/2026:
+      Confrontare la struttura di InformationContainer nel sorgente interop-fe-commons (develop, commit
+      236839f) con gli XPath di ProducerSaturationRatePage. Applicare QA-19755-run4-suite-only.patch,
+      risalendo al contenitore padre dell’etichetta prima di selezionare il contenitore fratello del
+      valore. Rieseguire lo scenario in locale su DEV con parallelismo disabilitato, mantenendo le
+      asserzioni funzionali.
     result: |
       Dopo la ricerca senza corrispondenze il test attende il totale globale 25, ma
       totalVersionsValue restituisce null (riga 101). MOCKED=3, violations=0. La verifica del
       reset non è raggiunta. Non risulta un totale numerico diverso da quello atteso; probabile
       problema del Page Object o di rendering del riepilogo in stato vuoto, da verificare sul DOM.
+
+      Aggiornamento 11/12/2026:
+      Riesecuzione locale del 11/12/2026, gruppo 1 (termine 19:42:26 CET): PASS. La correzione del Page
+      Object consente di superare la verifica relativa a riepilogo della saturazione e completare lo
+      scenario. Falso positivo della suite risolto localmente; da confermare nella prossima run completa.
+      Il KO e lo stack trace originali restano nella fotografia storica della nightly.
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerMonitoringArchivingContractTest::searchAndReset::Ricerca e ripristino della fruitori della
