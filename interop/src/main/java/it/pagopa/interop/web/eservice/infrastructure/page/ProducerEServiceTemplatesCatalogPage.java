@@ -4,10 +4,7 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceTemplateCatalogCard;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
@@ -32,7 +29,7 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
     TextField nameFilterInput();
 
     @XPath(".//input[@role='combobox']")
-    TextField creatorFilterInput();
+    Dropdown creatorFilterInput();
 
     @XPath(".//div[normalize-space(.)='Cerca per nome']/button")
     Button searchButton();
@@ -59,4 +56,3 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
         );
     }
 }
-
