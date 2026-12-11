@@ -217,6 +217,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -225,10 +229,15 @@ ko:
       non conforme. Il polling della tabella restituisce una lista vuota; la paginazione a offset
       10 e il cambio a 24 risultati non vengono raggiunti.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerMonitoringPurposesContractTest::changePageAndSize::Paginazione della finalità del fruitore
     error_log: |
@@ -444,6 +453,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -452,10 +465,15 @@ ko:
       non conforme. La lettura delle righe fallisce sull’indice 3; la lista iniziale non è
       disponibile e il cambio alla versione 1 non viene verificato.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerMonitoringPurposesContractTest::changeVersionKeepingConsumer::Cambio versione conservando
       il fruitore
@@ -1036,6 +1054,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -1044,10 +1066,15 @@ ko:
       non conforme. La lettura delle righe fallisce sull’indice 6; l’accesso alla singola
       richiesta di fruizione non viene raggiunto.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerDashboardNavigationContractTest::navigateToArchivingAgreements::L'erogatore consulta le richieste
       di fruizione di Catasto in archiviazione
@@ -1189,6 +1216,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=5, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -1197,10 +1228,15 @@ ko:
       non conforme. La lettura delle righe fallisce sull’indice 3; la destinazione relativa ai
       fruitori della versione in archiviazione non è verificabile.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToConsumerEService::Accesso ai consumi dell’e-service
       fruito
@@ -2267,6 +2303,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=2, UNEXPECTED=10, violations=10. La GET iniziale contiene
       limit=10, offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run,
@@ -2275,10 +2315,15 @@ ko:
       non conforme. La lettura delle righe fallisce sull’indice 2. La sequenza di recupero non è
       verificabile perché la richiesta iniziale non soddisfa il contratto del mock.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerDashboardRecoveryContractTest::recoverPurposes::Ripristino elenco Purposes
     error_log: |
@@ -2483,6 +2528,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -2491,10 +2540,15 @@ ko:
       non conforme. La lettura delle righe fallisce sull’indice 4; la lista iniziale non viene
       popolata con la risposta prevista.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerMonitoringPurposesContractTest::renderDefaultList::Rendering iniziale della finalità del fruitore
     error_log: |
@@ -2674,6 +2728,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -2682,10 +2740,15 @@ ko:
       non conforme. Lo stato vuoto dei fruitori non viene visualizzato entro 20 secondi; la
       risposta vuota predisposta dal mock non è stata consegnata.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerDashboardPaginationContractTest::resetOffsetWhenChangingSize::L'erogatore modifica la dimensione
       dalla seconda pagina
@@ -2810,6 +2873,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -2818,10 +2885,15 @@ ko:
       non conforme. La lista iniziale non mostra le righe attese entro 20 secondi; l’ordinamento
       inverso non viene verificato.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerMonitoringPurposesContractTest::reverseSort::Ordinamento inverso della finalità del fruitore
     error_log: |
@@ -2987,6 +3059,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -2995,10 +3071,15 @@ ko:
       non conforme. La lista iniziale non mostra le righe attese entro 20 secondi; ricerca e reset
       non vengono raggiunti.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerMonitoringPurposesContractTest::searchAndReset::Ricerca e ripristino della finalità del fruitore
     error_log: |
@@ -3315,6 +3396,10 @@ ko:
       raggiunti. Verificare in OpenAPI la posizione dei parametri di
       getProducerEServiceMonitoringArchivingAgreements e confrontarla con la costruzione della
       richiesta in producer.services.ts sul branch dev del frontend (commit 9fea92b).
+      Riprodurre manualmente in DEV la consultazione dei fruitori di una versione in
+      archiviazione; esaminare Request URL e response in Network, confrontando i parametri
+      effettivi con bffApi.yml su develop (commit 3423dd2). Verificare nel router BFF che
+      gli identificativi siano letti da req.params, non da req.query.
     result: |
       Il mocking riporta MOCKED=1, UNEXPECTED=4, violations=4. La GET iniziale contiene limit=10,
       offset=0, sortBy=DATE_DESC e anche eserviceId e descriptorId nella query (log run, riga
@@ -3323,10 +3408,15 @@ ko:
       non conforme. La lettura delle righe fallisce sull’indice 6; la consultazione della lista
       con ruolo viewer non è verificabile.
       
-      Difformità del contratto lato frontend rilevata; non è dimostrato un malfunzionamento
-      funzionale della lista con backend reale. Non ampliare il mock per accettare parametri non
-      dichiarati. Segnalazione dedicata da aprire; non riconducibile a PIN-11838.
-    link_prod_bug: ''
+      Difformità contrattuale lato frontend confermata anche manualmente in DEV il 11/12/2026.
+      La GET reale per e-service 6b68640a-a691-4b5d-96a2-76b9875e8831 e descriptor
+      9e3ad2b9-2d06-4b73-8058-a49410f232e2 (correlationId 0a8af087-ab5e-4601-a2ce-4b5b68675f22)
+      contiene entrambi gli ID nel path e nella query; il BFF restituisce un fruitore con
+      richiesta ACTIVE. Il caso reale conferma la difformità, non un malfunzionamento
+      funzionale della lista. Il bffApi.yml (develop, commit 3423dd2, righe 14475-14544)
+      dichiara gli ID solo in path. Non ampliare il mock per accettare parametri non dichiarati.
+      Bug di prodotto PIN-11839; verifiche funzionali successive da ripetere dopo il fix.
+    link_prod_bug: https://pagopa.atlassian.net/jira/browse/PIN-11839
     link_suite_bug: ''
   - id_test: WebProducerDashboardAuthorizationContractTest::viewerCanReadDashboardPurposes::Consultazione diretta
       del dettaglio con ruolo viewer
