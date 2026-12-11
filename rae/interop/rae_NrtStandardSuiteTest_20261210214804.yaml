@@ -6662,7 +6662,7 @@ ko:
     flakiness dovuta a un mancato aggiornamento/caricamento tempestivo degli
     elementi frontend sotto carico in esecuzione in remoto.
   link_prod_bug: ''
-  link_suite_bug: https://pagopa.atlassian.net/jira/browse/QA-20093
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20093
 - id_test: WebProducerEServiceTemplateDetailsPageContractTest::producerEServiceTemplateDetailsPageContract::Producer
     e-service template details page shows expected content in Details tab
   error_log: |
