@@ -3,6 +3,7 @@ package it.pagopa.send.web.login.infrastructure;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.send.common.user.domain.User;
+import it.pagopa.send.common.user.domain.UserType;
 import it.pagopa.send.web.login.infrastructure.page.AbstractOneIdPage;
 import it.pagopa.send.web.login.infrastructure.page.OneIdPage;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationPFPage;
@@ -10,6 +11,7 @@ import it.pagopa.send.web.login.infrastructure.page.PfLoginPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.login.infrastructure.page.PgLoginPage;
 import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
+import it.pagopa.send.web.partner_tecnologico.infrastructure.page.PtInstitutionsPage;
 import it.pagopa.send.web.login.infrastructure.page.TenantSelectionPage;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -71,8 +73,14 @@ public class LoginService {
         currentUserSession.setUser(tenant);
 
         String payload = sessionPayloadFactory.build(tenant, sessionTokenFor(tenant));
-        acceptCookiesInAdvance(MITTENTE_BASE_URL);
-        forceSession(payload, dashboardPage);
+        // il PT ha il suo portale, il BackOffice PT; una PA atterra sulla dashboard del portale mittente
+        if (tenant.getType() == UserType.PT) {
+            acceptCookiesInAdvance(PARTNER_BASE_URL);
+            forceSession(payload, uiGateway.bind(PtInstitutionsPage.class));
+        } else {
+            acceptCookiesInAdvance(MITTENTE_BASE_URL);
+            forceSession(payload, dashboardPage);
+        }
     }
 
     public void forceRecipientSession(String userType, User recipient) {
