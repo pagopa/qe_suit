@@ -77,8 +77,8 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
-    @DisplayName("Verifica colonna tabella con nome AOO e UO")
-    Stream<DynamicTest> tableColumnWithAooUoNamesContractTests() {
+    @DisplayName("Verifica nomi AOO-UO in pagina richieste fruizione inoltrate")
+    Stream<DynamicTest> aooUoNamesInConsumerAgreementListContractTests() {
         Tenant producer = Tenant.COMUNE_DI_MILANO;
         Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
         interopJourney
@@ -90,13 +90,15 @@ public class WebAooUoNameComponentsContractTest {
                         AgreementState.ACTIVE
                 );
 
+        String eServiceName = entityStore.getLastOrThrow(EService.class).getName();
+
         return webContractValidator
                 .as(User.getTenantAdmin(consumer), consumer)
                 .on(ConsumerAgreementsListPage.class, "")
                 .tests(Stream.of(
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
-                                    // TODO valutare filtro per mostrare agreement di AOO e UO
+                                    page.eServiceFilterInput().fill(eServiceName);
                                 },
                                 page -> {
                                     // Verifica colonna Erogatore con nomi AOO e UO su 2 righe
@@ -106,31 +108,62 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
-    @DisplayName("Verifica campo con nome AOO e UO")
-    Stream<DynamicTest> fieldWithAooUoNamesContractTests() {
-        Tenant producer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO e UO
-        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+    @DisplayName("Verifica nomi AOO e UO sotto ente in pagina dettagli accordo fruizione")
+    Stream<DynamicTest> aooUoUnderTenantNamesInConsumerAgreementDetailsContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO
+        Tenant uoConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+
         interopJourney
-                .withProducer(producer, UserRole.ADMIN)
+                .withProducer(aooProducer, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN)
+                .withConsumer(uoConsumer, UserRole.ADMIN)
                 .linkAgreement(
                         entityStore.getLastOrThrow(EService.class),
                         AgreementState.ACTIVE
                 );
-
         Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
 
         return webContractValidator
-                .as(User.getTenantAdmin(consumer), consumer)
+                .as(User.getTenantAdmin(uoConsumer), uoConsumer)
                 .on(ConsumerAgreementDetailsPage.class, agreement.getId().toString())
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica campo con nome AOO e UO",
+                        new WebScenario<>("Verifica campo con nome AOO e UO sotto ente",
                                 page -> {
                                 },
                                 page -> {
-                                    // Verifica campo Erogatore formati: UO - Ente; AOO - UO - Ente.
-                                    // Verifica campo Fruitore formati: UO - Ente; AOO - UO - Ente.
+                                    page.producerNameLabel().readAndAssert("AOO - Ente");
+                                    page.consumerNameLabel().readAndAssert("UO - Ente");
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO sotto AOO in pagina dettagli accordo fruizione")
+    Stream<DynamicTest> aooUoUnderAooNamesInConsumerAgreementDetailsContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO
+        Tenant uoConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(uoConsumer, UserRole.ADMIN)
+                .linkAgreement(
+                        entityStore.getLastOrThrow(EService.class),
+                        AgreementState.ACTIVE
+                );
+        Agreement agreement = entityStore.getLastOrThrow(Agreement.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(uoConsumer), uoConsumer)
+                .on(ConsumerAgreementDetailsPage.class, agreement.getId().toString())
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica campo con nome AOO e UO sotto AOO",
+                                page -> {
+                                },
+                                page -> {
+                                    page.producerNameLabel().readAndAssert("AOO - Ente");
+                                    page.consumerNameLabel().readAndAssert("UO - AOO - Ente");
                                 }
                         )
                 ));
