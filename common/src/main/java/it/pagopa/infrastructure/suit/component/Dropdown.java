@@ -36,4 +36,9 @@ public interface Dropdown extends Component, Writable<String>, Readable<String> 
             cleanAndAssert();
         }
     }
+
+    default void selectOption(String value) {
+        this.fill(value);
+        this.menu().items().get(0).click();
+    }
 }
