@@ -68,10 +68,10 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = entityStore.getLastOrThrow(EService.class);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should show the suspended version alert blocking new requests",
+                new WebScenario<>("Verifica avviso versione sospesa che blocca nuove richieste",
                         page -> {},
                         page -> assertAlertContains(page, EServiceDetailPage.ALERT_SUSPENDED_NO_NEW_REQUESTS_FRAGMENT)),
-                new WebScenario<>("Should not show the request agreement button",
+                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
                         page -> {},
                         page -> assertRequestAgreementAbsent(page))
         ));
@@ -88,10 +88,10 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = entityStore.getLastOrThrow(EService.class);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should show the view request button",
+                new WebScenario<>("Verifica bottone Visualizza richiesta",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Should show the suspended version alert blocking data exchange",
+                new WebScenario<>("Verifica avviso versione sospesa che blocca lo scambio di dati",
                         page -> {},
                         page -> assertAlertContains(page, EServiceDetailPage.ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT))
         ));
@@ -106,13 +106,13 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = entityStore.getLastOrThrow(EService.class);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should show the e-service archiving alert blocking new requests",
+                new WebScenario<>("Verifica avviso e-service in archiviazione che blocca nuove richieste",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
-                                .as("Detail alerts")
+                                .as("Avvisi della pagina")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
                                         && message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
-                new WebScenario<>("Should not show the request agreement button",
+                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
                         page -> {},
                         page -> assertRequestAgreementAbsent(page)),
                 // Figma "Versione attiva di e-service in archiviazione", non fruitore: testo completo ed etichetta
@@ -138,13 +138,13 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = entityStore.getLastOrThrow(EService.class);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should show the view request button",
+                new WebScenario<>("Verifica bottone Visualizza richiesta",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Should show the e-service archiving alert without blocking the existing request",
+                new WebScenario<>("Verifica avviso e-service in archiviazione senza blocco della richiesta esistente",
                         page -> {},
                         page -> Assertions.assertThat(page.alertMessages())
-                                .as("Detail alerts")
+                                .as("Avvisi della pagina")
                                 .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
                                         && !message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
                 // Figma "Versione attiva di e-service in archiviazione", fruitore: testo completo ed etichetta
@@ -169,10 +169,10 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = publishSecondVersionAndArchive(published);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should show the link to the latest version",
+                new WebScenario<>("Verifica link Vedi ultima versione",
                         page -> {},
                         page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Should show the e-service archiving alert",
+                new WebScenario<>("Verifica avviso e-service in archiviazione",
                         page -> {},
                         page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
                 // Figma "Versione obsoleta di e-service in archiviazione", non fruitore: testo completo ed etichetta
@@ -197,13 +197,13 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = publishSecondVersionAndArchive(published);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should show the view request button",
+                new WebScenario<>("Verifica bottone Visualizza richiesta",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Should show the link to the latest version",
+                new WebScenario<>("Verifica link Vedi ultima versione",
                         page -> {},
                         page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Should show the e-service archiving alert",
+                new WebScenario<>("Verifica avviso e-service in archiviazione",
                         page -> {},
                         page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
                 // Figma "Versione obsoleta di e-service in archiviazione", fruitore: testo completo ed etichetta
@@ -267,19 +267,19 @@ public class WebEServiceDetailLifecycleContractTest {
                 .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
                 .on(EServiceDetailPage.class, eService.getId().toString(), firstVersionId)
                 .tests(Stream.of(
-                        new WebScenario<>("Should see the deprecated state on a superseded version",
+                        new WebScenario<>("Verifica stato obsoleta su una versione superata",
                                 page -> {},
                                 page -> {
-                                    Assertions.assertThat(page.versionButton().read().trim()).as("Version number").isEqualTo("1");
-                                    Assertions.assertThat(page.versionStateChip().text().read()).as("Version state")
+                                    Assertions.assertThat(page.versionButton().read().trim()).as("Numero di versione").isEqualTo("1");
+                                    Assertions.assertThat(page.versionStateChip().text().read()).as("Stato della versione")
                                             .contains(EServiceDetailPage.VERSION_STATE_DEPRECATED);
                                 }),
-                        new WebScenario<>("Should see the link to the latest version on a superseded version",
+                        new WebScenario<>("Verifica link Vedi ultima versione su una versione superata",
                                 page -> {},
                                 page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                        new WebScenario<>("Should open the latest version from the link",
+                        new WebScenario<>("Verifica apertura dell’ultima versione dal link",
                                 page -> page.seeLatestVersionLink().click(),
-                                page -> Assertions.assertThat(page.versionButton().read().trim()).as("Version number").isEqualTo("2"))
+                                page -> Assertions.assertThat(page.versionButton().read().trim()).as("Numero di versione").isEqualTo("2"))
                 ));
     }
 
@@ -291,9 +291,9 @@ public class WebEServiceDetailLifecycleContractTest {
         EService eService = entityStore.getLastOrThrow(EService.class);
 
         return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Should see the suspended state of the version",
+                new WebScenario<>("Verifica stato sospeso della versione",
                         page -> {},
-                        page -> Assertions.assertThat(page.versionStateChip().text().read()).as("Version state")
+                        page -> Assertions.assertThat(page.versionStateChip().text().read()).as("Stato della versione")
                                 .isEqualTo(EServiceDetailPage.VERSION_STATE_SUSPENDED))
         ));
     }
@@ -342,13 +342,13 @@ public class WebEServiceDetailLifecycleContractTest {
 
     private static void assertAlertContains(EServiceDetailPage page, String fragment) {
         Assertions.assertThat(page.alertMessages())
-                .as("Detail alerts")
+                .as("Avvisi della pagina")
                 .anyMatch(message -> message.contains(fragment));
     }
 
     private static void assertRequestAgreementAbsent(EServiceDetailPage page) {
         Assertions.assertThat(page.agreementButton().exists())
-                .as("Request agreement button")
+                .as("Bottone Richiedi fruizione")
                 .isFalse();
     }
 }
