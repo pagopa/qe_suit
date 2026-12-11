@@ -18,6 +18,7 @@ Feature: Coerenza tra l'archiviazione di un e-service e quella delle sue version
     And la versione 1 dell'e-service in fase di archiviazione con un periodo di preavviso di 120 giorni
     Then il sistema rifiuta l'archiviazione dell'e-service da parte dell'erogatore con un periodo di preavviso di 60 giorni e una motivazione valida
 
+  @producer-delegation-settings
   Scenario: [ESERVICE_ARCHIVING_GRACE_PERIOD_1.2] - Impossibilità per il delegato di richiedere l'archiviazione di un e-service prima di una sua versione
   Dato un e-service con una delega in erogazione attiva e due versioni:
   la prima, meno recente, in stato ARCHIVING e con una richiesta di fruizione attiva,
