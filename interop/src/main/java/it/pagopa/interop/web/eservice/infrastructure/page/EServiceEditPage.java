@@ -2,6 +2,7 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
@@ -14,6 +15,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.ProducerEServiceS
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Url("${interop.web.base-url}/erogazione/e-service/${eserviceId}/${descriptorId}/modifica")
 public interface EServiceEditPage extends Page {
@@ -40,6 +42,24 @@ public interface EServiceEditPage extends Page {
 
     default void saveDraftAndProceed() {
         saveDraftButton().click();
+    }
+
+    default void assertDraftGeneralDataEditable() {
+        assertLoaded();
+        assertThat(breadcrumbs().get(Gettable.FindPolicy.VISIBLE))
+                .as("E-service edit page breadcrumbs are visible")
+                .isPresent();
+        assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
+                .as("Breadcrumbs")
+                .containsExactly("Erogazione", "I miei e-service", "Modifica e-service");
+
+        GeneralDataForm form = generalDataForm();
+        assertThat(form.aboutEServiceSection().eServiceNameInput().get(Gettable.FindPolicy.CLICKABLE))
+                .as("Draft e-service name is editable")
+                .isPresent();
+        assertThat(form.saveDraftButton().get(Gettable.FindPolicy.CLICKABLE))
+                .as("Draft e-service can be saved")
+                .isPresent();
     }
 
     @Override

@@ -29,4 +29,16 @@ public interface EServiceTemplateGateway extends Plugin<Channel> {
     EServiceTemplate updateTemplateDescription(EServiceTemplateRef templateRef, UpdateEServiceTemplateDescriptionCommand command);
 
     EServiceTemplate createEServiceTemplateRiskAnalysis(EServiceTemplateRef templateRef, TenantKind targetKind, EServiceRiskAnalysis riskAnalysisForm);
+
+    EServiceRiskAnalysis addRiskAnalysis(EServiceTemplateRef templateRef, CreateEServiceTemplateRiskAnalysisCommand command);
+
+    void attemptTemplateNameUpdate(EServiceTemplateRef templateRef, UpdateEServiceTemplateNameCommand command);
+
+    void attemptTemplateDescriptionUpdate(EServiceTemplateRef templateRef, UpdateEServiceTemplateDescriptionCommand command);
+
+    void attemptTemplateIntendedTargetUpdate(EServiceTemplateRef templateRef, UpdateEServiceTemplateIntendedTargetCommand command);
+
+    void attemptTemplateCreation(EServiceTemplateCreationCommand command);
+
+    void attemptAddRiskAnalysis(EServiceTemplateRef templateRef, CreateEServiceTemplateRiskAnalysisCommand command);
 }

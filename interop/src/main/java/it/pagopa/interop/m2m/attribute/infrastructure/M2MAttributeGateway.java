@@ -54,6 +54,11 @@ public class M2MAttributeGateway implements AttributeGateway {
     }
 
     @Override
+    public void attemptAttributeCreation(Attribute attribute) {
+        throw unsupported();
+    }
+
+    @Override
     public boolean supports(Channel channel) {
         return channel == Channel.M2M_V3;
     }

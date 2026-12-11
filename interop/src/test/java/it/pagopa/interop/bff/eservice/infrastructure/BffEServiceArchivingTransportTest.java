@@ -41,7 +41,7 @@ class BffEServiceArchivingTransportTest {
         var restClient = new BffEServiceRestClient(
                 new TestChainFactory(lastApiResponseStore, entities), apiClient);
         var gateway = new BffEServiceGateway(restClient, mock(BffEServiceDescriptorGateway.class),
-                entities, mock(BffEServiceMapper.class), lastApiResponseStore);
+                entities, mock(BffEServiceMapper.class), lastApiResponseStore, new BffEServiceRequestFactory());
 
         gateway.requestEServiceArchiving(ref, GracePeriodDays.NUMBER_60);
 
@@ -77,7 +77,8 @@ class BffEServiceArchivingTransportTest {
         var lastResponse = mock(LastApiResponseStore.class);
         var gateway = new BffEServiceGateway(
                 new BffEServiceRestClient(new TestChainFactory(lastResponse, entities), apiClient),
-                mock(BffEServiceDescriptorGateway.class), entities, mock(BffEServiceMapper.class), lastResponse);
+                mock(BffEServiceDescriptorGateway.class), entities, mock(BffEServiceMapper.class), lastResponse,
+                new BffEServiceRequestFactory());
 
         assertThatThrownBy(() -> gateway.requestEServiceArchiving(ref, GracePeriodDays.NUMBER_60))
                 .isInstanceOf(IllegalStateException.class)
@@ -105,9 +106,9 @@ class BffEServiceArchivingTransportTest {
         var restClient = new BffEServiceRestClient(
                 new TestChainFactory(lastApiResponseStore, entities), apiClient);
         var gateway = new BffEServiceGateway(restClient, mock(BffEServiceDescriptorGateway.class),
-                entities, mock(BffEServiceMapper.class), lastApiResponseStore);
+                entities, mock(BffEServiceMapper.class), lastApiResponseStore, new BffEServiceRequestFactory());
 
-        gateway.archiveEService(ref, GracePeriodDays.NUMBER_60);
+        gateway.tryToArchiveEService(ref, GracePeriodDays.NUMBER_60);
 
         var payload = ArgumentCaptor.forClass(EServiceArchivingSeed.class);
         verify(operation).body(payload.capture());
