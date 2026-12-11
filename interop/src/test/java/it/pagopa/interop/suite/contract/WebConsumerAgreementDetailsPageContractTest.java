@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -66,7 +67,8 @@ public class WebConsumerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+                                    String downloadFolder = DownloadButton.WEB_CONSUMER_AGREEMENT_DETAILS_PAGE;
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
 
                                     softly.assertThat(page.backToRequestsButton().read())
                                             .as("Back to request button")
@@ -108,7 +110,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
                                             .as("Download agreement button")
                                             .isEqualTo("Scarica richiesta di fruizione");
-                                    page.generalInfoSection().downloadAgreementButton().testDownload(5);
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 5);
                                     softly.assertThat(page.generalInfoSection().certifiedAttributesButton().read())
                                             .as("View certified attributes button")
                                             .isEqualTo("Visualizza attributi certificati");

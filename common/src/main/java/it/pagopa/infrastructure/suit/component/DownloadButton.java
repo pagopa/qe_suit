@@ -9,7 +9,14 @@ import java.time.Duration;
 
 public interface DownloadButton extends Button {
 
-    default void testDownload(Integer pollingMinutes) {
+    String WEB_PRODUCER_AGREEMENT_DETAILS_PAGE = "webProducerAgreementDetailsPage";
+    String WEB_CONSUMER_AGREEMENT_DETAILS_PAGE = "webConsumerAgreementDetailsPage";
+    String WEB_PRODUCER_PURPOSE_DETAILS_PAGE = "webProducerPurposeDetailsPage";
+    String WEB_CONSUMER_PURPOSE_DETAILS_PAGE = "webConsumerPurposeDetailsPage";
+    String WEB_PRODUCER_DELEGATION_DETAILS_PAGE = "webProducerDelegationDetailsPage";
+
+
+    default void testDownload(String folder, Integer pollingMinutes) {
         PollingUtils.pollUntil(
                 this::isDisabled,
                 isDisabled -> !isDisabled,
@@ -18,7 +25,7 @@ public interface DownloadButton extends Button {
                 String.format("Button is still disabled after %s minutes", pollingMinutes));
         this.click();
 
-        Path downloadDir = Paths.get("target/downloads");
+        Path downloadDir = Paths.get("target/downloads/" + folder);
         PollingUtils.pollUntil(
                 () -> {
                     try (var files = Files.list(downloadDir)) {

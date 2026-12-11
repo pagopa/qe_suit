@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
 import it.pagopa.interop.common.delegation.domain.Delegation;
@@ -76,7 +77,8 @@ public class WebDelegationDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+                                    String downloadFolder = DownloadButton.WEB_PRODUCER_DELEGATION_DETAILS_PAGE;
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
 
                                     softly.assertThat(page.backToDelegationsButton().read())
                                             .as("Back to delegations button")
@@ -129,7 +131,7 @@ public class WebDelegationDetailsPageContractTest {
                                     softly.assertThat(page.downloadDelegationButton().read())
                                             .as("")
                                             .isEqualTo("Scarica il documento di delega");
-                                    page.downloadDelegationButton().testDownload(5);
+                                    page.downloadDelegationButton().testDownload(downloadFolder, 5);
                                 }
                         )));
     }

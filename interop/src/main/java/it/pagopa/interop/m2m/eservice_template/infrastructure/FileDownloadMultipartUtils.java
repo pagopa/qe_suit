@@ -83,8 +83,8 @@ public final class FileDownloadMultipartUtils {
         return result;
     }
 
-    public static void createAndEmptyDownloadFolder() {
-        Path downloadDir = Paths.get("target", "downloads");
+    public static void createAndEmptyDownloadFolder(String folder) {
+        Path downloadDir = Paths.get("target", "downloads", folder);
         try {
             Files.createDirectories(downloadDir);
 

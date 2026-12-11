@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -68,7 +69,8 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder();
+                                    String downloadFolder = DownloadButton.WEB_CONSUMER_PURPOSE_DETAILS_PAGE;
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
 
                                     softly.assertThat(page.backToPurposesButton().read())
                                             .as("Back to purposes button")
@@ -135,7 +137,7 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().read())
                                             .as("General Info download risk analysis button")
                                             .isEqualTo("Scarica analisi del rischio");
-                                    page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().testDownload(5);
+                                    page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().testDownload(downloadFolder, 5);
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().goToAgreementLink().read())
                                             .as("General Info Agreement link text")
                                             .isEqualTo("Vai a richiesta di fruizione");
