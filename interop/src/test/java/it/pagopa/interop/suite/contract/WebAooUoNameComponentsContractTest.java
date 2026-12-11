@@ -17,6 +17,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
@@ -170,23 +171,63 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
-    @DisplayName("Verifica footer card con nome AOO e UO")
-    Stream<DynamicTest> footerCardWithAooUoNamesContractTests() {
-        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+    @DisplayName("Verifica nomi AOO e UO in pagina fruizione template finalità")
+    Stream<DynamicTest> aooUoNamesOnConsumerPurposeTemplateCatalogContractTests() {
+        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
         interopJourney
-                .withConsumer(consumer, UserRole.ADMIN)
-                .createPurposeTemplate(consumer, PurposeTemplateState.PUBLISHED);
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .createPurposeTemplate(aooConsumer, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate aooPurposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+
+        interopJourney
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .createPurposeTemplate(uoConsumer1, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate uoPurposeTemplate1 = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+        interopJourney
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .createPurposeTemplate(uoConsumer2, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate uoPurposeTemplate2 = entityStore.getLastOrThrow(PurposeTemplate.class);
 
         return webContractValidator
-                .as(User.getTenantAdmin(consumer), consumer)
+                .as(User.getTenantAdmin(aooConsumer), aooConsumer)
                 .on(ConsumerPurposeTemplateCatalogPage.class)
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica footer card con nome AOO e UO",
+                        new WebScenario<>("Verifica footer card con nome AOO",
                                 page -> {
-                                    // TODO valutare filtro per mostrare template di AOO e UO
+                                    page.setNameFilter(aooPurposeTemplate.getTitle());
+                                    page.nameFilter().button().click();
                                 },
                                 page -> {
-                                    // Verifica creatore nel footer nome composto su 2 righe
+                                    // TODO inserire nomi esatti attesi
+                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("AOO");
+                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("Ente");
+                                }
+                        ),
+                        new WebScenario<>("Verifica footer card con nome UO sotto ente",
+                                page -> {
+                                    page.setNameFilter(uoPurposeTemplate1.getTitle());
+                                    page.nameFilter().button().click();
+                                },
+                                page -> {
+                                    // TODO inserire nomi esatti attesi
+                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
+                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("Ente");
+                                }
+                        ),
+                        new WebScenario<>("Verifica footer card con nome UO sotto AOO",
+                                page -> {
+                                    page.setNameFilter(uoPurposeTemplate2.getTitle());
+                                    page.nameFilter().button().click();
+                                },
+                                page -> {
+                                    // TODO inserire nomi esatti attesi
+                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
+                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("AOO - Ente");
                                 }
                         )
                 ));
