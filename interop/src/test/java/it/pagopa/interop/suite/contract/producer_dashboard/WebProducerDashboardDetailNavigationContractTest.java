@@ -139,6 +139,13 @@ public class WebProducerDashboardDetailNavigationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Accesso al monitoraggio dalla lista completa",
                         page -> {
+                            awaitRows(page.eservicesTable(), 10, "Servizio 20");
+                            page.sortingMenu().click();
+                            page.sortingMenu()
+                                    .find("Percentuale (decrescente)")
+                                    .orElseThrow()
+                                    .click();
+
                             awaitRows(page.eservicesTable(), 10, "Anagrafe");
                             page.eserviceDetailButtons().get(0).click();
                         },

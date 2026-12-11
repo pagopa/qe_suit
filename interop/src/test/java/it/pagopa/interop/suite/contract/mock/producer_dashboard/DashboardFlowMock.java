@@ -36,7 +36,7 @@ public abstract class DashboardFlowMock extends DashboardListsMock {
     public static final class SaturationToMonitoringMock extends DashboardFlowMock {
         @Override public void configure(ApiMockBuilder mock) {
             configureBase(mock);
-            registerList(mock, Kind.SATURATION, Mode.RENDER);
+            registerList(mock, Kind.SATURATION, Mode.SORT);
             mock.include(new DashboardMonitoringMock());
         }
     }
