@@ -5,7 +5,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 
 public interface ProducerEServiceTemplateTechnicalInfoSection extends EServiceTemplateTechnicalInfoSection {
 
-    @XPath(".//button[normalize-space()='Specifica API'] | .//a[normalize-space()='Specifica API']")
+    @XPath(".//p[normalize-space()='Elenco documenti']/ancestor::div[1]/following-sibling::div//button")
     Button apiSpecLink();
 }
 

@@ -51,13 +51,13 @@ public interface EServiceTemplateTechnicalInfoSection extends Component {
     @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Link utili']")
     Label usefulLinksHeading();
 
-    @XPath("//a[normalize-space()='Come implemento e gestisco un template di e-service?']")
+    @XPath(".//a[normalize-space()='Come implemento e gestisco un template di e-service?']")
     Link implementationGuideLink();
 
-    @XPath("//a[normalize-space()='Come faccio ad aggiornare una istanza di e-service?']")
+    @XPath(".//a[normalize-space()='Come faccio ad aggiornare una istanza di e-service?']")
     Link updateInstanceGuideLink();
 
-    @XPath("//a[normalize-space()='URL .well-known']")
+    @XPath(".//a[normalize-space()='URL .well-known']")
     Link wellKnownLink();
 }
 

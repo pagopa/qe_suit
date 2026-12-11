@@ -8,6 +8,7 @@ import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersion
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
@@ -18,16 +19,19 @@ import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {
-                "spring.profiles.include=junit",
                 "channel.web.browser=chrome",
         }
 )
@@ -104,7 +108,7 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                             softly.assertThat(page.tenantsTabButton().read())
                                     .as("Tenants tab title")
                                     .isEqualTo("Enti aderenti");
-                            softly.assertThat(page.tenantsTabPanel().get().isPresent())
+                            softly.assertThat(page.tenantsTabPanel().exists())
                                     .as("Tenants tab panel should not be visible")
                                     .isFalse();
 
@@ -125,39 +129,40 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                             softly.assertThat(generalInfo.personalDataValue().read())
                                     .as("Personal data value")
                                     .isEqualTo(expectedPersonalDataValue(template.getPersonalData()));
+                            softly.assertThat(generalInfo.metadataSectionHeading().read())
+                                    .as("Metadata subsection heading")
+                                    .isEqualTo("Nome, descrizione e destinatari");
+                            softly.assertThat(generalInfo.editMetadataButton().read())
+                                    .as("Edit metadata button")
+                                    .isEqualTo("Modifica");
                             softly.assertThat(generalInfo.nameHeading().read())
                                     .as("Template name heading")
-                                    .isEqualTo("Nome del template di e-service");
+                                    .isEqualTo("Nome del template");
                             softly.assertThat(generalInfo.nameValue().read())
                                     .as("Template name value")
                                     .isEqualTo(template.getName());
-                            softly.assertThat(generalInfo.editNameButton().read())
-                                    .as("Edit name button")
-                                    .isEqualTo("Modifica");
+                            softly.assertThat(generalInfo.descriptionHeading().read())
+                                    .as("Description heading")
+                                    .isEqualTo("Descrizione del template");
+                            softly.assertThat(generalInfo.descriptionValue().read())
+                                    .as("Description value")
+                                    .isEqualTo(template.getDescription());
                             softly.assertThat(generalInfo.intendedTargetHeading().read())
                                     .as("Intended target heading")
                                     .isEqualTo("A chi è rivolto il template");
                             softly.assertThat(generalInfo.intendedTargetValue().read())
                                     .as("Intended target value")
                                     .isEqualTo(template.getIntendedTarget());
-                            softly.assertThat(generalInfo.editIntendedTargetButton().read())
-                                    .as("Edit intended target button")
-                                    .isEqualTo("Modifica");
-                            softly.assertThat(generalInfo.descriptionHeading().read())
-                                    .as("Description heading")
-                                    .isEqualTo("Descrizione dell’e-service");
-                            softly.assertThat(generalInfo.descriptionValue().read())
-                                    .as("Description value")
-                                    .isEqualTo(template.getDescription());
-                            softly.assertThat(generalInfo.editDescriptionButton().read())
-                                    .as("Edit description button")
-                                    .isEqualTo("Modifica");
+                            softly.assertThat(generalInfo.versionSectionHeading().read())
+                                    .as("Version subsection heading")
+                                    .isEqualTo("Versione");
                             softly.assertThat(generalInfo.versionDescriptionHeading().read())
                                     .as("Version description heading")
                                     .isEqualTo("Descrizione della versione");
                             softly.assertThat(generalInfo.versionDescriptionValue().read())
                                     .as("Version description value")
-                                    .isNotBlank();
+                                    .isNotBlank()
+                                    .isNotEqualTo("Descrizione della versione");
 
                             var technicalInfo = page.detailsTabPanel().technicalInfoSection();
                             softly.assertThat(technicalInfo).isNotNull();
@@ -200,10 +205,9 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                             softly.assertThat(technicalInfo.documentsListLabel().read())
                                     .as("Documents list label")
                                     .isEqualTo("Elenco documenti");
-                            // in QA non va dato che la scritta non coincide con quanto visibile attualmente a livello empirico da UI
                             softly.assertThat(technicalInfo.apiSpecLink().read())
                                     .as("API specification link")
-                                    .isEqualTo("Specifica API");
+                                    .isEqualTo(version.getInterfaceDocument().getPrettyName());
                             softly.assertThat(technicalInfo.usefulLinksHeading().read())
                                     .as("Useful links heading")
                                     .isEqualTo("Link utili");
@@ -253,7 +257,8 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                                         .isEqualTo("Soglia giornaliera totale");
                                 softly.assertThat(thresholdsAndAttributes.dailyCallsTotalValue().read())
                                         .as("Daily calls total value")
-                                        .isEqualTo(version.getDailyCallsTotal().toString());
+                                        .isEqualTo(NumberFormat.getNumberInstance(Locale.ITALY)
+                                                .format(version.getDailyCallsTotal()));
                             } else {
                                 softly.assertThat(thresholdsAndAttributes.emptyThresholdsCard().read())
                                         .as("Empty thresholds card")
@@ -267,25 +272,25 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                                     .as("Empty attributes card")
                                     .isEqualTo("Questo template di e-service non richiede attributi");
                         })
+                ),
+                new WebScenario<>(
+                        "Switching to Enti aderenti tab shows empty tenants alert",
+                        page -> page.tenantsTabButton().click(),
+                        page -> assertSoftly(softly -> {
+                            softly.assertThat(page.tenantsTabPanel().emptyStateAlert().message().read())
+                                    .as("Empty tenants alert message")
+                                    .isEqualTo("Questo template non è stato ancora utilizzato dagli enti.");
+                            softly.assertThat(page.tenantsTabButton().isSelected())
+                                    .as("Tenants tab should be selected")
+                                    .isTrue();
+                            softly.assertThat(page.detailsTabButton().isSelected())
+                                    .as("Details tab should not be selected")
+                                    .isFalse();
+                            softly.assertThat(page.detailsTabPanel().exists())
+                                    .as("Details tab panel should not be visible")
+                                    .isFalse();
+                        })
                 )
-//                new WebScenario<>(
-//                        "Switching to Enti aderenti tab shows empty tenants alert",
-//                        page -> page.tenantsTabButton().click(),
-//                        page -> assertSoftly(softly -> {
-//                            softly.assertThat(page.tenantsTabButton().isSelected())
-//                                    .as("Tenants tab should be selected")
-//                                    .isTrue();
-//                            softly.assertThat(page.detailsTabButton().isSelected())
-//                                    .as("Details tab should not be selected")
-//                                    .isFalse();
-//                            softly.assertThat(page.detailsTabPanel().get().isPresent())
-//                                    .as("Details tab panel should not be visible")
-//                                    .isFalse();
-//                            softly.assertThat(page.tenantsTabPanel().emptyStateAlert().message().read())
-//                                    .as("Empty tenants alert message")
-//                                    .isEqualTo("Questo template non è stato ancora utilizzato dagli enti.");
-//                        })
-//                )
         );
     }
 

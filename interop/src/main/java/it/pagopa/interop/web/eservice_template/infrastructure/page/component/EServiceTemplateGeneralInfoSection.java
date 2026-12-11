@@ -34,7 +34,7 @@ public interface EServiceTemplateGeneralInfoSection extends Component {
     @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Descrizione della versione']")
     Label versionDescriptionHeading();
 
-    @XPath(".//*[(self::section or self::div) and contains(@class, 'MuiPaper-root') and .//*[normalize-space()='Descrizione della versione']]//p")
+    @XPath(".//p[normalize-space()='Descrizione della versione']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
     Label versionDescriptionValue();
 
     @XPath(".//button[normalize-space()='Naviga a un’altra versione del template']")
