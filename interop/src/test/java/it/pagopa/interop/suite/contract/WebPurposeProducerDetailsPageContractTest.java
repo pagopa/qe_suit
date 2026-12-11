@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -18,12 +20,14 @@ import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.web.eservice.infrastructure.page.PurposeProducerDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -41,6 +45,7 @@ public class WebPurposeProducerDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute", "Gestisci finalità");
 
     /**
      * Verifies that the producer purpose details page shows the expected header, actions,
@@ -76,9 +81,13 @@ public class WebPurposeProducerDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.backToPurposesButton().read())
-                                    .as("Back to purposes button")
-                                    .isEqualTo("Torna alle finalità");
+                            //--Start assertions for QA-18872 - QA-19844
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
+                            //--End assertions for QA-18872 - QA-19844
                             softly.assertThat(page.purposeTitle().read())
                                     .as("Purpose title")
                                     .isEqualTo(purpose.getTitle());
@@ -208,5 +217,6 @@ public class WebPurposeProducerDetailsPageContractTest {
                 )
         );
     }
+
 }
 

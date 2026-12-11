@@ -3,7 +3,6 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.capability.core.Writable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
@@ -15,7 +14,6 @@ import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 import org.openqa.selenium.Keys;
 
 import java.time.Duration;
@@ -26,14 +24,12 @@ import java.util.Optional;
 @Url("${interop.web.base-url}/erogazione/portachiavi")
 public interface ProducerKeychainListPage extends Page {
 
-    String EXPECTED_TITLE = "I miei portachiavi erogatore";
-
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
     Label pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//button[normalize-space()='Crea nuovo']")
@@ -113,11 +109,14 @@ public interface ProducerKeychainListPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(keychainsTable().get())
-                .as("Producer keychains table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert(EXPECTED_TITLE);
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Producer Keychain List page did not load within the expected time"
+        );
     }
 }
 

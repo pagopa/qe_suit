@@ -1,9 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -25,7 +26,9 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps.GeneralInfoStep;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -45,11 +48,7 @@ import org.springframework.test.context.TestConstructor;
 @RequiredArgsConstructor
 class WebConsumerPurposeEditPageContractTest {
 
-    private static final String BACK_TO_PURPOSES_LABEL = "Torna alle finalità";
-    private static final List<String> EXPECTED_BREADCRUMB_LABELS =
-            List.of("Fruizione", "Finalità inoltrate", "Modifica finalità");
-    private static final String EXPECTED_PURPOSE_BREADCRUMB_HREF = "/ui/it/fruizione";
-    private static final String EXPECTED_SEND_PURPOSE_BREADCRUMB_HREF = "/ui/it/fruizione/finalita";
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
 
     private static final String PAGE_TITLE = "Modifica finalità";
     private static final String MANDATORY_FIELDS_NOTE = "*Campi obbligatori";
@@ -111,30 +110,59 @@ class WebConsumerPurposeEditPageContractTest {
                                             assertGeneralInfoCard(page);
                                             assertApiCallsEstimateCard(page);
                                             assertFooterActions(page);
+                                            //--Start assertions for QA-18872 - QA-19844
+                                            assertExitDialog(page);
+                                            //--End assertions for QA-18872 - QA-19844
                                         })));
     }
 
     private void assertHeaderAndStepper(ConsumerPurposeEditPage page) {
-        assertThat(page.headerBackToPurposesLink().get(Gettable.FindPolicy.CLICKABLE).isPresent())
-                .as("Header 'Back to purposes' link must be present and clickable in DOM")
-                .isTrue();
-        page.headerBackToPurposesLink().readAndAssert(BACK_TO_PURPOSES_LABEL);
+        //--Start assertions for QA-18872 - QA-19844
+        WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        //--End assertions for QA-18872 - QA-19844
 
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("E-service creation breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Erogazione breadcrumb href")
-                .isEqualTo(EXPECTED_PURPOSE_BREADCRUMB_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("I miei e-service breadcrumb href")
-                .isEqualTo(EXPECTED_SEND_PURPOSE_BREADCRUMB_HREF);
         page.pageTitle().readAndAssert(PAGE_TITLE);
         page.mandatoryFieldsNote().readAndAssert(MANDATORY_FIELDS_NOTE);
 
         assertStepper(page);
 
+    }
+
+    /**
+     * Verifies the exit confirmation dialog after editing a field: "Torna alla compilazione" keeps the user
+     * on the page, "Esci" returns to the purposes list. Must be the last step of a scenario because it navigates away.
+     */
+    private void assertExitDialog(ConsumerPurposeEditPage page) {
+        String pageUrl = currentUrl();
+        page.generalInfoStep().generalInfoCard().descriptionInput().fill("test");
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the same page").isEqualTo(pageUrl);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebConsumerPurposeEditPageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the consumer purposes list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private void assertStepper(ConsumerPurposeEditPage page) {
@@ -238,8 +266,6 @@ class WebConsumerPurposeEditPageContractTest {
                 .isFalse();
     }
 
-
-
     private void assertApiCallsEstimateCard(ConsumerPurposeEditPage page) {
         GeneralInfoStep.ApiCallsEstimateCard card = page.generalInfoStep().apiCallsEstimateCard();
 
@@ -275,16 +301,7 @@ class WebConsumerPurposeEditPageContractTest {
         alert.disclaimerNote().readAndAssert(ALERT_DISCLAIMER);
     }
 
-
 private void assertFooterActions(ConsumerPurposeEditPage page) {
-    assertThat(page.backToPurposesBtn().get(Gettable.FindPolicy.CLICKABLE).isPresent())
-            .as("Footer 'Back to purposes' link must be present and clickable in DOM")
-            .isTrue();
-    assertThat(page.backToPurposesBtn().isDisabled())
-            .as("'Back to purposes' submit button must be enabled")
-            .isFalse();
-    page.backToPurposesBtn().readAndAssert(BACK_TO_PURPOSES_LABEL);
-
     assertThat(page.saveDraftAndContinueButton().get(Gettable.FindPolicy.CLICKABLE).isPresent())
             .as("'Save draft and continue' submit button must be present and clickable in DOM")
             .isTrue();

@@ -1,27 +1,25 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
-import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainFactory;
-import it.pagopa.interop.common.producer_keychain.application.ProducerKeychainUseCase;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainCreatePage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AddUsersToKeychainDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainGeneralInfoSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainMembersSection;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
@@ -49,11 +47,7 @@ public class WebProducerKeychainCreatePageContractTest {
     private static final Tenant TARGET_TENANT = Tenant.COMUNE_DI_MILANO;
 
     private static final String BACK_TO_KEYCHAINS_LABEL = "Torna ai portachiavi";
-    private static final String PROVIDE_HREF = "/ui/it/erogazione";
     private static final String PROVIDE_KEYCHAINS_HREF = "/ui/it/erogazione/portachiavi";
-    private static final List<String> EXPECTED_BREADCRUMBS = List.of(
-            "Erogazione", "Portachiavi erogatore", "Crea portachiavi"
-    );
     private static final String PAGE_TITLE = "Crea portachiavi";
 
     private static final String GENERAL_INFO_TITLE = "Informazioni generali";
@@ -84,9 +78,6 @@ public class WebProducerKeychainCreatePageContractTest {
     private static final String DESCRIPTION_MIN_LENGTH_ERROR = "Questo campo deve contenere almeno 10 caratteri";
 
     private final WebBrowserContractValidator webContractValidator;
-    private final InteropJourney interopJourney;
-    private final ProducerKeychainFactory producerKeychainFactory;
-    private final ProducerKeychainUseCase producerKeychainUseCase;
 
     /**
      * Verifica il contratto tecnico UI della pagina di creazione portachiavi erogatore
@@ -116,46 +107,53 @@ public class WebProducerKeychainCreatePageContractTest {
                     assertFooterAndClosedDrawerInitialState(softly, page);
                     assertDrawerAndMembersTableInteraction(softly, page);
                     assertClientSideValidations(softly, page);
+                    //--Start assertions for QA-18872 - QA-19844
+                    WebNavigationAssertions.isActionLinkAbsent(BACK_TO_KEYCHAINS_LABEL);
+                    WebNavigationAssertions.isBreadcrumbsAbsent();
+                    Assertions.assertThat(page.exitLink().exists(FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+                    Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+                    Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(PROVIDE_KEYCHAINS_HREF);
+                    assertExitDialog(page);
+                    //--End assertions for QA-18872 - QA-19844
+
                 })
         );
     }
 
+    /** Must be the last step of a scenario because "Esci" navigates away. */
+    private void assertExitDialog(ProducerKeychainCreatePage page) {
+        String name = RandomUtils.randomAlphanumericName("portachiavi-exit", 12);
+        page.generalInfoSection().nameInput().cleanAndWriteAndAssert(name);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the create page").endsWith("/crea");
+        Assertions.assertThat(page.generalInfoSection().nameInput().read())
+                .as("Entered value must be preserved")
+                .isEqualTo(name);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                () -> currentUrl(),
+                url -> url.endsWith(PROVIDE_KEYCHAINS_HREF.replace("/ui/it", "")),
+                "User was not redirected to the producer keychains list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
+    }
+
     private void assertHeaderAndBreadcrumbs(SoftAssertions softly, ProducerKeychainCreatePage page) {
-        var backLinkElement = page.backToKeychainsLink().get(FindPolicy.VISIBLE);
-        softly.assertThat(backLinkElement)
-                .as("HDR-01: Back link 'Torna ai portachiavi' visible")
-                .isPresent();
-        backLinkElement.ifPresent(element -> {
-            softly.assertThat(element.getClasses())
-                    .as("HDR-01: Back link must not have Mui-disabled class")
-                    .doesNotContain(Button.DISABLED_CLASS);
-            softly.assertThat(element.getAttributes())
-                    .as("HDR-01: Back link must not be disabled")
-                    .doesNotContainKey("disabled");
-        });
-        softly.assertThat(page.backToKeychainsLink().read())
-                .as("HDR-01: Back link text")
-                .isEqualTo(BACK_TO_KEYCHAINS_LABEL);
-        softly.assertThat(page.backToKeychainsLink().getHref())
-                .as("HDR-01: Back link href")
-                .endsWith(PROVIDE_KEYCHAINS_HREF);
-
-        softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
-                .as("HDR-02: Breadcrumbs visible")
-                .isTrue();
-        softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("HDR-02: Breadcrumb items in exact order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
-        softly.assertThat(page.breadcrumbs().links())
-                .as("HDR-03..HDR-05: First two breadcrumb items are links, current item is plain text")
-                .hasSize(2);
-        softly.assertThat(page.breadcrumbs().links().stream().map(Link::getHref).toList())
-                .as("HDR-03, HDR-04: Breadcrumb link hrefs")
-                .containsExactly(PROVIDE_HREF, PROVIDE_KEYCHAINS_HREF);
-        softly.assertThat(page.breadcrumbs().getLastItemText())
-                .as("HDR-05: Current breadcrumb item")
-                .isEqualTo(PAGE_TITLE);
-
         softly.assertThat(page.pageTitle().exists(FindPolicy.VISIBLE))
                 .as("HDR-06: Page title h1 visible")
                 .isTrue();

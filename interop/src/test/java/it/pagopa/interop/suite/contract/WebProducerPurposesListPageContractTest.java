@@ -4,12 +4,15 @@ import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerPurposesListPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
@@ -35,6 +38,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 public class WebProducerPurposesListPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute");
 
     /**
      * Verifies that the producer purposes list page shows the expected
@@ -58,9 +62,16 @@ public class WebProducerPurposesListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
-                                            .isEqualTo("Gli enti che intendono fruire dei tuoi e-service dovranno indicare come tratteranno i dati che eroghi. Le finalità che ricevi sono raccolte in questa area.");
+                                            .isEqualTo("Visualizza e gestisci le finalità che descrivono come gli enti tratteranno i dati scambiati con i tuoi e-service.");
+                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.purposeNameFilterLabel().read())
                                             .as("Purpose name filter label")
@@ -153,5 +164,25 @@ public class WebProducerPurposesListPageContractTest {
                                     }
                                 }
                         )));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> shouldShowReceivedPurposeListToProducer() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+
+        return Stream.of(UserRole.API, UserRole.ADMIN)
+                .flatMap(role -> webContractValidator
+                        .as(User.getTenantUser(producer, role), producer)
+                        .on(ProducerPurposesListPage.class)
+                        .tests(Stream.of(new WebScenario<>(
+                                "finalità ricevute visibili all'utente " + role.name() + " del Comune di Milano",
+                                page -> DelayUtils.waitForSeconds(10),
+                                page -> {
+                                    page.assertLoaded();
+                                    page.purposesTable().getColumnHeaders().get(0).contains("Finalità");
+                                    page.purposesTable().getColumnHeaders().get(1).contains("Fruitore");
+                                    page.purposesTable().getColumnHeaders().get(2).contains("Stato finalità");
+                                }
+                        ))));
     }
 }

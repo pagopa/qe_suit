@@ -6,7 +6,6 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -16,9 +15,6 @@ import it.pagopa.utils.async.PollingUtils;
 public interface ProducerKeychainDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
-
-    @XPath(".//a[contains(@class, 'MuiButton-root') and normalize-space()='Torna ai tuoi portachiavi']")
-    Link backToKeychainsLink();
 
     @XPath(".//h1")
     Label pageTitle();

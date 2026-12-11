@@ -8,33 +8,33 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Stepper;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.DelegationsSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceTemplateDetailsSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceTemplateInfoSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.InstanceLabelSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.SignalHubSection;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/e-service/template-eservice/${eServiceTemplateId}/crea")
 public interface EServiceCreateFromTemplatePage extends Page {
 
     String PAGE_TITLE = "Crea e-service da template";
-    String BTN_BACK_ESERVICE = "Torna agli e-service";
     String SUBMIT_BTN_TEXT = "Salva bozza e prosegui";
 
-    @XPath("//a[contains(., '" + BTN_BACK_ESERVICE + "')]")
-    Button backToEServicesButton();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
-    Breadcrumbs breadcrumbs();
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @XPath(".//h1")
     Label title();
 
-    @XPath(".//h1/following-sibling::p[1] | .//h1/parent::div[not(./p)]")
+    @XPath(".//div[./div[@data-testid='page-container-header']]")
     Label templateDescription();
 
-    @XPath(".//h1/parent::div//a[1]")
+    @XPath(".//div[./div[@data-testid='page-container-header']]//a[contains(@class, 'MuiLink-root')][1]")
     Link templateLink();
 
     @XPath(".//*[@data-testid='desktopWizardStepper']")

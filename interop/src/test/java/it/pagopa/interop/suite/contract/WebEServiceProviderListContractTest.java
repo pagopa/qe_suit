@@ -55,7 +55,12 @@ public class WebEServiceProviderListContractTest {
         return Stream.of(
                 new WebScenario<>("Visual provider e-services: page title and breadcrumbs",
                         page -> {
-                        }, this::assertPageIdentity),
+                        }, page -> {
+                    assertPageIdentity(page);
+                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                    Assertions.assertThat(page.pageDescription().read()).as("Provider e-service page description").
+                            isEqualTo("Crea e gestisci i tuoi e-service.");
+                }),
                 new WebScenario<>("Visual provider e-services: Importa and Crea nuovo actions enabled",
                         page -> {
                         }, this::assertPrimaryActions),
@@ -73,7 +78,7 @@ public class WebEServiceProviderListContractTest {
                     page.pageItemsSelector().click();
                     Assertions.assertThat(page.pageItemsSelector().sizes().stream().map(Readable::read).toList())
                             .as("option list of items on table numbers")
-                            .containsExactly("10", "24", "36");
+                            .containsExactly("12", "24", "36");
                 })
         );
     }
@@ -88,7 +93,7 @@ public class WebEServiceProviderListContractTest {
     private void assertPrimaryActions(EServiceProviderListPage page) {
         var actions = page.primaryActions();
         Assertions.assertThat(actions).as("Provider e-service primary actions").hasSize(2);
-        Assertions.assertThat(actions.stream().map(action -> action.read()).toList())
+        Assertions.assertThat(actions.stream().map(Readable::read).toList())
                 .as("Provider e-service action labels").containsExactlyInAnyOrder("Importa", "Crea nuovo");
         for (var action : actions) {
             Assertions.assertThat(action.isDisabled()).as("Action enabled: %s", action.read()).isFalse();

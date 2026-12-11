@@ -2,8 +2,6 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
@@ -14,18 +12,13 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerPurp
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerPurposeDetailsTechnicalInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 
-import java.util.HashSet;
 import java.util.List;
 
 @Url("${interop.web.base-url}/erogazione/finalita/${purposeId}")
 public interface PurposeProducerDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
-
-    @XPath(".//a[contains(.,'Torna alle finalità')]")
-    Button backToPurposesButton();
 
     @XPath(".//h1")
     Label purposeTitle();
@@ -51,10 +44,12 @@ public interface PurposeProducerDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> new HashSet<>(breadcrumbs().items().stream().map(Readable::read).toList()).containsAll(List.of("Erogazione", "Finalità ricevute", "Visualizza finalità"))
-                        && purposeTitle().exists(),
-                loaded -> loaded,
-                "La pagina EServiceRiskAnalysisAssociatedPage e il riepilogo dell'analisi del rischio devono essere caricati"
+                () -> {
+                    String title = purposeTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Purpose Producer Details page did not load within the expected time"
         );
     }
 }

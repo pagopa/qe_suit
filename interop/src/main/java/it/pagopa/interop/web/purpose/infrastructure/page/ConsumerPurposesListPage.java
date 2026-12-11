@@ -26,7 +26,7 @@ public interface ConsumerPurposesListPage extends Page {
     @XPath(".//h1")
     Readable<String> pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//button[normalize-space()='Crea nuovo']")
@@ -132,14 +132,13 @@ public interface ConsumerPurposesListPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Fruizione", "Finalità inoltrate");
-
-        Assertions.assertThat(purposesTable().get())
-                .as("Purposes table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert("Le mie finalità inoltrate");
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "ConsumerPurposesListPage not loaded"
+        );
     }
 }

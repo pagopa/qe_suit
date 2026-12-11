@@ -1,5 +1,8 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -18,7 +21,10 @@ import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerPurposeFromTemplateEditPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.RandomUtils;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -38,6 +44,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @RequiredArgsConstructor
 public class WebConsumerPurposeFromTemplateEditPageContractTest {
 
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
@@ -77,9 +84,15 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.backToPurposesButton().read())
-                                    .as("Back to purpose button")
-                                    .isEqualTo("Torna alle finalità");
+
+                            //--Start assertions for QA-18872 - QA-19844
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
+                            WebNavigationAssertions.isBreadcrumbsAbsent();
+                            Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+                            Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+                            Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+                            //--End assertions for QA-18872 - QA-19844
+
                             softly.assertThat(page.mandatoryFieldsLabel().read())
                                     .as("Mandatory fields label")
                                     .isEqualTo("*Campi obbligatori");
@@ -95,7 +108,6 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                             softly.assertThat(page.stepper().steps().get(0).label().read())
                                     .as("Stepper 1 label")
                                     .isEqualTo("Generale");
-
 
                             softly.assertThat(page.generalStepPanel().get().isPresent())
                                     .as("General step panel must be present")
@@ -297,8 +309,49 @@ public class WebConsumerPurposeFromTemplateEditPageContractTest {
                             softly.assertThat(page.stepper().steps().get(1).label().read())
                                     .as("Stepper 2 label")
                                     .isEqualTo("Analisi del rischio");
-                        })
+                        })),
+                new WebScenario<>(
+                        "Consumer purpose from template edit page exit dialog: 'Torna alla compilazione' keeps the page, 'Esci' returns to the list",
+                        page -> {
+                        },
+                        //--Start assertions for QA-18872 - QA-19844
+                        WebConsumerPurposeFromTemplateEditPageContractTest::assertExitDialog
+                        //--End assertions for QA-18872 - QA-19844
                 )
         );
     }
+
+    /** Must be the last step of a scenario because "Esci" navigates away. */
+    private static void assertExitDialog(ConsumerPurposeFromTemplateEditPage page) {
+        String newName = RandomUtils.randomAlphanumericName("istanza", 8);
+        page.generalStepPanel().instanceNameInput().fill(newName);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the edit page").contains("/modifica");
+        Assertions.assertThat(page.generalStepPanel().instanceNameInput().read())
+                .as("Edited value must be preserved")
+                .isEqualTo(newName);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebConsumerPurposeFromTemplateEditPageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the consumer purposes list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
+    }
+
 }

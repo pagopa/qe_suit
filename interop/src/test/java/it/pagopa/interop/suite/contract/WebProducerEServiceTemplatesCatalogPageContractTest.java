@@ -8,6 +8,7 @@ import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersion
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
@@ -23,6 +24,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -39,6 +41,8 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Tutti i template e-service");
+
 
     /**
      * Verifies that the producer e-service templates catalog page shows the expected
@@ -74,16 +78,18 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
                                     );
                                 },
                                 page -> assertSoftly(softly -> {
-                                    softly.assertThat(page.breadcrumbs().getPath())
-                                            .as("Breadcrumbs path")
-                                            .isEqualTo("Erogazione/Template e-service");
-
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                                     softly.assertThat(page.pageTitle().read())
                                             .as("Page title")
-                                            .isEqualTo("Catalogo dei template di e-service");
+                                            .isEqualTo("Tutti i template di e-service");
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
-                                            .isEqualTo("I template ti permettono di creare istanze di e-service partendo da un modello preesistente.");
+                                            .isEqualTo("Con questi template, puoi creare degli e-service a partire da un modello esistente.");
+                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.nameFilterInput().getLabelText())
                                             .as("Name filter label")

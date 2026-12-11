@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice.domain.EServiceMode;
@@ -23,6 +25,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.text.NumberFormat;
+import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
 
@@ -41,6 +44,7 @@ public class WebConsumerEServiceTemplateDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Tutti i template e-service", "Visualizza template");
 
     /**
      * Verifies that the consumer e-service template details page shows the expected
@@ -82,9 +86,13 @@ public class WebConsumerEServiceTemplateDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.backToCatalogButton().read())
-                                    .as("Back to catalog button")
-                                    .isEqualTo("Torna al catalogo");
+                            //--Start assertions for QA-18872 - QA-19844
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                            WebNavigationAssertions.isActionLinkAbsent("Torna al catalogo", softly);
+                            //--End assertions for QA-18872 - QA-19844
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
                                     .isEqualTo(template.getName());
@@ -279,5 +287,6 @@ public class WebConsumerEServiceTemplateDetailsPageContractTest {
     private static String expectedModeValue(EServiceMode mode) {
         return mode == EServiceMode.RECEIVE ? "Riceve" : "Eroga";
     }
+
 }
 

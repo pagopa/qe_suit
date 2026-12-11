@@ -1,7 +1,8 @@
 package it.pagopa.interop.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Readable;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.RadioButton;
 import it.pagopa.infrastructure.suit.component.RadioGroup;
@@ -12,17 +13,17 @@ import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.DelegationsSection;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceDetailsSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.EServiceDetailsSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.AboutEServiceSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.SignalHubSection;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.RandomUtils;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -44,18 +45,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
-@Tag("wait_for_qa")
 public class WebEServiceCreatePageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
     private static final String PAGE_TITLE = "Crea e-service";
     private static final String SUBMIT_BTN_TEXT = "Salva bozza e prosegui";
-    private static final List<String> EXPECTED_BREADCRUMB_LABELS = List.of(
-            "Erogazione", "I miei e-service", "Crea e-service"
-    );
-    private static final String EXPECTED_EROGAZIONE_BREADCRUMB_HREF = "/ui/it/erogazione";
-    private static final String EXPECTED_MY_ESERVICES_BREADCRUMB_HREF = "/ui/it/erogazione/e-service";
+
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/erogazione/e-service";
     private static final List<String> EXPECTED_STEP_LABELS = List.of(
             "Informazioni generali", "Soglie e attributi", "Specifiche tecniche", "Informazioni aggiuntive"
     );
@@ -110,6 +107,9 @@ public class WebEServiceCreatePageContractTest {
                                     assertDelegationsSection(form.delegationsSection());
                                     assertSignalHubSection(form.signalHubSection());
                                     assertSubmitAction(page);
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    assertExitDialog(page);
+                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));
@@ -120,21 +120,14 @@ public class WebEServiceCreatePageContractTest {
      * @param page the e-service creation page
      */
     private void assertBreadcrumbAndStepper(EServiceCreatePage page) {
-        assertThat(page.backToEServicesButton().isDisabled())
-                .as("Torna agli e-service abilitato")
-                .isFalse();
-        page.backToEServicesButton().readAndAssert(EServiceCreatePage.BTN_BACK_ESERVICE);
+        //--Start assertions for QA-18872 - QA-19844
+        WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        //--End assertions for QA-18872 - QA-19844
 
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("E-service creation breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Erogazione breadcrumb href")
-                .isEqualTo(EXPECTED_EROGAZIONE_BREADCRUMB_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("I miei e-service breadcrumb href")
-                .isEqualTo(EXPECTED_MY_ESERVICES_BREADCRUMB_HREF);
         page.title().readAndAssert(PAGE_TITLE);
         assertStepper(page);
     }
@@ -292,6 +285,41 @@ public class WebEServiceCreatePageContractTest {
     }
 
     /**
+     * Verifies the exit confirmation dialog shown when leaving the page after entering data:
+     * "Torna alla compilazione" keeps the user on the page, "Esci" returns to the list.
+     * Must be the last step of a scenario because it navigates away.
+     */
+    private static void assertExitDialog(EServiceCreatePage page) {
+        String name = RandomUtils.randomAlphanumericName("eservice-exit", 12);
+        page.generalDataForm().setEServiceName(name);
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        assertThat(currentUrl()).as("User must stay on the create page").contains("/crea");
+        assertThat(page.generalDataForm().getEServiceName()).as("Entered value must be preserved").isEqualTo(name);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebEServiceCreatePageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the producer e-service list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
+    }
+
+    /**
      * Verifies that the "Salva bozza e prosegui" button is enabled and shows the expected text.
      *
      * @param page the e-service creation page
@@ -379,6 +407,5 @@ public class WebEServiceCreatePageContractTest {
                         )
                 ));
     }
-
 
 }

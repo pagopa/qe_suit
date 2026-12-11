@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -36,7 +38,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
-
+    private final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/Richieste inviate/Gestisci richiesta";
     /**
      * Verifies that the consumer agreement details page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
@@ -65,9 +67,15 @@ public class WebConsumerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    softly.assertThat(page.backToRequestsButton().read())
-                                            .as("Back to request button")
-                                            .isEqualTo("Torna alle richieste");
+
+                                    //--Start assertions for QA-18872 - QA-19844
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("Breadcrumbs should be present and in the correct order")
+                                            .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
+                                    //--End assertions for QA-18872 - QA-19844
+
                                     softly.assertThat(page.statusChip().text().read())
                                             .as("Status chip")
                                             .isEqualTo("attivo");
@@ -153,4 +161,5 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                 }
                         )));
     }
+
 }

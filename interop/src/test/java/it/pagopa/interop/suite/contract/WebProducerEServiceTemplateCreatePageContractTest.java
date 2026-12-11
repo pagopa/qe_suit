@@ -1,10 +1,10 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.RadioButton;
 import it.pagopa.infrastructure.suit.component.RadioGroup;
 import it.pagopa.infrastructure.suit.component.Stepper;
@@ -19,10 +19,11 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceTempla
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.GeneralInfoCreateStep;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.SignalHubCreateSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.TemplateInfoSection;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.general_data_form.EServiceDetailsSection;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.EServiceDetailsSection;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
@@ -44,13 +45,8 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 class WebProducerEServiceTemplateCreatePageContractTest {
 
     private static final Tenant TARGET_TENANT = Tenant.COMUNE_DI_MILANO;
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/erogazione/template-eservice";
 
-    private static final String BACK_TO_TEMPLATES_LABEL = "Torna ai template";
-    private static final String PROVIDE_HREF = "/ui/it/erogazione";
-    private static final String PROVIDE_TEMPLATES_HREF = "/ui/it/erogazione/template-eservice";
-    private static final List<String> EXPECTED_BREADCRUMBS = List.of(
-            "Erogazione", "I miei template e-service", "Crea Template E-Service"
-    );
     private static final String PAGE_TITLE = "Crea template di e-service";
     private static final String REQUIRED_FIELDS_TEXT = "*Campi obbligatori";
 
@@ -67,8 +63,6 @@ class WebProducerEServiceTemplateCreatePageContractTest {
     private static final String DESCRIPTION_MAX_LENGTH = "400";
 
     private static final String DETAILS_SECTION_TITLE = "Dettagli dell'e-service";
-    private static final String DETAILS_ALERT_TEXT =
-            "Questi dati non saranno più modificabili dopo la pubblicazione della prima versione dell’e-service.";
     private static final String EXCHANGE_MODE_QUESTION = "In che modo vuoi scambiare i dati dell’e-service?";
     private static final String TECHNOLOGY_QUESTION = "Con quale tecnologia è costruita la tua API?";
     private static final String DATA_FLOW_QUESTION = "L’e-service eroga o riceve dati?";
@@ -115,48 +109,58 @@ class WebProducerEServiceTemplateCreatePageContractTest {
                     assertSignalHubAndSubmitInitialState(softly, page.generalInfoStep());
                     assertDetailsDynamicInteractions(softly, page);
                     assertClientSideValidations(softly, page);
+
+                    //--Start assertions for QA-18872 - QA-19844
+                    assertExitDialog(page);
+                    //--End assertions for QA-18872 - QA-19844
                 })
         );
+    }
+
+    /**
+     * Verifies the exit confirmation dialog after editing a field: "Torna alla compilazione" keeps the user
+     * on the page, "Esci" returns to the purposes list. Must be the last step of a scenario because it navigates away.
+     */
+    private void assertExitDialog(ProducerEServiceTemplateCreatePage page) {
+        String pageUrl = currentUrl();
+        page.generalInfoStep().templateInfoSection().nameInput().fill("test");
+        page.exitLink().click();
+
+        var dialog = page.exitConfirmationDialog();
+        dialog.awaitOpened();
+        dialog.assertLoaded();
+        Assertions.assertThat(dialog.backToEditingButton().isDisabled()).as("Back to editing must be enabled").isFalse();
+        Assertions.assertThat(dialog.exitButton().isDisabled()).as("Exit must be enabled").isFalse();
+
+        dialog.backToEditingButton().click();
+        dialog.awaitClosed();
+        Assertions.assertThat(currentUrl()).as("User must stay on the same page").isEqualTo(pageUrl);
+
+        page.exitLink().click();
+        dialog.awaitOpened();
+        dialog.exitButton().click();
+        PollingUtils.pollUntil(
+                WebProducerEServiceTemplateCreatePageContractTest::currentUrl,
+                url -> url.endsWith(EXPECTED_EXIT_LINK_HREF.replace("/ui/it", "")),
+                "User was not redirected to the consumer purposes list"
+        );
+    }
+
+    private static String currentUrl() {
+        return WebSuiteContext.getConfiguration().getPresentationApiAdapters().get(0).getLocation().getUrl();
     }
 
     private void assertHeaderAndBreadcrumbsAndStepper(
             SoftAssertions softly,
             ProducerEServiceTemplateCreatePage page
     ) {
-        var backLinkElement = page.backToTemplatesLink().get(FindPolicy.VISIBLE);
-        softly.assertThat(backLinkElement)
-                .as("NAV-01: Back link 'Torna ai template' visible")
-                .isPresent();
-        backLinkElement.ifPresent(element -> {
-            softly.assertThat(element.getClasses())
-                    .as("NAV-01: Back link must not have Mui-disabled class")
-                    .doesNotContain(Button.DISABLED_CLASS);
-            softly.assertThat(element.getAttributes())
-                    .as("NAV-01: Back link must not be disabled")
-                    .doesNotContainKey("disabled");
-        });
-        softly.assertThat(page.backToTemplatesLink().read())
-                .as("NAV-01: Back link text")
-                .isEqualTo(BACK_TO_TEMPLATES_LABEL);
-        softly.assertThat(page.backToTemplatesLink().getHref())
-                .as("NAV-01: Back link href")
-                .endsWith(PROVIDE_TEMPLATES_HREF);
-
-        softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
-                .as("NAV-02: Breadcrumbs visible")
-                .isTrue();
-        softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("NAV-02: Breadcrumb items in exact order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
-        softly.assertThat(page.breadcrumbs().links())
-                .as("NAV-02: First two breadcrumb items are links")
-                .hasSize(2);
-        softly.assertThat(page.breadcrumbs().links().stream().map(Link::getHref).toList())
-                .as("NAV-02: Breadcrumb link hrefs")
-                .containsExactly(PROVIDE_HREF, PROVIDE_TEMPLATES_HREF);
-        softly.assertThat(page.breadcrumbs().getLastItemText())
-                .as("NAV-02: Current breadcrumb item")
-                .isEqualTo(EXPECTED_BREADCRUMBS.get(EXPECTED_BREADCRUMBS.size() - 1));
+        //--Start assertions for QA-18872 - QA-19844
+        WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
+        //--End assertions for QA-18872 - QA-19844
 
         softly.assertThat(page.pageTitle().exists(FindPolicy.VISIBLE))
                 .as("HDR-01: Page title h1 visible")
