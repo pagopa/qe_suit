@@ -9,6 +9,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Tabs;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementRequestDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementUpgradeDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServicePurposeTemplatesFiltersDrawer;
@@ -46,6 +47,24 @@ public interface EServiceDetailPage extends Page {
     String ALERT_SUSPENDED_NO_NEW_REQUESTS_FRAGMENT = "Fino alla sua riattivazione non può accettare nuove richieste";
     String ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT = "Fino alla sua riattivazione non potrai scambiare dati";
     String ALERT_ESERVICE_ARCHIVING_FRAGMENT = "Questo e-service è in fase di archiviazione";
+    // Versione obsoleta in archiviazione (Figma "Versione obsoleta in archiviazione"): etichetta e avvisi con data variabile
+    String VERSION_STATE_ARCHIVING = "in archiviazione";
+    // Versione attiva di e-service in archiviazione (Figma "Versione attiva di e-service in archiviazione"): data variabile
+    String ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN = "Questo e-service è in fase di archiviazione\\. "
+            + "Sarà archiviato il giorno \\d{2}/\\d{2}/\\d{4} e non può accettare nuove richieste di fruizione\\.";
+    String ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN = "Questo e-service è in fase di archiviazione "
+            + "e sarà archiviato il giorno \\d{2}/\\d{2}/\\d{4}\\.";
+    // Versione obsoleta di e-service in archiviazione, fruitore (Figma "Versione obsoleta di e-service in archiviazione").
+    // Il non fruitore ha lo stesso testo della versione attiva (ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN).
+    String ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN = "Questo e-service è in fase di archiviazione\\. "
+            + "Sarà archiviato il giorno \\d{2}/\\d{2}/\\d{4}\\.";
+    String ALERT_ARCHIVING_VERSION_NOT_CONSUMER_PATTERN = "Questa versione è in fase di archiviazione\\. "
+            + "Sarà archiviata il giorno \\d{2}/\\d{2}/\\d{4} e non può accettare nuove richieste di fruizione\\.";
+    String ALERT_ARCHIVING_VERSION_CONSUMER_PATTERN = "Questa versione dell’e-service sarà archiviata il giorno "
+            + "\\d{2}/\\d{2}/\\d{4}\\. Dopo questa data potrai utilizzare solo la nuova versione per scambiare dati con l’e-service\\.";
+    // Avviso della versione obsoleta (Figma "Versione obsoleta", fruitore)
+    String ALERT_DEPRECATED_VERSION = "Questa versione dell’e-service è obsoleta, ma è ancora attiva. "
+            + "È disponibile una nuova versione.";
 
     @XPath(".//h1")
     Readable<String> pageTitle();
@@ -64,6 +83,21 @@ public interface EServiceDetailPage extends Page {
 
     @XPath(".//*[self::a or self::button][normalize-space()='" + BTN_UPGRADE_AGREEMENT + "']")
     Button upgradeAgreementButton();
+
+    // Con 3 o più azioni: pulsante principale "Visualizza richiesta" + pulsante menu con le altre azioni
+    // (Figma "Visualizza richiesta fruizione + Richiedi fruizione + Completa richiesta"; mappato senza HTML, da confermare)
+    @XPath(".//*[self::a or self::button][normalize-space()='" + BTN_VIEW_AGREEMENT + "']/following::button[1]")
+    Button actionsMenuButton();
+
+    // Voci del menu MUI, renderizzato fuori da <main>: selettore assoluto
+    String ACTIONS_MENU_ITEMS_XPATH = "//*[@role='menu']//*[@role='menuitem']";
+
+    @XPath(ACTIONS_MENU_ITEMS_XPATH)
+    List<Button> actionsMenuItems();
+
+    // Prima voce: elemento singolo, letto con i retry del framework per attendere l'apertura del menu
+    @XPath("(" + ACTIONS_MENU_ITEMS_XPATH + ")[1]")
+    Label firstActionsMenuItem();
 
     // Avvisi di pagina (versione obsoleta, archiviazione, attributi mancanti)
     @XPath(".//*[contains(@class, 'MuiAlert-root')]")
@@ -90,6 +124,15 @@ public interface EServiceDetailPage extends Page {
     @XPath(".//h2[normalize-space()='" + VERSION_TITLE + "']/following-sibling::div//*[contains(@class, 'MuiChip-root')]")
     Chip versionStateChip();
 
+    // Tutte le etichette della versione (es. "obsoleta" e "in archiviazione")
+    @XPath(".//h2[normalize-space()='" + VERSION_TITLE + "']/following-sibling::div//*[contains(@class, 'MuiChip-root')]")
+    List<Label> versionStateChips();
+
+    default List<String> versionStateChipTexts() {
+        return versionStateChips().stream().map(Label::read).filter(java.util.Objects::nonNull)
+                .map(text -> text.replaceAll("\\s+", " ").trim()).toList();
+    }
+
     // Link alla versione più recente, presente quando si visualizza una versione non ultima (Figma p66-67, p72-73).
     // Da confermare al primo run (mappato da Figma, senza HTML).
     @XPath(".//*[self::a or self::button][normalize-space()='" + SEE_LATEST_VERSION + "']")
@@ -98,6 +141,23 @@ public interface EServiceDetailPage extends Page {
     //----------DIALOG E DRAWER (renderizzati fuori da <main>: selettori assoluti)---------
     @XPath("//div[@role='dialog'][.//*[normalize-space()='" + AgreementUpgradeDialog.TITLE + "']]")
     AgreementUpgradeDialog agreementUpgradeDialog();
+
+    // Dialog aperto da "Richiedi fruizione" (individuato per prefisso del titolo, indipendente dal tipo di apostrofo)
+    @XPath("//div[@role='dialog'][.//h2[starts-with(normalize-space(), '" + AgreementRequestDialog.TITLE_PREFIX + "')]]")
+    AgreementRequestDialog agreementRequestDialog();
+
+    // Dialog aperto da "Completa richiesta" quando ci sono più richieste in bozza (stessa struttura del precedente)
+    @XPath("//div[@role='dialog'][.//h2[starts-with(normalize-space(), '" + AgreementRequestDialog.COMPLETE_TITLE_PREFIX + "')]]")
+    AgreementRequestDialog agreementCompletionDialog();
+
+    // Dialog aperto da "Visualizza richiesta" quando ci sono più richieste (stessa struttura del precedente)
+    @XPath("//div[@role='dialog'][.//h2[starts-with(normalize-space(), '" + AgreementRequestDialog.VIEW_TITLE_PREFIX + "')]]")
+    AgreementRequestDialog agreementViewDialog();
+
+    // Dialog aperto da "Aggiorna a nuova versione" su una versione obsoleta con più richieste
+    // (prefisso diverso da "Aggiornamento richiesta di fruizione", il dialog di conferma dell'aggiornamento)
+    @XPath("//div[@role='dialog'][.//h2[starts-with(normalize-space(), '" + AgreementRequestDialog.UPGRADE_TITLE_PREFIX + "')]]")
+    AgreementRequestDialog agreementUpgradeRequestDialog();
 
     // Individuato da titolo e bottone (non dall'etichetta del campo, che differisce dal Figma)
     @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServicePurposeTemplatesFiltersDrawer.TITLE + "']]"
@@ -134,6 +194,47 @@ public interface EServiceDetailPage extends Page {
 
     default void openPurposeTemplatesTab() {
         purposeTemplatesTab().click();
+    }
+
+    default AgreementRequestDialog openAgreementRequestDialog() {
+        agreementButton().click();
+        agreementRequestDialog().title().read();
+        return agreementRequestDialog();
+    }
+
+    default AgreementRequestDialog openAgreementCompletionDialog() {
+        completeAgreementButton().click();
+        agreementCompletionDialog().title().read();
+        return agreementCompletionDialog();
+    }
+
+    default List<String> openActionsMenuAndReadItems() {
+        actionsMenuButton().click();
+        firstActionsMenuItem().read();
+        return actionsMenuItems().stream().map(Button::read).filter(java.util.Objects::nonNull)
+                .map(text -> text.replaceAll("\\s+", " ").trim()).toList();
+    }
+
+    default void clickActionsMenuItem(String text) {
+        actionsMenuButton().click();
+        firstActionsMenuItem().read();
+        actionsMenuItems().stream()
+                .filter(item -> item.read() != null && item.read().contains(text))
+                .findFirst()
+                .orElseThrow(() -> new java.util.NoSuchElementException("Voce del menu delle azioni non trovata: " + text))
+                .click();
+    }
+
+    default AgreementRequestDialog openAgreementUpgradeRequestDialog() {
+        upgradeAgreementButton().click();
+        agreementUpgradeRequestDialog().title().read();
+        return agreementUpgradeRequestDialog();
+    }
+
+    default AgreementRequestDialog openAgreementViewDialog() {
+        viewAgreementButton().click();
+        agreementViewDialog().title().read();
+        return agreementViewDialog();
     }
     @XPath(".//div[@role='tabpanel'][contains(@id, '-P-entryRequirements')]")
     EServiceEntryRequirementsPanel entryRequirementsPanel();
