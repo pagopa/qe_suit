@@ -9,6 +9,7 @@ import it.pagopa.interop.common.delegation.application.command.ProducerDelegatio
 import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.journey.application.InteropJourney;
@@ -315,6 +316,41 @@ public class WebAooUoNameComponentsContractTest {
                                     //page.resultList().readCurrentRows().get(0).get(1).
                                     // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
                                     // da controllare in tabella
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
+    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(aooProducer)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .withProducer(uoProducer1)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .withProducer(uoProducer2)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(aooProducer), aooProducer)
+                .on(ProducerEServiceTemplatesCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
+                                page -> {
+                                    // TODO selezionare 3 creatori: AOO e UO, lasciare il menu aperto
+                                    page.creatorFilterInput().openButton();
+                                    page.creatorFilterInput().menu().checkItem("AOO");
+                                    page.creatorFilterInput().menu().checkItem("UO sotto ente");
+                                    page.creatorFilterInput().menu().checkItem("UO sotto AOO");
+                                },
+                                page -> {
+                                    // TODO controllare che il dropdown menu ha i nomi attesi AOO e UO su 2 righe
+                                    // Controllare intestazione della card per i nomi attesi AOO e UO
                                 }
                         )
                 ));
