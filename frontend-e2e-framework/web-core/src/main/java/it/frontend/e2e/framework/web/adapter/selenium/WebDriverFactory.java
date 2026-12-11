@@ -47,7 +47,7 @@ public final class WebDriverFactory {
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
         prefs.put("profile.password_manager_leak_detection", false);
-        prefs.put("download.default_directory", Paths.get("target", "downloads").toAbsolutePath().toString());
+        prefs.put("download.default_directory", Paths.get(settings.downloadDirectory()).toAbsolutePath().toString());
         prefs.put("download.prompt_for_download", false);
         prefs.put("download.directory_upgrade", true);
         prefs.put("safebrowsing.enabled", true);

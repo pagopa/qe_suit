@@ -1,7 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
 import it.pagopa.interop.common.delegation.domain.Delegation;
@@ -21,6 +20,7 @@ import it.pagopa.interop.web.mandate.infrastructure.ProducerDelegationDetailsPag
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -35,7 +35,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webProducerDelegationsDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -43,6 +43,8 @@ public class WebDelegationDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    @Value("${channel.web.downloadDirectory}")
+    private String downloadFolder;
 
     /**
      * Verifies that the ProducerDelegationDetailsPage shows the expected elements for the tenant administrator.
@@ -77,7 +79,6 @@ public class WebDelegationDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    String downloadFolder = DownloadButton.WEB_PRODUCER_DELEGATION_DETAILS_PAGE;
                                     FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
 
                                     softly.assertThat(page.backToDelegationsButton().read())

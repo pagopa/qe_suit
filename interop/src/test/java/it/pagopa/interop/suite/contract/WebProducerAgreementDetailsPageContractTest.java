@@ -1,7 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -19,6 +18,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -30,7 +30,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webProducerAgreementDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -38,6 +38,9 @@ public class WebProducerAgreementDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+
+    @Value("${channel.web.downloadDirectory}")
+    private String downloadFolder;
 
     /**
      * Verifies that the producer agreement details page shows the expected actions,
@@ -67,7 +70,6 @@ public class WebProducerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    String downloadFolder = DownloadButton.WEB_PRODUCER_AGREEMENT_DETAILS_PAGE;
                                     FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
 
                                     softly.assertThat(page.backToRequestsButton().read())

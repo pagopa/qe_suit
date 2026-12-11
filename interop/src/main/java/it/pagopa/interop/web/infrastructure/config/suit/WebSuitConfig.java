@@ -28,6 +28,7 @@ public class WebSuitConfig {
 
     private String browser;
     private boolean headless;
+    private String downloadDirectory;
     private List<String> arguments;
     private Waits waits = new Waits();
 
