@@ -40,7 +40,6 @@ public final class ContractValidationFilterFactory {
                 .withLevel(UNEXPECTED_RESPONSE_BODY, ValidationReport.Level.ERROR)
                 .withLevel(UNEXPECTED_CONTENT_TYPE, ValidationReport.Level.WARN)
                 //.withLevel(UNEXPECTED_CONTENT_TYPE, ValidationReport.Level.ERROR) Bug da segnalare
-                .withLevel(ADDITIONA_PROPERTIES, ValidationReport.Level.WARN)
                 .build();
     }
 }
