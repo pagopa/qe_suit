@@ -139,7 +139,7 @@ public interface ReviewerRiskAnalysisPage extends Page {
         return assignmentRows().stream()
                 .map(row -> {
                     UUID purposeId = purposeIdFromDetailHref(row.detailLink().getHref());
-                    List<TableCell> cells = row.cells();
+                    List<TableCell> cells = row.cellComponents();
                     return new RiskAnalysisRow(
                             purposeId,
                             cells.get(1).read().trim(),

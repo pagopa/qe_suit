@@ -72,8 +72,8 @@ public interface ProducerKeychainListPage extends Page {
     default Optional<KeychainRow> findVisibleKeychainRowByName(String keychainName) {
         Objects.requireNonNull(keychainName, "keychainName must not be null");
         return keychainRows().stream()
-                .filter(row -> !row.cells().isEmpty()
-                        && keychainName.equals(row.cells().get(0).read().trim()))
+                .filter(row -> !row.cellComponents().isEmpty()
+                        && keychainName.equals(row.cellComponents().get(0).read().trim()))
                 .findFirst();
     }
 

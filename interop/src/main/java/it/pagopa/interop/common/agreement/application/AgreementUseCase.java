@@ -72,6 +72,10 @@ public class AgreementUseCase {
         shouldFailToCreateAgreement(eService, descriptor, null, reason);
     }
 
+    public Agreement upgradeAgreement(Agreement agreement) {
+        return agreementGateway.upgradeAgreement(agreement);
+    }
+
     public Agreement getAgreement(Agreement agreement) {
         return agreementGateway.getAgreement(agreement.getRef());
     }

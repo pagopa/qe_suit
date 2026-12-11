@@ -23,13 +23,14 @@
         <cucumber.version>7.34.6</cucumber.version>
         <jjwt.version>0.12.6</jjwt.version>
         <spring-plugin.version>4.1.0</spring-plugin.version>
+        <selenium.version>4.44.0</selenium.version>
         <rest-assured.version>6.0.1</rest-assured.version>
         <swagger-request-validator.version>2.46.1</swagger-request-validator.version>
         <auth.openapi.url>
             https://raw.githubusercontent.com/pagopa/interop-be-monorepo/refs/tags/2.25.0-RC2/packages/api-clients/open-api/authorizationServerApi.yml
         </auth.openapi.url>
         <bff.openapi.url>
-            https://raw.githubusercontent.com/pagopa/interop-be-monorepo/refs/tags/2.25.0-RC2/packages/api-clients/open-api/bffApi.yml
+            https://raw.githubusercontent.com/pagopa/interop-be-monorepo/refs/heads/develop/packages/api-clients/open-api/bffApi.yml
         </bff.openapi.url>
         <m2m.v3.openapi.url>
             https://raw.githubusercontent.com/pagopa/interop-be-monorepo/refs/tags/2.25.0-RC2/packages/api-clients/open-api/m2mGatewayApiV3.yml
@@ -810,6 +811,29 @@ import java.io.File;
                 <version>3.5.1</version>
 
                 <executions>
+                    <!-- Generate operation metadata after the existing OpenAPI client generation,
+                         before javac. The generated Java root is already registered by OpenAPI Generator. -->
+                    <execution>
+                        <id>generate-bff-mock-operations</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>it.pagopa.infrastructure.openapi.codegen.OpenApiOperationEnumGenerator</mainClass>
+                            <classpathScope>compile</classpathScope>
+                            <includeProjectDependencies>true</includeProjectDependencies>
+                            <includePluginDependencies>false</includePluginDependencies>
+                            <addOutputToClasspath>false</addOutputToClasspath>
+                            <arguments>
+                                <argument>${bff.openapi.url}</argument>
+                                <argument>${project.build.directory}/generated-sources/openapi/src/main/java</argument>
+                                <argument>it.pagopa.interop.generated.openapi.clients.bff.api</argument>
+                                <argument>BffOperation</argument>
+                                <argument>it.pagopa.interop.generated.openapi.clients.bff.model</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>expand-channel-features</id>
                         <phase>generate-test-resources</phase>

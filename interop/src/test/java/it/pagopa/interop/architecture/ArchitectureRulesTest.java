@@ -180,6 +180,7 @@ public class ArchitectureRulesTest {
     @Test
     void java_test_files_must_end_with_test_suffix() throws Exception {
         Path testRoot = Path.of("src/test/java");
+        Path contractMockRoot = testRoot.resolve("it/pagopa/interop/suite/contract/mock");
         Set<String> violations = new TreeSet<>();
 
         try (Stream<Path> paths = Files.walk(testRoot)) {
@@ -189,15 +190,129 @@ public class ArchitectureRulesTest {
                         if ("package-info.java".equals(fileName) || "module-info.java".equals(fileName)) {
                             return;
                         }
-                        if (!fileName.endsWith("Test.java")) {
+                        if (!fileName.endsWith("Test.java") && !isContractMockPayload(path, contractMockRoot)) {
                             violations.add(path.toString());
                         }
                     });
         }
 
         if (!violations.isEmpty()) {
-            fail("I file sotto src/test/java devono terminare con 'Test': " + violations);
+            fail("I file sotto src/test/java devono terminare con 'Test', salvo i DTO mock e le costanti "
+                    + "nel package suite.contract.mock: " + violations);
         }
+    }
+
+    private static boolean isContractMockPayload(Path path, Path contractMockRoot) {
+        if (!path.getParent().startsWith(contractMockRoot)) {
+            return false;
+        }
+        String fileName = path.getFileName().toString();
+        if (Set.of("MockIds.java", "MockDefaults.java").contains(fileName)) {
+            return contractMockRoot.equals(path.getParent());
+        }
+        if (!fileName.endsWith("Mock.java")) {
+            return false;
+        }
+        String className = fileName.substring(0, fileName.length() - ".java".length());
+        String dtoName = className.substring(0, className.length() - "Mock".length());
+        String relativePackage = contractMockRoot.relativize(path.getParent()).toString()
+                .replace(java.io.File.separatorChar, '.');
+        String packageName = "it.pagopa.interop.suite.contract.mock"
+                + (relativePackage.isEmpty() ? "" : "." + relativePackage);
+        try {
+            Class<?> mock = Class.forName(packageName + "." + className,
+                    false, ArchitectureRulesTest.class.getClassLoader());
+            if (it.pagopa.infrastructure.suit.mocking.ApiMockScenario.class.isAssignableFrom(mock)) {
+                return java.lang.reflect.Modifier.isPublic(mock.getModifiers())
+                        && (java.lang.reflect.Modifier.isAbstract(mock.getModifiers())
+                            || Arrays.stream(mock.getConstructors()).anyMatch(c -> c.getParameterCount() == 0));
+            }
+            Class<?> dto = mock.getSuperclass();
+            return dto != null
+                    && dto.getName().equals("it.pagopa.interop.generated.openapi.clients.bff.model." + dtoName)
+                    && Arrays.stream(mock.getDeclaredFields())
+                            .allMatch(field -> java.lang.reflect.Modifier.isStatic(field.getModifiers()));
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    private static boolean isWebBehaviourTest(JavaClass type) {
+        return type.getPackageName().startsWith("it.pagopa.interop.suite.contract.")
+                && isWebBehaviourTestName(type.getSimpleName());
+    }
+
+    private static boolean isWebBehaviourTestName(String name) {
+        return name.startsWith("Web") && Stream.of("NavigationTest", "PaginationTest", "PollingTest",
+                "FilteringTest", "SortingTest", "AuthorizationTest", "ExportTest")
+                .anyMatch(name::endsWith);
+    }
+
+    @Test
+    void web_behaviour_tests_must_use_the_page_model_and_describe_the_requirement() throws IOException {
+        StaticJavaParser.getParserConfiguration()
+                .setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_17);
+        Path contractRoot = Path.of("src/test/java/it/pagopa/interop/suite/contract");
+        Set<String> violations = new TreeSet<>();
+        List<Path> sources;
+        try (Stream<Path> paths = Files.walk(contractRoot)) {
+            sources = paths.filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().startsWith("Web"))
+                    .filter(path -> path.toString().endsWith("Test.java")).toList();
+        }
+        for (Path source : sources) {
+            var unit = StaticJavaParser.parse(source);
+            for (var type : unit.getTypes()) {
+                String name = type.getNameAsString();
+                boolean behaviour = isWebBehaviourTestName(name);
+                boolean contract = name.startsWith("Web") && name.endsWith("ContractTest");
+                if (!behaviour && !contract) continue;
+                for (var imported : unit.getImports()) {
+                    String qualified = imported.getNameAsString();
+                    boolean newWebTest = behaviour || source.getParent().getFileName().toString().equals("producer_dashboard");
+                    if ((newWebTest && qualified.startsWith("org.openqa.selenium"))
+                            || qualified.equals("it.frontend.e2e.framework.web.WebPresentationGateway")
+                            || (imported.isAsterisk() && qualified.equals("it.frontend.e2e.framework.web"))
+                            || qualified.startsWith("it.frontend.e2e.framework.annotation.selector")
+                            || qualified.startsWith("it.frontend.e2e.framework.core.model.selector")) {
+                        violations.add(source + " | direct browser/selector import: " + qualified);
+                    }
+                }
+                // Apply the new description convention to new behavioural tests and the dashboard vertical.
+                if (behaviour || source.getParent().getFileName().toString().equals("producer_dashboard")) {
+                    if (!hasNonBlankAnnotation(type, "Description") || !hasNonBlankAnnotation(type, "DisplayName")) {
+                        violations.add(source + " | missing or empty class @Description/@DisplayName");
+                    }
+                    if (type instanceof ClassOrInterfaceDeclaration declaration) {
+                        for (var method : declaration.getMethods()) {
+                            if (hasAnnotation(method, "TestFactory") || hasAnnotation(method, "Test")) {
+                                if (!hasNonBlankAnnotation(method, "Description")
+                                        || !hasNonBlankAnnotation(method, "DisplayName")) {
+                                    violations.add(source + "#" + method.getNameAsString()
+                                            + " | missing or empty test @Description/@DisplayName");
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (!violations.isEmpty()) fail("Violazioni dei test web:\n" + String.join("\n", violations));
+    }
+
+    private static boolean hasAnnotation(com.github.javaparser.ast.nodeTypes.NodeWithAnnotations<?> node, String name) {
+        return node.getAnnotations().stream().anyMatch(annotation -> annotation.getName().getIdentifier().equals(name));
+    }
+
+    private static boolean hasNonBlankAnnotation(
+            com.github.javaparser.ast.nodeTypes.NodeWithAnnotations<?> node, String name) {
+        return node.getAnnotations().stream()
+                .filter(annotation -> annotation.getName().getIdentifier().equals(name))
+                .filter(annotation -> annotation.isSingleMemberAnnotationExpr())
+                .map(annotation -> annotation.asSingleMemberAnnotationExpr().getMemberValue())
+                .anyMatch(value -> value.isStringLiteralExpr()
+                        ? !value.asStringLiteralExpr().asString().isBlank()
+                        : value.isTextBlockLiteralExpr() && !value.asTextBlockLiteralExpr().getValue().isBlank());
     }
 
     @Test
@@ -208,7 +323,7 @@ public class ArchitectureRulesTest {
         Set<String> violations = new TreeSet<>();
 
         for (JavaClass javaClass : imported) {
-            if (!javaClass.getSimpleName().endsWith("ContractTest")) {
+            if (!javaClass.getSimpleName().endsWith("ContractTest") && !isWebBehaviourTest(javaClass)) {
                 continue;
             }
 
@@ -221,7 +336,8 @@ public class ArchitectureRulesTest {
         }
 
         if (!violations.isEmpty()) {
-            fail("Le classi ContractTest non devono dichiarare @Execution. La configurazione deve passare esclusivamente per il file junit-platform.properties: " + violations);
+            fail("I ContractTest e i test di comportamento web non devono dichiarare @Execution. "
+                    + "La configurazione deve passare esclusivamente per junit-platform.properties: " + violations);
         }
     }
 
@@ -246,7 +362,7 @@ public class ArchitectureRulesTest {
 
         for (JavaClass javaClass : imported) {
 
-            if (!javaClass.getSimpleName().endsWith("ContractTest")) {
+            if (!javaClass.getSimpleName().endsWith("ContractTest") && !isWebBehaviourTest(javaClass)) {
                 continue;
             }
 
@@ -274,7 +390,7 @@ public class ArchitectureRulesTest {
 
         if (!violations.isEmpty()) {
             fail(
-                    "Le classi ContractTest devono iniziare con "
+                    "I ContractTest e i test di comportamento web devono iniziare con "
                             + "uno dei class-prefix configurati in contract-report.channels: "
                             + violations
             );

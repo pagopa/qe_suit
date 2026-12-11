@@ -1,6 +1,7 @@
 package it.pagopa.interop.bff.eservice.infrastructure;
 
 import io.restassured.builder.ResponseBuilder;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.application.context.LastApiResponseStore;
@@ -50,5 +51,75 @@ class BffEServiceArchivingTransportTest {
         assertThat(EservicesApi.ScheduleArchiveEserviceOper.REQ_URI).isEqualTo("/eservices/{eServiceId}/scheduleArchive");
         verify(api, never()).scheduleArchiveEserviceDescriptor();
         verify(operation, times(1)).execute(any());
+    }
+
+    @Test
+    void submitsAndApprovesDelegatedArchivingThroughTheDedicatedEndpoints() {
+        var apiClient = mock(ApiClient.class);
+        var api = mock(EservicesApi.class);
+        var submit = mock(EservicesApi.SubmitDelegatedEServiceArchivingOper.class);
+        var approve = mock(EservicesApi.ApproveDelegatedEServiceArchivingOper.class);
+        var details = mock(EservicesApi.GetProducerEServiceDetailsOper.class);
+        var ref = EServiceRef.of(UUID.randomUUID());
+        when(apiClient.eservices()).thenReturn(api);
+        when(api.submitDelegatedEServiceArchiving()).thenReturn(submit);
+        when(submit.eServiceIdPath(ref.id())).thenReturn(submit);
+        when(submit.body(any())).thenReturn(submit);
+        when(submit.execute(any())).thenAnswer(invocation -> {
+            Function<Response, Response> handler = invocation.getArgument(0);
+            return handler.apply(new ResponseBuilder().setStatusCode(204).build());
+        });
+        when(api.getProducerEServiceDetails()).thenReturn(details);
+        when(details.eserviceIdPath(ref.id())).thenReturn(details);
+        var reads = new java.util.concurrent.atomic.AtomicInteger();
+        when(details.execute(any())).thenAnswer(invocation -> {
+            Function<Response, Response> handler = invocation.getArgument(0);
+            String pending = reads.incrementAndGet() == 1 ? "" : """
+                    ,"delegatedArchivingRequest":{
+                      "requesterId":"%s","requestedAt":"2026-12-10T09:00:00Z",
+                      "gracePeriodDays":60,"archivingReason":"test"
+                    }
+                    """.formatted(UUID.randomUUID());
+            String body = """
+                    {"id":"%s","name":"test","description":"test",
+                     "technology":"REST","mode":"DELIVER","riskAnalysis":[]%s}
+                    """.formatted(ref.id(), pending);
+            return handler.apply(new ResponseBuilder().setStatusCode(200)
+                    .setContentType(ContentType.JSON).setBody(body).build());
+        });
+        when(api.approveDelegatedEServiceArchiving()).thenReturn(approve);
+        when(approve.eServiceIdPath(ref.id())).thenReturn(approve);
+        when(approve.reqSpec(any())).thenReturn(approve);
+        when(approve.execute(any())).thenAnswer(invocation -> {
+            Function<Response, Response> handler = invocation.getArgument(0);
+            return handler.apply(new ResponseBuilder().setStatusCode(204).build());
+        });
+        var entities = mock(EntityStore.class);
+        var lastApiResponseStore = mock(LastApiResponseStore.class);
+        var restClient = new BffEServiceRestClient(
+                new TestChainFactory(lastApiResponseStore, entities), apiClient);
+        var gateway = new BffEServiceGateway(restClient, mock(BffEServiceDescriptorGateway.class),
+                entities, mock(BffEServiceMapper.class), lastApiResponseStore);
+
+        gateway.submitDelegatedEServiceArchiving(ref, GracePeriodDays.NUMBER_60);
+        gateway.approveDelegatedEServiceArchiving(ref);
+
+        var payload = ArgumentCaptor.forClass(EServiceArchivingSeed.class);
+        verify(submit).body(payload.capture());
+        assertThat(payload.getValue().getGracePeriodDays().getValue()).isEqualTo(60);
+        assertThat(payload.getValue().getArchivingReason()).isNotBlank();
+        var order = inOrder(submit, details, approve);
+        order.verify(submit).execute(any());
+        order.verify(details, times(2)).execute(any());
+        order.verify(approve).reqSpec(any());
+        order.verify(approve).execute(any());
+        assertThat(EservicesApi.SubmitDelegatedEServiceArchivingOper.REQ_URI)
+                .isEqualTo("/eservices/{eServiceId}/submitDelegatedArchiving");
+        assertThat(EservicesApi.ApproveDelegatedEServiceArchivingOper.REQ_URI)
+                .isEqualTo("/eservices/{eServiceId}/approveDelegatedArchiving");
+        verify(api, never()).scheduleArchiveEservice();
+        verify(api, never()).scheduleArchiveEserviceDescriptor();
+        verify(submit, times(1)).execute(any());
+        verify(approve, times(1)).execute(any());
     }
 }

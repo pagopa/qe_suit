@@ -135,14 +135,45 @@ public class BffEServiceGateway implements EServiceGateway {
 
     @Override
     public void archiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
-        EServiceArchivingSeed payload = Instancio.of(EServiceArchivingSeed.class)
-                .set(field(EServiceArchivingSeed::getGracePeriodDays), it.pagopa.interop.generated.openapi.clients.bff.model.GracePeriodDays.fromValue(gracePeriodDays.getDays()))
-                .set(field(EServiceArchivingSeed::getArchivingReason), RandomUtils.randomAlphanumericName("archiving-reason"))
-                .create();
+        EServiceArchivingSeed payload = archivingSeed(gracePeriodDays);
 
         restClient.scheduleArchiveEservice(eServiceRef.id(), payload)
                 .withPolling(PollingStrategy.UNTIL_SUCCESS)
                 .get();
+    }
+
+    @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        restClient.submitDelegatedEServiceArchiving(eServiceRef.id(), archivingSeed(gracePeriodDays))
+                .withoutPolling()
+                .assertStatusCode(204)
+                .get();
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
+        // Submission writes an event; approval reads the asynchronously updated read model.
+        // Poll the read-only endpoint as owner, not the non-idempotent approval POST.
+        PollingUtils.pollUntil(
+                () -> restClient.readEService(eServiceRef.id()).withoutPolling().assertStatusCode(200).get(),
+                details -> {
+                    var request = details.getDelegatedArchivingRequest();
+                    return request != null && request.getDescriptorId() == null
+                            && request.getAcceptedAt() == null && request.getRejectedAt() == null;
+                },
+                "Pending whole e-service archiving request not visible for " + eServiceRef.id()
+        );
+        restClient.approveDelegatedEServiceArchiving(eServiceRef.id())
+                .withoutPolling()
+                .assertStatusCode(204)
+                .get();
+    }
+
+    private EServiceArchivingSeed archivingSeed(GracePeriodDays gracePeriodDays) {
+        return Instancio.of(EServiceArchivingSeed.class)
+                .set(field(EServiceArchivingSeed::getGracePeriodDays), it.pagopa.interop.generated.openapi.clients.bff.model.GracePeriodDays.fromValue(gracePeriodDays.getDays()))
+                .set(field(EServiceArchivingSeed::getArchivingReason), RandomUtils.randomAlphanumericName("archiving-reason"))
+                .create();
     }
 
     @Override

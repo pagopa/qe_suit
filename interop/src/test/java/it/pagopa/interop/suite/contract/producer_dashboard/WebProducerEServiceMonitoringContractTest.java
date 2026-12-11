@@ -1,0 +1,342 @@
+package it.pagopa.interop.suite.contract.producer_dashboard;
+
+import it.pagopa.infrastructure.contract.Description;
+import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.Table;
+import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.mocking.ApiMock;
+import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
+import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.suite.contract.mock.producer_dashboard.*;
+import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.producer_dashboard.infrastructure.page.*;
+import it.pagopa.utils.async.PollingUtils;
+import lombok.RequiredArgsConstructor;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.TestFactory;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestConstructor;
+
+import java.util.List;
+import java.util.stream.Stream;
+
+import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
+import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+
+@DisplayName("Monitoraggio dell’e-service - Contenuti")
+@Description("""
+        Come erogatore voglio consultare consumi, finalità, fruitori e versioni in archiviazione del mio e-service.
+        """)
+@ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
+@SpringBootTest(
+        classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
+        properties = {"channel.web.browser=chrome"}
+)
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
+public class WebProducerEServiceMonitoringContractTest {
+
+    private final WebBrowserContractValidator webContractValidator;
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.class)
+    @DisplayName("Rappresentazione delle metriche del monitoraggio")
+    @Description("""
+            Dato un e-service con più versioni, fruitori e finalità, quando l'erogatore apre il monitoraggio,
+            le sei card rappresentano il consumo totale, le richieste da approvare, i cambi stima,
+            il numero di fruitori per versione e tipologia e le richieste di fruizione pendenti.
+            """)
+    Stream<DynamicTest> renderMonitoringCards() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Rappresentazione delle metriche del monitoraggio",
+                        page -> {},
+                        page -> {
+                            awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "120%");
+                            assertSoftly(softly -> {
+                                softly.assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read()))
+                                        .isEqualTo("780/650");
+                                softly.assertThat(page.totalConsumptionCard().consumptionChart().exists()).isTrue();
+                                softly.assertThat(awaitLabel(page.pendingPurposesCard().newPurposesAwaitingApproval(), "4")).isEqualTo("4");
+                                softly.assertThat(awaitLabel(page.pendingQuotaChangesCard().pendingQuotaChanges(), "3")).isEqualTo("3");
+                                softly.assertThat(awaitLabel(page.consumersByVersionCard().totalConsumers(), "28")).isEqualTo("28");
+                                softly.assertThat(page.consumersByVersionCard().versionLabels()).extracting(Label::read)
+                                        .containsExactly("Versione 3", "Versione 2", "Versione 1");
+                                softly.assertThat(page.consumersByVersionCard().consumersPerVersion()).extracting(Label::read)
+                                        .containsExactly("25", "2", "1");
+                                softly.assertThat(page.consumersByVersionCard().medianUpgradeTime().read()).contains("8 giorni");
+                                softly.assertThat(page.consumersByVersionCard().versionsChart().exists()).isTrue();
+                                softly.assertThat(awaitLabel(page.consumersByKindCard().publicAdministrations(), "20")).isEqualTo("20");
+                                softly.assertThat(awaitLabel(page.consumersByKindCard().publicServiceProviders(), "5")).isEqualTo("5");
+                                softly.assertThat(awaitLabel(page.consumersByKindCard().privateCompanies(), "3")).isEqualTo("3");
+                                softly.assertThat(page.consumersByKindCard().totalConsumers().read()).contains("28");
+                                softly.assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
+                            });
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.GroupedVersionsMock.class)
+    @DisplayName("Raggruppamento dei fruitori delle versioni precedenti")
+    @Description("""
+            Per un e-service con più di tre versioni, la card mostra separatamente l'ultima versione
+            e quella immediatamente precedente, raggruppando i fruitori delle altre versioni.
+            Il totale e il dettaglio per tipologia rappresentano i valori restituiti dal BFF.
+            """)
+    Stream<DynamicTest> renderGroupedVersions() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Raggruppamento dei fruitori delle versioni precedenti",
+                        page -> {},
+                        page -> {
+                            awaitLabel(page.consumersByVersionCard().totalConsumers(), "30");
+                            assertSoftly(softly -> {
+                                softly.assertThat(page.consumersByVersionCard().versionLabels()).extracting(Label::read)
+                                        .containsExactly("Versione 4", "Versione 3");
+                                softly.assertThat(page.consumersByVersionCard().consumersPerVersion()).extracting(Label::read)
+                                        .containsExactly("2", "25");
+                                softly.assertThat(page.consumersByVersionCard().olderVersionsConsumers().read()).isEqualTo("3");
+                                softly.assertThat(page.consumersByVersionCard().medianUpgradeTime().read()).contains("8 giorni");
+                                softly.assertThat(page.consumersByKindCard().totalConsumers().read()).contains("30");
+                                softly.assertThat(page.consumersByKindCard().publicAdministrations().read()).isEqualTo("22");
+                                softly.assertThat(page.consumersByKindCard().publicServiceProviders().read()).isEqualTo("5");
+                                softly.assertThat(page.consumersByKindCard().privateCompanies().read()).isEqualTo("3");
+                            });
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.RecoveryMock.class)
+    @DisplayName("Ripristino delle metriche del monitoraggio dopo indisponibilità temporanea")
+    @Description("""
+            Una risposta temporaneamente non disponibile non deve impedire il ripristino delle metriche
+            del monitoraggio. La risposta valida successiva aggiorna le card senza ricaricare il documento.
+            """)
+    Stream<DynamicTest> recoverMonitoringAfterTemporaryError() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Ripristino delle metriche del monitoraggio dopo indisponibilità temporanea",
+                        page -> {},
+                        (page, browser) -> {
+                            var identity = browser.documentIdentity();
+                            PollingUtils.pollUntil(() -> page.pendingAgreementsCard().pendingAgreements().exists()
+                                            ? page.pendingAgreementsCard().pendingAgreements().read() : "", "7"::equals,
+                                    java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
+                                    "Le metriche di monitoraggio non si sono ripristinate");
+                            assertThat(browser.mockRequestCount("monitoring-metrics-3")).isGreaterThanOrEqualTo(2L);
+                            assertThat(browser.documentIdentity()).isEqualTo(identity);
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.class)
+    @DisplayName("Anteprima dei consumi per fruitore")
+    @Description("""
+            L'anteprima mostra i cinque fruitori con i consumi previsti più elevati, mantenendo l'ordine della response,
+            il numero di finalità, la percentuale, le chiamate approvate rispetto alla quota effettiva e quelle da approvare.
+            """)
+    Stream<DynamicTest> renderConsumerPreview() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Anteprima dei consumi per fruitore",
+                        page -> {},
+                        page -> {
+                            var actual = awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
+                            assertSoftly(softly -> {
+                                softly.assertThat(actual).containsExactly(
+                                        List.of("Comune di Milano", "2", "120%", "240/200", "30"),
+                                        List.of("Ente 01", "2", "95%", "95/100", "20"),
+                                        List.of("Ente 02", "2", "80%", "80/100", "0"),
+                                        List.of("Ente 03", "2", "50%", "50/100", "0"),
+                                        List.of("Ente 04", "2", "25%", "25/100", "0"));
+                                softly.assertThat(page.consumerSaturationTable().getColumnHeaders().stream().map(WebProducerEServiceMonitoringContractTest::normalize)
+                                        .filter(cell -> !cell.isBlank()).toList()).contains("Nome fruitore", "Finalità create",
+                                                "Percentuale soglia per fruitore", "Chiamate da approvare");
+                                softly.assertThat(page.saturationIndicators()).hasSize(5).allMatch(indicator -> indicator.chart().exists());
+                                softly.assertThat(page.consumerDetailButtons()).hasSize(5);
+                                softly.assertThat(page.consumerSaturationEmptyState().exists()).isFalse();
+                            });
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.class)
+    @DisplayName("Versioni in fase di archiviazione")
+    @Description("""
+            Il monitoraggio mostra le sole versioni in archiviazione dell'e-service selezionato,
+            con il numero di fruitori, la data di archiviazione e il conto alla rovescia di ciascuna versione.
+            """)
+    Stream<DynamicTest> renderArchivingVersions() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Versioni in fase di archiviazione",
+                        page -> {},
+                        page -> {
+                            var actual = awaitRows(page.archivingTable(), 2, "2");
+                            var format = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                            assertSoftly(softly -> {
+                                softly.assertThat(actual.get(0)).hasSize(3);
+                                softly.assertThat(actual.get(0).get(0)).contains("2");
+                                softly.assertThat(actual.get(0).get(1)).isEqualTo("25");
+                                softly.assertThat(actual.get(0).get(2)).contains(REFERENCE_DATE.plusDays(15).format(format), "tra 15 giorni");
+                                softly.assertThat(actual.get(1).get(0)).contains("1");
+                                softly.assertThat(actual.get(1).get(1)).isEqualTo("1");
+                                softly.assertThat(actual.get(1).get(2)).contains(REFERENCE_DATE.plusDays(30).format(format), "tra 30 giorni");
+                                softly.assertThat(page.archivingDetailButtons()).hasSize(2);
+                                softly.assertThat(page.archivingEmptyState().exists()).isFalse();
+                            });
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.EmptyMock.class)
+    @DisplayName("Monitoraggio senza fruitori e finalità")
+    @Description("""
+            Un e-service senza fruitori, finalità o richieste in attesa mostra consumo nullo,
+            contatori a zero e stati vuoti, senza azioni di approfondimento per dati inesistenti.
+            """)
+    Stream<DynamicTest> renderEmptyMonitoring() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Monitoraggio senza fruitori e finalità",
+                        page -> {},
+                        page -> {
+                            awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "0%");
+                            PollingUtils.pollUntil(() -> page.consumerSaturationEmptyState().exists() && page.archivingEmptyState().exists(),
+                                    Boolean.TRUE::equals, "Gli stati vuoti delle tabelle non sono rappresentati");
+                            assertSoftly(softly -> {
+                                softly.assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo("0/650");
+                                softly.assertThat(page.pendingPurposesCard().emptyState().exists()).isTrue();
+                                softly.assertThat(page.pendingQuotaChangesCard().emptyState().exists()).isTrue();
+                                softly.assertThat(page.pendingAgreementsCard().emptyState().exists()).isTrue();
+                                softly.assertThat(page.consumersByVersionCard().totalConsumers().read()).isEqualTo("0");
+                                softly.assertThat(page.consumersByKindCard().publicAdministrations().read()).isEqualTo("0");
+                                softly.assertThat(page.consumersByKindCard().publicServiceProviders().read()).isEqualTo("0");
+                                softly.assertThat(page.consumersByKindCard().privateCompanies().read()).isEqualTo("0");
+                                softly.assertThat(page.consumerDetailButtons()).isEmpty();
+                                softly.assertThat(page.archivingDetailButtons()).isEmpty();
+                                softly.assertThat(page.viewAllConsumersButton().exists()).isFalse();
+                            });
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.TenPreviewMock.class)
+    @DisplayName("Anteprima di 10 fruitori")
+    @Description("""
+            Quando l'erogatore amplia l'anteprima a 10 fruitori, il frontend richiede il nuovo limite
+            con offset zero e rappresenta i fruitori della risposta nell'ordine previsto.
+            """)
+    Stream<DynamicTest> select10PreviewRows() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Anteprima di 10 fruitori",
+                        page -> {
+                            awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
+                            page.consumerPreviewSize().setSize(10);
+                        },
+                        page -> {
+                            var actual = awaitRows(page.consumerSaturationTable(), 10, "Comune di Milano");
+                            var expected = Stream.concat(Stream.of("Comune di Milano"),
+                                    java.util.stream.IntStream.range(1, 10).mapToObj(i -> "Ente %02d".formatted(i))).toList();
+                            assertThat(actual).extracting(row -> row.get(0)).containsExactlyElementsOf(expected);
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.FifteenPreviewMock.class)
+    @DisplayName("Anteprima di 15 fruitori")
+    @Description("""
+            Quando l'erogatore amplia l'anteprima a 15 fruitori, il frontend richiede il nuovo limite
+            con offset zero e rappresenta i fruitori della risposta nell'ordine previsto.
+            """)
+    Stream<DynamicTest> select15PreviewRows() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Anteprima di 15 fruitori",
+                        page -> {
+                            awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
+                            page.consumerPreviewSize().setSize(15);
+                        },
+                        page -> {
+                            var actual = awaitRows(page.consumerSaturationTable(), 15, "Comune di Milano");
+                            var expected = Stream.concat(Stream.of("Comune di Milano"),
+                                    java.util.stream.IntStream.range(1, 15).mapToObj(i -> "Ente %02d".formatted(i))).toList();
+                            assertThat(actual).extracting(row -> row.get(0)).containsExactlyElementsOf(expected);
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.WholeEServiceArchivingMock.class)
+    @DisplayName("Archiviazione dell’intero e-service")
+    @Description("""
+            Quando l’intero e-service è in archiviazione, tutte le versioni sono rappresentate separatamente con i rispettivi fruitori e la stessa data di archiviazione.
+            """)
+    Stream<DynamicTest> renderAllVersionsOfArchivingEService() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "Archiviazione dell’intero e-service",
+                        page -> {},
+                        page -> {
+                            var actual = PollingUtils.pollUntil(() -> rows(page.archivingTable()),
+                                    values -> values.size() == 3, "Non sono rappresentate tutte le versioni");
+                            var expectedDate = REFERENCE_DATE.plusDays(15).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                            assertThat(actual.stream().map(row -> row.get(0).replace("Versione", "").strip()))
+                                    .containsExactlyInAnyOrder("3", "2", "1");
+                            assertThat(actual).allSatisfy(row -> {
+                                assertThat(row.get(0)).doesNotContain("Tutte le versioni");
+                                assertThat(row.get(2)).contains(expectedDate, "tra 15 giorni");
+                            });
+                            assertThat(page.archivingDetailButtons()).hasSize(3);
+                        })));
+    }
+
+    private static String normalize(String value) {
+        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
+                .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
+    }
+
+    private static List<List<String>> rows(Table table) {
+        return table.exists() ? table.readCurrentRows().stream()
+                .map(row -> row.stream().map(WebProducerEServiceMonitoringContractTest::normalize).filter(cell -> !cell.isBlank()).toList())
+                .filter(row -> !row.isEmpty()).toList() : List.of();
+    }
+
+    private static List<List<String>> awaitRows(Table table, int size, String first) {
+        return PollingUtils.pollUntil(() -> rows(table),
+                rows -> rows.size() == size && rows.get(0).get(0).contains(first),
+                "La tabella non mostra il numero di risultati e la prima riga attesi: " + first);
+    }
+
+    private static String awaitLabel(Label label, String expected) {
+        return PollingUtils.pollUntil(() -> label.exists() ? normalize(label.read()) : "",
+                expected::equals, "Valore non rappresentato: " + expected);
+    }
+
+}

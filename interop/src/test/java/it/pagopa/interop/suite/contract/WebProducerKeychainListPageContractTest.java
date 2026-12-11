@@ -167,12 +167,12 @@ public class WebProducerKeychainListPageContractTest {
                                     .as("Producer keychains table should be present")
                                     .isTrue();
                             TableRow header = page.keychainsTable().tHead().rows().get(0);
-                            softly.assertThat(header.cells().get(0).read())
+                            softly.assertThat(header.cellComponents().get(0).read())
                                     .as("Keychain column header")
                                     .isEqualTo(EXPECTED_KEYCHAIN_COLUMN_HEADER);
-                            if (header.cells().size() > 1) {
+                            if (header.cellComponents().size() > 1) {
                                 softly.assertThat(
-                                                header.cells().get(1).get(Gettable.FindPolicy.PRESENT)
+                                                header.cellComponents().get(1).get(Gettable.FindPolicy.PRESENT)
                                                         .map(WebPresentationElement::getText)
                                                         .orElse("")
                                         )

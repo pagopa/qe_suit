@@ -180,10 +180,10 @@ public class WebAgreementProducerPageContractTest {
                                     eservice.getName(),
                                     eservice.getActiveDescriptor().getVersion()
                             );
-                            softly.assertThat(agreementRow.cells().get(0).read().trim())
+                            softly.assertThat(agreementRow.cellComponents().get(0).read().trim())
                                     .as("Agreement row e-service cell")
                                     .isEqualTo(expectedEServiceLabel);
-                            softly.assertThat(agreementRow.cells().get(1).read().trim())
+                            softly.assertThat(agreementRow.cellComponents().get(1).read().trim())
                                     .as("Agreement row consumer cell")
                                     .isEqualTo(Tenant.COMUNE_DI_MILANO.getName());
                             softly.assertThat(agreementRow.statusChip().text().read().trim())

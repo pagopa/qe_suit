@@ -81,7 +81,44 @@ public enum Tenant {
             UUID.fromString("5a4e32bf-3c3d-4a5f-b5ba-1ea105e95f51"),
             "IVASS",              // TODO confermare da config reale
             "TODO_EXTERNAL_ID"    // TODO sostituire con valore reale
+    ),
+    PA_DASHBOARD_01(
+            PA,
+            "PA Dashboard 01",
+            "PA Dashboard 01",
+            UUID.fromString("80bc8c2a-0f36-47b5-9b7f-7b74c73d2b20"),
+            UUID.fromString("0294041f-e0f8-451e-a21e-bc4aa4f6a8ca"),
+            "IPA",
+            "c_g953"
+    ),
+    PA_DASHBOARD_EMPTY(
+            PA,
+            "PA Dashboard Vuota",
+            "PA Dashboard Vuota",
+            UUID.fromString("80bc8c2a-0f36-47b5-9b7f-7b74c73d2b20"),
+            UUID.fromString("0294041f-e0f8-451e-a21e-bc4aa4f6a8ca"),
+            "IPA",
+            "c_g953"
     );
+
+//    PA_DASHBOARD_01(PA, "PA Dashboard 01", "PA Dashboard 01",
+//            configuredUuid("qa.dashboard.01.organization-id"), configuredUuid("qa.dashboard.01.selfcare-id"),
+//            System.getProperty("qa.dashboard.01.external-origin"), System.getProperty("qa.dashboard.01.external-id")),
+//    PA_DASHBOARD_EMPTY(PA, "PA Dashboard Vuota", "PA Dashboard Vuota",
+//            configuredUuid("qa.dashboard.empty.organization-id"), configuredUuid("qa.dashboard.empty.selfcare-id"),
+//            System.getProperty("qa.dashboard.empty.external-origin"), System.getProperty("qa.dashboard.empty.external-id"));
+
+    static UUID configuredUuid(String key) {
+        String value = System.getProperty(key);
+        return value == null || value.isBlank() ? null : UUID.fromString(value);
+    }
+
+    public Tenant requireConfigured() {
+        if (organizationId == null || selfcareId == null || externalIdOrigin == null || externalIdValue == null) {
+            throw new IllegalStateException("Missing tenant configuration for " + alias + "; see qa.dashboard.* properties");
+        }
+        return this;
+    }
 
     private final TenantKind tenantType;
     private final String name;
@@ -93,7 +130,7 @@ public enum Tenant {
 
     public static Tenant fromOrganizationId(UUID organizationId) {
         for (Tenant tenant : Tenant.values()) {
-            if (tenant.getOrganizationId().equals(organizationId)) {
+            if (organizationId != null && organizationId.equals(tenant.getOrganizationId())) {
                 return tenant;
             }
         }
@@ -102,7 +139,7 @@ public enum Tenant {
 
     public static Tenant fromSelfcareId(UUID selfcareId) {
         for (Tenant tenant : Tenant.values()) {
-            if (tenant.getSelfcareId().equals(selfcareId)) {
+            if (selfcareId != null && selfcareId.equals(tenant.getSelfcareId())) {
                 return tenant;
             }
         }
@@ -130,7 +167,7 @@ public enum Tenant {
     public static Tenant fromAlias(String alias) {
         for (Tenant tenant : Tenant.values()) {
             if (tenant.getAlias().equalsIgnoreCase(alias)) {
-                return tenant;
+                return tenant.requireConfigured();
             }
         }
         throw new IllegalArgumentException("No enum constant for alias " + alias);

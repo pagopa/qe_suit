@@ -171,4 +171,14 @@ public class BffTenantGateway implements TenantGateway {
     private static boolean isConsumerDelegationEnabled(Tenant tenant) {
         return tenant.getFeatures().stream().anyMatch(feature -> feature.getDelegatedConsumer() != null);
     }
+    @Override
+    public void ensureConsumerDelegationEnabled(TenantRef tenantRef) {
+        Tenant tenant = restClient.getTenant(tenantRef.id()).withoutPolling().assertStatusCode(200).get();
+        if (isConsumerDelegationEnabled(tenant)) return;
+        executeWithPolling(restClient.updateDelegatedFeatures(new TenantDelegatedFeaturesFlagsUpdateSeed()
+                .isDelegatedProducerFeatureEnabled(isProducerDelegationEnabled(tenant))
+                .isDelegatedConsumerFeatureEnabled(true)));
+        restClient.getTenant(tenantRef.id()).withPolling(response -> response.isSuccess()
+                && isConsumerDelegationEnabled(response.as(Tenant.class))).get();
+    }
 }

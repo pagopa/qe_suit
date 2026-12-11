@@ -155,4 +155,9 @@ public class BffAgreementGateway implements AgreementGateway {
     public boolean supports(Channel delimiter) {
         return delimiter == Channel.BFF;
     }
+    @Override
+    public Agreement upgradeAgreement(Agreement agreement) {
+        return restClient.upgrade(agreement.getId()).withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .map(mapper::toAgreement).updateContext().get();
+    }
 }

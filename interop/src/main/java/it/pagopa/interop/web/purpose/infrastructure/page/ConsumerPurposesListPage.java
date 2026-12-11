@@ -95,7 +95,7 @@ public interface ConsumerPurposesListPage extends Page {
 
         List<PurposeRow> rows = PollingUtils.pollUntil(
                 () -> !purposeRowElements().exists(FindPolicy.PRESENT) ? List.of() : purposeRows().stream()
-                        .filter(row -> row.cells().get(0).read().equals(title))
+                        .filter(row -> row.cellComponents().get(0).read().equals(title))
                         .filter(row -> row.purposeLink().exists(FindPolicy.PRESENT)
                                 && row.purposeLink().get(FindPolicy.PRESENT)
                                 .map(link -> link.getAttributes().get("href"))

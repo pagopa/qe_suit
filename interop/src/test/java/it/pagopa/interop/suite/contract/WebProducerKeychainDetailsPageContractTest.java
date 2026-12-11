@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.TableCell;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.TestBootApp;
@@ -27,7 +26,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.component.*;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.time.DurationUtils;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -165,7 +163,7 @@ public class WebProducerKeychainDetailsPageContractTest {
                 page -> assertSoftly(softly -> {
                     assertHeaderAndBreadcrumbs(softly, page, createdKeychain);
                     assertOptionMenu(softly, page, createdKeychain);
-                    assertEditNameAndDescription(softly,page);
+                    assertEditNameAndDescription(softly, page);
                     assertTabsInitialState(softly, page);
                     assertMembersTabAndDrawer(softly, page, createdKeychain, adminUser);
                     assertPublicKeysTabAndDrawer(softly, page);
@@ -375,7 +373,7 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .isPresent();
 
         currentUserRow.ifPresent(adminRow -> {
-            softly.assertThat(adminRow.cells().get(0).read())
+            softly.assertThat(adminRow.getRow().get(0))
                     .as("MEM-03: Admin member name not blank")
                     .isNotBlank();
 
@@ -662,11 +660,14 @@ public class WebProducerKeychainDetailsPageContractTest {
     }
 
     private static boolean isEmptyStateRow(TableRow row) {
-        List<TableCell> cells = row.cells();
+        List<String> cells = row.getRow();
+
         if (cells.size() != 1) {
             return false;
         }
-        String cellText = cells.get(0).read();
-        return cellText != null && EMPTY_PUBLIC_KEYS_TABLE_MESSAGE.equals(cellText.trim());
+
+        String cellText = cells.get(0);
+        return cellText != null
+                && EMPTY_PUBLIC_KEYS_TABLE_MESSAGE.equals(cellText.trim());
     }
 }
