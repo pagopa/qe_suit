@@ -27,6 +27,8 @@ public interface SearchEServiceCatalogCommand {
 
     SearchEServiceCatalogCommand templateId(UUID templateId);
 
+    SearchEServiceCatalogCommand groupByTemplate(Boolean groupByTemplate);
+
     SearchEServiceCatalogCommand mode(EServiceMode mode);
 
     SearchEServiceCatalogCommand asyncExchange(Boolean asyncExchange);

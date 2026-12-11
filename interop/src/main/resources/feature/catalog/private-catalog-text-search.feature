@@ -80,6 +80,24 @@ Feature: Ricerca testuale nel catalogo privato degli e-service
       | ES-1  |
       | ES-2  |
 
+  # SRS: la rilevanza è calcolata con ts_rank_cd su nome e descrizione (senza pesi per campo), quindi cresce con il numero
+  # di occorrenze della parola. ES-1 la contiene due volte (nome e descrizione), ES-2 una sola: ES-1 precede ES-2 anche se
+  # creato per primo. La rilevanza va richiesta esplicitamente: senza ordinamento il default del BFF è la data di
+  # creazione decrescente, che restituirebbe l'ordine inverso.
+  @work-item:QA-19657
+  Scenario: [PRIVATE_CATALOG_TEXT_SEARCH_7] Ricerca per parola chiave ordinata per rilevanza
+    Given i seguenti e-service pubblicati:
+      | alias | erogatore        | nome                      | descrizione                                 |
+      | ES-1  | Comune di Milano | Registro Ornitorinco      | Consultazione del registro ornitorinco.     |
+      | ES-2  | Comune di Milano | Consultazione dati fauna  | Elenco degli esemplari di ornitorinco.      |
+    When PagoPA cerca nel catalogo "Ornitorinco" con i seguenti filtri:
+      | filtro      | valore    |
+      | ordinamento | rilevanza |
+    Then tra i risultati della ricerca sono presenti, in quest'ordine, i seguenti e-service:
+      | alias |
+      | ES-1  |
+      | ES-2  |
+
   Scenario Outline: [PRIVATE_CATALOG_TEXT_SEARCH_5] Parola composta soltanto da caratteri eliminati dalla normalizzazione
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                 | descrizione                           |

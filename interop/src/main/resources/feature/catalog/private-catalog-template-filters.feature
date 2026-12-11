@@ -77,3 +77,42 @@ Feature: Filtri sui template nel catalogo privato
       | filtro               | valore |
       | istanza del template | TPL-1  |
     Then l'e-service "ES-1" non è presente tra i risultati della ricerca
+
+  # Il gruppo è restituito come un'unica raccolta con il nome del template: le singole istanze non compaiono.
+  # La presenza di ES-3 è attesa per prima, così da dare tempo all'indicizzazione delle risorse predisposte.
+  @work-item:QA-19657
+  Scenario: [PRIVATE_CATALOG_TEMPLATE_FILTERS_5] Le istanze dello stesso template sono raggruppate in un unico risultato
+    Given i seguenti template e-service pubblicati:
+      | alias | nome                  | tecnologia |
+      | TPL-1 | Template Grappolo Alfa | SOAP       |
+    And le seguenti istanze di template pubblicate:
+      | alias | template | suffisso |
+      | ES-1  | TPL-1    | eservice |
+      | ES-2  | TPL-1    | eservice |
+    And i seguenti e-service pubblicati:
+      | alias | erogatore        | nome                    |
+      | ES-3  | Comune di Milano | E-service Grappolo Beta |
+    When PagoPA cerca nel catalogo "Grappolo" con i seguenti filtri:
+      | filtro                      | valore |
+      | raggruppamento per template | sì     |
+    Then l'e-service "ES-3" è presente tra i risultati della ricerca
+    And il template "TPL-1" compare come un'unica raccolta tra i risultati della ricerca
+    And l'e-service "ES-1" non è presente tra i risultati della ricerca
+    And l'e-service "ES-2" non è presente tra i risultati della ricerca
+
+  @work-item:QA-19657
+  Scenario: [PRIVATE_CATALOG_TEMPLATE_FILTERS_6] Senza raggruppamento compaiono tutte le istanze dello stesso template
+    Given i seguenti template e-service pubblicati:
+      | alias | nome                    | tecnologia |
+      | TPL-1 | Template Grappolo Gamma | SOAP       |
+    And le seguenti istanze di template pubblicate:
+      | alias | template | suffisso |
+      | ES-1  | TPL-1    | eservice |
+      | ES-2  | TPL-1    | eservice |
+    When PagoPA cerca nel catalogo "Grappolo" con i seguenti filtri:
+      | filtro                      | valore |
+      | raggruppamento per template | no     |
+    Then tra i risultati della ricerca sono presenti i seguenti e-service:
+      | alias |
+      | ES-1  |
+      | ES-2  |

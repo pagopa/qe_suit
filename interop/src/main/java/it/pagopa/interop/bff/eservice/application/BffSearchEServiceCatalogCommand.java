@@ -29,6 +29,12 @@ public class BffSearchEServiceCatalogCommand implements SearchEServiceCatalogCom
     }
 
     @Override
+    public SearchEServiceCatalogCommand groupByTemplate(Boolean groupByTemplate) {
+        bffPayload.setGroupByTemplate(groupByTemplate);
+        return this;
+    }
+
+    @Override
     public SearchEServiceCatalogCommand keyword(String keyword) {
         bffPayload.setKeyword(keyword);
         return this;

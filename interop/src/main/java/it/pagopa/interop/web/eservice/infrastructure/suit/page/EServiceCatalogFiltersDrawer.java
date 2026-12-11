@@ -4,11 +4,17 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Switch;
 import it.pagopa.infrastructure.suit.component.TextField;
 
+/**
+ * Drawer "Filtri avanzati" del catalogo e-service, aperto dal pannello "Tutti gli e-service".
+ * Gli switch sono ancorati al {@code name} dell'input (stabile); le combobox alla label del TextField.
+ */
 public interface EServiceCatalogFiltersDrawer extends Component {
 
-    String TITLE = "Filtri";
+    String TITLE = "Filtri avanzati";
+    String DESCRIPTION = "Usa i filtri per una ricerca più specifica.";
     String SECTION_QUICK_SELECTION = "Selezione rapida";
     String SECTION_TEMPLATE = "Template";
     String SECTION_TECHNICAL_SPECS = "Specifiche tecniche";
@@ -16,57 +22,85 @@ public interface EServiceCatalogFiltersDrawer extends Component {
     String BTN_REMOVE_FILTERS = "Rimuovi filtri";
     String BTN_APPLY = "Applica filtri";
 
-    @XPath(".//*[self::h2 or self::h6 or contains(@class, 'MuiTypography-root')][normalize-space()='Filtri']")
+    String LABEL_PROVIDER_CATEGORY = "Categoria erogatore";
+    String LABEL_DATA_EXCHANGE = "Scambio dati";
+    String LABEL_PROVIDES_OR_RECEIVES_DATA = "Eroga o riceve dati";
+    String LABEL_CONSUMER_DELEGATIONS = "Deleghe in fruizione";
+
+    //----------HEADER---------
+    @XPath(".//h5")
     Label title();
+
+    @XPath(".//h5/parent::div/following-sibling::p")
+    Label description();
 
     @XPath(".//button[@aria-label='Chiudi il drawer']")
     Button closeButton();
 
-    @XPath(".//button[contains(., '" + BTN_REMOVE_FILTERS + "')]")
-    Button removeFiltersButton();
-
-    @XPath(".//button[contains(., '" + BTN_APPLY + "')]")
-    Button applyFiltersButton();
-
-    @XPath(".//*[contains(text(), '" + SECTION_QUICK_SELECTION + "')]")
+    //----------SELEZIONE RAPIDA---------
+    @XPath(".//p[normalize-space()='" + SECTION_QUICK_SELECTION + "']")
     Label quickSelectionTitle();
 
-    @XPath(".//label[contains(., 'E-service attivi')]//span[contains(@class, 'MuiSwitch-root')]")
-    Button activeEservicesSwitch();
+    // "E-service attivi" - Escludi gli e-service sospesi
+    @XPath(".//span[contains(@class, 'MuiSwitch-root')][.//input[@name='onlyActiveEservices']]")
+    Switch activeEservicesSwitch();
 
-    @XPath(".//label[contains(., 'Fruibili dal tuo ente')]//span[contains(@class, 'MuiSwitch-root')]")
-    Button usableByTenantSwitch();
+    // "Fruibili dal tuo ente" - In base agli attributi
+    @XPath(".//span[contains(@class, 'MuiSwitch-root')][.//input[@name='availableForRequester']]")
+    Switch usableByTenantSwitch();
 
-    @XPath(".//label[contains(., 'Già in fruizione')]//span[contains(@class, 'MuiSwitch-root')]")
-    Button alreadyInUseSwitch();
+    // "Già in fruizione" - Con richiesta attiva
+    @XPath(".//span[contains(@class, 'MuiSwitch-root')][.//input[@name='subscribedByRequester']]")
+    Switch alreadyInUseSwitch();
 
-    @XPath(".//*[contains(@class, 'MuiFormControl-root')][.//label[contains(., 'Categoria erogatore')]]//input")
+    @XPath(".//div[contains(@class, 'MuiTextField-root')][./label[normalize-space()='" + LABEL_PROVIDER_CATEGORY + "']]//input")
     TextField providerCategoryInput();
 
-    @XPath(".//*[contains(text(), '" + SECTION_TEMPLATE + "')]")
+    //----------TEMPLATE---------
+    @XPath(".//p[normalize-space()='" + SECTION_TEMPLATE + "']")
     Label templateTitle();
 
-    @XPath(".//label[contains(., 'Creati da template')]//span[contains(@class, 'MuiSwitch-root')]")
-    Button createdFromTemplateSwitch();
+    // "Creati da template"
+    @XPath(".//span[contains(@class, 'MuiSwitch-root')][.//input[@name='onlyTemplateInstances']]")
+    Switch createdFromTemplateSwitch();
 
-    @XPath(".//label[contains(., 'Con template finalità collegati')]//span[contains(@class, 'MuiSwitch-root')]")
-    Button linkedPurposeTemplateSwitch();
+    // "Con template finalità collegati"
+    @XPath(".//span[contains(@class, 'MuiSwitch-root')][.//input[@name='hasLinkedPurposeTemplates']]")
+    Switch linkedPurposeTemplateSwitch();
 
-    @XPath(".//*[contains(text(), '" + SECTION_TECHNICAL_SPECS + "')]")
+    //----------SPECIFICHE TECNICHE---------
+    @XPath(".//p[normalize-space()='" + SECTION_TECHNICAL_SPECS + "']")
     Label technicalSpecsTitle();
 
-    @XPath(".//*[contains(@class, 'MuiFormControl-root')][.//label[contains(., 'Scambio dati')]]//input")
+    @XPath(".//div[contains(@class, 'MuiTextField-root')][./label[normalize-space()='" + LABEL_DATA_EXCHANGE + "']]//input")
     TextField dataExchangeInput();
 
-    @XPath(".//*[contains(@class, 'MuiFormControl-root')][.//label[contains(., 'Eroga o riceve dati')]]//input")
+    @XPath(".//div[contains(@class, 'MuiTextField-root')][./label[normalize-space()='" + LABEL_PROVIDES_OR_RECEIVES_DATA + "']]//input")
     TextField providesOrReceivesDataInput();
 
-    @XPath(".//*[contains(text(), '" + SECTION_DELEGATIONS + "')]")
+    //----------DELEGHE E NOTIFICHE---------
+    @XPath(".//p[normalize-space()='" + SECTION_DELEGATIONS + "']")
     Label delegationsAndNotificationsTitle();
 
-    @XPath(".//*[contains(@class, 'MuiFormControl-root')][.//label[contains(., 'Deleghe')]]//input")
+    @XPath(".//div[contains(@class, 'MuiTextField-root')][./label[normalize-space()='" + LABEL_CONSUMER_DELEGATIONS + "']]//input")
     TextField delegationsInput();
 
-    @XPath(".//label[contains(., 'Signal Hub')]//span[contains(@class, 'MuiSwitch-root')]")
-    Button signalHubSwitch();
+    // "Signal Hub" - Con servizio di notifica in caso di variazione dati
+    @XPath(".//span[contains(@class, 'MuiSwitch-root')][.//input[@name='onlySignalHubEnabled']]")
+    Switch signalHubSwitch();
+
+    //----------FOOTER---------
+    @XPath(".//button[normalize-space()='" + BTN_REMOVE_FILTERS + "']")
+    Button removeFiltersButton();
+
+    @XPath(".//button[@type='submit'][normalize-space()='" + BTN_APPLY + "']")
+    Button applyFiltersButton();
+
+    default void apply() {
+        applyFiltersButton().click();
+    }
+
+    default void reset() {
+        removeFiltersButton().click();
+    }
 }

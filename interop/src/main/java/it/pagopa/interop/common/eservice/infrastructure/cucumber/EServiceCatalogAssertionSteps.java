@@ -9,6 +9,7 @@ import it.pagopa.interop.common.eservice.domain.EServiceCatalog;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.EServiceCatalogExpectation;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.EServiceCatalogPropertyExpectation;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.mapper.EServiceCatalogExpectationMapper;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -68,6 +69,12 @@ public class EServiceCatalogAssertionSteps {
     public void shouldContainEServices(List<EServiceCatalogExpectation> expectations) {
         searchSteps.getSearchResult();
         searchSteps.awaitPresence(expectationMapper.toEServices(expectations, entityStore));
+    }
+
+    @Then("il template {string} compare come un'unica raccolta tra i risultati della ricerca")
+    public void shouldContainTemplateCollectionOnce(String templateAlias) {
+        catalog.shouldContainCollectionOnce(searchSteps.getSearchPages(),
+                entityStore.getByAliasOrThrow(templateAlias, EServiceTemplate.class));
     }
 
     @Then("tra i risultati della ricerca non sono presenti i seguenti e-service:")

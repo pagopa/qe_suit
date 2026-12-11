@@ -5,74 +5,98 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
-
-import java.util.List;
+import it.pagopa.infrastructure.suit.component.Tabs;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCollectionView;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.FeaturedEServicesPanel;
 
 @Url("${interop.web.catalog}")
 public interface EServiceCatalogPage extends Page {
 
     String PAGE_TITLE = "Catalogo degli e-service";
-    String SEARCH_BY_KEY_PLACEHOLDER = "Cerca per parola chiave";
-    String SEARCH_BY_PROVIDER_PLACEHOLDER = "Cerca per erogatore";
+    String PAGE_DESCRIPTION = "Esplora gli e-service che possono interessare al tuo ente, proposti in base agli attributi o alle novità, oppure cerca tra tutti gli e-service messi a disposizione su PDND.";
+    String DESCRIPTION_LINK = "cerca tra tutti gli e-service";
+    String TAB_FEATURED = "In evidenza";
+    String TAB_ALL_ESERVICES = "Tutti gli e-service";
 
-    //*[@id="interop-sidenav-main"]/div[3]/main/div/div[2]/div/div/h1
     @XPath(".//h1")
     Label pageTitle();
 
-    // Cerca il primo paragrafo (o elemento di testo) che si trova subito dopo l'h1
-    @XPath("//h1/following-sibling::*[contains(@class, 'MuiTypography-root')] | //h1/parent::*//p")
+    // La descrizione non ha un proprio elemento: è testo diretto del contenitore dell'header,
+    // insieme al titolo h1 e al link "cerca tra tutti gli e-service". Usare pageDescriptionText() per il solo testo.
+    @XPath(".//*[@data-testid='page-container-header']/parent::div")
     Label pageDescription();
 
-    // Campi di ricerca
-    @XPath(".//label[@for='keyword']")
-    TextField searchByName();
+    // Link nella descrizione che porta alla tab "Tutti gli e-service"
+    @XPath(".//*[@data-testid='page-container-header']/parent::div/button[normalize-space()='" + DESCRIPTION_LINK + "']")
+    Button pageDescriptionLink();
 
-    @XPath(".//label[normalize-space()='Cerca per erogatore']")
-    TextField searchByProvider();
+    /**
+     * Testo della descrizione senza il titolo h1, con spazi normalizzati.
+     */
+    default String pageDescriptionText() {
+        return pageDescription().read()
+                .replace(pageTitle().read(), "")
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
 
-    //Bottone di ricerca
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root'))]")
-    Button searchButton();
+    //----------TAB---------
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_FEATURED + "']")
+    Tabs.Tab featuredTab();
 
-    //Bottone filtri (apre un padding laterale con i filtri)
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root')) and contains(text(), 'Filtri')]")
-    Button filtersButton();
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_ALL_ESERVICES + "']")
+    Tabs.Tab allEServicesTab();
 
-    @XPath(".//div[contains(@class, 'MuiStack-root')]")
+    // Pannello "In evidenza": e-service in evidenza + sezione "Esempi pratici"
+    @XPath(".//div[@role='tabpanel'][contains(@id, '-P-featured')]")
+    FeaturedEServicesPanel featuredPanel();
+
+    // Pannello "Tutti gli e-service": ricerca, filtri, ordinamento, griglia e paginazione
+    @XPath(".//div[@role='tabpanel'][contains(@id, '-P-allEServices')]")
+    AllEServicesPanel allEServicesPanel();
+
+    // Drawer del caso d'uso: renderizzato fuori da <main>, quindi selettore assoluto
+    @XPath("//div[contains(@class, 'MuiDrawer-root')][.//p[contains(normalize-space(), 'collegati a questo caso')]]")
+    UseCaseDrawer useCaseDrawer();
+
+    // Drawer "Filtri avanzati": renderizzato fuori da <main>, quindi selettore assoluto
+    @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServiceCatalogFiltersDrawer.TITLE + "']]")
     EServiceCatalogFiltersDrawer filtersDrawer();
 
-    //Label che mostra il numero di risultati della ricerca (es. "4061 risultati")
-    @XPath(".//*[contains(text(), 'risultati')]")
-    Label resultsCounterLabel();
+    // Pagina "Visualizza raccolta" (stessa SPA, raggiunta con "Vai alla raccolta"): contenuto di <main>
+    @XPath(".//main")
+    EServiceCollectionView collectionView();
 
-    // Bottone di ordinamento (es. "Dal più recente")
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and contains(text(), 'Dal più recente') or contains(text(), 'Dal meno recente') or contains(text(), 'Nome e-service A-Z') or contains(text(), 'Nome e-service Z-A')]")
-    Button sortButton();
+    /**
+     * Cerca il template nella tab "Tutti gli e-service" e apre la sua raccolta.
+     */
+    default void openCollection(String templateName) {
+        search(templateName);
+        allEServicesPanel().collectionCard(templateName).goToCollectionButton().click();
+    }
 
-    //----------GRIGLIA---------
-    List<EServiceCatalogCard> eServiceCards();
+    default void openFeaturedTab() {
+        featuredTab().click();
+    }
 
-    // Paginazione e Stato vuoto
-    @XPath("//nav[contains(@class, 'MuiPagination-root')]")
-    Pagination pagination();
-
+    default void openAllEServicesTab() {
+        allEServicesTab().click();
+    }
 
     default void search(String name) {
-        searchByName().cleanAndWriteAndAssert(name);
-        searchButton().click();
+        openAllEServicesTab();
+        allEServicesPanel().search(name);
     }
 
     /**
      * Criterio di pagina caricata:
-     * Verifica la comparsa di titolo h1 e dei due campi di ricerca.
+     * Verifica la comparsa del titolo h1 e delle due tab (la ricerca è visibile solo nella tab "Tutti gli e-service").
      */
     @Override
     default void assertLoaded() {
-        searchByName().readAndAssert(SEARCH_BY_KEY_PLACEHOLDER);
-        searchByProvider().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
         pageTitle().readAndAssert(PAGE_TITLE);
+        featuredTab().readAndAssert(TAB_FEATURED);
+        allEServicesTab().readAndAssert(TAB_ALL_ESERVICES);
     }
 }

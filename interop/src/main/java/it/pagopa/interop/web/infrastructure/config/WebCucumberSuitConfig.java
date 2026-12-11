@@ -4,7 +4,7 @@ import io.cucumber.spring.ScenarioScope;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
-import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
+import it.pagopa.infrastructure.suit.mocking.ApiMockTestContext;
 import it.pagopa.infrastructure.suit.capability.AuthenticatedLocatableCapabilityHandler;
 import it.pagopa.interop.web.infrastructure.config.suit.WebSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ public class WebCucumberSuitConfig {
 
     @Bean("cucumberWebAdapter")
     @ScenarioScope
-    public IWebPresentationApiAdapter webAdapter() {
+    public IWebPresentationApiAdapter webAdapter(Environment environment) {
         BrowserSettings settings = BrowserSettings.of(
                 webSuitConfig.getBrowser(),
                 webSuitConfig.isHeadless(),
@@ -31,7 +31,7 @@ public class WebCucumberSuitConfig {
                 webSuitConfig.getWaits().toSettings()
         );
 
-        return new SeleniumApiAdapter(settings);
+        return ApiMockTestContext.createAdapter(settings, environment::resolveRequiredPlaceholders);
     }
 
     @Bean("cucumberWebPresentationGateway")

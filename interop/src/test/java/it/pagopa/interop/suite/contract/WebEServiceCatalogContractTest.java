@@ -7,6 +7,7 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogFiltersDrawer;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
@@ -31,7 +32,7 @@ import java.util.stream.Stream;
 @DisplayName("Web Contract Test - Catalogo E-Service (/catalogo-e-service)")
 public class WebEServiceCatalogContractTest {
 
-    private static final String EXPECTED_PAGE_DESCRIPTION = "Il catalogo degli e-service contiene tutte le basi dati che altri enti hanno reso disponibili. Puoi aderire a quelli di tuo interesse.";
+    private static final String EXPECTED_PAGE_DESCRIPTION = EServiceCatalogPage.PAGE_DESCRIPTION;
     private static final String EXPECTED_CARD_BUTTON_LABEL = "Vai all'e-service";
 
     private final WebBrowserContractValidator webContractValidator;
@@ -44,67 +45,79 @@ public class WebEServiceCatalogContractTest {
                 .on(EServiceCatalogPage.class)
                 .tests(Stream.of(
                         new WebScenario<>("Verifica contratto ConsumerEServiceCatalogPage",
-                                page -> {
-                                },
+                                EServiceCatalogPage::openAllEServicesTab,
                                 page -> {
                                     // CATALOG-01, 02, 03: Titolo h1 e Descrizione
                                     page.pageTitle().readAndAssert(EServiceCatalogPage.PAGE_TITLE); //Verifica del titolo
-                                    page.pageDescription().readAndAssert(EXPECTED_PAGE_DESCRIPTION); //Verifica della descrizione
+                                    Assertions.assertThat(page.pageDescriptionText()) //Verifica della descrizione
+                                            .as("Descrizione della pagina").isEqualTo(EXPECTED_PAGE_DESCRIPTION);
+                                    page.pageDescriptionLink().readAndAssert(EServiceCatalogPage.DESCRIPTION_LINK);
+
+                                    var panel = page.allEServicesPanel();
 
                                     // CATALOG-04..07: Filtro Cerca per parola chiave
-                                    page.searchByName().readAndAssert(EServiceCatalogPage.SEARCH_BY_KEY_PLACEHOLDER);
-                                    assertSearchInputInitialState(page.searchByName().read());
+                                    Assertions.assertThat(panel.searchByName().getLabelText())
+                                            .as("Label campo parola chiave").isEqualTo(AllEServicesPanel.SEARCH_BY_KEY_PLACEHOLDER);
+                                    assertSearchInputInitialState(panel.searchByName().read());
 
                                     // CATALOG-08..11: Filtro Cerca per Erogatore
-                                    page.searchByProvider().readAndAssert(EServiceCatalogPage.SEARCH_BY_PROVIDER_PLACEHOLDER);
-                                    assertSearchInputInitialState(page.searchByProvider().read());
+                                    Assertions.assertThat(panel.searchByProvider().getLabelText())
+                                            .as("Label campo erogatore").isEqualTo(AllEServicesPanel.SEARCH_BY_PROVIDER_PLACEHOLDER);
+                                    assertSearchInputInitialState(panel.searchByProvider().read());
 
                                     // CATALOG-04: Verifica bottone "Cerca"
-                                    Assertions.assertThat(page.searchButton().get().isPresent())
+                                    Assertions.assertThat(panel.searchButton().get().isPresent())
                                             .as("Il bottone Cerca deve essere presente").isTrue();
-                                    Assertions.assertThat(page.searchButton().isDisabled())
+                                    Assertions.assertThat(panel.searchButton().isDisabled())
                                             .as("Il bottone Cerca deve essere abilitato").isFalse();
 
                                     // CATALOG-05: Verifica bottone "Filtri"
-                                    Assertions.assertThat(page.filtersButton().get().isPresent())
+                                    Assertions.assertThat(panel.filtersButton().get().isPresent())
                                             .as("Il bottone Filtri deve essere presente").isTrue();
-                                    Assertions.assertThat(page.filtersButton().isDisabled())
+                                    Assertions.assertThat(panel.filtersButton().isDisabled())
                                             .as("Il bottone Filtri deve essere abilitato").isFalse();
 
                                     // CATALOG-06: Verifica label contatore risultati
-                                    Assertions.assertThat(page.resultsCounterLabel().get().isPresent())
+                                    Assertions.assertThat(panel.resultsCounterLabel().get().isPresent())
                                             .as("La label dei risultati deve essere presente").isTrue();
-                                    Assertions.assertThat(page.resultsCounterLabel().read())
-                                            .as("La label deve contenere la dicitura 'risultati'")
-                                            .contains("risultati");
+                                    // Il numero di risultati è variabile: si verifica solo il formato "<N> risultati"
+                                    Assertions.assertThat(panel.resultsCounterLabel().read().trim())
+                                            .as("La label deve avere il formato '<N> risultati'")
+                                            .matches(AllEServicesPanel.RESULTS_COUNTER_PATTERN);
+                                    Assertions.assertThat(panel.totalResults())
+                                            .as("Il numero di risultati deve essere non negativo")
+                                            .isGreaterThanOrEqualTo(0);
 
                                     // CATALOG-07: Verifica bottone ordinamento
-                                    Assertions.assertThat(page.sortButton().get().isPresent())
+                                    Assertions.assertThat(panel.sortButton().get().isPresent())
                                             .as("Il bottone di ordinamento deve essere presente").isTrue();
-                                    Assertions.assertThat(page.sortButton().isDisabled())
+                                    Assertions.assertThat(panel.sortButton().isDisabled())
                                             .as("Il bottone di ordinamento deve essere abilitato").isFalse();
-                                    Assertions.assertThat(page.sortButton().read())
+                                    Assertions.assertThat(panel.sortButton().read())
                                             .as("L'ordinamento di default deve essere 'Dal più recente'")
-                                            .contains("Dal più recente");
+                                            .contains(AllEServicesPanel.SORT_MOST_RECENT);
 
                                     // CATALOG-12: Griglia risultati presente nel DOM
-                                    Assertions.assertThat(!page.eServiceCards().isEmpty())
+                                    Assertions.assertThat(!panel.cards().isEmpty())
                                             .as("Griglia E-Service presente nel DOM")
                                             .isTrue();
 
                                     // CATALOG-13..16: Contenuti descrittivi della prima Card a catalogo
-                                    this.assertFirstCardDetailsAreVisible(page);
+                                    this.assertFirstCardDetailsAreVisible(panel);
 
                                     // CATALOG-17..19: Bottone azione sulla Card
-                                    page.eServiceCards().get(0).goToEServiceButton().readAndAssert(EXPECTED_CARD_BUTTON_LABEL);
+                                    panel.cards().get(0).goToEServiceButton().readAndAssert(EXPECTED_CARD_BUTTON_LABEL);
 
                                     // CATALOG-20: Paginazione presente nel DOM
-                                    Assertions.assertThat(page.pagination().get().isPresent())
+                                    Assertions.assertThat(panel.pagination().get().isPresent())
                                             .as("Paginazione presente nel DOM")
                                             .isTrue();
                                 }),
                          new WebScenario<>("Verifica contratto drawer \"Filtri\" catalogo E-Service",
-                                page -> page.filtersButton().click(),
+                                page -> {
+                                    page.openAllEServicesTab();
+                                    page.allEServicesPanel().filtersButton().click();
+                                },
                                 page -> {
                                     //DRAWER-01: Drawer filtri presente nel DOM
                                     Assertions.assertThat(page.filtersDrawer().get().isPresent())
@@ -113,6 +126,7 @@ public class WebEServiceCatalogContractTest {
                                     var drawer = page.filtersDrawer();
                                     //DRAWER-02: Titolo drawer
                                     drawer.title().readAndAssert(EServiceCatalogFiltersDrawer.TITLE);
+                                    drawer.description().readAndAssert(EServiceCatalogFiltersDrawer.DESCRIPTION);
                                     //DRAWER-03..05: Pulsanti drawer
                                     Assertions.assertThat(drawer.closeButton().isDisabled())
                                             .as("Pulsante chiusura abilitato").isFalse();
@@ -126,7 +140,6 @@ public class WebEServiceCatalogContractTest {
                                     assertTechnicalSpecsSection(drawer);
                                     // assertDelegationsSection(drawer);
                                 })
-
                 ));
     }
 
@@ -139,6 +152,10 @@ public class WebEServiceCatalogContractTest {
                 .as("Switch Fruibili dal tuo ente abilitato").isFalse();
         Assertions.assertThat(drawer.alreadyInUseSwitch().isDisabled())
                 .as("Switch Già in fruizione abilitato").isFalse();
+        Assertions.assertThat(drawer.activeEservicesSwitch().isChecked()
+                        || drawer.usableByTenantSwitch().isChecked()
+                        || drawer.alreadyInUseSwitch().isChecked())
+                .as("Switch di Selezione rapida disattivati di default").isFalse();
         Assertions.assertThat(drawer.providerCategoryInput().get().isPresent())
                 .as("Input Categoria erogatore presente nel DOM").isTrue();
     }
@@ -150,6 +167,9 @@ public class WebEServiceCatalogContractTest {
                 .as("Switch Creati da template abilitato").isFalse();
         Assertions.assertThat(drawer.linkedPurposeTemplateSwitch().isDisabled())
                 .as("Switch Con template finalità collegati abilitato").isFalse();
+        Assertions.assertThat(drawer.createdFromTemplateSwitch().isChecked()
+                        || drawer.linkedPurposeTemplateSwitch().isChecked())
+                .as("Switch della sezione Template disattivati di default").isFalse();
     }
 
     private void assertTechnicalSpecsSection(EServiceCatalogFiltersDrawer drawer) {
@@ -182,16 +202,18 @@ public class WebEServiceCatalogContractTest {
     /**
      * Verifica la presenza dei campi informativi minimi nella prima card del catalogo.
      */
-    private void assertFirstCardDetailsAreVisible(EServiceCatalogPage page) {
-        Assertions.assertThat(page.eServiceCards().get(0).header().title().read())
+    private void assertFirstCardDetailsAreVisible(AllEServicesPanel panel) {
+        var firstCard = panel.cards().get(0);
+
+        Assertions.assertThat(firstCard.header().title().read())
                 .as("Nome erogatore nella prima card")
                 .isNotBlank();
 
-        Assertions.assertThat(page.eServiceCards().get(0).eServiceName().read())
+        Assertions.assertThat(firstCard.eServiceName().read())
                 .as("Nome E-Service nella prima card")
                 .isNotBlank();
 
-        Assertions.assertThat(page.eServiceCards().get(0).eServiceDescription().read())
+        Assertions.assertThat(firstCard.eServiceDescription().read())
                 .as("Descrizione E-Service nella prima card")
                 .isNotNull();
     }

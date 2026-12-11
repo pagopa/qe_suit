@@ -175,6 +175,7 @@ public class BffEServiceContractTest {
                                 CatalogFilterPayload::getOnlyTemplateInstances,
                                 CatalogFilterPayload::getHasLinkedPurposeTemplates,
                                 CatalogFilterPayload::getProducerCategories,
+                                CatalogFilterPayload::getGroupByTemplate,
                                 //p -> p.getRequesterDelegationRoles().get(0),
                                 p -> p.getProducerCategories().get(0)
                         )
