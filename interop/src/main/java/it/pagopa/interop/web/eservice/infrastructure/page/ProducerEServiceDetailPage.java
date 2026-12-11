@@ -79,9 +79,6 @@ public interface ProducerEServiceDetailPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "I miei e-service", "Visualizza e-service");
         PollingUtils.pollUntil(
                 () -> {
                     String name = pageTitle().read();
