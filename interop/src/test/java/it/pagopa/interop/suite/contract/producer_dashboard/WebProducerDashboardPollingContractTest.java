@@ -85,7 +85,6 @@ public class WebProducerDashboardPollingContractTest {
             Con la panoramica in background per più di un intervallo di polling,
             non devono partire nuove richieste delle metriche. Tornando alla scheda,
             il polling riprende e i dati vengono aggiornati senza reload.
-
             """)
     Stream<DynamicTest> pauseAndResumePolling() {
         return webContractValidator
