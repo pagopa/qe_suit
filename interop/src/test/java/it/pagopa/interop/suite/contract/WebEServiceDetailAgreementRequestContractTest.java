@@ -4,10 +4,13 @@ import it.pagopa.application.context.EntityStore;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.attribute.domain.Attribute;
+import it.pagopa.interop.common.attribute.domain.Attributes;
 import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
 import it.pagopa.interop.common.delegation.domain.Delegation;
 import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
+import it.pagopa.interop.common.eservice.application.command.UpdateEServiceDescriptorCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -21,6 +24,7 @@ import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
@@ -29,6 +33,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
+import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
@@ -90,6 +96,61 @@ public class WebEServiceDetailAgreementRequestContractTest {
                 new WebScenario<>("Should show the view request button to the delegate",
                         page -> {},
                         page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT))
+        ));
+    }
+
+    /**
+     * Richiesta di fruizione per un fruitore che soddisfa i requisiti (nessun attributo richiesto).
+     */
+    @TestFactory
+    Stream<DynamicTest> checkAgreementRequestAvailableOnCatalog() {
+        EService eService = publishEService();
+
+        return onCatalogDetail(eService, Stream.of(
+                new WebScenario<>("Should be able to request the agreement when requirements are met",
+                        page -> {},
+                        page -> Assertions.assertThat(page.agreementButton().isDisabled())
+                                .as("'Richiedi fruizione' abilitato").isFalse()),
+                new WebScenario<>("Should not see the missing attributes alert when requirements are met",
+                        page -> {},
+                        page -> Assertions.assertThat(page.missingAttributesAlert().exists())
+                                .as("Alert attributi mancanti").isFalse())
+        ));
+    }
+
+    /**
+     * Richiesta di fruizione per un fruitore privo dell'attributo certificato richiesto (error path prodotto dal test):
+     * l'attributo è creato e richiesto dall'e-service ma non assegnato a DELEGATE.
+     */
+    @TestFactory
+    Stream<DynamicTest> checkAgreementRequestWithMissingAttributesOnCatalog() {
+        Attribute required = interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
+                .createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED");
+        UpdateEServiceDescriptorCommand updateCommand =
+                eServiceDescriptorUseCase.getUpdateEServiceDescriptorCommand(CONSUMER_THRESHOLD, TOTAL_THRESHOLD);
+        updateCommand.attributes(Attributes.builder().certified(List.of(required)).build());
+        interopJourney
+                .withProducer(PRODUCER, UserRole.ADMIN)
+                .createEService(eServiceDescriptorUseCase.getDefaultEServiceCreationCommand(false), EServiceDescriptorState.DRAFT)
+                .updateDescriptor(updateCommand, EServiceDescriptorState.PUBLISHED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return onCatalogDetail(eService, Stream.of(
+                new WebScenario<>("Should see the missing attributes alert",
+                        page -> {},
+                        page -> Assertions.assertThat(page.missingAttributesAlert().read())
+                                .as("Alert attributi mancanti")
+                                .contains(EServiceDetailPage.MISSING_ATTRIBUTES_FRAGMENT)),
+                // Figma p36/p62: senza attributi richiesti il bottone "Richiedi fruizione" non è presente
+                new WebScenario<>("Should not show the agreement request button without the required attributes",
+                        page -> {
+                        },
+                        page -> Assertions.assertThat(page.agreementButton().exists())
+                                .as("Bottone 'Richiedi fruizione'").isFalse()),
+                new WebScenario<>("Should open the entry requirements tab from the missing attributes alert",
+                        page -> page.missingAttributesLink().click(),
+                        page -> Assertions.assertThat(page.entryRequirementsTab().isActive())
+                                .as("Tab 'Requisiti di accesso' attiva").isTrue())
         ));
     }
 
