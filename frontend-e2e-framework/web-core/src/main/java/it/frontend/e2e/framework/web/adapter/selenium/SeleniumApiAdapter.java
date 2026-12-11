@@ -439,6 +439,15 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
+    public byte[] takeScreenshot() {
+        try {
+            return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to take screenshot", e);
+        }
+    }
+
+    @Override
     public Optional<String> getLocalStorageItem(String key) {
         if (key == null || key.isBlank()) {
             return Optional.empty();

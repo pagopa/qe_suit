@@ -32,6 +32,12 @@ public class WebAdapterLoggingDecorator extends AbstractAdapterLoggingDecorator<
     }
 
     @Override
+    public byte[] takeScreenshot() {
+        logger.logDebug("Take screenshot");
+        return webAdapter.takeScreenshot();
+    }
+
+    @Override
     public Optional<WebPresentationElement> findElement(XPathSelector selector, Gettable.FindPolicy findPolicy) {
         logger.logDebug("Find element by selector: " + selector + " with find policy: " + findPolicy);
         return webAdapter.findElement(selector, findPolicy);

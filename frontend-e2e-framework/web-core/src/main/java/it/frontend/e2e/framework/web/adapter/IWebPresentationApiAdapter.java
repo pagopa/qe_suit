@@ -29,6 +29,9 @@ public interface IWebPresentationApiAdapter
      */
     void setCookie(String domain, String name, String value);
 
+    /** Takes a PNG screenshot of the visible area of the current page, e.g. to see the page when a test fails. */
+    byte[] takeScreenshot();
+
     Optional<WebPresentationElement> findElement(XPathSelector selector, Gettable.FindPolicy findPolicy);
 
     boolean exists(XPathSelector selector, Gettable.FindPolicy policy);
