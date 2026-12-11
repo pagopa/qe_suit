@@ -10,7 +10,6 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.producer_dashboard.domain.*;
 import it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardFixtureEvidence;
 import it.pagopa.interop.common.purpose.domain.Purpose;
-import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
@@ -72,7 +71,7 @@ public class DashboardExpectationMapper {
                 if (!raw.equals("data di invio")) throw new IllegalArgumentException(raw);
                 yield evidence.submission(entities.getByAliasOrThrow(row.get("fruizione"), Agreement.class).getId());
             }
-            case UPDATED_AT -> purposeDate(row, raw);
+            case PURPOSE_VERSION_CREATED_AT -> purposeVersionCreation(row, raw);
             default -> raw.equals("non disponibile") ? null : new BigDecimal(raw.replace(',', '.'));
         };
     }
@@ -92,13 +91,13 @@ public class DashboardExpectationMapper {
         return Objects.requireNonNull(descriptor.getArchivingSchedule(), "Missing archiving schedule").getArchivableOn();
     }
 
-    private Instant purposeDate(Map<String,String> row, String raw) {
-        if (!raw.equals("ultima modifica registrata")) throw new IllegalArgumentException(raw);
+    private TimeWindow purposeVersionCreation(Map<String,String> row, String raw) {
+        if (raw.equals("non disponibile")) return null;
+        if (!raw.equals("creazione della versione iniziale")) throw new IllegalArgumentException(raw);
         Purpose purpose = entities.getByAliasOrThrow(row.get("finalità"), Purpose.class);
-        // The BFF Purpose DTO does not expose Purpose.updatedAt (SRS D11).
-        // Use the latest independently exposed version timestamp, not the dashboard response.
-        return purpose.getVersions().stream().map(version -> version.getUpdatedAt() == null ? version.getCreatedAt() : version.getUpdatedAt())
-                .filter(Objects::nonNull).max(Comparator.naturalOrder()).orElseThrow();
+        // PIN-11819: the displayed version's creation stamp is not exposed by the regular BFF PurposeVersion DTO.
+        // Use independent setup evidence; a subsequent quota change must not replace the initial version's date.
+        return evidence.initialPurposeVersionCreation(purpose.getId());
     }
 
     public static AgreementState agreementState(String state) {

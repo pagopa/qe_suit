@@ -50,7 +50,7 @@ public enum DashboardField {
     APPROVAL_WARNING("finalità da approvare"),
     DAILY_CALLS("chiamate giornaliere"),
     PENDING_QUOTA_CHANGE("cambio stima in attesa"),
-    UPDATED_AT("data ultima modifica"),
+    PURPOSE_VERSION_CREATED_AT("data creazione versione"),
     SUBMITTED_AT("data ricezione"),
     OTHER_VERSIONS_COUNT("numero altre versioni in archiviazione"),
     ESERVICES_COUNT("e-service fruiti"),

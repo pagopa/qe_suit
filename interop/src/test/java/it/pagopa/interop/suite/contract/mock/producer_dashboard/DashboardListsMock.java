@@ -231,7 +231,7 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
     protected ProducerEServiceMonitoringConsumerPurposesItem purpose(String name, long calls,
             PurposeVersionState state, int days) {
         return new ProducerEServiceMonitoringConsumerPurposesItem().purposeId(stableId("purpose:" + name))
-                .title(name).dailyCalls(calls).state(state).updatedAt(date(days)).hasPendingQuotaChange(false);
+                .title(name).dailyCalls(calls).state(state).purposeVersionCreatedAt(date(days)).hasPendingQuotaChange(false);
     }
 
     protected ProducerEServiceMonitoringConsumerPurposes purposesResponse(String version,

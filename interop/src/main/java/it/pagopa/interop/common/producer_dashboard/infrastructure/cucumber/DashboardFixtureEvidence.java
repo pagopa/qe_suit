@@ -10,10 +10,17 @@ import java.time.Instant;
 public class DashboardFixtureEvidence {
     private final Map<UUID, TimeWindow> submissions = new HashMap<>();
     private final Map<UUID, Instant> upgrades = new HashMap<>();
+    private final Map<UUID, TimeWindow> initialPurposeVersionCreations = new HashMap<>();
 
     public void submitted(UUID agreement, TimeWindow window) { submissions.put(agreement, window); }
     public TimeWindow submission(UUID agreement) {
         return java.util.Objects.requireNonNull(submissions.get(agreement), "Missing submission evidence for " + agreement);
+    }
+    public void initialPurposeVersionCreated(UUID purpose, TimeWindow window) {
+        initialPurposeVersionCreations.putIfAbsent(purpose, window);
+    }
+    public TimeWindow initialPurposeVersionCreation(UUID purpose) {
+        return java.util.Objects.requireNonNull(initialPurposeVersionCreations.get(purpose), "Missing initial purpose version creation evidence for " + purpose);
     }
     public void upgraded(UUID agreement, Instant time) { upgrades.put(agreement, time); }
     public Instant upgrade(UUID agreement) {

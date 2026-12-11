@@ -29,9 +29,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
     And la richiesta di cambio stima della finalità "F-1" a 700 chiamate giornaliere in attesa di approvazione
     When Comune di Milano consulta il dettaglio del fruitore PagoPA sulla versione 1 dell'e-service "ES-1"
     Then le finalità in elenco sono esattamente le seguenti:
-      | finalità | stato                     | chiamate giornaliere | cambio stima in attesa | data ultima modifica       |
-      | F-1      | attiva                    | 100                  | sì                     | ultima modifica registrata |
-      | F-2      | in attesa di approvazione | 600                  | no                     | ultima modifica registrata |
+      | finalità | stato                     | chiamate giornaliere | cambio stima in attesa | data creazione versione          |
+      | F-1      | attiva                    | 100                  | sì                     | creazione della versione iniziale |
+      | F-2      | in attesa di approvazione | 600                  | no                     | creazione della versione iniziale |
     And gli indicatori del dettaglio del fruitore sull'e-service assumono i seguenti valori:
       | indicatore             | valore  |
       | chiamate approvate     | 100     |

@@ -10,6 +10,7 @@ import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.SelectedESe
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.*;
 import it.pagopa.interop.common.producer_dashboard.application.DashboardFixtureUseCase;
+import it.pagopa.interop.common.producer_dashboard.domain.TimeWindow;
 import it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.dto.mapper.*;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import lombok.RequiredArgsConstructor;
@@ -40,7 +41,9 @@ public class DashboardSetupSteps {
         for (var row : table.asMaps()) {
             Agreement agreement = entities.getByAliasOrThrow(row.get("fruizione"), Agreement.class);
             EService service = entities.getByIdOrThrow(agreement.getEserviceId(), EService.class);
+            Instant from = Instant.now();
             var purpose = fixtures.purpose(service, agreement, Integer.parseInt(row.get("chiamate giornaliere")), DashboardCriteriaMapper.purposeState(row.get("stato")));
+            evidence.initialPurposeVersionCreated(purpose.getId(), new TimeWindow(from.minusSeconds(1), Instant.now().plusSeconds(1)));
             entities.upsert(row.get("alias"), purpose);
         }
     }

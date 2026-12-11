@@ -90,7 +90,7 @@ public class BffDashboardMapper {
                 APPROVAL_WARNING, dto.getWaitingForApprovalPurposes() > 0),
                 dto.getResults().stream().map(row -> of(PURPOSE, row.getPurposeId(), PURPOSE_STATE, row.getState().getValue(),
                         DAILY_CALLS, row.getDailyCalls(), PENDING_QUOTA_CHANGE, row.getHasPendingQuotaChange(),
-                        UPDATED_AT, instant(row.getUpdatedAt()))).toList(), dto.getPagination());
+                        PURPOSE_VERSION_CREATED_AT, instant(row.getPurposeVersionCreatedAt()))).toList(), dto.getPagination());
     }
 
     private DashboardSnapshot page(DashboardValues metrics, List<DashboardValues> rows, Pagination p) {
