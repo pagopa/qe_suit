@@ -75,6 +75,17 @@ url:
     accessibilita: https://form.agid.gov.it/view/94c974e0-9858-11f0-932b-b1f629ca861e
     supporto:
       base: https://uat.selfcare.pagopa.it
+    helpdesk:
+      base: https://helpdesk.uat.notifichedigitali.it
+      login: ${url.notifiche.helpdesk.base}/login
+      aggregates: ${url.notifiche.helpdesk.base}/aggregates
+
+# Helpdesk (BackOffice di assistenza): accesso con email e password di un utente Cognito con permesso
+# di scrittura sulle API Key, nei secrets (e2eHelpdeskUsername, e2eHelpdeskPassword)
+helpdesk:
+  enabled: true
+  username: ${pn.external.helpdesk.username}
+  password: ${pn.external.helpdesk.password}
 
 # BackOffice dei Partner Tecnologici: abilita i test del portale PT in questo ambiente
 partner-tecnologico:
