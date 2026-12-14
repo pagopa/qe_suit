@@ -114,7 +114,7 @@ public interface EServiceDetailPage extends Page {
                     String title = pageTitle().read();
                     return title != null &&
                             !title.isBlank() &&
-                            breadcrumbs().getLastItemText().contentEquals("Visualizza e-service") &&
+"Visualizza e-service".equals(breadcrumbs().getLastItemText()) &&
                             agreementButton().get(Gettable.FindPolicy.PRESENT).isPresent();
                 },
                 Boolean::booleanValue,
