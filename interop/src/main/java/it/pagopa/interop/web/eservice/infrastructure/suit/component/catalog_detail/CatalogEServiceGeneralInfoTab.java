@@ -64,7 +64,7 @@ public interface CatalogEServiceGeneralInfoTab extends Component {
     @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Gestione pratiche ad altra PA']")
     Label consumerDelegableLabel();
 
-    @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Gestione pratiche ad altra PA']/following-sibling::p")
+    @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Gestione pratiche ad altra PA']/following-sibling::span")
     Label consumerDelegableDescription();
 
     @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Gestione pratiche ad altra PA']/parent::div/following-sibling::div")
@@ -73,7 +73,7 @@ public interface CatalogEServiceGeneralInfoTab extends Component {
     @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Accesso dati a enti delegati']")
     Label clientAccessDelegableLabel();
 
-    @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Accesso dati a enti delegati']/following-sibling::p")
+    @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Accesso dati a enti delegati']/following-sibling::span")
     Label clientAccessDelegableDescription();
 
     @XPath(ESERVICE_SECTION + "//p[normalize-space(.)='Accesso dati a enti delegati']/parent::div/following-sibling::div")
