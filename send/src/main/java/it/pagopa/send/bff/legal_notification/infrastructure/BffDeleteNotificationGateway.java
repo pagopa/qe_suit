@@ -38,8 +38,9 @@ public class BffDeleteNotificationGateway implements DeleteNotificationGateway {
             return false;
         }
         PollingUtils.pollUntil(
-                () -> readNotificationGateway.readNotification(iun),
-                notification -> notification.getStatus().equals(NotificationStatus.CANCELLED),
+                // un errore di lettura conta come annullamento non ancora avvenuto
+                () -> readNotificationGateway.tryReadNotification(iun),
+                notification -> notification.filter(n -> n.getStatus().equals(NotificationStatus.CANCELLED)).isPresent(),
                 STATUS_TIMEOUT,
                 STATUS_INTERVAL
         );

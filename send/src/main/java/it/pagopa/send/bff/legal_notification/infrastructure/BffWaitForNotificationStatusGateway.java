@@ -36,8 +36,9 @@ public class BffWaitForNotificationStatusGateway implements WaitForNotificationS
         String iun = entityStore.getLastOrThrow(LegalNotificationDomain.class).getIun();
         BffNotificationStatus bffTargetStatus = mapper.toBffStatus(targetStatus);
         PollingUtils.pollUntil(
-                () -> readNotificationGateway.readNotification(iun).getStatus(),
-                status -> mapper.toBffStatus(status).equals(bffTargetStatus),
+                // un errore di lettura conta come stato non ancora raggiunto
+                () -> readNotificationGateway.tryReadNotification(iun).map(LegalNotificationDomain::getStatus),
+                status -> status.map(mapper::toBffStatus).filter(bffTargetStatus::equals).isPresent(),
                 timeout,
                 interval,
                 String.format("Default status timeout exceeded while waiting for notification with IUN %s to reach target status %s", iun, targetStatus)
