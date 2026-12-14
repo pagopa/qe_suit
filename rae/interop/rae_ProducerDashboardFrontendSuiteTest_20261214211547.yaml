@@ -1,6 +1,6 @@
 rae:
-  release: ''
-  scope: NIGHTLY
+  release: '[INTEROP]-2.26-0 RC-1'
+  scope: PROMO
   issue_jira: 'https://pagopa.atlassian.net/browse/QA-19755'
   data_ora: '2026-12-14T21:05:03Z'
   durata: 00:09:59
