@@ -24,8 +24,7 @@ class JunitEnvironmentProfilesBootTest {
     void activatesJunitBeanAndEnvironmentConfiguration() {
         assertThat(junitMarker).isNotNull();
         assertThat(environment.getActiveProfiles()).contains("junit");
-        String configured = System.getProperty("spring.profiles.active");
-        if (configured == null || configured.isBlank()) configured = System.getenv("SPRING_PROFILES_ACTIVE");
+        String configured = environment.getProperty("spring.profiles.active");
         if (configured == null || configured.isBlank()) configured = "qa";
         assertThat(environment.getActiveProfiles()).contains(configured.split("\\s*,\\s*"));
         if (configured.equals("qa") || configured.equals("dev")) {

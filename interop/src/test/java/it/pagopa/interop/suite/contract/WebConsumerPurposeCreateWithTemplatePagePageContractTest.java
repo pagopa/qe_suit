@@ -119,7 +119,7 @@ public class WebConsumerPurposeCreateWithTemplatePagePageContractTest {
                                     softly.assertThat(page.purposeTemplateSection().showOnlySuggestedTemplatesSwitch().isChecked())
                                             .as("Show only suggested templates switch")
                                             .isFalse();
-                                    softly.assertThat(page.purposeTemplateSection().purposeTemplateLabel().read())
+                                    softly.assertThat(page.purposeTemplateSection().purposeTemplateInput().getLabelText())
                                             .as("Purpose template input label")
                                             .startsWith("Template per la compilazione agevolata della finalità");
                                     softly.assertThat(page.purposeTemplateSection().purposeTemplateInput().read())
