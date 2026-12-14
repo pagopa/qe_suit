@@ -112,14 +112,13 @@ public interface EServiceDetailPage extends Page {
         PollingUtils.pollUntil(
                 () -> {
                     String title = pageTitle().read();
-                    return title != null && !title.isBlank();
+                    return title != null &&
+                            !title.isBlank() &&
+                            breadcrumbs().getLastItemText().contentEquals("Visualizza e-service") &&
+                            agreementButton().get(Gettable.FindPolicy.PRESENT).isPresent();
                 },
                 Boolean::booleanValue,
                 "E-service detail page title did not load within the expected time"
         );
-        SoftAssertions.assertSoftly(softly -> {
-            softly.assertThat(breadcrumbs().getLastItemText()).as("Breadcrumbs last item text").isEqualTo("Visualizza e-service");
-            softly.assertThat(agreementButton().get(Gettable.FindPolicy.PRESENT)).as("Request agreement button").isPresent();
-        });
     }
 }
