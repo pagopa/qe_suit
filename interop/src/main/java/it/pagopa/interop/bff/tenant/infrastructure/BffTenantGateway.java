@@ -10,6 +10,7 @@ import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.tenant.application.TenantGateway;
 import it.pagopa.interop.generated.openapi.clients.bff.model.Tenant;
+import it.pagopa.interop.generated.openapi.clients.bff.model.TenantDelegatedFeaturesFlagsUpdateSeed;
 import it.pagopa.interop.generated.openapi.clients.bff.model.UpdateVerifiedTenantAttributeSeed;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -220,6 +221,15 @@ public class BffTenantGateway implements TenantGateway {
                 .expirationDate(expirationDate.toString()), BffAssignVerifiedAttributeCommand.class);
         restClient.verifyVerifiedAttribute(tenantRef.id(), command.getBffPayload()).withoutPolling();
     }
+
+    private static boolean isProducerDelegationEnabled(Tenant tenant) {
+        return tenant.getFeatures().stream().anyMatch(feature -> feature.getDelegatedProducer() != null);
+    }
+
+    private static boolean isConsumerDelegationEnabled(Tenant tenant) {
+        return tenant.getFeatures().stream().anyMatch(feature -> feature.getDelegatedConsumer() != null);
+    }
+
     @Override
     public void ensureConsumerDelegationEnabled(TenantRef tenantRef) {
         Tenant tenant = restClient.getTenant(tenantRef.id()).withoutPolling().assertStatusCode(200).get();

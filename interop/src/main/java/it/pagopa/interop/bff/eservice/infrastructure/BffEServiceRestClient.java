@@ -264,11 +264,6 @@ public class BffEServiceRestClient extends RestClient {
                 .body(payload).execute(Function.identity()), Void.class);
     }
 
-    public TestChain<Void> submitDelegatedEServiceArchiving(@Nonnull UUID eserviceId, @Nonnull EServiceArchivingSeed payload) {
-        return execute(() -> eservicesApi.submitDelegatedEServiceArchiving().eServiceIdPath(eserviceId)
-                .body(payload).execute(Function.identity()), Void.class);
-    }
-
     public TestChain<Void> updateDescription(@Nonnull UUID eserviceId, @Nonnull EServiceDescriptionUpdateSeed payload) {
         return execute(() -> eservicesApi.updateEServiceDescription().eServiceIdPath(eserviceId)
                 .body(payload).execute(Function.identity()), Void.class);

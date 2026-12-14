@@ -99,7 +99,7 @@ class BffEServiceArchivingTransportTest {
         var restClient = new BffEServiceRestClient(
                 new TestChainFactory(lastApiResponseStore, entities), apiClient);
         var gateway = new BffEServiceGateway(restClient, mock(BffEServiceDescriptorGateway.class),
-                entities, mock(BffEServiceMapper.class), lastApiResponseStore);
+                entities, mock(BffEServiceMapper.class), lastApiResponseStore, mock(BffEServiceRequestFactory.class));
 
         gateway.submitDelegatedEServiceArchiving(ref, GracePeriodDays.NUMBER_60);
         gateway.approveDelegatedEServiceArchiving(ref);
