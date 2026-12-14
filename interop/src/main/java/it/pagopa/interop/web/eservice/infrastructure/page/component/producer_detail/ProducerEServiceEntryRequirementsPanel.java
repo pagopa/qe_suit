@@ -28,6 +28,6 @@ public interface ProducerEServiceEntryRequirementsPanel extends Component {
     @XPath(".//p[normalize-space()='" + LABEL_TOTAL_DAILY_THRESHOLD + "']/parent::div/following-sibling::div")
     Label totalDailyThreshold();
 
-    @XPath("(.//button[normalize-space()='" + BTN_ADD_ATTRIBUTES + "'])[1]")
+    @XPath("./descendant::button[normalize-space()='" + BTN_ADD_ATTRIBUTES + "'][1]")
     Button addAttributesButton();
 }

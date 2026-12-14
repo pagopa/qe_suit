@@ -67,7 +67,7 @@ public interface EServicePurposeTemplatesPanel extends Component {
     List<TemplateRow> templateRows();
 
     // Prima riga: elemento singolo, letto con i retry del framework per attendere il caricamento della tabella
-    @XPath("(.//table//tbody/tr)[1]")
+    @XPath("./descendant::tbody[1]/tr[1]")
     TemplateRow firstTemplateRow();
 
     interface TemplateRow extends Component {
