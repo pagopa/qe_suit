@@ -26,7 +26,7 @@ public class CommonParameterTypes {
         return M2MRole.valueOf(name);
     }
 
-    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur")
+    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur|Ministero dell'Interno|Comando VVF di Rieti|Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili")
     public Tenant tenant(String tenant) {
         return Tenant.fromAlias(tenant);
     }
