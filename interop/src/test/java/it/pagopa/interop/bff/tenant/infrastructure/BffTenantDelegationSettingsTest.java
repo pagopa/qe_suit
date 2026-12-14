@@ -13,6 +13,7 @@ import it.pagopa.interop.generated.openapi.clients.bff.api.TenantsApi;
 import it.pagopa.interop.generated.openapi.clients.bff.model.TenantDelegatedFeaturesFlagsUpdateSeed;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
@@ -39,9 +40,9 @@ class BffTenantDelegationSettingsTest {
         when(read.tenantIdPath(TENANT_ID)).thenReturn(read);
         when(api.updateTenantDelegatedFeatures()).thenReturn(update);
         when(update.body(any())).thenReturn(update);
-        gateway = new BffTenantGateway(new BffTenantRestClient(
-                new TestChainFactory(mock(LastApiResponseStore.class), store), client),
-                mock(BffTenantRequestFactory.class));
+        var restClient = new BffTenantRestClient(new TestChainFactory(mock(LastApiResponseStore.class), store), client);
+        var factory = new BffTenantRequestFactory();
+        gateway = new BffTenantGateway(restClient, factory);
     }
 
     @Test
@@ -138,6 +139,79 @@ class BffTenantDelegationSettingsTest {
         assertThatThrownBy(() -> gateway.ensureProducerDelegationEnabled(TenantRef.of(TENANT_ID)))
                 .isInstanceOf(IllegalStateException.class);
         verify(api, never()).updateTenantDelegatedFeatures();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "true,true,true", "true,true,false", "true,false,true", "true,false,false",
+            "false,true,true", "false,true,false", "false,false,true", "false,false,false"
+    })
+    void configuresEitherDirectionIdempotentlyPreservingTheOtherFlag(boolean producer, boolean enabled, boolean other) {
+        AtomicInteger reads = new AtomicInteger();
+        when(read.execute(any())).thenAnswer(call -> {
+            boolean target = reads.getAndIncrement() > 0 ? enabled : !enabled;
+            return handle(call.getArgument(0), 200, tenant(producer ? target : other, producer ? other : target));
+        });
+        writes(204);
+
+        configure(producer, enabled);
+        configure(producer, enabled);
+
+        var payload = ArgumentCaptor.forClass(TenantDelegatedFeaturesFlagsUpdateSeed.class);
+        verify(update).body(payload.capture());
+        assertThat(payload.getValue().getIsDelegatedProducerFeatureEnabled()).isEqualTo(producer ? enabled : other);
+        assertThat(payload.getValue().getIsDelegatedConsumerFeatureEnabled()).isEqualTo(producer ? other : enabled);
+        verify(update).execute(any());
+        verify(read, times(3)).execute(any());
+        verifyNoInteractions(store);
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void alreadyDisabledDoesNotWrite(boolean producer) {
+        reads(200, tenant(false, false));
+        configure(producer, false);
+        verify(api, never()).updateTenantDelegatedFeatures();
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void waitsUntilTheRequestedDirectionIsDisabled(boolean producer) {
+        AtomicInteger reads = new AtomicInteger();
+        when(read.execute(any())).thenAnswer(call -> {
+            boolean target = reads.getAndIncrement() < 2;
+            return handle(call.getArgument(0), 200, tenant(producer && target, !producer && target));
+        });
+        writes(204);
+        configure(producer, false);
+        verify(read, times(3)).execute(any());
+        verify(update).execute(any());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"true,403", "true,500", "false,403", "false,500"})
+    void failedDisableIsNotRetried(boolean producer, int status) {
+        reads(200, tenant(true, true));
+        writes(status);
+        assertThatThrownBy(() -> configure(producer, false))
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining(TENANT_ID.toString());
+        verify(read).execute(any());
+        verify(update).execute(any());
+    }
+
+    private void configure(boolean producer, boolean enabled) {
+        var ref = TenantRef.of(TENANT_ID);
+        if (producer) {
+            if (enabled) {
+                gateway.enableProducerDelegationAvailability(ref);
+            } else {
+                gateway.disableProducerDelegationAvailability(ref);
+            }
+        } else if (enabled) {
+            gateway.enableConsumerDelegationAvailability(ref);
+        } else {
+            gateway.disableConsumerDelegationAvailability(ref);
+        }
     }
 
     private void reads(int status, String body) {

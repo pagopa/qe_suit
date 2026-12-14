@@ -6,12 +6,17 @@ import it.pagopa.interop.common.eservice.domain.EServiceTechnology;
 import it.pagopa.interop.common.eservice_template.domain.*;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateInstance;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
+import it.pagopa.interop.common.kernel.domain.Document;
+import it.pagopa.interop.common.kernel.domain.DocumentRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.common.kernel.domain.EServiceTemplateRef;
 import it.pagopa.interop.common.kernel.domain.EServiceTemplateVersionRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EmptySource;
+import org.junit.jupiter.params.provider.NullSource;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -19,6 +24,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 class BffEServiceTemplateMapperTest {
@@ -183,6 +189,56 @@ class BffEServiceTemplateMapperTest {
         assertThat(version.getDocs())
                 .extracting("id")
                 .containsExactly(documentId);
+    }
+
+    @Test
+    void maps_template_document_references_and_metadata_for_rename() {
+        UUID templateId = UUID.randomUUID();
+        UUID versionId = UUID.randomUUID();
+        UUID firstId = UUID.randomUUID();
+        UUID secondId = UUID.randomUUID();
+        EServiceTemplateVersionDetails response = templateVersionDetails(
+                templateId, versionId, UUID.randomUUID(), "interface-checksum"
+        ).docs(List.of(
+                new EServiceDoc().id(firstId).name("allegato-a.pdf")
+                        .prettyName("Allegato A").contentType("application/pdf").checksum("checksum-a"),
+                new EServiceDoc().id(secondId).name("allegato-b.pdf")
+                        .prettyName("Allegato B").contentType("application/pdf").checksum("checksum-b")
+        ));
+
+        EServiceTemplateVersion version =
+                assembler.toEServiceTemplate(response).findVersion(versionId);
+
+        assertThat(version.getDocs())
+                .extracting(DocumentRef::id)
+                .containsExactly(firstId, secondId);
+        assertThat(version.getDocuments())
+                .extracting(Document::getId, Document::getName, Document::getPrettyName,
+                        Document::getContentType, Document::getChecksum)
+                .containsExactly(
+                        tuple(firstId, "allegato-a.pdf", "Allegato A", "application/pdf", "checksum-a"),
+                        tuple(secondId, "allegato-b.pdf", "Allegato B", "application/pdf", "checksum-b")
+                );
+        assertThat(version.getDocuments())
+                .filteredOn(document -> "Allegato B".equals(document.getPrettyName()))
+                .extracting(Document::getId)
+                .containsExactly(secondId);
+    }
+
+    @ParameterizedTest
+    @NullSource
+    @EmptySource
+    void maps_absent_template_documents_to_empty_lists(List<EServiceDoc> documents) {
+        UUID versionId = UUID.randomUUID();
+        EServiceTemplateVersionDetails response = templateVersionDetails(
+                UUID.randomUUID(), versionId, UUID.randomUUID(), "interface-checksum"
+        ).docs(documents);
+
+        EServiceTemplateVersion version =
+                assembler.toEServiceTemplate(response).findVersion(versionId);
+
+        assertThat(version.getDocs()).isEmpty();
+        assertThat(version.getDocuments()).isEmpty();
     }
 
     @Test
