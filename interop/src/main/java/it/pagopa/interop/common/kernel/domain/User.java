@@ -30,7 +30,9 @@ public enum User implements InteropActor {
     D_ALIGHIERI(SECURITY, UUID.fromString("e490f02e-9429-4b38-bb11-ddb8a561fb62"), "DanteAlighieri", "test", new Tenant[]{SOGECAP}),
     D_ALIGHIERI_SUPPORT(SUPPORT, UUID.fromString("e490f02e-9429-4b38-bb11-ddb8a561fb62"), "DanteAlighieri", "test", new Tenant[]{SOGECAP}),
     C_MARINI(REVIEWER, UUID.fromString("c1c8ec42-82b2-4ea3-8088-f18846668d23"), "cmarini", "test", new Tenant[]{SOGECAP}),
-    MICHELANGELO(VIEWER, UUID.fromString("29d47f36-85d2-42a2-aa49-f520e16d9e00"), "michelangelo", "password123", new Tenant[]{SOGECAP});
+    MICHELANGELO(VIEWER, UUID.fromString("29d47f36-85d2-42a2-aa49-f520e16d9e00"), "michelangelo", "password123", new Tenant[]{SOGECAP}),
+    K_LEVINE(ADMIN, UUID.fromString("a375191b-80c1-4c22-8e7a-7ad12550558c"), "k.levine", "test", new Tenant[]{MINISTERO_DELL_INTERNO, COMANDO_VVF_DI_RIETI, COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI}),
+    A_RYAN(ADMIN, UUID.fromString("50407ee4-97aa-46bb-94c7-53905cb6e3c5"), "a.ryan", "test", new Tenant[]{MINISTERO_DELL_INTERNO, COMANDO_VVF_DI_RIETI, COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI});
 
     private final UserRole role;
     private final UUID userId;
