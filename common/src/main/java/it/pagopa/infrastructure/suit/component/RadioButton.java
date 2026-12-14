@@ -31,8 +31,14 @@ public interface RadioButton extends Component {
 
     default void select() {
         radio().click();
+        // un click che arriva prima che la pagina sia pronta va perso: finché il radio non è selezionato si riclicca
         PollingUtils.pollUntil(
-                this::isSelected,
+                () -> {
+                    if (!isSelected()) {
+                        radio().click();
+                    }
+                    return isSelected();
+                },
                 selected -> selected,
                 Duration.ofSeconds(10),
                 Duration.ofMillis(500),
