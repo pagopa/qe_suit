@@ -33,6 +33,53 @@ class TenantDelegationSettingsFeatureTest {
     };
 
     @Test
+    void unavailableRecipientScenariosExpandForBothLanguagesWithTheirCatalogReferences() throws Exception {
+        Path path = Path.of("src/main/resources/feature/delegation/delegation-error-messages.feature");
+        var config = InteropChannelEngineConfigs.interopChannelModule();
+        var expander = new ChannelScenarioExpander<Channel>(config.mapping(), config.defaultConfig());
+        var envelopes = GherkinParser.builder().build().parse(path.toUri().toString(),
+                expander.expand(path, Files.readString(path)).getBytes(StandardCharsets.UTF_8)).toList();
+        assertThat(envelopes.stream().filter(envelope -> envelope.getParseError().isPresent())).isEmpty();
+        var pickles = envelopes.stream().map(Envelope::getPickle).flatMap(java.util.Optional::stream)
+                .filter(pickle -> pickle.getName().contains("[ERROR_208]") || pickle.getName().contains("[ERROR_209]"))
+                .toList();
+        assertThat(pickles).hasSize(4);
+        for (var pickle : pickles) {
+            boolean producer = pickle.getName().contains("[ERROR_208]");
+            assertThat(pickle.getSteps().stream().map(step -> step.getText())).contains(
+                    "il Comune di Pozzallo non è disponibile a ricevere deleghe di "
+                            + (producer ? "erogazione" : "fruizione"),
+                    "il messaggio di errore corrisponde al caso \"DELEGATION_TENANT_NOT_ALLOWED_TO_DELEGATION__POST_"
+                            + (producer ? "PRODUCERS" : "CONSUMERS") + "_DELEGATIONS\"");
+            assertThat(pickle.getTags().stream().map(tag -> tag.getName())).contains("@" + TAG);
+        }
+    }
+
+    @Test
+    void delegationSetupAndUnavailableRecipientsShareTheExistingExclusiveResourceTag() throws Exception {
+        int relevant = 0;
+        try (var paths = Files.walk(Path.of("src/main/resources/feature"))) {
+            for (Path path : paths.filter(file -> file.toString().endsWith(".feature")).toList()) {
+                var envelopes = GherkinParser.builder().build()
+                        .parse(path.toUri().toString(), Files.readAllBytes(path)).toList();
+                assertThat(envelopes.stream().filter(envelope -> envelope.getParseError().isPresent())).isEmpty();
+                var pickles = envelopes.stream().map(Envelope::getPickle).flatMap(java.util.Optional::stream).toList();
+                for (var pickle : pickles) {
+                    boolean configuresDelegations = pickle.getSteps().stream().anyMatch(step -> step.getText().matches(
+                            ".*(delegato in (erogazione|fruizione)|abilitati a ricevere deleghe"
+                                    + "|non è disponibile a ricevere deleghe|tenta di proporre la delega).*"));
+                    if (configuresDelegations) {
+                        relevant++;
+                        assertThat(pickle.getTags().stream().map(tag -> tag.getName()))
+                                .as(path + ": " + pickle.getName()).contains("@" + TAG);
+                    }
+                }
+            }
+        }
+        assertThat(relevant).isPositive();
+    }
+
+    @Test
     void expandedFeaturesKeepExplicitSetupAndTagOnlyScenariosUsingDelegations() throws Exception {
         var config = InteropChannelEngineConfigs.interopChannelModule();
         var expander = new ChannelScenarioExpander<Channel>(config.mapping(), config.defaultConfig());
