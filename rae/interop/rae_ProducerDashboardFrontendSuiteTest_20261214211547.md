@@ -555,13 +555,13 @@ Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in i
 
 **RESULT**
 
-Il pulsante ora consente la navigazione, ma l’URL contiene soltanto states=WAITING_FOR_APPROVAL e non l’identificativo dell’e-service. La GET ha producersIds e non eservicesIds (MOCKED=4, UNEXPECTED=1); monitoring-pending-purposes non è soddisfatto. PIN-11841 migliora ma il filtro richiesto resta assente; ulteriore difformità contrattuale PIN-11843 (https://pagopa.atlassian.net/browse/PIN-11843).
+Retest positivo del difetto originario PIN-11841: il pulsante è abilitato e consente la navigazione. Lo scenario resta KO perché l’URL contiene soltanto states=WAITING_FOR_APPROVAL e non l’identificativo dell’e-service; la GET non contiene eservicesIds e include producersIds (MOCKED=4, UNEXPECTED=1), quindi monitoring-pending-purposes non è soddisfatto. Il difetto funzionale del filtro e-service è censito in PIN-11865; permane la difformità contrattuale PIN-11843 (https://pagopa.atlassian.net/browse/PIN-11843). Il contenuto della lista reale non è verificato.
 
 **PROCEDURE**
 
 Sono stati confrontati lo stack trace, la query URL di destinazione e la GET effettiva delle finalità ricevute con il mock e l’OpenAPI BFF. È stato confrontato il retest QA con il precedente blocco dei pulsanti in DEV documentato in PIN-11841 e con la difformità producersIds di PIN-11843.
 
-**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11841
+**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11865
 
 **ERROR LOG**
 
@@ -710,13 +710,13 @@ Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in i
 
 **RESULT**
 
-Il pulsante ora consente la navigazione, ma l’URL contiene soltanto states=WAITING_FOR_APPROVAL, senza il filtro e-service. La GET contiene producersIds anziché eservicesIds; MOCKED=4, UNEXPECTED=1 e monitoring-pending-purposes non soddisfatto. Il risultato è associato a PIN-11841 per la navigazione incompleta e a PIN-11843 (https://pagopa.atlassian.net/browse/PIN-11843) per il parametro estraneo. La specifica distinzione dei cambi stima non è verificata dopo il blocco; la prova manuale storica riguarda le nuove finalità.
+Retest positivo del difetto originario PIN-11841: il pulsante è abilitato e consente la navigazione. Lo scenario resta KO perché l’URL contiene soltanto states=WAITING_FOR_APPROVAL, senza filtro e-service; la GET non contiene eservicesIds e include producersIds (MOCKED=4, UNEXPECTED=1), quindi monitoring-pending-purposes non è soddisfatto. Il difetto funzionale del filtro e-service è censito in PIN-11865; permane la difformità contrattuale PIN-11843 (https://pagopa.atlassian.net/browse/PIN-11843). La specifica distinzione dei cambi stima e il contenuto della lista reale non sono verificati; la prova manuale storica riguarda le nuove finalità.
 
 **PROCEDURE**
 
 Sono stati confrontati lo stack trace, la query URL di destinazione e la GET effettiva delle finalità ricevute con il mock e l’OpenAPI BFF. È stato confrontato il retest QA con il precedente blocco dei pulsanti in DEV documentato in PIN-11841 e con la difformità producersIds di PIN-11843. È stato verificato che il percorso dei cambi stima raggiunge la stessa richiesta delle nuove finalità.
 
-**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11841
+**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11865
 
 **ERROR LOG**
 
