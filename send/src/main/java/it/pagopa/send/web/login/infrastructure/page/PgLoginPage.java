@@ -7,8 +7,10 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.user.domain.User;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -20,6 +22,9 @@ import java.util.List;
 public interface PgLoginPage extends AbstractOneIdPage, Page {
 
     String TITLE = "Come vuoi accedere?";
+    // sotto carico SelfCare può restare minuti sul caricamento prima di mostrare le imprese dell'utente
+    Duration PARTIES_TIMEOUT = Duration.ofMinutes(3);
+    Duration PARTIES_INTERVAL = Duration.ofSeconds(2);
 
     @XPath("//h3[normalize-space()=\"" + TITLE + "\"]")
     Readable<String> title();
@@ -38,7 +43,13 @@ public interface PgLoginPage extends AbstractOneIdPage, Page {
     @Override
     default void loginWithSpid(User user) {
         AbstractOneIdPage.super.loginWithSpid(user);
-        List<Button> parties = partyItems();
+        // l'utente ha sempre almeno un'impresa: si attende che SelfCare le mostri prima di sceglierla
+        List<Button> parties = PollingUtils.pollUntil(
+                this::partyItems,
+                items -> !items.isEmpty(),
+                PARTIES_TIMEOUT,
+                PARTIES_INTERVAL,
+                "Le imprese dell'utente " + user.getUsername() + " non compaiono su SelfCare");
         // con una sola impresa la card è già selezionata e coperta da un altro elemento: si sceglie solo tra più imprese
         if (parties.size() > 1) {
             parties.stream()
