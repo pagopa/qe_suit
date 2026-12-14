@@ -6177,7 +6177,7 @@ ko:
             Caused by: java.lang.AssertionError: 1 expectation failed.
             Expected status code <400> but was <200>.
 
-
+            	
   - id_test: BffPurposeTemplateContractTest::addPurposeTemplateRiskAnalysisAnswerAnnotation::[payload] REPLACED_WITH_BLANK_STRING
       @ /text
     error_log: |
