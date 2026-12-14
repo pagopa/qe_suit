@@ -15,23 +15,23 @@ public interface EServiceStatusCard extends Card {
     Label heading();
 
 
-    @XPath("(.//p[following-sibling::p])[1]")
+    @XPath("./div[1]/div[1]/div[1]//p[following-sibling::p][1]")
     Label totalEServices();
 
 
-    @XPath("(.//ul/li)[1]/p[last()]")
+    @XPath(".//ul/li[1]/p[last()]")
     Label activeEServices();
 
 
-    @XPath("(.//ul/li)[2]/p[last()]")
+    @XPath(".//ul/li[2]/p[last()]")
     Label suspendedEServices();
 
 
-    @XPath("(.//ul/li)[3]/p[last()]")
+    @XPath(".//ul/li[3]/p[last()]")
     Label archivingEServices();
 
 
-    @XPath("(.//ul/li)[4]/p[last()]")
+    @XPath(".//ul/li[4]/p[last()]")
     Label suspendedArchivingEServices();
 
     @XPath(".//button[contains(@class, 'MuiButton-text')]")

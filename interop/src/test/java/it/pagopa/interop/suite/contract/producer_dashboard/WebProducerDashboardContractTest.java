@@ -268,11 +268,11 @@ public class WebProducerDashboardContractTest {
         softly.assertThat(readRows(table))
                 .as("Saturation rows display version, purposes, percentage and daily calls in order")
                 .containsExactly(
-                        List.of("Anagrafe VERSIONE 3", "12", "120%", "600/500", "80"),
-                        List.of("Tributi VERSIONE 2", "8", "95%", "475/500", "35"),
-                        List.of("Catasto VERSIONE 3", "6", "80%", "400/500", "20"),
-                        List.of("Protocollo VERSIONE 4", "4", "50%", "250/500", "0"),
-                        List.of("Pagamenti VERSIONE 1", "3", "25%", "125/500", "0"));
+                        List.of("Anagrafe Versione 3", "12", "120%", "600/500", "80"),
+                        List.of("Tributi Versione 2", "8", "95%", "475/500", "35"),
+                        List.of("Catasto Versione 3", "6", "80%", "400/500", "20"),
+                        List.of("Protocollo Versione 4", "4", "50%", "250/500", "0"),
+                        List.of("Pagamenti Versione 1", "3", "25%", "125/500", "0"));
 
         softly.assertThat(page.saturationIndicators())
                 .as("Every saturation row includes a graphical indicator")

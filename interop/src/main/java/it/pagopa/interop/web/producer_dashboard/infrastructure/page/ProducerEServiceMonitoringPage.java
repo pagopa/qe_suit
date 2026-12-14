@@ -72,7 +72,7 @@ public interface ProducerEServiceMonitoringPage extends Page {
     @XPath(".//*[normalize-space(text())='Consumi previsti della soglia per fruitore']")
     Label consumerSaturationHeading();
 
-    @XPath("(.//section[@aria-labelledby and .//h2[@id=ancestor::section[1]/@aria-labelledby]])[1]//table")
+    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]")
     Table consumerSaturationTable();
 
     @XPath(".//section[@aria-labelledby = .//*[@id and normalize-space(.)='Consumi previsti della soglia per fruitore']/@id]"
@@ -101,7 +101,7 @@ public interface ProducerEServiceMonitoringPage extends Page {
     @XPath(".//*[normalize-space(text())='Versioni in fase di archiviazione']")
     Label archivingHeading();
 
-    @XPath("(.//section[@aria-labelledby and .//h2[@id=ancestor::section[1]/@aria-labelledby]])[2]//table")
+    @XPath(".//table[.//*[normalize-space(.)='Data di archiviazione']]")
     Table archivingTable();
 
     @XPath(".//button[starts-with(@aria-label, 'Vedi i fruitori')]")

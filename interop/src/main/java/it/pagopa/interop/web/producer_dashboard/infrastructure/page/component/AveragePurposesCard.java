@@ -11,7 +11,7 @@ public interface AveragePurposesCard extends Card {
     @XPath("./h3")
     Label heading();
 
-    @XPath("(.//p[following-sibling::p])[1]")
+    @XPath(".//p[following-sibling::p][1]")
     Label averageActivePurposes();
 
     @XPath(".//button")

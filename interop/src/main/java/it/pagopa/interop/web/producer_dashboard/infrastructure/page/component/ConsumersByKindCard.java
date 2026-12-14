@@ -13,13 +13,13 @@ public interface ConsumersByKindCard extends Card {
     @XPath(".//*[contains(normalize-space(text()), 'Totale fruitori')]")
     Label totalConsumers();
 
-    @XPath("(.//p[following-sibling::p])[1]")
+    @XPath("./div[1]/div[1]/div[1]/p[1]")
     Label publicAdministrations();
 
-    @XPath("(.//p[following-sibling::p])[2]")
+    @XPath("./div[1]/div[1]/div[2]/p[1]")
     Label publicServiceProviders();
 
-    @XPath("(.//p[following-sibling::p])[3]")
+    @XPath("./div[1]/div[1]/div[3]/p[1]")
     Label privateCompanies();
 
     @XPath(".//p[preceding-sibling::p]")

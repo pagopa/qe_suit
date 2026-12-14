@@ -12,13 +12,13 @@ public interface AgreementPurposeAlignmentCard extends Card {
     @XPath("./h3")
     Label heading();
 
-    @XPath("(.//p[following-sibling::p])[1]")
+    @XPath("./div[1]/div[1]/div[1]/p[1]")
     Label activeAgreementWithActivePurpose();
 
-    @XPath("(.//p[following-sibling::p])[2]")
+    @XPath("./div[1]/div[1]/div[2]/p[1]")
     Label activeAgreementWithoutActivePurpose();
 
-    @XPath("(.//p[following-sibling::p])[3]")
+    @XPath("./div[1]/div[1]/div[3]/p[1]")
     Label suspendedAgreementWithActivePurpose();
 
     @XPath(".//p[preceding-sibling::p]")

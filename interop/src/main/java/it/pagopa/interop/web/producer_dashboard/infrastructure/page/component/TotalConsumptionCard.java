@@ -14,7 +14,7 @@ public interface TotalConsumptionCard extends Card {
     @XPath(".//*[@role='img']/following-sibling::p[1]")
     Label consumptionPercentage();
 
-    @XPath("(.//p[following-sibling::p])[1]")
+    @XPath(".//p[following-sibling::p][1]")
     Label approvedCallsOverTotal();
 
     @XPath(".//*[@role='img' and @aria-label]")

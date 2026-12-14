@@ -11,7 +11,7 @@ public interface NewPurposesCard extends Card {
     @XPath("./h3")
     Label heading();
 
-    @XPath("(.//p[following-sibling::p])[1]")
+    @XPath(".//p[following-sibling::p][1]")
     Label newPurposesAwaitingApproval();
 
     @XPath(".//button")
