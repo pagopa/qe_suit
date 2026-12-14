@@ -118,7 +118,7 @@ public interface EServiceDetailPage extends Page {
                             agreementButton().get(Gettable.FindPolicy.PRESENT).isPresent();
                 },
                 Boolean::booleanValue,
-                "E-service detail page title did not load within the expected time"
+                "E-service detail page did not load correctly"
         );
     }
 }
