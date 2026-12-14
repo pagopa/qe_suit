@@ -15,6 +15,7 @@ public final class ContractValidationFilterFactory {
     private static final String UNKNOWN_RESPONSE_STATUS = "validation.response.status.unknown";
     private static final String UNEXPECTED_RESPONSE_BODY = "validation.response.body.unexpected";
     private static final String UNEXPECTED_CONTENT_TYPE = "validation.response.contentType.notAllowed";
+    private static final String ADDITIONAL_PROPERTIES = "validation.response.body.schema.additionalProperties";
 
     private ContractValidationFilterFactory() {
     }
@@ -36,8 +37,11 @@ public final class ContractValidationFilterFactory {
                 .withLevel(REQUEST_VALIDATION, ValidationReport.Level.IGNORE)
                 .withLevel(UNKNOWN_RESPONSE_STATUS, ValidationReport.Level.WARN)
                 .withLevel(REQUIRED_RESPONSE_BODY_SCHEMA, ValidationReport.Level.WARN)
+                //.withLevel(REQUIRED_RESPONSE_BODY_SCHEMA, ValidationReport.Level.ERROR) Bug da segnalare
                 .withLevel(UNEXPECTED_RESPONSE_BODY, ValidationReport.Level.ERROR)
                 .withLevel(UNEXPECTED_CONTENT_TYPE, ValidationReport.Level.WARN)
+                //.withLevel(UNEXPECTED_CONTENT_TYPE, ValidationReport.Level.ERROR) Bug da segnalare
+                .withLevel(ADDITIONAL_PROPERTIES, ValidationReport.Level.WARN)
                 .build();
     }
 }

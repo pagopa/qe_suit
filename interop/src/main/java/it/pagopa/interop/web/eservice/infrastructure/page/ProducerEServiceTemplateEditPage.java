@@ -2,6 +2,7 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
@@ -44,6 +45,40 @@ public interface ProducerEServiceTemplateEditPage extends Page {
 
     @XPath("//div[@role='dialog']")
     ExitConfirmationDialog exitConfirmationDialog();
+
+    ProducerEServiceTemplateSummaryPage summaryPage();
+
+    default void proceedToSummary() {
+        generalInfoStep().saveDraftButton().click();
+        waitForActiveStep(1, "Step 2 (Soglie e attributi) did not become active");
+
+        thresholdAndAttributeForm().saveDraftButton().click();
+        waitForActiveStep(2, "Step 3 (Specifiche tecniche) did not become active");
+
+        technicalSpecsForm().saveDraftButton().click();
+        PollingUtils.pollUntil(
+                () -> additionalInfoForm().goToSummaryButton().get(Gettable.FindPolicy.CLICKABLE).isPresent(),
+                Boolean::booleanValue,
+                "Step 4 (Informazioni aggiuntive) did not show 'Vai al riepilogo'"
+        );
+
+        additionalInfoForm().goToSummaryButton().click();
+    }
+
+    private void waitForActiveStep(int stepIndex, String errorMessage) {
+        PollingUtils.pollUntil(
+                () -> {
+                    var steps = stepper().steps();
+                    if (steps.size() <= stepIndex) {
+                        return false;
+                    }
+                    var step = steps.get(stepIndex);
+                    return step.isActive() || step.isActiveOnLabel();
+                },
+                Boolean::booleanValue,
+                errorMessage
+        );
+    }
 
     @Override
     default void assertLoaded() {
