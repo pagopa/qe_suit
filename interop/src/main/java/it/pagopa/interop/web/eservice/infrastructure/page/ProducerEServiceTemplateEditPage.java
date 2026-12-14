@@ -72,14 +72,14 @@ public interface ProducerEServiceTemplateEditPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
-                text -> text != null && !text.isBlank(),
-                "Producer E-Service Template Edit Page is not loaded yet. Title is blank"
-        );
-        PollingUtils.pollUntil(
-                () -> generalInfoStep().saveDraftButton().get(Gettable.FindPolicy.CLICKABLE).isPresent(),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null
+                            && !title.isBlank()
+                            && generalInfoStep().saveDraftButton().get(Gettable.FindPolicy.CLICKABLE).isPresent();
+                },
                 Boolean::booleanValue,
-                "Producer E-Service Template Edit Page 'Salva bozza e prosegui' button is not clickable"
+                "Producer E-Service Template Edit Page is not loaded yet"
         );
     }
 }

@@ -88,10 +88,10 @@ public interface ProducerEServiceTemplateSummaryPage extends Page {
     interface PublishTemplateConfirmDialog extends Component {
 
         @XPath(".//*[self::h2 or contains(@class,'MuiDialogTitle-root')]")
-        Readable<String> title();
+        Label title();
 
         @XPath(".//*[contains(@class,'MuiDialogContent-root') or contains(@class,'MuiDialogContentText-root')]")
-        Readable<String> description();
+        Label description();
 
         @XPath(".//button[normalize-space()='Pubblica']")
         Button publishButton();
