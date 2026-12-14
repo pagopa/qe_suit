@@ -73,8 +73,10 @@ public class EServiceCatalogAssertionSteps {
 
     @Then("il template {string} compare come un'unica raccolta tra i risultati della ricerca")
     public void shouldContainTemplateCollectionOnce(String templateAlias) {
-        catalog.shouldContainCollectionOnce(searchSteps.getSearchPages(),
-                entityStore.getByAliasOrThrow(templateAlias, EServiceTemplate.class));
+        EServiceTemplate template = entityStore.getByAliasOrThrow(templateAlias, EServiceTemplate.class);
+        // Attende l'indicizzazione della raccolta con ricerche nuove, poi verifica che compaia una sola volta
+        List<EServiceCatalog> pages = pagination.awaitCollection(searchSteps.getSearchCommand(), template.getName());
+        catalog.shouldContainCollectionOnce(pages, template);
     }
 
     @Then("tra i risultati della ricerca non sono presenti i seguenti e-service:")
