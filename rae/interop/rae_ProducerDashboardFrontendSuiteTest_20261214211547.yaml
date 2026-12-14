@@ -1,0 +1,1585 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-14T21:05:03Z'
+  durata: 00:09:59
+  numero_ko: 33
+  run: https://github.com/pagopa/qe_suit/actions/runs/49392244936/attempts/1
+  suite: ProducerDashboardFrontendSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: feature/QA-19755
+ko_know: []
+ko:
+- id_test: WebProducerDashboardDetailNavigationContractTest::changeMonitoringVersion::Aggiornamento del monitoraggio
+    al cambio versione
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Il cambio versione deve preservare la tab Monitoraggio] 
+    Expecting value to be true but was false
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$56(WebProducerDashboardDetailNavigationContractTest.java:480)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$57(WebProducerDashboardDetailNavigationContractTest.java:473)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringArchivingContractTest::changePageAndSize::Paginazione della fruitori della versione
+    in archiviazione
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 4 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.rows(WebProducerMonitoringArchivingContractTest.java:236)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$awaitRows$29(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.awaitRows(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$changePageAndSize$13(WebProducerMonitoringArchivingContractTest.java:161)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-10-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-10-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-24-DATE_DESC, list-archiving-2-10-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-24-DATE_DESC:GET {limit=[24], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-10-10-DATE_DESC:GET {limit=[10], offset=[10], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringArchivingContractTest::changeVersion::Cambio della versione selezionata
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 6 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.rows(WebProducerMonitoringArchivingContractTest.java:236)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$awaitRows$29(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.awaitRows(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$changeVersion$21(WebProducerMonitoringArchivingContractTest.java:212)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-1-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-1-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringPurposesContractTest::changeVersionKeepingConsumer::Cambio versione conservando
+    il fruitore
+  error_log: |
+    java.util.NoSuchElementException: No value present
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:377)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringPurposesContractTest.lambda$changeVersionKeepingConsumer$75(WebProducerMonitoringPurposesContractTest.java:575)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1}; omitted entries=0; violations=0; missing required mocks=[purpose-version-2]; first violations=[]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1}; omitted entries=0; violations=0; missing required mocks=[purpose-version-2]; first violations=[]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToArchivingAgreement::Accesso alla richiesta
+    di fruizione della versione in archiviazione
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 3 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.rows(WebProducerDashboardDetailNavigationContractTest.java:555)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$awaitRows$69(WebProducerDashboardDetailNavigationContractTest.java:561)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.awaitRows(WebProducerDashboardDetailNavigationContractTest.java:561)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToArchivingAgreement$34(WebProducerDashboardDetailNavigationContractTest.java:362)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, selected-archiving-agreement]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, selected-archiving-agreement]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToArchivingConsumers::Accesso ai fruitori della
+    versione in archiviazione
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 2 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.rows(WebProducerDashboardDetailNavigationContractTest.java:555)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$awaitRows$69(WebProducerDashboardDetailNavigationContractTest.java:561)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.awaitRows(WebProducerDashboardDetailNavigationContractTest.java:561)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToArchivingConsumers$32(WebProducerDashboardDetailNavigationContractTest.java:335)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToArchivingConsumers$33(WebProducerDashboardDetailNavigationContractTest.java:331)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=5, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[monitoring-metrics-2, monitoring-saturation-2-0-5-PERCENTAGE_DESC, list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=5, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[monitoring-metrics-2, monitoring-saturation-2-0-5-PERCENTAGE_DESC, list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardNavigationContractTest::navigateToConsumers::L'erogatore accede alla lista dei fruitori
+    dalla panoramica
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (1 failure)
+    -- failure 1 --
+    expected: "24"
+     but was: "40"
+    at WebProducerDashboardNavigationContractTest.lambda$navigateToConsumers$6(WebProducerDashboardNavigationContractTest.java:141)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardNavigationContractTest.lambda$navigateToConsumers$9(WebProducerDashboardNavigationContractTest.java:155)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToFullConsumerSaturation::Accesso a tutti i
+    consumi previsti per fruitore
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    ProducerEServiceMonitoringPage not loaded
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerEServiceMonitoringPage.assertLoaded(ProducerEServiceMonitoringPage.java:125)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy220.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToFullConsumerSaturation$17(WebProducerDashboardDetailNavigationContractTest.java:219)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToFullConsumerSaturation$18(WebProducerDashboardDetailNavigationContractTest.java:208)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <false> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 11 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToNewPurposes::Accesso alle nuove finalità
+    da approvare
+  error_log: |
+    java.lang.AssertionError: 
+    Expecting actual:
+      "states=WAITING_FOR_APPROVAL"
+    to contain:
+      ["78d560cf-4416-31cb-a77f-6d39f664f6b3", "WAITING_FOR_APPROVAL"]
+    but could not find:
+      ["78d560cf-4416-31cb-a77f-6d39f664f6b3"]
+     
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToNewPurposes$60(WebProducerDashboardDetailNavigationContractTest.java:516)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToNewPurposes$61(WebProducerDashboardDetailNavigationContractTest.java:512)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[monitoring-pending-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[monitoring-pending-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>], states=[WAITING_FOR_APPROVAL]}; expected=[monitoring-pending-purposes:GET {eservicesIds=[<redacted>], limit=[10], offset=[0], states=[WAITING_FOR_APPROVAL]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[monitoring-pending-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[monitoring-pending-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>], states=[WAITING_FOR_APPROVAL]}; expected=[monitoring-pending-purposes:GET {eservicesIds=[<redacted>], limit=[10], offset=[0], states=[WAITING_FOR_APPROVAL]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardNavigationContractTest::navigateToPendingPurposes::L'erogatore consulta le finalità
+    ricevute filtrate per stato in attesa
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[destination-pending-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[destination-pending-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>], states=[WAITING_FOR_APPROVAL]}; expected=[destination-pending-purposes:GET {limit=[10], offset=[0], states=[WAITING_FOR_APPROVAL]}]]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[destination-pending-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[destination-pending-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>], states=[WAITING_FOR_APPROVAL]}; expected=[destination-pending-purposes:GET {limit=[10], offset=[0], states=[WAITING_FOR_APPROVAL]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 9 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToPurposesFromPreview::Accesso alle finalità
+    del fruitore dalla anteprima
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    ProducerEServiceMonitoringPage not loaded
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerEServiceMonitoringPage.assertLoaded(ProducerEServiceMonitoringPage.java:125)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy220.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToPurposesFromPreview$22(WebProducerDashboardDetailNavigationContractTest.java:254)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToPurposesFromPreview$23(WebProducerDashboardDetailNavigationContractTest.java:241)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <false> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 11 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToQuotaChanges::Accesso alle richieste di cambio
+    stima
+  error_log: |
+    java.lang.AssertionError: 
+    Expecting actual:
+      "states=WAITING_FOR_APPROVAL"
+    to contain:
+      ["78d560cf-4416-31cb-a77f-6d39f664f6b3", "WAITING_FOR_APPROVAL"]
+    but could not find:
+      ["78d560cf-4416-31cb-a77f-6d39f664f6b3"]
+     
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToQuotaChanges$64(WebProducerDashboardDetailNavigationContractTest.java:543)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToQuotaChanges$65(WebProducerDashboardDetailNavigationContractTest.java:539)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[monitoring-pending-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[monitoring-pending-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>], states=[WAITING_FOR_APPROVAL]}; expected=[monitoring-pending-purposes:GET {eservicesIds=[<redacted>], limit=[10], offset=[0], states=[WAITING_FOR_APPROVAL]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[monitoring-pending-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[monitoring-pending-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>], states=[WAITING_FOR_APPROVAL]}; expected=[monitoring-pending-purposes:GET {eservicesIds=[<redacted>], limit=[10], offset=[0], states=[WAITING_FOR_APPROVAL]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardNavigationContractTest::navigateToReceivedPurposes::L'erogatore consulta tutte le
+    finalità ricevute
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[destination-received-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[destination-received-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>]}; expected=[destination-received-purposes:GET {limit=[10], offset=[0]}]]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=4, UNEXPECTED=1}; omitted entries=0; violations=1; missing required mocks=[destination-received-purposes]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[destination-received-purposes]; actual query={limit=[10], offset=[0], producersIds=[<redacted>]}; expected=[destination-received-purposes:GET {limit=[10], offset=[0]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 11 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardContractTest::producerDashboardContract::La panoramica rappresenta le sezioni e le
+    metriche restituite dal BFF
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (6 failures)
+    -- failure 1 --
+    [P4 unit] 
+    expected: "fruitori"
+     but was: "richieste attive"
+    at WebProducerDashboardContractTest.assertConsumers(WebProducerDashboardContractTest.java:187)
+    -- failure 2 --
+    [P4 distinct consumers, not agreements] 
+    expected: "24"
+     but was: "40"
+    at WebProducerDashboardContractTest.assertConsumers(WebProducerDashboardContractTest.java:188)
+    -- failure 3 --
+    [Agreement and purpose alignment heading is displayed] 
+    expected: "Dettaglio richieste di fruizione e finalità"
+     but was: "Dettaglio fruitori per stato fruizione e finalità"
+    at WebProducerDashboardContractTest.assertAgreementPurposeAlignment(WebProducerDashboardContractTest.java:204)
+    -- failure 4 --
+    Expecting actual:
+      ["enti con richiesta di fruizione attiva e almeno una finalità attiva",
+        "enti con richiesta di fruizione attiva ma nessuna finalità o finalità sospesa",
+        "enti con almeno una finalità attiva ma richiesta di fruizione sospesa"]
+    to contain exactly (and in same order):
+      ["richieste di fruizione attive con almeno una finalità attiva",
+        "richieste di fruizione attive senza finalità o con finalità sospesa",
+        "richieste di fruizione sospese con almeno una finalità attiva"]
+    but some elements were not found:
+      ["richieste di fruizione attive con almeno una finalità attiva",
+        "richieste di fruizione attive senza finalità o con finalità sospesa",
+        "richieste di fruizione sospese con almeno una finalità attiva"]
+    and others were not expected:
+      ["enti con richiesta di fruizione attiva e almeno una finalità attiva",
+        "enti con richiesta di fruizione attiva ma nessuna finalità o finalità sospesa",
+        "enti con almeno una finalità attiva ma richiesta di fruizione sospesa"]
+    at WebProducerDashboardContractTest.assertAgreementPurposeAlignment(WebProducerDashboardContractTest.java:207)
+    -- failure 5 --
+    [Archiving description explains which e-services and versions are listed] 
+    expected: "Vedi le versioni o gli e-service che stanno per essere archiviati e quanti fruitori ci sono."
+     but was: "Vedi le versioni di e-service che stanno per essere archiviate e quanti fruitori ci sono."
+    at WebProducerDashboardContractTest.assertArchivingEServices(WebProducerDashboardContractTest.java:298)
+    -- failure 6 --
+    [Archiving rows distinguish whole e-services and versions, with dates and countdowns] 
+    Expecting actual:
+      [["Catasto", "Intero e-service", "6", "23/12/2026 tra 9 giorni"],
+        ["Tributi", "Versione 2", "5", "29/12/2026 tra 15 giorni"],
+        ["Toponomastica", "Versione 1", "2", "13/01/2027 tra 30 giorni"],
+        ["Edilizia", "Intero e-service", "3", "28/01/2027 tra 45 giorni"],
+        ["Archivio", "Versione 2", "4", "14/02/2027 tra 62 giorni"]]
+    to contain exactly (and in same order):
+      [["Catasto", "Tutte le versioni", "6", "23/12/2026 tra 9 giorni"],
+        ["Tributi", "2", "5", "29/12/2026 tra 15 giorni"],
+        ["Toponomastica", "1", "2", "13/01/2027 tra 30 giorni"],
+        ["Edilizia", "Tutte le versioni", "3", "28/01/2027 tra 45 giorni"],
+        ["Archivio", "2", "4", "14/02/2027 tra 62 giorni"]]
+    but some elements were not found:
+      [["Catasto", "Tutte le versioni", "6", "23/12/2026 tra 9 giorni"],
+        ["Tributi", "2", "5", "29/12/2026 tra 15 giorni"],
+        ["Toponomastica", "1", "2", "13/01/2027 tra 30 giorni"],
+        ["Edilizia", "Tutte le versioni", "3", "28/01/2027 tra 45 giorni"],
+        ["Archivio", "2", "4", "14/02/2027 tra 62 giorni"]]
+    and others were not expected:
+      [["Catasto", "Intero e-service", "6", "23/12/2026 tra 9 giorni"],
+        ["Tributi", "Versione 2", "5", "29/12/2026 tra 15 giorni"],
+        ["Toponomastica", "Versione 1", "2", "13/01/2027 tra 30 giorni"],
+        ["Edilizia", "Intero e-service", "3", "28/01/2027 tra 45 giorni"],
+        ["Archivio", "Versione 2", "4", "14/02/2027 tra 62 giorni"]]
+    at WebProducerDashboardContractTest.assertArchivingEServices(WebProducerDashboardContractTest.java:316)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardContractTest.lambda$contractScenarios$2(WebProducerDashboardContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardRecoveryContractTest::recoverArchiving::Ripristino elenco Archiving
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 2 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardRecoveryContractTest.lambda$recoverArchiving$34(WebProducerDashboardRecoveryContractTest.java:249)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardRecoveryContractTest.lambda$recoverArchiving$36(WebProducerDashboardRecoveryContractTest.java:248)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardRecoveryContractTest.lambda$recoverArchiving$37(WebProducerDashboardRecoveryContractTest.java:247)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=2, UNEXPECTED=10}; omitted entries=0; violations=10; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59 (delivered 0/2)]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=2, UNEXPECTED=10}; omitted entries=0; violations=10; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59 (delivered 0/2)]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringPurposesContractTest::renderDefaultList::Rendering iniziale della finalità del fruitore
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (1 failure)
+    -- failure 1 --
+    expected: "Filtri"
+     but was: "Filtri avanzati"
+    at WebProducerMonitoringPurposesContractTest.lambda$renderDefaultList$1(WebProducerMonitoringPurposesContractTest.java:91)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringPurposesContractTest.lambda$renderDefaultList$2(WebProducerMonitoringPurposesContractTest.java:64)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringArchivingContractTest::renderDefaultList::Rendering iniziale della fruitori della
+    versione in archiviazione
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 2 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.rows(WebProducerMonitoringArchivingContractTest.java:236)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$awaitRows$29(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.awaitRows(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderDefaultList$1(WebProducerMonitoringArchivingContractTest.java:65)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderDefaultList$2(WebProducerMonitoringArchivingContractTest.java:64)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardEmptyStateContractTest::renderEmptyDashboard::Panoramica di un erogatore senza e-service
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (2 failures)
+    -- failure 1 --
+    expected: "Dettaglio richieste di fruizione e finalità"
+     but was: "Dettaglio fruitori per stato fruizione e finalità"
+    at WebProducerDashboardEmptyStateContractTest.lambda$renderEmptyDashboard$7(WebProducerDashboardEmptyStateContractTest.java:69)
+    -- failure 2 --
+    Expecting value to be false but was true
+    at WebProducerDashboardEmptyStateContractTest.lambda$renderEmptyDashboard$7(WebProducerDashboardEmptyStateContractTest.java:85)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardEmptyStateContractTest.lambda$renderEmptyDashboard$8(WebProducerDashboardEmptyStateContractTest.java:64)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceMonitoringContractTest::renderMonitoringCards::Rappresentazione delle metriche del
+    monitoraggio
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (2 failures)
+    -- failure 1 --
+    Expecting actual:
+      ["ULTIMA VERSIONE", "VERSIONE 2"]
+    to contain exactly (and in same order):
+      ["ULTIMA VERSIONE", "VERSIONE 2", "VERSIONE 1"]
+    but could not find the following elements:
+      ["VERSIONE 1"]
+    at WebProducerEServiceMonitoringContractTest.lambda$renderMonitoringCards$1(WebProducerEServiceMonitoringContractTest.java:79)
+    -- failure 2 --
+    Expecting actual:
+      ["25 fruitori", "2 fruitori"]
+    to contain exactly (and in same order):
+      ["25 fruitori", "2 fruitori", "1 fruitore"]
+    but could not find the following elements:
+      ["1 fruitore"]
+    at WebProducerEServiceMonitoringContractTest.lambda$renderMonitoringCards$1(WebProducerEServiceMonitoringContractTest.java:81)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerEServiceMonitoringContractTest.lambda$renderMonitoringCards$2(WebProducerEServiceMonitoringContractTest.java:65)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringArchivingContractTest::renderNoConsumers::Versione in archiviazione senza fruitori
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    Lo stato vuoto dei fruitori non è stato visualizzato
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderNoConsumers$18(WebProducerMonitoringArchivingContractTest.java:189)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderNoConsumers$19(WebProducerMonitoringArchivingContractTest.java:188)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <false> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 5 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringPurposesContractTest::renderPurposesFromDashboard::D11 dalla panoramica
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (1 failure)
+    -- failure 1 --
+    expected: "Filtri"
+     but was: "Filtri avanzati"
+    at WebProducerMonitoringPurposesContractTest.lambda$renderPurposesFromDashboard$89(WebProducerMonitoringPurposesContractTest.java:657)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringPurposesContractTest.lambda$renderPurposesFromDashboard$90(WebProducerMonitoringPurposesContractTest.java:650)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringArchivingContractTest::reverseSort::Ordinamento inverso della fruitori della versione
+    in archiviazione
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 7 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.rows(WebProducerMonitoringArchivingContractTest.java:236)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$awaitRows$29(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.awaitRows(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$reverseSort$8(WebProducerMonitoringArchivingContractTest.java:135)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_ASC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_ASC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_ASC, list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_ASC:GET {limit=[10], offset=[0], sortBy=[DATE_ASC]}, list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerMonitoringArchivingContractTest::searchAndReset::Ricerca e ripristino della fruitori della
+    versione in archiviazione
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 3 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.infrastructure.suit.component.Table.readRows(Table.java:43)
+    	at it.pagopa.infrastructure.suit.component.Table.readCurrentRows(Table.java:34)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy223.readCurrentRows(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.rows(WebProducerMonitoringArchivingContractTest.java:236)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$awaitRows$29(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.awaitRows(WebProducerMonitoringArchivingContractTest.java:242)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$searchAndReset$6(WebProducerMonitoringArchivingContractTest.java:93)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}, list-archiving-2-0-10-DATE_DESC-q-b298d474-b865-38b0-b0a6-69f505ef1bf9:GET {limit=[10], offset=[0], q=[<redacted>], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessArchiving::Accesso diretto negato:
+    fruitori in archiviazione'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessArchiving$63(WebProducerDashboardAuthorizationContractTest.java:638)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchivingAgreements-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessConsumerDetail::Accesso diretto negato:
+    dettaglio fruitore'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessConsumerDetail$57(WebProducerDashboardAuthorizationContractTest.java:575)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumer-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessConsumers::Accesso diretto negato:
+    elenco fruitori'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessConsumers$55(WebProducerDashboardAuthorizationContractTest.java:554)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardConsumers-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessDashboardPurposes::Accesso diretto
+    negato: finalità dalla panoramica'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessDashboardPurposes$67(WebProducerDashboardAuthorizationContractTest.java:680)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessMonitoring::Accesso diretto negato:
+    monitoraggio'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessMonitoring$53(WebProducerDashboardAuthorizationContractTest.java:533)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=12}; omitted entries=0; violations=12; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoring-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchiving-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoring-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchiving-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoring-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchiving-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=12}; omitted entries=0; violations=12; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoring-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchiving-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoring-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchiving-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoring-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringArchiving-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringSaturation-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessMonitoringPurposes::Accesso diretto
+    negato: finalità dal monitoraggio'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessMonitoringPurposes$65(WebProducerDashboardAuthorizationContractTest.java:659)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerEServiceMonitoringConsumerPurposes-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessOverview::Accesso diretto negato:
+    panoramica'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessOverview$51(WebProducerDashboardAuthorizationContractTest.java:512)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboard-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: 'WebProducerDashboardAuthorizationContractTest::securityCannotAccessSaturation::Accesso diretto negato:
+    saturazione degli e-service'
+  error_log: |
+    java.lang.AssertionError: [Title should be 'Non autorizzato'] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent.assertLoaded(UnauthorizedComponent.java:18)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy283.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotAccessSaturation$59(WebProducerDashboardAuthorizationContractTest.java:596)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {FORBIDDEN=4}; omitted entries=0; violations=4; missing required mocks=[]; first violations=[Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated], Entry[outcome=FORBIDDEN, method=GET, ruleId=getProducerDashboardSaturation-1, detail=mustNotBeCalled violated]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardAuthorizationContractTest::securityCannotSeeOverviewMenu::Voce Panoramica non disponibile
+    al security
+  error_log: |
+    org.opentest4j.AssertionFailedError: 
+    Expecting value to be false but was true
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$securityCannotSeeOverviewMenu$69(WebProducerDashboardAuthorizationContractTest.java:696)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerDashboardAuthorizationContractTest::viewerCanReadArchiving::Consultazione diretta del dettaglio
+    con ruolo viewer
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    La tabella non mostra il numero di risultati e la prima riga attesi: Comune di Milano
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.awaitRows(WebProducerDashboardAuthorizationContractTest.java:484)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardAuthorizationContractTest.lambda$viewerCanReadArchiving$37(WebProducerDashboardAuthorizationContractTest.java:419)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, UNEXPECTED=4}; omitted entries=0; violations=4; missing required mocks=[list-archiving-2-0-10-DATE_DESC]; first violations=[Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]], Entry[outcome=UNEXPECTED, method=GET, ruleId=null, detail=method or query mismatch; candidate mock IDs=[list-archiving-2-0-10-DATE_DESC]; actual query={descriptorId=[<redacted>], eserviceId=[<redacted>], limit=[10], offset=[0], sortBy=[DATE_DESC]}; expected=[list-archiving-2-0-10-DATE_DESC:GET {limit=[10], offset=[0], sortBy=[DATE_DESC]}]]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:688)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <[]> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 3 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
