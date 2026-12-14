@@ -1,0 +1,95 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-14T15:59:11Z'
+  durata: 00:04:49
+  numero_ko: 2
+  run: https://github.com/pagopa/qe_suit/actions/runs/49328514071/attempts/1
+  suite: PersonalDataSuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: feature/QA-19839
+ko_know: []
+ko:
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_FISCAL_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #5 | line: 66]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.updateEServiceMetadata(BffEServiceGateway.java:114)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy165.updateEServiceMetadata(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.updateEServiceMetadata(EServiceUseCase.java:50)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.updateEServiceMetadata(EServiceJourneyImpl.java:82)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy179.updateEServiceMetadata(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.updateMetadata(EServiceMetadataUpdatesSteps.java:75)
+    	at ✽.un admin del Comune di Milano richiede la modifica dei metadati dell'e-service "ES-1":(classpath:feature-expanded/eservice/eservice-update.feature:50)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4d5e13ea> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_VAT_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #13 | line:
+    89]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.updateEServiceMetadata(BffEServiceGateway.java:114)
+    	at jdk.internal.reflect.GeneratedMethodAccessor493.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy165.updateEServiceMetadata(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.updateEServiceMetadata(EServiceUseCase.java:50)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.updateEServiceMetadata(EServiceJourneyImpl.java:82)
+    	at jdk.internal.reflect.GeneratedMethodAccessor492.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy179.updateEServiceMetadata(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceMetadataUpdatesSteps.updateMetadata(EServiceMetadataUpdatesSteps.java:75)
+    	at ✽.un admin del Comune di Milano richiede la modifica dei metadati dell'e-service "ES-1":(classpath:feature-expanded/eservice/eservice-update.feature:50)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4f5d03c2> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 21 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
