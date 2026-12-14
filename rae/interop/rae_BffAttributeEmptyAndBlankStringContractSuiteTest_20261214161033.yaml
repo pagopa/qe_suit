@@ -1,0 +1,14 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-14T16:08:40Z'
+  durata: 00:01:12
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/49330453310/attempts/1
+  suite: BffAttributeEmptyAndBlankStringContractSuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: feature/QA-19839
+ko_know: []
+ko: []
