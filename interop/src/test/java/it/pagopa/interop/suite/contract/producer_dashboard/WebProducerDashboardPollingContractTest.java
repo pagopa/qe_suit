@@ -62,9 +62,12 @@ public class WebProducerDashboardPollingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Il contatore delle richieste si aggiorna automaticamente da 7 a 9",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
                         (page, browser) -> {
                             assertInitialMetrics(page);
                             var document = browser.documentIdentity();
@@ -75,7 +78,7 @@ public class WebProducerDashboardPollingContractTest {
                             assertThat(browser.documentIdentity())
                                     .as("Dashboard document has not been reloaded")
                                     .isEqualTo(document);
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -90,9 +93,12 @@ public class WebProducerDashboardPollingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Le richieste periodiche si fermano in background e riprendono in primo piano",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
                         (page, browser) -> {
                             assertInitialMetrics(page);
                             var document = browser.documentIdentity();
@@ -126,7 +132,7 @@ public class WebProducerDashboardPollingContractTest {
                             assertThat(browser.documentIdentity())
                                     .as("Returning to the dashboard does not reload the document")
                                     .isEqualTo(document);
-                        }))));
+                        })));
     }
 
     private void assertInitialMetrics(ProducerDashboardPage page) {

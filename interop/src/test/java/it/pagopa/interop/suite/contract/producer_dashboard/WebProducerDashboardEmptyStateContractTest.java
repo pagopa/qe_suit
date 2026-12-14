@@ -16,6 +16,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.*;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -29,7 +30,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 @DisplayName("Panoramica erogatore - Stati vuoti")
 @Description("""
@@ -57,67 +58,34 @@ public class WebProducerDashboardEmptyStateContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Panoramica di un erogatore senza e-service",
-                        page -> {},
-                        page -> {
-                            DashboardChecks.check("Empty P1", () -> PollingUtils.pollUntil(() -> page.eservicesCard().emptyState().exists(), Boolean.TRUE::equals, "Empty P1"));
-                            DashboardChecks.check("Empty P7", () -> PollingUtils.pollUntil(() -> page.saturationEmptyState().exists(), Boolean.TRUE::equals, "Empty P7"));
-                            DashboardChecks.check("Empty P8", () -> PollingUtils.pollUntil(() -> page.archivingEmptyState().exists(), Boolean.TRUE::equals, "Empty P8"));
-                            assertSoftly(softly -> {
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:68 softly.assertThat(page.agreementPurposeAlignmentCard().heading().read())", () -> {
-                                    softly.assertThat(page.agreementPurposeAlignmentCard().heading().read())
-                                            .isEqualTo("Dettaglio richieste di fruizione e finalità");
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:70 softly.assertThat(page.pendingAgreementsCard().viewPendingAgreementsButton().exists()).isFalse(", () -> {
-                                    softly.assertThat(page.pendingAgreementsCard().viewPendingAgreementsButton().exists()).isFalse();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:71 softly.assertThat(page.pendingPurposesCard().viewPendingPurposesButton().exists()).isFalse();", () -> {
-                                    softly.assertThat(page.pendingPurposesCard().viewPendingPurposesButton().exists()).isFalse();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:72 softly.assertThat(page.consumersCard().viewConsumersButton().exists()).isFalse();", () -> {
-                                    softly.assertThat(page.consumersCard().viewConsumersButton().exists()).isFalse();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:73 softly.assertThat(page.averagePurposesCard().viewReceivedPurposesButton().exists()).isFalse();", () -> {
-                                    softly.assertThat(page.averagePurposesCard().viewReceivedPurposesButton().exists()).isFalse();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:74 softly.assertThat(page.eservicesCard().emptyState().exists()).isTrue();", () -> {
-                                    softly.assertThat(page.eservicesCard().emptyState().exists()).isTrue();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:75 softly.assertThat(page.eservicesCard().createEServiceButton().exists()).isTrue();", () -> {
-                                    softly.assertThat(page.eservicesCard().createEServiceButton().exists()).isTrue();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:76 softly.assertThat(page.pendingAgreementsCard().emptyState().exists()).isTrue();", () -> {
-                                    softly.assertThat(page.pendingAgreementsCard().emptyState().exists()).isTrue();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:77 softly.assertThat(page.pendingPurposesCard().emptyState().exists()).isTrue();", () -> {
-                                    softly.assertThat(page.pendingPurposesCard().emptyState().exists()).isTrue();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:78 softly.assertThat(page.consumersCard().emptyState().exists()).isTrue();", () -> {
-                                    softly.assertThat(page.consumersCard().emptyState().exists()).isTrue();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:79 softly.assertThat(page.agreementPurposeAlignmentCard().activeAgreementWithActivePurpose().read(", () -> {
-                                    softly.assertThat(page.agreementPurposeAlignmentCard().activeAgreementWithActivePurpose().read()).isEqualTo("0");
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:80 softly.assertThat(page.agreementPurposeAlignmentCard().activeAgreementWithoutActivePurpose().re", () -> {
-                                    softly.assertThat(page.agreementPurposeAlignmentCard().activeAgreementWithoutActivePurpose().read()).isEqualTo("0");
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:81 softly.assertThat(page.agreementPurposeAlignmentCard().suspendedAgreementWithActivePurpose().re", () -> {
-                                    softly.assertThat(page.agreementPurposeAlignmentCard().suspendedAgreementWithActivePurpose().read()).isEqualTo("0");
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:82 softly.assertThat(page.averagePurposesCard().averageActivePurposes().read()).isIn(\"0\", \"0,0\");", () -> {
-                                    softly.assertThat(page.averagePurposesCard().averageActivePurposes().read()).isIn("0", "0,0");
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:83 softly.assertThat(page.eserviceDetailButtons()).isEmpty();", () -> {
-                                    softly.assertThat(page.eserviceDetailButtons()).isEmpty();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:84 softly.assertThat(page.archivingDetailButtons()).isEmpty();", () -> {
-                                    softly.assertThat(page.archivingDetailButtons()).isEmpty();
-                                });
-                                DashboardChecks.check("WebProducerDashboardEmptyStateContractTest:85 softly.assertThat(page.viewAllEServicesButton().exists()).isFalse();", () -> {
-                                    softly.assertThat(page.viewAllEServicesButton().exists()).isFalse();
-                                });
-                            });
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
+                        page -> assertSoftly(softly -> {
+                            softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.eservicesCard().emptyState().exists(), Boolean.TRUE::equals, "Empty P1")).as("Empty P1").doesNotThrowAnyException();
+                            softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.saturationEmptyState().exists(), Boolean.TRUE::equals, "Empty P7")).as("Empty P7").doesNotThrowAnyException();
+                            softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.archivingEmptyState().exists(), Boolean.TRUE::equals, "Empty P8")).as("Empty P8").doesNotThrowAnyException();
+                            softly.assertThat(page.agreementPurposeAlignmentCard().heading().read())
+                                    .isEqualTo("Dettaglio richieste di fruizione e finalità");
+                            softly.assertThat(page.pendingAgreementsCard().viewPendingAgreementsButton().exists()).isFalse();
+                            softly.assertThat(page.pendingPurposesCard().viewPendingPurposesButton().exists()).isFalse();
+                            softly.assertThat(page.consumersCard().viewConsumersButton().exists()).isFalse();
+                            softly.assertThat(page.averagePurposesCard().viewReceivedPurposesButton().exists()).isFalse();
+                            softly.assertThat(page.eservicesCard().emptyState().exists()).isTrue();
+                            softly.assertThat(page.eservicesCard().createEServiceButton().exists()).isTrue();
+                            softly.assertThat(page.pendingAgreementsCard().emptyState().exists()).isTrue();
+                            softly.assertThat(page.pendingPurposesCard().emptyState().exists()).isTrue();
+                            softly.assertThat(page.consumersCard().emptyState().exists()).isTrue();
+                            softly.assertThat(page.agreementPurposeAlignmentCard().activeAgreementWithActivePurpose().read()).isEqualTo("0");
+                            softly.assertThat(page.agreementPurposeAlignmentCard().activeAgreementWithoutActivePurpose().read()).isEqualTo("0");
+                            softly.assertThat(page.agreementPurposeAlignmentCard().suspendedAgreementWithActivePurpose().read()).isEqualTo("0");
+                            softly.assertThat(page.averagePurposesCard().averageActivePurposes().read()).isIn("0", "0,0");
+                            softly.assertThat(page.eserviceDetailButtons()).isEmpty();
+                            softly.assertThat(page.archivingDetailButtons()).isEmpty();
+                            softly.assertThat(page.viewAllEServicesButton().exists()).isFalse();
                         }))));
     }
 

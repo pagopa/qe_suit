@@ -16,6 +16,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.*;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -29,7 +30,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 @DisplayName("Dashboard erogatore - Fruitori della versione in archiviazione")
 @Description("""
@@ -57,38 +58,23 @@ public class WebProducerMonitoringArchivingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Rendering iniziale della fruitori della versione in archiviazione",
-                        page -> {},
-                        page -> {
-                            var actual = DashboardChecks.observeRows("Table rendering", () -> awaitRows(page.consumersTable(), 10, "Comune di Milano"));
-                            assertSoftly(softly -> {
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:66 softly.assertThat(page.versionValue().read()).contains(\"2\");", () -> {
-                                    softly.assertThat(page.versionValue().read()).contains("2");
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:67 softly.assertThat(page.archivingDateValue().read()).contains(REFERENCE_DATE.plusDays(15).format", () -> {
-                                    softly.assertThat(page.archivingDateValue().read()).contains(REFERENCE_DATE.plusDays(15).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:68 softly.assertThat(page.countdown().read()).contains(\"tra 15 giorni\");", () -> {
-                                    softly.assertThat(page.countdown().read()).contains("tra 15 giorni");
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:69 softly.assertThat(actual.get(0).get(0)).isEqualTo(\"Comune di Milano\");", () -> {
-                                    softly.assertThat(actual.get(0).get(0)).isEqualTo("Comune di Milano");
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:70 softly.assertThat(actual.get(0).get(1)).containsIgnoringCase(\"attiv\");", () -> {
-                                    softly.assertThat(actual.get(0).get(1)).containsIgnoringCase("attiv");
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:71 softly.assertThat(actual.get(0).get(2)).isEqualTo(\"25/11/2026\");", () -> {
-                                    softly.assertThat(actual.get(0).get(2)).isEqualTo("25/11/2026");
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:72 softly.assertThat(actual.get(2).get(1)).containsIgnoringCase(\"sospes\");", () -> {
-                                    softly.assertThat(actual.get(2).get(1)).containsIgnoringCase("sospes");
-                                });
-                                DashboardChecks.check("WebProducerMonitoringArchivingContractTest:73 softly.assertThat(page.agreementDetailButtons()).hasSize(10);", () -> {
-                                    softly.assertThat(page.agreementDetailButtons()).hasSize(10);
-                                });
-                            });
-                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
+                        },
+                        page -> assertSoftly(softly -> {
+                            var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            softly.assertThat(page.versionValue().read()).contains("2");
+                            softly.assertThat(page.archivingDateValue().read()).contains(REFERENCE_DATE.plusDays(15).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                            softly.assertThat(page.countdown().read()).contains("tra 15 giorni");
+                            softly.assertThat(actual.get(0).get(0)).isEqualTo("Comune di Milano");
+                            softly.assertThat(actual.get(0).get(1)).containsIgnoringCase("attiv");
+                            softly.assertThat(actual.get(0).get(2)).isEqualTo("25/11/2026");
+                            softly.assertThat(actual.get(2).get(1)).containsIgnoringCase("sospes");
+                            softly.assertThat(page.agreementDetailButtons()).hasSize(10);
+                        }))));
     }
 
     @TestFactory
@@ -100,12 +86,15 @@ public class WebProducerMonitoringArchivingContractTest {
             ripristina la prima pagina senza il parametro di ricerca.
             """)
     Stream<DynamicTest> searchAndReset() {
+        SoftAssertions softly = new SoftAssertions();
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della fruitori della versione in archiviazione",
                         (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.searchInput().fill("Comune di Milano");
                             page.searchButton().click();
@@ -114,15 +103,9 @@ public class WebProducerMonitoringArchivingContractTest {
                             page.searchButton().click();
                             PollingUtils.pollUntil(() -> page.emptyState().exists(), Boolean.TRUE::equals,
                                     "Lo stato vuoto della ricerca non è stato visualizzato");
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:101 assertThat(rows(page.consumersTable())).isEmpty();", () -> {
-                                assertThat(rows(page.consumersTable())).isEmpty();
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:102 assertThat(page.versionValue().read()).contains(\"2\");", () -> {
-                                assertThat(page.versionValue().read()).contains("2");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:103 assertThat(page.countdown().read()).contains(\"tra 15 giorni\");", () -> {
-                                assertThat(page.countdown().read()).contains("tra 15 giorni");
-                            });
+                            softly.assertThat(rows(page.consumersTable())).isEmpty();
+                            softly.assertThat(page.versionValue().read()).contains("2");
+                            softly.assertThat(page.countdown().read()).contains("tra 15 giorni");
                             long requestsBeforeReset = browser.mockRequestCount("list-archiving-2-0-10-DATE_DESC");
                             page.resetFiltersButton().click();
                             PollingUtils.pollUntil(() -> browser.mockRequestCount("list-archiving-2-0-10-DATE_DESC"),
@@ -130,21 +113,14 @@ public class WebProducerMonitoringArchivingContractTest {
                         },
                         (page, browser) -> {
                             assertThat(awaitRows(page.consumersTable(), 10, "Comune di Milano")).hasSize(10);
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:111 assertThat(page.searchInput().read()).isBlank();", () -> {
-                                assertThat(page.searchInput().read()).isBlank();
-                            });
+                            softly.assertThat(page.searchInput().read()).isBlank();
                             assertThat(java.util.Objects.toString(java.net.URI.create(browser.getLocation().getUrl()).getQuery(), ""))
                                     .doesNotContain("q=");
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:114 assertThat(page.emptyState().exists()).isFalse();", () -> {
-                                assertThat(page.emptyState().exists()).isFalse();
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:115 assertThat(page.versionValue().read()).contains(\"2\");", () -> {
-                                assertThat(page.versionValue().read()).contains("2");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:116 assertThat(page.countdown().read()).contains(\"tra 15 giorni\");", () -> {
-                                assertThat(page.countdown().read()).contains("tra 15 giorni");
-                            });
-                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                            softly.assertThat(page.emptyState().exists()).isFalse();
+                            softly.assertThat(page.versionValue().read()).contains("2");
+                            softly.assertThat(page.countdown().read()).contains("tra 15 giorni");
+                            softly.assertAll();
+                        })));
     }
 
     @TestFactory
@@ -158,20 +134,20 @@ public class WebProducerMonitoringArchivingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della fruitori della versione in archiviazione",
-                        page -> {
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.sortingMenu().click();
                             page.sortingMenu().find("Dal meno recente").orElseThrow().click();
                         },
-                        page -> {
+                        page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.consumersTable(), 10, "Ente 24");
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:140 assertThat(actual.stream().map(row -> row.get(0)).toList())", () -> {
-                                assertThat(actual.stream().map(row -> row.get(0)).toList())
-                                        .containsExactly("Ente 24", "Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15");
-                            });
-                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                            softly.assertThat(actual.stream().map(row -> row.get(0)).toList())
+                                    .containsExactly("Ente 24", "Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15");
+                        }))));
     }
 
     @TestFactory
@@ -186,9 +162,11 @@ public class WebProducerMonitoringArchivingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Paginazione della fruitori della versione in archiviazione",
-                        page -> {
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.pagination().goNext();
                             assertThat(awaitRows(page.consumersTable(), 10, "Ente 10").stream().map(row -> row.get(0)).toList())
@@ -199,7 +177,7 @@ public class WebProducerMonitoringArchivingContractTest {
                             assertThat(awaitRows(page.consumersTable(), 24, "Comune di Milano").stream().map(row -> row.get(0)).toList())
                                     .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04", "Ente 05", "Ente 06", "Ente 07", "Ente 08", "Ente 09", "Ente 10", "Ente 11", "Ente 12", "Ente 13", "Ente 14", "Ente 15", "Ente 16", "Ente 17", "Ente 18", "Ente 19", "Ente 20", "Ente 21", "Ente 22", "Ente 23");
                             assertThat(page.pagination().hasPrevious()).isFalse();
-                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                        })));
     }
 
     @TestFactory
@@ -213,23 +191,20 @@ public class WebProducerMonitoringArchivingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Versione in archiviazione senza fruitori",
-                        page -> {},
-                        page -> {
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
+                        },
+                        page -> assertSoftly(softly -> {
                             PollingUtils.pollUntil(() -> page.emptyState().exists(), Boolean.TRUE::equals,
                                     "Lo stato vuoto dei fruitori non è stato visualizzato");
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:190 assertThat(page.versionValue().read()).contains(\"2\");", () -> {
-                                assertThat(page.versionValue().read()).contains("2");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:191 assertThat(page.countdown().read()).contains(\"tra 15 giorni\");", () -> {
-                                assertThat(page.countdown().read()).contains("tra 15 giorni");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:192 assertThat(rows(page.consumersTable())).isEmpty();", () -> {
-                                assertThat(rows(page.consumersTable())).isEmpty();
-                            });
+                            softly.assertThat(page.versionValue().read()).contains("2");
+                            softly.assertThat(page.countdown().read()).contains("tra 15 giorni");
+                            softly.assertThat(rows(page.consumersTable())).isEmpty();
                             assertThat(page.agreementDetailButtons()).isEmpty();
-                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                        }))));
     }
 
     @TestFactory
@@ -243,9 +218,11 @@ public class WebProducerMonitoringArchivingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Cambio della versione selezionata",
-                        page -> {
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.changeVersionButton().click();
                             var drawer = page.versionSelectorDrawer();
@@ -254,25 +231,18 @@ public class WebProducerMonitoringArchivingContractTest {
                                     .findFirst().orElseThrow().click();
                             drawer.confirmButton().click();
                         },
-                        page -> {
+                        page -> assertSoftly(softly -> {
                             assertThat(awaitRows(page.consumersTable(), 1, "Fruitore versione precedente")).hasSize(1);
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:221 assertThat(page.versionValue().read()).contains(\"1\");", () -> {
-                                assertThat(page.versionValue().read()).contains("1");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:222 assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain(\"Comune ", () -> {
-                                assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:223 assertThat(page.countdown().read()).contains(\"tra 30 giorni\");", () -> {
-                                assertThat(page.countdown().read()).contains("tra 30 giorni");
-                            });
-                            DashboardChecks.check("WebProducerMonitoringArchivingContractTest:224 assertThat(rows(page.consumersTable())).anySatisfy(row -> assertThat(row.get(1)).containsIgnori", () -> {
-                                assertThat(rows(page.consumersTable())).anySatisfy(row -> assertThat(row.get(1)).containsIgnoringCase("sospes"));
-                            });
-                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                            softly.assertThat(page.versionValue().read()).contains("1");
+                            softly.assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
+                            softly.assertThat(page.countdown().read()).contains("tra 30 giorni");
+                            softly.assertThat(rows(page.consumersTable())).anySatisfy(row -> assertThat(row.get(1)).containsIgnoringCase("sospes"));
+                        }))));
     }
 
     private static String normalize(String value) {
-        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ')
+        if (value == null) return null;
+        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
                 .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
     }
 

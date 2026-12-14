@@ -16,6 +16,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.*;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -29,7 +30,6 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceListPage;
@@ -63,14 +63,17 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Panoramica disponibile al viewer",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
                         page -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(page.consumersCard().viewConsumersButton().exists()).isTrue();
                             assertThat(page.viewAllEServicesButton().exists()).isTrue();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -84,14 +87,17 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Monitoraggio disponibile al viewer",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
+                        },
                         page -> {
                             assertThat(page.monitoringTab().isActive()).isTrue();
                             assertThat(awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "120%")).isEqualTo("120%");
                             assertThat(page.viewAllConsumersButton().exists()).isTrue();
-                        })), ESERVICE_ID, DESCRIPTOR_ID));
+                        })));
     }
 
     @TestFactory
@@ -105,14 +111,17 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Azioni di modifica non disponibili al viewer",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
+                        },
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
                             assertThat(page.modifyPerConsumerThresholdButton().exists()).isFalse();
                             assertThat(page.modifyTotalThresholdButton().exists()).isFalse();
-                        })), ESERVICE_ID, DESCRIPTOR_ID));
+                        })));
     }
 
     @TestFactory
@@ -126,14 +135,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: panoramica",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardPage.class).navigateTo();
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -147,14 +156,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: monitoraggio",
                         (page, browser) -> {
                             browser.bind(ProducerEServiceMonitoringPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -168,14 +177,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: elenco fruitori",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardConsumerListPage.class).navigateTo();
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -189,14 +198,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: dettaglio fruitore",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardConsumerDetailPage.class).navigateTo(CONSUMER_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -210,14 +219,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: saturazione degli e-service",
                         (page, browser) -> {
                             browser.bind(ProducerSaturationRatePage.class).navigateTo();
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -231,14 +240,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: saturazione dei fruitori",
                         (page, browser) -> {
                             browser.bind(ProducerEServiceMonitoringSaturationPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -252,14 +261,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: fruitori in archiviazione",
                         (page, browser) -> {
                             browser.bind(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class).navigateTo(ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -273,14 +282,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: finalità dal monitoraggio",
                         (page, browser) -> {
                             browser.bind(ProducerMonitoringConsumerEServiceDetailPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -294,14 +303,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: finalità dalla panoramica",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardConsumerEServiceDetailPage.class).navigateTo(CONSUMER_ID, ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -312,13 +321,16 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.API), Tenant.COMUNE_DI_POZZALLO)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione panoramica con ruolo API",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
                         (page, browser) -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
-                        }))));
+                        })));
     }
 
 
@@ -330,13 +342,16 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.API_SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione panoramica con ruolo API_SECURITY",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
                         (page, browser) -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -347,13 +362,16 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SUPPORT), Tenant.COMUNE_DI_POZZALLO)
                 .on(ProducerDashboardPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione panoramica con ruolo SUPPORT",
-                        page -> {},
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
+                        },
                         (page, browser) -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -364,10 +382,15 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        page -> {},
-                        page -> { awaitRows(page.consumersTable(), 10, "Comune di Milano"); }))));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
+                        },
+                        page -> {
+                            awaitRows(page.consumersTable(), 10, "Comune di Milano"); 
+                        })));
     }
 
     @TestFactory
@@ -378,10 +401,15 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
-                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerDetailPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        page -> {},
-                        page -> { awaitRows(page.eservicesTable(), 10, "Anagrafe"); })), CONSUMER_ID));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
+                        },
+                        page -> {
+                            awaitRows(page.eservicesTable(), 10, "Anagrafe"); 
+                        })));
     }
 
     @TestFactory
@@ -392,10 +420,15 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerSaturationRatePage.class)
-                .tests(DashboardChecks.scenarios(ProducerSaturationRatePage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        page -> {},
-                        page -> { awaitRows(page.eservicesTable(), 10, "Servizio 20"); }))));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
+                        },
+                        page -> {
+                            awaitRows(page.eservicesTable(), 10, "Servizio 20"); 
+                        })));
     }
 
     @TestFactory
@@ -406,10 +439,15 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        page -> {},
-                        page -> { awaitRows(page.consumersTable(), 10, "Comune di Milano"); })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
+                        },
+                        page -> {
+                            awaitRows(page.consumersTable(), 10, "Comune di Milano"); 
+                        })));
     }
 
     @TestFactory
@@ -420,10 +458,15 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerMonitoringConsumerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID)
-                .tests(DashboardChecks.scenarios(ProducerMonitoringConsumerEServiceDetailPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        page -> {},
-                        page -> { awaitRows(page.purposesTable(), 10, "Consultazione anagrafica"); })), ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
+                        },
+                        page -> {
+                            awaitRows(page.purposesTable(), 10, "Consultazione anagrafica"); 
+                        })));
     }
 
     @TestFactory
@@ -434,10 +477,15 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.VIEWER), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerEServiceDetailPage.class, CONSUMER_ID, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerEServiceDetailPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        page -> {},
-                        page -> { awaitRows(page.purposesTable(), 10, "Consultazione anagrafica"); })), CONSUMER_ID, ESERVICE_ID, DESCRIPTOR_ID));
+                        (page, browser) -> {
+                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID + "/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
+                        },
+                        page -> {
+                            awaitRows(page.purposesTable(), 10, "Consultazione anagrafica"); 
+                        })));
     }
 
     @TestFactory
@@ -448,14 +496,17 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER), Tenant.PAGO_PA)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Voce Panoramica non disponibile al reviewer",
                         page -> {},
-                        (page, browser) -> assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse()))));
+                        (page, browser) -> {
+                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                        })));
     }
 
     private static String normalize(String value) {
-        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ')
+        if (value == null) return null;
+        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
                 .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
     }
 
@@ -488,14 +539,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: panoramica",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardPage.class).navigateTo();
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -509,14 +560,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: monitoraggio",
                         (page, browser) -> {
                             browser.bind(ProducerEServiceMonitoringPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -530,14 +581,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: elenco fruitori",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardConsumerListPage.class).navigateTo();
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -551,14 +602,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: dettaglio fruitore",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardConsumerDetailPage.class).navigateTo(CONSUMER_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -572,14 +623,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: saturazione degli e-service",
                         (page, browser) -> {
                             browser.bind(ProducerSaturationRatePage.class).navigateTo();
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -593,14 +644,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: saturazione dei fruitori",
                         (page, browser) -> {
                             browser.bind(ProducerEServiceMonitoringSaturationPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -614,14 +665,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: fruitori in archiviazione",
                         (page, browser) -> {
                             browser.bind(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class).navigateTo(ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -635,14 +686,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: finalità dal monitoraggio",
                         (page, browser) -> {
                             browser.bind(ProducerMonitoringConsumerEServiceDetailPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -656,14 +707,14 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Accesso diretto negato: finalità dalla panoramica",
                         (page, browser) -> {
                             browser.bind(ProducerDashboardConsumerEServiceDetailPage.class).navigateTo(CONSUMER_ID, ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
                             browser.bind(UnauthorizedComponent.class).assertLoaded();
-                        }))));
+                        })));
     }
 
     @TestFactory
@@ -674,9 +725,11 @@ public class WebProducerDashboardAuthorizationContractTest {
         return webContractValidator
                 .as(User.getTenantUser(Tenant.COMUNE_DI_POZZALLO, UserRole.SECURITY), Tenant.COMUNE_DI_POZZALLO)
                 .on(DashboardReviewerCatalogPage.class)
-                .tests(DashboardChecks.scenarios(DashboardReviewerCatalogPage.class, Stream.of(new WebScenario<>(
+                .tests(Stream.of(new WebScenario<>(
                         "Voce Panoramica non disponibile al security",
                         page -> {},
-                        (page, browser) -> assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse()))));
+                        (page, browser) -> {
+                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                        })));
     }
 }
