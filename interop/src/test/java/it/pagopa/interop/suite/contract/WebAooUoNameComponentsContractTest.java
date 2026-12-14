@@ -3,12 +3,14 @@ package it.pagopa.interop.suite.contract;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateRequestFactory;
 import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
 import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
 import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplateVersionState;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
@@ -351,6 +353,49 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> {
                                     // TODO controllare che il dropdown menu ha i nomi attesi AOO e UO su 2 righe
                                     // Controllare intestazione della card per i nomi attesi AOO e UO
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina i miei template e-service")
+    Stream<DynamicTest> aooUoNamesInProducerMyEServiceTemplatesContractTests() {
+        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        final BffEServiceTemplateRequestFactory factory = new BffEServiceTemplateRequestFactory();
+        interopJourney
+                .withProducer(aooProducer)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .createPublishedEServiceTemplateInstance(
+                        entityStore.getLastOrThrow(EServiceTemplate.class),
+                        factory.defaultCreationEServiceTemplateInstanceCommand().instanceLabel("published"),
+                        "ES-1"
+                ).withProducer(uoProducer1)
+                .createPublishedEServiceTemplateInstance(
+                        entityStore.getLastOrThrow(EServiceTemplate.class),
+                        factory.defaultCreationEServiceTemplateInstanceCommand().instanceLabel("published"),
+                        "ES-2"
+                )
+                .withProducer(uoProducer2)
+                .createPublishedEServiceTemplateInstance(
+                        entityStore.getLastOrThrow(EServiceTemplate.class),
+                        factory.defaultCreationEServiceTemplateInstanceCommand().instanceLabel("published"),
+                        "ES-3"
+                );
+
+        return webContractValidator
+                .as(User.getTenantAdmin(aooProducer), aooProducer)
+                .on(ProducerEServiceTemplateDetailsPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
+                                page -> {
+                                    page.tenantsTabButton().click();
+                                },
+                                page -> {
+                                    // TODO controllare colonna Ente: 2 righe, sotto Ente, sopra Sub unità [- AOO]
                                 }
                         )
                 ));
