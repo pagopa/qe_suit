@@ -462,7 +462,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Voce Panoramica non disponibile al reviewer",
-                        page -> {},
+                        page -> page.expandProviderMenuIfPresent(),
                         (page, browser) -> {
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
                         })));
@@ -691,7 +691,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(DashboardReviewerCatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Voce Panoramica non disponibile al security",
-                        page -> {},
+                        page -> page.expandProviderMenuIfPresent(),
                         (page, browser) -> {
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
                         })));

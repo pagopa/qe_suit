@@ -93,7 +93,7 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//*[@id='dashboard-archiving-title']")
     Label archivingHeading();
 
-    @XPath(".//*[normalize-space(text())='Vedi le versioni o gli e-service che stanno per essere archiviati e quanti fruitori ci sono.']")
+    @XPath(".//section[@aria-labelledby='dashboard-archiving-title']/div[1]/p")
     Label archivingDescription();
 
     @XPath(".//section[@aria-labelledby='dashboard-archiving-title']//table")

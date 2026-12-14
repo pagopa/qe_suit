@@ -45,10 +45,10 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             super.configure(mock);
             mock.on(GET_PRODUCER_AGREEMENTS)
                     .id("destination-pending-agreements")
-                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
+                    .query("offset", 0).query("limit", LIST_LIMIT)
                     .query("states", "PENDING")
                     .respondWith(new Agreements().results(agreements("Anagrafe", "3", 7, AgreementState.PENDING))
-                            .pagination(destinationPagination(7)))
+                            .pagination(pagination(7)))
                     .mustBeCalled();
         }
     }
@@ -59,10 +59,10 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             super.configure(mock);
             mock.on(GET_PRODUCER_PURPOSES)
                     .id("destination-pending-purposes")
-                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
+                    .query("offset", 0).query("limit", LIST_LIMIT)
                     .query("states", "WAITING_FOR_APPROVAL")
-                    .respondWith(new Purposes().results(purposes(true, DESTINATION_LIMIT))
-                            .pagination(destinationPagination(12)))
+                    .respondWith(new Purposes().results(purposes(true, LIST_LIMIT))
+                            .pagination(pagination(12)))
                     .mustBeCalled();
         }
     }
@@ -73,9 +73,9 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
             super.configure(mock);
             mock.on(GET_PRODUCER_PURPOSES)
                     .id("destination-received-purposes")
-                    .query("offset", 0).query("limit", DESTINATION_LIMIT)
-                    .respondWith(new Purposes().results(purposes(false, DESTINATION_LIMIT))
-                            .pagination(destinationPagination(92)))
+                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .respondWith(new Purposes().results(purposes(false, LIST_LIMIT))
+                            .pagination(pagination(92)))
                     .mustBeCalled();
         }
     }

@@ -115,7 +115,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             awaitRows(destination.purposesTable(), 10, "Consultazione anagrafica");
                             softly.assertThat(destination.eserviceTitle().read()).contains("Anagrafe", "3");
                             softly.assertThat(destination.consumerName().read()).isEqualTo("Comune di Milano");
-                            softly.assertThat(destination.breadcrumbs().getPath()).contains("Erogazione/Panoramica", "Comune di Milano");
+                            softly.assertThat(destination.breadcrumbs().getPath()).isEqualTo("Erogazione/Panoramica/Lista fruitori/Visualizza fruitore/Visualizza e-service");
                             assertThat(destination.breadcrumbs().links()).anyMatch(link -> link.getHref().contains("/erogazione/panoramica/fruitori/" + CONSUMER_ID));
                             destination.breadcrumbs().links().stream()
                                     .filter(link -> URI.create(link.getHref()).getPath().endsWith("/erogazione/panoramica/fruitori/" + CONSUMER_ID))
@@ -482,7 +482,9 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             softly.assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo("400/800");
                             softly.assertThat(page.pendingPurposesCard().newPurposesAwaitingApproval().read()).isEqualTo("2");
                             softly.assertThat(page.pendingQuotaChangesCard().pendingQuotaChanges().read()).isEqualTo("1");
-                            softly.assertThat(page.pendingAgreementsCard().pendingAgreements().read()).isEqualTo("2");
+                            softly.assertThat(page.pendingAgreementsCard().pendingAgreements().read())
+                                    .as("Pending agreements are scoped to the entire e-service")
+                                    .isEqualTo("7");
                             assertThat(awaitRows(page.consumerSaturationTable(), 2, "Versione precedente A")).hasSize(2);
                             softly.assertThat(rows(page.consumerSaturationTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
                             assertThat(awaitRows(page.archivingTable(), 2, "2")).hasSize(2);

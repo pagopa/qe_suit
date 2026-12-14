@@ -19,7 +19,7 @@ public interface ProducerPurposeDetailPage extends Page {
     default void assertLoaded() {
         Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
                 .as("Breadcrumbs")
-                .containsExactly("Erogazione", "Finalità ricevute", "Visualizza finalità");
+                .containsExactly("Erogazione", "Finalità ricevute", "Gestisci finalità");
         pageTitle().readAndAssert(title -> Assertions.assertThat(title)
                 .as("Purpose title")
                 .isNotBlank());
