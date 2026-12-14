@@ -80,9 +80,9 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.backToTemplatesButton().read())
-                                    .as("Back to templates button")
-                                    .isEqualTo("Torna ai template");
+                            softly.assertThat(page.breadcrumbs().getPath())
+                                    .as("Breadcrumbs path")
+                                    .isEqualTo("Erogazione/I miei template e-service/Gestisci template");
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
                                     .isEqualTo(template.getName());

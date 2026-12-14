@@ -10,13 +10,13 @@ import it.pagopa.infrastructure.suit.component.Drawer;
 import it.pagopa.infrastructure.suit.component.Snackbar;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ProducerEServiceTemplateDetailsTab;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ProducerEServiceTemplateTenantsTab;
+import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.producer-e-service-template-list}/${eserviceTemplateId}/${versionId}")
 public interface ProducerEServiceTemplateDetailsPage extends Page {
 
-    @XPath(".//a[normalize-space()='Torna ai template'] | .//button[normalize-space()='Torna ai template']")
-    Button backToTemplatesButton();
+    Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
     Readable<String> pageTitle();
