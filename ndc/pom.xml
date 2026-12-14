@@ -42,5 +42,140 @@
     </dependencies>
     </dependencyManagement>
 
+    <dependencies>
 
+    <!-- ========================= -->
+    <!-- COMMON MODULE -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>it.pagopa</groupId>
+        <artifactId>common</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- FE FRAMEWORK -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>it.frontend.e2e.framework</groupId>
+        <artifactId>web-core</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+    <dependency>
+        <groupId>it.frontend.e2e.framework</groupId>
+        <artifactId>annotations</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- CUCUMBER -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-java</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-spring</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-junit-platform-engine</artifactId>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- SPRING BOOT -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-web</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- SPRING PLUGIN -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.springframework.plugin</groupId>
+        <artifactId>spring-plugin-core</artifactId>
+        <version>${spring-plugin.version}</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- JUNIT PLATFORM SUITE API (@Suite) -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.junit.platform</groupId>
+        <artifactId>junit-platform-suite</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- INSTANCIO -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.instancio</groupId>
+        <artifactId>instancio-junit</artifactId>
+        <version>5.6.0</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- Lombok -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <scope>provided</scope>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- JWT -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-api</artifactId>
+        <version>${jjwt.version}</version>
+    </dependency>
+
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-impl</artifactId>
+        <version>${jjwt.version}</version>
+        <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-jackson</artifactId>
+        <version>${jjwt.version}</version>
+        <scope>runtime</scope>
+    </dependency>
+
+    </dependencies>
 </project>
