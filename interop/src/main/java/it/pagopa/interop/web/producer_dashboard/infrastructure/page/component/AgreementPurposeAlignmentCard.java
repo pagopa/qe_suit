@@ -9,18 +9,18 @@ import it.pagopa.infrastructure.suit.component.Label;
  */
 public interface AgreementPurposeAlignmentCard extends Card {
 
-    @XPath(".//*[normalize-space(.)='Dettaglio fruitori per stato fruizione e finalità']")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[normalize-space(.)='enti con richiesta di fruizione attiva e almeno una finalità attiva']"
-            + "/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label activeAgreementWithActivePurpose();
 
-    @XPath(".//*[normalize-space(.)='enti con richiesta di fruizione attiva ma nessuna finalità o finalità sospesa']"
-            + "/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[2]")
     Label activeAgreementWithoutActivePurpose();
 
-    @XPath(".//*[normalize-space(.)='enti con almeno una finalità attiva ma richiesta di fruizione sospesa']"
-            + "/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[3]")
     Label suspendedAgreementWithActivePurpose();
+
+    @XPath(".//p[preceding-sibling::p]")
+    java.util.List<Label> metricDescriptions();
 }

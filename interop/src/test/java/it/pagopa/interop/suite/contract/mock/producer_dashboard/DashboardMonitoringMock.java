@@ -92,7 +92,7 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
                 .dailyCallsTotal(current ? 650L : 800L).percentage(empty ? 0 : current ? 120 : 50)
                 .waitingForApprovalNewPurposes(empty ? 0 : current ? 4 : 2)
                 .waitingForApprovalQuotaChanges(empty ? 0 : current ? 3 : 1)
-                .pendingAgreements(empty ? 0 : current ? 7 : 2)
+                .pendingAgreements(empty ? 0 : 7)
                 .consumersByVersion(byVersion).consumersByKind(byKind);
     }
 

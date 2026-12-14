@@ -201,7 +201,7 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
     private List<ProducerEServiceMonitoringArchivingAgreementsItem> archivingConsumers(String version) {
         if (version.equals("1")) {
             return List.of(new ProducerEServiceMonitoringArchivingAgreementsItem()
-                    .agreement(new MonitoringAgreement().id(stableId("archive:oldest")).state(AgreementState.ACTIVE))
+                    .agreement(new MonitoringAgreement().id(stableId("archive:oldest")).state(AgreementState.SUSPENDED))
                     .consumer(new CompactOrganization().id(stableId("oldest-consumer")).name("Fruitore versione precedente"))
                     .submittedAt("2026-09-10T10:00:00Z"));
         }
@@ -216,15 +216,15 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
         var rows = new ArrayList<ProducerEServiceMonitoringConsumerPurposesItem>();
         rows.add(purpose("Consultazione anagrafica", 100, PurposeVersionState.ACTIVE, 0).hasPendingQuotaChange(true));
         rows.add(purpose("Lettura anagrafe", 140, PurposeVersionState.ACTIVE, 1));
-        rows.add(purpose("Sospesa dal fruitore", 30, PurposeVersionState.SUSPENDED, 2).suspendedByConsumer(true));
-        rows.add(purpose("Sospesa dall'erogatore", 50, PurposeVersionState.SUSPENDED, 3).suspendedByProducer(true));
-        rows.add(purpose("Sospesa da entrambi", 60, PurposeVersionState.SUSPENDED, 4)
+        rows.add(purpose("Sospesa dal fruitore", 0, PurposeVersionState.SUSPENDED, 2).suspendedByConsumer(true).hasPendingQuotaChange(true));
+        rows.add(purpose("Sospesa dall'erogatore", 0, PurposeVersionState.SUSPENDED, 3).suspendedByProducer(true));
+        rows.add(purpose("Sospesa da entrambi", 0, PurposeVersionState.SUSPENDED, 4)
                 .suspendedByConsumer(true).suspendedByProducer(true));
         rows.add(purpose("Da approvare", 30, PurposeVersionState.WAITING_FOR_APPROVAL, 5));
-        rows.add(purpose("Rifiutata", 10, PurposeVersionState.REJECTED, 6));
-        IntStream.rangeClosed(8, 25).forEach(i -> rows.add(purpose("Finalità %02d".formatted(i), i,
+        rows.add(purpose("Rifiutata", 0, PurposeVersionState.REJECTED, 6));
+        IntStream.rangeClosed(8, 25).forEach(i -> rows.add(purpose("Finalità %02d".formatted(i), 0,
                 PurposeVersionState.SUSPENDED, i - 1).suspendedByProducer(true)));
-        if (archived) rows.add(0, purpose("Finalità archiviata", 50, PurposeVersionState.ARCHIVED, -1));
+        if (archived) rows.add(0, purpose("Finalità archiviata", 0, PurposeVersionState.ARCHIVED, -1));
         return rows.stream().filter(row -> state == null || java.util.Arrays.asList(state.split(",")).contains(row.getState().toString())).toList();
     }
 
@@ -240,8 +240,11 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
         long threshold = custom ? 200L : 100L;
         var result = new ProducerEServiceMonitoringConsumerPurposes().eservice(eservice(SERVICE)).version(version)
                 .dailyCallsPerConsumer(threshold).approvedDailyCalls(noRelationship ? 0L : threshold * percent / 100)
-                .percentage(noRelationship ? 0 : percent).waitingForApprovalPurposes(noRelationship ? 0 : waiting)
+                .percentage(noRelationship ? 0 : percent)
                 .results(page(rows, offset, limit)).pagination(pagination(offset, limit, rows.size()));
+        DashboardContractFields.setIfDeclared(result, "waitingForApprovalPurposes", noRelationship ? 0 : waiting);
+        DashboardContractFields.setIfDeclared(result, "hasWaitingForApprovalPurposes", !noRelationship && waiting > 0);
+        DashboardContractFields.setIfDeclared(result, "otherVersions", otherVersions(version));
         if (!noRelationship) result.consumer(consumerRows().get(0).getConsumer());
         if (custom && !noRelationship) result.customizedByAttribute(new CompactAttribute()
                 .id(stableId("attribute:" + ATTRIBUTE_NAME)).name(ATTRIBUTE_NAME).kind(AttributeKind.CERTIFIED));
@@ -485,20 +488,47 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
         private void registerVersion(ApiMockBuilder mock, String version,
                 List<ProducerEServiceMonitoringConsumerPurposesItem> rows, int percentage,
                 int waiting, boolean custom) {
-            var mapper = new com.fasterxml.jackson.databind.ObjectMapper()
-                    .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
-            com.fasterxml.jackson.databind.node.ObjectNode payload = mapper.valueToTree(
-                    purposesResponse(version, rows, 0, 10, false, percentage, waiting, custom));
-            payload.set("otherVersions", mapper.valueToTree(otherVersions(version)));
-            // Deliberate SRS fixture while the generated OpenAPI model lacks this field.
+            var payload = purposesResponse(version, rows, 0, 10, false, percentage, waiting, custom);
             mock.on(GET_PRODUCER_ESERVICE_MONITORING_CONSUMER_PURPOSES)
                     .id("purpose-version-" + version).pathParam("eserviceId", ESERVICE_ID)
                     .pathParam("descriptorId", descriptorId(SERVICE, version)).pathParam("consumerId", CONSUMER_ID)
                     .query("offset", 0).query("limit", 10).query("sortBy", "DATE_DESC")
                     .query("includeArchived", false)
-                    .rawResponse(200, "application/json", payload.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8))
+                    .respondWith(payload)
                     .mustBeCalled();
         }
     }
 
+
+    /** Business case: absent creation date must not block rendering of other finalities. */
+    public static final class PurposesMissingDateMock extends DashboardListsMock {
+        public PurposesMissingDateMock() { super(Kind.PURPOSES, Mode.RENDER); }
+        @Override protected List<ProducerEServiceMonitoringConsumerPurposesItem> purposeRows(boolean archived, String state) {
+            var rows = super.purposeRows(archived, state);
+            rows.stream().filter(row -> "Lettura anagrafe".equals(row.getTitle()))
+                    .forEach(row -> row.setPurposeVersionCreatedAt(null));
+            return rows;
+        }
+    }
+
+    /** D9: both an active agreement with a pending purpose and one without purposes are visible. */
+    public static final class ZeroApprovedCallsMock extends DashboardListsMock {
+        public ZeroApprovedCallsMock() { super(Kind.MONITORING_SATURATION, Mode.RENDER); }
+        @Override protected List<ProducerEServiceMonitoringSaturationItem> monitoringRows(String version) {
+            return List.of(
+                new ProducerEServiceMonitoringSaturationItem()
+                    .consumer(new CompactOrganization().id(stableId("zero-pending")).name("Fruitore in attesa"))
+                    .activePurposesCount(1).approvedDailyCalls(0L).dailyCallsPerConsumer(100L).percentage(0)
+                    .waitingForApprovalDailyCalls(30L),
+                new ProducerEServiceMonitoringSaturationItem()
+                    .consumer(new CompactOrganization().id(stableId("zero-purpose")).name("Fruitore senza finalità"))
+                    .activePurposesCount(0).approvedDailyCalls(0L).dailyCallsPerConsumer(100L).percentage(0)
+                    .waitingForApprovalDailyCalls(0L));
+        }
+        @Override protected ProducerEServiceMonitoringSaturation monitoringSaturation(String version, int offset,
+                int limit, List<ProducerEServiceMonitoringSaturationItem> rows, boolean empty) {
+            return super.monitoringSaturation(version, offset, limit, rows, empty)
+                    .activeConsumers(2).customizedQuotaConsumers(0);
+        }
+    }
 }

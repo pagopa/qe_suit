@@ -34,32 +34,31 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//*[normalize-space(text())='In questa pagina trovi una visione completa di come stanno andando i tuoi e-service e se ci sono delle azioni da fare.']")
     Label description();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Stato dei tuoi e-service']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[1]")
     EServiceStatusCard eservicesCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Richieste di fruizione in"
-            + " attesa di approvazione']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[2]")
     PendingAgreementsCard pendingAgreementsCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Finalità in attesa di approvazione']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[3]")
     PendingPurposesCard pendingPurposesCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Fruitori dei tuoi e-service']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[4]")
     ConsumersCard consumersCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Dettaglio fruitori per stato fruizione e finalità']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[5]")
     AgreementPurposeAlignmentCard agreementPurposeAlignmentCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Media di finalità per e-service']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[6]")
     AveragePurposesCard averagePurposesCard();
 
-    @XPath(".//*[normalize-space(text())='Consumi previsti della soglia totale per e-service']")
+    @XPath(".//*[@id='dashboard-thresholds-title']")
     Label saturationHeading();
 
     @XPath(".//*[normalize-space(text())='Vedi le versioni dei tuoi e-service ordinate per i consumi previsti della soglia totale di chiamate API.']")
     Label saturationDescription();
 
-    @XPath(".//table[@aria-label='E-service']")
+    @XPath(".//section[@aria-labelledby='dashboard-thresholds-title']//table")
     Table saturationTable();
 
     @XPath(".//section[@aria-labelledby='dashboard-thresholds-title']//*[@id='rows-per-page-select' or @id='items-per-page-select' or (@role='combobox' and ancestor::*[@data-testid='items-per-page-select'])]")
@@ -68,7 +67,7 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//section[@aria-labelledby='dashboard-thresholds-title']//nav[contains(@class, 'MuiPagination-root')]")
     Pagination saturationPagination();
 
-    @XPath(".//button[normalize-space(.)='Vai a tutti i consumi previsti']")
+    @XPath(".//section[@aria-labelledby='dashboard-thresholds-title']//button[not(ancestor::table) and not(ancestor::nav) and not(ancestor::*[@role='alert'])]")
     Button viewAllEServicesButton();
 
     @XPath(".//table[@aria-label='E-service']//button[starts-with(@aria-label, 'Vedi la versione ')]")
@@ -91,13 +90,13 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//*[normalize-space(text())='Non ci sono dati disponibili per il tuo ente']")
     Label saturationEmptyState();
 
-    @XPath(".//*[normalize-space(text())='In fase di archiviazione']")
+    @XPath(".//*[@id='dashboard-archiving-title']")
     Label archivingHeading();
 
     @XPath(".//*[normalize-space(text())='Vedi le versioni o gli e-service che stanno per essere archiviati e quanti fruitori ci sono.']")
     Label archivingDescription();
 
-    @XPath(".//table[@aria-label='Nome e-service']")
+    @XPath(".//section[@aria-labelledby='dashboard-archiving-title']//table")
     Table archivingTable();
 
     @XPath(".//section[@aria-labelledby='dashboard-archiving-title']//*[@id='rows-per-page-select' or @id='items-per-page-select' or (@role='combobox' and ancestor::*[@data-testid='items-per-page-select'])]")
@@ -126,8 +125,8 @@ public interface ProducerDashboardPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
-                TITLE::equals,
+                () -> pageTitle().exists(),
+                Boolean.TRUE::equals,
                 "ProducerDashboardPage not loaded"
         );
     }

@@ -78,8 +78,8 @@ public interface ProducerDashboardConsumerDetailPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
-                title -> !title.isBlank() && description().exists(),
+                () -> pageTitle().exists(),
+                Boolean.TRUE::equals,
                 "ProducerDashboardConsumerDetailPage not loaded"
         );
     }

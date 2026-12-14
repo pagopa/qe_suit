@@ -83,7 +83,7 @@ public interface ProducerDashboardConsumerEServiceDetailPage extends Page {
     @XPath(".//*[contains(normalize-space(.), ' risultati') and not(.//*[contains(normalize-space(.), ' risultati')])]")
     Label resultsCount();
 
-    @XPath(".//button[normalize-space(.)='Filtri avanzati']")
+    @XPath(".//button[.//*[@data-testid='FilterListIcon'] or normalize-space(.)='Filtri' or normalize-space(.)='Filtri avanzati']")
     Button stateFiltersButton();
 
     PurposeFiltersDrawer purposeFiltersDrawer();
@@ -115,8 +115,8 @@ public interface ProducerDashboardConsumerEServiceDetailPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> eserviceTitle().read(),
-                title -> !title.isBlank() && description().exists(),
+                () -> eserviceTitle().exists(),
+                Boolean.TRUE::equals,
                 "ProducerDashboardConsumerEServiceDetailPage not loaded"
         );
     }

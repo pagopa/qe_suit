@@ -30,7 +30,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 @DisplayName("Panoramica erogatore - Recupero degli errori")
 @Description("""
@@ -58,7 +58,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
                         "Recupero delle metriche dopo un errore temporaneo",
                         page -> {},
                         (page, browser) -> {
@@ -68,7 +68,7 @@ public class WebProducerDashboardRecoveryContractTest {
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1), "Le metriche non si sono ripristinate");
                             assertThat(browser.mockRequestCount("dashboard-metrics")).isGreaterThanOrEqualTo(2L);
                             assertThat(browser.documentIdentity()).isEqualTo(identity);
-                        })));
+                        }))));
     }
 
     @TestFactory
@@ -81,7 +81,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
                         "Ripristino elenco Consumers",
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> page.consumersTable().exists() && page.consumersTable().getTotalRows() == 10,
@@ -101,11 +101,13 @@ public class WebProducerDashboardRecoveryContractTest {
                                     values -> values.size() == 1 && values.get(0).get(0).contains("Comune di Milano"),
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
-                            assertThat(actual).hasSize(1);
+                            DashboardChecks.check("WebProducerDashboardRecoveryContractTest:104 assertThat(actual).hasSize(1);", () -> {
+                                assertThat(actual).hasSize(1);
+                            });
                             assertThat(browser.mockRequestCount("list-consumers-3-0-10-NAME_ASC-q-716943d3-d480-32cc-b18c-5e8c37163b59"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
-                        })));
+                        }))));
     }
 
     @TestFactory
@@ -118,7 +120,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerDetailPage.class, Stream.of(new WebScenario<>(
                         "Ripristino elenco ConsumerDetail",
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> page.eservicesTable().exists() && page.eservicesTable().getTotalRows() == 10,
@@ -138,11 +140,13 @@ public class WebProducerDashboardRecoveryContractTest {
                                     values -> values.size() == 1 && values.get(0).get(0).contains("Anagrafe"),
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
-                            assertThat(actual).hasSize(1);
+                            DashboardChecks.check("WebProducerDashboardRecoveryContractTest:141 assertThat(actual).hasSize(1);", () -> {
+                                assertThat(actual).hasSize(1);
+                            });
                             assertThat(browser.mockRequestCount("list-consumer_detail-3-0-10-NAME_ASC-q-d3486fd8-4801-3f6e-bcb5-dd4153e38097"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
-                        })));
+                        })), CONSUMER_ID));
     }
 
     @TestFactory
@@ -155,7 +159,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerSaturationRatePage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerSaturationRatePage.class, Stream.of(new WebScenario<>(
                         "Ripristino elenco Saturation",
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> page.eservicesTable().exists() && page.eservicesTable().getTotalRows() == 10,
@@ -175,11 +179,13 @@ public class WebProducerDashboardRecoveryContractTest {
                                     values -> values.size() == 1 && values.get(0).get(0).contains("Anagrafe"),
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
-                            assertThat(actual).hasSize(1);
+                            DashboardChecks.check("WebProducerDashboardRecoveryContractTest:178 assertThat(actual).hasSize(1);", () -> {
+                                assertThat(actual).hasSize(1);
+                            });
                             assertThat(browser.mockRequestCount("list-saturation-3-0-10-PERCENTAGE_ASC-q-d3486fd8-4801-3f6e-bcb5-dd4153e38097"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
-                        })));
+                        }))));
     }
 
     @TestFactory
@@ -192,7 +198,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Ripristino elenco MonitoringSaturation",
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> page.consumersTable().exists() && page.consumersTable().getTotalRows() == 10,
@@ -212,11 +218,13 @@ public class WebProducerDashboardRecoveryContractTest {
                                     values -> values.size() == 1 && values.get(0).get(0).contains("Comune di Milano"),
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
-                            assertThat(actual).hasSize(1);
+                            DashboardChecks.check("WebProducerDashboardRecoveryContractTest:215 assertThat(actual).hasSize(1);", () -> {
+                                assertThat(actual).hasSize(1);
+                            });
                             assertThat(browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_ASC-q-716943d3-d480-32cc-b18c-5e8c37163b59"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -229,7 +237,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
                         "Ripristino elenco Archiving",
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> page.consumersTable().exists() && page.consumersTable().getTotalRows() == 10,
@@ -249,11 +257,13 @@ public class WebProducerDashboardRecoveryContractTest {
                                     values -> values.size() == 1 && values.get(0).get(0).contains("Comune di Milano"),
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
-                            assertThat(actual).hasSize(1);
+                            DashboardChecks.check("WebProducerDashboardRecoveryContractTest:252 assertThat(actual).hasSize(1);", () -> {
+                                assertThat(actual).hasSize(1);
+                            });
                             assertThat(browser.mockRequestCount("list-archiving-2-0-10-DATE_DESC-q-716943d3-d480-32cc-b18c-5e8c37163b59"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
-                        })));
+                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -266,7 +276,7 @@ public class WebProducerDashboardRecoveryContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerMonitoringConsumerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerMonitoringConsumerEServiceDetailPage.class, Stream.of(new WebScenario<>(
                         "Ripristino elenco Purposes",
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> page.purposesTable().exists() && page.purposesTable().getTotalRows() == 10,
@@ -286,11 +296,13 @@ public class WebProducerDashboardRecoveryContractTest {
                                     values -> values.size() == 1 && values.get(0).get(0).contains("Consultazione anagrafica"),
                                     java.time.Duration.ofSeconds(85), java.time.Duration.ofSeconds(1),
                                     "La ricerca non si è ripristinata");
-                            assertThat(actual).hasSize(1);
+                            DashboardChecks.check("WebProducerDashboardRecoveryContractTest:289 assertThat(actual).hasSize(1);", () -> {
+                                assertThat(actual).hasSize(1);
+                            });
                             assertThat(browser.mockRequestCount("list-purposes-3-0-10-DATE_DESC-q-9c7c2052-d160-3825-a9fb-e3b93e23dff4"))
                                     .isGreaterThanOrEqualTo(2L);
                             assertThat(java.net.URI.create(browser.getLocation().getUrl()).getQuery()).contains("q=");
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID));
     }
 
 }

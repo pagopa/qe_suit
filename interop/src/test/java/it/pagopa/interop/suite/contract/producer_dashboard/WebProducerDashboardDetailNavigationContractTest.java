@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerAgreementDetailsPage;
@@ -66,7 +66,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
                         "Accesso al dettaglio del fruitore selezionato",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
@@ -76,17 +76,25 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var destination = browser.bind(ProducerDashboardConsumerDetailPage.class);
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
-                            assertThat(awaitLabel(destination.totalEServicesValue(), "25")).isEqualTo("25");
-                            assertThat(destination.pageTitle().read()).isEqualTo("Comune di Milano");
-                            assertThat(destination.breadcrumbs().getPath()).contains("Erogazione/Panoramica");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:79 assertThat(awaitLabel(destination.totalEServicesValue(), \"25\")).isEqualTo(\"25\");", () -> {
+                                assertThat(awaitLabel(destination.totalEServicesValue(), "25")).isEqualTo("25");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:80 assertThat(destination.pageTitle().read()).isEqualTo(\"Comune di Milano\");", () -> {
+                                assertThat(destination.pageTitle().read()).isEqualTo("Comune di Milano");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:81 assertThat(destination.breadcrumbs().getPath()).contains(\"Erogazione/Panoramica\");", () -> {
+                                assertThat(destination.breadcrumbs().getPath()).contains("Erogazione/Panoramica");
+                            });
                             assertThat(destination.breadcrumbs().links()).anyMatch(link -> link.getHref().contains("/erogazione/panoramica/fruitori"));
                             destination.breadcrumbs().links().stream()
                                     .filter(link -> URI.create(link.getHref()).getPath().endsWith("/erogazione/panoramica/fruitori"))
                                     .findFirst().orElseThrow().click();
                             var origin = browser.bind(ProducerDashboardConsumerListPage.class);
                             origin.assertLoaded();
-                            assertThat(awaitLabel(origin.totalConsumersValue(), "24")).isEqualTo("24");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:88 assertThat(awaitLabel(origin.totalConsumersValue(), \"24\")).isEqualTo(\"24\");", () -> {
+                                assertThat(awaitLabel(origin.totalConsumersValue(), "24")).isEqualTo("24");
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -100,7 +108,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerDetailPage.class, Stream.of(new WebScenario<>(
                         "Accesso ai consumi dell’e-service fruito",
                         page -> {
                             awaitRows(page.eservicesTable(), 10, "Anagrafe");
@@ -112,17 +120,25 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith(
                                     "/erogazione/panoramica/fruitori/" + CONSUMER_ID + "/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
                             awaitRows(destination.purposesTable(), 10, "Consultazione anagrafica");
-                            assertThat(destination.eserviceTitle().read()).contains("Anagrafe", "3");
-                            assertThat(destination.consumerName().read()).isEqualTo("Comune di Milano");
-                            assertThat(destination.breadcrumbs().getPath()).contains("Erogazione/Panoramica", "Comune di Milano");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:115 assertThat(destination.eserviceTitle().read()).contains(\"Anagrafe\", \"3\");", () -> {
+                                assertThat(destination.eserviceTitle().read()).contains("Anagrafe", "3");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:116 assertThat(destination.consumerName().read()).isEqualTo(\"Comune di Milano\");", () -> {
+                                assertThat(destination.consumerName().read()).isEqualTo("Comune di Milano");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:117 assertThat(destination.breadcrumbs().getPath()).contains(\"Erogazione/Panoramica\", \"Comune di Mi", () -> {
+                                assertThat(destination.breadcrumbs().getPath()).contains("Erogazione/Panoramica", "Comune di Milano");
+                            });
                             assertThat(destination.breadcrumbs().links()).anyMatch(link -> link.getHref().contains("/erogazione/panoramica/fruitori/" + CONSUMER_ID));
                             destination.breadcrumbs().links().stream()
                                     .filter(link -> URI.create(link.getHref()).getPath().endsWith("/erogazione/panoramica/fruitori/" + CONSUMER_ID))
                                     .findFirst().orElseThrow().click();
                             var origin = browser.bind(ProducerDashboardConsumerDetailPage.class);
                             origin.assertLoaded();
-                            assertThat(awaitLabel(origin.totalEServicesValue(), "25")).isEqualTo("25");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:124 assertThat(awaitLabel(origin.totalEServicesValue(), \"25\")).isEqualTo(\"25\");", () -> {
+                                assertThat(awaitLabel(origin.totalEServicesValue(), "25")).isEqualTo("25");
+                            });
+                        })), CONSUMER_ID));
     }
 
     @TestFactory
@@ -136,7 +152,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerSaturationRatePage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerSaturationRatePage.class, Stream.of(new WebScenario<>(
                         "Accesso al monitoraggio dalla lista completa",
                         page -> {
                             awaitRows(page.eservicesTable(), 10, "Servizio 20");
@@ -154,8 +170,10 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
                             assertThat(destination.monitoringTab().isActive()).isTrue();
-                            assertThat(awaitLabel(destination.totalConsumptionCard().consumptionPercentage(), "120%")).isEqualTo("120%");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:157 assertThat(awaitLabel(destination.totalConsumptionCard().consumptionPercentage(), \"120%\")).isEq", () -> {
+                                assertThat(awaitLabel(destination.totalConsumptionCard().consumptionPercentage(), "120%")).isEqualTo("120%");
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -169,20 +187,24 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceDetailPage.class, Stream.of(new WebScenario<>(
                         "Apertura della tab Monitoraggio dalla gestione dell’e-service",
                         (page, browser) -> {
                             var monitoring = browser.bind(ProducerEServiceMonitoringPage.class);
-                            assertThat(monitoring.monitoringTab().exists()).isTrue();
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:176 assertThat(monitoring.monitoringTab().exists()).isTrue();", () -> {
+                                assertThat(monitoring.monitoringTab().exists()).isTrue();
+                            });
                             assertThat(monitoring.monitoringTab().isActive()).isFalse();
                             monitoring.monitoringTab().click();
                         },
                         (page, browser) -> {
                             var monitoring = browser.bind(ProducerEServiceMonitoringPage.class);
                             monitoring.assertLoaded();
-                            assertThat(awaitLabel(monitoring.totalConsumptionCard().consumptionPercentage(), "120%")).isEqualTo("120%");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:183 assertThat(awaitLabel(monitoring.totalConsumptionCard().consumptionPercentage(), \"120%\")).isEqu", () -> {
+                                assertThat(awaitLabel(monitoring.totalConsumptionCard().consumptionPercentage(), "120%")).isEqualTo("120%");
+                            });
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -196,7 +218,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Accesso a tutti i consumi previsti per fruitore",
                         page -> {
                             awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
@@ -207,15 +229,19 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
                             awaitRows(destination.consumersTable(), 10, "Ente 24");
-                            assertThat(destination.versionValue().read()).contains("Anagrafe", "3");
-                            assertThat(normalize(destination.customThresholdsValue().read())).contains("1/25");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:210 assertThat(destination.versionValue().read()).contains(\"Anagrafe\", \"3\");", () -> {
+                                assertThat(destination.versionValue().read()).contains("Anagrafe", "3");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:211 assertThat(normalize(destination.customThresholdsValue().read())).contains(\"1/25\");", () -> {
+                                assertThat(normalize(destination.customThresholdsValue().read())).contains("1/25");
+                            });
                             destination.breadcrumbs().links().stream()
                                     .filter(link -> URI.create(link.getHref()).getPath().endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID))
                                     .findFirst().orElseThrow().click();
                             var origin = browser.bind(ProducerEServiceMonitoringPage.class);
                             origin.assertLoaded();
                             assertThat(origin.monitoringTab().isActive()).isTrue();
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -229,7 +255,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Accesso alle finalità del fruitore dalla anteprima",
                         page -> {
                             awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
@@ -240,9 +266,15 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
                             awaitRows(destination.purposesTable(), 10, "Consultazione anagrafica");
-                            assertThat(destination.consumerTitle().read()).isEqualTo("Comune di Milano");
-                            assertThat(destination.eserviceNameAndVersion().read()).contains("Anagrafe", "3");
-                            assertThat(destination.breadcrumbs().getPath()).contains("Erogazione").doesNotContain("Panoramica");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:243 assertThat(destination.consumerTitle().read()).isEqualTo(\"Comune di Milano\");", () -> {
+                                assertThat(destination.consumerTitle().read()).isEqualTo("Comune di Milano");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:244 assertThat(destination.eserviceNameAndVersion().read()).contains(\"Anagrafe\", \"3\");", () -> {
+                                assertThat(destination.eserviceNameAndVersion().read()).contains("Anagrafe", "3");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:245 assertThat(destination.breadcrumbs().getPath()).contains(\"Erogazione\").doesNotContain(\"Panorami", () -> {
+                                assertThat(destination.breadcrumbs().getPath()).contains("Erogazione").doesNotContain("Panoramica");
+                            });
                             assertThat(destination.breadcrumbs().links()).anyMatch(link -> link.getHref().contains("/erogazione/e-service"));
                             destination.breadcrumbs().links().stream()
                                     .filter(link -> URI.create(link.getHref()).getPath().endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID))
@@ -250,7 +282,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var origin = browser.bind(ProducerEServiceMonitoringPage.class);
                             origin.assertLoaded();
                             assertThat(origin.monitoringTab().isActive()).isTrue();
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -264,7 +296,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Accesso alle finalità del fruitore dalla lista completa",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -278,11 +310,17 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
                             awaitRows(destination.purposesTable(), 10, "Consultazione anagrafica");
-                            assertThat(destination.consumerTitle().read()).isEqualTo("Comune di Milano");
-                            assertThat(destination.eserviceNameAndVersion().read()).contains("Anagrafe", "3");
-                            assertThat(destination.breadcrumbs().getPath()).contains("Erogazione").doesNotContain("Panoramica");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:281 assertThat(destination.consumerTitle().read()).isEqualTo(\"Comune di Milano\");", () -> {
+                                assertThat(destination.consumerTitle().read()).isEqualTo("Comune di Milano");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:282 assertThat(destination.eserviceNameAndVersion().read()).contains(\"Anagrafe\", \"3\");", () -> {
+                                assertThat(destination.eserviceNameAndVersion().read()).contains("Anagrafe", "3");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:283 assertThat(destination.breadcrumbs().getPath()).contains(\"Erogazione\").doesNotContain(\"Panorami", () -> {
+                                assertThat(destination.breadcrumbs().getPath()).contains("Erogazione").doesNotContain("Panoramica");
+                            });
                             assertThat(destination.breadcrumbs().links()).anyMatch(link -> link.getHref().contains("/erogazione/e-service"));
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -296,7 +334,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Accesso alle richieste in attesa dell’e-service",
                         page -> {
                             awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7");
@@ -305,7 +343,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                         (page, browser) -> {
                             browser.bind(ProducerAgreementListPage.class).assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getQuery()).contains("eservicesIds", ESERVICE_ID, "PENDING");
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -319,7 +357,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Accesso ai fruitori della versione in archiviazione",
                         page -> {
                             awaitRows(page.archivingTable(), 2, "2");
@@ -330,16 +368,22 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             awaitRows(destination.consumersTable(), 10, "Comune di Milano");
-                            assertThat(destination.versionValue().read()).contains("2");
-                            assertThat(destination.countdown().read()).contains("tra 15 giorni");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:333 assertThat(destination.versionValue().read()).contains(\"2\");", () -> {
+                                assertThat(destination.versionValue().read()).contains("2");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:334 assertThat(destination.countdown().read()).contains(\"tra 15 giorni\");", () -> {
+                                assertThat(destination.countdown().read()).contains("tra 15 giorni");
+                            });
                             destination.breadcrumbs().links().stream()
                                     .filter(link -> URI.create(link.getHref()).getPath().endsWith(
                                             "/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID))
                                     .findFirst().orElseThrow().click();
                             var origin = browser.bind(ProducerEServiceMonitoringPage.class);
                             origin.assertLoaded();
-                            assertThat(awaitLabel(origin.totalConsumptionCard().consumptionPercentage(), "50%")).isEqualTo("50%");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:341 assertThat(awaitLabel(origin.totalConsumptionCard().consumptionPercentage(), \"50%\")).isEqualTo(", () -> {
+                                assertThat(awaitLabel(origin.totalConsumptionCard().consumptionPercentage(), "50%")).isEqualTo("50%");
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -353,7 +397,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, Stream.of(new WebScenario<>(
                         "Accesso alla richiesta di fruizione della versione in archiviazione",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
@@ -363,8 +407,10 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var destination = browser.bind(ProducerAgreementDetailsPage.class);
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/richieste/" + ARCHIVING_AGREEMENT_ID);
-                            assertThat(destination.statusChip().text().read()).containsIgnoringCase("attivo");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:366 assertThat(destination.statusChip().text().read()).containsIgnoringCase(\"attivo\");", () -> {
+                                assertThat(destination.statusChip().text().read()).containsIgnoringCase("attivo");
+                            });
+                        })), ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -378,7 +424,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerMonitoringConsumerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerMonitoringConsumerEServiceDetailPage.class, Stream.of(new WebScenario<>(
                         "Accesso al dettaglio della finalità selezionata",
                         page -> {
                             awaitRows(page.purposesTable(), 10, "Consultazione anagrafica");
@@ -388,8 +434,10 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var destination = browser.bind(ProducerPurposeDetailPage.class);
                             destination.assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/finalita/" + PURPOSE_ID);
-                            assertThat(destination.pageTitle().read()).isEqualTo("Consultazione anagrafica");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:391 assertThat(destination.pageTitle().read()).isEqualTo(\"Consultazione anagrafica\");", () -> {
+                                assertThat(destination.pageTitle().read()).isEqualTo("Consultazione anagrafica");
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID));
     }
 
     @TestFactory
@@ -403,7 +451,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Modifica della soglia per fruitore",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -413,9 +461,13 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var drawer = page.thresholdEditorDrawer();
                             PollingUtils.pollUntil(() -> drawer.dailyCallsPerConsumerInput().exists(), Boolean.TRUE::equals,
                                     "Il modulo di modifica della soglia non è disponibile");
-                            assertThat(drawer.dailyCallsPerConsumerInput().read()).isEqualTo("100");
-                            assertThat(drawer.saveButton().exists()).isTrue();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:416 assertThat(drawer.dailyCallsPerConsumerInput().read()).isEqualTo(\"100\");", () -> {
+                                assertThat(drawer.dailyCallsPerConsumerInput().read()).isEqualTo("100");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:417 assertThat(drawer.saveButton().exists()).isTrue();", () -> {
+                                assertThat(drawer.saveButton().exists()).isTrue();
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -429,7 +481,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Modifica della soglia totale",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -439,9 +491,13 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             var drawer = page.thresholdEditorDrawer();
                             PollingUtils.pollUntil(() -> drawer.dailyCallsTotalInput().exists(), Boolean.TRUE::equals,
                                     "Il modulo di modifica della soglia non è disponibile");
-                            assertThat(drawer.dailyCallsTotalInput().read()).isEqualTo("650");
-                            assertThat(drawer.saveButton().exists()).isTrue();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:442 assertThat(drawer.dailyCallsTotalInput().read()).isEqualTo(\"650\");", () -> {
+                                assertThat(drawer.dailyCallsTotalInput().read()).isEqualTo("650");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:443 assertThat(drawer.saveButton().exists()).isTrue();", () -> {
+                                assertThat(drawer.saveButton().exists()).isTrue();
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -455,7 +511,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Aggiornamento del monitoraggio al cambio versione",
                         page -> {
                             awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
@@ -475,15 +531,27 @@ public class WebProducerDashboardDetailNavigationContractTest {
                                     "2"::equals, "Il dettaglio non mostra la versione 2");
                             assertThat(page.monitoringTab().isActive())
                                     .as("Il cambio versione deve preservare la tab Monitoraggio").isTrue();
-                            assertThat(awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "50%")).isEqualTo("50%");
-                            assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo("400/800");
-                            assertThat(awaitLabel(page.pendingPurposesCard().newPurposesAwaitingApproval(), "2")).isEqualTo("2");
-                            assertThat(awaitLabel(page.pendingQuotaChangesCard().pendingQuotaChanges(), "1")).isEqualTo("1");
-                            assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "2")).isEqualTo("2");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:478 assertThat(awaitLabel(page.totalConsumptionCard().consumptionPercentage(), \"50%\")).isEqualTo(\"5", () -> {
+                                assertThat(awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "50%")).isEqualTo("50%");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:479 assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo(\"4", () -> {
+                                assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo("400/800");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:480 assertThat(awaitLabel(page.pendingPurposesCard().newPurposesAwaitingApproval(), \"2\")).isEqualTo", () -> {
+                                assertThat(awaitLabel(page.pendingPurposesCard().newPurposesAwaitingApproval(), "2")).isEqualTo("2");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:481 assertThat(awaitLabel(page.pendingQuotaChangesCard().pendingQuotaChanges(), \"1\")).isEqualTo(\"1\"", () -> {
+                                assertThat(awaitLabel(page.pendingQuotaChangesCard().pendingQuotaChanges(), "1")).isEqualTo("1");
+                            });
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:482 assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), \"7\")).isEqualTo(\"2\");", () -> {
+                                assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("2");
+                            });
                             assertThat(awaitRows(page.consumerSaturationTable(), 2, "Versione precedente A")).hasSize(2);
-                            assertThat(rows(page.consumerSaturationTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:484 assertThat(rows(page.consumerSaturationTable()).stream().map(row -> row.get(0))).doesNotContain", () -> {
+                                assertThat(rows(page.consumerSaturationTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
+                            });
                             assertThat(awaitRows(page.archivingTable(), 2, "2")).hasSize(2);
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -496,7 +564,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Accesso alle nuove finalità da approvare",
                         page -> {
                             PollingUtils.pollUntil(() -> page.pendingPurposesCard().newPurposesAwaitingApproval().exists(), Boolean.TRUE::equals,
@@ -507,10 +575,12 @@ public class WebProducerDashboardDetailNavigationContractTest {
                         (page, browser) -> {
                             browser.bind(ProducerPurposeListPage.class).assertLoaded();
                             var url = URI.create(browser.getLocation().getUrl());
-                            assertThat(url.getPath()).endsWith("/erogazione/finalita");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:510 assertThat(url.getPath()).endsWith(\"/erogazione/finalita\");", () -> {
+                                assertThat(url.getPath()).endsWith("/erogazione/finalita");
+                            });
                             assertThat(url.getQuery()).contains(ESERVICE_ID, "WAITING_FOR_APPROVAL");
                             assertThat(browser.mockRequestCount("monitoring-pending-purposes")).isPositive();
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -523,7 +593,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Accesso alle richieste di cambio stima",
                         page -> {
                             PollingUtils.pollUntil(() -> page.pendingQuotaChangesCard().pendingQuotaChanges().exists(), Boolean.TRUE::equals,
@@ -534,14 +604,16 @@ public class WebProducerDashboardDetailNavigationContractTest {
                         (page, browser) -> {
                             browser.bind(ProducerPurposeListPage.class).assertLoaded();
                             var url = URI.create(browser.getLocation().getUrl());
-                            assertThat(url.getPath()).endsWith("/erogazione/finalita");
+                            DashboardChecks.check("WebProducerDashboardDetailNavigationContractTest:537 assertThat(url.getPath()).endsWith(\"/erogazione/finalita\");", () -> {
+                                assertThat(url.getPath()).endsWith("/erogazione/finalita");
+                            });
                             assertThat(url.getQuery()).contains(ESERVICE_ID, "WAITING_FOR_APPROVAL");
                             assertThat(browser.mockRequestCount("monitoring-pending-purposes")).isPositive();
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     private static String normalize(String value) {
-        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
+        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ')
                 .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
     }
 

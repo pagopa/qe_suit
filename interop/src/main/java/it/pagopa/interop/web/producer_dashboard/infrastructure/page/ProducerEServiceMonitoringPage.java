@@ -51,30 +51,28 @@ public interface ProducerEServiceMonitoringPage extends Page {
 
     VersionSelectorDrawer versionSelectorDrawer();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Consumo previsto della soglia totale']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[1]")
     TotalConsumptionCard totalConsumptionCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Finalità in attesa di approvazione']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[2]")
     NewPurposesCard pendingPurposesCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Richieste di cambio stima in"
-            + " attesa di approvazione']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[3]")
     PendingQuotaChangesCard pendingQuotaChangesCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Fruitori dell’e-service']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[4]")
     ConsumersByVersionCard consumersByVersionCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Dettaglio fruitori per tipologia']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[5]")
     ConsumersByKindCard consumersByKindCard();
 
-    @XPath(".//*[contains(@class, 'MuiCard-root') and .//*[normalize-space(.)='Richieste di fruizione in"
-            + " attesa di approvazione']]")
+    @XPath("(.//section[contains(concat(' ', normalize-space(@class), ' '), ' MuiCard-root ') and @aria-labelledby and ./h3])[6]")
     PendingAgreementsCard pendingAgreementsCard();
 
     @XPath(".//*[normalize-space(text())='Consumi previsti della soglia per fruitore']")
     Label consumerSaturationHeading();
 
-    @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]")
+    @XPath("(.//section[@aria-labelledby and .//h2[@id=ancestor::section[1]/@aria-labelledby]])[1]//table")
     Table consumerSaturationTable();
 
     @XPath(".//section[@aria-labelledby = .//*[@id and normalize-space(.)='Consumi previsti della soglia per fruitore']/@id]"
@@ -103,7 +101,7 @@ public interface ProducerEServiceMonitoringPage extends Page {
     @XPath(".//*[normalize-space(text())='Versioni in fase di archiviazione']")
     Label archivingHeading();
 
-    @XPath(".//table[.//*[normalize-space(.)='Data di archiviazione']]")
+    @XPath("(.//section[@aria-labelledby and .//h2[@id=ancestor::section[1]/@aria-labelledby]])[2]//table")
     Table archivingTable();
 
     @XPath(".//button[starts-with(@aria-label, 'Vedi i fruitori')]")

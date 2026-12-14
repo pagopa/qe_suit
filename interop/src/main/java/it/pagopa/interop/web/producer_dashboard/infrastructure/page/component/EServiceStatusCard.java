@@ -11,36 +11,36 @@ import it.pagopa.infrastructure.suit.component.Label;
  */
 public interface EServiceStatusCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Stato dei tuoi e-service']")
+    @XPath("./h3")
     Label heading();
 
 
-    @XPath(".//*[normalize-space(text())='e-service totali']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label totalEServices();
 
 
-    @XPath(".//*[normalize-space(text())='Attivi']/following-sibling::*[1]")
+    @XPath("(.//ul/li)[1]/p[last()]")
     Label activeEServices();
 
 
-    @XPath(".//*[normalize-space(text())='Sospesi']/following-sibling::*[1]")
+    @XPath("(.//ul/li)[2]/p[last()]")
     Label suspendedEServices();
 
 
-    @XPath(".//*[normalize-space(text())='In archiviazione']/following-sibling::*[1]")
+    @XPath("(.//ul/li)[3]/p[last()]")
     Label archivingEServices();
 
 
-    @XPath(".//*[normalize-space(text())='Sospesi in archiviazione']/following-sibling::*[1]")
+    @XPath("(.//ul/li)[4]/p[last()]")
     Label suspendedArchivingEServices();
 
-    @XPath(".//button[normalize-space(.)='Vai ai miei e-service']")
+    @XPath(".//button[contains(@class, 'MuiButton-text')]")
     Button viewEServicesButton();
 
     @XPath(".//*[normalize-space(text())='Il tuo ente non ha e-service']")
     Label emptyState();
 
-    @XPath(".//button[normalize-space(.)='Crea e-service']")
+    @XPath(".//button[contains(@class, 'MuiButton-contained')]")
     Button createEServiceButton();
 
     @XPath(".//*[@role='img' and @aria-label]")

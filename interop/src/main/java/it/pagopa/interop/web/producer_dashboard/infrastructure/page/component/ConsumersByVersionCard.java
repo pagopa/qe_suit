@@ -10,19 +10,19 @@ import java.util.List;
 /** D5: total, version breakdown and median upgrade time. */
 public interface ConsumersByVersionCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Fruitori dell’e-service']")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[normalize-space(text())='fruitori']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label totalConsumers();
 
-    @XPath(".//*[starts-with(normalize-space(text()), 'Versione ')]")
+    @XPath(".//ul/li/p[1]")
     List<Label> versionLabels();
 
-    @XPath(".//*[starts-with(normalize-space(text()), 'Versione ')]/following-sibling::*[1]")
+    @XPath(".//ul/li/p[last()]")
     List<Label> consumersPerVersion();
 
-    @XPath(".//*[normalize-space(text())='Versioni precedenti']/following-sibling::*[1]")
+    @XPath("(.//ul/li)[3]/p[last()]")
     Label olderVersionsConsumers();
 
     @XPath(".//*[contains(normalize-space(text()), 'aggiornamento')]")

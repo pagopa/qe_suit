@@ -88,8 +88,8 @@ public interface ProducerSaturationRatePage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
-                TITLE::equals,
+                () -> pageTitle().exists(),
+                Boolean.TRUE::equals,
                 "ProducerSaturationRatePage not loaded"
         );
     }

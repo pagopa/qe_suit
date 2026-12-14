@@ -62,7 +62,7 @@ public class WebProducerDashboardPollingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
                         "Il contatore delle richieste si aggiorna automaticamente da 7 a 9",
                         page -> {},
                         (page, browser) -> {
@@ -75,7 +75,7 @@ public class WebProducerDashboardPollingContractTest {
                             assertThat(browser.documentIdentity())
                                     .as("Dashboard document has not been reloaded")
                                     .isEqualTo(document);
-                        })));
+                        }))));
     }
 
     @TestFactory
@@ -90,7 +90,7 @@ public class WebProducerDashboardPollingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
                         "Le richieste periodiche si fermano in background e riprendono in primo piano",
                         page -> {},
                         (page, browser) -> {
@@ -126,7 +126,7 @@ public class WebProducerDashboardPollingContractTest {
                             assertThat(browser.documentIdentity())
                                     .as("Returning to the dashboard does not reload the document")
                                     .isEqualTo(document);
-                        })));
+                        }))));
     }
 
     private void assertInitialMetrics(ProducerDashboardPage page) {

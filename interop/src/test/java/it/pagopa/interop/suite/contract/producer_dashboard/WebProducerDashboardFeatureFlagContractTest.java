@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceListPage;
@@ -60,14 +60,16 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(
                         "Panoramica disponibile con funzionalità attiva",
                         page -> {},
                         (page, browser) -> {
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:67 assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
+                            });
                             assertThat(PollingUtils.pollUntil(() -> page.pendingAgreementsCard().pendingAgreements().read(),
                                     "7"::equals, "Metriche non disponibili")).isEqualTo("7");
-                        })));
+                        }))));
     }
 
     @TestFactory
@@ -79,14 +81,14 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Monitoraggio disponibile con funzionalità attiva",
                         page -> {},
                         page -> {
                             assertThat(page.monitoringTab().isActive()).isTrue();
                             assertThat(PollingUtils.pollUntil(() -> page.totalConsumptionCard().consumptionPercentage().read(),
                                     "120%"::equals, "Consumi non disponibili")).isEqualTo("120%");
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -98,13 +100,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceDetailPage.class, Stream.of(new WebScenario<>(
                         "Voce Panoramica e tab Monitoraggio nascoste",
                         page -> {},
                         (page, browser) -> {
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                            assertThat(browser.bind(ProducerEServiceMonitoringPage.class).monitoringTab().exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:105 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:106 assertThat(browser.bind(ProducerEServiceMonitoringPage.class).monitoringTab().exists()).isFalse", () -> {
+                                assertThat(browser.bind(ProducerEServiceMonitoringPage.class).monitoringTab().exists()).isFalse();
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -116,14 +122,18 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceDetailPage.class, Stream.of(new WebScenario<>(
                         "Monitoraggio non accessibile tramite URL con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerEServiceMonitoringPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID),
                         (page, browser) -> {
                             page.assertLoaded();
-                            assertThat(browser.bind(ProducerEServiceMonitoringPage.class).monitoringTab().exists()).isFalse();
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:124 assertThat(browser.bind(ProducerEServiceMonitoringPage.class).monitoringTab().exists()).isFalse", () -> {
+                                assertThat(browser.bind(ProducerEServiceMonitoringPage.class).monitoringTab().exists()).isFalse();
+                            });
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:125 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -135,15 +145,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerDashboardPage.class).navigateTo(),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:145 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -155,15 +167,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerDashboardConsumerListPage.class).navigateTo(),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:165 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -175,15 +189,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerDashboardConsumerDetailPage.class).navigateTo(CONSUMER_ID),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:185 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -195,15 +211,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerSaturationRatePage.class).navigateTo(),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:205 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -215,15 +233,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerEServiceMonitoringSaturationPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:225 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -235,15 +255,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class).navigateTo(ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:245 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -255,15 +277,17 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerMonitoringConsumerEServiceDetailPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:265 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -275,14 +299,16 @@ public class WebProducerDashboardFeatureFlagContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceListPage.class, Stream.of(new WebScenario<>(
                         "Accesso diretto negato con funzionalità disattivata",
                         (page, browser) -> browser.bind(ProducerDashboardConsumerEServiceDetailPage.class).navigateTo(CONSUMER_ID, ESERVICE_ID, DESCRIPTOR_ID),
                         (page, browser) -> {
                             PollingUtils.pollUntil(() -> !browser.bind(NotFoundComponent.class).title().readAll().isEmpty()
                                             || !browser.bind(UnauthorizedComponent.class).title().readAll().isEmpty(),
                                     Boolean.TRUE::equals, "La route non è stata rifiutata");
-                            assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
-                        })));
+                            DashboardChecks.check("WebProducerDashboardFeatureFlagContractTest:285 assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();", () -> {
+                                assertThat(browser.bind(DashboardMenuLink.class).exists()).isFalse();
+                            });
+                        }))));
     }
 }

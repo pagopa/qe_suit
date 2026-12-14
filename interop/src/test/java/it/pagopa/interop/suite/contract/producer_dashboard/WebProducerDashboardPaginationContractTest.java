@@ -85,9 +85,9 @@ public class WebProducerDashboardPaginationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(description,
+                .tests(DashboardChecks.scenarios(ProducerDashboardPage.class, Stream.of(new WebScenario<>(description,
                         page -> {
-                            assertFixedPreview(page);
+                            DashboardChecks.check("P7 fixed preview", () -> assertFixedPreview(page));
                             assertArchiving(page, 5, 0);
                             action.accept(page);
                         },
@@ -96,15 +96,21 @@ public class WebProducerDashboardPaginationContractTest {
                             if (offset > 0 || limit < 15) {
                                 assertThat(page.archivingPagination().hasPrevious()).isEqualTo(offset > 0);
                             }
-                            assertFixedPreview(page);
-                        })));
+                            DashboardChecks.check("P7 fixed preview", () -> assertFixedPreview(page));
+                        }))));
     }
 
     private void assertFixedPreview(ProducerDashboardPage page) {
         assertPreview(page, 5, 0);
-        assertThat(page.saturationPreviewSize().exists()).as("No size selector in saturation preview").isFalse();
-        assertThat(page.saturationPagination().exists()).as("No pagination in saturation preview").isFalse();
-        assertThat(page.viewAllEServicesButton().exists()).isTrue();
+        DashboardChecks.check("WebProducerDashboardPaginationContractTest:105 assertThat(page.saturationPreviewSize().exists()).as(\"No size selector in saturation preview\").", () -> {
+            assertThat(page.saturationPreviewSize().exists()).as("No size selector in saturation preview").isFalse();
+        });
+        DashboardChecks.check("WebProducerDashboardPaginationContractTest:106 assertThat(page.saturationPagination().exists()).as(\"No pagination in saturation preview\").isFa", () -> {
+            assertThat(page.saturationPagination().exists()).as("No pagination in saturation preview").isFalse();
+        });
+        DashboardChecks.check("WebProducerDashboardPaginationContractTest:107 assertThat(page.viewAllEServicesButton().exists()).isTrue();", () -> {
+            assertThat(page.viewAllEServicesButton().exists()).isTrue();
+        });
     }
 
     private void assertArchiving(ProducerDashboardPage page, int limit, int offset) {
@@ -114,7 +120,9 @@ public class WebProducerDashboardPaginationContractTest {
                 actual -> actual.size() == limit && actual.get(0).size() >= 3
                         && normalize(actual.get(0).get(2)).equals(String.valueOf(offset + 1)),
                 "Archiving table did not display the requested page");
-        assertThat(rows).hasSize(limit);
+        DashboardChecks.check("WebProducerDashboardPaginationContractTest:117 assertThat(rows).hasSize(limit);", () -> {
+            assertThat(rows).hasSize(limit);
+        });
         for (int i = 0; i < limit; i++) {
             int index = offset + i + 1;
             assertThat(normalize(rows.get(i).get(0))).isEqualTo("Archiviazione %02d".formatted((index - 1) / 3 + 1));
@@ -142,19 +150,23 @@ public class WebProducerDashboardPaginationContractTest {
                         && normalize(actual.get(0).get(0)).equalsIgnoreCase(expectedNames.get(0)),
                 "Saturation preview did not display the requested page");
 
-        assertThat(rows).as("Preview displays the requested number of rows").hasSize(limit);
+        DashboardChecks.check("WebProducerDashboardPaginationContractTest:145 assertThat(rows).as(\"Preview displays the requested number of rows\").hasSize(limit);", () -> {
+            assertThat(rows).as("Preview displays the requested number of rows").hasSize(limit);
+        });
         for (int i = 0; i < limit; i++) {
             assertThat(normalize(rows.get(i).get(0)))
                     .as("E-service name and version at row %s", i + 1)
                     .isEqualToIgnoringCase(expectedNames.get(i));
         }
-        assertThat(page.saturationPercentages())
-                .as("Preview displays saturation percentages in response order")
-                .extracting(label -> normalize(label.read()).replace(" ", ""))
-                .containsExactlyElementsOf(expectedPercentages);
+        DashboardChecks.check("WebProducerDashboardPaginationContractTest:151 assertThat(page.saturationPercentages())", () -> {
+            assertThat(page.saturationPercentages())
+                    .as("Preview displays saturation percentages in response order")
+                    .extracting(label -> normalize(label.read()).replace(" ", ""))
+                    .containsExactlyElementsOf(expectedPercentages);
+        });
     }
 
     private String normalize(String value) {
-        return value.replace('\u00a0', ' ').replace('\u202f', ' ').replaceAll("\\s+", " ").strip();
+        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ').replaceAll("\\s+", " ").strip();
     }
 }

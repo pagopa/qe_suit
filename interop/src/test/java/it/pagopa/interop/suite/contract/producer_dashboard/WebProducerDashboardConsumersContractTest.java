@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 @DisplayName("Dashboard erogatore - Lista fruitori")
 @Description("""
@@ -57,19 +57,32 @@ public class WebProducerDashboardConsumersContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
                         "Rendering iniziale della lista fruitori",
                         page -> {},
                         page -> {
-                            var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
+                            var actual = DashboardChecks.observeRows("Table rendering", () -> awaitRows(page.consumersTable(), 10, "Comune di Milano"));
                             assertSoftly(softly -> {
-                                softly.assertThat(awaitLabel(page.totalConsumersValue(), "24")).isEqualTo("24");
-                                softly.assertThat(page.pageTitle().read()).isEqualTo("Fruitori dei tuoi e-service");
-                                softly.assertThat(actual.get(0)).containsExactly("Comune di Milano", "25", "26");
-                                softly.assertThat(actual.get(1)).containsExactly("Ente 01", "2", "4");
-                                softly.assertThat(page.consumerDetailButtons()).hasSize(10);
+                                DashboardChecks.check("WebProducerDashboardConsumersContractTest:66 softly.assertThat(actual).contains(List.of(\"Ente 03\", \"2\", \"0\"));", () -> {
+                                    softly.assertThat(actual).contains(List.of("Ente 03", "2", "0"));
+                                });
+                                DashboardChecks.check("WebProducerDashboardConsumersContractTest:67 softly.assertThat(awaitLabel(page.totalConsumersValue(), \"24\")).isEqualTo(\"24\");", () -> {
+                                    softly.assertThat(awaitLabel(page.totalConsumersValue(), "24")).isEqualTo("24");
+                                });
+                                DashboardChecks.check("WebProducerDashboardConsumersContractTest:68 softly.assertThat(page.pageTitle().read()).isEqualTo(\"Fruitori dei tuoi e-service\");", () -> {
+                                    softly.assertThat(page.pageTitle().read()).isEqualTo("Fruitori dei tuoi e-service");
+                                });
+                                DashboardChecks.check("WebProducerDashboardConsumersContractTest:69 softly.assertThat(actual.get(0)).containsExactly(\"Comune di Milano\", \"25\", \"26\");", () -> {
+                                    softly.assertThat(actual.get(0)).containsExactly("Comune di Milano", "25", "26");
+                                });
+                                DashboardChecks.check("WebProducerDashboardConsumersContractTest:70 softly.assertThat(actual.get(1)).containsExactly(\"Ente 01\", \"2\", \"4\");", () -> {
+                                    softly.assertThat(actual.get(1)).containsExactly("Ente 01", "2", "4");
+                                });
+                                DashboardChecks.check("WebProducerDashboardConsumersContractTest:71 softly.assertThat(page.consumerDetailButtons()).hasSize(10);", () -> {
+                                    softly.assertThat(page.consumerDetailButtons()).hasSize(10);
+                                });
                             });
-                        })));
+                        }))));
     }
 
     @TestFactory
@@ -84,7 +97,7 @@ public class WebProducerDashboardConsumersContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista fruitori",
                         (page, browser) -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
@@ -95,8 +108,12 @@ public class WebProducerDashboardConsumersContractTest {
                             page.searchButton().click();
                             PollingUtils.pollUntil(() -> page.emptyState().exists(), Boolean.TRUE::equals,
                                     "Lo stato vuoto della ricerca non è stato visualizzato");
-                            assertThat(rows(page.consumersTable())).isEmpty();
-                            assertThat(page.totalConsumersValue().read()).isEqualTo("24");
+                            DashboardChecks.check("WebProducerDashboardConsumersContractTest:99 assertThat(rows(page.consumersTable())).isEmpty();", () -> {
+                                assertThat(rows(page.consumersTable())).isEmpty();
+                            });
+                            DashboardChecks.check("WebProducerDashboardConsumersContractTest:100 assertThat(page.totalConsumersValue().read()).isEqualTo(\"24\");", () -> {
+                                assertThat(page.totalConsumersValue().read()).isEqualTo("24");
+                            });
                             long requestsBeforeReset = browser.mockRequestCount("list-consumers-3-0-10-NAME_ASC");
                             page.resetFiltersButton().click();
                             PollingUtils.pollUntil(() -> browser.mockRequestCount("list-consumers-3-0-10-NAME_ASC"),
@@ -104,12 +121,18 @@ public class WebProducerDashboardConsumersContractTest {
                         },
                         (page, browser) -> {
                             assertThat(awaitRows(page.consumersTable(), 10, "Comune di Milano")).hasSize(10);
-                            assertThat(page.searchInput().read()).isBlank();
+                            DashboardChecks.check("WebProducerDashboardConsumersContractTest:108 assertThat(page.searchInput().read()).isBlank();", () -> {
+                                assertThat(page.searchInput().read()).isBlank();
+                            });
                             assertThat(java.util.Objects.toString(java.net.URI.create(browser.getLocation().getUrl()).getQuery(), ""))
                                     .doesNotContain("q=");
-                            assertThat(page.emptyState().exists()).isFalse();
-                            assertThat(page.totalConsumersValue().read()).isEqualTo("24");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardConsumersContractTest:111 assertThat(page.emptyState().exists()).isFalse();", () -> {
+                                assertThat(page.emptyState().exists()).isFalse();
+                            });
+                            DashboardChecks.check("WebProducerDashboardConsumersContractTest:112 assertThat(page.totalConsumersValue().read()).isEqualTo(\"24\");", () -> {
+                                assertThat(page.totalConsumersValue().read()).isEqualTo("24");
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -123,7 +146,7 @@ public class WebProducerDashboardConsumersContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista fruitori",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
@@ -132,9 +155,11 @@ public class WebProducerDashboardConsumersContractTest {
                         },
                         page -> {
                             var actual = awaitRows(page.consumersTable(), 10, "Ente 23");
-                            assertThat(actual.stream().map(row -> row.get(0)).toList())
-                                    .containsExactly("Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15", "Ente 14");
-                        })));
+                            DashboardChecks.check("WebProducerDashboardConsumersContractTest:136 assertThat(actual.stream().map(row -> row.get(0)).toList())", () -> {
+                                assertThat(actual.stream().map(row -> row.get(0)).toList())
+                                        .containsExactly("Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15", "Ente 14");
+                            });
+                        }))));
     }
 
     @TestFactory
@@ -149,7 +174,7 @@ public class WebProducerDashboardConsumersContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardConsumerListPage.class)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerDashboardConsumerListPage.class, Stream.of(new WebScenario<>(
                         "Paginazione della lista fruitori",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
@@ -162,11 +187,11 @@ public class WebProducerDashboardConsumersContractTest {
                             assertThat(awaitRows(page.consumersTable(), 24, "Comune di Milano").stream().map(row -> row.get(0)).toList())
                                     .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04", "Ente 05", "Ente 06", "Ente 07", "Ente 08", "Ente 09", "Ente 10", "Ente 11", "Ente 12", "Ente 13", "Ente 14", "Ente 15", "Ente 16", "Ente 17", "Ente 18", "Ente 19", "Ente 20", "Ente 21", "Ente 22", "Ente 23");
                             assertThat(page.pagination().hasPrevious()).isFalse();
-                        })));
+                        }))));
     }
 
     private static String normalize(String value) {
-        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
+        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ')
                 .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
     }
 

@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 @DisplayName("Dashboard erogatore - Lista dei consumi per fruitore")
 @Description("""
@@ -57,22 +57,38 @@ public class WebProducerMonitoringSaturationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Rendering iniziale della lista dei consumi per fruitore",
                         page -> {},
                         page -> {
-                            var actual = awaitRows(page.consumersTable(), 10, "Ente 24");
+                            var actual = DashboardChecks.observeRows("Table rendering", () -> awaitRows(page.consumersTable(), 10, "Ente 24"));
                             assertSoftly(softly -> {
-                                softly.assertThat(page.versionValue().read()).contains("Anagrafe", "3");
-                                softly.assertThat(normalize(page.perConsumerThresholdValue().read())).contains("100");
-                                softly.assertThat(normalize(page.totalThresholdValue().read())).contains("650");
-                                softly.assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
-                                softly.assertThat(actual.get(0)).containsExactly("Ente 24", "1", "5%", "5/100", "0");
-                                softly.assertThat(actual.get(1)).containsExactly("Ente 23", "1", "6%", "6/100", "0");
-                                softly.assertThat(page.saturationIndicators()).hasSize(10).allMatch(indicator -> indicator.chart().exists());
-                                softly.assertThat(page.consumerDetailButtons()).hasSize(10);
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:66 softly.assertThat(page.versionValue().read()).contains(\"Anagrafe\", \"3\");", () -> {
+                                    softly.assertThat(page.versionValue().read()).contains("Anagrafe", "3");
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:67 softly.assertThat(normalize(page.perConsumerThresholdValue().read())).contains(\"100\");", () -> {
+                                    softly.assertThat(normalize(page.perConsumerThresholdValue().read())).contains("100");
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:68 softly.assertThat(normalize(page.totalThresholdValue().read())).contains(\"650\");", () -> {
+                                    softly.assertThat(normalize(page.totalThresholdValue().read())).contains("650");
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:69 softly.assertThat(normalize(page.customThresholdsValue().read())).contains(\"1/25\");", () -> {
+                                    softly.assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:70 softly.assertThat(actual.get(0)).containsExactly(\"Ente 24\", \"1\", \"5%\", \"5/100\", \"0\");", () -> {
+                                    softly.assertThat(actual.get(0)).containsExactly("Ente 24", "1", "5%", "5/100", "0");
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:71 softly.assertThat(actual.get(1)).containsExactly(\"Ente 23\", \"1\", \"6%\", \"6/100\", \"0\");", () -> {
+                                    softly.assertThat(actual.get(1)).containsExactly("Ente 23", "1", "6%", "6/100", "0");
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:72 softly.assertThat(page.saturationIndicators()).hasSize(10).allMatch(indicator -> indicator.char", () -> {
+                                    softly.assertThat(page.saturationIndicators()).hasSize(10).allMatch(indicator -> indicator.chart().exists());
+                                });
+                                DashboardChecks.check("WebProducerMonitoringSaturationContractTest:73 softly.assertThat(page.consumerDetailButtons()).hasSize(10);", () -> {
+                                    softly.assertThat(page.consumerDetailButtons()).hasSize(10);
+                                });
                             });
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -87,7 +103,7 @@ public class WebProducerMonitoringSaturationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista dei consumi per fruitore",
                         (page, browser) -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -98,9 +114,15 @@ public class WebProducerMonitoringSaturationContractTest {
                             page.searchButton().click();
                             PollingUtils.pollUntil(() -> page.emptyState().exists(), Boolean.TRUE::equals,
                                     "Lo stato vuoto della ricerca non è stato visualizzato");
-                            assertThat(rows(page.consumersTable())).isEmpty();
-                            assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
-                            assertThat(page.totalThresholdValue().read()).contains("650");
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:101 assertThat(rows(page.consumersTable())).isEmpty();", () -> {
+                                assertThat(rows(page.consumersTable())).isEmpty();
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:102 assertThat(normalize(page.customThresholdsValue().read())).contains(\"1/25\");", () -> {
+                                assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:103 assertThat(page.totalThresholdValue().read()).contains(\"650\");", () -> {
+                                assertThat(page.totalThresholdValue().read()).contains("650");
+                            });
                             long requestsBeforeReset = browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_ASC");
                             page.resetFiltersButton().click();
                             PollingUtils.pollUntil(() -> browser.mockRequestCount("list-monitoring_saturation-3-0-10-PERCENTAGE_ASC"),
@@ -108,13 +130,21 @@ public class WebProducerMonitoringSaturationContractTest {
                         },
                         (page, browser) -> {
                             assertThat(awaitRows(page.consumersTable(), 10, "Ente 24")).hasSize(10);
-                            assertThat(page.searchInput().read()).isBlank();
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:111 assertThat(page.searchInput().read()).isBlank();", () -> {
+                                assertThat(page.searchInput().read()).isBlank();
+                            });
                             assertThat(java.util.Objects.toString(java.net.URI.create(browser.getLocation().getUrl()).getQuery(), ""))
                                     .doesNotContain("q=");
-                            assertThat(page.emptyState().exists()).isFalse();
-                            assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
-                            assertThat(page.totalThresholdValue().read()).contains("650");
-                        })));
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:114 assertThat(page.emptyState().exists()).isFalse();", () -> {
+                                assertThat(page.emptyState().exists()).isFalse();
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:115 assertThat(normalize(page.customThresholdsValue().read())).contains(\"1/25\");", () -> {
+                                assertThat(normalize(page.customThresholdsValue().read())).contains("1/25");
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:116 assertThat(page.totalThresholdValue().read()).contains(\"650\");", () -> {
+                                assertThat(page.totalThresholdValue().read()).contains("650");
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -128,7 +158,7 @@ public class WebProducerMonitoringSaturationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista dei consumi per fruitore",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -137,11 +167,17 @@ public class WebProducerMonitoringSaturationContractTest {
                         },
                         page -> {
                             var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
-                            assertThat(actual.stream().map(row -> row.get(0)).toList())
-                                    .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04", "Ente 05", "Ente 06", "Ente 07", "Ente 08", "Ente 09");
-                            assertThat(actual.get(0)).containsExactly("Comune di Milano", "2", "120%", "240/200", "30");
-                            assertThat(actual.get(1)).containsExactly("Ente 01", "2", "95%", "95/100", "20");
-                        })));
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:140 assertThat(actual.stream().map(row -> row.get(0)).toList())", () -> {
+                                assertThat(actual.stream().map(row -> row.get(0)).toList())
+                                        .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04", "Ente 05", "Ente 06", "Ente 07", "Ente 08", "Ente 09");
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:142 assertThat(actual.get(0)).containsExactly(\"Comune di Milano\", \"2\", \"120%\", \"240/200\", \"30\");", () -> {
+                                assertThat(actual.get(0)).containsExactly("Comune di Milano", "2", "120%", "240/200", "30");
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:143 assertThat(actual.get(1)).containsExactly(\"Ente 01\", \"2\", \"95%\", \"95/100\", \"20\");", () -> {
+                                assertThat(actual.get(1)).containsExactly("Ente 01", "2", "95%", "95/100", "20");
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -156,7 +192,7 @@ public class WebProducerMonitoringSaturationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Paginazione della lista dei consumi per fruitore",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -169,7 +205,7 @@ public class WebProducerMonitoringSaturationContractTest {
                             assertThat(awaitRows(page.consumersTable(), 24, "Ente 24").stream().map(row -> row.get(0)).toList())
                                     .containsExactly("Ente 24", "Ente 23", "Ente 22", "Ente 21", "Ente 20", "Ente 19", "Ente 18", "Ente 17", "Ente 16", "Ente 15", "Ente 14", "Ente 13", "Ente 12", "Ente 11", "Ente 10", "Ente 09", "Ente 08", "Ente 07", "Ente 06", "Ente 05", "Ente 04", "Ente 03", "Ente 02", "Ente 01");
                             assertThat(page.pagination().hasPrevious()).isFalse();
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -183,7 +219,7 @@ public class WebProducerMonitoringSaturationContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>(
                         "Cambio della versione selezionata",
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
@@ -204,14 +240,20 @@ public class WebProducerMonitoringSaturationContractTest {
                             PollingUtils.pollUntil(() -> browser.mockRequestCount("list-monitoring_saturation-2-0-10-PERCENTAGE_ASC"),
                                     count -> count > 0, "Richiesta di saturazione del descriptor 2 non intercettata");
                             assertThat(awaitRows(page.consumersTable(), 2, "Versione precedente B")).hasSize(2);
-                            assertThat(page.versionValue().read()).contains("2");
-                            assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
-                            assertThat(page.totalThresholdValue().read()).contains("800");
-                        })));
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:207 assertThat(page.versionValue().read()).contains(\"2\");", () -> {
+                                assertThat(page.versionValue().read()).contains("2");
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:208 assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain(\"Comune ", () -> {
+                                assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
+                            });
+                            DashboardChecks.check("WebProducerMonitoringSaturationContractTest:209 assertThat(page.totalThresholdValue().read()).contains(\"800\");", () -> {
+                                assertThat(page.totalThresholdValue().read()).contains("800");
+                            });
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     private static String normalize(String value) {
-        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
+        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ')
                 .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
     }
 
@@ -232,4 +274,27 @@ public class WebProducerMonitoringSaturationContractTest {
                 expected::equals, "Valore non rappresentato: " + expected);
     }
 
+
+    @TestFactory
+    @ApiMock(DashboardListsMock.ZeroApprovedCallsMock.class)
+    @DisplayName("D9 - Fruitori senza finalità attive")
+    @Description("Un fruitore con agreement attivo resta consultabile anche se le chiamate approvate sono zero.")
+    Stream<DynamicTest> renderConsumersWithZeroApprovedCalls() {
+        return webContractValidator.as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringSaturationPage.class, Stream.of(new WebScenario<>("D9 con zero chiamate approvate", page -> {}, page -> {
+                    var actual = DashboardChecks.observeRows("D9 zero calls", () -> awaitRows(page.consumersTable(), 2, "Fruitore senza finalità"));
+                    DashboardChecks.check("WebProducerMonitoringSaturationContractTest:245 assertThat(actual).containsExactlyInAnyOrder(", () -> {
+                        assertThat(actual).containsExactlyInAnyOrder(
+                                List.of("Fruitore in attesa", "1", "0%", "0/100", "30"),
+                                List.of("Fruitore senza finalità", "0", "0%", "0/100", "0"));
+                    });
+                    DashboardChecks.check("WebProducerMonitoringSaturationContractTest:248 assertThat(page.emptyState().exists()).isFalse();", () -> {
+                        assertThat(page.emptyState().exists()).isFalse();
+                    });
+                    DashboardChecks.check("WebProducerMonitoringSaturationContractTest:249 assertThat(normalize(page.customThresholdsValue().read())).contains(\"0/2\");", () -> {
+                        assertThat(normalize(page.customThresholdsValue().read())).contains("0/2");
+                    });
+                })), ESERVICE_ID, DESCRIPTOR_ID));
+    }
 }

@@ -8,16 +8,16 @@ import it.pagopa.infrastructure.suit.component.Label;
 /** P4: consumers of the producer e-services. */
 public interface ConsumersCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Fruitori dei tuoi e-service']")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[normalize-space(text())='fruitori']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label totalConsumers();
 
-    @XPath(".//*[normalize-space(text())='fruitori']")
+    @XPath("(.//p[preceding-sibling::p])[1]")
     Label consumersUnit();
 
-    @XPath(".//button[normalize-space(.)='Vai alla lista fruitori']")
+    @XPath(".//button")
     Button viewConsumersButton();
 
     @XPath(".//*[normalize-space(text())='I tuoi e-service non hanno fruitori']")

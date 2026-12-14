@@ -7,18 +7,21 @@ import it.pagopa.infrastructure.suit.component.Label;
 /** D6: total and three tenant categories. */
 public interface ConsumersByKindCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Dettaglio fruitori per tipologia']")
+    @XPath("./h3")
     Label heading();
 
     @XPath(".//*[contains(normalize-space(text()), 'Totale fruitori')]")
     Label totalConsumers();
 
-    @XPath(".//*[normalize-space(text())='Pubbliche amministrazioni']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label publicAdministrations();
 
-    @XPath(".//*[normalize-space(text())='GSP/SCP' or normalize-space(text())='GPS/SCP' or normalize-space(text())='Gestori di pubblico servizio e società a controllo pubblico']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[2]")
     Label publicServiceProviders();
 
-    @XPath(".//*[normalize-space(text())='Aziende private' or normalize-space(text())='Privati']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[3]")
     Label privateCompanies();
+
+    @XPath(".//p[preceding-sibling::p]")
+    java.util.List<Label> categoryLabels();
 }

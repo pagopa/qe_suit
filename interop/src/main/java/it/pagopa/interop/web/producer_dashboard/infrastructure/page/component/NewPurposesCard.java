@@ -8,13 +8,13 @@ import it.pagopa.infrastructure.suit.component.Label;
 /** D2: new purposes awaiting approval for the selected version. */
 public interface NewPurposesCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Finalità in attesa di approvazione']")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[normalize-space(text())='finalità']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label newPurposesAwaitingApproval();
 
-    @XPath(".//button[normalize-space(.)='Vai alle finalità da approvare' or normalize-space(.)='Vedi finalità']")
+    @XPath(".//button")
     Button viewPendingPurposesButton();
 
     @XPath(".//*[normalize-space(text())='Non hai finalità da approvare']")

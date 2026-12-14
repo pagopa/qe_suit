@@ -8,13 +8,12 @@ import it.pagopa.infrastructure.suit.component.Label;
 /** P6: average active purposes per e-service. */
 public interface AveragePurposesCard extends Card {
 
-    @XPath(".//*[contains(normalize-space(text()), 'Media') and contains(normalize-space(text()),"
-            + " 'finalità') and contains(normalize-space(text()), 'e-service')]")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[normalize-space(text())='finalità per e-service']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label averageActivePurposes();
 
-    @XPath(".//button[normalize-space(.)='Vai alle finalità ricevute']")
+    @XPath(".//button")
     Button viewReceivedPurposesButton();
 }

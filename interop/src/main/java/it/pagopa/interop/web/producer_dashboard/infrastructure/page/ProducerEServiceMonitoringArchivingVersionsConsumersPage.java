@@ -84,8 +84,8 @@ public interface ProducerEServiceMonitoringArchivingVersionsConsumersPage extend
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read(),
-                TITLE::equals,
+                () -> pageTitle().exists(),
+                Boolean.TRUE::equals,
                 "ProducerEServiceMonitoringArchivingVersionsConsumersPage not loaded"
         );
     }

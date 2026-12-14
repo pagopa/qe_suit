@@ -8,13 +8,13 @@ import it.pagopa.infrastructure.suit.component.Label;
 /** D1: estimated calls over total quota and percentage. */
 public interface TotalConsumptionCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Consumo previsto della soglia totale']")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[contains(normalize-space(text()), '%')]")
+    @XPath(".//*[@role='img']/following-sibling::p[1]")
     Label consumptionPercentage();
 
-    @XPath(".//*[normalize-space(text())='chiamate API/giorno']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label approvedCallsOverTotal();
 
     @XPath(".//*[@role='img' and @aria-label]")

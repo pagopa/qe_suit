@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static it.pagopa.interop.suite.contract.producer_dashboard.DashboardChecks.assertSoftly;
 
 import java.time.Duration;
 import static org.awaitility.Awaitility.await;
@@ -60,7 +60,7 @@ public class WebProducerMonitoringPollingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Aggiornamento automatico delle metriche del monitoraggio",
                         page -> {},
                         (page, browser) -> {
@@ -70,7 +70,7 @@ public class WebProducerMonitoringPollingContractTest {
                                     Duration.ofSeconds(85), Duration.ofSeconds(1), "Le metriche di monitoraggio non si aggiornano automaticamente");
                             assertThat(browser.mockRequestCount("monitoring-metrics-3")).isGreaterThanOrEqualTo(2L);
                             assertThat(browser.documentIdentity()).isEqualTo(identity);
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     @TestFactory
@@ -85,7 +85,7 @@ public class WebProducerMonitoringPollingContractTest {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(DashboardChecks.scenarios(ProducerEServiceMonitoringPage.class, Stream.of(new WebScenario<>(
                         "Sospensione e ripresa del polling del monitoraggio",
                         page -> {},
                         (page, browser) -> {
@@ -103,11 +103,11 @@ public class WebProducerMonitoringPollingContractTest {
                                     Duration.ofSeconds(85), Duration.ofSeconds(1), "Il polling di monitoraggio non è ripreso");
                             assertThat(browser.mockRequestCount("monitoring-metrics-3")).isGreaterThanOrEqualTo(2L);
                             assertThat(browser.documentIdentity()).isEqualTo(identity);
-                        })));
+                        })), ESERVICE_ID, DESCRIPTOR_ID));
     }
 
     private static String normalize(String value) {
-        return value.replace('\u00a0', ' ').replace('\u202f', ' ')
+        return DashboardChecks.requireText(value).replace('\u00a0', ' ').replace('\u202f', ' ')
                 .replaceAll("\\s+", " ").replaceAll("\\s*/\\s*", "/").strip();
     }
 

@@ -8,13 +8,13 @@ import it.pagopa.infrastructure.suit.component.Label;
 /** P2/D7: pending agreements. */
 public interface PendingAgreementsCard extends Card {
 
-    @XPath(".//*[normalize-space(text())='Richieste di fruizione in attesa di approvazione']")
+    @XPath("./h3")
     Label heading();
 
-    @XPath(".//*[normalize-space(text())='richieste']/preceding-sibling::*[1]")
+    @XPath("(.//p[following-sibling::p])[1]")
     Label pendingAgreements();
 
-    @XPath(".//button[normalize-space(.)='Vai alle richieste da approvare' or normalize-space(.)='Vedi richieste di fruizione']")
+    @XPath(".//button")
     Button viewPendingAgreementsButton();
 
     @XPath(".//*[normalize-space(text())='Non hai richieste di fruizione da approvare']")
