@@ -22,8 +22,8 @@ import java.util.List;
 public interface PgLoginPage extends AbstractOneIdPage, Page {
 
     String TITLE = "Come vuoi accedere?";
-    // sotto carico SelfCare può restare minuti sul caricamento prima di mostrare le imprese dell'utente
-    Duration PARTIES_TIMEOUT = Duration.ofMinutes(3);
+    // in collaudo SelfCare a tratti resta per minuti sul caricamento prima di mostrare le imprese dell'utente
+    Duration PARTIES_TIMEOUT = Duration.ofMinutes(10);
     Duration PARTIES_INTERVAL = Duration.ofSeconds(2);
 
     @XPath("//h3[normalize-space()=\"" + TITLE + "\"]")
