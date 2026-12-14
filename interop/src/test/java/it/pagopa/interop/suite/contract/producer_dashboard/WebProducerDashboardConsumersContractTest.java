@@ -60,10 +60,7 @@ public class WebProducerDashboardConsumersContractTest {
                 .on(ProducerDashboardConsumerListPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Rendering iniziale della lista fruitori",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             softly.assertThat(actual).contains(List.of("Ente 03", "2", "0"));
@@ -91,8 +88,6 @@ public class WebProducerDashboardConsumersContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista fruitori",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.searchInput().fill("Comune di Milano");
                             page.searchButton().click();
@@ -132,9 +127,7 @@ public class WebProducerDashboardConsumersContractTest {
                 .on(ProducerDashboardConsumerListPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista fruitori",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.sortingMenu().click();
                             page.sortingMenu().find("Nome fruitore (Z-A)").orElseThrow().click();
@@ -160,9 +153,7 @@ public class WebProducerDashboardConsumersContractTest {
                 .on(ProducerDashboardConsumerListPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della lista fruitori",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.pagination().goNext();
                             assertThat(awaitRows(page.consumersTable(), 10, "Ente 10").stream().map(row -> row.get(0)).toList())

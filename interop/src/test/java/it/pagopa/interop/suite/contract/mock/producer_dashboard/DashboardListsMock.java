@@ -240,11 +240,8 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
         long threshold = custom ? 200L : 100L;
         var result = new ProducerEServiceMonitoringConsumerPurposes().eservice(eservice(SERVICE)).version(version)
                 .dailyCallsPerConsumer(threshold).approvedDailyCalls(noRelationship ? 0L : threshold * percent / 100)
-                .percentage(noRelationship ? 0 : percent)
+                .percentage(noRelationship ? 0 : percent).waitingForApprovalPurposes(noRelationship ? 0 : waiting)
                 .results(page(rows, offset, limit)).pagination(pagination(offset, limit, rows.size()));
-        DashboardContractFields.setIfDeclared(result, "waitingForApprovalPurposes", noRelationship ? 0 : waiting);
-        DashboardContractFields.setIfDeclared(result, "hasWaitingForApprovalPurposes", !noRelationship && waiting > 0);
-        DashboardContractFields.setIfDeclared(result, "otherVersions", otherVersions(version));
         if (!noRelationship) result.consumer(consumerRows().get(0).getConsumer());
         if (custom && !noRelationship) result.customizedByAttribute(new CompactAttribute()
                 .id(stableId("attribute:" + ATTRIBUTE_NAME)).name(ATTRIBUTE_NAME).kind(AttributeKind.CERTIFIED));

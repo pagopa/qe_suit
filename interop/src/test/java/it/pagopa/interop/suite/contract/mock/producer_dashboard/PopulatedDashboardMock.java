@@ -44,7 +44,7 @@ public class PopulatedDashboardMock implements ApiMockScenario {
     }
 
     protected ProducerDashboard dashboardMetrics() {
-        var dashboard = new ProducerDashboardMock()
+        return new ProducerDashboardMock()
                 .eservices(new ProducerDashboardEservices()
                         .total(25)
                         .published(15)
@@ -53,15 +53,12 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                         .archivingSuspended(2))
                 .pendingAgreements(7)
                 .waitingForApprovalPurposes(12)
-                
+                .activeAgreements(40)
                 .alignment(new ProducerDashboardAlignment()
                         .aligned(30)
                         .agreementWithoutPurposes(10)
                         .purposesWithoutAgreement(4))
                 .averageActivePurposesPerEService(3.2);
-        DashboardContractFields.setIfDeclared(dashboard, "activeAgreements", 40);
-        DashboardContractFields.setIfDeclared(dashboard, "consumersWithActiveOrSuspendedAgreements", 24);
-        return dashboard;
     }
 
     protected void mockDashboardMetrics(ApiMockBuilder mock) {

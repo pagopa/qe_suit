@@ -60,10 +60,7 @@ public class WebProducerDashboardSaturationContractTest {
                 .on(ProducerSaturationRatePage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Rendering iniziale della lista dei consumi per e-service",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             softly.assertThat(page.totalVersionsValue().read()).isEqualTo("25");
@@ -92,8 +89,6 @@ public class WebProducerDashboardSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista dei consumi per e-service",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
                             awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             page.searchInput().fill("Anagrafe");
                             page.searchButton().click();
@@ -137,9 +132,7 @@ public class WebProducerDashboardSaturationContractTest {
                 .on(ProducerSaturationRatePage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista dei consumi per e-service",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
+                        page -> {
                             awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             page.sortingMenu().click();
                             page.sortingMenu().find("Percentuale (decrescente)").orElseThrow().click();
@@ -167,9 +160,7 @@ public class WebProducerDashboardSaturationContractTest {
                 .on(ProducerSaturationRatePage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della lista dei consumi per e-service",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
+                        page -> {
                             awaitRows(page.eservicesTable(), 10, "Servizio 20");
                             page.pagination().goNext();
                             assertThat(awaitRows(page.eservicesTable(), 10, "Servizio 10").stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())

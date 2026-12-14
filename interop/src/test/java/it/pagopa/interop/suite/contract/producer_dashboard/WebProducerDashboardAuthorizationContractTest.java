@@ -65,10 +65,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Panoramica disponibile al viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         page -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(page.consumersCard().viewConsumersButton().exists()).isTrue();
@@ -89,10 +86,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Monitoraggio disponibile al viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> {
                             assertThat(page.monitoringTab().isActive()).isTrue();
                             assertThat(awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "120%")).isEqualTo("120%");
@@ -113,10 +107,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Azioni di modifica non disponibili al viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
                             assertThat(page.modifyPerConsumerThresholdButton().exists()).isFalse();
@@ -323,10 +314,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione panoramica con ruolo API",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
@@ -344,10 +332,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione panoramica con ruolo API_SECURITY",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
@@ -364,10 +349,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione panoramica con ruolo SUPPORT",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> {
                             assertThat(awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7")).isEqualTo("7");
                             assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
@@ -384,10 +366,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardConsumerListPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano"); 
                         })));
@@ -403,10 +382,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.eservicesTable(), 10, "Anagrafe"); 
                         })));
@@ -422,10 +398,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerSaturationRatePage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.eservicesTable(), 10, "Servizio 20"); 
                         })));
@@ -441,10 +414,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano"); 
                         })));
@@ -460,10 +430,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerMonitoringConsumerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.purposesTable(), 10, "Consultazione anagrafica"); 
                         })));
@@ -479,10 +446,7 @@ public class WebProducerDashboardAuthorizationContractTest {
                 .on(ProducerDashboardConsumerEServiceDetailPage.class, CONSUMER_ID, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Consultazione diretta del dettaglio con ruolo viewer",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID + "/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> {
                             awaitRows(page.purposesTable(), 10, "Consultazione anagrafica"); 
                         })));

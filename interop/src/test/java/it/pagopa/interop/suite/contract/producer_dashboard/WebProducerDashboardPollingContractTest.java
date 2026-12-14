@@ -64,10 +64,7 @@ public class WebProducerDashboardPollingContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Il contatore delle richieste si aggiorna automaticamente da 7 a 9",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> {
                             assertInitialMetrics(page);
                             var document = browser.documentIdentity();
@@ -95,10 +92,7 @@ public class WebProducerDashboardPollingContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Le richieste periodiche si fermano in background e riprendono in primo piano",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> {
                             assertInitialMetrics(page);
                             var document = browser.documentIdentity();

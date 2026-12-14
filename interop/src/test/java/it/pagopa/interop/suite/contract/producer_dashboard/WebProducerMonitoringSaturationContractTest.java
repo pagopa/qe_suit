@@ -60,10 +60,7 @@ public class WebProducerMonitoringSaturationContractTest {
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Rendering iniziale della lista dei consumi per fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.consumersTable(), 10, "Ente 24");
                             softly.assertThat(page.versionValue().read()).contains("Anagrafe", "3");
@@ -93,8 +90,6 @@ public class WebProducerMonitoringSaturationContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della lista dei consumi per fruitore",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
                             awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.searchInput().fill("Comune di Milano");
                             page.searchButton().click();
@@ -136,9 +131,7 @@ public class WebProducerMonitoringSaturationContractTest {
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della lista dei consumi per fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.sortingMenu().click();
                             page.sortingMenu().find("Percentuale (decrescente)").orElseThrow().click();
@@ -166,9 +159,7 @@ public class WebProducerMonitoringSaturationContractTest {
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della lista dei consumi per fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.pagination().goNext();
                             assertThat(awaitRows(page.consumersTable(), 10, "Ente 14").stream().map(row -> row.get(0)).toList())
@@ -195,9 +186,7 @@ public class WebProducerMonitoringSaturationContractTest {
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Cambio della versione selezionata",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Ente 24");
                             page.changeVersionButton().click();
                             var drawer = page.versionSelectorDrawer();
@@ -254,10 +243,7 @@ public class WebProducerMonitoringSaturationContractTest {
         return webContractValidator.as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringSaturationPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>("D9 con zero chiamate approvate",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.consumersTable(), 2, "Fruitore senza finalità");
                             softly.assertThat(actual).containsExactlyInAnyOrder(

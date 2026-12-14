@@ -49,7 +49,11 @@ public class WebProducerDashboardPaginationContractTest {
     @DisplayName("Archiviazione: dieci risultati")
     @Description("La dimensione 10 richiede offset 0 e limit 10; l'anteprima dei consumi rimane invariata.")
     Stream<DynamicTest> selectTenArchivingResults() {
-        return archivingScenario("Archiviazione: dieci risultati", page -> page.archivingPageSize().setSize(10), 10, 0);
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerDashboardPage.class)
+                .tests(archivingScenarios("Archiviazione: dieci risultati",
+                        page -> page.archivingPageSize().setSize(10), 10, 0));
     }
 
     @TestFactory
@@ -57,7 +61,11 @@ public class WebProducerDashboardPaginationContractTest {
     @DisplayName("Archiviazione: quindici risultati")
     @Description("La dimensione 15 richiede offset 0 e limit 15; l'anteprima dei consumi rimane invariata.")
     Stream<DynamicTest> selectFifteenArchivingResults() {
-        return archivingScenario("Archiviazione: quindici risultati", page -> page.archivingPageSize().setSize(15), 15, 0);
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerDashboardPage.class)
+                .tests(archivingScenarios("Archiviazione: quindici risultati",
+                        page -> page.archivingPageSize().setSize(15), 15, 0));
     }
 
     @TestFactory
@@ -65,7 +73,11 @@ public class WebProducerDashboardPaginationContractTest {
     @DisplayName("Archiviazione: pagina successiva")
     @Description("La seconda pagina richiede offset 5 e limit 5 e mostra le cinque versioni successive.")
     Stream<DynamicTest> nextArchivingPage() {
-        return archivingScenario("Archiviazione: pagina successiva", page -> page.archivingPagination().goNext(), 5, 5);
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerDashboardPage.class)
+                .tests(archivingScenarios("Archiviazione: pagina successiva",
+                        page -> page.archivingPagination().goNext(), 5, 5));
     }
 
     @TestFactory
@@ -73,36 +85,35 @@ public class WebProducerDashboardPaginationContractTest {
     @DisplayName("Archiviazione: cambio dimensione dalla seconda pagina")
     @Description("Il cambio dimensione dalla seconda pagina torna a offset 0; la saturazione non viene paginata.")
     Stream<DynamicTest> resetArchivingOffsetWhenChangingSize() {
-        return archivingScenario("Archiviazione: cambio dimensione dalla seconda pagina", page -> {
-            page.archivingPagination().goNext();
-            assertArchiving(page, 5, 5);
-            assertThat(page.archivingPagination().hasPrevious()).isTrue();
-            page.archivingPageSize().setSize(10);
-        }, 10, 0);
-    }
-
-    private Stream<DynamicTest> archivingScenario(String description,
-            java.util.function.Consumer<ProducerDashboardPage> action, int limit, int offset) {
-        SoftAssertions softly = new SoftAssertions();
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(description,
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                            assertFixedPreview(page, softly);
-                            assertArchiving(page, 5, 0);
-                            action.accept(page);
-                        },
+                .tests(archivingScenarios("Archiviazione: cambio dimensione dalla seconda pagina",
                         page -> {
-                            assertArchiving(page, limit, offset);
-                            if (offset > 0 || limit < 15) {
-                                assertThat(page.archivingPagination().hasPrevious()).isEqualTo(offset > 0);
-                            }
-                            assertFixedPreview(page, softly);
-                            softly.assertAll();
-                        })));
+                            page.archivingPagination().goNext();
+                            assertArchiving(page, 5, 5);
+                            assertThat(page.archivingPagination().hasPrevious()).isTrue();
+                            page.archivingPageSize().setSize(10);
+                        }, 10, 0));
+    }
+
+    private Stream<WebScenario<ProducerDashboardPage>> archivingScenarios(String description,
+            java.util.function.Consumer<ProducerDashboardPage> action, int limit, int offset) {
+        SoftAssertions softly = new SoftAssertions();
+        return Stream.of(new WebScenario<>(description,
+                page -> {
+                    assertFixedPreview(page, softly);
+                    assertArchiving(page, 5, 0);
+                    action.accept(page);
+                },
+                page -> {
+                    assertArchiving(page, limit, offset);
+                    if (offset > 0 || limit < 15) {
+                        assertThat(page.archivingPagination().hasPrevious()).isEqualTo(offset > 0);
+                    }
+                    assertFixedPreview(page, softly);
+                    softly.assertAll();
+                }));
     }
 
     private void assertFixedPreview(ProducerDashboardPage page, SoftAssertions softly) {

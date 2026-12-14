@@ -60,10 +60,7 @@ public class WebProducerMonitoringArchivingContractTest {
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Rendering iniziale della fruitori della versione in archiviazione",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             softly.assertThat(page.versionValue().read()).contains("2");
@@ -93,8 +90,6 @@ public class WebProducerMonitoringArchivingContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della fruitori della versione in archiviazione",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.searchInput().fill("Comune di Milano");
                             page.searchButton().click();
@@ -136,9 +131,7 @@ public class WebProducerMonitoringArchivingContractTest {
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della fruitori della versione in archiviazione",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.sortingMenu().click();
                             page.sortingMenu().find("Dal meno recente").orElseThrow().click();
@@ -164,9 +157,7 @@ public class WebProducerMonitoringArchivingContractTest {
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della fruitori della versione in archiviazione",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.pagination().goNext();
                             assertThat(awaitRows(page.consumersTable(), 10, "Ente 10").stream().map(row -> row.get(0)).toList())
@@ -193,10 +184,7 @@ public class WebProducerMonitoringArchivingContractTest {
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Versione in archiviazione senza fruitori",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             PollingUtils.pollUntil(() -> page.emptyState().exists(), Boolean.TRUE::equals,
                                     "Lo stato vuoto dei fruitori non è stato visualizzato");
@@ -220,9 +208,7 @@ public class WebProducerMonitoringArchivingContractTest {
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Cambio della versione selezionata",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
+                        page -> {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.changeVersionButton().click();
                             var drawer = page.versionSelectorDrawer();

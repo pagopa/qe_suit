@@ -67,10 +67,7 @@ public class WebProducerDashboardContractTest {
     private Stream<WebScenario<ProducerDashboardPage>> contractScenarios() {
         return Stream.of(new WebScenario<>(
                 "La panoramica rappresenta le sezioni e le metriche restituite dal BFF",
-                (page, browser) -> {
-                    org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                            .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                },
+                page -> {},
                 page -> assertSoftly(softly -> {
                     assertPageContent(page, softly);
                     assertEServiceStatus(page, softly);

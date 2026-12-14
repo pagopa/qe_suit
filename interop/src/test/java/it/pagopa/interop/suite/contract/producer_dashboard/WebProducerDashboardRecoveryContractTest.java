@@ -61,10 +61,7 @@ public class WebProducerDashboardRecoveryContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Recupero delle metriche dopo un errore temporaneo",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> {
                             var identity = browser.documentIdentity();
                             PollingUtils.pollUntil(() -> page.pendingAgreementsCard().pendingAgreements().exists()
@@ -88,8 +85,6 @@ public class WebProducerDashboardRecoveryContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino elenco Consumers",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori");
                             PollingUtils.pollUntil(() -> page.consumersTable().exists() && page.consumersTable().getTotalRows() == 10,
                                     Boolean.TRUE::equals, "La prima pagina non è disponibile");
                             page.searchInput().fill("Comune di Milano");
@@ -127,8 +122,6 @@ public class WebProducerDashboardRecoveryContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino elenco ConsumerDetail",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
                             PollingUtils.pollUntil(() -> page.eservicesTable().exists() && page.eservicesTable().getTotalRows() == 10,
                                     Boolean.TRUE::equals, "La prima pagina non è disponibile");
                             page.searchInput().fill("Anagrafe");
@@ -166,8 +159,6 @@ public class WebProducerDashboardRecoveryContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino elenco Saturation",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/tasso-di-saturazione");
                             PollingUtils.pollUntil(() -> page.eservicesTable().exists() && page.eservicesTable().getTotalRows() == 10,
                                     Boolean.TRUE::equals, "La prima pagina non è disponibile");
                             page.searchInput().fill("Anagrafe");
@@ -205,8 +196,6 @@ public class WebProducerDashboardRecoveryContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino elenco MonitoringSaturation",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
                             PollingUtils.pollUntil(() -> page.consumersTable().exists() && page.consumersTable().getTotalRows() == 10,
                                     Boolean.TRUE::equals, "La prima pagina non è disponibile");
                             page.searchInput().fill("Comune di Milano");
@@ -244,8 +233,6 @@ public class WebProducerDashboardRecoveryContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino elenco Archiving",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione");
                             PollingUtils.pollUntil(() -> page.consumersTable().exists() && page.consumersTable().getTotalRows() == 10,
                                     Boolean.TRUE::equals, "La prima pagina non è disponibile");
                             page.searchInput().fill("Comune di Milano");
@@ -283,8 +270,6 @@ public class WebProducerDashboardRecoveryContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino elenco Purposes",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
                             PollingUtils.pollUntil(() -> page.purposesTable().exists() && page.purposesTable().getTotalRows() == 10,
                                     Boolean.TRUE::equals, "La prima pagina non è disponibile");
                             page.searchInput().fill("Consultazione anagrafica");

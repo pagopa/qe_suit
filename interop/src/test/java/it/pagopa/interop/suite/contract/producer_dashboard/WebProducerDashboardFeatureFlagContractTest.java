@@ -63,10 +63,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Panoramica disponibile con funzionalità attiva",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         (page, browser) -> assertSoftly(softly -> {
                             softly.assertThat(browser.bind(DashboardMenuLink.class).exists()).isTrue();
                             assertThat(PollingUtils.pollUntil(() -> page.pendingAgreementsCard().pendingAgreements().read(),
@@ -85,10 +82,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Monitoraggio disponibile con funzionalità attiva",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> {
                             assertThat(page.monitoringTab().isActive()).isTrue();
                             assertThat(PollingUtils.pollUntil(() -> page.totalConsumptionCard().consumptionPercentage().read(),

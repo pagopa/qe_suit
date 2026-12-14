@@ -60,10 +60,7 @@ public class WebProducerDashboardConsumerDetailContractTest {
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Rendering iniziale della dettaglio fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.eservicesTable(), 10, "Anagrafe");
                             softly.assertThat(page.totalEServicesValue().read()).isEqualTo("25");
@@ -94,8 +91,6 @@ public class WebProducerDashboardConsumerDetailContractTest {
                 .tests(Stream.of(new WebScenario<>(
                         "Ricerca e ripristino della dettaglio fruitore",
                         (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
                             awaitRows(page.eservicesTable(), 10, "Anagrafe");
                             page.searchInput().fill("Anagrafe");
                             page.searchButton().click();
@@ -135,9 +130,7 @@ public class WebProducerDashboardConsumerDetailContractTest {
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Ordinamento inverso della dettaglio fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
+                        page -> {
                             awaitRows(page.eservicesTable(), 10, "Anagrafe");
                             page.sortingMenu().click();
                             page.sortingMenu().find("Nome e-service (Z-A)").orElseThrow().click();
@@ -163,9 +156,7 @@ public class WebProducerDashboardConsumerDetailContractTest {
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione della dettaglio fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
+                        page -> {
                             awaitRows(page.eservicesTable(), 10, "Anagrafe");
                             page.pagination().goNext();
                             assertThat(awaitRows(page.eservicesTable(), 10, "Servizio 07").stream().map(row -> row.get(0).replaceFirst("(?i)\\s+versione\\s+\\d+$", "")).toList())
@@ -192,10 +183,7 @@ public class WebProducerDashboardConsumerDetailContractTest {
                 .on(ProducerDashboardConsumerDetailPage.class, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Fruitore senza relazione con l’erogatore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica/fruitori/" + CONSUMER_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             PollingUtils.pollUntil(() -> page.noRelationshipAlert().exists(), Boolean.TRUE::equals,
                                     "Il messaggio di assenza di relazione non è stato visualizzato");

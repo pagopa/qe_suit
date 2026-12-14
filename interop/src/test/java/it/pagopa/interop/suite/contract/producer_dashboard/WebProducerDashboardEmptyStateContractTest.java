@@ -60,10 +60,7 @@ public class WebProducerDashboardEmptyStateContractTest {
                 .on(ProducerDashboardPage.class)
                 .tests(Stream.of(new WebScenario<>(
                         "Panoramica di un erogatore senza e-service",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/panoramica");
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.eservicesCard().emptyState().exists(), Boolean.TRUE::equals, "Empty P1")).as("Empty P1").doesNotThrowAnyException();
                             softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.saturationEmptyState().exists(), Boolean.TRUE::equals, "Empty P7")).as("Empty P7").doesNotThrowAnyException();

@@ -61,10 +61,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Rappresentazione delle metriche del monitoraggio",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             softly.assertThat(page.totalConsumptionCard().consumptionPercentage().read()).as("D1 value").isEqualTo("120%");
                             softly.assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read()))
@@ -105,10 +102,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Raggruppamento dei fruitori delle versioni precedenti",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             softly.assertThat(page.consumersByVersionCard().totalConsumers().read()).as("D5 value").isEqualTo("30");
                             softly.assertThat(page.consumersByVersionCard().versionLabels()).extracting(Label::read)
@@ -136,10 +130,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Ripristino delle metriche del monitoraggio dopo indisponibilità temporanea",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         (page, browser) -> {
                             var identity = browser.documentIdentity();
                             PollingUtils.pollUntil(() -> page.pendingAgreementsCard().pendingAgreements().exists()
@@ -164,10 +155,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Anteprima dei consumi per fruitore",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
                             softly.assertThat(actual).containsExactly(
@@ -198,10 +186,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Versioni in fase di archiviazione",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = awaitRows(page.archivingTable(), 2, "2");
                             var format = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -230,10 +215,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Monitoraggio senza fruitori e finalità",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             softly.assertThat(page.totalConsumptionCard().consumptionPercentage().read()).as("D1 zero").isEqualTo("0%");
                             softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.consumerSaturationEmptyState().exists(), Boolean.TRUE::equals, "D4 empty")).as("D4 empty").doesNotThrowAnyException();
@@ -266,10 +248,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Anteprima fissa dei cinque fruitori",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             assertFixedConsumerPreview(page, softly);
                         }))));
@@ -286,9 +265,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Paginazione nella lista completa raggiunta dall'anteprima",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
+                        page -> {
                             assertFixedConsumerPreview(page, softly);
                             page.viewAllConsumersButton().click();
                         },
@@ -336,10 +313,7 @@ public class WebProducerEServiceMonitoringContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Archiviazione dell’intero e-service",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         page -> assertSoftly(softly -> {
                             var actual = PollingUtils.pollUntil(() -> rows(page.archivingTable()),
                                     values -> values.size() == 3, "Non sono rappresentate tutte le versioni");

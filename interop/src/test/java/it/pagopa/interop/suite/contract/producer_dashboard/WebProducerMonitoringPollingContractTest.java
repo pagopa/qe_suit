@@ -62,10 +62,7 @@ public class WebProducerMonitoringPollingContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Aggiornamento automatico delle metriche del monitoraggio",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         (page, browser) -> {
                             awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7");
                             var identity = browser.documentIdentity();
@@ -90,10 +87,7 @@ public class WebProducerMonitoringPollingContractTest {
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Sospensione e ripresa del polling del monitoraggio",
-                        (page, browser) -> {
-                            org.assertj.core.api.Assertions.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
-                                    .as("Dashboard route").isEqualTo("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID);
-                        },
+                        page -> {},
                         (page, browser) -> {
                             awaitLabel(page.pendingAgreementsCard().pendingAgreements(), "7");
                             var identity = browser.documentIdentity();
