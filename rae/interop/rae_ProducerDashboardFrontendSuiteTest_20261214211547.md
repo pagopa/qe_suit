@@ -2,8 +2,8 @@
 
 | Campo | Valore |
 | --- | --- |
-| Release |  |
-| Scope | NIGHTLY |
+| Release | [INTEROP]-2.26-0 RC-1 |
+| Scope | PROMO |
 | Issue Jira | https://pagopa.atlassian.net/browse/QA-19755 |
 | Data e ora | 2026-12-14T21:05:03Z |
 | Durata | 00:09:59 |
