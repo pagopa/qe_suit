@@ -75,9 +75,17 @@ url:
     accessibilita: https://form.agid.gov.it/view/94c974e0-9858-11f0-932b-b1f629ca861e
     supporto:
       base: https://uat.selfcare.pagopa.it
+    helpdesk:
+      base: https://helpdesk.hotfix.notifichedigitali.it
+      search: ${url.notifiche.helpdesk.base}/search
+      authApikey: ${url.notifiche.helpdesk.base}/auth-apikey
 
 # BackOffice dei Partner Tecnologici: abilita i test del portale PT in questo ambiente
 partner-tecnologico:
+  enabled: true
+
+# portale Helpdesk: abilita i contract test del portale in questo ambiente
+helpdesk:
   enabled: true
 
 # API di test di Selfcare per creare le deleghe PA -> PT: le deleghe di tutti gli ambienti SEND stanno sul
