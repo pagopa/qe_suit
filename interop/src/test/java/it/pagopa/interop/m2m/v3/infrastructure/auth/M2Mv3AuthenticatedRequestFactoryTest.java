@@ -99,6 +99,10 @@ class M2Mv3AuthenticatedRequestFactoryTest {
         when(tokenProvider.create(client)).thenReturn(token);
         when(proof.getJwt()).thenReturn("proof");
         when(proofService.buildDPoPProof(any(), any(), any(), any())).thenReturn(proof);
+        ObjectProvider<CurrentChannel<Channel>> channelProvider = mock(ObjectProvider.class);
+        CurrentChannel<Channel> channel = mock(CurrentChannel.class);
+        when(channelProvider.getObject()).thenReturn(channel);
+        when(channel.getCurrentLanguage()).thenReturn(Locale.ENGLISH);
         Filter passThrough = (request, response, context) -> context.next(request, response);
 
         List<String> contentTypes = new CopyOnWriteArrayList<>();
@@ -114,7 +118,8 @@ class M2Mv3AuthenticatedRequestFactoryTest {
         server.start();
         try {
             var factory = new M2Mv3AuthenticatedRequestFactory(testContextProvider, sessionProvider,
-                    new TestPolicyFilterResolver(passThrough, passThrough), tokenProvider, proofService);
+                    new TestPolicyFilterResolver(passThrough, passThrough), tokenProvider, proofService,
+                    channelProvider);
             ReflectionTestUtils.setField(factory, "basePath", "http://127.0.0.1:" + server.getAddress().getPort());
             var apiClient = ApiClient.api(ApiClient.Config.apiConfig().reqSpecSupplier(factory::create));
             String name = "Servizio caffè";

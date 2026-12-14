@@ -1,5 +1,7 @@
 package it.pagopa.interop.bff.tenant.infrastructure;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import it.pagopa.application.context.LastApiResponseStore;
 import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.TestChain;

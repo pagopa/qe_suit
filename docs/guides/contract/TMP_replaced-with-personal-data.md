@@ -563,6 +563,10 @@ Una riga di `Examples` per ciascuno di `IT_FISCAL_CODE`, `EMAIL_ADDRESS`, `IT_IB
 
 La feature sorgente contiene un solo caso WEB, per `IT_FISCAL_CODE`. Il `Given` crea la bozza via BFF; il `When` modifica soltanto la descrizione nel form della bozza e tenta un solo salvataggio via browser. Il `Then` legge subito la snackbar di errore e verifica che associ il codice fiscale al campo descrizione. Il matcher testuale è condiviso con il BFF; i controlli HTTP e la rilettura della descrizione persistita restano nel caso BFF. La variante WEB mantiene `@clean-up` e `@wait_for_qa`.
 
+Il portale aggiunge al messaggio principale una nota di assistenza su una riga separata. Il gateway WEB e il test di integrazione con PATCH simulata isolano il messaggio principale rimuovendo solo quel footer noto e l'eventuale codice che lo segue. Il matcher condiviso e le asserzioni BFF restano invariati.
+
+Il test di integrazione usa il driver gestito da `SeleniumApiAdapter` e registra il filtro sulla stessa sessione browser tramite `interceptNetwork(...)`, senza passare un driver esterno al costruttore.
+
 ## 14. Piano Cucumber BFF — import di e-service con dati personali (QA-19839)
 
 L'import `POST /import/eservices` è coperto da un test Cucumber, **non** dai contract test: nessuna factory, nessun `DynamicTest`, nessun filtro JUnit degli scenari e nessuna riga PST PII (sezioni 5 e 6). Ogni violazione richiede uno ZIP diverso, costruito a runtime dal glue tramite il Gateway.

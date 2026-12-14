@@ -26,6 +26,8 @@ public class TenantContactSteps {
     @Then("il tentativo sul contatto fallisce perché l'operazione non è ancora implementata")
     public void shouldFailBecauseContactOperationIsNotImplemented() {
         tenantUseCase.shouldFailBecauseContactOperationIsNotImplemented();
+    }
+
     @When("l'utente tenta di salvare un contatto email dell'ente inserendo un link nelle note")
     public void attemptContactEmailSaveWithHyperlinkInNotes() {
         tenantUseCase.attemptContactEmailSaveWithHyperlinkInNotes(
