@@ -25,7 +25,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class WebSendNotificationGateway implements SendNotificationGateway {
 
-    private static final Duration IUN_TIMEOUT = Duration.ofMinutes(10);
+    // in collaudo la validazione può restare in corso oltre 10 minuti
+    private static final Duration IUN_TIMEOUT = Duration.ofMinutes(20);
     private static final Duration IUN_INTERVAL = Duration.ofSeconds(15);
 
     private final CreateNotificationPage createNotificationPage;
