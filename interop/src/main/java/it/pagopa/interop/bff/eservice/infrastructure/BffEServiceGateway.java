@@ -271,7 +271,7 @@ public class BffEServiceGateway implements EServiceGateway {
             configuration.put(field.property(), sample);
             Map<String, String> assets = new LinkedHashMap<>();
             assets.put("origin-interface.yaml", "assets/origin-interface.yaml");
-            assets.put("documents/pdf-4mb.pdf", "assets/pdf-4mb.pdf");
+            assets.put("documents/pdf-4mb.pdf", "assets/allegato-a.pdf");
             return buildImportZip(configuration, assets);
         } catch (IOException e) {
             throw new UncheckedIOException("Unable to load the e-service import template", e);
