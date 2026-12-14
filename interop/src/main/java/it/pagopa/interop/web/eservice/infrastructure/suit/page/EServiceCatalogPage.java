@@ -38,7 +38,7 @@ public interface EServiceCatalogPage extends Page {
     @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root')) and contains(text(), 'Filtri')]")
     Button filtersButton();
 
-    @XPath(".//div[contains(@class, 'MuiStack-root')]")
+    @XPath("//div[contains(@class, 'MuiDrawer-root') and not(@aria-hidden='true')]")
     EServiceCatalogFiltersDrawer filtersDrawer();
 
     //Label che mostra il numero di risultati della ricerca (es. "4061 risultati")
