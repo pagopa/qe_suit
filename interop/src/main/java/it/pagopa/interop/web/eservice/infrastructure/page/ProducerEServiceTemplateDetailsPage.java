@@ -48,10 +48,10 @@ public interface ProducerEServiceTemplateDetailsPage extends Page {
     @XPath(".//button[@role='tab' and contains(.,'Enti aderenti')]")
     Button tenantsTabButton();
 
-    @XPath(".//div[@role='tabpanel' and not(@hidden) and .//h2[normalize-space()='Informazioni template']]")
+    @XPath(".//div[@role='tabpanel' and not(@hidden) and .//h2[normalize-space()='Informazioni generali']]")
     ProducerEServiceTemplateDetailsTab detailsTabPanel();
 
-    @XPath(".//div[@role='tabpanel' and not(@hidden) and not(.//h2[normalize-space()='Informazioni template'])]")
+    @XPath(".//div[@role='tabpanel' and not(@hidden) and not(.//h2[normalize-space()='Informazioni generali'])]")
     ProducerEServiceTemplateTenantsTab tenantsTabPanel();
 
     @XPath("(.//button[normalize-space()='Aggiungi attributi'])[1]")
