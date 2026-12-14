@@ -17,20 +17,20 @@ Feature: Non ereditarietà attributi IPA per AOO-UO
   L'ente principale riceve un attributo certificato IPA, una sotto unità UO (direttamente sotto l'ente senza AOO frapposte)
   non lo eredita e non può richiedere la fruizione di un e-service con quell'attributo certificato.
 
-    Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "IPA-1"
+    Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "Ministero dell'Interno"
     When <UO> tenta di creare una richiesta di fruizione verso l'e-service
     Then la richiesta di creazione fallisce come operazione errata
 
     Examples:
-      | UO         |
-      | Missing_UO |
+      | UO |
+      | Ufficio III Staff Relazioni Internazionali |
 
   @work-item:QA-19843
   Scenario Outline: [NON_INHERITED_IPA_ATTRIBUTE_2] L'ente principale riceve un attributo certificato IPA e la AOO e la sua UO non lo ereditano
   L'ente principale riceve un attributo certificato IPA, una sotto unità AOO e la sua sotto unità UO non lo ereditano
   e non possono richiedere la fruizione di un e-service con quell'attributo certificato.
 
-    Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "IPA-2"
+    Given un e-service pubblicato, creato dal Comune di Milano, con l'attributo certificato "Ministero dell'Interno"
     When <AOO> tenta di creare una richiesta di fruizione verso l'e-service
     Then la richiesta di creazione fallisce come operazione errata
 
@@ -38,5 +38,5 @@ Feature: Non ereditarietà attributi IPA per AOO-UO
     Then la richiesta di creazione fallisce come operazione errata
 
     Examples:
-      | AOO         | UO         |
-      | Missing_AOO | Missing_UO |
+      | AOO                  | UO |
+      | Comando VVF di Rieti | Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili |
