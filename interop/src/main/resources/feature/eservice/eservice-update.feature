@@ -1,6 +1,6 @@
 Feature: Modifica della descrizione di un e-service in bozza
 
-  @work-item:QA-19839 @clean-up @wait_for_qa
+  @work-item:QA-19839 @clean-up
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario Outline: [ESERVICE_DPIA_01] I dati personali di categoria <categoria> non vengono salvati nella descrizione
     Un erogatore prova a inserire dati personali nella descrizione di una bozza.
@@ -28,7 +28,7 @@ Feature: Modifica della descrizione di un e-service in bozza
       | IT_DRIVER_LICENSE | Patente di prova: U12345678X               |
 
   # FIXME 10/12/2026: work in progress
-  @work-item:QA-19839 @clean-up @wait_for_qa
+  @work-item:QA-19839 @clean-up
   @channel:Given=BFF,When=WEB,Then=WEB
   Scenario: [ESERVICE_DPIA_01_FE] Il portale segnala il codice fiscale nella descrizione della bozza
     Given i seguenti e-service in bozza:
@@ -37,7 +37,7 @@ Feature: Modifica della descrizione di un e-service in bozza
     When un admin del Comune di Milano tenta di salvare la descrizione "Codice fiscale di prova: RSSMRA80A01H501U" per la bozza dell'e-service "ES-1"
     Then la modifica della descrizione dell'e-service viene rifiutata per dati personali di categoria IT_FISCAL_CODE
 
-  @work-item:QA-19839 @clean-up @wait_for_qa
+  @work-item:QA-19839 @clean-up
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario Outline: [ESERVICE_DPIA_02] Un valore simile a un dato di categoria <categoria> ma non conforme alla sua struttura viene salvato nella descrizione
     Un erogatore inserisce nella descrizione di una bozza un valore che somiglia a un dato personale

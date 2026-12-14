@@ -4,7 +4,7 @@ Feature: Rifiuto dell'importazione di un e-service con dati personali
   Background:
     Given un admin appartenente all'erogatore Comune di Milano
 
-  @work-item:QA-19839 @clean-up @wait_for_qa
+  @work-item:QA-19839 @clean-up
   Scenario Outline: [ESERVICE_IMPORT_DPIA_01] Rifiuto dell'importazione per dati personali nel campo <campo>
     Un erogatore prova a importare un e-service con dati personali nel nome o nella descrizione, un campo alla volta.
     Il sistema segnala il tipo di dato e il campo da correggere, senza aggiungere il servizio al catalogo.
