@@ -79,8 +79,35 @@ public enum Tenant {
             "Sogessur",
             UUID.fromString("4c193f7f-40ac-4754-9bb3-7c99c4f38a4a"),
             UUID.fromString("5a4e32bf-3c3d-4a5f-b5ba-1ea105e95f51"),
-            "IVASS",              // TODO confermare da config reale
-            "TODO_EXTERNAL_ID"    // TODO sostituire con valore reale
+            "PDND_INFOCAMERE",
+            "07420570967"
+    ),
+    MINISTERO_DELL_INTERNO(
+            PA,
+            "Ministero dell'Interno",
+            "Ministero dell'Interno",
+            UUID.fromString("68fad5f6-6284-4a3c-9fab-a85436ddfb6e"),
+            UUID.fromString("f668d0aa-ce8b-4aac-aaa9-3cec5da92ee0"),
+            "IPA",
+            "m_it"
+    ),
+    COMANDO_VVF_DI_RIETI(
+            PA,
+            "Comando VVF di Rieti",
+            "Comando VVF di Rieti",
+            UUID.fromString("a3e55f11-da1f-43d0-9b8e-f7b6a7332e66"),
+            UUID.fromString("847fb225-a412-4c86-bd8e-b74659416bbe"),
+            "IPA",
+            "A75921C"
+    ),
+    COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI(
+            PA,
+            "Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili",
+            "Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili",
+            UUID.fromString("3f521cc5-88cb-4627-96ee-66c0867240c9"),
+            UUID.fromString("af6d3cc8-8b13-426a-a385-258221bb017d"),
+            "IPA",
+            "QT5A0O"
     );
 
     private final TenantKind tenantType;
