@@ -21,6 +21,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -50,6 +51,7 @@ public class WebConsumerAgreementUpdatePageContractTest {
      * header, general info, verified/declared attribute sections, certified attributes drawer
      * and footer action buttons for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerAgreementUpdatePageContract() {
         EService eservice = interopJourney
@@ -85,13 +87,11 @@ public class WebConsumerAgreementUpdatePageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            //--Start assertions for QA-18872 - QA-19844
                             WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste");
                             WebNavigationAssertions.isBreadcrumbsAbsent();
                             Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                             Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                             Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-                            //--End assertions for QA-18872 - QA-19844
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
                                     .isEqualTo("Gestisci richiesta di fruizione");

@@ -16,6 +16,7 @@ import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -44,6 +45,7 @@ public class WebProducerPurposesListPageContractTest {
      * Verifies that the producer purposes list page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerPurposesListPageContract() {
         return webContractValidator
@@ -63,7 +65,6 @@ public class WebProducerPurposesListPageContractTest {
                         },
                         page -> assertSoftly(softly -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
@@ -71,7 +72,6 @@ public class WebProducerPurposesListPageContractTest {
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
                                             .isEqualTo("Visualizza e gestisci le finalità che descrivono come gli enti tratteranno i dati scambiati con i tuoi e-service.");
-                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.purposeNameFilterLabel().read())
                                             .as("Purpose name filter label")

@@ -12,6 +12,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -34,6 +35,7 @@ public class WebMyInteropApiClientPageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private static final String EXPECTED_BREADCRUMBS_PATH = "Gestione dei client/Client Interoperabilità";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -48,7 +50,6 @@ public class WebMyInteropApiClientPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
@@ -57,7 +58,6 @@ public class WebMyInteropApiClientPageContractTest {
                                     Assertions.assertThat(page.title().read()).as("The page title must be correct").isEqualTo("I miei client Interoperabilità");
                                     Assertions.assertThat(page.description().read()).as("The page description must be present").isNotBlank();
                                     Assertions.assertThat(page.description().read()).as("The page description must be correct").isEqualTo("Crea e gestisci i client Interoperabilità che ti permettono di usare le API della piattaforma PDND.");
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

@@ -17,6 +17,7 @@ import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerMyPurp
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -39,6 +40,7 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
     private final InteropJourney interopJourney;
     private static final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/I miei template finalità/Gestisci template";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         var purposeTemplate = interopJourney
@@ -60,7 +62,6 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
                                 },
                                 page -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
@@ -68,7 +69,6 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
                                     String pageTitle = page.title().read();
                                     Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo(purposeTemplate.getTitle());
-                                     //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

@@ -17,6 +17,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -41,6 +42,7 @@ public class WebMyEServiceApiClientCreatePageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -55,15 +57,12 @@ public class WebMyEServiceApiClientCreatePageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     WebNavigationAssertions.isActionLinkAbsent(BACK_TO_CLIENTS_LABEL);
                                     WebNavigationAssertions.isBreadcrumbsAbsent();
                                     Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                                     Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                                     Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
                                     assertExitDialog(page);
-                                    //--End assertions for QA-18872 - QA-19844
-
                                 }
                         )
                 ));

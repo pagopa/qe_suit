@@ -13,6 +13,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -36,6 +37,7 @@ public class WebDevToolsPageContractTest {
 
     private static final String EXPECTED_TITLE = "Strumenti per lo sviluppo";
     private static final String EXPECTED_SUBTITLE = "Controlli e verifiche utili prima di pubblicare, fruire o integrare un e-service.";
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -47,11 +49,9 @@ public class WebDevToolsPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     WebNavigationAssertions.isBreadcrumbsAbsent();
                                     Assertions.assertThat(page.pageTitle().read()).as("The page title must be correct").isEqualTo(EXPECTED_TITLE);
                                     Assertions.assertThat(page.pageSubtitle().read()).as("The page subtitle must be correct").isEqualTo(EXPECTED_SUBTITLE);
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

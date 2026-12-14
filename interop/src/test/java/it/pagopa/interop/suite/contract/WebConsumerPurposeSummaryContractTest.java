@@ -25,6 +25,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
@@ -80,6 +81,7 @@ public class WebConsumerPurposeSummaryContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForToCompileRAWithReviewer() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_to_compile");
@@ -113,6 +115,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 ));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForToApproveRAWithReviewers() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_to_approve");
@@ -149,6 +152,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 ));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForApprovedRAWithReviewers() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_approved");
@@ -192,6 +196,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 ));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForRejectedRA() {
         User reviewer = User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER);
@@ -229,6 +234,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 )));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForApprovalToRequestRA() {
         User reviewer = User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER);
@@ -268,6 +274,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 )));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForAdminWritesAdminSigns() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_admin");
@@ -334,13 +341,11 @@ public class WebConsumerPurposeSummaryContractTest {
     }
 
     private void assertHeaderAndNavigation(ConsumerPurposeSummaryPage page) {
-        //--Start assertions for QA-18872 - QA-19844
         WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
         WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-        //--End assertions for QA-18872 - QA-19844
 
         page.pageTitle().readAndAssert(EXPECTED_PAGE_TITLE);
         page.statusChip().text().readAndAssert(EXPECTED_STATUS_CHIP);

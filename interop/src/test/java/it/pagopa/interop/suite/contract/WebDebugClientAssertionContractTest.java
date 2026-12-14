@@ -12,6 +12,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -35,6 +36,7 @@ public class WebDebugClientAssertionContractTest {
 
     private static final String EXPECTED_BREADCRUMBS_PATH = "Strumenti per lo sviluppo/Debug client assertion";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> shouldValidateDebugClientAssertionForm() {
         return webContractValidator
@@ -53,7 +55,6 @@ public class WebDebugClientAssertionContractTest {
                         page -> {
                         },
                         page -> {
-                            //--Start assertions for QA-18872 - QA-19844
                             page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
 
                             Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
@@ -62,7 +63,6 @@ public class WebDebugClientAssertionContractTest {
                             Assertions.assertThat(page.pageTitle().read()).as("The page title must be correct").isEqualTo("Debug della client assertion");
                             Assertions.assertThat(page.subtitle().read()).as("The page subtitle must be correct")
                                     .isEqualTo("Usa il simulatore per verificare la richiesta del voucher e individuare eventuali errori.");
-                            //--End assertions for QA-18872 - QA-19844
                         }
                 ),
 

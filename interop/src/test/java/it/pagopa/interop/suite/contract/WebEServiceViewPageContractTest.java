@@ -17,6 +17,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -42,6 +43,7 @@ public class WebEServiceViewPageContractTest {
      * Verifies that the e-service view page shows the expected
      * breadcrumbs, title.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         final var eService = interopJourney
@@ -63,7 +65,6 @@ public class WebEServiceViewPageContractTest {
                                 },
                                 page -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
@@ -71,7 +72,6 @@ public class WebEServiceViewPageContractTest {
                                     WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
                                     String pageTitle = page.pageTitle().read();
                                     Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo(eService.getName());
-                                    //--End assertions for QA-18872 - QA-19844
 
                                 }
                         )

@@ -13,6 +13,7 @@ import it.pagopa.interop.web.notification.infrastructure.page.NotificationDetail
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -37,6 +38,7 @@ public class WebNotificationDetailPageContractTest {
     private final Tenant tenant = Tenant.COMUNE_DI_MILANO;
     private static final String EXPECTED_MANUAL_LINK_HREF = "https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/notifiche";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
              return webContractValidator
@@ -48,7 +50,6 @@ public class WebNotificationDetailPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
@@ -63,7 +64,6 @@ public class WebNotificationDetailPageContractTest {
                                     Assertions.assertThat(page.manualLink().getHref())
                                             .as("Manual link href should be correct")
                                             .isEqualTo(EXPECTED_MANUAL_LINK_HREF);
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

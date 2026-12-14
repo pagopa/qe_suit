@@ -29,6 +29,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -67,6 +68,7 @@ public class WebProducerEServiceSummaryContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> summaryPageContractTests() {
         EService eService = prepareDraft();
@@ -119,13 +121,11 @@ public class WebProducerEServiceSummaryContractTest {
     }
 
     private void assertHeaderAndBreadcrumbs(ProducerEServiceSummaryPage page) {
-        //--Start assertions for QA-18872 - QA-19844
         WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
         WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
-        //--End assertions for QA-18872 - QA-19844
 
         // ES-SUMM-06 - Verify that the page title is present and populated
         assertThat(page.pageTitle().get().isPresent()).as("Titolo e-service presente").isTrue();

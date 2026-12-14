@@ -31,6 +31,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -86,6 +87,7 @@ class WebConsumerPurposeEditPageContractTest {
 
     private final Tenant tenant = Tenant.SOGECAP;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Consumer Purpose Edit Page - Visual and Copy Contract")
     Stream<DynamicTest> verifyConsumerPurposeEditPageContract() {
@@ -110,20 +112,16 @@ class WebConsumerPurposeEditPageContractTest {
                                             assertGeneralInfoCard(page);
                                             assertApiCallsEstimateCard(page);
                                             assertFooterActions(page);
-                                            //--Start assertions for QA-18872 - QA-19844
                                             assertExitDialog(page);
-                                            //--End assertions for QA-18872 - QA-19844
                                         })));
     }
 
     private void assertHeaderAndStepper(ConsumerPurposeEditPage page) {
-        //--Start assertions for QA-18872 - QA-19844
         WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
         WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-        //--End assertions for QA-18872 - QA-19844
 
         page.pageTitle().readAndAssert(PAGE_TITLE);
         page.mandatoryFieldsNote().readAndAssert(MANDATORY_FIELDS_NOTE);

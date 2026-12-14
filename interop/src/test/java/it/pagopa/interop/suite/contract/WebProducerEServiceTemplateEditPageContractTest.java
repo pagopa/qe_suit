@@ -42,6 +42,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -100,6 +101,7 @@ class WebProducerEServiceTemplateEditPageContractTest {
     private static final String OPENAPI_FIXTURE_RESOURCE = "assets/eservice-template/openapi3-riferimenti.yaml";
     private static final String OPENAPI_FIXTURE_FILENAME = "Specifica API";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Contract test for ProducerEServiceTemplateEditPage")
     Stream<DynamicTest> producerEServiceTemplateEditPageContractTest() {
@@ -124,14 +126,10 @@ class WebProducerEServiceTemplateEditPageContractTest {
                                         "Verify initial static state, copy, and Signal Hub card on ProducerEServiceTemplateEditPage",
                                         page -> {},
                                         page -> {
-                                            //--Start assertions for QA-18872 - QA-19844
                                             assertBreadcrumbs(page);
-                                            //--End assertions for QA-18872 - QA-19844
                                             assertStepper(page);
                                             assertInfoStep(page.generalInfoStep());
-                                            //--Start assertions for QA-18872 - QA-19844
                                             assertExitDialog(page);
-                                            //--End assertions for QA-18872 - QA-19844
                                         })));
     }
 
@@ -282,13 +280,11 @@ class WebProducerEServiceTemplateEditPageContractTest {
     }
 
     private void assertBreadcrumbs(ProducerEServiceTemplateEditPage page) {
-        //--Start assertions for QA-18872 - QA-19844
         WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
         WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
-        //--End assertions for QA-18872 - QA-19844
         assertThat(page.pageTitle().get(Gettable.FindPolicy.VISIBLE))
                 .as("Page title must be present and VISIBLE in DOM")
                 .isPresent();

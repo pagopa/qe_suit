@@ -18,6 +18,7 @@ import it.pagopa.interop.web.purpose_template.infrastructure.page.PurposeTemplat
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -44,6 +45,7 @@ public class WebPurposeTemplateCreationSummaryPageContractTest {
     private final InteropJourney interopJourney;
     private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/template-finalita";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         var purposeTemplateId = interopJourney
@@ -66,13 +68,11 @@ public class WebPurposeTemplateCreationSummaryPageContractTest {
                                 },
                                 page -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
                                     WebNavigationAssertions.isBreadcrumbsAbsent();
                                     Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                                     Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                                     Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

@@ -28,6 +28,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.env.Environment;
@@ -77,6 +78,7 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     private ProducerKeychainRef createdKeychain;
     private String createdKeyId;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerKeychainPublicKeyDetailsPageContract() {
         Fixture fixture = prepareFixture();
@@ -133,7 +135,6 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     }
 
     private void assertInitialState(ProducerKeychainPublicKeyDetailsPage page, Fixture fixture) {
-        //--Start assertions for QA-18872 - QA-19844
         page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
         WebNavigationAssertions.isActionLinkAbsent("Torna ai tuoi portachiavi");
 

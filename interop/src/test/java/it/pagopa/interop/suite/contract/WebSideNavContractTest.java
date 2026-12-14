@@ -15,6 +15,7 @@ import it.frontend.e2e.framework.core.capability.core.Gettable;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -45,6 +46,7 @@ public class WebSideNavContractTest {
     // | [Catalogo e-service, Notifiche] | [Fruizione ... Strumenti per lo sviluppo] | [Utenti, Gruppi]
     private static final Map<String, List<String>> ADMIN_MENU = adminMenu();
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> sideNavMustShowExpectedEntriesForAdmin() {
         return webContractValidator
@@ -58,7 +60,6 @@ public class WebSideNavContractTest {
                                 page -> {
                                     SideNav sideNav = page.sideNav();
                                     sideNav.assertLoaded();
-                                    //--Start assertions for QA-18872 - QA-19844
                                     Assertions.assertThat(sideNav.dividers())
                                             .as("Menu sections must be separated by horizontal lines")
                                             .hasSize(EXPECTED_SECTION_SEPARATORS);
@@ -67,7 +68,6 @@ public class WebSideNavContractTest {
                                             .containsExactlyEntriesOf(ADMIN_MENU);
                                     Assertions.assertThat(sideNav.notificationsBadge().exists(Gettable.FindPolicy.PRESENT))
                                             .as("Notifications entry must show a badge").isTrue();
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

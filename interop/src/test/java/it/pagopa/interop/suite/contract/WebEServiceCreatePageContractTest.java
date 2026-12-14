@@ -24,6 +24,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -89,6 +90,7 @@ public class WebEServiceCreatePageContractTest {
      *
      * @return a stream containing the dynamic test of the initial page contracts
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Verify visual and contractual state of the initial e-service creation page")
     Stream<DynamicTest> initialCreatePageContractMustBeCompliant() {
@@ -107,9 +109,7 @@ public class WebEServiceCreatePageContractTest {
                                     assertDelegationsSection(form.delegationsSection());
                                     assertSignalHubSection(form.signalHubSection());
                                     assertSubmitAction(page);
-                                    //--Start assertions for QA-18872 - QA-19844
                                     assertExitDialog(page);
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));
@@ -120,13 +120,11 @@ public class WebEServiceCreatePageContractTest {
      * @param page the e-service creation page
      */
     private void assertBreadcrumbAndStepper(EServiceCreatePage page) {
-        //--Start assertions for QA-18872 - QA-19844
         WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
         WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-        //--End assertions for QA-18872 - QA-19844
 
         page.title().readAndAssert(PAGE_TITLE);
         assertStepper(page);

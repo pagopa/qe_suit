@@ -12,6 +12,7 @@ import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.Consumer
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -36,6 +37,7 @@ public class WebConsumerMyPurposeTemplatePageContractTest {
      * Verifies that the consumer purpose template catalog page shows the expected
      * breadcrumbs, title, description, and filter labels for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -51,7 +53,6 @@ public class WebConsumerMyPurposeTemplatePageContractTest {
                                 },
                                 myPurposeTemplateCatalogPage -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     myPurposeTemplateCatalogPage.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(myPurposeTemplateCatalogPage.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
@@ -60,7 +61,6 @@ public class WebConsumerMyPurposeTemplatePageContractTest {
                                     Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo("I miei template di finalità");
                                     String pageDescription = myPurposeTemplateCatalogPage.description().read();
                                     Assertions.assertThat(pageDescription).as("The page description must be corrected").isEqualTo("Crea e condividi un template di finalità per aiutare altri enti a compilare più facilmente l’analisi del rischio.");
-                                    //--End assertions for QA-18872 - QA-19844
 
                                 }
                         )

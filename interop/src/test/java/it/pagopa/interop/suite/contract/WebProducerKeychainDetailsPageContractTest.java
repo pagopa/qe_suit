@@ -29,10 +29,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.SoftAssertions;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.*;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -126,6 +123,7 @@ public class WebProducerKeychainDetailsPageContractTest {
      * ({@code /erogazione/portachiavi/:keychainId}) in un unico {@link WebScenario}, dopo aver
      * predisposto un portachiavi erogatore via BFF con l'utente amministratore corrente.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Producer keychain details page UI contract")
     Stream<DynamicTest> producerKeychainDetailsPageContract() {
@@ -177,10 +175,8 @@ public class WebProducerKeychainDetailsPageContractTest {
             ProducerKeychainDetailsPage page,
             ProducerKeychain createdKeychain
     ) {
-        //--Start assertions for QA-18872 - QA-19844
         page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
         WebNavigationAssertions.isActionLinkAbsent("Torna ai tuoi portachiavi");
-        //--End assertions for QA-18872 - QA-19844
         softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
                 .as("HDR-02: Breadcrumbs visible")
                 .isTrue();

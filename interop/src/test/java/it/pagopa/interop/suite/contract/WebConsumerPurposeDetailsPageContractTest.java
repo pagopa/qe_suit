@@ -18,6 +18,7 @@ import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsP
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -46,6 +47,7 @@ public class WebConsumerPurposeDetailsPageContractTest {
      * Verifies that the consumer purpose details page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerPurposeDetailsPageContract() {
         Purpose purpose = interopJourney
@@ -71,14 +73,11 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-
-                            //--Start assertions for QA-18872 - QA-19844
                             page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                             WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
                             softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                     .as("Breadcrumbs should be present and in the correct order")
                                     .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
-                            //--End assertions for QA-18872 - QA-19844
 
                             softly.assertThat(page.purposeTitle().read())
                                             .as("Purpose title")

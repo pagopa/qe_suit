@@ -12,6 +12,7 @@ import it.pagopa.interop.web.notification.infrastructure.page.NotificationPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -33,6 +34,7 @@ public class WebNotificationPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -48,14 +50,12 @@ public class WebNotificationPageContractTest {
                                 },
                                 page -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     Assertions.assertThat(page.title().read()).as("The page title must be correct").isEqualTo("Notifiche");
                                     Assertions.assertThat(page.subtitle().read()).as("The page description must be correct").isEqualTo("Qui trovi le notifiche per le attività del tuo ente, ma anche quelle relative alle deleghe.");
                                     Assertions.assertThat(page.manageNotifications().isDisabled())
                                             .as("Manage Notifications button must be enabled")
                                             .isFalse();
                                     page.manageNotifications().readAndAssert("Gestisci notifiche");
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

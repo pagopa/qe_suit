@@ -21,6 +21,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.openqa.selenium.Keys;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -44,6 +45,7 @@ public class WebConsumerPurposeCreateWithoutTemplatePageContractTest {
     /**
      * Verifies that the consumer purpose create page shows the expected elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerPurposeCreatePageContract() {
         interopJourney
@@ -70,13 +72,11 @@ public class WebConsumerPurposeCreateWithoutTemplatePageContractTest {
                         },
                         page -> {
                             assertSoftly(softly -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
                                     WebNavigationAssertions.isBreadcrumbsAbsent();
                                     Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                                     Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                                     Assertions.assertThat(page.exitLink().getHref().toString()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.mandatoryFieldsLabel().read())
                                             .as("Mandatory fields label")
@@ -152,9 +152,7 @@ public class WebConsumerPurposeCreateWithoutTemplatePageContractTest {
                                             .as("Create draft button")
                                             .isEqualTo("Crea bozza");
                                 });
-                            //--Start assertions for QA-18872 - QA-19844
                             assertExitDialog(page);
-                            //--End assertions for QA-18872 - QA-19844
 
                         }
                         ));

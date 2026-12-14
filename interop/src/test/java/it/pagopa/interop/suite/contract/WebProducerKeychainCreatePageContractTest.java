@@ -23,6 +23,7 @@ import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -84,6 +85,7 @@ public class WebProducerKeychainCreatePageContractTest {
      * ({@code /erogazione/portachiavi/crea}) in un unico {@link WebScenario}, dopo aver
      * predisposto un portachiavi erogatore via BFF con l'utente amministratore corrente.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Producer keychain create page UI contract")
     Stream<DynamicTest> producerKeychainCreatePageContract() {
@@ -107,15 +109,12 @@ public class WebProducerKeychainCreatePageContractTest {
                     assertFooterAndClosedDrawerInitialState(softly, page);
                     assertDrawerAndMembersTableInteraction(softly, page);
                     assertClientSideValidations(softly, page);
-                    //--Start assertions for QA-18872 - QA-19844
                     WebNavigationAssertions.isActionLinkAbsent(BACK_TO_KEYCHAINS_LABEL);
                     WebNavigationAssertions.isBreadcrumbsAbsent();
                     Assertions.assertThat(page.exitLink().exists(FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                     Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                     Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(PROVIDE_KEYCHAINS_HREF);
                     assertExitDialog(page);
-                    //--End assertions for QA-18872 - QA-19844
-
                 })
         );
     }

@@ -16,6 +16,7 @@ import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.Consumer
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -42,6 +43,7 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
      * Verifies that the consumer purpose template catalog page shows the expected
      * breadcrumbs, title, description, and filter labels for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -57,7 +59,6 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
                                 },
                                 purposeTemplateCatalogPage -> {
 
-                                    //--Start assertions for QA-18872 - QA-19844
                                     purposeTemplateCatalogPage.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(purposeTemplateCatalogPage.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
@@ -66,8 +67,6 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
                                     Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo("Tutti i template di finalità");
                                     String pageDescription = purposeTemplateCatalogPage.getDescription();
                                     Assertions.assertThat(pageDescription).as("The page description must be corrected").isEqualTo("Qui trovi i template di finalità creati e condivisi da tutti gli enti: usali per creare una finalità che include un’analisi del rischio precompilata.");
-                                    //--End assertions for QA-18872 - QA-19844
-
 
 
                                     purposeTemplateCatalogPage.nameFilter().label().readAndAssert("Cerca per nome");

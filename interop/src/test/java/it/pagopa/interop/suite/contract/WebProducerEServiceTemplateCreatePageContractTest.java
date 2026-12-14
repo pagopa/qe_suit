@@ -27,6 +27,7 @@ import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -86,6 +87,7 @@ class WebProducerEServiceTemplateCreatePageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Producer e-service template create page UI contract")
     Stream<DynamicTest> producerEServiceTemplateCreatePageContract() {
@@ -110,9 +112,7 @@ class WebProducerEServiceTemplateCreatePageContractTest {
                     assertDetailsDynamicInteractions(softly, page);
                     assertClientSideValidations(softly, page);
 
-                    //--Start assertions for QA-18872 - QA-19844
                     assertExitDialog(page);
-                    //--End assertions for QA-18872 - QA-19844
                 })
         );
     }
@@ -154,13 +154,11 @@ class WebProducerEServiceTemplateCreatePageContractTest {
             SoftAssertions softly,
             ProducerEServiceTemplateCreatePage page
     ) {
-        //--Start assertions for QA-18872 - QA-19844
         WebNavigationAssertions.isActionLinkAbsent("Torna ai template");
         WebNavigationAssertions.isBreadcrumbsAbsent();
         Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
         Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
         Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
-        //--End assertions for QA-18872 - QA-19844
 
         softly.assertThat(page.pageTitle().exists(FindPolicy.VISIBLE))
                 .as("HDR-01: Page title h1 visible")

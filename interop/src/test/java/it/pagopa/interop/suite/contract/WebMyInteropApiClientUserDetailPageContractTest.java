@@ -17,6 +17,7 @@ import it.pagopa.utils.RandomUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -42,6 +43,7 @@ public class WebMyInteropApiClientUserDetailPageContractTest {
 
     private static final String EXPECTED_BREADCRUMBS_PATH = "Gestione dei client/Client Interoperabilità/Gestisci client Interoperabilità/Gestisci utente";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         User admin = User.getTenantAdmin(Tenant.COMUNE_DI_MILANO);
@@ -55,14 +57,12 @@ public class WebMyInteropApiClientUserDetailPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     WebNavigationAssertions.isActionLinkAbsent("Torna alla lista dei client");
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
                                     Assertions.assertThat(page.title().read()).as("The page title must be correct").isEqualTo("Sisti Mattia");
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

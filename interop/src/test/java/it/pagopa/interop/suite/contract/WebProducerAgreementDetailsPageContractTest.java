@@ -18,6 +18,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerAgreementDetai
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -45,6 +46,7 @@ public class WebProducerAgreementDetailsPageContractTest {
      * Verifies that the producer agreement details page shows the expected actions,
      * general information and requested-attribute sections for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerAgreementDetailsPageContract() {
         Agreement agreement = interopJourney
@@ -69,13 +71,11 @@ public class WebProducerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
                                             .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                                     WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
-                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.statusChip().text().read())
                                             .as("Status chip")

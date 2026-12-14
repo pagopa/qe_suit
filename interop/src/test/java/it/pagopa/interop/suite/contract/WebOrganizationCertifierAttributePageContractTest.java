@@ -18,6 +18,7 @@ import it.pagopa.interop.web.organization_profile.infrastructure.page.Organizati
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -44,6 +45,7 @@ public class WebOrganizationCertifierAttributePageContractTest {
 
     private static final String EXPECTED_BREADCRUMBS_PATH = "Profilo ente/Gestione attributi/Visualizza attributo";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         Attribute attribute = createPreconditionCertifiedAttribute();
@@ -56,14 +58,12 @@ public class WebOrganizationCertifierAttributePageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     WebNavigationAssertions.isActionLinkAbsent("Torna alla lista degli attributi");
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
                                     Assertions.assertThat(page.title().read()).as("The page title must be the attribute name").isEqualTo(attribute.getName());
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         )
                 ));

@@ -26,6 +26,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -92,6 +93,7 @@ public class WebProducerKeychainListPageContractTest {
      * description, primary action, filter, table header, pagination controls and the producer
      * keychain created as precondition for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerKeychainListPageContract() {
         User user = User.getTenantAdmin(TENANT);
@@ -125,7 +127,6 @@ public class WebProducerKeychainListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            //--Start assertions for QA-18872 - QA-19844
                             page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                             softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                     .as("E-service creation breadcrumb labels in order")
@@ -136,7 +137,6 @@ public class WebProducerKeychainListPageContractTest {
                             softly.assertThat(page.pageDescription().read())
                                     .as("Page description")
                                     .isEqualTo("Visualizza e gestisci i portachiavi associati ai tuoi e-service, e carica le chiavi pubbliche per la verifica delle risposte da parte dei fruitori.");
-                            //--End assertions for QA-18872 - QA-19844
 
                             softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.PRESENT))
                                     .as("Create new button should be present")

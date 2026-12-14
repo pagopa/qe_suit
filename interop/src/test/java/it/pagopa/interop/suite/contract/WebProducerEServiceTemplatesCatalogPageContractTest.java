@@ -19,6 +19,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -48,6 +49,7 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
      * Verifies that the producer e-service templates catalog page shows the expected
      * breadcrumbs, title, description, filters, and published template card.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerEServiceTemplatesCatalogPageContract() {
         EServiceTemplate template = interopJourney
@@ -78,7 +80,6 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
                                     );
                                 },
                                 page -> assertSoftly(softly -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
@@ -89,7 +90,6 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
                                             .isEqualTo("Con questi template, puoi creare degli e-service a partire da un modello esistente.");
-                                    //--End assertions for QA-18872 - QA-19844
 
                                     softly.assertThat(page.nameFilterInput().getLabelText())
                                             .as("Name filter label")

@@ -28,6 +28,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -51,6 +52,7 @@ public class WebEServiceContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> shouldLoadProducerEServiceList() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
@@ -65,7 +67,6 @@ public class WebEServiceContractTest {
 
                                 },
                                 page -> {
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
@@ -73,8 +74,6 @@ public class WebEServiceContractTest {
                                     Assertions.assertThat(page.description().read())
                                             .as("Page description")
                                             .isEqualTo("Crea e gestisci i tuoi e-service.");
-                                    //--End assertions for QA-18872 - QA-19844
-
                                 }
 
                         ))));
@@ -95,6 +94,7 @@ public class WebEServiceContractTest {
                         ))));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> shouldShowEServiceDetailToProducer() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
@@ -119,17 +119,16 @@ public class WebEServiceContractTest {
 
                                     page.assertLoaded();
                                     page.pageTitle().readAndAssert(eService.getName());
-                                    //--Start assertions for QA-18872 - QA-19844
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
                                             .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                                     WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste");
-                                    //--End assertions for QA-18872 - QA-19844
                                 }
                         ))));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> shouldDisplayRestInterfaceAllowedFormatsHint() {
         Tenant tenant = Tenant.COMUNE_DI_MILANO;
@@ -149,13 +148,11 @@ public class WebEServiceContractTest {
                         "formati consentiti per l'interfaccia di un e-service REST mostrati nello step specifiche tecniche",
                         page -> {
 
-                            //--Start assertions for QA-18872 - QA-19844
                             WebNavigationAssertions.isActionLinkAbsent("Torna agli e-service");
                             WebNavigationAssertions.isBreadcrumbsAbsent();
                             Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
                             Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
                             Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo("/ui/it/erogazione/e-service");
-                            //--End assertions for QA-18872 - QA-19844
 
                             page.generalDataForm().saveDraft();
                             page.thresholdAndAttributeForm().assertLoaded();
@@ -168,9 +165,7 @@ public class WebEServiceContractTest {
                 ), new WebScenario<>(
                         "modale di uscita nella pagina di modifica: 'Torna alla compilazione' mantiene la pagina, 'Esci' riporta alla lista",
                         page -> {},
-                        //--Start assertions for QA-18872 - QA-19844
                         WebEServiceContractTest::assertExitDialog
-                        //--End assertions for QA-18872 - QA-19844
 
                 )));
     }

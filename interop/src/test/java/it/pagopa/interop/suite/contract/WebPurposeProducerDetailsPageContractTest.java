@@ -22,6 +22,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -51,6 +52,7 @@ public class WebPurposeProducerDetailsPageContractTest {
      * Verifies that the producer purpose details page shows the expected header, actions,
      * general information, technical specifications and load estimate sections for the producer tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> purposeProducerDetailsPageContract() {
         EService eservice = interopJourney
@@ -81,13 +83,11 @@ public class WebPurposeProducerDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            //--Start assertions for QA-18872 - QA-19844
                             page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                             Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                     .as("E-service creation breadcrumb labels in order")
                                     .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                             WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
-                            //--End assertions for QA-18872 - QA-19844
                             softly.assertThat(page.purposeTitle().read())
                                     .as("Purpose title")
                                     .isEqualTo(purpose.getTitle());
