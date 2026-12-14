@@ -139,6 +139,41 @@ public class M2MEServiceTemplateGateway implements EServiceTemplateGateway {
     }
 
     @Override
+    public EServiceRiskAnalysis addRiskAnalysis(EServiceTemplateRef templateRef,
+        CreateEServiceTemplateRiskAnalysisCommand command) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void attemptTemplateNameUpdate(EServiceTemplateRef templateRef,
+        UpdateEServiceTemplateNameCommand command) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void attemptTemplateDescriptionUpdate(EServiceTemplateRef templateRef,
+        UpdateEServiceTemplateDescriptionCommand command) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void attemptTemplateIntendedTargetUpdate(EServiceTemplateRef templateRef,
+        UpdateEServiceTemplateIntendedTargetCommand command) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void attemptTemplateCreation(EServiceTemplateCreationCommand command) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void attemptAddRiskAnalysis(EServiceTemplateRef templateRef,
+        CreateEServiceTemplateRiskAnalysisCommand command) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public boolean supports(@NonNull Channel channel) {
         return channel == Channel.M2M_V3;
     }

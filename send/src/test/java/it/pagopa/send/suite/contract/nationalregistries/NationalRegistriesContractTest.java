@@ -164,6 +164,7 @@ public class NationalRegistriesContractTest {
                 .payload(requestFactory::digitalAddressIniPECRequestBody)
                 .targets(FuzzScenario.REMOVED, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, REQUIRED_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
+                .targets(FuzzScenario.REPLACED_WITH_WRONG_TYPE_NUMBER, OPTIONAL_FIELD_DROPPED, List.of(body -> body.getFilter().getCorrelationId()))
                 .tests();
     }
 }
