@@ -26,7 +26,7 @@ public class CommonParameterTypes {
         return M2MRole.valueOf(name);
     }
 
-    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur|Ministero dell'Interno|Comando VVF di Rieti|Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili|Ufficio III Staff Relazioni Internazionali")
+    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur|Ministero dell'Interno|Comando VVF di Rieti|Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili|Ufficio III Staff Relazioni Internazionali|Ufficio Commissario Straordinario del Governo Coordinamento iniziative antiracket e antiusura|Ufficio del Commissario Antiracket ed Usura|DLCI Ufficio Commissario Governo antiracket antiusura")
     public Tenant tenant(String tenant) {
         return Tenant.fromAlias(tenant);
     }

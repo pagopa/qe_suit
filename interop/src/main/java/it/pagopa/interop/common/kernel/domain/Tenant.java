@@ -117,6 +117,33 @@ public enum Tenant {
             UUID.fromString("17861341-6a5a-4946-a3db-e9de2fb96ae9"),
             "IPA",
             "AQ6L86"
+    ),
+    UFFICIO_COMMISSARIO_STRAORDINARIO_DEL_GOVERNO_COORDINAMENTO_INIZIATIVE_ANTIRACKET_E_ANTIUSURA(
+            PA,
+            "Ufficio Commissario Straordinario del Governo Coordinamento iniziative antiracket e antiusura",
+            "Ufficio Commissario Straordinario del Governo Coordinamento iniziative antiracket e antiusura",
+            UUID.fromString("fe9d0641-21e9-42c3-91d5-2bb16f526a79"),
+            UUID.fromString("6c4d995d-f310-4135-b101-1cd72bc4c7c4"),
+            "IPA",
+            "A39D622"
+    ),
+    UFFICIO_DEL_COMMISSARIO_ANTIRACKET_ED_USURA(
+            PA,
+            "Ufficio del Commissario Antiracket ed Usura",
+            "Ufficio del Commissario Antiracket ed Usura",
+            UUID.fromString("e63f8352-3b3d-4286-ab1e-1b05d5ef00fd"),
+            UUID.fromString("b1ed27bf-afe7-44a3-a58e-28fbf0a4c8a8"),
+            "IPA",
+            "17Q1F5"
+    ),
+    DLCI_UFFICIO_COMMISSARIO_GOVERNO_ANTIRACKET_ANTIUSURA(
+            PA,
+            "DLCI Ufficio Commissario Governo antiracket antiusura",
+            "DLCI Ufficio Commissario Governo antiracket antiusura",
+            UUID.fromString("0db739ae-6301-4c18-a60b-aab4f40a4258"),
+            UUID.fromString("4e7f4937-691e-4976-a506-7dd82a6b2444"),
+            "IPA",
+            "NXX0NS"
     );
 
     private final TenantKind tenantType;
