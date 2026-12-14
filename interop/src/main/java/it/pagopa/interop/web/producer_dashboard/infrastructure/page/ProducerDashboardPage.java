@@ -62,8 +62,10 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//table[@aria-label='E-service']")
     Table saturationTable();
 
+    @XPath(".//section[@aria-labelledby='dashboard-thresholds-title']//*[@id='rows-per-page-select' or @id='items-per-page-select' or (@role='combobox' and ancestor::*[@data-testid='items-per-page-select'])]")
     PageSize saturationPreviewSize();
 
+    @XPath(".//section[@aria-labelledby='dashboard-thresholds-title']//nav[contains(@class, 'MuiPagination-root')]")
     Pagination saturationPagination();
 
     @XPath(".//button[normalize-space(.)='Vai a tutti i consumi previsti']")
@@ -98,7 +100,13 @@ public interface ProducerDashboardPage extends Page {
     @XPath(".//table[@aria-label='Nome e-service']")
     Table archivingTable();
 
-    @XPath(".//table[@aria-label='Nome e-service']//button[starts-with(@aria-label, 'Vedi la versione ') or starts-with(@aria-label, 'Vai alla lista e-service')]")
+    @XPath(".//section[@aria-labelledby='dashboard-archiving-title']//*[@id='rows-per-page-select' or @id='items-per-page-select' or (@role='combobox' and ancestor::*[@data-testid='items-per-page-select'])]")
+    PageSize archivingPageSize();
+
+    @XPath(".//section[@aria-labelledby='dashboard-archiving-title']//nav[contains(@class, 'MuiPagination-root')]")
+    Pagination archivingPagination();
+
+    @XPath(".//table[@aria-label='Nome e-service']//button[starts-with(@aria-label, 'Vai alle richieste di fruizione ricevute per ')]")
     List<Button> archivingDetailButtons();
 
     default Button archivingDetailButton(String eserviceName) {

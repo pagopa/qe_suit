@@ -461,15 +461,20 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
                             awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "120%");
                             page.changeVersionButton().click();
-                            var drawer = page.versionSelectorDrawer();
-                            drawer.versionSelect().click();
-                            drawer.versionOptions().stream().filter(option -> option.getMenuText().matches("(?s).*\\b2\\b.*"))
+                            PollingUtils.pollUntil(() -> page.versionDialogLinks().stream()
+                                            .anyMatch(link -> "Versione 2".equals(link.read())),
+                                    Boolean.TRUE::equals, "La versione 2 non compare nel dialog Stato versioni");
+                            page.versionDialogLinks().stream().filter(link -> "Versione 2".equals(link.read()))
                                     .findFirst().orElseThrow().click();
-                            drawer.confirmButton().click();
                         },
                         (page, browser) -> {
-                            assertThat(URI.create(browser.getLocation().getUrl()).getPath()).endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID);
-                            assertThat(page.monitoringTab().isActive()).isTrue();
+                            String target = "/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID;
+                            PollingUtils.pollUntil(() -> URI.create(browser.getLocation().getUrl()).getPath(),
+                                    path -> path.endsWith(target), "Il dialog non ha aperto il descriptor 2");
+                            PollingUtils.pollUntil(() -> String.valueOf(page.changeVersionButton().read()).strip(),
+                                    "2"::equals, "Il dettaglio non mostra la versione 2");
+                            assertThat(page.monitoringTab().isActive())
+                                    .as("Il cambio versione deve preservare la tab Monitoraggio").isTrue();
                             assertThat(awaitLabel(page.totalConsumptionCard().consumptionPercentage(), "50%")).isEqualTo("50%");
                             assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo("400/800");
                             assertThat(awaitLabel(page.pendingPurposesCard().newPurposesAwaitingApproval(), "2")).isEqualTo("2");

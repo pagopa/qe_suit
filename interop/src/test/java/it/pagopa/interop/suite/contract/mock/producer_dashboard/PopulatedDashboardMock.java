@@ -146,7 +146,7 @@ public class PopulatedDashboardMock implements ApiMockScenario {
         return rows.stream().skip(offset).limit(limit).toList();
     }
 
-    private void mockDashboardArchiving(ApiMockBuilder mock) {
+    protected void mockDashboardArchiving(ApiMockBuilder mock) {
         var rows = List.of(
                 wholeEServiceArchiving("Catasto", 6, 9),
                 versionArchiving("Tributi", "2", 5, 15),

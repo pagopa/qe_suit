@@ -28,8 +28,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("Panoramica erogatore - Paginazione")
 @Description("""
-        Come erogatore, voglio scegliere quanti risultati consultare nell'anteprima
-        dei consumi previsti e scorrere le pagine, senza lasciare la panoramica.
+        La panoramica mostra cinque consumi previsti senza paginazione.
+        La tabella di archiviazione permette di cambiare limite e pagina indipendentemente.
 
         """)
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -45,84 +45,83 @@ public class WebProducerDashboardPaginationContractTest {
 
     @TestFactory
     @ApiMock(DashboardPaginationMock.TenResultsMock.class)
-    @DisplayName("Anteprima da dieci risultati")
-    @Description("""
-            Selezionando dieci risultati, il BFF riceve offset 0 e limit 10
-            e la tabella mostra le prime dieci versioni in ordine decrescente.
-            """)
-    Stream<DynamicTest> selectTenResults() {
-        return webContractValidator
-                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
-                .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
-                        "L'erogatore amplia l'anteprima da cinque a dieci risultati",
-                        page -> {
-                            assertPreview(page, 5, 0);
-                            page.saturationPreviewSize().setSize(10);
-                        },
-                        page -> assertPreview(page, 10, 0))));
+    @DisplayName("Archiviazione: dieci risultati")
+    @Description("La dimensione 10 richiede offset 0 e limit 10; l'anteprima dei consumi rimane invariata.")
+    Stream<DynamicTest> selectTenArchivingResults() {
+        return archivingScenario("Archiviazione: dieci risultati", page -> page.archivingPageSize().setSize(10), 10, 0);
     }
 
     @TestFactory
     @ApiMock(DashboardPaginationMock.FifteenResultsMock.class)
-    @DisplayName("Anteprima da quindici risultati")
-    @Description("""
-            Selezionando quindici risultati, il BFF riceve offset 0 e limit 15
-            e la tabella mostra le prime quindici versioni in ordine decrescente.
-            """)
-    Stream<DynamicTest> selectFifteenResults() {
-        return webContractValidator
-                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
-                .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
-                        "L'erogatore amplia l'anteprima da cinque a quindici risultati",
-                        page -> {
-                            assertPreview(page, 5, 0);
-                            page.saturationPreviewSize().setSize(15);
-                        },
-                        page -> assertPreview(page, 15, 0))));
+    @DisplayName("Archiviazione: quindici risultati")
+    @Description("La dimensione 15 richiede offset 0 e limit 15; l'anteprima dei consumi rimane invariata.")
+    Stream<DynamicTest> selectFifteenArchivingResults() {
+        return archivingScenario("Archiviazione: quindici risultati", page -> page.archivingPageSize().setSize(15), 15, 0);
     }
 
     @TestFactory
     @ApiMock(DashboardPaginationMock.NextPageMock.class)
-    @DisplayName("Pagina successiva dell'anteprima")
-    @Description("""
-            Passando alla pagina successiva con cinque risultati per pagina,
-            il BFF riceve offset 5 e limit 5 e la tabella mostra le versioni successive.
-            """)
-    Stream<DynamicTest> nextPreviewPage() {
-        return webContractValidator
-                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
-                .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
-                        "L'erogatore consulta le successive cinque versioni",
-                        page -> {
-                            assertPreview(page, 5, 0);
-                            page.saturationPagination().goNext();
-                        },
-                        page -> assertPreview(page, 5, 5))));
+    @DisplayName("Archiviazione: pagina successiva")
+    @Description("La seconda pagina richiede offset 5 e limit 5 e mostra le cinque versioni successive.")
+    Stream<DynamicTest> nextArchivingPage() {
+        return archivingScenario("Archiviazione: pagina successiva", page -> page.archivingPagination().goNext(), 5, 5);
     }
 
     @TestFactory
     @ApiMock(DashboardPaginationMock.ResetOffsetMock.class)
-    @DisplayName("Cambio dimensione dalla seconda pagina")
-    @Description("""
-            Modificando il numero di risultati dalla seconda pagina,
-            la richiesta torna a offset 0 e la tabella mostra le prime dieci versioni.
-            """)
-    Stream<DynamicTest> resetOffsetWhenChangingSize() {
+    @DisplayName("Archiviazione: cambio dimensione dalla seconda pagina")
+    @Description("Il cambio dimensione dalla seconda pagina torna a offset 0; la saturazione non viene paginata.")
+    Stream<DynamicTest> resetArchivingOffsetWhenChangingSize() {
+        return archivingScenario("Archiviazione: cambio dimensione dalla seconda pagina", page -> {
+            page.archivingPagination().goNext();
+            assertArchiving(page, 5, 5);
+            assertThat(page.archivingPagination().hasPrevious()).isTrue();
+            page.archivingPageSize().setSize(10);
+        }, 10, 0);
+    }
+
+    private Stream<DynamicTest> archivingScenario(String description,
+            java.util.function.Consumer<ProducerDashboardPage> action, int limit, int offset) {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerDashboardPage.class)
-                .tests(Stream.of(new WebScenario<>(
-                        "L'erogatore modifica la dimensione dalla seconda pagina",
+                .tests(Stream.of(new WebScenario<>(description,
                         page -> {
-                            assertPreview(page, 5, 0);
-                            page.saturationPagination().goNext();
-                            assertPreview(page, 5, 5);
-                            page.saturationPreviewSize().setSize(10);
+                            assertFixedPreview(page);
+                            assertArchiving(page, 5, 0);
+                            action.accept(page);
                         },
-                        page -> assertPreview(page, 10, 0))));
+                        page -> {
+                            assertArchiving(page, limit, offset);
+                            if (offset > 0 || limit < 15) {
+                                assertThat(page.archivingPagination().hasPrevious()).isEqualTo(offset > 0);
+                            }
+                            assertFixedPreview(page);
+                        })));
+    }
+
+    private void assertFixedPreview(ProducerDashboardPage page) {
+        assertPreview(page, 5, 0);
+        assertThat(page.saturationPreviewSize().exists()).as("No size selector in saturation preview").isFalse();
+        assertThat(page.saturationPagination().exists()).as("No pagination in saturation preview").isFalse();
+        assertThat(page.viewAllEServicesButton().exists()).isTrue();
+    }
+
+    private void assertArchiving(ProducerDashboardPage page, int limit, int offset) {
+        var rows = PollingUtils.pollUntil(
+                () -> page.archivingTable().exists()
+                        ? page.archivingTable().readCurrentRows() : List.<List<String>>of(),
+                actual -> actual.size() == limit && actual.get(0).size() >= 3
+                        && normalize(actual.get(0).get(2)).equals(String.valueOf(offset + 1)),
+                "Archiving table did not display the requested page");
+        assertThat(rows).hasSize(limit);
+        for (int i = 0; i < limit; i++) {
+            int index = offset + i + 1;
+            assertThat(normalize(rows.get(i).get(0))).isEqualTo("Archiviazione %02d".formatted((index - 1) / 3 + 1));
+            assertThat(normalize(rows.get(i).get(1)).replaceFirst("(?i)^Versione ", ""))
+                    .isEqualTo(String.valueOf((index - 1) % 3 + 1));
+            assertThat(normalize(rows.get(i).get(2))).isEqualTo(String.valueOf(index));
+        }
     }
 
     private void assertPreview(ProducerDashboardPage page, int limit, int offset) {

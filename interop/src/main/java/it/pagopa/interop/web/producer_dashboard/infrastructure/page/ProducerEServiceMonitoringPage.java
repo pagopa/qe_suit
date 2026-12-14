@@ -7,6 +7,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.PageSize;
+import it.pagopa.infrastructure.suit.component.Pagination;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -42,8 +43,11 @@ public interface ProducerEServiceMonitoringPage extends Page {
     @XPath(".//*[normalize-space(text())='Versioni dell’e-service e richieste di fruizione']")
     Label versionsHeading();
 
-    @XPath(".//*[self::button or self::a][contains(normalize-space(.), 'altra versione')]")
+    @XPath(".//h2[normalize-space(.)='Versione']/following-sibling::button[1]")
     Button changeVersionButton();
+
+    @XPath(".//*[@role='dialog' and .//*[normalize-space(.)='Stato versioni']]//a[starts-with(normalize-space(.), 'Versione ')]")
+    List<Button> versionDialogLinks();
 
     VersionSelectorDrawer versionSelectorDrawer();
 
@@ -73,7 +77,13 @@ public interface ProducerEServiceMonitoringPage extends Page {
     @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]")
     Table consumerSaturationTable();
 
+    @XPath(".//section[@aria-labelledby = .//*[@id and normalize-space(.)='Consumi previsti della soglia per fruitore']/@id]"
+            + "//*[@id='rows-per-page-select' or @id='items-per-page-select' or (@role='combobox' and ancestor::*[@data-testid='items-per-page-select'])]")
     PageSize consumerPreviewSize();
+
+    @XPath(".//section[@aria-labelledby = .//*[@id and normalize-space(.)='Consumi previsti della soglia per fruitore']/@id]"
+            + "//nav[contains(@class, 'MuiPagination-root')]")
+    Pagination consumerPreviewPagination();
 
     @XPath(".//button[normalize-space(.)='Vai a tutti i consumi previsti' or normalize-space(.)='Vedi tutti i consumi per fruitore']")
     Button viewAllConsumersButton();

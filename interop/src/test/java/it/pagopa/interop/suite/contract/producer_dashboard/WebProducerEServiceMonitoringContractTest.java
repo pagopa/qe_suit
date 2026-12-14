@@ -239,53 +239,62 @@ public class WebProducerEServiceMonitoringContractTest {
     }
 
     @TestFactory
-    @ApiMock(DashboardMonitoringMock.TenPreviewMock.class)
-    @DisplayName("Anteprima di 10 fruitori")
-    @Description("""
-            Quando l'erogatore amplia l'anteprima a 10 fruitori, il frontend richiede il nuovo limite
-            con offset zero e rappresenta i fruitori della risposta nell'ordine previsto.
-            """)
-    Stream<DynamicTest> select10PreviewRows() {
+    @ApiMock(DashboardMonitoringMock.class)
+    @DisplayName("Anteprima fissa dei cinque fruitori")
+    @Description("L'anteprima contiene i primi cinque fruitori, senza controlli di paginazione, anche quando il totale è maggiore di cinque.")
+    Stream<DynamicTest> renderFixedConsumerPreview() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
-                        "Anteprima di 10 fruitori",
-                        page -> {
-                            awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
-                            page.consumerPreviewSize().setSize(10);
-                        },
-                        page -> {
-                            var actual = awaitRows(page.consumerSaturationTable(), 10, "Comune di Milano");
-                            var expected = Stream.concat(Stream.of("Comune di Milano"),
-                                    java.util.stream.IntStream.range(1, 10).mapToObj(i -> "Ente %02d".formatted(i))).toList();
-                            assertThat(actual).extracting(row -> row.get(0)).containsExactlyElementsOf(expected);
-                        })));
+                        "Anteprima fissa dei cinque fruitori",
+                        page -> {},
+                        this::assertFixedConsumerPreview)));
     }
 
     @TestFactory
-    @ApiMock(DashboardMonitoringMock.FifteenPreviewMock.class)
-    @DisplayName("Anteprima di 15 fruitori")
-    @Description("""
-            Quando l'erogatore amplia l'anteprima a 15 fruitori, il frontend richiede il nuovo limite
-            con offset zero e rappresenta i fruitori della risposta nell'ordine previsto.
-            """)
-    Stream<DynamicTest> select15PreviewRows() {
+    @ApiMock(DashboardMonitoringMock.FullSaturationPagingMock.class)
+    @DisplayName("Paginazione nella lista completa raggiunta dall'anteprima")
+    @Description("Dall'anteprima si raggiunge la lista di dieci fruitori; la pagina successiva e il cambio dimensione a 24 aggiornano offset e limite nella lista completa.")
+    Stream<DynamicTest> paginateCompleteConsumerListFromPreview() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
                 .tests(Stream.of(new WebScenario<>(
-                        "Anteprima di 15 fruitori",
+                        "Paginazione nella lista completa raggiunta dall'anteprima",
                         page -> {
-                            awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
-                            page.consumerPreviewSize().setSize(15);
+                            assertFixedConsumerPreview(page);
+                            page.viewAllConsumersButton().click();
                         },
-                        page -> {
-                            var actual = awaitRows(page.consumerSaturationTable(), 15, "Comune di Milano");
-                            var expected = Stream.concat(Stream.of("Comune di Milano"),
-                                    java.util.stream.IntStream.range(1, 15).mapToObj(i -> "Ente %02d".formatted(i))).toList();
-                            assertThat(actual).extracting(row -> row.get(0)).containsExactlyElementsOf(expected);
+                        (page, browser) -> {
+                            var destination = browser.bind(ProducerEServiceMonitoringSaturationPage.class);
+                            destination.assertLoaded();
+                            assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath())
+                                    .endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/consumi-previsti");
+                            assertCompleteConsumerPage(destination, 10, 24);
+                            destination.pagination().goNext();
+                            assertCompleteConsumerPage(destination, 10, 14);
+                            assertThat(destination.pagination().hasPrevious()).isTrue();
+                            destination.pageSize().setSize(24);
+                            assertCompleteConsumerPage(destination, 24, 24);
+                            assertThat(destination.pagination().hasPrevious()).isFalse();
                         })));
+    }
+
+    private void assertFixedConsumerPreview(ProducerEServiceMonitoringPage page) {
+        var actual = awaitRows(page.consumerSaturationTable(), 5, "Comune di Milano");
+        assertThat(actual).extracting(row -> row.get(0))
+                .containsExactly("Comune di Milano", "Ente 01", "Ente 02", "Ente 03", "Ente 04");
+        assertThat(page.consumerPreviewSize().exists()).as("No size selector in consumer preview").isFalse();
+        assertThat(page.consumerPreviewPagination().exists()).as("No pagination in consumer preview").isFalse();
+        assertThat(page.viewAllConsumersButton().exists()).isTrue();
+    }
+
+    private void assertCompleteConsumerPage(ProducerEServiceMonitoringSaturationPage page, int size, int first) {
+        var expected = java.util.stream.IntStream.range(0, size)
+                .mapToObj(i -> "Ente %02d".formatted(first - i)).toList();
+        assertThat(awaitRows(page.consumersTable(), size, expected.get(0)))
+                .extracting(row -> row.get(0)).containsExactlyElementsOf(expected);
     }
 
     @TestFactory

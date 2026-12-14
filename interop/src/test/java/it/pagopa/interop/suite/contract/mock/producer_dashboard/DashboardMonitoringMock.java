@@ -225,17 +225,12 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
         }
     }
 
-    public static final class TenPreviewMock extends DashboardMonitoringMock {
+    public static final class FullSaturationPagingMock extends DashboardMonitoringMock {
         @Override public void configure(ApiMockBuilder mock) {
             super.configure(mock);
-            mockMonitoringSaturation(mock, "3", 0, 10, "PERCENTAGE_DESC", null, false, true);
-        }
-    }
-
-    public static final class FifteenPreviewMock extends DashboardMonitoringMock {
-        @Override public void configure(ApiMockBuilder mock) {
-            super.configure(mock);
-            mockMonitoringSaturation(mock, "3", 0, 15, "PERCENTAGE_DESC", null, false, true);
+            mockMonitoringSaturation(mock, "3", 0, 10, "PERCENTAGE_ASC", null, false, true);
+            mockMonitoringSaturation(mock, "3", 10, 10, "PERCENTAGE_ASC", null, false, true);
+            mockMonitoringSaturation(mock, "3", 0, 24, "PERCENTAGE_ASC", null, false, true);
         }
     }
 

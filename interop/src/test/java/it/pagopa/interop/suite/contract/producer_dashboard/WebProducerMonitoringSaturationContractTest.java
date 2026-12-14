@@ -190,11 +190,19 @@ public class WebProducerMonitoringSaturationContractTest {
                             page.changeVersionButton().click();
                             var drawer = page.versionSelectorDrawer();
                             drawer.versionSelect().click();
-                            drawer.versionOptions().stream().filter(option -> option.getMenuText().matches("(?s).*\\b2\\b.*"))
+                            drawer.versionOptions().stream().filter(option -> "2".equals(option.getMenuText().strip()))
                                     .findFirst().orElseThrow().click();
+                            PollingUtils.pollUntil(() -> String.valueOf(drawer.versionSelect().read()).strip(),
+                                    "2"::equals, "Il selettore non mostra la versione 2 dopo il click");
                             drawer.confirmButton().click();
                         },
-                        page -> {
+                        (page, browser) -> {
+                            String target = "/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID
+                                    + "/monitoraggio/consumi-previsti";
+                            PollingUtils.pollUntil(() -> java.net.URI.create(browser.getLocation().getUrl()).getPath(),
+                                    path -> path.endsWith(target), "Il cambio versione non ha navigato al descriptor 2");
+                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-monitoring_saturation-2-0-10-PERCENTAGE_ASC"),
+                                    count -> count > 0, "Richiesta di saturazione del descriptor 2 non intercettata");
                             assertThat(awaitRows(page.consumersTable(), 2, "Versione precedente B")).hasSize(2);
                             assertThat(page.versionValue().read()).contains("2");
                             assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
