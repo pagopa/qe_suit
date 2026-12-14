@@ -8,6 +8,7 @@ import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
@@ -19,10 +20,10 @@ public interface ProducerEServiceTemplatePublishThankYouPage extends Page {
     Component checkIcon();
 
     @XPath(".//main//h1")
-    Readable<String> title();
+    Label title();
 
     @XPath(".//main//p[contains(@class, 'MuiTypography-body1')]")
-    Readable<String> description();
+    Label description();
 
     @XPath(".//main//button[normalize-space()='Vai al template']")
     Button goToTemplateButton();
