@@ -14,6 +14,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -43,6 +44,7 @@ import java.util.stream.Stream;
 public class WebEServiceProviderListContractTest {
     private final WebBrowserContractValidator webContractValidator;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> shouldDisplayProviderEServiceList() {
         return webContractValidator

@@ -16,6 +16,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -41,6 +42,7 @@ public class WebExportRiskAnalysisPageContractTest {
     private static final String EXPECTED_TITLE = "Export analisi del rischio";
     private static final String EXPECTED_SUBTITLE = "Esporta in formato JSON l’analisi del rischio compilata in piattaforma e usala nelle chiamate API per creare una finalità nei flussi machine to machine.";
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
