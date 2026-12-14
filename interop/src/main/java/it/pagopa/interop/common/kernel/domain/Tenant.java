@@ -108,6 +108,15 @@ public enum Tenant {
             UUID.fromString("af6d3cc8-8b13-426a-a385-258221bb017d"),
             "IPA",
             "QT5A0O"
+    ),
+    UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI(
+            PA,
+            "Ufficio III Staff Relazioni Internazionali",
+            "Ufficio III Staff Relazioni Internazionali",
+            UUID.fromString("0b73ba6c-1386-4057-b317-97853ee49ebe"),
+            UUID.fromString("17861341-6a5a-4946-a3db-e9de2fb96ae9"),
+            "IPA",
+            "AQ6L86"
     );
 
     private final TenantKind tenantType;
