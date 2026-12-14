@@ -22,10 +22,9 @@ import java.util.List;
 public interface PgLoginPage extends AbstractOneIdPage, Page {
 
     String TITLE = "Come vuoi accedere?";
-    // SelfCare a volte resta sul caricamento senza mostrare le imprese dell'utente: si ricarica la pagina e si riprova
-    Duration PARTIES_TIMEOUT = Duration.ofMinutes(1);
+    // sotto carico SelfCare può restare minuti sul caricamento prima di mostrare le imprese dell'utente
+    Duration PARTIES_TIMEOUT = Duration.ofMinutes(3);
     Duration PARTIES_INTERVAL = Duration.ofSeconds(2);
-    int PARTIES_ATTEMPTS = 3;
 
     @XPath("//h3[normalize-space()=\"" + TITLE + "\"]")
     Readable<String> title();
@@ -44,7 +43,13 @@ public interface PgLoginPage extends AbstractOneIdPage, Page {
     @Override
     default void loginWithSpid(User user) {
         AbstractOneIdPage.super.loginWithSpid(user);
-        List<Button> parties = waitForParties(user);
+        // l'utente ha sempre almeno un'impresa: si attende che SelfCare le mostri prima di sceglierla
+        List<Button> parties = PollingUtils.pollUntil(
+                this::partyItems,
+                items -> !items.isEmpty(),
+                PARTIES_TIMEOUT,
+                PARTIES_INTERVAL,
+                "Le imprese dell'utente " + user.getUsername() + " non compaiono su SelfCare");
         // con una sola impresa la card è già selezionata e coperta da un altro elemento: si sceglie solo tra più imprese
         if (parties.size() > 1) {
             parties.stream()
@@ -55,25 +60,6 @@ public interface PgLoginPage extends AbstractOneIdPage, Page {
         }
         pgLoginButton().click();
         reservedAreaEnvSelector().click();
-    }
-
-    // l'utente ha sempre almeno un'impresa: si attende che SelfCare le mostri prima di sceglierla
-    private List<Button> waitForParties(User user) {
-        for (int attempt = 1; ; attempt++) {
-            try {
-                return PollingUtils.pollUntil(
-                        this::partyItems,
-                        items -> !items.isEmpty(),
-                        PARTIES_TIMEOUT,
-                        PARTIES_INTERVAL,
-                        "Le imprese dell'utente " + user.getUsername() + " non compaiono su SelfCare");
-            } catch (IllegalStateException e) {
-                if (attempt == PARTIES_ATTEMPTS) {
-                    throw e;
-                }
-                reload();
-            }
-        }
     }
 
     @Override
