@@ -43,7 +43,7 @@ public interface EServiceCatalogFiltersDrawer extends Component {
     @XPath(".//*[contains(@class, 'MuiFormControl-root')][.//label[contains(., 'Categoria erogatore')]]//input")
     TextField providerCategoryInput();
 
-    @XPath(".//*[contains(text(), '" + SECTION_TEMPLATE + "')]")
+    @XPath(".//*[not(*) and normalize-space()='" + SECTION_TEMPLATE + "']")
     Label templateTitle();
 
     @XPath(".//label[contains(., 'Creati da template')]//span[contains(@class, 'MuiSwitch-root')]")
