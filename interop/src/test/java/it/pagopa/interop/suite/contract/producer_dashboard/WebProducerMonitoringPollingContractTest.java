@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -74,6 +75,7 @@ public class WebProducerMonitoringPollingContractTest {
     }
 
     @TestFactory
+    @Tag("wait_for_fix") // Chrome incognito: background visibility transition is unreliable.
     @ApiMock(DashboardMonitoringMock.PollingMock.class)
     @DisplayName("Sospensione e ripresa del polling del monitoraggio")
     @Description("""

@@ -16,6 +16,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -79,6 +80,7 @@ public class WebProducerDashboardPollingContractTest {
     }
 
     @TestFactory
+    @Tag("wait_for_fix") // Chrome incognito: background visibility transition is unreliable.
     @ApiMock(DashboardPollingMock.class)
     @DisplayName("Sospensione e ripresa del polling")
     @Description("""

@@ -233,7 +233,12 @@ public class WebProducerMonitoringPurposesContractTest {
                             drawer.statesSelect().click();
                             drawer.stateOptions().stream().filter(item -> item.getMenuText().equalsIgnoreCase("Attivo"))
                                     .findFirst().orElseThrow().click();
-                            drawer.statesSelect().click();
+                            assertThat(drawer.selectedStateOptions().stream().map(item -> item.getMenuText()).toList())
+                                    .as("Stato selezionato nel menu")
+                                    .containsExactly("Attivo");
+                            drawer.closeStatesMenu();
+                            assertThat(drawer.statesSelect().read()).as("Stato conservato dopo la chiusura del menu")
+                                    .containsIgnoringCase("Attivo");
                             drawer.applyFiltersButton().click();
                         },
                         page -> assertSoftly(softly -> {
@@ -268,8 +273,14 @@ public class WebProducerMonitoringPurposesContractTest {
                                     .findFirst().orElseThrow().click();
                             drawer.stateOptions().stream().filter(item -> item.getMenuText().equalsIgnoreCase("Sospeso"))
                                     .findFirst().orElseThrow().click();
-                            drawer.statesSelect().click();
+                            assertThat(drawer.selectedStateOptions().stream().map(item -> item.getMenuText()).toList())
+                                    .as("Stati selezionati nel menu")
+                                    .containsExactlyInAnyOrder("Attivo", "Sospeso");
+                            drawer.closeStatesMenu();
                             drawer.includeArchivedSwitch().setChecked(true);
+                            assertThat(drawer.includeArchivedSwitch().isChecked()).as("Inclusione archiviate prima di applicare i filtri").isTrue();
+                            assertThat(drawer.statesSelect().read()).as("Stati conservati prima di applicare i filtri")
+                                    .contains("Attivo", "Sospeso");
                             drawer.applyFiltersButton().click();
                             var actual = PollingUtils.pollUntil(() -> rows(page.purposesTable()),
                                     values -> values.size() == 10 && values.get(5).get(0).equals("Finalità 08"),
@@ -283,6 +294,9 @@ public class WebProducerMonitoringPurposesContractTest {
                             page.purposeFiltersDrawer().removeFiltersButton().click();
                             PollingUtils.pollUntil(() -> browser.mockRequestCount("list-purposes-3-0-10-DATE_DESC"),
                                     count -> count > requestsBeforeReset, "La richiesta senza filtri non è stata inviata dopo il reset");
+                            assertThat(page.purposeFiltersDrawer().includeArchivedSwitch().isChecked()).isFalse();
+                            assertThat(page.purposeFiltersDrawer().statesSelect().read()).doesNotContain("Attivo", "Sospeso");
+                            page.purposeFiltersDrawer().close();
                         },
                         (page, browser) -> {
                             var actual = PollingUtils.pollUntil(() -> rows(page.purposesTable()),
@@ -311,17 +325,23 @@ public class WebProducerMonitoringPurposesContractTest {
                 .on(ProducerMonitoringConsumerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
                         "Inclusione delle finalità archiviate e reset filtri",
-                        page -> {
+                        (page, browser) -> {
                             awaitRows(page.purposesTable(), 10, "Consultazione anagrafica");
                             page.stateFiltersButton().click();
                             var drawer = page.purposeFiltersDrawer();
                             drawer.includeArchivedSwitch().setChecked(true);
+                            assertThat(drawer.includeArchivedSwitch().isChecked()).as("Inclusione archiviate prima di applicare i filtri").isTrue();
                             drawer.applyFiltersButton().click();
                             var actual = awaitRows(page.purposesTable(), 10, "Finalità archiviata");
                             softly.assertThat(actual.get(0).get(2)).containsIgnoringCase("archiviat");
                             softly.assertThat(actual.get(0).get(1)).isEqualTo("0");
                             page.stateFiltersButton().click();
+                            long requestsBeforeReset = browser.mockRequestCount("list-purposes-3-0-10-DATE_DESC");
                             page.purposeFiltersDrawer().removeFiltersButton().click();
+                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-purposes-3-0-10-DATE_DESC"),
+                                    count -> count > requestsBeforeReset, "La richiesta senza filtri non è stata inviata dopo il reset");
+                            assertThat(page.purposeFiltersDrawer().includeArchivedSwitch().isChecked()).isFalse();
+                            page.purposeFiltersDrawer().close();
                         },
                         page -> {
                             var actual = awaitRows(page.purposesTable(), 10, "Consultazione anagrafica");
@@ -446,7 +466,12 @@ public class WebProducerMonitoringPurposesContractTest {
                             drawer.statesSelect().click();
                             drawer.stateOptions().stream().filter(item -> item.getMenuText().equalsIgnoreCase("Sospeso"))
                                     .findFirst().orElseThrow().click();
-                            drawer.statesSelect().click();
+                            assertThat(drawer.selectedStateOptions().stream().map(item -> item.getMenuText()).toList())
+                                    .as("Stato selezionato nel menu")
+                                    .containsExactly("Sospeso");
+                            drawer.closeStatesMenu();
+                            assertThat(drawer.statesSelect().read()).as("Stato conservato dopo la chiusura del menu")
+                                    .containsIgnoringCase("Sospeso");
                             drawer.applyFiltersButton().click();
                         },
                         page -> assertSoftly(softly -> {
@@ -476,7 +501,12 @@ public class WebProducerMonitoringPurposesContractTest {
                             drawer.statesSelect().click();
                             drawer.stateOptions().stream().filter(item -> item.getMenuText().equalsIgnoreCase("In attesa di approvazione"))
                                     .findFirst().orElseThrow().click();
-                            drawer.statesSelect().click();
+                            assertThat(drawer.selectedStateOptions().stream().map(item -> item.getMenuText()).toList())
+                                    .as("Stato selezionato nel menu")
+                                    .containsExactly("In attesa di approvazione");
+                            drawer.closeStatesMenu();
+                            assertThat(drawer.statesSelect().read()).as("Stato conservato dopo la chiusura del menu")
+                                    .containsIgnoringCase("In attesa di approvazione");
                             drawer.applyFiltersButton().click();
                         },
                         page -> assertSoftly(softly -> {
@@ -506,7 +536,12 @@ public class WebProducerMonitoringPurposesContractTest {
                             drawer.statesSelect().click();
                             drawer.stateOptions().stream().filter(item -> item.getMenuText().equalsIgnoreCase("Rifiutato"))
                                     .findFirst().orElseThrow().click();
-                            drawer.statesSelect().click();
+                            assertThat(drawer.selectedStateOptions().stream().map(item -> item.getMenuText()).toList())
+                                    .as("Stato selezionato nel menu")
+                                    .containsExactly("Rifiutato");
+                            drawer.closeStatesMenu();
+                            assertThat(drawer.statesSelect().read()).as("Stato conservato dopo la chiusura del menu")
+                                    .containsIgnoringCase("Rifiutato");
                             drawer.applyFiltersButton().click();
                         },
                         page -> assertSoftly(softly -> {
