@@ -1,0 +1,182 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-15T14:06:56Z'
+  durata: 00:04:06
+  numero_ko: 7
+  run: https://github.com/pagopa/qe_suit/actions/runs/49558559389/attempts/1
+  suite: QA18872SuiteTest
+  environment: qa
+  executor: carmencoviello
+  source_branch: feature/QA-18872-run-breadcrumbs
+ko_know: []
+ko:
+- id_test: WebConsumerAgreementsListPageContractTest::consumerAgreementsListPageContract::Consumer agreements list
+    page shows the expected content and filters
+  error_log: |
+    java.util.NoSuchElementException: No optional found for PageSize element
+    	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
+    	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy304.getSizeValues(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$4(WebConsumerAgreementsListPageContractTest.java:161)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$5(WebConsumerAgreementsListPageContractTest.java:90)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
+    shows the expected content and filters
+  error_log: |
+    java.util.NoSuchElementException: No optional found for PageSize element
+    	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
+    	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy304.getSizeValues(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$4(WebConsumerPurposesListPageContractTest.java:150)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page
+    shows the expected copies, filters, agreement row and actions
+  error_log: |
+    java.util.NoSuchElementException: No optional found for PageSize element
+    	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
+    	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy304.getSizeValues(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$9(WebAgreementProducerPageContractTest.java:136)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$10(WebAgreementProducerPageContractTest.java:94)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerKeychainDetailsPageContractTest::producerKeychainDetailsPageContract::Producer keychain details
+    page shows expected header, tabs, members, public keys and drawers
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (1 failure)
+    -- failure 1 --
+    [ProducerKeychainEditNameAndDescriptionSection title visible] 
+    Expecting value to be true but was false
+    at WebProducerKeychainDetailsPageContractTest.assertEditNameAndDescription(WebProducerKeychainDetailsPageContractTest.java:242)
+    	at it.pagopa.interop.suite.contract.WebProducerKeychainDetailsPageContractTest.lambda$producerKeychainDetailsScenario$2(WebProducerKeychainDetailsPageContractTest.java:162)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerKeychainListPageContractTest::producerKeychainListPageContract::Producer keychain list page
+    shows the expected content, filters, actions and created keychain
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    Pagination size did not revert to initial value
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.interop.suite.contract.WebProducerKeychainListPageContractTest.lambda$contractScenarios$10(WebProducerKeychainListPageContractTest.java:211)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebProducerKeychainListPageContractTest.lambda$contractScenarios$11(WebProducerKeychainListPageContractTest.java:129)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <1> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 4 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
+    shows the expected content and filters
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$4(WebProducerPurposesListPageContractTest.java:102)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
+    sections, entries and hierarchy
+  error_log: |
+    java.lang.AssertionError: [Side navigation entries and hierarchy must be correct] 
+    Expecting actual:
+      {"Catalogo e-service"=[], "Erogazione"=["Panoramica",
+        "I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"], "Fruizione"=["Richieste inviate",
+        "Finalità inviate",
+        "Tutti i template finalità",
+        "I miei template finalità"], "Gestione dei client"=["Client e-service", "Client interoperabilità"], "Gruppi"=[], "Notifiche"=[], "Profilo ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"], "Strumenti per lo sviluppo"=[], "Utenti"=[]}
+    to contain exactly (and in same order):
+      ["Catalogo e-service"=[],
+        "Notifiche"=[],
+        "Fruizione"=["Richieste inviate",
+        "Finalità inviate",
+        "Tutti i template finalità",
+        "I miei template finalità"],
+        "Erogazione"=["I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"],
+        "Gestione dei client"=["Client e-service", "Client interoperabilità"],
+        "Profilo ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"],
+        "Strumenti per lo sviluppo"=[],
+        "Utenti"=[],
+        "Gruppi"=[]]
+    but some elements were not found:
+      ["Erogazione"=["I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"]]
+    and others were not expected:
+      ["Erogazione"=["Panoramica",
+        "I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"]]
+
+    	at it.pagopa.interop.suite.contract.WebSideNavContractTest.lambda$sideNavMustShowExpectedEntriesForAdmin$1(WebSideNavContractTest.java:69)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
