@@ -29,7 +29,7 @@ public interface ConsumerAgreementsListPage extends Page {
     @XPath(".//label[.='Stato della richiesta']/parent::div//input")
     Dropdown statusFilterInput();
 
-    @XPath("//button[.='Cerca']")
+    @XPath(".//button[.='Cerca']")
     Button searchButton();
 
     @XPath("//table")
