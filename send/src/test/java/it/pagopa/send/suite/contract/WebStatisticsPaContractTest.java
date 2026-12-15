@@ -13,6 +13,7 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.send.web.mittente.infrastructure.page.StatisticsPage;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -20,6 +21,7 @@ import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -42,6 +44,8 @@ public class WebStatisticsPaContractTest {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final String FILED = "Notifiche dell'ente su SEND";
     private static final String DELIVERY_MODE = "Notifiche consegnate per modalità di invio";
+    private static final int SECTIONS = 2;
+    private static final int GRAPHS = 6;
     // titolo del grafico con selettore -> voci della sua legenda
     private static final Map<String, List<String>> GRAPH_LEGENDS = Map.of(
             FILED, List.of("Accettate", "Scartate"),
@@ -86,7 +90,7 @@ public class WebStatisticsPaContractTest {
                 ),
                 new WebScenario<>(
                         "Titoli delle sezioni, titoli e descrizioni dei grafici",
-                        page -> {},
+                        WebStatisticsPaContractTest::waitForGraphs,
                         page -> {
                             Assertions.assertThat(page.sectionTitles().stream().map(Readable::read).toList()).as("Sezioni")
                                     .containsExactly("Panoramica delle notifiche", "Dettaglio delle notifiche inviate digitalmente");
@@ -104,7 +108,7 @@ public class WebStatisticsPaContractTest {
                 ),
                 new WebScenario<>(
                         "Grafici con selettore: tipo Aggregato e voci di legenda tutte selezionate",
-                        page -> {},
+                        WebStatisticsPaContractTest::waitForGraphs,
                         page -> {
                             var cards = page.graphCards();
                             Assertions.assertThat(cards.stream().map(c -> c.title().read()).toList()).as("Grafici con selettore")
@@ -150,6 +154,16 @@ public class WebStatisticsPaContractTest {
                         }
                 )
         );
+    }
+
+    // sezioni e grafici compaiono un po' alla volta dopo il titolo della pagina: letti subito, l'elenco può essere parziale
+    private static void waitForGraphs(StatisticsPage page) {
+        PollingUtils.pollUntil(
+                () -> page.sectionTitles().size() >= SECTIONS && page.graphTitles().size() >= GRAPHS,
+                complete -> complete,
+                Duration.ofSeconds(30),
+                Duration.ofMillis(500),
+                "La pagina Statistiche non mostra " + SECTIONS + " sezioni e " + GRAPHS + " grafici");
     }
 
     // il BFF va chiamato nello scenario, dopo che il validator ha impostato l'utente in sessione
