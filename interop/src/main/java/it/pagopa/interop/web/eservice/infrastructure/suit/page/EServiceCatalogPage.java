@@ -27,15 +27,18 @@ public interface EServiceCatalogPage extends Page {
     @XPath("//h1/following-sibling::*[contains(@class, 'MuiTypography-root')] | //h1/parent::*//p")
     Label pageDescription();
 
+    @XPath(".//div[@role='tablist']")
+    Tabs eServiceTabs();
+
     // Campi di ricerca
-    @XPath(".//label[@for='keyword']")
+    @XPath(".//label[@for='keyword']/parent::div[contains(@class,'MuiFormControl-root')]//input")
     TextField searchByName();
 
-    @XPath(".//label[normalize-space()='Cerca per erogatore']/parent::div[contains(@class,'MuiFormControl-root')]")
+    @XPath(".//label[normalize-space()='Cerca per erogatore']/parent::div[contains(@class,'MuiFormControl-root')]//input")
     Dropdown searchByProvider();
 
     //Bottone di ricerca
-    @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root'))]")
+    @XPath(".//button[.='Cerca']")
     Button searchButton();
 
     //Bottone filtri (apre un padding laterale con i filtri)
@@ -60,10 +63,33 @@ public interface EServiceCatalogPage extends Page {
     @XPath("//nav[contains(@class, 'MuiPagination-root')]")
     Pagination pagination();
 
-
     default void search(String name) {
         searchByName().cleanAndWriteAndAssert(name);
         searchButton().click();
+    }
+
+    default void assertCardWithHeadingExists(String titleFirstRow, String titleSecondRow) {
+        boolean found = false;
+        for (EServiceCatalogCard card : eServiceCards()) {
+            if (compareTruncatedValueWithFullValue(card.header().title().read(), titleFirstRow) &&
+                    compareTruncatedValueWithFullValue(card.header().subtitle().read(), titleSecondRow)) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            throw new AssertionError("No card found with the specified heading '" + titleFirstRow + "' and '" + titleSecondRow + "'");
+        }
+    }
+
+    default boolean compareTruncatedValueWithFullValue(String truncatedValue, String fullValue) {
+        String ellipsis = "...";
+        if (!truncatedValue.endsWith(ellipsis)) {
+            return truncatedValue.equalsIgnoreCase(fullValue);
+        }
+        return fullValue.toLowerCase().startsWith(
+                truncatedValue.substring(0, truncatedValue.length() - ellipsis.length()).toLowerCase()
+        );
     }
 
     /**
