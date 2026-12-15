@@ -7,10 +7,10 @@ import it.frontend.e2e.framework.web.domain.Component;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-@XPath("//*[@id=\"rows-per-page-select\"]")
+@XPath("//*[local-name()='svg' and @data-testid='KeyboardArrowDownIcon']/../div[@role='combobox']")
 public interface PageSize extends Component, Clickable {
 
-    @XPath("//ul[@role='listbox' and @aria-labelledby='rows-per-page-select']/li[@role='option']")
+    @XPath("//div[@id='menu-']//ul[@role='listbox']/li")
     List<Button> sizes();
 
     default void setSize(int rowPerPage) {
