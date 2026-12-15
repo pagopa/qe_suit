@@ -1,0 +1,260 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-15T14:38:02Z'
+  durata: 00:30:24
+  numero_ko: 8
+  run: https://github.com/pagopa/qe_suit/actions/runs/49565020406/attempts/1
+  suite: ProducerDashboardBackendSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: feature/QA-19755
+ko_know: []
+ko:
+- id_test: '[PRODUCER_DASHBOARD_CONSUMER_RELATION_1] Fruizioni del solo fruitore selezionato [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [numero finalità conteggiate] 
+    expected: 3
+     but was: 2 within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.rows(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.partial(DashboardAssertionSteps.java:35)
+    	at ✽.le seguenti righe del dettaglio del fruitore corrispondono alle attese:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-detail.feature:42)
+    Caused by: org.opentest4j.AssertionFailedError: [numero finalità conteggiate] 
+    expected: 3
+     but was: 2
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.lambda$fields$0(DashboardValidator.java:20)
+    	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:721)
+    	at java.base/java.util.Collections$UnmodifiableMap.forEach(Collections.java:1554)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.fields(DashboardValidator.java:13)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.rows(DashboardValidator.java:36)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.lambda$rows$1(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 10 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_CONSUMER_PURPOSES_QUOTA_1] Soglia personalizzata determinante del singolo fruitore
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Configure qa.dashboard.attribute-issuer with a real certifier tenant alias
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.issuer(DashboardAttributeSteps.java:28)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.certifiedAttributes(DashboardAttributeSteps.java:34)
+    	at ✽.i seguenti attributi certificati predisposti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-purposes.feature:52)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_CONSUMER_SATURATION_1] Carico per fruitore attivo e per versione [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [numero finalità conteggiate] 
+    expected: 3
+     but was: 2 within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.rows(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.exact(DashboardAssertionSteps.java:32)
+    	at ✽.le righe di saturazione per fruitore sono esattamente le seguenti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-saturation.feature:43)
+    Caused by: org.opentest4j.AssertionFailedError: [numero finalità conteggiate] 
+    expected: 3
+     but was: 2
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.lambda$fields$0(DashboardValidator.java:20)
+    	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:721)
+    	at java.base/java.util.Collections$UnmodifiableMap.forEach(Collections.java:1554)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.fields(DashboardValidator.java:13)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.rows(DashboardValidator.java:36)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.lambda$rows$1(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 10 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_CONSUMER_QUOTA_1] Soglia effettiva massima con fallback alla soglia base [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Configure qa.dashboard.attribute-issuer with a real certifier tenant alias
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.issuer(DashboardAttributeSteps.java:28)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.certifiedAttributes(DashboardAttributeSteps.java:34)
+    	at ✽.i seguenti attributi certificati predisposti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-saturation.feature:62)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_CONSUMERS_DISTINCT_1] Una riga per ente con conteggi distinti [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [Variation of finalità conteggiate] 
+    expected: 4
+     but was: 3 within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardBaselineSteps.consumerDeltas(DashboardBaselineSteps.java:86)
+    	at ✽.i conteggi per fruitore presentano le seguenti variazioni:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumers.feature:40)
+    Caused by: org.opentest4j.AssertionFailedError: [Variation of finalità conteggiate] 
+    expected: 4
+     but was: 3
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.lambda$deltas$3(DashboardValidator.java:52)
+    	at java.base/java.util.Map.forEach(Map.java:713)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.deltas(DashboardValidator.java:48)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardBaselineSteps.lambda$consumerDeltas$3(DashboardBaselineSteps.java:94)
+    	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardBaselineSteps.lambda$consumerDeltas$4(DashboardBaselineSteps.java:86)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 9 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_SATURATION_LOAD_1] Carico approvato e in attesa separato per versione [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [numero finalità conteggiate] 
+    expected: 2
+     but was: 1 within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.rows(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.partial(DashboardAssertionSteps.java:35)
+    	at ✽.le seguenti righe di saturazione per versione corrispondono alle attese:(classpath:feature-expanded/producer-dashboard/producer-dashboard-saturation.feature:73)
+    Caused by: org.opentest4j.AssertionFailedError: [numero finalità conteggiate] 
+    expected: 2
+     but was: 1
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.lambda$fields$0(DashboardValidator.java:20)
+    	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:721)
+    	at java.base/java.util.Collections$UnmodifiableMap.forEach(Collections.java:1554)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.fields(DashboardValidator.java:13)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.rows(DashboardValidator.java:36)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.lambda$rows$1(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 10 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_SATURATION_SCOPE_1] Perimetro delle versioni di competenza [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [Unique dashboard row {ESERVICE=d954e01b-4307-4401-8eee-9f4c70435ba8, VERSION=1}] 
+    Expected size: 1 but was: 0 in:
+    [] within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.rows(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.partial(DashboardAssertionSteps.java:35)
+    	at ✽.le seguenti righe di saturazione per versione corrispondono alle attese:(classpath:feature-expanded/producer-dashboard/producer-dashboard-saturation.feature:103)
+    Caused by: java.lang.AssertionError: [Unique dashboard row {ESERVICE=d954e01b-4307-4401-8eee-9f4c70435ba8, VERSION=1}] 
+    Expected size: 1 but was: 0 in:
+    []
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.rows(DashboardValidator.java:35)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.lambda$rows$1(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 10 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_VERSION_UPGRADE_2] Tempo di aggiornamento basato sulle sole fruizioni aggiornate
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.agreement.infrastructure.BffAgreementGateway.upgradeAgreement(BffAgreementGateway.java:235)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy154.upgradeAgreement(Unknown Source)
+    	at it.pagopa.interop.common.agreement.application.AgreementUseCase.upgradeAgreement(AgreementUseCase.java:83)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardFixtureUseCase.upgrade(DashboardFixtureUseCase.java:54)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardSetupSteps.upgrade(DashboardSetupSteps.java:73)
+    	at ✽.la richiesta di fruizione "AGR-1" aggiornata alla versione 2 dell'e-service "ES-1"(classpath:feature-expanded/producer-dashboard/producer-dashboard-version-monitoring.feature:157)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@833067c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 17 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
