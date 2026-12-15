@@ -8,6 +8,7 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NewDelegationPFPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
@@ -16,6 +17,7 @@ import org.openqa.selenium.Keys;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Stream;
@@ -317,7 +319,7 @@ public class WebNewDelegationPFContractTest {
                             page.firstNameInput().fill(FIRST_NAME);
                             page.lastNameInput().fill(LAST_NAME);
                             page.taxIdInput().fill(INVALID_TAX_ID);
-                            page.expirationDateInput().write(Keys.chord(Keys.CONTROL, "a") + Keys.DELETE);  // il campo data ha una maschera: clean() svuota solo il giorno
+                            clearExpirationDate(page);
                             page.submitButton().click();
                         },
                         page -> Assertions.assertThat(page.getExpirationDateErrorMessage()).isEqualTo(EXPIRATION_DATE_REQUIRED_MESSAGE)
@@ -327,6 +329,20 @@ public class WebNewDelegationPFContractTest {
                 invalidDateScenario("termine delega con data impossibile", "31022027"),
                 invalidDateScenario("termine delega con data incompleta", "0101")
         );
+    }
+
+    // il campo data ha una maschera: clean() svuota solo il giorno. Appena riceve il focus imposta da solo la selezione e,
+    // se il browser è lento, può annullare il Ctrl+A: si ripete finché non restano cifre
+    private static void clearExpirationDate(NewDelegationPFPage page) {
+        PollingUtils.pollUntil(
+                () -> {
+                    page.expirationDateInput().write(Keys.chord(Keys.CONTROL, "a") + Keys.DELETE);
+                    return page.expirationDateInput().read();
+                },
+                value -> value.chars().noneMatch(Character::isDigit),
+                Duration.ofSeconds(10),
+                Duration.ofMillis(500),
+                "Il campo \"Termine delega\" non si svuota");
     }
 
     // il messaggio compare quando si esce dal campo; il campo data ha una maschera, quindi si scrivono solo le cifre
