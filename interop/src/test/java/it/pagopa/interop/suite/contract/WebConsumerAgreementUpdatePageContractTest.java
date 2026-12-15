@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -17,7 +19,9 @@ import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementUpdatePage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -31,7 +35,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.headless=true"}
+        properties = {"channel.web.browser=chrome"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -40,11 +44,14 @@ public class WebConsumerAgreementUpdatePageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    private final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/richieste";
+
     /**
      * Verifies that the consumer agreement update (draft) page shows the expected
      * header, general info, verified/declared attribute sections, certified attributes drawer
      * and footer action buttons for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerAgreementUpdatePageContract() {
         EService eservice = interopJourney
@@ -80,12 +87,14 @@ public class WebConsumerAgreementUpdatePageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste");
+                            WebNavigationAssertions.isBreadcrumbsAbsent();
+                            Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+                            Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+                            Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
                                     .isEqualTo("Gestisci richiesta di fruizione");
-                            softly.assertThat(page.backToRequestsButton().read())
-                                    .as("Back to requests button")
-                                    .isEqualTo("Torna alle richieste");
                             softly.assertThat(page.statusChip().text().read())
                                     .as("Status chip")
                                     .isEqualTo("in bozza");
@@ -176,5 +185,6 @@ public class WebConsumerAgreementUpdatePageContractTest {
                 )
         );
     }
+
 }
 

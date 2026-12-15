@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceMode;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTechnology;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.EServiceDetailsSection;
 
 
 @XPath(".//form")
