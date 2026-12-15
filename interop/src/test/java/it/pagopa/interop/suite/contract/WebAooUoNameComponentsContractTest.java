@@ -402,6 +402,29 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
+    @DisplayName("Verifica nomi AOO-UO in pagina ente certificatore")
+    Stream<DynamicTest> aooUoNamesInCertifyingTenantContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+
+        // Assegnare attributi certificati
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(CertifyingTenantPage.class, "")
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
+                                page -> {
+                                    page.attributeTabs().tabs().get(1).click();
+                                },
+                                page -> {
+                                    // Verifica nome assegnatario AOO/UO
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
     @DisplayName("Modale richiesta di archiviazione con nome AOO e UO")
     @ResourceLock("producer-delegation-availability:COMUNE_DI_POZZALLO")
     Stream<DynamicTest> archivingRequestModalWithAooUoNamesContractTests() {
