@@ -20,9 +20,11 @@ public interface EServiceCatalogCard extends Card {
     @XPath(".//p")
     Label eServiceDescription();
 
-    public interface Header extends Component {
-        @XPath(".//div[contains(@class, 'MuiAvatar-root')]/following-sibling::div//span[contains(@class, 'MuiTypography-root')]")
+    interface Header extends Component {
+        @XPath(".//div[contains(@class, 'MuiAvatar-root')]/following-sibling::div//span[contains(@class, 'MuiTypography-root')][1]")
         Label title();
-    }
 
+        @XPath(".//div[contains(@class, 'MuiAvatar-root')]/following-sibling::div//span[contains(@class, 'MuiTypography-root')][2]")
+        Label subtitle();
+    }
 }
