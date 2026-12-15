@@ -1,6 +1,8 @@
 package it.pagopa.interop.suite.contract.mock.producer_dashboard;
 
 import it.pagopa.infrastructure.suit.mocking.ApiMockBuilder;
+import it.pagopa.infrastructure.suit.mocking.OperationMetadata;
+import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import it.pagopa.interop.suite.contract.mock.CompactAgreementMock;
 import it.pagopa.interop.suite.contract.mock.CompactDescriptorMock;
@@ -64,6 +66,56 @@ public abstract class DashboardNavigationMock extends PopulatedDashboardMock {
                     .respondWith(new Purposes().results(purposes(true, LIST_LIMIT))
                             .pagination(pagination(12)))
                     .mustBeCalled();
+        }
+    }
+
+    /** PIN-11823: a coherent response whose total exceeds one page. */
+    public static final class PendingAgreementCountMock extends DashboardNavigationMock {
+        @Override protected ProducerDashboard dashboardMetrics() {
+            return super.dashboardMetrics().pendingAgreements(17);
+        }
+
+        @Override public void configure(ApiMockBuilder mock) {
+            super.configure(mock);
+            var rows = agreements("Anagrafe", "3", 17, AgreementState.PENDING);
+            mock.on(GET_PRODUCER_AGREEMENTS)
+                    .id("destination-agreements-count")
+                    .query("offset", 0).query("limit", LIST_LIMIT).query("states", "PENDING")
+                    .respondWith(new Agreements().results(rows.stream().limit(LIST_LIMIT).toList())
+                            .pagination(pagination(rows.size())))
+                    .mustBeCalled();
+        }
+    }
+
+    /** PIN-11823: presentation only; PIN-11843 remains covered by the strict navigation mock. */
+    public static final class PendingPurposeCountMock extends DashboardNavigationMock {
+        @Override public void configure(ApiMockBuilder mock) {
+            super.configure(mock);
+            var rows = purposes(true, 12);
+            var response = new Purposes().results(rows.stream().limit(LIST_LIMIT).toList())
+                    .pagination(pagination(rows.size()));
+            mock.on(GET_PRODUCER_PURPOSES)
+                    .id("destination-purposes-count")
+                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .query("states", "WAITING_FOR_APPROVAL")
+                    .respondWith(response);
+
+            // Match the known PIN-11843 variant locally, not in the strict contract test.
+            var operation = GET_PRODUCER_PURPOSES.metadata();
+            var parameters = new java.util.ArrayList<>(operation.parameters());
+            if (parameters.stream().noneMatch(p -> p.in().equals("query") && p.name().equals("producersIds"))) {
+                parameters.add(new OperationMetadata.Parameter("producersIds", "query", false,
+                        "form", true, false, true,
+                        "{\"type\":\"array\",\"items\":{\"type\":\"string\",\"format\":\"uuid\"}}"));
+            }
+            var legacyOperation = new OperationMetadata(operation.operationId(), operation.method(),
+                    operation.path(), parameters, operation.responses());
+            mock.on(() -> legacyOperation)
+                    .id("destination-purposes-count-legacy-query")
+                    .query("offset", 0).query("limit", LIST_LIMIT)
+                    .query("states", "WAITING_FOR_APPROVAL")
+                    .query("producersIds", Tenant.PAGO_PA.getOrganizationId())
+                    .respondWith(response);
         }
     }
 

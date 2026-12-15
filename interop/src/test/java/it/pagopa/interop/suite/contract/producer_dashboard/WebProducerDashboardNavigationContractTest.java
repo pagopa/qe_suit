@@ -2,6 +2,7 @@ package it.pagopa.interop.suite.contract.producer_dashboard;
 
 import it.pagopa.infrastructure.contract.Description;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.mocking.ApiMock;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -30,6 +31,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.net.URI;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -119,6 +121,78 @@ public class WebProducerDashboardNavigationContractTest {
                             browser.bind(ProducerPurposesListPage.class).assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getQuery()).contains("WAITING_FOR_APPROVAL");
                         })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardNavigationMock.PendingAgreementCountMock.class)
+    @DisplayName("P2 - Coerenza del contatore con la lista delle richieste")
+    @Description("PIN-11823: con 17 richieste pendenti e 10 risultati per pagina, il totale della lista coincide con il contatore letto sulla panoramica.")
+    Stream<DynamicTest> comparePendingAgreementCount() {
+        var cardCount = new AtomicReference<String>();
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerDashboardPage.class)
+                .tests(Stream.of(new WebScenario<>(
+                        "P2 - Contatore e totale delle richieste ricevute",
+                        page -> {
+                            awaitDashboardTables(page);
+                            cardCount.set(page.pendingAgreementsCard().pendingAgreements().read());
+                            page.pendingAgreementsCard().viewPendingAgreementsButton().click();
+                        },
+                        (page, browser) -> {
+                            var destination = browser.bind(ProducerAgreementListPage.class);
+                            destination.assertLoaded();
+                            assertThat(URI.create(browser.getLocation().getUrl()).getQuery())
+                                    .contains("states=PENDING");
+                            var total = awaitResultsCount(destination.resultsCount());
+                            assertSoftly(softly -> {
+                                softly.assertThat(cardCount.get()).as("P2 card value").isEqualTo("17");
+                                softly.assertThat(total).as("P2 list total").isEqualTo("17");
+                                softly.assertThat(total).as("PIN-11823 - P2 card vs list").isEqualTo(cardCount.get());
+                            });
+                        })));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardNavigationMock.PendingPurposeCountMock.class)
+    @DisplayName("P3 - Coerenza del contatore con la lista delle finalità")
+    @Description("PIN-11823: con 12 finalità pendenti e 10 risultati per pagina, il totale della lista coincide con il contatore letto sulla panoramica.")
+    Stream<DynamicTest> comparePendingPurposeCount() {
+        var cardCount = new AtomicReference<String>();
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerDashboardPage.class)
+                .tests(Stream.of(new WebScenario<>(
+                        "P3 - Contatore e totale delle finalità ricevute",
+                        page -> {
+                            awaitDashboardTables(page);
+                            cardCount.set(page.pendingPurposesCard().pendingPurposes().read());
+                            page.pendingPurposesCard().viewPendingPurposesButton().click();
+                        },
+                        (page, browser) -> {
+                            var destination = browser.bind(ProducerPurposesListPage.class);
+                            destination.assertLoaded();
+                            assertThat(destination.pageTitle().read()).isEqualTo("Finalità ricevute");
+                            assertThat(URI.create(browser.getLocation().getUrl()).getQuery())
+                                    .contains("states=WAITING_FOR_APPROVAL");
+                            var total = awaitResultsCount(destination.resultsCount());
+                            assertThat(browser.mockRequestCount("destination-purposes-count")
+                                    + browser.mockRequestCount("destination-purposes-count-legacy-query"))
+                                    .as("One of the two known destination requests was mocked")
+                                    .isGreaterThan(0L);
+                            assertSoftly(softly -> {
+                                softly.assertThat(cardCount.get()).as("P3 card value").isEqualTo("12");
+                                softly.assertThat(total).as("P3 list total").isEqualTo("12");
+                                softly.assertThat(total).as("PIN-11823 - P3 card vs list").isEqualTo(cardCount.get());
+                            });
+                        })));
+    }
+
+    private static String awaitResultsCount(Label label) {
+        var value = PollingUtils.pollUntil(() -> label.exists() ? label.read() : null,
+                text -> text != null && text.strip().matches("[1-9][0-9]*\\s+risultat[oi]"),
+                "Il totale della lista non è stato rappresentato dopo il caricamento");
+        return value.strip().split("\\s+")[0];
     }
 
     @TestFactory
