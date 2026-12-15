@@ -1,0 +1,33 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-15T16:25:01Z'
+  durata: 00:14:13
+  numero_ko: 1
+  run: https://github.com/pagopa/qe_suit/actions/runs/49588587428/attempts/1
+  suite: PrivateCatalogSuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: feature/QA-19657
+ko_know: []
+ko:
+- id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_3] Con una parola chiave la rilevanza precede l''ordinamento richiesto
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Catalog results at offset 0] 
+    Expecting actual:
+      [8748e1c7-c6eb-4e1b-8a01-61b42a006274, f59255a3-3e99-4fb8-915f-0051d966e408]
+    to contain exactly (and in same order):
+      [f59255a3-3e99-4fb8-915f-0051d966e408, 8748e1c7-c6eb-4e1b-8a01-61b42a006274]
+    but there were differences at these indexes:
+      - element at index 0: expected "f59255a3-3e99-4fb8-915f-0051d966e408" but was "8748e1c7-c6eb-4e1b-8a01-61b42a006274"
+      - element at index 1: expected "8748e1c7-c6eb-4e1b-8a01-61b42a006274" but was "f59255a3-3e99-4fb8-915f-0051d966e408"
+
+    	at it.pagopa.interop.common.eservice.application.EServiceCatalogUseCase.shouldContainInOrder(EServiceCatalogUseCase.java:67)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCatalogAssertionSteps.shouldContainEServicesInOrder(EServiceCatalogAssertionSteps.java:58)
+    	at ✽.tra i risultati della ricerca sono presenti, in quest'ordine, i seguenti e-service:(classpath:feature-expanded/catalog/private-catalog-ordering-pagination.feature:65)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
