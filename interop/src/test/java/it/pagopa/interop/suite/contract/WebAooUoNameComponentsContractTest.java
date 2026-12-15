@@ -67,6 +67,7 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO-UO in pagina catalogo e-service")
     Stream<DynamicTest> aooUoNamesInEServiceCatalogContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant consumer = Tenant.COMUNE_DI_MILANO;
         Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
@@ -95,15 +96,39 @@ public class WebAooUoNameComponentsContractTest {
                 .tests(Stream.of(
                         new WebScenario<>("Verifica componenti dropdown e titolo card con nomi AOO e UO",
                                 page -> {
+                                    page.eServiceTabs().tabs().get(1).click();
                                     page.searchByName().fill("nomi-aoo-uo-1");
                                     page.searchButton().click();
                                     page.searchByProvider().openButton().click();
                                 },
                                 page -> {
-                                    // Verifica che il dropdown contenga i nomi AOO e UO su 2 righe
-                                    page.searchByProvider().readAndAssert("test");
-                                    // Scorri le card degli e-service e controlla nome AOO e UO nel titolo
-                                    //page.eServiceCards().get(i)
+                                    // Nomi degli erogatori su dropdown presenti su 2 righe
+                                    page.searchByProvider().menu().assertItemExists(
+                                            aooProducer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.searchByProvider().menu().assertItemExists(
+                                            uoProducer1.getName() + " - " + aooProducer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.searchByProvider().menu().assertItemExists(
+                                            uoProducer2.getName() + " - " + mainTenant.getName(),
+                                            mainTenant.getName()
+                                    );
+
+                                    // Nomi degli erogatori su card e-service su 2 righe
+                                    page.assertCardWithHeadingExists(
+                                            aooProducer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.assertCardWithHeadingExists(
+                                            uoProducer1.getName() + " - " + aooProducer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.assertCardWithHeadingExists(
+                                            uoProducer2.getName() + " - " + mainTenant.getName(),
+                                            mainTenant.getName()
+                                    );
                                 }
                         )
                 ));
