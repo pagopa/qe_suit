@@ -25,8 +25,11 @@ public class DashboardAttributeSteps {
 
     private Tenant issuer() {
         String alias = System.getProperty("qa.dashboard.attribute-issuer");
-        if (alias == null || alias.isBlank()) throw new IllegalStateException("Configure qa.dashboard.attribute-issuer with a real certifier tenant alias");
-        return Tenant.fromAlias(alias);
+        // Use the same certifier as the existing certified-attribute fixtures.
+        // Keep the system property as an explicit override for other environments.
+        return alias == null || alias.isBlank()
+                ? Tenant.COMUNE_DI_MILANO
+                : Tenant.fromAlias(alias);
     }
 
     @Given("i seguenti attributi certificati predisposti:")
