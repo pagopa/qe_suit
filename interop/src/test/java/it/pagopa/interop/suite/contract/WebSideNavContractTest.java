@@ -21,6 +21,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -91,17 +92,56 @@ public class WebSideNavContractTest {
     }
 
     //Map definition with the expected structure of the admin menu
+
     private static Map<String, List<String>> adminMenu() {
+        boolean dashboardEnabled = Boolean.getBoolean(
+                "qa.producer-dashboard.expected-enabled"
+        );
+
         Map<String, List<String>> menu = new LinkedHashMap<>();
+
         menu.put("Catalogo e-service", List.of());
         menu.put("Notifiche", List.of());
-        menu.put("Fruizione", List.of("Richieste inviate", "Finalità inviate", "Tutti i template finalità", "I miei template finalità"));
-        menu.put("Erogazione", List.of("I miei e-service", "Richieste ricevute", "Finalità ricevute", "Tutti i template e-service", "I miei template e-service", "Portachiavi erogatore"));
-        menu.put("Gestione dei client", List.of("Client e-service", "Client interoperabilità"));
-        menu.put("Profilo ente", List.of("Informazioni e attributi", "Gestione attributi", "Deleghe"));
+
+        menu.put("Fruizione", List.of(
+                "Richieste inviate",
+                "Finalità inviate",
+                "Tutti i template finalità",
+                "I miei template finalità"
+        ));
+
+        List<String> providerMenu = new ArrayList<>();
+
+        if (dashboardEnabled) {
+            providerMenu.add("Panoramica");
+        }
+
+        providerMenu.addAll(List.of(
+                "I miei e-service",
+                "Richieste ricevute",
+                "Finalità ricevute",
+                "Tutti i template e-service",
+                "I miei template e-service",
+                "Portachiavi erogatore"
+        ));
+
+        menu.put("Erogazione", List.copyOf(providerMenu));
+
+        menu.put("Gestione dei client", List.of(
+                "Client e-service",
+                "Client interoperabilità"
+        ));
+
+        menu.put("Profilo ente", List.of(
+                "Informazioni e attributi",
+                "Gestione attributi",
+                "Deleghe"
+        ));
+
         menu.put("Strumenti per lo sviluppo", List.of());
         menu.put("Utenti", List.of());
         menu.put("Gruppi", List.of());
+
         return menu;
     }
 
