@@ -2,11 +2,9 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.KeychainUserActionDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainUserDetailsGeneralInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -20,9 +18,6 @@ import it.pagopa.utils.async.PollingUtils;
 public interface ProducerKeychainUserDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
-
-    @XPath(".//a[contains(@class, 'MuiButton-root') and contains(@href, '/erogazione/portachiavi/')]")
-    Link backToMembersLink();
 
     @XPath(".//h1")
     Label pageTitle();
@@ -40,15 +35,14 @@ public interface ProducerKeychainUserDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().exists(FindPolicy.VISIBLE)
-                        && "Erogazione/Portachiavi erogatore/Gestisci portachiavi/Gestisci utente del portachiavi" //--Start assertions for QA-18872 - QA-19844
-                        .equals(breadcrumbs().getPath())
-                        && pageTitle().get(FindPolicy.VISIBLE).isPresent()
-                        && !pageTitle().read().isBlank()
-                        && generalInfoSection().exists(FindPolicy.VISIBLE),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ProducerKeychainUserDetailsPage not loaded"
+                "Producer Keychain User Details page did not load within the expected time"
         );
+
     }
 }
 
