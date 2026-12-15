@@ -22,6 +22,8 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.purpose.application.PurposeCommandFactory;
+import it.pagopa.interop.common.purpose.application.PurposeCreateCommand;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
@@ -32,6 +34,7 @@ import it.pagopa.interop.web.eservice.infrastructure.page.*;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.organization_profile.infrastructure.page.OrganizationDelegationsPage;
+import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposesListPage;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.ConsumerPurposeTemplateCatalogPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -58,6 +61,7 @@ public class WebAooUoNameComponentsContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
     private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
+    private final PurposeCommandFactory purposeCommandFactory;
     private final EntityStore entityStore;
 
     @TestFactory
@@ -70,17 +74,17 @@ public class WebAooUoNameComponentsContractTest {
 
         EServiceCreationCommand eServiceCommand =
                 eServiceDescriptorUseCase.getDefaultEServiceCreationCommand(false);
-        eServiceCommand.name("nomi-aoo-uo-1-" + System.currentTimeMillis());
+        eServiceCommand.name("nomi-aoo-uo-1a-" + System.currentTimeMillis());
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
                 .createEService(eServiceCommand, EServiceDescriptorState.PUBLISHED);
 
-        eServiceCommand.name("nomi-aoo-uo-2-" + System.currentTimeMillis());
+        eServiceCommand.name("nomi-aoo-uo-1b-" + System.currentTimeMillis());
         interopJourney
                 .withProducer(uoProducer1, UserRole.ADMIN)
                 .createEService(eServiceCommand, EServiceDescriptorState.PUBLISHED);
 
-        eServiceCommand.name("nomi-aoo-uo-3-" + System.currentTimeMillis());
+        eServiceCommand.name("nomi-aoo-uo-1c-" + System.currentTimeMillis());
         interopJourney
                 .withProducer(uoProducer2, UserRole.ADMIN)
                 .createEService(eServiceCommand, EServiceDescriptorState.PUBLISHED);
@@ -91,7 +95,7 @@ public class WebAooUoNameComponentsContractTest {
                 .tests(Stream.of(
                         new WebScenario<>("Verifica componenti dropdown e titolo card con nomi AOO e UO",
                                 page -> {
-                                    page.searchByName().fill("nomi-aoo-uo");
+                                    page.searchByName().fill("nomi-aoo-uo-1");
                                     page.searchButton().click();
                                     page.searchByProvider().openButton().click();
                                 },
@@ -209,7 +213,6 @@ public class WebAooUoNameComponentsContractTest {
                 .withConsumer(aooConsumer, UserRole.ADMIN)
                 .createPurposeTemplate(aooConsumer, PurposeTemplateState.PUBLISHED);
         PurposeTemplate aooPurposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
-
 
         interopJourney
                 .withConsumer(uoConsumer1, UserRole.ADMIN)
@@ -540,6 +543,55 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.delegationTabs().tabs().get(1).click();
+                                },
+                                page -> {
+                                    // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina finalità inviate")
+    Stream<DynamicTest> aooUoNamesInConsumerPurposeListContractTests() {
+        Tenant consumer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN);
+
+        PurposeCreateCommand purposeCommand = purposeCommandFactory.defaultCreateCommand()
+                .title("aoo-uo-purpose-" + System.currentTimeMillis());
+        interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
+        EService aooEService = entityStore.getLastOrThrow(EService.class);
+
+        interopJourney
+                .withProducer(uoProducer1, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE);
+        EService uo1EService = entityStore.getLastOrThrow(EService.class);
+
+        interopJourney
+                .withProducer(uoProducer2, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE);
+        EService uo2EService = entityStore.getLastOrThrow(EService.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerPurposesListPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella Erogatore con nome AOO e UO",
+                                page -> {
+                                    page.eServiceFilterInput().fill("nomi-aoo-uo-2");
+                                    //page.searchButton().click();
+                                    //page.searchByProvider().openButton().click();
                                 },
                                 page -> {
                                     // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
