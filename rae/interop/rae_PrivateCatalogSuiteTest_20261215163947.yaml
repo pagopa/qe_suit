@@ -1,7 +1,7 @@
 rae:
-  release: ''
+  release: '2.26.0'
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19657'
   data_ora: '2026-12-15T16:25:01Z'
   durata: 00:14:13
   numero_ko: 1
@@ -27,7 +27,7 @@ ko:
     	at it.pagopa.interop.common.eservice.application.EServiceCatalogUseCase.shouldContainInOrder(EServiceCatalogUseCase.java:67)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCatalogAssertionSteps.shouldContainEServicesInOrder(EServiceCatalogAssertionSteps.java:58)
     	at ✽.tra i risultati della ricerca sono presenti, in quest'ordine, i seguenti e-service:(classpath:feature-expanded/catalog/private-catalog-ordering-pagination.feature:65)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: "L'analisi dei log non ha lasciato spazio ai dubbi: gli e-services restituiti non sono nell'ordine previsto dal test"
+  result: "Il test richiede che la rilevanza preceda l'ordinamento richiesto, così che un e-service la cui parola cercata compare già nel nome dovrebbe figurare prima rispetto a uno il cui compare nella descrizione"
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11879'
   link_suite_bug: ''
