@@ -9,7 +9,6 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
-import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
@@ -27,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Service
 @RequiredArgsConstructor
-public class WebEServiceGateway implements EServiceGateway {
+public class  WebEServiceGateway implements EServiceGateway {
 
     private static final String DEFAULT_ARCHIVING_REASON = "Archiviazione per sostituzione dell'e-service.";
 

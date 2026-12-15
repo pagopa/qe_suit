@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
@@ -27,10 +28,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.SoftAssertions;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.DynamicTest;
-import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.*;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -56,7 +54,6 @@ public class WebProducerKeychainDetailsPageContractTest {
 
     private static final Tenant TENANT = Tenant.COMUNE_DI_MILANO;
 
-    private static final String BACK_TO_KEYCHAINS_LABEL = "Torna ai tuoi portachiavi";
     private static final String CURRENT_BREADCRUMB_LABEL = "Gestisci portachiavi";
     private static final List<String> EXPECTED_BREADCRUMBS = List.of(
             "Erogazione", "Portachiavi erogatore", CURRENT_BREADCRUMB_LABEL
@@ -125,6 +122,7 @@ public class WebProducerKeychainDetailsPageContractTest {
      * ({@code /erogazione/portachiavi/:keychainId}) in un unico {@link WebScenario}, dopo aver
      * predisposto un portachiavi erogatore via BFF con l'utente amministratore corrente.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     @DisplayName("Producer keychain details page UI contract")
     Stream<DynamicTest> producerKeychainDetailsPageContract() {
@@ -176,31 +174,14 @@ public class WebProducerKeychainDetailsPageContractTest {
             ProducerKeychainDetailsPage page,
             ProducerKeychain createdKeychain
     ) {
-        var backLinkElement = page.backToKeychainsLink().get(FindPolicy.VISIBLE);
-        softly.assertThat(backLinkElement)
-                .as("HDR-01: Back link 'Torna ai tuoi portachiavi' visible")
-                .isPresent();
-        backLinkElement.ifPresent(element -> {
-            softly.assertThat(element.getClasses())
-                    .as("HDR-01: Back link must not have Mui-disabled class")
-                    .doesNotContain(Button.DISABLED_CLASS);
-            softly.assertThat(element.getAttributes())
-                    .as("HDR-01: Back link must not be disabled")
-                    .doesNotContainKey("disabled");
-        });
-        softly.assertThat(page.backToKeychainsLink().read())
-                .as("HDR-01: Back link text")
-                .isEqualTo(BACK_TO_KEYCHAINS_LABEL);
-
+        page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+        WebNavigationAssertions.isActionLinkAbsent("Torna ai tuoi portachiavi");
         softly.assertThat(page.breadcrumbs().exists(FindPolicy.VISIBLE))
                 .as("HDR-02: Breadcrumbs visible")
                 .isTrue();
         softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                 .as("HDR-02: Breadcrumb items in exact order")
                 .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
-        softly.assertThat(page.breadcrumbs().links())
-                .as("HDR-03: First two breadcrumb items are links")
-                .hasSize(2);
         softly.assertThat(page.breadcrumbs().getLastItemText())
                 .as("HDR-03: Current breadcrumb item")
                 .isEqualTo(CURRENT_BREADCRUMB_LABEL);
@@ -212,7 +193,6 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .as("HDR-04: Page title matches created keychain name")
                 .isEqualTo(createdKeychain.getName());
     }
-
 
     private void assertOptionMenu(
             SoftAssertions softly,
@@ -561,7 +541,6 @@ public class WebProducerKeychainDetailsPageContractTest {
         softly.assertThat(drawer.title().read())
                 .as("KDR-03: Drawer title")
                 .isEqualTo(KEY_DRAWER_TITLE);
-
 
         softly.assertThat(drawer.guideLink().exists(FindPolicy.VISIBLE))
                 .as("KDR-04: Drawer guide link visible")

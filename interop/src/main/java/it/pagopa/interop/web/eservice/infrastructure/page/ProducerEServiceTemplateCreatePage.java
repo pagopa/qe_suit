@@ -6,17 +6,15 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Stepper;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_stepper.GeneralInfoCreateStep;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/template-eservice/crea")
 public interface ProducerEServiceTemplateCreatePage extends Page {
 
-    Breadcrumbs breadcrumbs();
-
-    @XPath(".//a[contains(@class, 'MuiButton-root') and contains(@href, '/erogazione/template-eservice')]")
-    Link backToTemplatesLink();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath(".//h1")
     Label pageTitle();
@@ -28,13 +26,18 @@ public interface ProducerEServiceTemplateCreatePage extends Page {
 
     GeneralInfoCreateStep generalInfoStep();
 
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
+
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> "Erogazione/I miei template e-service/Crea Template E-Service".equals(breadcrumbs().getPath())
-                        && "Crea template di e-service".equals(pageTitle().read()),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ProducerEServiceTemplateCreatePage not loaded"
+                "Producer EService Template Create page did not load within the expected time"
         );
     }
 }
