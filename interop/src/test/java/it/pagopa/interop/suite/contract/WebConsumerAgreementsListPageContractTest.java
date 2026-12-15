@@ -35,7 +35,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.headless=false"}
+        properties = {"channel.web.browser=chrome"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -192,7 +192,7 @@ public class WebConsumerAgreementsListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.noResultMessage().read().equals("Questa ricerca non ha prodotto risultati"));
+                            softly.assertThat(page.noResultMessage().read()).isEqualTo("Questa ricerca non ha prodotto risultati");
                             softly.assertThat(page.rowsPerPageSelector().exists()).isFalse();
                             softly.assertThat(page.pagination().exists()).isFalse();
                         })
