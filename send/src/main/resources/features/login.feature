@@ -23,5 +23,9 @@ Scenario: Login pagoPA destinatario persona giuridica
 Scenario: Login pagoPA partner tecnologico
   Given il partner tecnologico: PT_1 effettua l'accesso a SelfCare con autenticazione SPID
   Then ha accesso alle funzionalità del BackOffice PT
+  And cerca gli enti per "ente"
   When richiede la disconnessione dal portale
   Then la sessione risulta terminata sul BackOffice PT
+  When il partner tecnologico: PT_1 effettua nuovamente l'accesso a SelfCare con autenticazione SPID
+  Then ha accesso alle funzionalità del BackOffice PT
+  And il filtro degli enti è vuoto
