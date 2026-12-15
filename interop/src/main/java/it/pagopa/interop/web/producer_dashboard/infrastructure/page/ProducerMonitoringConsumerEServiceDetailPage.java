@@ -37,8 +37,10 @@ public interface ProducerMonitoringConsumerEServiceDetailPage extends Page {
     @XPath(".//dt[normalize-space(.)='E-service']/following-sibling::dd[1]/span[1]")
     Label eserviceNameAndVersion();
 
-    @XPath(".//a[starts-with(@aria-label, 'Vedi la versione ')]")
-    List<Link> otherVersionLinks();
+    @XPath(".//*[self::a or self::button or @role='button' or @role='link']"
+            + "[starts-with(@aria-label, 'Vedi la versione ')"
+            + " or (starts-with(normalize-space(.), 'Vai a') and contains(normalize-space(.), 'altra versione'))]")
+    List<Label> versionChangeActions();
 
     @XPath(".//dt[normalize-space(.)='Soglia per fruitore']")
     Label perConsumerThresholdLabel();

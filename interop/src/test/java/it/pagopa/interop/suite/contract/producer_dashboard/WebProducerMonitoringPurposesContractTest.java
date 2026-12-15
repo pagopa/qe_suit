@@ -88,7 +88,7 @@ public class WebProducerMonitoringPurposesContractTest {
                             softly.assertThat(actual.get(4).get(1)).isEqualTo("0");
                             softly.assertThat(actual.get(5).get(1)).isEqualTo("30");
                             softly.assertThat(actual.get(6).get(1)).isEqualTo("0");
-                            softly.assertThat(page.stateFiltersButton().read()).isEqualTo("Filtri");
+                            softly.assertThat(page.stateFiltersButton().read()).isEqualTo("Filtri avanzati");
                         }))));
     }
 
@@ -553,41 +553,30 @@ public class WebProducerMonitoringPurposesContractTest {
     }
 
     @TestFactory
-    @ApiMock(DashboardListsMock.PurposesVersionChangeMock.class)
-    @DisplayName("Cambio versione conservando il fruitore")
+    @ApiMock(DashboardListsMock.PurposesFixedVersionMock.class)
+    @DisplayName("D11 - Cambio versione non disponibile")
     @Description("""
-            Selezionando un’altra versione dal riepilogo delle finalità, il fruitore e l’e-service restano invariati. Vengono visualizzati esclusivamente i consumi e le finalità della nuova versione.
+            Il dettaglio delle finalità resta vincolato alla versione dell'e-service
+            associata alla fruizione selezionata. Non deve essere possibile cambiare
+            versione da questa schermata (PIN-11864).
             """)
-    Stream<DynamicTest> changeVersionKeepingConsumer() {
-        SoftAssertions softly = new SoftAssertions();
+    Stream<DynamicTest> cannotChangeVersionFromPurposeDetails() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerMonitoringConsumerEServiceDetailPage.class, ESERVICE_ID, DESCRIPTOR_ID, CONSUMER_ID)
                 .tests(Stream.of(new WebScenario<>(
-                        "Cambio versione conservando il fruitore",
-                        page -> {
+                        "D11 - Cambio versione non disponibile",
+                        page -> {},
+                        (page, browser) -> assertSoftly(softly -> {
                             awaitRows(page.purposesTable(), 10, "Consultazione anagrafica");
+                            softly.assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath()).endsWith(
+                                    "/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
                             softly.assertThat(page.consumerTitle().read()).isEqualTo("Comune di Milano");
                             softly.assertThat(page.eserviceNameAndVersion().read()).contains("Anagrafe", "3");
-                            page.otherVersionLinks().stream()
-                                    .filter(link -> java.net.URI.create(link.getHref()).getPath().endsWith(
-                                            "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID))
-                                    .findFirst().orElseThrow().click();
-                        },
-                        (page, browser) -> {
-                            assertThat(java.net.URI.create(browser.getLocation().getUrl()).getPath()).endsWith(
-                                    "/erogazione/e-service/" + ESERVICE_ID + "/" + PREVIOUS_DESCRIPTOR_ID + "/monitoraggio/fruitori/" + CONSUMER_ID);
-                            assertThat(awaitRows(page.purposesTable(), 1, "Finalità versione precedente"))
-                                    .extracting(row -> row.get(0)).containsExactly("Finalità versione precedente");
-                            softly.assertThat(page.consumerTitle().read()).isEqualTo("Comune di Milano");
-                            softly.assertThat(page.eserviceNameAndVersion().read()).contains("Anagrafe", "2");
-                            softly.assertThat(page.perConsumerThresholdValue().read()).contains("100");
-                            softly.assertThat(page.saturationBadge().text().read()).contains("40%");
-                            softly.assertThat(page.customThresholdBadge().exists()).isFalse();
-                            softly.assertThat(page.waitingApprovalMessage().exists()).isFalse();
-                            assertThat(browser.mockRequestCount("purpose-version-2")).isPositive();
-                            softly.assertAll();
-                        })));
+                            softly.assertThat(page.perConsumerThresholdValue().read()).contains("200");
+                            softly.assertThat(page.approvedCallsValue().read()).contains("240");
+                            softly.assertThat(page.versionChangeActions()).as("D11 must not offer a version change").isEmpty();
+                        }))));
     }
 
     private static String normalize(String value) {
@@ -638,7 +627,7 @@ public class WebProducerMonitoringPurposesContractTest {
     }
 
     @TestFactory
-    @ApiMock(DashboardListsMock.PurposesRenderMock.class)
+    @ApiMock(DashboardListsMock.PurposesFixedVersionMock.class)
     @DisplayName("D11 - Contenuti dal percorso Panoramica")
     @Description("Dal dettaglio del fruitore sono visibili i consumi e le finalità della stessa relazione, con intestazione e origine corrette.")
     Stream<DynamicTest> renderPurposesFromDashboard() {
@@ -651,10 +640,11 @@ public class WebProducerMonitoringPurposesContractTest {
                             var actual = awaitRows(page.purposesTable(), 10, "Consultazione anagrafica");
                             softly.assertThat(page.eserviceTitle().read()).contains("Anagrafe", "3");
                             softly.assertThat(page.consumerName().read()).isEqualTo("Comune di Milano");
+                            softly.assertThat(page.versionChangeActions()).as("D11 must not offer a version change").isEmpty();
                             softly.assertThat(page.perConsumerThresholdValue().read()).contains("200");
                             softly.assertThat(page.approvedCallsValue().read()).contains("240");
                             softly.assertThat(page.waitingApprovalMessage().exists()).isTrue();
-                            softly.assertThat(page.stateFiltersButton().read()).isEqualTo("Filtri");
+                            softly.assertThat(page.stateFiltersButton().read()).isEqualTo("Filtri avanzati");
                             softly.assertThat(actual.get(0).get(1)).isEqualTo("100");
                             softly.assertThat(actual.get(2).get(1)).isEqualTo("0");
                             softly.assertThat(actual.get(5).get(1)).isEqualTo("30");

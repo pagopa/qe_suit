@@ -470,29 +470,18 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
         public PurposesRecoveryMock() { super(Kind.PURPOSES, Mode.RECOVERY); }
     }
 
-    /** The SRS requires otherVersions; the currently generated BFF DTO does not expose it. */
-    public static final class PurposesVersionChangeMock extends DashboardListsMock {
-        public PurposesVersionChangeMock() { super(Kind.PURPOSES, Mode.RENDER); }
+    /** D11 is bound to the agreement's descriptor (PIN-11864). */
+    public static final class PurposesFixedVersionMock extends DashboardListsMock {
+        public PurposesFixedVersionMock() { super(Kind.PURPOSES, Mode.RENDER); }
 
         @Override public void configure(ApiMockBuilder mock) {
-            configureBase(mock);
-            descriptorSupport(mock);
-            registerVersion(mock, "3", purposeRows(false, null), 120, 2, true);
-            registerVersion(mock, "2", List.of(purpose("Finalità versione precedente", 40L,
-                    PurposeVersionState.ACTIVE, 0)), 40, 0, false);
-        }
-
-        private void registerVersion(ApiMockBuilder mock, String version,
-                List<ProducerEServiceMonitoringConsumerPurposesItem> rows, int percentage,
-                int waiting, boolean custom) {
-            var payload = purposesResponse(version, rows, 0, 10, false, percentage, waiting, custom);
+            super.configure(mock);
             mock.on(GET_PRODUCER_ESERVICE_MONITORING_CONSUMER_PURPOSES)
-                    .id("purpose-version-" + version).pathParam("eserviceId", ESERVICE_ID)
-                    .pathParam("descriptorId", descriptorId(SERVICE, version)).pathParam("consumerId", CONSUMER_ID)
+                    .id("purpose-version-2-forbidden").pathParam("eserviceId", ESERVICE_ID)
+                    .pathParam("descriptorId", descriptorId(SERVICE, "2")).pathParam("consumerId", CONSUMER_ID)
                     .query("offset", 0).query("limit", 10).query("sortBy", "DATE_DESC")
                     .query("includeArchived", false)
-                    .respondWith(payload)
-                    .mustBeCalled();
+                    .mustNotBeCalled();
         }
     }
 

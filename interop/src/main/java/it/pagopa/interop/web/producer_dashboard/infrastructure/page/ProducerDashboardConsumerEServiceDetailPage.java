@@ -37,6 +37,11 @@ public interface ProducerDashboardConsumerEServiceDetailPage extends Page {
     @XPath(".//dt[normalize-space(.)='Fruitore']/following-sibling::dd[1]")
     Label consumerName();
 
+    @XPath(".//*[self::a or self::button or @role='button' or @role='link']"
+            + "[starts-with(@aria-label, 'Vedi la versione ')"
+            + " or (starts-with(normalize-space(.), 'Vai a') and contains(normalize-space(.), 'altra versione'))]")
+    List<Label> versionChangeActions();
+
     @XPath(".//dt[normalize-space(.)='Soglia per fruitore']")
     Label perConsumerThresholdLabel();
 
