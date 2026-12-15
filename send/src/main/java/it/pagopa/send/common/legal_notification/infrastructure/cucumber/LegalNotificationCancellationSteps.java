@@ -14,8 +14,8 @@ import org.assertj.core.api.Assertions;
 
 /**
  * Annullamento, da parte della PA mittente, dell'ultima notifica creata nello scenario e verifica dei suoi effetti,
- * anche per il destinatario: quanto letto dal suo dettaglio della notifica resta nell'istanza degli step, che Cucumber
- * crea per ogni scenario.
+ * anche per il destinatario, che la consulta con lo step di {@link RecipientNotificationSteps}: quanto letto dal suo
+ * dettaglio resta nell'istanza degli step, che Cucumber crea per ogni scenario.
  */
 @RequiredArgsConstructor
 public class LegalNotificationCancellationSteps {
@@ -79,23 +79,25 @@ public class LegalNotificationCancellationSteps {
                 .isFalse();
     }
 
-    @When("l'utente {user} consulta il dettaglio {legalNotification}")
-    public void checkRecipientAvailability(User recipient, LegalNotificationDomain notification) {
-        currentUserSession.setUser(recipient);
-        recipientAvailability = legalNotificationUseCase.checkRecipientNotificationAvailability(notification.getIun());
-    }
-
     @Then("l'utente non può scaricare gli atti {legalNotification}")
     public void assertDocumentsNotDownloadable(LegalNotificationDomain notification) {
-        Assertions.assertThat(recipientAvailability.documentsDownloadable())
+        Assertions.assertThat(recipientAvailability(notification).documentsDownloadable())
                 .as("Atti della notifica %s scaricabili dal destinatario", notification.getIun())
                 .isFalse();
     }
 
     @Then("l'utente non può pagare {legalNotification}")
     public void assertNotPayable(LegalNotificationDomain notification) {
-        Assertions.assertThat(recipientAvailability.payable())
+        Assertions.assertThat(recipientAvailability(notification).payable())
                 .as("Notifica %s pagabile dal destinatario", notification.getIun())
                 .isFalse();
+    }
+
+    // cosa resta disponibile al destinatario della sessione, che ha consultato la notifica: si verifica una volta sola
+    private RecipientNotificationAvailability recipientAvailability(LegalNotificationDomain notification) {
+        if (recipientAvailability == null) {
+            recipientAvailability = legalNotificationUseCase.checkRecipientNotificationAvailability(notification.getIun());
+        }
+        return recipientAvailability;
     }
 }

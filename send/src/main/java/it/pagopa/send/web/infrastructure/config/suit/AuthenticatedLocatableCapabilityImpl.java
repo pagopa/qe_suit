@@ -10,6 +10,8 @@ import it.pagopa.send.web.login.infrastructure.DynamicUserTokenProvider;
 import it.pagopa.send.web.login.infrastructure.WebSelfCareSessionPayloadFactory;
 import org.springframework.stereotype.Component;
 
+import java.net.URI;
+
 @Component
 public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImpl {
 
@@ -53,8 +55,8 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
         String sessionPayload = buildSessionPayload(currentUser, sessionToken);
 
         // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato
-        // sul portale, il payload verrebbe scritto sull'origin sbagliato.
-        if (browserContext.getCurrentUrl() == null) {
+        // sul portale, o è su un altro portale, il payload verrebbe scritto sull'origin sbagliato.
+        if (!isOnOriginOf(targetUrl)) {
             adapter.navigateTo(targetUrl);
         }
 
@@ -63,6 +65,16 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
 
         adapter.navigateTo(targetUrl);
         browserContext.setCurrentUrl(targetUrl);
+    }
+
+    private boolean isOnOriginOf(Url targetUrl) {
+        Url currentUrl = browserContext.getCurrentUrl();
+        return currentUrl != null && originOf(currentUrl).equals(originOf(targetUrl));
+    }
+
+    private static String originOf(Url url) {
+        URI uri = URI.create(url.getUrl());
+        return uri.getScheme() + "://" + uri.getAuthority();
     }
 
     private String sessionTokenFor(User user) {

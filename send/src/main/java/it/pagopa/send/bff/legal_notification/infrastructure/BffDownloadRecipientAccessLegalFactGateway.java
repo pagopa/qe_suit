@@ -1,0 +1,45 @@
+package it.pagopa.send.bff.legal_notification.infrastructure;
+
+import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
+import it.pagopa.send.common.kernel.domain.Channel;
+import it.pagopa.send.common.legal_notification.application.DownloadRecipientAccessLegalFactGateway;
+import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationV1;
+import it.pagopa.send.generated.openapi.clients.bff.model.BffLegalFactId;
+import it.pagopa.send.generated.openapi.clients.bff.model.BffLegalFactType;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Objects;
+
+/**
+ * Scarica dal BFF, con la sessione del destinatario, l'attestazione di avvenuto accesso: la si trova tra quelle della
+ * cronologia del dettaglio ricevuto, sull'evento di presa visione.
+ */
+@Service
+@RequiredArgsConstructor
+public class BffDownloadRecipientAccessLegalFactGateway implements DownloadRecipientAccessLegalFactGateway {
+
+    private final ReceivedNotificationRestClient restClient;
+    private final BffDocumentDownloader documentDownloader;
+
+    @Override
+    public String downloadRecipientAccessLegalFact(String iun) {
+        BffFullNotificationV1 notification = restClient.read(iun).withPolling(PollingStrategy.UNTIL_SUCCESS).get();
+        String key = notification.getTimeline().stream()
+                .filter(element -> element.getLegalFactsIds() != null)
+                .flatMap(element -> element.getLegalFactsIds().stream())
+                .filter(legalFact -> legalFact.getCategory() == BffLegalFactType.RECIPIENT_ACCESS)
+                .map(BffLegalFactId::getKey)
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Nessuna attestazione di avvenuto accesso nella cronologia della notifica " + iun));
+        return documentDownloader.downloadPdf(() -> restClient.downloadLegalFact(iun, key),
+                "L'attestazione di avvenuto accesso della notifica " + iun);
+    }
+
+    @Override
+    public boolean supports(Channel channel) {
+        return channel == Channel.BFF;
+    }
+}

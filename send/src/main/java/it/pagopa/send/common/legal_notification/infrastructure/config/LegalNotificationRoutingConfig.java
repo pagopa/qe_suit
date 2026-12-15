@@ -17,6 +17,9 @@ import it.pagopa.send.common.legal_notification.application.ReadNotificationTime
 import it.pagopa.send.common.legal_notification.application.ObserveNotificationStatusGateway;
 import it.pagopa.send.common.legal_notification.application.ReadReceiptNoticesGateway;
 import it.pagopa.send.common.legal_notification.application.CheckRecipientNotificationAvailabilityGateway;
+import it.pagopa.send.common.legal_notification.application.ConsultReceivedNotificationGateway;
+import it.pagopa.send.common.legal_notification.application.DownloadReceivedNotificationDocumentGateway;
+import it.pagopa.send.common.legal_notification.application.DownloadRecipientAccessLegalFactGateway;
 import it.pagopa.send.common.legal_notification.application.SearchNotificationGateway;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationRequest;
 import lombok.RequiredArgsConstructor;
@@ -54,7 +57,10 @@ import org.springframework.plugin.core.config.EnablePluginRegistries;
         DownloadNotificationDocumentGateway.class,
         DownloadLegalFactsGateway.class,
         ReadReceiptNoticesGateway.class,
-        CheckRecipientNotificationAvailabilityGateway.class
+        CheckRecipientNotificationAvailabilityGateway.class,
+        ConsultReceivedNotificationGateway.class,
+        DownloadReceivedNotificationDocumentGateway.class,
+        DownloadRecipientAccessLegalFactGateway.class
 })
 public class LegalNotificationRoutingConfig {
 
@@ -143,6 +149,27 @@ public class LegalNotificationRoutingConfig {
     public CheckRecipientNotificationAvailabilityGateway transparentCheckRecipientNotificationAvailabilityGateway(
             PluginRegistry<CheckRecipientNotificationAvailabilityGateway, Channel> registry) {
         return transparent(CheckRecipientNotificationAvailabilityGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public ConsultReceivedNotificationGateway transparentConsultReceivedNotificationGateway(
+            PluginRegistry<ConsultReceivedNotificationGateway, Channel> registry) {
+        return transparent(ConsultReceivedNotificationGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public DownloadReceivedNotificationDocumentGateway transparentDownloadReceivedNotificationDocumentGateway(
+            PluginRegistry<DownloadReceivedNotificationDocumentGateway, Channel> registry) {
+        return transparent(DownloadReceivedNotificationDocumentGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public DownloadRecipientAccessLegalFactGateway transparentDownloadRecipientAccessLegalFactGateway(
+            PluginRegistry<DownloadRecipientAccessLegalFactGateway, Channel> registry) {
+        return transparent(DownloadRecipientAccessLegalFactGateway.class, registry);
     }
 
     /**
