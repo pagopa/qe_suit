@@ -16,19 +16,19 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
-      | alias | erogatore        | nome                           | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
-      | ES-1  | Comune di Milano | Dashboard Archiviazione Intera | 1000                        | 1000                              | automatica                          |
+      | alias | erogatore              | nome                           | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
+      | ES-1  | Ministero dell'Interno | Dashboard Archiviazione Intera | 1000                        | 1000                              | automatica                          |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-1 | ES-1      | 1        | PagoPA   | attiva |
-    And la versione 2 dell'e-service "ES-1" del Comune di Milano pubblicata con le seguenti soglie:
+    And la versione 2 dell'e-service "ES-1" del Ministero dell'Interno pubblicata con le seguenti soglie:
       | chiamate giornaliere totali | chiamate giornaliere per fruitore |
       | 1000                        | 1000                              |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato   |
       | AGR-2 | ES-1      | 2        | AgID     | sospesa |
-    And l'e-service "ES-1" del Comune di Milano interamente in archiviazione
-    When Comune di Milano consulta gli e-service in fase di archiviazione
+    And l'e-service "ES-1" del Ministero dell'Interno interamente in archiviazione
+    When Ministero dell'Interno consulta gli e-service in fase di archiviazione
     Then per gli e-service indicati le righe di archiviazione sono esattamente le seguenti:
       | e-service | versione          | fruitori | data di archiviazione |
       | ES-1      | tutte le versioni | 2        | data programmata      |
@@ -68,19 +68,19 @@ Feature: Consultazione degli e-service e delle versioni in archiviazione
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
-      | alias | erogatore | nome                             | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
-      | ES-1  | PagoPA    | Dashboard Archiviazione Parziale | 1000                        | 1000                              | automatica                          |
+      | alias | erogatore              | nome                             | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
+      | ES-1  | Ministero dell'Interno | Dashboard Archiviazione Parziale | 1000                        | 1000                              | automatica                          |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-1 | ES-1      | 1        | PagoPA   | attiva |
-    And la versione 2 dell'e-service "ES-1" del PagoPA pubblicata con le seguenti soglie:
+    And la versione 2 dell'e-service "ES-1" del Ministero dell'Interno pubblicata con le seguenti soglie:
       | chiamate giornaliere totali | chiamate giornaliere per fruitore |
       | 1000                        | 1000                              |
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
       | AGR-2 | ES-1      | 2        | AgID     | attiva |
-    And la versione 1 dell'e-service "ES-1" di PagoPA in archiviazione
-    When PagoPA consulta gli e-service in fase di archiviazione
+    And la versione 1 dell'e-service "ES-1" del Ministero dell'Interno in archiviazione
+    When Ministero dell'Interno consulta gli e-service in fase di archiviazione
     Then per gli e-service indicati le righe di archiviazione sono esattamente le seguenti:
       | e-service | versione | fruitori | data di archiviazione |
       | ES-1      | 1        | 1        | data programmata      |

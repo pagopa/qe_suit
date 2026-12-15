@@ -27,7 +27,7 @@ public enum DashboardField {
     PURPOSE("finalità"),
     AGREEMENT_STATE("stato richiesta"),
     PURPOSE_STATE("stato"),
-    ACTIVE_PURPOSES("numero finalità attive"),
+    COUNTED_PURPOSES("numero finalità conteggiate"),
     APPROVED_CALLS("chiamate approvate"),
     TOTAL_CALLS("chiamate disponibili"),
     PERCENTAGE("percentuale"),
@@ -54,7 +54,7 @@ public enum DashboardField {
     SUBMITTED_AT("data ricezione"),
     OTHER_VERSIONS_COUNT("numero altre versioni in archiviazione"),
     ESERVICES_COUNT("e-service fruiti"),
-    ACTIVE_PURPOSES_COUNT("finalità attive");
+    COUNTED_PURPOSES_COUNT("finalità conteggiate");
 
     private final String label;
     DashboardField(String label) { this.label = label; }

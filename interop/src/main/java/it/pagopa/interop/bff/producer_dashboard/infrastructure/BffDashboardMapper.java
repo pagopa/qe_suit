@@ -32,7 +32,7 @@ public class BffDashboardMapper {
         var summary = dto.getSummary();
         return page(of(OVER_THRESHOLD, summary.getOverThreshold(), NEAR_THRESHOLD, summary.getNearThreshold(),
                 TOTAL_VERSIONS, summary.getTotal()), dto.getResults().stream().map(row -> of(
-                ESERVICE, row.getEservice().getId(), VERSION, row.getVersion(), ACTIVE_PURPOSES, row.getActivePurposesCount(),
+                ESERVICE, row.getEservice().getId(), VERSION, row.getVersion(), COUNTED_PURPOSES, row.getActivePurposesCount(),
                 APPROVED_CALLS, row.getApprovedDailyCalls(), TOTAL_CALLS, row.getDailyCallsTotal(),
                 PERCENTAGE, row.getPercentage(), PENDING_CALLS, row.getWaitingForApprovalDailyCalls())).toList(), dto.getPagination());
     }
@@ -40,14 +40,14 @@ public class BffDashboardMapper {
     public DashboardSnapshot consumers(ProducerDashboardConsumers dto) {
         return page(of(CONSUMERS_TOTAL, dto.getTotalConsumers()), dto.getResults().stream().map(row -> of(
                 CONSUMER, row.getConsumer().getId(), ESERVICES_COUNT, row.getEservicesCount(),
-                ACTIVE_PURPOSES_COUNT, row.getActivePurposesCount())).toList(), dto.getPagination());
+                COUNTED_PURPOSES_COUNT, row.getActivePurposesCount())).toList(), dto.getPagination());
     }
 
     public DashboardSnapshot consumerDetail(ProducerDashboardConsumer dto) {
         return page(of(CONSUMER, dto.getConsumer() == null ? null : dto.getConsumer().getId(),
                 CONSUMED_ESERVICES, dto.getEservicesCount()), dto.getResults().stream().map(row -> of(
                 ESERVICE, row.getEservice().getId(), VERSION, row.getVersion(), AGREEMENT, row.getAgreement().getId(),
-                AGREEMENT_STATE, row.getAgreement().getState().getValue(), ACTIVE_PURPOSES, row.getActivePurposesCount(),
+                AGREEMENT_STATE, row.getAgreement().getState().getValue(), COUNTED_PURPOSES, row.getActivePurposesCount(),
                 APPROVED_CALLS, row.getApprovedDailyCalls())).toList(), dto.getPagination());
     }
 
@@ -68,7 +68,7 @@ public class BffDashboardMapper {
 
     public DashboardSnapshot consumerSaturation(ProducerEServiceMonitoringSaturation dto) {
         var rows = dto.getResults().stream().map(row -> of(CONSUMER, row.getConsumer().getId(),
-                ACTIVE_PURPOSES, row.getActivePurposesCount(), APPROVED_CALLS, row.getApprovedDailyCalls(),
+                COUNTED_PURPOSES, row.getActivePurposesCount(), APPROVED_CALLS, row.getApprovedDailyCalls(),
                 CONSUMER_LIMIT, row.getDailyCallsPerConsumer(), PERCENTAGE, row.getPercentage(),
                 PENDING_CALLS, row.getWaitingForApprovalDailyCalls())).toList();
         return page(of(SELECTED_VERSION, dto.getVersion(), TOTAL_THRESHOLD, dto.getDailyCallsTotal(), CONSUMER_THRESHOLD, dto.getDailyCallsPerConsumer(),

@@ -16,7 +16,7 @@ public class DashboardUseCase {
 
     public DashboardScopeCounts scopeCounts(it.pagopa.interop.common.kernel.domain.Tenant producer) {
         session.set(producer);
-        return gateway.scopeCounts();
+        return gateway.scopeCounts(producer.getOrganizationId());
     }
 
     public DashboardSnapshot consult(DashboardQuery query) {

@@ -95,7 +95,7 @@ public class DashboardBaselineSteps {
         }));
     }
 
-    private DashboardValues zeroConsumer(UUID id) { return DashboardValues.of(CONSUMER, id, ESERVICES_COUNT, 0, ACTIVE_PURPOSES_COUNT, 0); }
+    private DashboardValues zeroConsumer(UUID id) { return DashboardValues.of(CONSUMER, id, ESERVICES_COUNT, 0, COUNTED_PURPOSES_COUNT, 0); }
 
     @Then("il totale dei fruitori è pari al numero di enti distinti tra i fruitori iniziali e {tenant} e {tenant}")
     public void totalConsumers(Tenant first, Tenant second) {

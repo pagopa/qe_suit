@@ -10,9 +10,9 @@ Feature: Consultazione dei fruitori per saturazione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_SATURATION_1] Carico per fruitore attivo e per versione
 
-    Come ente erogatore
-    Voglio mostrare solo i fruitori attivi della versione con i loro consumi e le stime in attesa
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio mostrare solo i fruitori attivi della versione con i loro consumi e le stime in attesa
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                           | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
@@ -40,8 +40,8 @@ Feature: Consultazione dei fruitori per saturazione
     And la richiesta di fruizione "AGR-3" sospesa
     When Comune di Milano consulta i fruitori per saturazione della versione 2 dell'e-service "ES-1"
     Then le righe di saturazione per fruitore sono esattamente le seguenti:
-      | fruitore | numero finalità attive | chiamate approvate | limite effettivo | percentuale | chiamate da approvare |
-      | PagoPA   | 2                      | 150                | 500              | 30          | 600                   |
+      | fruitore | numero finalità conteggiate | chiamate approvate | limite effettivo | percentuale | chiamate da approvare |
+      | PagoPA   | 3                           | 150                | 500              | 30          | 600                   |
     And gli indicatori della saturazione per fruitore assumono i seguenti valori:
       | indicatore          | valore |
       | fruitori attivi     | 1      |
@@ -53,20 +53,20 @@ Feature: Consultazione dei fruitori per saturazione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_QUOTA_1] Soglia effettiva massima con fallback alla soglia base
 
-    Come ente erogatore
-    Voglio applicare la soglia personalizzata massima tra gli attributi certificati posseduti, oppure quella di default
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio applicare la soglia personalizzata massima tra gli attributi certificati posseduti, oppure quella di default
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti attributi certificati predisposti:
-      | alias  | nome              |
-      | ATTR-1 | Dashboard Quota A |
-      | ATTR-2 | Dashboard Quota B |
+      | alias     | nome                     |
+      | ATTR-1    | Dashboard Quota A        |
+      | ATTR-2    | Dashboard Quota B        |
       | ATTR-BASE | Dashboard Quota Standard |
     And i seguenti attributi certificati assegnati agli enti:
       | attributo | ente   |
       | ATTR-1    | PagoPA |
       | ATTR-2    | PagoPA |
-      | ATTR-BASE | AgID |
+      | ATTR-BASE | AgID   |
     And i seguenti e-service in bozza:
       | alias | erogatore        | nome                     | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
       | ES-1  | Comune di Milano | Dashboard Quota Fruitore | 5000                        | 1000                              | automatica                          |
@@ -74,7 +74,7 @@ Feature: Consultazione dei fruitori per saturazione
       | attributo | chiamate giornaliere per fruitore |
       | ATTR-1    | 1500                              |
       | ATTR-2    | 2000                              |
-      | ATTR-BASE | non personalizzata |
+      | ATTR-BASE | non personalizzata                |
     And la versione 1 dell'e-service "ES-1" del Comune di Milano pubblicata
     And le seguenti richieste di fruizione predisposte:
       | alias | e-service | versione | fruitore | stato  |
@@ -86,9 +86,9 @@ Feature: Consultazione dei fruitori per saturazione
       | F-2   | AGR-2     | attiva | 600                  |
     When Comune di Milano consulta i fruitori per saturazione della versione 1 dell'e-service "ES-1"
     Then le righe di saturazione per fruitore sono esattamente le seguenti:
-      | fruitore | numero finalità attive | chiamate approvate | limite effettivo | percentuale | chiamate da approvare |
-      | PagoPA   | 1                      | 600                | 2000             | 30          | 0                     |
-      | AgID     | 1                      | 600                | 1000             | 60          | 0                     |
+      | fruitore | numero finalità conteggiate | chiamate approvate | limite effettivo | percentuale | chiamate da approvare |
+      | PagoPA   | 1                           | 600                | 2000             | 30          | 0                     |
+      | AgID     | 1                           | 600                | 1000             | 60          | 0                     |
     And gli indicatori della saturazione per fruitore assumono i seguenti valori:
       | indicatore                         | valore |
       | soglia totale                      | 5000   |
@@ -99,9 +99,9 @@ Feature: Consultazione dei fruitori per saturazione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_SATURATION_LIST_1] Riepilogo per versione indipendente dalla ricerca
 
-    Come ente erogatore
-    Voglio mantenere le soglie e il numero di fruitori attivi anche quando l'elenco è filtrato
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio mantenere le soglie e il numero di fruitori attivi anche quando l'elenco è filtrato
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                          | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |

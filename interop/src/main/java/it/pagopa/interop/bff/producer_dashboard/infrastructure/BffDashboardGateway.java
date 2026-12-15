@@ -38,7 +38,7 @@ public class BffDashboardGateway implements DashboardGateway {
         };
     }
     @Override
-    public DashboardScopeCounts scopeCounts() {
+    public DashboardScopeCounts scopeCounts(java.util.UUID producerId) {
         java.util.Set<java.util.UUID> all = new java.util.HashSet<>();
         java.util.Set<java.util.UUID> eligible = new java.util.HashSet<>();
         java.util.Set<java.util.UUID> active = new java.util.HashSet<>();
@@ -49,6 +49,10 @@ public class BffDashboardGateway implements DashboardGateway {
             var page = client.producerServices(offset, limit).withoutPolling().assertStatusCode(200).get();
             page.getResults().forEach(service -> {
                 all.add(service.getId());
+                // A live outgoing producer delegation is outside the Dashboard scope.
+                // The BFF service list exposes active producer delegations.
+                var delegation = service.getDelegation();
+                if (delegation != null && !producerId.equals(delegation.getDelegate().getId())) return;
                 var descriptor = service.getActiveDescriptor();
                 if (descriptor != null && java.util.Set.of("PUBLISHED", "SUSPENDED", "ARCHIVING", "ARCHIVING_SUSPENDED")
                         .contains(descriptor.getState().getValue())) eligible.add(service.getId());
