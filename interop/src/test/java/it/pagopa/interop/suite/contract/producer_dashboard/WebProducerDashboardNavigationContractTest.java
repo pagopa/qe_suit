@@ -13,12 +13,12 @@ import it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardNavigat
 import it.pagopa.interop.suite.contract.mock.producer_dashboard.PopulatedDashboardMock;
 import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceListPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.ProducerPurposesListPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerDashboardConsumerListPage;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerDashboardPage;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerEServiceMonitoringPage;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerSaturationRatePage;
-import it.pagopa.interop.web.purpose.infrastructure.page.ProducerPurposeListPage;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.SoftAssertions;
@@ -116,7 +116,7 @@ public class WebProducerDashboardNavigationContractTest {
                             page.pendingPurposesCard().viewPendingPurposesButton().click();
                         },
                         (page, browser) -> {
-                            browser.bind(ProducerPurposeListPage.class).assertLoaded();
+                            browser.bind(ProducerPurposesListPage.class).assertLoaded();
                             assertThat(URI.create(browser.getLocation().getUrl()).getQuery()).contains("WAITING_FOR_APPROVAL");
                         })));
     }
@@ -174,7 +174,7 @@ public class WebProducerDashboardNavigationContractTest {
                             page.averagePurposesCard().viewReceivedPurposesButton().click();
                         },
                         (page, browser) -> {
-                            browser.bind(ProducerPurposeListPage.class).assertLoaded();
+                            browser.bind(ProducerPurposesListPage.class).assertLoaded();
                             assertThat(java.util.Objects.toString(URI.create(browser.getLocation().getUrl()).getQuery(), "")).doesNotContain("states=");
                         })));
     }

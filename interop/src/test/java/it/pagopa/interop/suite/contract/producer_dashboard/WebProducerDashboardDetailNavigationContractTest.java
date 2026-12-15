@@ -12,6 +12,7 @@ import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.suite.contract.mock.producer_dashboard.*;
+import it.pagopa.interop.web.eservice.infrastructure.page.ProducerPurposesListPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.*;
 import it.pagopa.utils.async.PollingUtils;
@@ -36,7 +37,6 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetail
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerAgreementDetailsPage;
 import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
 import it.pagopa.interop.web.purpose.infrastructure.page.ProducerPurposeDetailPage;
-import it.pagopa.interop.web.purpose.infrastructure.page.ProducerPurposeListPage;
 import java.net.URI;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardFlowMock.ARCHIVING_AGREEMENT_ID;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardFlowMock.PURPOSE_ID;
@@ -510,7 +510,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             page.pendingPurposesCard().viewPendingPurposesButton().click();
                         },
                         (page, browser) -> assertSoftly(softly -> {
-                            browser.bind(ProducerPurposeListPage.class).assertLoaded();
+                            browser.bind(ProducerPurposesListPage.class).assertLoaded();
                             var url = URI.create(browser.getLocation().getUrl());
                             softly.assertThat(url.getPath()).endsWith("/erogazione/finalita");
                             assertThat(url.getQuery()).contains(ESERVICE_ID, "WAITING_FOR_APPROVAL");
@@ -537,7 +537,7 @@ public class WebProducerDashboardDetailNavigationContractTest {
                             page.pendingQuotaChangesCard().viewPendingQuotaChangesButton().click();
                         },
                         (page, browser) -> assertSoftly(softly -> {
-                            browser.bind(ProducerPurposeListPage.class).assertLoaded();
+                            browser.bind(ProducerPurposesListPage.class).assertLoaded();
                             var url = URI.create(browser.getLocation().getUrl());
                             softly.assertThat(url.getPath()).endsWith("/erogazione/finalita");
                             assertThat(url.getQuery()).contains(ESERVICE_ID, "WAITING_FOR_APPROVAL");
