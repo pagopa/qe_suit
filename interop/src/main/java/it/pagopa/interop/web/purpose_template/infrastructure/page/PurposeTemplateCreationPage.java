@@ -4,12 +4,16 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Switch;
 import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.purpose-template}/${templateId}/modifica")
 public interface PurposeTemplateCreationPage extends Page {
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath(".//h1")
     Label pageTitle();
@@ -25,6 +29,9 @@ public interface PurposeTemplateCreationPage extends Page {
 
     @XPath("//*[@id='purposeFreeOfChargeReason']")
     TextField freeOfChargeExplanationField();
+
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @Override
     default void assertLoaded() {
