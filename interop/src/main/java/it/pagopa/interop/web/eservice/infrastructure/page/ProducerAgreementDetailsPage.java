@@ -2,10 +2,10 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsAttributesSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsGeneralInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -17,10 +17,7 @@ public interface ProducerAgreementDetailsPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
-
-    @XPath(".//a[normalize-space()='Torna alle richieste']")
-    Button backToRequestsButton();
+    Label pageTitle();
 
     @XPath(".//div[contains(@class,'MuiChip-root')]")
     Chip statusChip();

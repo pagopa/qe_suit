@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -17,12 +19,14 @@ import it.pagopa.interop.web.eservice.infrastructure.page.ProducerAgreementDetai
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -38,6 +42,7 @@ public class WebProducerAgreementDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Richieste ricevute", "Gestisci richiesta");
 
     @Value("${channel.web.downloadDirectory}")
     private String downloadFolder;
@@ -46,6 +51,7 @@ public class WebProducerAgreementDetailsPageContractTest {
      * Verifies that the producer agreement details page shows the expected actions,
      * general information and requested-attribute sections for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerAgreementDetailsPageContract() {
         Agreement agreement = interopJourney
@@ -70,11 +76,13 @@ public class WebProducerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
 
-                                    softly.assertThat(page.backToRequestsButton().read())
-                                            .as("Back to request button")
-                                            .isEqualTo("Torna alle richieste");
                                     softly.assertThat(page.statusChip().text().read())
                                             .as("Status chip")
                                             .isEqualTo("attivo");
@@ -147,4 +155,5 @@ public class WebProducerAgreementDetailsPageContractTest {
                                 }
                         )));
     }
+
 }

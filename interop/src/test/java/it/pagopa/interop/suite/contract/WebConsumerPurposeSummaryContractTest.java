@@ -1,7 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
-import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -22,8 +22,10 @@ import it.pagopa.interop.web.riskanalysis.infrastructure.component.RiskAnalysisG
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
@@ -46,11 +48,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("Consumer Purpose Summary Page Contract Tests")
 public class WebConsumerPurposeSummaryContractTest {
 
-    private static final String EXPECTED_BACK_LINK = "Torna alle finalità";
-    private static final List<String> EXPECTED_BREADCRUMBS =
-            List.of("Fruizione", "Finalità inoltrate", "Crea finalità");
-    private static final String EXPECTED_CONSUMER_HREF = "/ui/it/fruizione";
-    private static final String EXPECTED_PURPOSES_HREF = "/ui/it/fruizione/finalita";
+    private static final String EXPECTED_EXIT_LINK_HREF = "/ui/it/fruizione/finalita";
 
     private static final String EXPECTED_PAGE_TITLE = "Riepilogo";
     private static final String EXPECTED_STATUS_CHIP = "in bozza";
@@ -80,10 +78,10 @@ public class WebConsumerPurposeSummaryContractTest {
     private static final String EXPECTED_TOCOMPILE_ALERT_TEXT = "Quando il valutatore avrà compilato e approvato l’analisi del rischio, potrai pubblicare la finalità." ;
     private static final String EXPECTED_TOAPPROVE_ALERT_TEXT = "Quando il valutatore avrà approvato l’analisi del rischio, potrai pubblicare la finalità." ;
 
-
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForToCompileRAWithReviewer() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_to_compile");
@@ -117,6 +115,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 ));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForToApproveRAWithReviewers() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_to_approve");
@@ -153,6 +152,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 ));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForApprovedRAWithReviewers() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_approved");
@@ -188,7 +188,6 @@ public class WebConsumerPurposeSummaryContractTest {
                                             .as("Status chip should be present").isTrue();
                                     page.riskAnalysisCard().statusChip().text().readAndAssert("Approvata");
 
-
                                     assertFooterActions(page);
                                     assertThat(page.publishButton().isDisabled())
                                             .as("Publish button should be enabled")
@@ -197,6 +196,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 ));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForRejectedRA() {
         User reviewer = User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER);
@@ -234,6 +234,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 )));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForApprovalToRequestRA() {
         User reviewer = User.getTenantUser(Tenant.PAGO_PA, UserRole.REVIEWER);
@@ -273,6 +274,7 @@ public class WebConsumerPurposeSummaryContractTest {
                 )));
     }
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> verifyConsumerPurposeSummaryPageContractForAdminWritesAdminSigns() {
         String eServiceName = RandomUtils.randomAlphanumericName("e-service_RA_admin");
@@ -339,23 +341,13 @@ public class WebConsumerPurposeSummaryContractTest {
     }
 
     private void assertHeaderAndNavigation(ConsumerPurposeSummaryPage page) {
-        assertThat(page.backToPurposesButton().isDisabled())
-                .as("Button enabled").isFalse();
-        page.backToPurposesButton().readAndAssert(EXPECTED_BACK_LINK);
-
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Breadcrumb href")
-                .isEqualTo(EXPECTED_CONSUMER_HREF);
-        assertThat(page.breadcrumbs().links().get(1).getHref())
-                .as("Breadcrumb href")
-                .isEqualTo(EXPECTED_PURPOSES_HREF);
+        WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
+        WebNavigationAssertions.isBreadcrumbsAbsent();
+        Assertions.assertThat(page.exitLink().exists(Gettable.FindPolicy.CLICKABLE)).as("The exit link must be clickable").isTrue();
+        Assertions.assertThat(page.exitLink().read()).as("The exit link text must be correct").contains("Esci");
+        Assertions.assertThat(page.exitLink().getHref()).as("The exit link must be correct").isEqualTo(EXPECTED_EXIT_LINK_HREF);
 
         page.pageTitle().readAndAssert(EXPECTED_PAGE_TITLE);
-
         page.statusChip().text().readAndAssert(EXPECTED_STATUS_CHIP);
 
     }
@@ -415,7 +407,6 @@ public class WebConsumerPurposeSummaryContractTest {
                 .as("Assignment accordion should be collapsed initially")
                 .containsEntry(ARIA_EXPANDED, EXPANDED_FALSE);
 
-
         if (card.header().get(Gettable.FindPolicy.PRESENT).isPresent()) {
             card.header().click();
             PollingUtils.pollUntil(
@@ -459,7 +450,6 @@ public class WebConsumerPurposeSummaryContractTest {
                 .getAttributes())
                 .as("Assignment accordion should be collapsed initially")
                 .containsEntry(ARIA_EXPANDED, EXPANDED_FALSE);
-
 
         if (card.header().get(Gettable.FindPolicy.PRESENT).isPresent()) {
             card.header().click();
@@ -508,7 +498,6 @@ public class WebConsumerPurposeSummaryContractTest {
                 .as("Status chip should be present").isTrue();
         card.statusChip().text().readAndAssert("In attesa di compilazione");
     }
-
 
     private void assertFooterActions(ConsumerPurposeSummaryPage page) {
         assertThat(page.deleteDraftButton().isDisabled())

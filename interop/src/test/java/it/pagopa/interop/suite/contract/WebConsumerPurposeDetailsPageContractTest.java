@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -18,6 +19,7 @@ import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsP
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,6 +39,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @RequiredArgsConstructor
 public class WebConsumerPurposeDetailsPageContractTest {
 
+    private static final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/Finalità inviate/Gestisci finalità";
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
@@ -47,6 +50,7 @@ public class WebConsumerPurposeDetailsPageContractTest {
      * Verifies that the consumer purpose details page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerPurposeDetailsPageContract() {
         Purpose purpose = interopJourney
@@ -72,13 +76,14 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
+                            softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
+                                    .as("Breadcrumbs should be present and in the correct order")
+                                    .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
 
-                                    softly.assertThat(page.backToPurposesButton().read())
-                                            .as("Back to purposes button")
-                                            .isEqualTo("Torna alle finalità");
-
-                                    softly.assertThat(page.purposeTitle().read())
+                            softly.assertThat(page.purposeTitle().read())
                                             .as("Purpose title")
                                             .isEqualTo(purpose.getTitle());
                                     softly.assertThat(page.statusChip().text().read())
@@ -203,4 +208,5 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                 }
                         )));
     }
+
 }

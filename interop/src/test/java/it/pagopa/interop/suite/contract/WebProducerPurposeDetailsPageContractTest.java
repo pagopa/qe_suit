@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
@@ -19,13 +21,16 @@ import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultip
 import it.pagopa.interop.web.eservice.infrastructure.page.PurposeProducerDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -41,6 +46,7 @@ public class WebProducerPurposeDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute", "Gestisci finalità");
 
     @Value("${channel.web.downloadDirectory}")
     private String downloadFolder;
@@ -49,6 +55,7 @@ public class WebProducerPurposeDetailsPageContractTest {
      * Verifies that the producer purpose details page shows the expected header, actions,
      * general information, technical specifications and load estimate sections for the producer tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> purposeProducerDetailsPageContract() {
         EService eservice = interopJourney
@@ -80,10 +87,11 @@ public class WebProducerPurposeDetailsPageContractTest {
                         },
                         page -> assertSoftly(softly -> {
                             FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
-
-                            softly.assertThat(page.backToPurposesButton().read())
-                                    .as("Back to purposes button")
-                                    .isEqualTo("Torna alle finalità");
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            Assertions.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità");
                             softly.assertThat(page.purposeTitle().read())
                                     .as("Purpose title")
                                     .isEqualTo(purpose.getTitle());
@@ -217,5 +225,6 @@ public class WebProducerPurposeDetailsPageContractTest {
                 )
         );
     }
+
 }
 
