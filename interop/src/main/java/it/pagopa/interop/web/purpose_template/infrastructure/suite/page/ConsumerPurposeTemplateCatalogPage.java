@@ -32,6 +32,9 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
     @XPath("(.//input[@role='combobox'])[3]/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
     PurposeTemplateCatalogFilter targetTenantKindFilter();
 
+    @XPath(".//button[.='Cerca']")
+    Button searchButton();
+
     @XPath(".//*[contains(@class, 'MuiCard-root')]")
     PurposeTemplateCard purposeTemplateCard();
 
