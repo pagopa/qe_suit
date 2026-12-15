@@ -270,6 +270,7 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina fruizione template finalità")
     Stream<DynamicTest> aooUoNamesOnConsumerPurposeTemplateCatalogContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant aooConsumer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoConsumer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
         Tenant uoConsumer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
@@ -296,34 +297,43 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica footer card con nome AOO",
                                 page -> {
                                     page.setNameFilter(aooPurposeTemplate.getTitle());
-                                    page.nameFilter().button().click();
+                                    page.searchButton().click();
                                 },
                                 page -> {
-                                    // TODO inserire nomi esatti attesi
-                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("AOO");
-                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("Ente");
-                                }
-                        ),
-                        new WebScenario<>("Verifica footer card con nome UO sotto ente",
-                                page -> {
-                                    page.setNameFilter(uoPurposeTemplate1.getTitle());
-                                    page.nameFilter().button().click();
-                                },
-                                page -> {
-                                    // TODO inserire nomi esatti attesi
-                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
-                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("Ente");
+                                    Assertions.assertThat(page.purposeTemplateCard().footer().nameFirstRow().read())
+                                            .as("Prima riga su card footer")
+                                            .isEqualToIgnoringCase(aooConsumer.getName());
+                                    Assertions.assertThat(page.purposeTemplateCard().footer().nameSecondRow().read())
+                                            .as("Seconda riga su card footer")
+                                            .isEqualToIgnoringCase(mainTenant.getName());
                                 }
                         ),
                         new WebScenario<>("Verifica footer card con nome UO sotto AOO",
                                 page -> {
-                                    page.setNameFilter(uoPurposeTemplate2.getTitle());
-                                    page.nameFilter().button().click();
+                                    page.setNameFilter(uoPurposeTemplate1.getTitle());
+                                    page.searchButton().click();
                                 },
                                 page -> {
-                                    // TODO inserire nomi esatti attesi
-                                    page.purposeTemplateCard().footer().nameFirstRow().readAndAssert("UO");
-                                    page.purposeTemplateCard().footer().nameSecondRow().readAndAssert("AOO - Ente");
+                                    Assertions.assertThat(page.purposeTemplateCard().footer().nameFirstRow().read())
+                                            .as("Prima riga su card footer")
+                                            .isEqualToIgnoringCase(uoConsumer1.getName() + " - " + aooConsumer.getName());
+                                    Assertions.assertThat(page.purposeTemplateCard().footer().nameSecondRow().read())
+                                            .as("Seconda riga su card footer")
+                                            .isEqualToIgnoringCase(mainTenant.getName());
+                                }
+                        ),
+                        new WebScenario<>("Verifica footer card con nome UO sotto ente",
+                                page -> {
+                                    page.setNameFilter(uoPurposeTemplate2.getTitle());
+                                    page.searchButton().click();
+                                },
+                                page -> {
+                                    Assertions.assertThat(page.purposeTemplateCard().footer().nameFirstRow().read())
+                                            .as("Prima riga su card footer")
+                                            .isEqualToIgnoringCase(uoConsumer2.getName() + " - " + mainTenant.getName());
+                                    Assertions.assertThat(page.purposeTemplateCard().footer().nameSecondRow().read())
+                                            .as("Seconda riga su card footer")
+                                            .isEqualToIgnoringCase(mainTenant.getName());
                                 }
                         )
                 ));
