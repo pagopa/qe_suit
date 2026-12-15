@@ -33,7 +33,7 @@ public interface ProducerEServiceMonitoringArchivingVersionsConsumersPage extend
     @XPath(".//*[normalize-space(text())='Versione']")
     Label versionLabel();
 
-    @XPath(".//*[normalize-space(text())='Versione']/following-sibling::*[1]")
+    @XPath(".//dl//*[normalize-space(text())='Versione']/parent::*/following-sibling::*[1]")
     Label versionValue();
 
     @XPath(".//*[self::button or self::a][contains(normalize-space(.), 'altra versione')]")
@@ -44,10 +44,10 @@ public interface ProducerEServiceMonitoringArchivingVersionsConsumersPage extend
     @XPath(".//*[normalize-space(text())='Data di archiviazione']")
     Label archivingDateLabel();
 
-    @XPath(".//*[normalize-space(text())='Data di archiviazione']/following-sibling::*[1]")
+    @XPath(".//dl//*[normalize-space(text())='Data di archiviazione']/parent::*/following-sibling::*[1]")
     Label archivingDateValue();
 
-    @XPath(".//*[normalize-space(text())='Data di archiviazione']/following-sibling::*[1]/descendant-or-self::*[starts-with(normalize-space(text()), 'tra ') and contains(normalize-space(text()), ' giorn') or normalize-space(text())='oggi' or normalize-space(text())='archiviata']")
+    @XPath(".//dl//*[normalize-space(text())='Data di archiviazione']/parent::*/following-sibling::*[1]/descendant-or-self::*[starts-with(normalize-space(text()), 'tra ') and contains(normalize-space(text()), ' giorn') or normalize-space(text())='oggi' or normalize-space(text())='archiviata']")
     Label countdown();
 
     @XPath(".//input[@id = //label[normalize-space(.)='Cerca per nome fruitore']/@for]")
@@ -63,7 +63,7 @@ public interface ProducerEServiceMonitoringArchivingVersionsConsumersPage extend
             + " 'Dal meno recente') or starts-with(normalize-space(.), 'Nome e-service ') or starts-with(normalize-space(.), 'Nome fruitore ')]")
     DashboardSortingMenu sortingMenu();
 
-    @XPath(".//*[contains(normalize-space(.), ' risultati') and not(.//*[contains(normalize-space(.), ' risultati')])]")
+    @XPath(".//*[contains(normalize-space(.), ' risultat') and not(.//*[contains(normalize-space(.), ' risultat')])]")
     Label resultsCount();
 
     Table consumersTable();

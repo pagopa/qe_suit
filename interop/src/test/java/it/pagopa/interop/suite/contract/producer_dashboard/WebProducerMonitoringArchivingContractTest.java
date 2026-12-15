@@ -48,6 +48,88 @@ public class WebProducerMonitoringArchivingContractTest {
     private final WebBrowserContractValidator webContractValidator;
 
     @TestFactory
+    @ApiMock(DashboardListsMock.ArchivingSingleConsumerPresentationMock.class)
+    @DisplayName("D10 - Intestazione, singolare e assenza paginazione")
+    @Description("Con un fruitore, D10 mostra versione e cambio versione, data e countdown, 1 risultato e nessuna paginazione (PIN-11859).")
+    Stream<DynamicTest> renderSingleArchivingConsumer() {
+        return archivingPresentationScenarios(1, true);
+    }
+
+    @TestFactory
+    @ApiMock(DashboardListsMock.ArchivingNineConsumersPresentationMock.class)
+    @DisplayName("D10 - Plurale senza paginazione sotto dieci risultati")
+    @Description("Con nove fruitori, D10 mostra 9 risultati e non mostra i controlli di paginazione (PIN-11859).")
+    Stream<DynamicTest> renderNineArchivingConsumers() {
+        return archivingPresentationScenarios(9, false);
+    }
+
+    @TestFactory
+    @ApiMock(DashboardListsMock.ArchivingElevenConsumersPresentationMock.class)
+    @DisplayName("D10 - Paginazione con più di dieci risultati")
+    @Description("Con undici fruitori, D10 mostra 11 risultati, dieci righe e la paginazione utilizzabile (PIN-11859).")
+    Stream<DynamicTest> renderElevenArchivingConsumers() {
+        return archivingPresentationScenarios(11, false);
+    }
+
+    private Stream<DynamicTest> archivingPresentationScenarios(int total, boolean checkHeader) {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "D10 - Presentazione con " + total + " fruitori",
+                        page -> {},
+                        (page, browser) -> assertSoftly(softly -> {
+                            awaitRows(page.consumersTable(), Math.min(total, 10), "Comune di Milano");
+                            softly.assertThat(browser.mockRequestCount("d10-presentation-strict")
+                                            + browser.mockRequestCount("d10-presentation-legacy-query"))
+                                    .as("D10 presentation response delivered").isPositive();
+                            if (checkHeader) {
+                                var version = page.versionValue().exists()
+                                        ? normalize(page.versionValue().read()) : null;
+                                softly.assertThat(version).as("D10 - version value readable").isNotBlank();
+                                if (version != null && !version.isBlank()) {
+                                    softly.assertThat(version.replace('’', '\'')
+                                                    .replace("Vai a un'altra versione", "").strip())
+                                            .as("PIN-11859 - version number without e-service name")
+                                            .matches("(?i)(?:(?:versione|v)\\s*)?2");
+                                }
+                                boolean changeVersionVisible = page.changeVersionButton().exists();
+                                softly.assertThat(changeVersionVisible).as("PIN-11859 - change version action").isTrue();
+                                if (changeVersionVisible) {
+                                    var action = normalize(page.changeVersionButton().read());
+                                    softly.assertThat(action == null ? null : action.replace('’', '\''))
+                                            .as("PIN-11859 - change version action copy")
+                                            .isEqualTo("Vai a un'altra versione");
+                                }
+                                var date = page.archivingDateValue().exists()
+                                        ? normalize(page.archivingDateValue().read()) : null;
+                                softly.assertThat(date).as("D10 - archiving date")
+                                        .contains(REFERENCE_DATE.plusDays(15).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                                boolean countdownVisible = page.countdown().exists();
+                                softly.assertThat(countdownVisible).as("PIN-11859 - archiving countdown").isTrue();
+                                if (countdownVisible) {
+                                    softly.assertThat(normalize(page.countdown().read())).contains("tra 15 giorni");
+                                }
+                            }
+                            boolean countVisible = page.resultsCount().exists();
+                            softly.assertThat(countVisible).as("PIN-11859 - results count").isTrue();
+                            if (countVisible) {
+                                softly.assertThat(normalize(page.resultsCount().read()))
+                                        .as("PIN-11859 - singular/plural count")
+                                        .isEqualTo(total == 1 ? "1 risultato" : total + " risultati");
+                            }
+                            boolean paginationVisible = page.pagination().exists();
+                            softly.assertThat(paginationVisible)
+                                    .as("PIN-11859 - pagination controls").isEqualTo(total > 10);
+                            softly.assertThat(page.pageSize().exists())
+                                    .as("PIN-11859 - page size selector").isEqualTo(total > 10);
+                            if (total > 10 && paginationVisible) {
+                                softly.assertThat(page.pagination().hasNext()).as("D10 next page available").isTrue();
+                            }
+                        }))));
+    }
+
+    @TestFactory
     @ApiMock(DashboardListsMock.ArchivingRenderMock.class)
     @DisplayName("Rendering iniziale della fruitori della versione in archiviazione")
     @Description("""

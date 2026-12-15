@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract.mock.producer_dashboard;
 
 import it.pagopa.infrastructure.suit.mocking.ApiMockBuilder;
+import it.pagopa.infrastructure.suit.mocking.OperationMetadata;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 
 import java.time.LocalDate;
@@ -198,7 +199,7 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
                 .sorted(Comparator.comparing(row -> row.getEservice().getName())).toList();
     }
 
-    private List<ProducerEServiceMonitoringArchivingAgreementsItem> archivingConsumers(String version) {
+    protected List<ProducerEServiceMonitoringArchivingAgreementsItem> archivingConsumers(String version) {
         if (version.equals("1")) {
             return List.of(new ProducerEServiceMonitoringArchivingAgreementsItem()
                     .agreement(new MonitoringAgreement().id(stableId("archive:oldest")).state(AgreementState.SUSPENDED))
@@ -341,6 +342,69 @@ public abstract class DashboardListsMock extends DashboardMonitoringMock {
 
     public static final class ArchivingRenderMock extends DashboardListsMock {
         public ArchivingRenderMock() { super(Kind.ARCHIVING, Mode.RENDER); }
+    }
+
+    /**
+     * D10 presentation only (PIN-11859). The two exact request variants keep this
+     * rendering test independent of PIN-11839. The existing contract mocks remain strict.
+     */
+    public abstract static class ArchivingPresentationMock extends DashboardListsMock {
+        private final int total;
+
+        protected ArchivingPresentationMock(int total) {
+            super(Kind.ARCHIVING, Mode.RENDER);
+            this.total = total;
+        }
+
+        @Override public void configure(ApiMockBuilder mock) {
+            configureBase(mock);
+            descriptorSupport(mock);
+            var rows = archivingConsumers("2").stream().limit(total).toList();
+            var response = new ProducerEServiceMonitoringArchivingAgreements()
+                    .eservice(eservice(SERVICE)).version("2")
+                    .otherVersions(List.of(new MonitoringSelectableVersion()
+                            .descriptorId(descriptorId(SERVICE, "1")).version("1")))
+                    .archivableOn(archivingDate(15))
+                    .results(rows.stream().limit(10).toList())
+                    .pagination(new Pagination().offset(0).limit(10).totalCount(rows.size()));
+
+            mock.on(GET_PRODUCER_ESERVICE_MONITORING_ARCHIVING_AGREEMENTS)
+                    .id("d10-presentation-strict")
+                    .pathParam("eserviceId", ESERVICE_ID).pathParam("descriptorId", PREVIOUS_DESCRIPTOR_ID)
+                    .query("offset", 0).query("limit", 10).query("sortBy", "DATE_DESC")
+                    .respondWith(response);
+            // Only this presentation fixture accepts the known PIN-11839 request variant.
+            // ApiMockBuilder validates query names against operation metadata, so explicitly
+            // extend a local copy rather than weakening the generated OpenAPI or the builder.
+            var operation = GET_PRODUCER_ESERVICE_MONITORING_ARCHIVING_AGREEMENTS.metadata();
+            var parameters = new ArrayList<>(operation.parameters());
+            for (String name : List.of("eserviceId", "descriptorId")) {
+                if (parameters.stream().noneMatch(p -> p.in().equals("query") && p.name().equals(name))) {
+                    parameters.add(new OperationMetadata.Parameter(name, "query", false,
+                            "form", true, false, false, "{\"type\":\"string\",\"format\":\"uuid\"}"));
+                }
+            }
+            var legacyOperation = new OperationMetadata(operation.operationId(), operation.method(),
+                    operation.path(), parameters, operation.responses());
+            mock.on(() -> legacyOperation)
+                    .id("d10-presentation-legacy-query")
+                    .pathParam("eserviceId", ESERVICE_ID).pathParam("descriptorId", PREVIOUS_DESCRIPTOR_ID)
+                    .query("offset", 0).query("limit", 10).query("sortBy", "DATE_DESC")
+                    .query("eserviceId", ESERVICE_ID).query("descriptorId", PREVIOUS_DESCRIPTOR_ID)
+                    .respondWith(response);
+        }
+    }
+
+    public static final class ArchivingSingleConsumerPresentationMock extends ArchivingPresentationMock {
+        public ArchivingSingleConsumerPresentationMock() { super(1); }
+    }
+
+    public static final class ArchivingNineConsumersPresentationMock extends ArchivingPresentationMock {
+        public ArchivingNineConsumersPresentationMock() { super(9); }
+    }
+
+    public static final class ArchivingElevenConsumersPresentationMock extends ArchivingPresentationMock {
+        public ArchivingElevenConsumersPresentationMock() { super(11); }
     }
 
     public static final class ArchivingSearchMock extends DashboardListsMock {
