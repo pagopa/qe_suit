@@ -120,6 +120,10 @@ public class PurposeUseCase {
         return purposeGateway.createPurpose(defaultCommand);
     }
 
+    public Purpose createPurpose(PurposeCreateCommand command) {
+        return purposeGateway.createPurpose(command);
+    }
+
     public Purpose createPurpose(EService eService) {
         PurposeCreateCommand command = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
         return purposeGateway.createPurpose(command);

@@ -53,6 +53,11 @@ public class BffPurposeCommandFactory implements PurposeCommandFactory {
 
     @Override
     public PurposeCreateCommand validFullPopulatedCreateCommand(EServiceRef eServiceRef) {
+        return defaultCreateCommand().eserviceId(eServiceRef.id());
+    }
+
+    @Override
+    public PurposeCreateCommand defaultCreateCommand() {
         Tenant consumer = authSession.getTenant();
         UUID consumerId = consumer.getOrganizationId();
 
@@ -71,7 +76,7 @@ public class BffPurposeCommandFactory implements PurposeCommandFactory {
                 .set(field(PurposeSeed::getIsFreeOfCharge), true)
                 .set(field(PurposeSeed::getFreeOfChargeReason), RandomUtils.randomAlphanumericName("reason"))
                 .set(field(PurposeSeed::getDailyCalls), 1)
-                .set(field(PurposeSeed::getEserviceId), eServiceRef.id())
+                .ignore(field(PurposeSeed::getEserviceId))
                 .set(field(PurposeSeed::getConsumerId), consumerId)
                 .set(field(PurposeSeed::getRiskAnalysisForm), riskAnalysisFormSeed)
                 .create();
