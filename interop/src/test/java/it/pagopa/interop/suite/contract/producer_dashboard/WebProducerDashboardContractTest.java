@@ -49,6 +49,36 @@ public class WebProducerDashboardContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    @TestFactory
+    @ApiMock(PopulatedDashboardMock.SinglePendingAgreementMock.class)
+    @DisplayName("P2 - Una richiesta di fruizione in attesa")
+    @Description("Con una sola richiesta in attesa, il contatore usa il singolare (PIN-11848).")
+    Stream<DynamicTest> renderSinglePendingAgreement() {
+        return pendingAgreementScenarios("1", "richiesta");
+    }
+
+    @TestFactory
+    @ApiMock(PopulatedDashboardMock.class)
+    @DisplayName("P2 - Più richieste di fruizione in attesa")
+    @Description("Con più richieste in attesa, il contatore mantiene il plurale (PIN-11848).")
+    Stream<DynamicTest> renderMultiplePendingAgreements() {
+        return pendingAgreementScenarios("7", "richieste");
+    }
+
+    private Stream<DynamicTest> pendingAgreementScenarios(String count, String unit) {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerDashboardPage.class)
+                .tests(Stream.of(new WebScenario<>(
+                        "P2 - " + count + " " + unit,
+                        page -> {},
+                        page -> assertSoftly(softly -> {
+                            var card = page.pendingAgreementsCard();
+                            softly.assertThat(card.pendingAgreements().read()).as("P2 count").isEqualTo(count);
+                            softly.assertThat(card.requestUnit().read()).as("P2 request unit").isEqualTo(unit);
+                        }))));
+    }
+
     @DisplayName("Rappresentazione della panoramica popolata")
     @Description("""
             Dato un erogatore con e-service e fruitori, quando accede alla panoramica,

@@ -48,6 +48,39 @@ public class WebProducerEServiceMonitoringContractTest {
     private final WebBrowserContractValidator webContractValidator;
 
     @TestFactory
+    @ApiMock(DashboardMonitoringMock.SinglePendingRequestsMock.class)
+    @DisplayName("D3/D7 - Una richiesta in attesa per card")
+    @Description("Con una sola richiesta di cambio stima e una di fruizione, entrambe le card usano il singolare (PIN-11855).")
+    Stream<DynamicTest> renderSinglePendingRequests() {
+        return pendingRequestScenarios("1", "1", "richiesta");
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.class)
+    @DisplayName("D3/D7 - Più richieste in attesa per card")
+    @Description("Con più richieste di cambio stima e di fruizione, entrambe le card mantengono il plurale (PIN-11855).")
+    Stream<DynamicTest> renderMultiplePendingRequests() {
+        return pendingRequestScenarios("3", "7", "richieste");
+    }
+
+    private Stream<DynamicTest> pendingRequestScenarios(String quotaCount, String agreementCount, String unit) {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "D3/D7 - Concordanza " + unit,
+                        page -> {},
+                        page -> assertSoftly(softly -> {
+                            var quota = page.pendingQuotaChangesCard();
+                            var agreements = page.pendingAgreementsCard();
+                            softly.assertThat(quota.pendingQuotaChanges().read()).as("D3 count").isEqualTo(quotaCount);
+                            softly.assertThat(quota.requestUnit().read()).as("D3 request unit").isEqualTo(unit);
+                            softly.assertThat(agreements.pendingAgreements().read()).as("D7 count").isEqualTo(agreementCount);
+                            softly.assertThat(agreements.requestUnit().read()).as("D7 request unit").isEqualTo(unit);
+                        }))));
+    }
+
+    @TestFactory
     @ApiMock(DashboardMonitoringMock.class)
     @DisplayName("Rappresentazione delle metriche del monitoraggio")
     @Description("""

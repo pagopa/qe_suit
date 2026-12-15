@@ -14,6 +14,9 @@ public interface PendingAgreementsCard extends Card {
     @XPath(".//p[following-sibling::p][1]")
     Label pendingAgreements();
 
+    @XPath(".//p[following-sibling::p][1]/following-sibling::p[1]")
+    Label requestUnit();
+
     @XPath(".//button")
     Button viewPendingAgreementsButton();
 

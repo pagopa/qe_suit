@@ -34,6 +34,14 @@ public class PopulatedDashboardMock implements ApiMockScenario {
     public static final ZoneId ROME = ZoneId.of("Europe/Rome");
     public static final LocalDate REFERENCE_DATE = LocalDate.now(ROME);
 
+    /** P2: one pending agreement, independently of other dashboard metrics (PIN-11848). */
+    public static final class SinglePendingAgreementMock extends PopulatedDashboardMock {
+        @Override
+        protected ProducerDashboard dashboardMetrics() {
+            return super.dashboardMetrics().pendingAgreements(1);
+        }
+    }
+
     @Override
     public void configure(ApiMockBuilder mock) {
         mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");

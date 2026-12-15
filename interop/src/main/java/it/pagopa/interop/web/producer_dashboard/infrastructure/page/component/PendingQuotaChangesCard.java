@@ -14,6 +14,9 @@ public interface PendingQuotaChangesCard extends Card {
     @XPath(".//p[following-sibling::p][1]")
     Label pendingQuotaChanges();
 
+    @XPath(".//p[following-sibling::p][1]/following-sibling::p[1]")
+    Label requestUnit();
+
     @XPath(".//button")
     Button viewPendingQuotaChangesButton();
 

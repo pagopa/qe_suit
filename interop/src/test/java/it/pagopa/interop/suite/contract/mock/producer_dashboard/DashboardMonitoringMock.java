@@ -206,6 +206,14 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
         }
     }
 
+    /** D3/D7: exactly one pending request of each kind (PIN-11855). */
+    public static final class SinglePendingRequestsMock extends DashboardMonitoringMock {
+        @Override protected ProducerEServiceMonitoring metrics(String version, boolean empty) {
+            var result = super.metrics(version, empty);
+            return empty ? result : result.waitingForApprovalQuotaChanges(1).pendingAgreements(1);
+        }
+    }
+
     public static final class RecoveryMock extends DashboardMonitoringMock {
         @Override protected void mockMetrics(ApiMockBuilder mock, String version, boolean empty) {
             metricsRule(mock, version).rawResponse(503, "application/problem+json",
