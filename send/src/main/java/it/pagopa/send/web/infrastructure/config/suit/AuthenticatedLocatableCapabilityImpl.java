@@ -9,15 +9,17 @@ import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.web.login.infrastructure.DynamicUserTokenProvider;
 import it.pagopa.send.web.login.infrastructure.WebSelfCareSessionPayloadFactory;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
 
+@Slf4j
 @Component
 public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImpl {
 
     private static final String SESSION_STORAGE_KEY = "user";
-    private static final String STATIC_RESOURCE = "/robots.txt";
+    private static final int MAX_SESSION_WRITES = 3;
 
     private final IWebPresentationApiAdapter adapter;
     private final CurrentUserSession currentUserSession;
@@ -61,21 +63,37 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
                 OneTrustBanner.consentCookieValue());
 
         // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato
-        // sul portale, il payload verrebbe scritto sull'origin sbagliato. Ci si arriva da una risorsa
-        // statica: una pagina del portale aperta senza sessione rimanda al login, anche prima della scrittura.
+        // sul portale, il payload verrebbe scritto sull'origin sbagliato.
         if (browserContext.getCurrentUrl() == null) {
-            adapter.navigateTo(staticResourceOf(targetUrl));
+            adapter.navigateTo(targetUrl);
         }
+        writeSession(sessionPayload);
 
-        adapter.setSessionStorageItem("lang", "it");
-        adapter.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
+        // Aperta senza sessione, la pagina rimanda al login: se il rimando arriva prima della scrittura,
+        // il payload è finito sull'origin del login e va riscritto su quello del portale.
+        for (int writes = 1; writes < MAX_SESSION_WRITES && !isOnPortalOf(targetUrl); writes++) {
+            // solo il dominio: l'indirizzo del login può contenere dati della sessione
+            log.warn("SESSIONE WEB: scritta su {} invece che su {}, si riapre la pagina e si riscrive (tentativo {} di {})",
+                    hostOf(adapter.getLocation()), hostOf(targetUrl), writes + 1, MAX_SESSION_WRITES);
+            adapter.navigateTo(targetUrl);
+            writeSession(sessionPayload);
+        }
 
         adapter.navigateTo(targetUrl);
         browserContext.setCurrentUrl(targetUrl);
     }
 
-    private static Url staticResourceOf(Url url) {
-        return Url.of(URI.create(url.getUrl()).resolve(STATIC_RESOURCE).toString());
+    private void writeSession(String sessionPayload) {
+        adapter.setSessionStorageItem("lang", "it");
+        adapter.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
+    }
+
+    private boolean isOnPortalOf(Url url) {
+        return hostOf(url).equals(hostOf(adapter.getLocation()));
+    }
+
+    private static String hostOf(Url url) {
+        return URI.create(url.getUrl()).getHost();
     }
 
     private String sessionTokenFor(User user) {
