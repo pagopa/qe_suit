@@ -80,12 +80,10 @@ url:
       login: ${url.notifiche.helpdesk.base}/login
       aggregates: ${url.notifiche.helpdesk.base}/aggregates
 
-# Helpdesk (BackOffice di assistenza): accesso con email e password di un utente Cognito con permesso
-# di scrittura sulle API Key, nei secrets (e2eHelpdeskUsername, e2eHelpdeskPassword)
+# Helpdesk (BackOffice di assistenza): abilita i test del portale in questo ambiente; la login è in
+# users/application-users-<ambiente>.yaml
 helpdesk:
   enabled: true
-  username: ${pn.external.helpdesk.username}
-  password: ${pn.external.helpdesk.password}
 
 # BackOffice dei Partner Tecnologici: abilita i test del portale PT in questo ambiente
 partner-tecnologico:
