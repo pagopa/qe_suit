@@ -1,0 +1,1849 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-15T13:37:48Z'
+  durata: 00:04:07
+  numero_ko: 17
+  run: https://github.com/pagopa/qe_suit/actions/runs/49552782949/attempts/1
+  suite: QA18872SuiteTest
+  environment: qa
+  executor: carmencoviello
+  source_branch: develop
+ko_know: []
+ko:
+- id_test: WebConsumerAgreementsListPageContractTest::consumerAgreementsListPageContract::Consumer agreements list
+    page shows the expected content and filters
+  error_log: |
+    java.util.NoSuchElementException: No optional found for PageSize element
+    	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
+    	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy292.getSizeValues(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$4(WebConsumerAgreementsListPageContractTest.java:161)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$5(WebConsumerAgreementsListPageContractTest.java:90)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerEServiceTemplateDetailsPageContractTest::consumerEServiceTemplateDetailsPageContract::Precondition
+    failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.required",
+        "level" : "WARN",
+        "message" : "Object has missing required properties ([\"creationDate\"])",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/c7cb1f1d-4ae2-411e-b871-1012a9382eda/versions/8b51bfea-b91e-4e3d-bc08-b3e23b91684e",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/"
+          },
+          "requestMethod" : "GET"
+        }
+      }, {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/eserviceTemplate/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/c7cb1f1d-4ae2-411e-b871-1012a9382eda/versions/8b51bfea-b91e-4e3d-bc08-b3e23b91684e",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/eserviceTemplate/creator",
+            "schema" : "/properties/eserviceTemplate/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.EserviceTemplatesApi$GetEServiceTemplateVersionOper.execute(EserviceTemplatesApi.java:1274)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateRestClient.lambda$getEServiceTemplateVersion$9(BffEServiceTemplateRestClient.java:136)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:27)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:59)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy121.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:33)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:64)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerEServiceTemplateDetailsPageContractTest.consumerEServiceTemplateDetailsPageContract(WebConsumerEServiceTemplateDetailsPageContractTest.java:60)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposeCreateWithoutTemplatePageContractTest::consumerPurposeCreatePageContract::Precondition
+    failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/3efc8085-d407-4ff4-a5b4-780cd27e76d5",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposeCreateWithoutTemplatePageContractTest.consumerPurposeCreatePageContract(WebConsumerPurposeCreateWithoutTemplatePageContractTest.java:56)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposeCreateWithTemplatePageContractTest::consumerPurposeCreatePageContract::Precondition
+    failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/d236bbaf-cde1-4358-b582-09e29f52f1a0",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposeCreateWithTemplatePageContractTest.consumerPurposeCreatePageContract(WebConsumerPurposeCreateWithTemplatePageContractTest.java:57)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposeFromTemplateEditPageContractTest::consumerPurposeFromTemplateEditPageContract::Precondition
+    failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/078c371b-6324-4da4-b55f-c0c7cc087601",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposeFromTemplateEditPageContractTest.consumerPurposeFromTemplateEditPageContract(WebConsumerPurposeFromTemplateEditPageContractTest.java:66)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
+    shows the expected content and filters
+  error_log: |
+    java.util.NoSuchElementException: No optional found for PageSize element
+    	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
+    	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy292.getSizeValues(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$4(WebConsumerPurposesListPageContractTest.java:150)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCreateFromTemplateContractTest::createFromTemplatePageContractTests::Precondition failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.required",
+        "level" : "WARN",
+        "message" : "Object has missing required properties ([\"creationDate\"])",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/85e46e72-33f7-4d76-bd0d-c8dd93102df9/versions/2a4722d6-8d2c-4803-8455-4b9381bc30ff",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/"
+          },
+          "requestMethod" : "GET"
+        }
+      }, {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/eserviceTemplate/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/85e46e72-33f7-4d76-bd0d-c8dd93102df9/versions/2a4722d6-8d2c-4803-8455-4b9381bc30ff",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/eserviceTemplate/creator",
+            "schema" : "/properties/eserviceTemplate/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.EserviceTemplatesApi$GetEServiceTemplateVersionOper.execute(EserviceTemplatesApi.java:1274)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateRestClient.lambda$getEServiceTemplateVersion$9(BffEServiceTemplateRestClient.java:136)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:59)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy121.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:33)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:64)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceCreateFromTemplateContractTest.preparePublishedTemplate(WebEServiceCreateFromTemplateContractTest.java:136)
+    	at it.pagopa.interop.suite.contract.WebEServiceCreateFromTemplateContractTest.createFromTemplatePageContractTests(WebEServiceCreateFromTemplateContractTest.java:74)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebPurposeTemplateContractTest::createPurposeTemplate::Precondition failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/02557692-1120-4804-8473-0a70eca42dc2",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:27)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebPurposeTemplateContractTest.createPurposeTemplate(WebPurposeTemplateContractTest.java:58)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposeTemplateDetailsPageContractTest::pageMustBeCorrectlyLoaded::Precondition failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/cb9e8d59-3996-4ab9-8ec4-c8dbe033057f",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:27)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposeTemplateDetailsPageContractTest.pageMustBeCorrectlyLoaded(WebConsumerPurposeTemplateDetailsPageContractTest.java:49)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerMyPurposeTemplateDetailsPageContractTest::pageMustBeCorrectlyLoaded::Precondition failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/99872b0e-d00a-484a-b60a-c02abff96ac8",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerMyPurposeTemplateDetailsPageContractTest.pageMustBeCorrectlyLoaded(WebConsumerMyPurposeTemplateDetailsPageContractTest.java:49)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebPurposeTemplateCreationSummaryPageContractTest::pageMustBeCorrectlyLoaded::Precondition failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/purposeTemplates/fe7b581f-c20d-483a-9de7-9274534959a7",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/creator",
+            "schema" : "/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.PurposeTemplatesApi$GetPurposeTemplateOper.execute(PurposeTemplatesApi.java:1266)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateRestClient.lambda$getPurposeTemplate$0(BffPurposeTemplateRestClient.java:44)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:27)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.getPurposeTemplate(BffPurposeTemplateGateway.java:104)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.lambda$createPurposeTemplate$4(BffPurposeTemplateGateway.java:223)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.purpose_template.infrastructure.BffPurposeTemplateGateway.createPurposeTemplate(BffPurposeTemplateGateway.java:223)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy124.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.common.purpose_template.application.PurposeTemplateUseCase.createPurposeTemplate(PurposeTemplateUseCase.java:117)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:34)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeTemplateJourneyImpl.createPurposeTemplate(PurposeTemplateJourneyImpl.java:25)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createPurposeTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebPurposeTemplateCreationSummaryPageContractTest.pageMustBeCorrectlyLoaded(WebPurposeTemplateCreationSummaryPageContractTest.java:54)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page
+    shows the expected copies, filters, agreement row and actions
+  error_log: |
+    java.util.NoSuchElementException: No optional found for PageSize element
+    	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
+    	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy292.getSizeValues(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$9(WebAgreementProducerPageContractTest.java:136)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$10(WebAgreementProducerPageContractTest.java:94)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceTemplateEditPageContractTest::producerEServiceTemplateEditPageContractTest::Precondition
+    failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.required",
+        "level" : "WARN",
+        "message" : "Object has missing required properties ([\"creationDate\"])",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/54b78a2e-fab0-4c20-8cfb-2316f11cc875/versions/63d7fa37-ff6f-435a-9e01-5eea976fe3fd",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/"
+          },
+          "requestMethod" : "GET"
+        }
+      }, {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/eserviceTemplate/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/54b78a2e-fab0-4c20-8cfb-2316f11cc875/versions/63d7fa37-ff6f-435a-9e01-5eea976fe3fd",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/eserviceTemplate/creator",
+            "schema" : "/properties/eserviceTemplate/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.EserviceTemplatesApi$GetEServiceTemplateVersionOper.execute(EserviceTemplatesApi.java:1274)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateRestClient.lambda$getEServiceTemplateVersion$9(BffEServiceTemplateRestClient.java:136)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:27)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:59)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy121.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:33)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:64)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplateEditPageContractTest.producerEServiceTemplateEditPageContractTest(WebProducerEServiceTemplateEditPageContractTest.java:110)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceTemplatesCatalogPageContractTest::producerEServiceTemplatesCatalogPageContract::Precondition
+    failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.required",
+        "level" : "WARN",
+        "message" : "Object has missing required properties ([\"creationDate\"])",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/7ef26a19-c0c6-4b9c-b170-9fc8cc53877f/versions/255dc65c-3fbf-4b18-9a3d-5f1ede41b48b",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/"
+          },
+          "requestMethod" : "GET"
+        }
+      }, {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/eserviceTemplate/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/7ef26a19-c0c6-4b9c-b170-9fc8cc53877f/versions/255dc65c-3fbf-4b18-9a3d-5f1ede41b48b",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/eserviceTemplate/creator",
+            "schema" : "/properties/eserviceTemplate/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.EserviceTemplatesApi$GetEServiceTemplateVersionOper.execute(EserviceTemplatesApi.java:1274)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateRestClient.lambda$getEServiceTemplateVersion$9(BffEServiceTemplateRestClient.java:136)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.utils.async.PollingUtils.lambda$pollUntil$0(PollingUtils.java:50)
+    	at org.awaitility.core.AbstractHamcrestCondition.lambda$new$0(AbstractHamcrestCondition.java:48)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:59)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy121.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:33)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:64)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplatesCatalogPageContractTest.producerEServiceTemplatesCatalogPageContract(WebProducerEServiceTemplatesCatalogPageContractTest.java:57)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
+    shows the expected content and filters
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$4(WebProducerPurposesListPageContractTest.java:102)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
+    sections, entries and hierarchy
+  error_log: |
+    java.lang.AssertionError: [Side navigation entries and hierarchy must be correct] 
+    Expecting actual:
+      {"Catalogo e-service"=[], "Erogazione"=["Panoramica",
+        "I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"], "Fruizione"=["Richieste inviate",
+        "Finalità inviate",
+        "Tutti i template finalità",
+        "I miei template finalità"], "Gestione dei client"=["Client e-service", "Client interoperabilità"], "Gruppi"=[], "Notifiche"=[], "Profilo ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"], "Strumenti per lo sviluppo"=[], "Utenti"=[]}
+    to contain exactly (and in same order):
+      ["Catalogo e-service"=[],
+        "Notifiche"=[],
+        "Fruizione"=["Richieste inviate",
+        "Finalità inviate",
+        "Tutti i template finalità",
+        "I miei template finalità"],
+        "Erogazione"=["I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"],
+        "Gestione dei client"=["Client e-service", "Client interoperabilità"],
+        "Profilo ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"],
+        "Strumenti per lo sviluppo"=[],
+        "Utenti"=[],
+        "Gruppi"=[]]
+    but some elements were not found:
+      ["Erogazione"=["I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"]]
+    and others were not expected:
+      ["Erogazione"=["Panoramica",
+        "I miei e-service",
+        "Richieste ricevute",
+        "Finalità ricevute",
+        "Tutti i template e-service",
+        "I miei template e-service",
+        "Portachiavi erogatore"]]
+
+    	at it.pagopa.interop.suite.contract.WebSideNavContractTest.lambda$sideNavMustShowExpectedEntriesForAdmin$1(WebSideNavContractTest.java:69)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceTemplateSummaryContractTest::summaryPageContractTests::Precondition failed
+  error_log: |
+    com.atlassian.oai.validator.restassured.OpenApiValidationFilter$OpenApiValidationException: {
+      "messages" : [ {
+        "key" : "validation.response.body.schema.required",
+        "level" : "WARN",
+        "message" : "Object has missing required properties ([\"creationDate\"])",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/42994557-50b9-4b37-9f54-a6a957b225ce/versions/f1a4df19-8b6c-4158-aec1-b30bed039b0a",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/"
+          },
+          "requestMethod" : "GET"
+        }
+      }, {
+        "key" : "validation.response.body.schema.additionalProperties",
+        "level" : "ERROR",
+        "message" : "[Path '/eserviceTemplate/creator'] Object instance has properties which are not allowed by the schema: [\"selfcareId\"]",
+        "context" : {
+          "requestPath" : "/1.0/backend-for-frontend/eservices/templates/42994557-50b9-4b37-9f54-a6a957b225ce/versions/f1a4df19-8b6c-4158-aec1-b30bed039b0a",
+          "responseStatus" : 200,
+          "location" : "RESPONSE",
+          "pointers" : {
+            "instance" : "/eserviceTemplate/creator",
+            "schema" : "/properties/eserviceTemplate/properties/creator"
+          },
+          "requestMethod" : "GET"
+        }
+      } ]
+    }
+    	at com.atlassian.oai.validator.restassured.OpenApiValidationFilter.filter(OpenApiValidationFilter.java:61)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at it.pagopa.infrastructure.http.restassured.AcceptLanguageFilter.filter(AcceptLanguageFilter.java:32)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:73)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1791)
+    	at jdk.internal.reflect.GeneratedMethodAccessor130.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy:360)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure32.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor129.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:359)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor159.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1242)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:800)
+    	at groovy.lang.GroovyObject.invokeMethod(GroovyObject.java:39)
+    	at jdk.internal.reflect.GeneratedMethodAccessor55.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.invoke(TransformMetaMethod.java:59)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass$1.invoke(ClosureMetaClass.java:217)
+    	at org.codehaus.groovy.runtime.metaclass.TransformMetaMethod.doMethodInvoke(TransformMetaMethod.java:66)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:318)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy:354)
+    	at io.restassured.internal.RequestSpecificationImpl$_request_closure31.doCall(RequestSpecificationImpl.groovy)
+    	at jdk.internal.reflect.GeneratedMethodAccessor128.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:338)
+    	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:274)
+    	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:270)
+    	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1015)
+    	at groovy.lang.Closure.call(Closure.java:471)
+    	at org.codehaus.groovy.runtime.ConvertedClosure.invokeCustom(ConvertedClosure.java:54)
+    	at org.codehaus.groovy.runtime.ConversionHandler.invoke(ConversionHandler.java:114)
+    	at jdk.proxy1/jdk.proxy1.$Proxy224.get(Unknown Source)
+    	at io.restassured.internal.assertbridge.GroovyAssertBridge.runWithUnwrap(GroovyAssertBridge.java:46)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy:353)
+    	at io.restassured.internal.RequestSpecificationImpl.request(RequestSpecificationImpl.groovy)
+    	at it.pagopa.interop.generated.openapi.clients.bff.api.EserviceTemplatesApi$GetEServiceTemplateVersionOper.execute(EserviceTemplatesApi.java:1274)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateRestClient.lambda$getEServiceTemplateVersion$9(BffEServiceTemplateRestClient.java:136)
+    	at it.pagopa.infrastructure.template.RestClient.lambda$execute$0(RestClient.java:23)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:27)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateVersionGateway.getEServiceTemplateVersion(BffEServiceTemplateVersionGateway.java:59)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.refresh(BffEServiceTemplateGateway.java:218)
+    	at it.pagopa.interop.bff.eservice_template.infrastructure.BffEServiceTemplateGateway.createEServiceTemplate(BffEServiceTemplateGateway.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy121.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:37)
+    	at it.pagopa.interop.common.eservice_template.application.EServiceTemplateUseCase.createEServiceTemplate(EServiceTemplateUseCase.java:33)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceTemplateJourneyImpl.createEServiceTemplate(EServiceTemplateJourneyImpl.java:64)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy125.createEServiceTemplate(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplateSummaryContractTest.summaryPageContractTests(WebProducerEServiceTemplateSummaryContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
