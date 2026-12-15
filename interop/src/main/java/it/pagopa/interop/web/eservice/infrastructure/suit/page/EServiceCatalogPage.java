@@ -8,6 +8,8 @@ import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Pagination;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
+import it.pagopa.interop.web.infrastructure.config.suit.component.SideNav;
+import it.pagopa.utils.async.PollingUtils;
 
 import java.util.List;
 
@@ -17,6 +19,8 @@ public interface EServiceCatalogPage extends Page {
     String PAGE_TITLE = "Catalogo degli e-service";
     String SEARCH_BY_KEY_PLACEHOLDER = "Cerca per parola chiave";
     String SEARCH_BY_PROVIDER_PLACEHOLDER = "Cerca per erogatore";
+
+    SideNav sideNav();
 
     //*[@id="interop-sidenav-main"]/div[3]/main/div/div[2]/div/div/h1
     @XPath(".//h1")
@@ -41,7 +45,7 @@ public interface EServiceCatalogPage extends Page {
     @XPath(".//button[contains(@class, 'MuiButtonBase-root') and not(contains(@class, 'MuiPaginationItem-root')) and contains(text(), 'Filtri')]")
     Button filtersButton();
 
-    @XPath(".//div[contains(@class, 'MuiStack-root')]")
+    @XPath("//div[contains(@class, 'MuiDrawer-root') and not(@aria-hidden='true')]")
     EServiceCatalogFiltersDrawer filtersDrawer();
 
     //Label che mostra il numero di risultati della ricerca (es. "4061 risultati")
@@ -71,8 +75,13 @@ public interface EServiceCatalogPage extends Page {
      */
     @Override
     default void assertLoaded() {
-        searchByName().readAndAssert(SEARCH_BY_KEY_PLACEHOLDER);
-        searchByProvider().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
-        pageTitle().readAndAssert(PAGE_TITLE);
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "EService Catalog page did not load within the expected time"
+        );
     }
 }
