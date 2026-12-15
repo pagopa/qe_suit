@@ -8,6 +8,8 @@ import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
 import it.pagopa.interop.common.delegation.application.command.ProducerDelegationCreationCommand;
 import it.pagopa.interop.common.delegation.domain.DelegationState;
+import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
+import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
@@ -24,6 +26,7 @@ import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
+import it.pagopa.interop.web.attribute.infrastructure.page.CertifyingTenantPage;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.*;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
@@ -53,26 +56,47 @@ public class WebAooUoNameComponentsContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final EServiceDescriptorUseCase eServiceDescriptorUseCase;
     private final EntityStore entityStore;
 
     @TestFactory
     @DisplayName("Verifica nomi AOO-UO in pagina catalogo e-service")
     Stream<DynamicTest> aooUoNamesInEServiceCatalogContractTests() {
-        // TODO Data preparation: servono nel catalogo e-service di AOO e UO, tenant connesso è secondario
         Tenant consumer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+
+        EServiceCreationCommand eServiceCommand =
+                eServiceDescriptorUseCase.getDefaultEServiceCreationCommand(false);
+        eServiceCommand.name("nomi-aoo-uo-1-" + System.currentTimeMillis());
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(eServiceCommand, EServiceDescriptorState.PUBLISHED);
+
+        eServiceCommand.name("nomi-aoo-uo-2-" + System.currentTimeMillis());
+        interopJourney
+                .withProducer(uoProducer1, UserRole.ADMIN)
+                .createEService(eServiceCommand, EServiceDescriptorState.PUBLISHED);
+
+        eServiceCommand.name("nomi-aoo-uo-3-" + System.currentTimeMillis());
+        interopJourney
+                .withProducer(uoProducer2, UserRole.ADMIN)
+                .createEService(eServiceCommand, EServiceDescriptorState.PUBLISHED);
+
         return webContractValidator
                 .as(User.getTenantAdmin(consumer), consumer)
                 .on(EServiceCatalogPage.class)
                 .tests(Stream.of(
                         new WebScenario<>("Verifica componenti dropdown e titolo card con nomi AOO e UO",
                                 page -> {
-                                    page.searchByName().fill("nome AOO");
+                                    page.searchByName().fill("nomi-aoo-uo");
                                     page.searchButton().click();
                                     page.searchByProvider().openButton().click();
                                 },
                                 page -> {
                                     // Verifica che il dropdown contenga i nomi AOO e UO su 2 righe
-                                    //page.searchByProvider()
+                                    page.searchByProvider().readAndAssert("test");
                                     // Scorri le card degli e-service e controlla nome AOO e UO nel titolo
                                     //page.eServiceCards().get(i)
                                 }
@@ -176,9 +200,9 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina fruizione template finalità")
     Stream<DynamicTest> aooUoNamesOnConsumerPurposeTemplateCatalogContractTests() {
-        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant aooConsumer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoConsumer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoConsumer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withConsumer(aooConsumer, UserRole.ADMIN)
