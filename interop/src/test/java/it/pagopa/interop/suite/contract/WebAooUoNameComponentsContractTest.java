@@ -198,8 +198,9 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO sotto ente in pagina dettagli accordo fruizione")
     Stream<DynamicTest> aooUoUnderTenantNamesInConsumerAgreementDetailsContractTests() {
-        Tenant aooProducer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO
-        Tenant uoConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoConsumer = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
@@ -219,8 +220,12 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    page.producerNameLabel().readAndAssert("AOO - Ente");
-                                    page.consumerNameLabel().readAndAssert("UO - Ente");
+                                    Assertions.assertThat(page.producerNameLabel().read())
+                                            .as("Campo Erogatore")
+                                            .isEqualToIgnoringCase(aooProducer.getName() + " - " + mainTenant.getName());
+                                    Assertions.assertThat(page.consumerNameLabel().read())
+                                            .as("Campo Fruitore")
+                                            .isEqualToIgnoringCase(uoConsumer.getName() + " - " + mainTenant.getName());
                                 }
                         )
                 ));
@@ -229,8 +234,9 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO sotto AOO in pagina dettagli accordo fruizione")
     Stream<DynamicTest> aooUoUnderAooNamesInConsumerAgreementDetailsContractTests() {
-        Tenant aooProducer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO
-        Tenant uoConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoConsumer = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
 
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
@@ -250,8 +256,12 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    page.producerNameLabel().readAndAssert("AOO - Ente");
-                                    page.consumerNameLabel().readAndAssert("UO - AOO - Ente");
+                                    Assertions.assertThat(page.producerNameLabel().read())
+                                            .as("Campo Erogatore")
+                                            .isEqualToIgnoringCase(aooProducer.getName() + " - " + mainTenant.getName());
+                                    Assertions.assertThat(page.consumerNameLabel().read())
+                                            .as("Campo Fruitore")
+                                            .isEqualToIgnoringCase(uoConsumer.getName() + " - " + aooProducer.getName() + " - " + mainTenant.getName());
                                 }
                         )
                 ));
