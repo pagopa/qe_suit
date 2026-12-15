@@ -76,7 +76,7 @@ public class WebProducerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")

@@ -80,7 +80,6 @@ public class WebDelegationDetailsPageContractTest {
                         },
                         page -> assertSoftly(softly -> {
                                     FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
-
                                     softly.assertThat(page.backToDelegationsButton().read())
                                             .as("Back to delegations button")
                                             .isEqualTo("Torna a deleghe");

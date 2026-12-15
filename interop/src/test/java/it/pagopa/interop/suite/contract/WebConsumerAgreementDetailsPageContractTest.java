@@ -75,7 +75,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
