@@ -2,26 +2,36 @@ package it.pagopa.interop.web.organization_profile.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Tabs;
-import org.assertj.core.api.Assertions;
-import org.assertj.core.api.SoftAssertions;
+import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.utils.async.PollingUtils;
 
 
 @Url("${interop.web.base-url}/aderente/deleghe")
 public interface OrganizationDelegationsPage extends Page {
 
+    Breadcrumbs breadcrumbs();
+
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label title();
+
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
+    Label subtitle();
 
     @XPath(".//div[@role='tablist']")
     Tabs delegationTabs();
 
     @Override
     default void assertLoaded() {
-        SoftAssertions.assertSoftly(softly -> {
-            pageTitle().readAndAssert(eServiceName -> Assertions.assertThat(eServiceName).as("Page title is not blank").isNotBlank());
-        });
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = title().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Organization delegations page did not load within the expected time"
+        );
     }
 }

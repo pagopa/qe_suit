@@ -12,6 +12,7 @@ import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.Consumer
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -32,11 +33,13 @@ import java.util.stream.Stream;
 public class WebConsumerPurposeTemplateCatalogPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
+    private static final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/Tutti i template finalità";
 
     /**
      * Verifies that the consumer purpose template catalog page shows the expected
      * breadcrumbs, title, description, and filter labels for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> pageMustBeCorrectlyLoaded() {
         return webContractValidator
@@ -51,14 +54,16 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
                                 purposeTemplateCatalogPage -> {
                                 },
                                 purposeTemplateCatalogPage -> {
-                                    String path = purposeTemplateCatalogPage.breadcrumbs().getPath();
-                                    Assertions.assertThat(path).as("The path in the breadcrumbs must be Fruizione/Template finalità").isEqualTo("Fruizione/Template finalità");
 
+                                    purposeTemplateCatalogPage.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    Assertions.assertThat(purposeTemplateCatalogPage.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
+                                            .as("Breadcrumbs should be present and in the correct order")
+                                            .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
                                     String pageTitle = purposeTemplateCatalogPage.getTitle();
-                                    Assertions.assertThat(pageTitle).as("The page title must be Compilazione agevolata delle finalità").isEqualTo("Compilazione agevolata delle finalità");
-
+                                    Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo("Tutti i template di finalità");
                                     String pageDescription = purposeTemplateCatalogPage.getDescription();
-                                    Assertions.assertThat(pageDescription).as("The page description must be corrected").isEqualTo("I template delle finalità sono modelli condivisi tra tutti gli aderenti. Dopo che la tua richiesta di fruizione viene accettata, puoi creare una nuova finalità a partire da uno di questi modelli, che contiene una parte dell’analisi del rischio precompilata.");
+                                    Assertions.assertThat(pageDescription).as("The page description must be corrected").isEqualTo("Qui trovi i template di finalità creati e condivisi da tutti gli enti: usali per creare una finalità che include un’analisi del rischio precompilata.");
+
 
                                     purposeTemplateCatalogPage.nameFilter().label().readAndAssert("Cerca per nome");
                                     purposeTemplateCatalogPage.creatorFilter().label().readAndAssert("Ente realizzatore");
@@ -68,5 +73,4 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
                         )
                 ));
     }
-
 }

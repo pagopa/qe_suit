@@ -6,7 +6,7 @@ import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.interop.common.client.domain.ClientAssertion;
 import it.pagopa.interop.common.client.domain.ClientKind;
 import it.pagopa.interop.common.client.domain.DebugClientAssertionValidation;
-import it.pagopa.interop.web.debug_client_assertion.infrastructure.page.DebugClientAssertionPage;
+import it.pagopa.interop.web.dev_tools.infrastructure.page.DebugClientAssertionPage;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

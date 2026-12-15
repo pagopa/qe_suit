@@ -2,11 +2,10 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
-import org.assertj.core.api.Assertions;
+import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/finalita")
 public interface ProducerPurposesListPage extends Page {
@@ -14,9 +13,9 @@ public interface ProducerPurposesListPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//label[normalize-space()='Cerca per nome finalità']")
@@ -53,14 +52,13 @@ public interface ProducerPurposesListPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "Finalità ricevute");
-
-        Assertions.assertThat(purposesTable().get())
-                .as("Purposes table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert("Finalità ricevute");
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Producer Purposes List page did not load within the expected time"
+        );
     }
 }

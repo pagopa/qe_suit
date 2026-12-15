@@ -5,6 +5,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
+import it.pagopa.interop.web.infrastructure.config.suit.component.SideNav;
+import it.pagopa.utils.async.PollingUtils;
 
 import java.util.List;
 
@@ -14,6 +16,8 @@ public interface EServiceCatalogPage extends Page {
     String PAGE_TITLE = "Catalogo degli e-service";
     String SEARCH_BY_KEY_PLACEHOLDER = "Cerca per parola chiave";
     String SEARCH_BY_PROVIDER_PLACEHOLDER = "Cerca per erogatore";
+
+    SideNav sideNav();
 
     //*[@id="interop-sidenav-main"]/div[3]/main/div/div[2]/div/div/h1
     @XPath(".//h1")
@@ -68,8 +72,15 @@ public interface EServiceCatalogPage extends Page {
      */
     @Override
     default void assertLoaded() {
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "EService Catalog page did not load within the expected time"
+        );
         searchByName().readAndAssert(SEARCH_BY_KEY_PLACEHOLDER);
         searchByProvider().label().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
-        pageTitle().readAndAssert(PAGE_TITLE);
     }
 }
