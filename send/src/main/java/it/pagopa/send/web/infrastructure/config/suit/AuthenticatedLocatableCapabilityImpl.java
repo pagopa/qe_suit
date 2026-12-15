@@ -11,10 +11,13 @@ import it.pagopa.send.web.login.infrastructure.WebSelfCareSessionPayloadFactory;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.springframework.stereotype.Component;
 
+import java.net.URI;
+
 @Component
 public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImpl {
 
     private static final String SESSION_STORAGE_KEY = "user";
+    private static final String STATIC_RESOURCE = "/robots.txt";
 
     private final IWebPresentationApiAdapter adapter;
     private final CurrentUserSession currentUserSession;
@@ -58,9 +61,10 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
                 OneTrustBanner.consentCookieValue());
 
         // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato
-        // sul portale, il payload verrebbe scritto sull'origin sbagliato.
+        // sul portale, il payload verrebbe scritto sull'origin sbagliato. Ci si arriva da una risorsa
+        // statica: una pagina del portale aperta senza sessione rimanda al login, anche prima della scrittura.
         if (browserContext.getCurrentUrl() == null) {
-            adapter.navigateTo(targetUrl);
+            adapter.navigateTo(staticResourceOf(targetUrl));
         }
 
         adapter.setSessionStorageItem("lang", "it");
@@ -68,6 +72,10 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
 
         adapter.navigateTo(targetUrl);
         browserContext.setCurrentUrl(targetUrl);
+    }
+
+    private static Url staticResourceOf(Url url) {
+        return Url.of(URI.create(url.getUrl()).resolve(STATIC_RESOURCE).toString());
     }
 
     private String sessionTokenFor(User user) {
