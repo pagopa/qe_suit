@@ -92,6 +92,9 @@ Feature: Consultazione della saturazione per versione degli e-service
       | ES-2  | Comune di Milano       | Dashboard Scope Saturazione Due     |
       | ES-3  | Comune di Milano       | Dashboard Scope Saturazione Tre     |
       | ES-4  | Ministero dell'Interno | Dashboard Scope Saturazione Quattro |
+    And le seguenti richieste di fruizione predisposte:
+      | alias | e-service | versione | fruitore | stato  |
+      | AGR-1 | ES-1      | 1        | PagoPA   | attiva |
     And la versione 2 dell'e-service "ES-1" di Ministero dell'Interno pubblicata
     And la versione 3 dell'e-service "ES-1" di Ministero dell'Interno in bozza
     And l'e-service "ES-2" delegato in erogazione dal Comune di Milano a Ministero dell'Interno con delega attiva
