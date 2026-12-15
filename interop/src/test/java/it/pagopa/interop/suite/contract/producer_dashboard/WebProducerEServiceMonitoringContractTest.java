@@ -277,10 +277,13 @@ public class WebProducerEServiceMonitoringContractTest {
                         page -> assertSoftly(softly -> {
                             softly.assertThat(page.totalConsumptionCard().consumptionPercentage().read()).as("D1 zero").isEqualTo("0%");
                             softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.consumerSaturationEmptyState().exists(), Boolean.TRUE::equals, "D4 empty")).as("D4 empty").doesNotThrowAnyException();
+                            softly.assertThat(normalize(page.consumerSaturationEmptyState().read()))
+                                    .as("PIN-11846 - D4 empty message")
+                                    .isEqualTo("Non ci sono fruitori con finalità attive per questo e-service");
                             softly.assertThatCode(() -> PollingUtils.pollUntil(() -> page.archivingEmptyState().exists(), Boolean.TRUE::equals, "D8 empty")).as("D8 empty").doesNotThrowAnyException();
                             softly.assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read())).isEqualTo("0/650");
                             softly.assertThat(page.pendingPurposesCard().emptyState().exists()).isTrue();
-                            softly.assertThat(page.pendingPurposesCard().perConsumerThreshold().read()).contains("100");
+                            assertDailyCallThreshold(page, softly, "100", "chiamate API/giorno");
                             softly.assertThat(page.pendingPurposesCard().viewPendingPurposesButton().exists()).isFalse();
                             softly.assertThat(page.pendingQuotaChangesCard().viewPendingQuotaChangesButton().exists()).isFalse();
                             softly.assertThat(page.pendingAgreementsCard().viewPendingAgreementsButton().exists()).isFalse();
@@ -294,6 +297,34 @@ public class WebProducerEServiceMonitoringContractTest {
                             softly.assertThat(page.archivingDetailButtons()).isEmpty();
                             softly.assertThat(page.viewAllConsumersButton().exists()).isFalse();
                         }))));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardMonitoringMock.SingleDailyCallEmptyMock.class)
+    @DisplayName("D2 - Soglia di una chiamata API al giorno")
+    @Description("In assenza di finalità da approvare, la soglia per fruitore pari a uno usa il singolare (PIN-11846).")
+    Stream<DynamicTest> renderSingleDailyCallThreshold() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "D2 - Singolare della soglia per fruitore",
+                        page -> {},
+                        page -> assertSoftly(softly -> {
+                            softly.assertThat(page.pendingPurposesCard().emptyState().exists()).isTrue();
+                            softly.assertThat(normalize(page.totalConsumptionCard().approvedCallsOverTotal().read()))
+                                    .isEqualTo("0/650");
+                            assertDailyCallThreshold(page, softly, "1", "chiamata API/giorno");
+                        }))));
+    }
+
+    private static void assertDailyCallThreshold(ProducerEServiceMonitoringPage page,
+            SoftAssertions softly, String expectedValue, String expectedUnit) {
+        var card = page.pendingPurposesCard();
+        softly.assertThat(normalize(card.perConsumerThreshold().read()))
+                .as("PIN-11846 - D2 threshold value").isEqualTo(expectedValue);
+        softly.assertThat(normalize(card.perConsumerThresholdUnit().read()))
+                .as("PIN-11846 - D2 threshold unit").isEqualTo(expectedUnit);
     }
 
     @TestFactory

@@ -48,7 +48,7 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
             var details = new ProducerEServiceDescriptor()
                     .id(descriptor.getId()).version(descriptor.getVersion()).state(descriptor.getState())
                     .docs(List.of()).audience(List.of("https://qa.example.invalid"))
-                    .voucherLifespan(600).dailyCallsPerConsumer("3".equals(descriptor.getVersion()) ? 100 : 200)
+                    .voucherLifespan(600).dailyCallsPerConsumer(monitoringDailyCallsPerConsumer(descriptor.getVersion()))
                     .dailyCallsTotal("3".equals(descriptor.getVersion()) ? 650 : 800)
                     .agreementApprovalPolicy(AgreementApprovalPolicy.MANUAL)
                     .eservice(eservice).attributes(new DescriptorAttributes()
@@ -66,6 +66,10 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
                         .description("Anagrafe QA").technology(EServiceTechnology.REST)
                         .mode(EServiceMode.DELIVER).riskAnalysis(List.of())
                         .latestActiveDescriptorId(descriptors.get(0).getId()));
+    }
+
+    protected int monitoringDailyCallsPerConsumer(String version) {
+        return "3".equals(version) ? 100 : 200;
     }
 
     protected List<CompactDescriptor> monitoringDescriptors() {
@@ -141,7 +145,7 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
             int offset, int limit, List<ProducerEServiceMonitoringSaturationItem> rows, boolean empty) {
         boolean current = "3".equals(version);
         return new ProducerEServiceMonitoringSaturation().eservice(eservice(SERVICE)).version(version)
-                .otherVersions(otherVersions(version)).dailyCallsPerConsumer(current ? 100L : 200L)
+                .otherVersions(otherVersions(version)).dailyCallsPerConsumer((long) monitoringDailyCallsPerConsumer(version))
                 .dailyCallsTotal(current ? 650L : 800L).customizedQuotaConsumers(empty || !current ? 0 : 1)
                 .activeConsumers(empty ? 0 : current ? 25 : 2)
                 .results(rows.stream().skip(offset).limit(limit).toList())
@@ -240,13 +244,20 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
         }
     }
 
-    public static final class EmptyMock extends DashboardMonitoringMock {
+    public static class EmptyMock extends DashboardMonitoringMock {
         @Override public void configure(ApiMockBuilder mock) {
             configureBase(mock);
             descriptorSupport(mock);
             mockMetrics(mock, "3", true);
             mockMonitoringSaturation(mock, "3", 0, 5, "PERCENTAGE_DESC", null, true, true);
             mockArchiving(mock, true);
+        }
+    }
+
+    /** PIN-11846: zero consumers and pending requests, with a threshold of one daily call. */
+    public static final class SingleDailyCallEmptyMock extends EmptyMock {
+        @Override protected int monitoringDailyCallsPerConsumer(String version) {
+            return "3".equals(version) ? 1 : super.monitoringDailyCallsPerConsumer(version);
         }
     }
 

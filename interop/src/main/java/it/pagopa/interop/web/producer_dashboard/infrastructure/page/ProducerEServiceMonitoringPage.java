@@ -92,7 +92,8 @@ public interface ProducerEServiceMonitoringPage extends Page {
     @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]//td[contains(normalize-space(.), '%')]")
     List<Label> saturationPercentages();
 
-    @XPath(".//*[normalize-space(text())='Non ci sono risultati per questa ricerca' or normalize-space(text())='Non ci sono fruitori con finalità attive per questo e-service']")
+    @XPath(".//section[@aria-labelledby = .//*[@id and normalize-space(.)='Consumi previsti della soglia per fruitore']/@id]"
+            + "//*[normalize-space(text())='Non ci sono risultati per questa ricerca' or normalize-space(text())='Non ci sono fruitori con finalità attive per questo e-service']")
     Label consumerSaturationEmptyState();
 
     @XPath(".//table[.//*[normalize-space(.)='Percentuale soglia per fruitore']]//td[.//*[contains(normalize-space(text()), '%')]]")

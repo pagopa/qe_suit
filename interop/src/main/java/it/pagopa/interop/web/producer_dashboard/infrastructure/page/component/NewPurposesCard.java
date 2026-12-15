@@ -22,4 +22,7 @@ public interface NewPurposesCard extends Card {
 
     @XPath(".//*[normalize-space(text())='Soglia definita per fruitore']/following-sibling::*[1]/*[1]")
     Label perConsumerThreshold();
+
+    @XPath(".//*[normalize-space(text())='Soglia definita per fruitore']/following-sibling::*[1]/*[2]")
+    Label perConsumerThresholdUnit();
 }
