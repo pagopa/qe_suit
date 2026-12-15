@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP] 2.26.0 RC-1'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19843'
   data_ora: '2026-12-15T15:51:10Z'
   durata: 00:01:42
   numero_ko: 2
@@ -31,8 +31,11 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.shouldFailToCreateAgreementAsMalformed(AgreementUseCase.java:111)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.shouldFailToCreateAgreementAsMalformed(AgreementSteps.java:134)
     	at ✽.la richiesta di creazione fallisce come operazione errata(classpath:feature-expanded/attributes/aoo-uo-attributes-off.feature:23)
-  procedure: ''
-  result: ''
+  procedure: |
+    Il fallimento era atteso perché il Feature Flag Attributi certificati IPA estesi è attivo,
+    mentre questo test è dedicato al FF quando è spento.
+  result: |
+    La richiesta di fruizione ha successo anziché essere vietata per mancanza di requisiti.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[NON_INHERITED_IPA_ATTRIBUTE_2] L''ente principale riceve un attributo certificato IPA e la AOO e la
@@ -54,7 +57,10 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.shouldFailToCreateAgreementAsMalformed(AgreementUseCase.java:111)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.shouldFailToCreateAgreementAsMalformed(AgreementSteps.java:134)
     	at ✽.la richiesta di creazione fallisce come operazione errata(classpath:feature-expanded/attributes/aoo-uo-attributes-off.feature:37)
-  procedure: ''
-  result: ''
+  procedure: |
+    Il fallimento era atteso perché il Feature Flag Attributi certificati IPA estesi è attivo,
+    mentre questo test è dedicato al FF quando è spento.
+  result: |
+    La richiesta di fruizione ha successo anziché essere vietata per mancanza di requisiti.
   link_prod_bug: ''
   link_suite_bug: ''
