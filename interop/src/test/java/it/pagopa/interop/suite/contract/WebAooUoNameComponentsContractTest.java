@@ -31,6 +31,7 @@ import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttribut
 import it.pagopa.interop.web.eservice.infrastructure.page.*;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.organization_profile.infrastructure.page.OrganizationDelegationsPage;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.ConsumerPurposeTemplateCatalogPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -350,9 +351,9 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
     Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
-        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withProducer(aooProducer)
@@ -435,14 +436,113 @@ public class WebAooUoNameComponentsContractTest {
 
         return webContractValidator
                 .as(User.getTenantAdmin(consumer), consumer)
-                .on(CertifyingTenantPage.class, "")
+                .on(CertifyingTenantPage.class)
                 .tests(Stream.of(
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.attributeTabs().tabs().get(1).click();
                                 },
                                 page -> {
-                                    // Verifica nome assegnatario AOO/UO
+                                    // Verifica nome assegnatario AOO/UO: nome su 2 righe
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO-UO in pagina deleghe conferite")
+    Stream<DynamicTest> aooUoNamesInGrantedDelegationsContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+
+        // Conferire deleghe di e-service a vari producer AOO/UO
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(producer)
+                        .delegate(aooProducer)
+                        .eServiceRef(entityStore.getLastOrThrow(EService.class).getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build())
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(producer)
+                        .delegate(uoProducer1)
+                        .eServiceRef(entityStore.getLastOrThrow(EService.class).getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build())
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(producer)
+                        .delegate(uoProducer2)
+                        .eServiceRef(entityStore.getLastOrThrow(EService.class).getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build());
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(OrganizationDelegationsPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
+                                page -> {
+                                    page.delegationTabs().tabs().get(0).click();
+                                },
+                                page -> {
+                                    // Verifica Delega conferita a AOO/UO: nome su 2 righe
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO-UO in pagina deleghe ricevute")
+    Stream<DynamicTest> aooUoNamesInReceivedDelegationsContractTests() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(aooProducer)
+                        .delegate(producer)
+                        .eServiceRef(entityStore.getLastOrThrow(EService.class).getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build())
+                .withProducer(uoProducer1, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(uoProducer1)
+                        .delegate(producer)
+                        .eServiceRef(entityStore.getLastOrThrow(EService.class).getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build())
+                .withProducer(uoProducer2, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                        .delegator(uoProducer2)
+                        .delegate(producer)
+                        .eServiceRef(entityStore.getLastOrThrow(EService.class).getRef())
+                        .targetState(DelegationState.ACTIVE)
+                        .build());
+
+        return webContractValidator
+                .as(User.getTenantAdmin(producer), producer)
+                .on(OrganizationDelegationsPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
+                                page -> {
+                                    page.delegationTabs().tabs().get(1).click();
+                                },
+                                page -> {
+                                    // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
                                 }
                         )
                 ));
