@@ -78,7 +78,12 @@ public class BffAgreementRestClient extends RestClient {
     }
 
     public TestChain<Agreement> upgrade(UUID agreementId) {
-        return execute(() -> agreementsApi.upgradeAgreement().agreementIdPath(agreementId).execute(Function.identity()), Agreement.class);
+        return execute(
+                () -> agreementsApi.upgradeAgreement().agreementIdPath(agreementId)
+                        .reqSpec(reqSpec -> reqSpec.setContentType("application/json"))
+                        .execute(Function.identity()),
+                Agreement.class
+        );
     }
 
     public TestChain<Agreement> unsuspend(@Nonnull UUID agreementId, @Nullable UUID delegationId) {
