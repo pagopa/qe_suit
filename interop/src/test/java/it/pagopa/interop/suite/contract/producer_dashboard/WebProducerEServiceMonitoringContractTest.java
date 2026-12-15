@@ -151,6 +151,31 @@ public class WebProducerEServiceMonitoringContractTest {
     }
 
     @TestFactory
+    @ApiMock(DashboardMonitoringMock.SingleConsumerVersionMock.class)
+    @DisplayName("D5 - Copy singolare e plurale dei fruitori per versione")
+    @Description("""
+            Con un solo fruitore sull'ultima versione e più fruitori sulle altre versioni,
+            la card usa correttamente il singolare e il plurale (PIN-11861), senza dipendere
+            dalla rappresentazione di tre versioni distinte (PIN-11863).
+            """)
+    Stream<DynamicTest> renderSingleConsumerVersion() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringPage.class, ESERVICE_ID, DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "D5 - Copy singolare e plurale dei fruitori per versione",
+                        page -> {},
+                        page -> assertSoftly(softly -> {
+                            var card = page.consumersByVersionCard();
+                            softly.assertThat(card.totalConsumers().read()).as("D5 total").isEqualTo("29");
+                            softly.assertThat(card.versionLabels()).extracting(Label::read)
+                                    .containsExactly("ULTIMA VERSIONE", "VERSIONE 3", "VERSIONI PRECEDENTI");
+                            softly.assertThat(card.consumersPerVersion()).extracting(Label::read)
+                                    .containsExactly("1 fruitore", "25 fruitori", "3 fruitori");
+                        }))));
+    }
+
+    @TestFactory
     @ApiMock(DashboardMonitoringMock.RecoveryMock.class)
     @DisplayName("Ripristino delle metriche del monitoraggio dopo indisponibilità temporanea")
     @Description("""

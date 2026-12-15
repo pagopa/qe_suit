@@ -183,7 +183,17 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
                 .mustBeCalled();
     }
 
-    public static final class GroupedVersionsMock extends DashboardMonitoringMock {
+    public static class GroupedVersionsMock extends DashboardMonitoringMock {
+        private final int latestVersionConsumers;
+
+        public GroupedVersionsMock() {
+            this(2);
+        }
+
+        protected GroupedVersionsMock(int latestVersionConsumers) {
+            this.latestVersionConsumers = latestVersionConsumers;
+        }
+
         @Override protected List<CompactDescriptor> monitoringDescriptors() {
             var descriptors = new ArrayList<CompactDescriptor>();
             descriptors.add(descriptor(SERVICE, "4"));
@@ -194,15 +204,22 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
         @Override protected ProducerEServiceMonitoring metrics(String version, boolean empty) {
             var result = super.metrics(version, empty);
             var byVersion = new com.fasterxml.jackson.databind.ObjectMapper().convertValue(
-                    java.util.Map.of("total", 30, "versions", List.of(
-                            java.util.Map.of("descriptorId", descriptorId(SERVICE, "4").toString(), "version", "4", "consumersCount", 2),
+                    java.util.Map.of("total", 28 + latestVersionConsumers, "versions", List.of(
+                            java.util.Map.of("descriptorId", descriptorId(SERVICE, "4").toString(), "version", "4", "consumersCount", latestVersionConsumers),
                             java.util.Map.of("descriptorId", DESCRIPTOR_ID, "version", "3", "consumersCount", 25)),
                             "olderVersionsConsumersCount", 3, "medianUpgradeDays", 8),
                     ProducerEServiceMonitoringConsumersByVersion.class);
             var byKind = new com.fasterxml.jackson.databind.ObjectMapper().convertValue(
-                    java.util.Map.of("total", 30, "pa", 22, "gspScp", 5, "private", 3),
+                    java.util.Map.of("total", 28 + latestVersionConsumers, "pa", 20 + latestVersionConsumers, "gspScp", 5, "private", 3),
                     ProducerEServiceMonitoringConsumersByKind.class);
             return result.consumersByVersion(byVersion).consumersByKind(byKind);
+        }
+    }
+
+    /** D5: one consumer on the latest version, independent of PIN-11863. */
+    public static final class SingleConsumerVersionMock extends GroupedVersionsMock {
+        public SingleConsumerVersionMock() {
+            super(1);
         }
     }
 
