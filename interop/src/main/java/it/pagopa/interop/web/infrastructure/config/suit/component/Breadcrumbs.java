@@ -62,11 +62,6 @@ public interface Breadcrumbs extends Component {
                 return;
             }
 
-        //Commented because of the PIN-11750 - TODO: remove this comment before merging.
-        /*assertThat(items.get(0).links())
-                .as("First breadcrumb item should not have a link")
-                .isEmpty();*/
-
             if (items.size() == 1) {
                 return;
             }
@@ -80,7 +75,7 @@ public interface Breadcrumbs extends Component {
                 softly.assertThat(item.link().exists(FindPolicy.PRESENT))
                         .as("Middle breadcrumb item '%s' should have exactly one link", item.read())
                         .isTrue();
-                if (item.link().exists(FindPolicy.PRESENT)) {
+                if (!item.link().exists(FindPolicy.PRESENT)) {
                     continue;
                 }
                 softly.assertThat(item.link().exists(Gettable.FindPolicy.CLICKABLE))
