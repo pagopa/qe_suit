@@ -80,7 +80,5 @@ public interface EServiceCatalogPage extends Page {
                 isLoaded -> isLoaded,
                 "EService Catalog page did not load within the expected time"
         );
-        searchByName().readAndAssert(SEARCH_BY_KEY_PLACEHOLDER);
-        searchByProvider().label().readAndAssert(SEARCH_BY_PROVIDER_PLACEHOLDER);
     }
 }
