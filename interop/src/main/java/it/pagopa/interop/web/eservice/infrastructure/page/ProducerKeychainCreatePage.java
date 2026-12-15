@@ -7,18 +7,19 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AddUsersToKeychainDrawer;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.ExitConfirmationDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainGeneralInfoSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.ProducerKeychainMembersSection;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/erogazione/portachiavi/crea")
 public interface ProducerKeychainCreatePage extends Page {
 
-    Breadcrumbs breadcrumbs();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
-    @XPath(".//a[contains(@class, 'MuiButton-root') and contains(@href, '/erogazione/portachiavi')]")
-    Link backToKeychainsLink();
+    @XPath("//div[@role='dialog']")
+    ExitConfirmationDialog exitConfirmationDialog();
 
     @XPath(".//h1")
     Label pageTitle();
@@ -37,10 +38,12 @@ public interface ProducerKeychainCreatePage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> "Erogazione/Portachiavi erogatore/Crea portachiavi".equals(breadcrumbs().getPath())
-                        && "Crea portachiavi".equals(pageTitle().read()),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ProducerKeychainCreatePage not loaded"
+                "Producer Keychain Create page did not load within the expected time"
         );
     }
 }

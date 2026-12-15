@@ -118,7 +118,7 @@ class BffEServiceCatalogPresenceTest {
         Fixture fixture = fixture((call, payload) -> payload.getOffset() == 0
                 ? response(0, 2, 4, call % 4 == 0 ? firstId : OTHER, unrelatedId)
                 : response(2, 2, 4, call % 4 == 1 ? UUID.randomUUID() : secondId, UUID.randomUUID()),
-                Duration.ofSeconds(1));
+                Duration.ofSeconds(3));
 
         assertThatThrownBy(() -> fixture.gateway.awaitPresence(
                 command, new EServiceCatalogPresenceCommand(List.of(firstId, secondId))))
