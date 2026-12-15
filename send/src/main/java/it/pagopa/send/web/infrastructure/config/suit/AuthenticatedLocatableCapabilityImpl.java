@@ -62,30 +62,34 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
         adapter.setCookie(OneTrustBanner.consentCookieDomain(targetUrl.getUrl()), OneTrustBanner.CONSENT_COOKIE,
                 OneTrustBanner.consentCookieValue());
 
-        // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato
-        // sul portale, il payload verrebbe scritto sull'origin sbagliato.
-        if (browserContext.getCurrentUrl() == null) {
+        // Il sessionStorage è legato all'origin corrente. Se il browser non è sul portale,
+        // il payload verrebbe scritto sull'origin sbagliato.
+        if (browserContext.getCurrentUrl() == null || !isOnPortalOf(targetUrl)) {
             adapter.navigateTo(targetUrl);
         }
         writeSession(sessionPayload);
+        adapter.navigateTo(targetUrl);
 
-        // Aperta senza sessione, la pagina rimanda al login: se il rimando arriva prima della scrittura,
-        // il payload è finito sull'origin del login e va riscritto su quello del portale.
-        for (int writes = 1; writes < MAX_SESSION_WRITES && !isOnPortalOf(targetUrl); writes++) {
+        // Aperta senza sessione, la pagina rimanda al login, anche mentre si scrive: solo dopo l'ultima apertura
+        // si sa se il portale ha trovato la sessione. Se manca, si riparte.
+        for (int writes = 1; writes < MAX_SESSION_WRITES && !isOpenWithSession(targetUrl); writes++) {
             // solo il dominio: l'indirizzo del login può contenere dati della sessione
-            log.warn("SESSIONE WEB: scritta su {} invece che su {}, si riapre la pagina e si riscrive (tentativo {} di {})",
-                    hostOf(adapter.getLocation()), hostOf(targetUrl), writes + 1, MAX_SESSION_WRITES);
+            log.warn("SESSIONE WEB: assente dopo l'apertura di {} (browser su {}), si riscrive (tentativo {} di {})",
+                    hostOf(targetUrl), hostOf(adapter.getLocation()), writes + 1, MAX_SESSION_WRITES);
             adapter.navigateTo(targetUrl);
             writeSession(sessionPayload);
+            adapter.navigateTo(targetUrl);
         }
-
-        adapter.navigateTo(targetUrl);
         browserContext.setCurrentUrl(targetUrl);
     }
 
     private void writeSession(String sessionPayload) {
         adapter.setSessionStorageItem("lang", "it");
         adapter.setSessionStorageItem(SESSION_STORAGE_KEY, sessionPayload);
+    }
+
+    private boolean isOpenWithSession(Url url) {
+        return isOnPortalOf(url) && adapter.getSessionStorageItem(SESSION_STORAGE_KEY).isPresent();
     }
 
     private boolean isOnPortalOf(Url url) {
