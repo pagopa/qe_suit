@@ -135,34 +135,64 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
-    @DisplayName("Verifica nomi AOO-UO in pagina richieste fruizione inoltrate")
+    @DisplayName("Verifica nomi AOO-UO in pagina richieste fruizione inviate")
     Stream<DynamicTest> aooUoNamesInConsumerAgreementListContractTests() {
-        Tenant producer = Tenant.COMUNE_DI_MILANO;
-        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
-        interopJourney
-                .withProducer(producer, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN)
-                .linkAgreement(
-                        entityStore.getLastOrThrow(EService.class),
-                        AgreementState.ACTIVE
-                );
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
+        Tenant consumer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
-        String eServiceName = entityStore.getLastOrThrow(EService.class).getName();
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+
+        EService aooEService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(aooEService, AgreementState.ACTIVE);
+
+        interopJourney
+                .withProducer(uoProducer1, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+
+        EService uo1EService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(uo1EService, AgreementState.ACTIVE);
+
+        interopJourney
+                .withProducer(uoProducer2, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+
+        EService uo2EService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(uo2EService, AgreementState.ACTIVE);
+
+        record EServiceData(EService eService, String expectedProducerName, String subunitNameFormat) {}
 
         return webContractValidator
                 .as(User.getTenantAdmin(consumer), consumer)
                 .on(ConsumerAgreementsListPage.class, "")
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
+                        new EServiceData(aooEService, aooProducer.getName(), "AOO"),
+                        new EServiceData(uo1EService, uoProducer1.getName() + " - " + aooProducer.getName(), "UO - AOO"),
+                        new EServiceData(uo2EService, uoProducer2.getName() + " - " + mainTenant.getName(), "UO - Ente")
+                )
+                        .map(eServiceData -> new WebScenario<>(
+                                "Verifica colonna tabella con nome Erogatore " + eServiceData.subunitNameFormat(),
                                 page -> {
-                                    page.eServiceFilterInput().fill(eServiceName);
+                                    page.eServiceFilterInput().selectOption(eServiceData.eService().getName());
+                                    page.searchButton().click();
                                 },
                                 page -> {
                                     // Verifica colonna Erogatore con nomi AOO e UO su 2 righe
+                                    Assertions.assertThat(page.agreementsTable().readCurrentRows().get(0).get(1))
+                                            .as("Erogatore colonna tabella")
+                                            .isEqualToIgnoringCase(eServiceData.expectedProducerName() + "\n" + mainTenant.getName());
                                 }
-                        )
-                ));
+                        )));
     }
 
     @TestFactory
