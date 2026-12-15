@@ -1,6 +1,5 @@
 package it.pagopa.send.suite.contract;
 
-import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.infrastructure.contract.browser.WebContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.TableCell;
@@ -105,11 +104,7 @@ public class WebHelpdeskAggregatesContractTest {
                         openAggregates(),
                         login -> {
                             AggregatesPage page = login.aggregates();
-                            // la lista è vuota anche durante il caricamento o se la chiamata fallisce
                             page.waitUntilAggregatesLoaded();
-                            // subito dopo il caricamento: la notifica si chiude dopo 5 secondi
-                            Assertions.assertThat(page.errorAlert().exists(FindPolicy.PRESENT))
-                                    .as("notifica di errore: la chiamata delle aggregazioni è fallita").isFalse();
                             Assumptions.assumeTrue(page.aggregateRows().isEmpty(), "l'ambiente ha delle aggregazioni");
                             Assertions.assertThat(page.aggregatesTable().readCurrentRows()).containsExactly(List.of(EMPTY_LIST));
                         }
@@ -119,7 +114,9 @@ public class WebHelpdeskAggregatesContractTest {
                         "righe valorizzate, date in formato gg/mm/aaaa hh:mm:ss e cestino",
                         openAggregates(),
                         login -> {
-                            List<AggregatesPage.AggregateRow> rows = login.aggregates().aggregateRows();
+                            AggregatesPage page = login.aggregates();
+                            page.waitUntilAggregatesLoaded();
+                            List<AggregatesPage.AggregateRow> rows = page.aggregateRows();
                             Assumptions.assumeFalse(rows.isEmpty(), "l'ambiente non ha aggregazioni");
                             rows.forEach(row -> {
                                 List<String> cells = row.cells().stream().map(TableCell::read).toList();
@@ -136,6 +133,7 @@ public class WebHelpdeskAggregatesContractTest {
                         openAggregates(),
                         login -> {
                             AggregatesPage page = login.aggregates();
+                            page.waitUntilAggregatesLoaded();
                             Assumptions.assumeFalse(page.secondPageButton().isEmpty(), "l'ambiente non ha più di 10 aggregazioni");
                             Assertions.assertThat(page.firstPageButton().isSelected()).as("pagina 1 selezionata").isTrue();
                             Assertions.assertThat(page.secondPageButton().get(0).isDisabled()).as("pagina 2 disabilitata").isFalse();

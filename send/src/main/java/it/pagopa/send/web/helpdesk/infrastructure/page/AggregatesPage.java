@@ -85,8 +85,9 @@ public interface AggregatesPage extends Page {
     Component errorAlert();
 
     /**
-     * Attende la fine del caricamento delle aggregazioni, cioè la chiusura dello spinner. Se il backend non risponde
-     * (es. ambiente spento) lo spinner resta aperto e l'attesa fallisce.
+     * Attende la fine del caricamento delle aggregazioni, cioè la chiusura dello spinner, e verifica che non ci sia una
+     * notifica di errore: in entrambi i casi la lista resterebbe vuota. Se il backend non risponde (es. ambiente spento)
+     * lo spinner resta aperto e l'attesa fallisce.
      */
     default void waitUntilAggregatesLoaded() {
         PollingUtils.pollUntil(
@@ -96,6 +97,9 @@ public interface AggregatesPage extends Page {
                 Duration.ofMillis(250),
                 "Caricamento delle aggregazioni non concluso: il backend non ha risposto"
         );
+        // subito dopo il caricamento: la notifica si chiude dopo 5 secondi
+        Assertions.assertThat(errorAlert().exists(FindPolicy.PRESENT))
+                .as("notifica di errore: la chiamata delle aggregazioni è fallita").isFalse();
     }
 
     @Override
