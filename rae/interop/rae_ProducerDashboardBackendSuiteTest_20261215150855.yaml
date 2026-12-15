@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP]-2.26-0 RC-1'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19755'
   data_ora: '2026-12-15T14:38:02Z'
   durata: 00:30:24
   numero_ko: 8
@@ -47,9 +47,18 @@ ko:
     	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
     	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
     	... 10 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato individuato il punto di arresto nello stack trace di BffDashboardGateway. Sono stati confrontati il
+    valore di activePurposesCount restituito dal BFF, gli stati delle finalità predisposte e la regola di conteggio
+    dell'SRS aggiornato. È stato verificato che lo scarto persiste dopo 45 secondi di polling. L'analisi del
+    catalog-process ha evidenziato il filtro sulle sole versioni Active
+    (https://github.com/pagopa/interop-be-monorepo/blob/786958b506f8b5509bcb3a6a3d2f12f56348870a/packages/catalog-process/src/services/readModelServiceSQL.ts#L2014).
+    La difformità è stata confrontata con gli altri KO di conteggio e associata al nuovo PIN-11876.
+  result: |
+    Il dettaglio del fruitore restituisce 2 finalità anziché 3: la nuova finalità in attesa di approvazione non
+    viene conteggiata. L'expected della suite è conforme all'SRS e non è stato modificato. Bug prodotto PIN-11876,
+    in To do; fix attesa il 18/12/2026 secondo indicazione QA. Retest da effettuare dopo il rilascio in QA.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11876
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_CONSUMER_PURPOSES_QUOTA_1] Soglia personalizzata determinante del singolo fruitore
     [Given=BFF,When=BFF,Then=BFF]'
@@ -58,8 +67,18 @@ ko:
     	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.issuer(DashboardAttributeSteps.java:28)
     	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.certifiedAttributes(DashboardAttributeSteps.java:34)
     	at ✽.i seguenti attributi certificati predisposti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-purposes.feature:52)
-  procedure: ''
-  result: ''
+  procedure: |
+    È stato analizzato lo stack trace fino a DashboardAttributeSteps.issuer(), identificando l'assenza della
+    proprietà qa.dashboard.attribute-issuer prima delle chiamate di monitoraggio. È stato verificato nel repository
+    che il Comune di Milano è utilizzato come certificatore nelle fixture del catalogo. È stato introdotto il
+    default mantenendo la proprietà di override
+    (https://github.com/pagopa/qe_suit/commit/04103b0971ccffb098016b1f15dd1b65f54d75c5). Il 15/12/2026 sono stati
+    rieseguiti i due scenari sulle soglie senza valorizzare esplicitamente la proprietà; verificati SCENARIO END e
+    DYNAMIC TEST END.
+  result: |
+    KO di configurazione della suite, non di prodotto. Il retest mirato in QA termina PASS alle 17:11:44 ,
+    confermando il superamento del setup e le verifiche di soglia effettiva 2000, percentuale 40% e attributo
+    determinante ATTR-2. Correzione gestita in QA-19755; nessun ulteriore intervento prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_CONSUMER_SATURATION_1] Carico per fruitore attivo e per versione [Given=BFF,When=BFF,Then=BFF]'
@@ -97,9 +116,18 @@ ko:
     	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
     	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
     	... 10 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato analizzato il timeout di BffDashboardGateway e confrontato il conteggio nella risposta della saturazione
+    per fruitore con gli stati delle finalità predisposte. È stato verificato che il valore rimane 2 durante il
+    polling di 45 secondi. Il confronto con l'SRS ha escluso un errore dell'expected; l'ispezione del
+    purpose-process ha evidenziato il filtro sulle sole versioni Active
+    (https://github.com/pagopa/interop-be-monorepo/blob/786958b506f8b5509bcb3a6a3d2f12f56348870a/packages/purpose-process/src/services/readModelServiceSQL.ts#L1495).
+    L'evidenza è stata correlata agli altri tre KO del medesimo conteggio.
+  result: |
+    Il BFF restituisce 2 finalità anziché 3 per PagoPA, omettendo la finalità in attesa di approvazione. Bug
+    prodotto PIN-11876, in To do; fix attesa il 18/12/2026 secondo indicazione QA. Expected invariato; retest da
+    effettuare dopo il rilascio in QA.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11876
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_CONSUMER_QUOTA_1] Soglia effettiva massima con fallback alla soglia base [Given=BFF,When=BFF,Then=BFF]'
   error_log: |
@@ -107,8 +135,17 @@ ko:
     	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.issuer(DashboardAttributeSteps.java:28)
     	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAttributeSteps.certifiedAttributes(DashboardAttributeSteps.java:34)
     	at ✽.i seguenti attributi certificati predisposti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-saturation.feature:62)
-  procedure: ''
-  result: ''
+  procedure: |
+    È stato confrontato lo stack trace con quello del KO CONSUMER_PURPOSES_QUOTA_1, riscontrando lo stesso arresto
+    in DashboardAttributeSteps.issuer() per la proprietà non configurata. Verificato l'utilizzo del Comune di Milano
+    come certificatore nelle fixture esistenti, è stato introdotto il default configurabile
+    (https://github.com/pagopa/qe_suit/commit/04103b0971ccffb098016b1f15dd1b65f54d75c5). Il 15/12/2026 è stato
+    eseguito il retest mirato senza la proprietà esplicita, controllando lo stato finale del test e il riepilogo
+    Maven.
+  result: |
+    KO di configurazione della suite risolto. Retest mirato PASS alle 17:11:56 : risultano soddisfatte le
+    verifiche sulla soglia massima di PagoPA (2000, 30%), sul fallback di AgID (1000, 60%) e sul numero di fruitori
+    con soglia personalizzata. Correzione gestita in QA-19755; nessun bug prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_CONSUMERS_DISTINCT_1] Una riga per ente con conteggi distinti [Given=BFF,When=BFF,Then=BFF]'
@@ -145,9 +182,18 @@ ko:
     	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
     	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
     	... 9 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato isolato il delta del contatore rispetto al baseline del fruitore, distinguendo il valore assoluto dal
+    valore incrementale. Sono stati confrontati il delta osservato, gli stati delle finalità create e l'SRS; lo
+    scarto permane durante il polling di 45 secondi. È stato verificato nel purpose-process che il conteggio
+    distinto applica il filtro sulle sole versioni Active
+    (https://github.com/pagopa/interop-be-monorepo/blob/786958b506f8b5509bcb3a6a3d2f12f56348870a/packages/purpose-process/src/services/readModelServiceSQL.ts#L789).
+    Il KO è stato ricondotto alla stessa difformità rilevata negli altri endpoint.
+  result: |
+    Il delta restituito è +3 anziché +4: la nuova finalità in attesa di approvazione è omessa. La regola attesa
+    include anche WaitingForApproval senza duplicare le finalità con cambio stima. Bug prodotto PIN-11876, in To do;
+    fix attesa il 18/12/2026 secondo indicazione QA. Expected invariato; retest dopo il rilascio in QA.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11876
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_SATURATION_LOAD_1] Carico approvato e in attesa separato per versione [Given=BFF,When=BFF,Then=BFF]'
   error_log: |
@@ -184,9 +230,18 @@ ko:
     	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
     	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
     	... 10 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato individuato il primo controllo fallito nella verifica della saturazione per versione. Confrontati il
+    dato restituito per il descriptor 1, gli stati delle finalità e la regola SRS, è stato verificato che la
+    differenza permane per 45 secondi. L'ispezione del purpose-process ha evidenziato che il COUNT DISTINCT filtra
+    soltanto le versioni Active, mentre il carico approvato e quello in attesa sono aggregati separatamente
+    (https://github.com/pagopa/interop-be-monorepo/blob/786958b506f8b5509bcb3a6a3d2f12f56348870a/packages/purpose-process/src/services/readModelServiceSQL.ts#L666).
+    Il KO è stato correlato agli altri tre scarti di conteggio.
+  result: |
+    Per la versione 1 il BFF conteggia 1 finalità anziché 2, omettendo la nuova finalità in attesa di approvazione.
+    Bug prodotto PIN-11876, in To do; fix attesa il 18/12/2026 secondo indicazione QA. L'expected resta invariato;
+    le asserzioni successive non sono raggiunte in questa run. Retest dopo il rilascio in QA.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11876
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_SATURATION_SCOPE_1] Perimetro delle versioni di competenza [Given=BFF,When=BFF,Then=BFF]'
   error_log: |
@@ -219,8 +274,18 @@ ko:
     	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
     	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: |
+    È stata isolata la riga assente utilizzando l'identificativo dell'e-service e la versione indicati nello stack
+    trace. Il confronto tra le response dei descriptor e la risposta della saturazione ha mostrato che la versione 1
+    era ARCHIVED dopo la pubblicazione della versione 2. È stata verificata la regola SRS di esclusione delle
+    versioni archiviate. Per mantenere la copertura originaria è stata corretta la fixture aggiungendo una fruizione
+    attiva prima della pubblicazione della versione 2
+    (https://github.com/pagopa/qe_suit/commit/07c3d0acfaede21463c6fb0781529b7711f5b51a). Lo scenario è stato
+    rieseguito in QA il 15/12/2026 senza modificare gli expected.
+  result: |
+    KO di fixture della suite: il backend escludeva correttamente la versione archiviata. Retest mirato PASS alle
+    17:17:03, con le verifiche di inclusione ed esclusione soddisfatte. Correzione gestita in QA-19755; nessun
+    bug prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[PRODUCER_DASHBOARD_VERSION_UPGRADE_2] Tempo di aggiornamento basato sulle sole fruizioni aggiornate
@@ -254,7 +319,16 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 17 more
-  procedure: ''
-  result: ''
+  procedure: |
+    È stato ricondotto il timeout di 20 secondi alla richiesta HTTP sottostante, riscontrando nella POST
+    /agreements/{agreementId}/upgrade lo status 415 e il codice 000-10035. È stato confrontato il Content-Type
+    application/x-www-form-urlencoded; charset=ISO-8859-1 con le altre POST senza body del client BFF e con
+    l'OpenAPI. È stato impostato application/json in BffAgreementRestClient.upgrade() senza aggiungere un body né
+    modificare i timeout (https://github.com/pagopa/qe_suit/commit/e8d7ce38a5ba2858363cf5a57847f6dac5ff0686). Il
+    15/12/2026 è stato eseguito il retest mirato, verificando il nuovo header, la response HTTP e l'esito finale.
+  result: |
+    KO tecnico della suite dovuto al Content-Type della richiesta di upgrade. Il retest riceve HTTP 200 alle
+    17:20:29 e termina PASS alle 17:20:39, inclusa la verifica del tempo di aggiornamento sulle sole
+    fruizioni aggiornate. Correzione gestita in QA-19755; nessun bug prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
