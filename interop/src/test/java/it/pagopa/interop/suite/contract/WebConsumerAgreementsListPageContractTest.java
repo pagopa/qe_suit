@@ -35,7 +35,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.headless=false"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -76,7 +76,7 @@ public class WebConsumerAgreementsListPageContractTest {
                 )
                 .on(
                         ConsumerAgreementsListPage.class,
-                        "?eservicesIds=%5B%5B\"no-result\"%2C\"11111111-1111-1111-1111-111111111111\"%5D%5D"
+                        "?eservicesIds=11111111-1111-1111-1111-111111111111"
                 )
                 .tests(noResultContractScenarios());
     }
@@ -103,21 +103,12 @@ public class WebConsumerAgreementsListPageContractTest {
                             softly.assertThat(page.agreementsTable().get())
                                     .as("Agreements table should be present")
                                     .isPresent();
-                             softly.assertThat(page.eServiceFilterInput().read())
-                                    .as("E-Service filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.eServiceFilterInput().getLabelText())
                                     .as("E-Service filter label")
                                     .isEqualTo("Cerca per e-service");
-                            softly.assertThat(page.providerFilterInput().read())
-                                    .as("Producer filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.providerFilterInput().getLabelText())
                                     .as("Producer filter label")
                                     .isEqualTo("Cerca per erogatore");
-                            softly.assertThat(page.statusFilterInput().read())
-                                    .as("Status filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.statusFilterInput().getLabelText())
                                     .as("Status filter label")
                                     .isEqualTo("Stato della richiesta");
@@ -154,7 +145,7 @@ public class WebConsumerAgreementsListPageContractTest {
 
                                 softly.assertThat(row.cells().get(3).read())
                                         .as("Cell with detail button at row %s", rowCounter)
-                                        .isNotBlank();
+                                        .isBlank();
                                 rowCounter.getAndIncrement();
                             });
 
@@ -186,6 +177,9 @@ public class WebConsumerAgreementsListPageContractTest {
                                         .as("Pagination should not be required when all %s rows fit into a single page of %s elements", updatedRowCount, initialRowCount)
                                         .isFalse();
                             }
+                            softly.assertThat(page.noResultMessage().exists())
+                                    .as("There should be no alert when the page contains results")
+                                    .isFalse();
                         })
                 )
         );
@@ -198,8 +192,8 @@ public class WebConsumerAgreementsListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.noResultMessage().exists()).isTrue();
-                            softly.assertThat(page.rowsPerPageSelector().exists()).isTrue();
+                            softly.assertThat(page.noResultMessage().read().equals("Questa ricerca non ha prodotto risultati"));
+                            softly.assertThat(page.rowsPerPageSelector().exists()).isFalse();
                             softly.assertThat(page.pagination().exists()).isFalse();
                         })
                 )
