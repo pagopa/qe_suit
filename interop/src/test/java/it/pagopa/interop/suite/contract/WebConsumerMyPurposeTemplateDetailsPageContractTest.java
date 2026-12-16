@@ -1,8 +1,13 @@
 package it.pagopa.interop.suite.contract;
 
-import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
+import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.agreement.domain.AgreementState;
+import it.pagopa.interop.common.eservice.domain.EService;
+import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -10,12 +15,25 @@ import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerMyPurposeTemplateDetailsPage;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateDetailsTabPanel;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateDocumentationSection;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateGeneralInfoSection;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateLinkedResourcesSection;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateLinkedResourcesTabPanel;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateRiskAnalysisQuestionCard;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateRiskAnalysisTabPanel;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateThresholdSection;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.component.PurposeTemplateUpdateMetadataDrawer;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
@@ -23,7 +41,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.List;
 import java.util.stream.Stream;
+
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
@@ -31,14 +52,35 @@ import java.util.stream.Stream;
                 TestBootApp.class,
                 JunitContextConfig.class,
                 WebJUnitSuitConfig.class
+        },
+        properties = {
+                "channel.web.browser=chrome",
+                "channel.web.headless=false"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
+
+    private static final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/I miei template finalità/Gestisci template";
+    private static final String EXPECTED_TABLIST_ARIA_LABEL =
+            "Tre tab diverse per i dettagli del template della finalità, gli e-service collegati e l'analisi del rischio";
+    private static final String DETAILS_TAB_LABEL = "Dettaglio template";
+    private static final String LINKED_RESOURCES_TAB_LABEL = "E-service e template e-service suggeriti";
+    private static final String RISK_ANALYSIS_TAB_LABEL = "Analisi del rischio";
+
+    private static final String EXPECTED_LINKED_RESOURCES_DOC_HREF_SUFFIX =
+            "/riferimenti-tecnici/template-finalita/relazione-tra-template-e-finalita";
+    private static final List<String> EXPECTED_LINKED_RESOURCES_HEADERS =
+            List.of("E-service o template e-service", "Tipo", "Nome erogatore", "");
+    private static final String NO_RESULTS_MESSAGE = "Questa ricerca non ha prodotto risultati";
+    private static final String NON_MATCHING_FILTER_QUERY = "non-existing-resource-xyz-99999";
+
+    private static final String REQUIRED_FIELD_ERROR = "Campo richiesto";
+    private static final String NAME_MIN_LENGTH_ERROR = "Questo campo deve contenere almeno 5 caratteri";
+
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
-    private static final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/I miei template finalità/Gestisci template";
 
     @Tag("work-item:QA-18872")
     @TestFactory
@@ -74,4 +116,240 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
                 ));
     }
 
+    private void assertUpdateMetadataDrawer(
+            SoftAssertions softly,
+            ConsumerMyPurposeTemplateDetailsPage page,
+            PurposeTemplate purposeTemplate
+    ) {
+        PurposeTemplateUpdateMetadataDrawer drawer = page.updateMetadataDrawer();
+        page.detailsTabPanel().generalInfoSection().editMetadataButton().click();
+        drawer.awaitOpened();
+
+        try {
+            softly.assertThat(drawer.drawerTitle().read())
+                    .as("DRW-01: Drawer title")
+                    .isEqualTo("Modifica nome, descrizione e destinatari");
+            softly.assertThat(drawer.drawerDescription().read())
+                    .as("DRW-02: Drawer description")
+                    .isEqualTo("Qui puoi aggiornare il nome, la descrizione e i destinatari del template finalità.");
+
+            softly.assertThat(drawer.nameField().getLabelText())
+                    .as("DRW-03: Name field label")
+                    .startsWith("Nome del template");
+            softly.assertThat(drawer.nameField().read())
+                    .as("DRW-03: Name field prefilled value")
+                    .isEqualTo(purposeTemplate.getTitle());
+            softly.assertThat(drawer.nameField().getHelperText("name-helper-text"))
+                    .as("DRW-03: Name field helper text")
+                    .isEqualTo("Min 5 caratteri, max 60 caratteri");
+
+            softly.assertThat(drawer.descriptionField().getLabelText())
+                    .as("DRW-04: Description field label")
+                    .startsWith("Descrizione del template");
+            softly.assertThat(drawer.descriptionField().read())
+                    .as("DRW-04: Description field prefilled value")
+                    .isEqualTo(purposeTemplate.getDescription());
+            softly.assertThat(drawer.descriptionField().getHelperText("description-helper-text"))
+                    .as("DRW-04: Description field helper text")
+                    .isEqualTo("Min 10 caratteri, max 250 caratteri");
+
+            softly.assertThat(drawer.targetField().getLabelText())
+                    .as("DRW-05: Target field label")
+                    .startsWith("A chi è rivolto il template?");
+            softly.assertThat(drawer.targetField().read())
+                    .as("DRW-05: Target field prefilled value")
+                    .isEqualTo(purposeTemplate.getTargetDescription());
+            softly.assertThat(drawer.targetField().getHelperText("target-helper-text"))
+                    .as("DRW-05: Target field helper text")
+                    .isEqualTo("Min 10 caratteri, max 250 caratteri");
+
+            softly.assertThat(drawer.saveEditsButton().exists(FindPolicy.VISIBLE))
+                    .as("DRW-06: Save edits button visible")
+                    .isTrue();
+            softly.assertThat(drawer.saveEditsButton().isDisabled())
+                    .as("DRW-06: Save edits button enabled")
+                    .isFalse();
+            softly.assertThat(drawer.saveEditsButton().read())
+                    .as("DRW-06: Save edits button label")
+                    .isEqualTo("Salva modifiche");
+
+            softly.assertThat(drawer.closeButton().exists(FindPolicy.VISIBLE))
+                    .as("DRW-07: Close drawer button visible")
+                    .isTrue();
+            softly.assertThat(drawer.closeButton().isDisabled())
+                    .as("DRW-07: Close drawer button enabled")
+                    .isFalse();
+
+            drawer.nameField().cleanAndAssert();
+            drawer.saveEditsButton().click();
+            PollingUtils.pollUntil(
+                    () -> REQUIRED_FIELD_ERROR.equals(drawer.nameField().getErrorMessage("name-helper-text")),
+                    errorVisible -> errorVisible,
+                    "Required field validation error did not appear for empty template name"
+            );
+            softly.assertThat(drawer.nameField().getErrorMessage("name-helper-text"))
+                    .as("DRW-03: Name required validation error")
+                    .isEqualTo(REQUIRED_FIELD_ERROR);
+
+            drawer.nameField().cleanAndWriteAndAssert("abcd");
+            drawer.saveEditsButton().click();
+            PollingUtils.pollUntil(
+                    () -> NAME_MIN_LENGTH_ERROR.equals(drawer.nameField().getErrorMessage("name-helper-text")),
+                    errorVisible -> errorVisible,
+                    "Min length validation error did not appear for short template name"
+            );
+            softly.assertThat(drawer.nameField().getErrorMessage("name-helper-text"))
+                    .as("DRW-03: Name minLength validation error (< 5 chars)")
+                    .isEqualTo(NAME_MIN_LENGTH_ERROR);
+        } finally {
+            drawer.close();
+            drawer.awaitClosed();
+        }
+    }
+
+    private void assertLinkedResourcesTab(
+            SoftAssertions softly,
+            ConsumerMyPurposeTemplateDetailsPage page,
+            EService eService
+    ) {
+        page.detailsTabPanel().linkedResourcesSection().viewLinkedResourcesButton().click();
+        PollingUtils.pollUntil(
+                () -> page.linkedResourcesTabButton().isSelected()
+                        && page.linkedResourcesTabPanel().exists(FindPolicy.VISIBLE),
+                active -> active,
+                "Linked resources tab did not become active after clicking CTA"
+        );
+
+        PurposeTemplateLinkedResourcesTabPanel linkedTab = page.linkedResourcesTabPanel();
+        softly.assertThat(linkedTab.sectionTitle().read())
+                .as("LRT-01: Linked resources tab title")
+                .isEqualTo(LINKED_RESOURCES_TAB_LABEL);
+        softly.assertThat(linkedTab.sectionDescription().read())
+                .as("LRT-02: Linked resources tab description")
+                .isEqualTo("L’ente ha definito un elenco di e-service per cui è suggerito usare la finalità agevolata. Il fruitore ha facoltà di utilizzare questo template anche per e-service che non compaiono nella lista. Link alla documentazione");
+
+        softly.assertThat(linkedTab.documentationLink().exists(FindPolicy.VISIBLE))
+                .as("LRT-03: Documentation link visible")
+                .isTrue();
+        softly.assertThat(linkedTab.documentationLink().read())
+                .as("LRT-03: Documentation link text")
+                .isEqualTo("Link alla documentazione");
+        softly.assertThat(linkedTab.documentationLink().getHref())
+                .as("LRT-03: Documentation link href")
+                .endsWith(EXPECTED_LINKED_RESOURCES_DOC_HREF_SUFFIX);
+
+        softly.assertThat(linkedTab.editButton().exists(FindPolicy.VISIBLE))
+                .as("LRT-04: Edit linked resources button visible")
+                .isTrue();
+        softly.assertThat(linkedTab.editButton().isDisabled())
+                .as("LRT-04: Edit linked resources button enabled in PUBLISHED state")
+                .isFalse();
+        softly.assertThat(linkedTab.editButton().read())
+                .as("LRT-04: Edit linked resources button label")
+                .isEqualTo("Modifica");
+
+        softly.assertThat(linkedTab.resourceNameFilter().getLabelText())
+                .as("LRT-05: Resource name filter label")
+                .isEqualTo("Nome e-service o template");
+        softly.assertThat(linkedTab.providerFilter().getLabelText())
+                .as("LRT-06: Provider filter label")
+                .isEqualTo("Cerca per erogatore");
+        softly.assertThat(linkedTab.searchButton().exists(FindPolicy.VISIBLE))
+                .as("LRT-07: Search button visible")
+                .isTrue();
+        softly.assertThat(linkedTab.searchButton().read())
+                .as("LRT-07: Search button label")
+                .isEqualTo("Cerca");
+
+        softly.assertThat(linkedTab.resourcesTable().getColumnHeaders())
+                .as("LRT-08: Linked resources table column headers")
+                .containsExactlyElementsOf(EXPECTED_LINKED_RESOURCES_HEADERS);
+
+        List<List<String>> rows = linkedTab.resourcesTable().readCurrentRows();
+        softly.assertThat(rows)
+                .as("LRT-09: Linked E-service row present for PagoPA S.p.A.")
+                .anySatisfy(row -> {
+                    softly.assertThat(row.get(0)).isEqualTo(eService.getName());
+                    softly.assertThat(row.get(1)).isEqualTo("E-service");
+                    softly.assertThat(row.get(2)).isEqualTo("PagoPA S.p.A.");
+                });
+
+        softly.assertThat(linkedTab.warningAlert().exists(FindPolicy.VISIBLE))
+                .as("LRT-11: Warning alert absent in nominal scenario")
+                .isFalse();
+
+        linkedTab.resourceNameFilter().cleanAndWriteAndAssert(NON_MATCHING_FILTER_QUERY);
+        linkedTab.searchButton().click();
+        PollingUtils.pollUntil(
+                () -> linkedTab.noResultsLabel().exists(FindPolicy.VISIBLE),
+                emptyVisible -> emptyVisible,
+                "Empty state message did not appear after filtering with non-matching resource name"
+        );
+        softly.assertThat(linkedTab.noResultsLabel().read())
+                .as("LRT-10: Empty search result message")
+                .isEqualTo(NO_RESULTS_MESSAGE);
+    }
+
+    private void assertRiskAnalysisTab(
+            SoftAssertions softly,
+            ConsumerMyPurposeTemplateDetailsPage page
+    ) {
+        page.riskAnalysisTabButton().click();
+        PollingUtils.pollUntil(
+                () -> page.riskAnalysisTabButton().isSelected()
+                        && page.riskAnalysisTabPanel().exists(FindPolicy.VISIBLE),
+                active -> active,
+                "Risk analysis tab did not become active"
+        );
+
+        PurposeTemplateRiskAnalysisTabPanel riskAnalysisTab = page.riskAnalysisTabPanel();
+        softly.assertThat(riskAnalysisTab.sectionTitle().read())
+                .as("RAT-01: Risk analysis section title for PA")
+                .isEqualTo("Analisi del rischio (Pubbliche Amministrazioni)");
+
+        List<PurposeTemplateRiskAnalysisQuestionCard> questionCards = riskAnalysisTab.questionCards();
+        softly.assertThat(questionCards)
+                .as("RAT-02: At least one risk analysis question card present")
+                .isNotEmpty();
+
+        if (!questionCards.isEmpty()) {
+            softly.assertThat(questionCards.get(0).questionText().read())
+                    .as("RAT-02: Question text not blank")
+                    .isNotBlank();
+            softly.assertThat(questionCards)
+                    .as("RAT-03: At least one non-editable question chip present")
+                    .anySatisfy(card -> {
+                        softly.assertThat(card.notEditableChip().exists(FindPolicy.VISIBLE)).isTrue();
+                        softly.assertThat(card.notEditableChip().text().read()).isEqualTo("Non modificabile");
+                    });
+            softly.assertThat(questionCards)
+                    .as("RAT-04: Each card displays answer label")
+                    .allSatisfy(card -> softly.assertThat(card.answerSectionText().read())
+                            .containsAnyOf("Risposta:", "Risposte:"));
+
+            var annotatedCard = questionCards.stream()
+                    .filter(card -> card.readAnnotationsButton().exists(FindPolicy.VISIBLE))
+                    .findFirst();
+            softly.assertThat(annotatedCard)
+                    .as("RAT-05: At least one question card with 'Leggi le annotazioni' trigger present")
+                    .isPresent();
+            annotatedCard.ifPresent(card -> {
+                softly.assertThat(card.readAnnotationsButton().read())
+                        .as("RAT-05: Annotations accordion trigger label")
+                        .contains("Leggi le annotazioni");
+                card.readAnnotationsButton().click();
+                PollingUtils.pollUntil(
+                        () -> card.annotationTitle().exists(FindPolicy.VISIBLE),
+                        expanded -> expanded,
+                        "Annotation details did not expand after clicking 'Leggi le annotazioni'"
+                );
+                softly.assertThat(card.annotationTitle().read())
+                        .as("RAT-06: Annotation title")
+                        .isEqualTo("Annotazioni fornite dal creatore");
+                softly.assertThat(card.annotationText().read())
+                        .as("RAT-06: Annotation text not blank")
+                        .isNotBlank();
+            });
+        }
+    }
 }
