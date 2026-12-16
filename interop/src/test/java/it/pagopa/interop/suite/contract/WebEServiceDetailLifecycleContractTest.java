@@ -337,11 +337,13 @@ public class WebEServiceDetailLifecycleContractTest {
     }
 
     /**
-     * Pubblica la v2 (la v1 con una richiesta attiva diventa obsoleta) e mette in archiviazione la sola v1.
+     * Pubblica la v2 (la v1 con una richiesta attiva diventa obsoleta), attende che la v1 risulti obsoleta
+     * e mette in archiviazione la sola v1.
      */
     private EService publishSecondVersionAndArchiveFirst(EService published) {
         interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
                 .addDescriptor(published, EServiceDescriptorState.PUBLISHED)
+                .waitUntilEService(e -> e.getDescriptorOrThrow(1).getState() == EServiceDescriptorState.DEPRECATED)
                 .archiveFirstEServiceDescriptor(GracePeriodDays.NUMBER_30);
         return entityStore.getLastOrThrow(EService.class);
     }

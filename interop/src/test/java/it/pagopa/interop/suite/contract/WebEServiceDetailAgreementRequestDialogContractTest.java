@@ -670,7 +670,8 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
                         new WebScenario<>("Verifica apertura del dialog di richiesta da Richiedi fruizione nel menu",
                                 page -> page.clickActionsMenuItem(EServiceDetailPage.BTN_REQUEST_AGREEMENT),
                                 page -> page.agreementRequestDialog().description()
-                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE))
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE_WITH_REQUESTS_PREFIX
+                                                + eService.getName() + "."))
                 ));
     }
 
@@ -925,7 +926,8 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
 
     /**
      * Versione 1 senza attributi con richieste ACTIVE del delegato per sé e per Comun Nuovo; Milano pubblica la v2
-     * (senza nuovi attributi) e mette in archiviazione la sola v1, rimasta obsoleta per le richieste attive.
+     * (senza nuovi attributi) e, dopo aver atteso che la v1 risulti obsoleta per le richieste attive,
+     * mette in archiviazione la sola v1.
      */
     private EService publishArchivingDeprecatedVersionWithRequests() {
         EService eService = publishEService(null);
@@ -937,6 +939,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
         interopJourney
                 .withProducer(PRODUCER, UserRole.ADMIN)
                 .addDescriptor(eService, EServiceDescriptorState.PUBLISHED)
+                .waitUntilEService(e -> e.getDescriptorOrThrow(1).getState() == EServiceDescriptorState.DEPRECATED)
                 .archiveFirstEServiceDescriptor(GracePeriodDays.NUMBER_30);
         return entityStore.getLastOrThrow(EService.class);
     }

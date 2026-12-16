@@ -22,6 +22,10 @@ public interface AgreementRequestDialog extends Component {
     String DESCRIPTION_NO_DELEGATIONS = "Conferma per procedere con la richiesta di fruizione.";
     String DESCRIPTION_DELEGATE = "Seleziona il tuo ente o un ente da cui hai ricevuto una delega. "
             + "L’ente deve possedere gli attributi certificati richiesti dall’e-service.";
+    // Variante aperta da "Richiedi fruizione" nel menu quando esistono già richieste: la descrizione termina con
+    // il nome dell'e-service e un punto, il bottone di conferma è "Richiedi fruizione"
+    String DESCRIPTION_DELEGATE_WITH_REQUESTS_PREFIX = "Seleziona per chi vuoi creare la richiesta di fruizione dell’e-service ";
+    String BTN_REQUEST = "Richiedi fruizione";
     String CONSUMER_TENANT_LABEL = "Ente fruitore";
     String ALERT_DELEGATOR_WITHOUT_ATTRIBUTES = "L’ente selezionato non possiede gli attributi certificati richiesti "
             + "dall’e-service, seleziona un altro ente.";
@@ -84,6 +88,7 @@ public interface AgreementRequestDialog extends Component {
             + "[starts-with(normalize-space(), 'Conferma per procedere') "
             + "or starts-with(normalize-space(), 'Seleziona il tuo ente') "
             + "or starts-with(normalize-space(), 'Seleziona l') "
+            + "or starts-with(normalize-space(), 'Seleziona per chi') "
             + "or starts-with(normalize-space(), 'Il tuo ente ha creato')]")
     Label description();
 
@@ -120,6 +125,10 @@ public interface AgreementRequestDialog extends Component {
 
     @XPath(".//button[normalize-space()='" + BTN_CONFIRM + "']")
     Button confirmButton();
+
+    // Bottone di conferma della variante aperta dal menu con richieste esistenti
+    @XPath(".//button[normalize-space()='" + BTN_REQUEST + "']")
+    Button requestButton();
 
     default void openConsumerTenantOptions() {
         consumerTenantDropdownButton().click();
