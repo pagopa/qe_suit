@@ -1,0 +1,1476 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-16T12:06:17Z'
+  durata: 00:16:50
+  numero_ko: 74
+  run: https://github.com/pagopa/qe_suit/actions/runs/49792355998/attempts/1
+  suite: PrivateCatalogSuiteTest
+  environment: qa
+  executor: igorcortese-apprendo
+  source_branch: feature/QA-19657
+ko_know: []
+ko:
+- id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_3] Con una parola chiave la rilevanza precede l''ordinamento richiesto
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Catalog results at offset 0] 
+    Expecting actual:
+      [6f4cd2a2-9476-4aee-af19-3c3ba365df00, 20fcfc98-0be2-43b2-aa28-48aa62affa25]
+    to contain exactly (and in same order):
+      [20fcfc98-0be2-43b2-aa28-48aa62affa25, 6f4cd2a2-9476-4aee-af19-3c3ba365df00]
+    but there were differences at these indexes:
+      - element at index 0: expected "20fcfc98-0be2-43b2-aa28-48aa62affa25" but was "6f4cd2a2-9476-4aee-af19-3c3ba365df00"
+      - element at index 1: expected "6f4cd2a2-9476-4aee-af19-3c3ba365df00" but was "20fcfc98-0be2-43b2-aa28-48aa62affa25"
+
+    	at it.pagopa.interop.common.eservice.application.EServiceCatalogUseCase.shouldContainInOrder(EServiceCatalogUseCase.java:67)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCatalogAssertionSteps.shouldContainEServicesInOrder(EServiceCatalogAssertionSteps.java:58)
+    	at ✽.tra i risultati della ricerca sono presenti, in quest'ordine, i seguenti e-service:(classpath:feature-expanded/catalog/private-catalog-ordering-pagination.feature:65)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffCatalogUseCasesContractTest::getCatalogUseCases::[Accept-Language] ''
+  error_log: |
+    java.lang.AssertionError: [Casi d'uso del catalogo] 
+    Expecting actual not to be empty
+    	at it.pagopa.interop.suite.contract.BffCatalogUseCasesContractTest.lambda$getCatalogUseCases$2(BffCatalogUseCasesContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffCatalogUseCasesContractTest::getCatalogUseCases::[Accept-Language] '*'
+  error_log: |
+    java.lang.AssertionError: [Casi d'uso del catalogo] 
+    Expecting actual not to be empty
+    	at it.pagopa.interop.suite.contract.BffCatalogUseCasesContractTest.lambda$getCatalogUseCases$2(BffCatalogUseCasesContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffCatalogUseCasesContractTest::getCatalogUseCases::[Accept-Language] 'it-IT,it;q=0.9,en;q=0.8'
+  error_log: |
+    java.lang.AssertionError: [Casi d'uso del catalogo] 
+    Expecting actual not to be empty
+    	at it.pagopa.interop.suite.contract.BffCatalogUseCasesContractTest.lambda$getCatalogUseCases$2(BffCatalogUseCasesContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffCatalogUseCasesContractTest::getCatalogUseCases::[Accept-Language] 'xx'
+  error_log: |
+    java.lang.AssertionError: [Casi d'uso del catalogo] 
+    Expecting actual not to be empty
+    	at it.pagopa.interop.suite.contract.BffCatalogUseCasesContractTest.lambda$getCatalogUseCases$2(BffCatalogUseCasesContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffCatalogUseCasesContractTest::getCatalogUseCases::[Accept-Language] 'it'
+  error_log: |
+    java.lang.AssertionError: [Casi d'uso del catalogo] 
+    Expecting actual not to be empty
+    	at it.pagopa.interop.suite.contract.BffCatalogUseCasesContractTest.lambda$getCatalogUseCases$2(BffCatalogUseCasesContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffCatalogUseCasesContractTest::getCatalogUseCases::[Accept-Language] 'en'
+  error_log: |
+    java.lang.AssertionError: [Casi d'uso del catalogo] 
+    Expecting actual not to be empty
+    	at it.pagopa.interop.suite.contract.BffCatalogUseCasesContractTest.lambda$getCatalogUseCases$2(BffCatalogUseCasesContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffEServiceContractTest::queryEServicesCatalog::[payload] REPLACED_WITH_NULL @ /isConsumerDelegable
+  error_log: |
+    java.lang.AssertionError: HTTP contract expectation failed
+    - scope: PAYLOAD
+    - scenario: REPLACED_WITH_NULL
+    - targetPath: /isConsumerDelegable
+    - mutationKind: REPLACE
+    - mutationValue: null
+    - expectationOrigin: INFERRED_VALID
+    - responseStatus: 400
+    - responseBody: {"type":"about:blank","title":"Bad request","status":400,"detail":"Incorrect value for body","correlationId":"e3db124f-6d73-49b4-b507-3bcc6f35c9e7","errors":[{"code":"008-9999","detail":"Validation error: Expected boolean, received null at \"isConsumerDelegable\""}]}
+    - payload: {"offset":0,"limit":200,"keyword":"catalogo","sortBy":"NAME_ASC","onlyActiveEservices":false,"availableForRequester":false,"subscribedByRequester":false,"onlyTemplateInstances":false,"hasLinkedPurposeTemplates":false,"producerCategories":["COMUNI"],"asyncExchange":false,"mode":"DELIVER","onlySignalHubEnabled":false,"producersIds":[],"groupByTemplate":false,"isConsumerDelegable":null}
+    - pathParams: null
+    	at it.pagopa.infrastructure.contract.http.HttpContractFailureDiagnostics.enrich(HttpContractFailureDiagnostics.java:22)
+    	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:61)
+    	at it.pagopa.infrastructure.contract.http.HttpContractInvocationBuilder.lambda$toDynamicTest$0(HttpContractInvocationBuilder.java:96)
+    	at it.pagopa.infrastructure.contract.http.ScenarioExecutable.execute(ScenarioExecutable.java:23)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: java.lang.AssertionError: 1 expectation failed.
+    Expected status code <200> but was <400>.
+
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:516)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:714)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:139)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:147)
+    	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+    	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
+    	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
+    	... 8 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: BffEServiceContractTest::queryEServicesCatalog::[payload] REPLACED_WITH_LONG_STRING @ /keyword
+  error_log: |
+    java.lang.AssertionError: HTTP contract expectation failed
+    - scope: PAYLOAD
+    - scenario: REPLACED_WITH_LONG_STRING
+    - targetPath: /keyword
+    - mutationKind: REPLACE
+    - mutationValue: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    - expectationOrigin: POLICY_UNKNOWN
+    - responseStatus: 200
+    - responseBody: {"results":[],"pagination":{"offset":0,"limit":200,"totalCount":0}}
+    - payload: {"offset":0,"limit":200,"keyword":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","sortBy":"NAME_ASC","onlyActiveEservices":false,"availableForRequester":false,"subscribedByRequester":false,"onlyTemplateInstances":false,"hasLinkedPurposeTemplates":false,"producerCategories":["COMUNI"],"asyncExchange":false,"mode":"DELIVER","onlySignalHubEnabled":false,"producersIds":[],"groupByTemplate":false}
+    - pathParams: null
+    	at it.pagopa.infrastructure.contract.http.HttpContractFailureDiagnostics.enrich(HttpContractFailureDiagnostics.java:22)
+    	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:61)
+    	at it.pagopa.infrastructure.contract.http.HttpContractInvocationBuilder.lambda$toDynamicTest$0(HttpContractInvocationBuilder.java:96)
+    	at it.pagopa.infrastructure.contract.http.ScenarioExecutable.execute(ScenarioExecutable.java:23)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: java.lang.AssertionError: 1 expectation failed.
+    Expected status code <400> but was <200>.
+
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:516)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:714)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:139)
+    	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:344)
+    	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:147)
+    	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+    	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:94)
+    	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
+    	... 8 more
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_LONG_STRING di
+    BffEServiceContractTest::queryEServicesCatalog su POST /catalog.
+    Sostituire /keyword con una stringa di 5.000 caratteri, mantenendo
+    validi gli altri dati. Confrontare lo status atteso con la risposta e
+    leggere codice e dettaglio dell'eventuale errore.
+  result: |
+    La suite attende HTTP 400; il BFF restituisce HTTP 200. L'operazione
+    accetta /keyword di 5.000 caratteri. Il campo non dispone di un limite
+    massimo nello schema fornito. Il difetto di prodotto consiste nella
+    mancata limitazione della lunghezza; occorre definire il limite
+    funzionale e applicarlo nel contratto e nella validazione. Il caso è
+    tracciato in PIN-11526.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11526
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_NrtStandardSuiteTest_20261210214804.yaml
+    source_id_test: BffEServiceContractTest::queryEServicesCatalog::[payload] REPLACED_WITH_LONG_STRING @ /keyword
+    proposed_digest: cb8cfd31ce596701319835399b500e4c7126f82c6f04c31b35da68306a44c2b7
+- id_test: WebEServiceDetailMockContractTest::activeAgreement::Verifica bottone Visualizza richiesta
+  error_log: |
+    java.lang.AssertionError: Expected Visualizza richiesta found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$activeAgreement$5(WebEServiceDetailMockContractTest.java:115)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::activeAgreement::Verifica assenza del bottone Richiedi fruizione
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Bottone Richiedi fruizione] 
+    Expecting value to be false but was true
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$activeAgreement$7(WebEServiceDetailMockContractTest.java:119)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAgreementsViewRequestDialog::Verifica etichetta
+    del campo ente fruitore nel dialog Visualizza richiesta
+  error_log: |
+    java.lang.AssertionError: [Etichetta campo ente fruitore] 
+    Expecting actual:
+      "Seleziona ente *"
+    to start with:
+      "Ente fruitore"
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAgreementsViewRequestDialog$66(WebEServiceDetailAgreementRequestDialogContractTest.java:337)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAndDraftRequestsActionsMenu::Verifica apertura
+    del dialog di richiesta da Richiedi fruizione nel menu
+  error_log: |
+    java.lang.AssertionError: Expected Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service. found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAndDraftRequestsActionsMenu$174(WebEServiceDetailAgreementRequestDialogContractTest.java:672)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceDetailRedesignContractTest::activeVersionContractTests::Verifica sezione Download
+  error_log: |
+    java.lang.AssertionError: Expected Download found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceDetailRedesignContractTest.lambda$activeVersionContractTests$10(WebProducerEServiceDetailRedesignContractTest.java:105)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceDetailRedesignContractTest::activeVersionContractTests::Verifica tre tab con Informazioni
+    generali selezionata
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Tab del dettaglio erogatore] 
+    Expecting actual:
+      ["Dettagli e-service", "Portachiavi associati", "Monitoraggio"]
+    to contain exactly (and in same order):
+      ["Informazioni generali", "Specifiche tecniche", "Requisiti di accesso"]
+    but some elements were not found:
+      ["Informazioni generali", "Specifiche tecniche", "Requisiti di accesso"]
+    and others were not expected:
+      ["Dettagli e-service", "Portachiavi associati", "Monitoraggio"]
+
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceDetailRedesignContractTest.lambda$activeVersionContractTests$2(WebProducerEServiceDetailRedesignContractTest.java:71)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceDetailRedesignContractTest::activeVersionContractTests::Verifica Portachiavi associati
+    nella tab Specifiche tecniche
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy275.click(Unknown Source)
+    	at it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage.openTechnicalSpecsTab(ProducerEServiceDetailPage.java:125)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy300.openTechnicalSpecsTab(Unknown Source)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:49)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: .//button[@role='tab'][normalize-space()='Specifiche tecniche'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":".//button[@role='tab'][normalize-space()='Specifiche tecniche']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-9921991...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:37547}, goog:processID: 29821, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:37547/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 1d813e0bda9d5c4decefcb57d5519ec5
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceDetailRedesignContractTest::activeVersionContractTests::Verifica soglie nella tab
+    Requisiti di accesso
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy275.click(Unknown Source)
+    	at it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage.openEntryRequirementsTab(ProducerEServiceDetailPage.java:129)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy300.openEntryRequirementsTab(Unknown Source)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:49)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: .//button[@role='tab'][normalize-space()='Requisiti di accesso'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":".//button[@role='tab'][normalize-space()='Requisiti di accesso']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-9623197...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:35651}, goog:processID: 34839, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:35651/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: d1904de5430d79b62f82ec5d011dd247
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 26 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceDetailRedesignContractTest::activeVersionContractTests::Verifica sezione Informazioni
+    e-service
+  error_log: |
+    java.lang.AssertionError: Expected Informazioni e-service found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceDetailRedesignContractTest.lambda$activeVersionContractTests$6(WebProducerEServiceDetailRedesignContractTest.java:86)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceDetailRedesignContractTest::activeVersionContractTests::Verifica Identificativi nella
+    tab Specifiche tecniche
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy275.click(Unknown Source)
+    	at it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage.openTechnicalSpecsTab(ProducerEServiceDetailPage.java:125)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy300.openTechnicalSpecsTab(Unknown Source)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:49)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    	at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: .//button[@role='tab'][normalize-space()='Specifiche tecniche'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":".//button[@role='tab'][normalize-space()='Specifiche tecniche']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1529991...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:42337}, goog:processID: 40743, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:42337/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 5aaa1d3343699eefe3396fa4b4423c1a
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 27 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Precondition failed
+  error_log: |
+    java.util.NoSuchElementException: Nessun descriptor DEPRECATED trovato per EService 049df6c5-e25e-4829-b884-39548bbb9137
+    	at it.pagopa.interop.common.eservice.domain.EService.getUniqueDescriptorByState(EService.java:121)
+    	at it.pagopa.interop.common.eservice.domain.EService.getLastDeprecatedDescriptor(EService.java:59)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceDescriptorJourneyImpl.archiveFirstEServiceDescriptor(EServiceDescriptorJourneyImpl.java:90)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy181.archiveFirstEServiceDescriptor(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.publishSecondVersionAndArchiveFirst(WebEServiceDetailLifecycleContractTest.java:344)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.archivingDeprecatedVersionNotConsumer(WebEServiceDetailLifecycleContractTest.java:244)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingDeprecatedVersionUpgradeDialog::Precondition
+    failed
+  error_log: |
+    java.util.NoSuchElementException: Nessun descriptor DEPRECATED trovato per EService af134af4-20c7-45ec-ab6e-a7cfbdd5d92c
+    	at it.pagopa.interop.common.eservice.domain.EService.getUniqueDescriptorByState(EService.java:121)
+    	at it.pagopa.interop.common.eservice.domain.EService.getLastDeprecatedDescriptor(EService.java:59)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceDescriptorJourneyImpl.archiveFirstEServiceDescriptor(EServiceDescriptorJourneyImpl.java:90)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy181.archiveFirstEServiceDescriptor(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishArchivingDeprecatedVersionWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:939)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.archivingDeprecatedVersionUpgradeDialog(WebEServiceDetailAgreementRequestDialogContractTest.java:448)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
+    etichetta in archiviazione sulla versione obsoleta di e-service in archiviazione
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$153(WebEServiceDetailAgreementRequestDialogContractTest.java:594)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
+    avviso sulla versione obsoleta di e-service in archiviazione per il fruitore con più richieste
+  error_log: |
+    java.lang.AssertionError: [Avvisi della pagina] 
+    Expecting any elements of:
+      ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 16/01/2027."]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$156(WebEServiceDetailAgreementRequestDialogContractTest.java:599)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceViewRequestDialog::Verifica etichetta
+    in archiviazione sull’e-service in archiviazione
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceViewRequestDialog$136(WebEServiceDetailAgreementRequestDialogContractTest.java:544)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithAgreement::Verifica etichetta in archiviazione
+    della versione attiva per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithAgreement$27(WebEServiceDetailLifecycleContractTest.java:167)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithoutAgreement::Verifica etichetta in archiviazione
+    della versione attiva per un non fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithoutAgreement$17(WebEServiceDetailLifecycleContractTest.java:133)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::archivingVersionWithUpgradableAgreement::Verifica bottone Aggiorna
+    a nuova versione
+  error_log: |
+    java.lang.AssertionError: Expected Aggiorna a nuova versione found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$archivingVersionWithUpgradableAgreement$27(WebEServiceDetailMockContractTest.java:188)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::archivingVersionWithUpgradableAgreement::Verifica avviso di archiviazione
+    che rimanda alla nuova versione
+  error_log: |
+    java.lang.AssertionError: [Avvisi della pagina] 
+    Expecting any elements of:
+      ["Questa versione è in fase di archiviazione. Sarà archiviata il giorno 30/01/2027 e non può accettare nuove richieste di fruizione."]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$archivingVersionWithUpgradableAgreement$30(WebEServiceDetailMockContractTest.java:193)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::certifiedRequirementMissing::Verifica messaggio nessun attributo posseduto
+    (rosso)
+  error_log: |
+    java.lang.AssertionError: [Card dei requisiti] 
+    Expecting any elements of:
+      ["Requisito 1 | Attributi Certificati
+    Per ora non possiedi nessuno degli attributi indicati
+    QA-19657 certified attribute 1
+    OPPURE
+    QA-19657 certified attribute 2"]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.assertRequirementHint(WebEServiceDetailMockContractTest.java:255)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$certifiedRequirementMissing$33(WebEServiceDetailMockContractTest.java:225)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::certifiedRequirementOwned::Verifica messaggio attributo posseduto
+    (verde)
+  error_log: |
+    java.lang.AssertionError: [Card dei requisiti] 
+    Expecting any elements of:
+      ["Requisito 1 | Attributi Certificati
+    Per ora non possiedi nessuno degli attributi indicati
+    QA-19657 certified attribute 1
+    OPPURE
+    QA-19657 certified attribute 2"]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.assertRequirementHint(WebEServiceDetailMockContractTest.java:255)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$certifiedRequirementOwned$31(WebEServiceDetailMockContractTest.java:207)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::certifiedRequirementOwned::Verifica segno solo sull’attributo posseduto
+  error_log: |
+    java.lang.AssertionError: [Segni degli attributi posseduti] 
+    Expected size: 1 but was: 0 in:
+    []
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$certifiedRequirementOwned$32(WebEServiceDetailMockContractTest.java:211)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog1::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    java.lang.AssertionError: [Subsection title] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$0(WebEServiceDetailsCatalogPageContractTest.java:386)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog10::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    java.lang.AssertionError: [Subsection title] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$1(WebEServiceDetailsCatalogPageContractTest.java:459)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog2::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    java.lang.AssertionError: [Subsection title] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$0(WebEServiceDetailsCatalogPageContractTest.java:386)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog6::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'junitWebPresentationGateway' defined in it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig: Failed to instantiate [it.frontend.e2e.framework.web.WebPresentationGateway]: Factory method 'webPresentationGateway' threw exception with message: Create the mocked browser inside each DynamicTest, not in its @TestFactory setup
+    	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657)
+    	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645)
+    	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362)
+    	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194)
+    	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565)
+    	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525)
+    	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:351)
+    	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201)
+    	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225)
+    	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704)
+    	at org.springframework.beans.factory.support.DefaultListableBeanFactory$DependencyObjectProvider.resolveValue(DefaultListableBeanFactory.java:2668)
+    	at org.springframework.beans.factory.support.DefaultListableBeanFactory$DependencyObjectProvider.getValue(DefaultListableBeanFactory.java:2660)
+    	at org.springframework.beans.factory.support.DefaultListableBeanFactory$DependencyObjectProvider.getObject(DefaultListableBeanFactory.java:2524)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:40)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool.helpJoin(ForkJoinPool.java:1883)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:440)
+    	at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [it.frontend.e2e.framework.web.WebPresentationGateway]: Factory method 'webPresentationGateway' threw exception with message: Create the mocked browser inside each DynamicTest, not in its @TestFactory setup
+    	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183)
+    	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72)
+    	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152)
+    	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+    	... 32 more
+    Caused by: java.lang.IllegalStateException: Create the mocked browser inside each DynamicTest, not in its @TestFactory setup
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.createAdapter(ApiMockTestContext.java:84)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.createAdapter(ApiMockTestContext.java:76)
+    	at it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig.webPresentationGateway(WebJUnitSuitConfig.java:64)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155)
+    	... 35 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog7::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    java.lang.AssertionError: [Subsection title] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$1(WebEServiceDetailsCatalogPageContractTest.java:459)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog8::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    java.lang.AssertionError: [Subsection title] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$1(WebEServiceDetailsCatalogPageContractTest.java:459)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog9::Should see correct values
+    for thresholds and custom thresholds
+  error_log: |
+    java.lang.AssertionError: [Subsection title] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$1(WebEServiceDetailsCatalogPageContractTest.java:459)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestContractTest::checkDelegateWithAgreementRequestOnCatalog::Verifica bottone
+    Richiedi fruizione per il delegato
+  error_log: |
+    java.lang.AssertionError: Expected Richiedi fruizione found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.lambda$checkDelegateWithAgreementRequestOnCatalog$1(WebEServiceDetailAgreementRequestContractTest.java:98)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkGeneralInfoTabOnCatalog::Verifica intestazione della versione
+    con numero e stato
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Titolo della versione] 
+    expected: "Versione"
+     but was: "VERSIONE"
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkGeneralInfoTabOnCatalog$1(WebEServiceDetailTabsContractTest.java:77)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkGeneralInfoTabOnCatalog::Verifica impostazioni di delega
+  error_log: |
+    java.lang.AssertionError: [Consenti la fruizione con delega] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkGeneralInfoTabOnCatalog$7(WebEServiceDetailTabsContractTest.java:106)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkPurposeTemplatesTabWithLinkedTemplateOnCatalog::Verifica apertura
+    del drawer Filtri avanzati dei template finalità
+  error_log: |
+    java.lang.AssertionError: Expected Ente destinatario found Destinatario
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkPurposeTemplatesTabWithLinkedTemplateOnCatalog$25(WebEServiceDetailTabsContractTest.java:291)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCollectionContractTest::collectionContractTests::Verifica ricerca per parola chiave nella
+    raccolta
+  error_log: |
+    org.opentest4j.AssertionFailedError: 
+    Expecting actual:
+      ["Raccolta QA b549c288 - B", "Raccolta QA b549c288 - A"]
+    to contain exactly (and in same order):
+      ["Raccolta QA b549c288 - A"]
+    but some elements were not expected:
+      ["Raccolta QA b549c288 - B"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceCollectionContractTest.lambda$collectionContractTests$2(WebEServiceCollectionContractTest.java:121)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica etichetta
+    in archiviazione sulla versione obsoleta per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$47(WebEServiceDetailLifecycleContractTest.java:230)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica testo
+    completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Avvisi della pagina] 
+    Expecting any elements of:
+      ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 16/01/2027."]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$45(WebEServiceDetailLifecycleContractTest.java:226)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithoutAgreement::Verifica
+    etichetta in archiviazione sulla versione obsoleta per un non fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithoutAgreement$36(WebEServiceDetailLifecycleContractTest.java:197)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithAttributes::Verifica
+    apertura dell’aggiornamento confermando un delegante con gli attributi
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.upgradeSelectAndConfirm(WebEServiceDetailAgreementRequestDialogContractTest.java:621)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithAttributes$99(WebEServiceDetailAgreementRequestDialogContractTest.java:429)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Aggiorna richiesta di fruizione')]]//button[normalize-space()='Conferma'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Aggiorna richiesta di fruizione')]]//button[normalize-space()='Conferma']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-2834031...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40559}, goog:processID: 39286, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40559/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: efc8c2b1d1013eaec383a61c46e7513c
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 12 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithAttributes::Verifica
+    apertura dell’aggiornamento confermando il delegato con gli attributi
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.upgradeSelectAndConfirm(WebEServiceDetailAgreementRequestDialogContractTest.java:621)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithAttributes$103(WebEServiceDetailAgreementRequestDialogContractTest.java:436)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Aggiorna richiesta di fruizione')]]//button[normalize-space()='Conferma'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Aggiorna richiesta di fruizione')]]//button[normalize-space()='Conferma']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1029317...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41493}, goog:processID: 45521, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:41493/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 1cbe09e604c78b6c0230461e3c02428c
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 12 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
+    etichetta del campo ente fruitore nel dialog Aggiorna richiesta
+  error_log: |
+    java.lang.AssertionError: [Etichetta campo ente fruitore] 
+    Expecting actual:
+      "Seleziona ente *"
+    to start with:
+      "Ente fruitore"
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$84(WebEServiceDetailAgreementRequestDialogContractTest.java:390)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
+    Conferma non cliccabile con delegante privo degli attributi della nuova versione
+  error_log: |
+    java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
+    	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.isDisabled(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertUpgradeConfirmNotClickable(WebEServiceDetailAgreementRequestDialogContractTest.java:630)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$92(WebEServiceDetailAgreementRequestDialogContractTest.java:403)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
+    avviso delegante privo degli attributi della nuova versione
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Alert del dialog Aggiorna richiesta] 
+    expected: "L’ente selezionato non possiede gli attributi certificati richiesti dalla nuova versione dell’e-service, seleziona un altro ente."
+     but was: "L’ente selezionato non possiede gli attributi certificati richiesti dalla nuova versione dell'e-service, seleziona un altro ente."
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertUpgradeAlert(WebEServiceDetailAgreementRequestDialogContractTest.java:626)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$90(WebEServiceDetailAgreementRequestDialogContractTest.java:400)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
+    avviso delegato privo degli attributi della nuova versione
+  error_log: |
+    java.util.NoSuchElementException: Ente fruitore non trovato tra le opzioni: Comune di Pozzallo
+    	at it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementRequestDialog.lambda$selectConsumerTenant$1(AgreementRequestDialog.java:143)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementRequestDialog.selectConsumerTenant(AgreementRequestDialog.java:143)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy296.selectConsumerTenant(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$93(WebEServiceDetailAgreementRequestDialogContractTest.java:405)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
+    Conferma non cliccabile con delegato privo degli attributi della nuova versione
+  error_log: |
+    java.util.NoSuchElementException: Ente fruitore non trovato tra le opzioni: Comune di Pozzallo
+    	at it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementRequestDialog.lambda$selectConsumerTenant$1(AgreementRequestDialog.java:143)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementRequestDialog.selectConsumerTenant(AgreementRequestDialog.java:143)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy296.selectConsumerTenant(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$95(WebEServiceDetailAgreementRequestDialogContractTest.java:408)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::draftAgreement::Verifica bottone Completa richiesta
+  error_log: |
+    java.lang.AssertionError: Expected Completa richiesta found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$draftAgreement$1(WebEServiceDetailMockContractTest.java:98)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica etichetta
+    del campo ente fruitore nel dialog Completa richiesta
+  error_log: |
+    java.lang.AssertionError: [Etichetta campo ente fruitore] 
+    Expecting actual:
+      "Seleziona ente *"
+    to start with:
+      "Ente fruitore"
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$190(WebEServiceDetailAgreementRequestDialogContractTest.java:735)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica titolo
+    del dialog Completa richiesta
+  error_log: |
+    java.lang.AssertionError: Expected Completa richiesta di fruizione dell’e-service found Completa richiesta di fruizione
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$186(WebEServiceDetailAgreementRequestDialogContractTest.java:726)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithOneDraft::Verifica
+    descrizione per il delegato con una richiesta in bozza
+  error_log: |
+    java.lang.AssertionError: Expected Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service. found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithOneDraft$180(WebEServiceDetailAgreementRequestDialogContractTest.java:701)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogFeaturedContractTest::featuredTabContractTests::Verifica contratto drawer "Caso d'uso"
+    catalogo E-Service
+  error_log: |
+    java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+    	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+    	at it.pagopa.interop.suite.contract.WebEServiceCatalogFeaturedContractTest.lambda$featuredTabContractTests$0(WebEServiceCatalogFeaturedContractTest.java:51)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithUseCasesUnavailable::Verifica messaggio di errore
+    temporaneo di caricamento
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED_NETWORK_ERROR=4, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:242)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:90)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED_NETWORK_ERROR=4, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:91)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:86)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 5 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica presenza della sezione casi
+    d’uso
+  error_log: |
+    java.lang.AssertionError: Expected Esempi pratici found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceCatalogMockContractTest.lambda$featuredTabWithoutSuggestions$3(WebEServiceCatalogMockContractTest.java:80)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica titolo della card senza suggerimenti
+  error_log: |
+    java.lang.AssertionError: Expected Qui troverai gli e-service suggeriti found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceCatalogMockContractTest.lambda$featuredTabWithoutSuggestions$0(WebEServiceCatalogMockContractTest.java:64)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica messaggio senza suggerimenti
+  error_log: |
+    java.lang.AssertionError: [Messaggio senza suggerimenti] 
+    Expecting actual not to be null
+    	at it.pagopa.interop.suite.contract.WebEServiceCatalogMockContractTest.lambda$featuredTabWithoutSuggestions$1(WebEServiceCatalogMockContractTest.java:70)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:242)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:90)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:91)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:86)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica assenza di card di e-service
+    in evidenza
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:242)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:90)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:91)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:86)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 5 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::ownEServiceRequestDialogDelegateWithoutAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy165.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy181.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishOwnEService(WebEServiceDetailAgreementRequestDialogContractTest.java:847)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.ownEServiceRequestDialogDelegateWithoutAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:231)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@2b9069ef> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::ownEServiceRequestDialogDelegatorWithAttributes::Verifica
+    passaggio alla bozza confermando un delegante con gli attributi sul proprio e-service
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.selectAndConfirm(WebEServiceDetailAgreementRequestDialogContractTest.java:756)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$ownEServiceRequestDialogDelegatorWithAttributes$51(WebEServiceDetailAgreementRequestDialogContractTest.java:271)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Richiedi fruizione dell')]]//button[normalize-space()='Conferma'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Richiedi fruizione dell')]]//button[normalize-space()='Conferma']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1016688...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:42161}, goog:processID: 57263, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:42161/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 8544d9a441b770f16a435b845f7cb461
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 12 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateItselfWithAttributes::Verifica
+    passaggio alla bozza confermando il delegato con gli attributi
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.selectAndConfirm(WebEServiceDetailAgreementRequestDialogContractTest.java:756)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegateItselfWithAttributes$30(WebEServiceDetailAgreementRequestDialogContractTest.java:188)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Richiedi fruizione dell')]]//button[normalize-space()='Conferma'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Richiedi fruizione dell')]]//button[normalize-space()='Conferma']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1669209...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:38043}, goog:processID: 60524, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:38043/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: dd17314136408e1df0440fb27a8d23e9
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 12 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateWithoutAttributes::Verifica
+    Conferma non cliccabile con delegante privo degli attributi
+  error_log: |
+    java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
+    	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.isDisabled(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertConfirmNotClickable(WebEServiceDetailAgreementRequestDialogContractTest.java:764)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateWithoutAttributes::Verifica
+    descrizione per il delegato
+  error_log: |
+    java.lang.AssertionError: Expected Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service. found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy274.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegateWithoutAttributes$11(WebEServiceDetailAgreementRequestDialogContractTest.java:118)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateWithoutAttributes::Verifica
+    Conferma non cliccabile con delegato privo degli attributi
+  error_log: |
+    java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
+    	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+    	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+    	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.isDisabled(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertConfirmNotClickable(WebEServiceDetailAgreementRequestDialogContractTest.java:764)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegatorWithAttributes::Verifica passaggio
+    alla bozza confermando un delegante con gli attributi
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.selectAndConfirm(WebEServiceDetailAgreementRequestDialogContractTest.java:756)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegatorWithAttributes$26(WebEServiceDetailAgreementRequestDialogContractTest.java:166)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Richiedi fruizione dell')]]//button[normalize-space()='Conferma'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@role='dialog'][.//h2[starts-with(normalize-space(), 'Richiedi fruizione dell')]]//button[normalize-space()='Conferma']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1093630...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41797}, goog:processID: 30089, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:41797/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: e077e33bc50759e5bfb59af5186a1110
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 12 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::upgradableAgreement::Verifica bottone Visualizza richiesta
+  error_log: |
+    java.lang.AssertionError: Expected Visualizza richiesta found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$upgradableAgreement$9(WebEServiceDetailMockContractTest.java:133)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::upgradableAgreement::Verifica bottone Aggiorna a nuova versione
+  error_log: |
+    java.lang.AssertionError: Expected Aggiorna a nuova versione found null
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$upgradableAgreement$11(WebEServiceDetailMockContractTest.java:136)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::upgradableAgreement::Verifica apertura del dialog di aggiornamento
+    della richiesta
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$upgradableAgreement$15(WebEServiceDetailMockContractTest.java:143)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: .//*[self::a or self::button][normalize-space()='Aggiorna a nuova versione'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":".//*[self::a or self::button][normalize-space()='Aggiorna a nuova versione']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-4217107...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44449}, goog:processID: 33099, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44449/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webSocketUrl: ws://localhost:29459/sessio..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 0f0dca5462d8a356035c5bded6d509b5
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 11 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailMockContractTest::upgradableAgreement::Verifica azioni Annulla e Aggiorna nel dialog
+    di aggiornamento
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:672)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:185)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:28)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy286.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailMockContractTest.lambda$upgradableAgreement$17(WebEServiceDetailMockContractTest.java:146)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: .//*[self::a or self::button][normalize-space()='Aggiorna a nuova versione'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":".//*[self::a or self::button][normalize-space()='Aggiorna a nuova versione']"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1601478...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:41685}, goog:processID: 39068, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:41685/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webSocketUrl: ws://localhost:12922/sessio..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 8738cb8e7ed46729e36167d2addbebf4
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:546)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:186)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:660)
+    	... 11 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
