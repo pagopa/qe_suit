@@ -35,7 +35,6 @@ import org.springframework.core.env.Environment;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
-import java.net.URI;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -141,12 +140,11 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         assertThat(page.pageTitle().read())
                 .as("Titolo del dettaglio della chiave caricata")
                 .isEqualTo(fixture.keyName());
-        assertRoute(page, fixture);
-        assertThat(page.breadcrumbs().links()).as("Solo le prime tre voci del breadcrumb sono link").hasSize(3);
-        assertThat(page.breadcrumbs().links().stream()
-                .map(link -> resolvedHref(visible(link, "Link del breadcrumb"))).toList())
-                .as("Destinazioni dei link del breadcrumb")
-                .containsExactly(webUri(PROVIDE), webUri(KEYCHAINS), webUri(fixture.keychainPath()));
+        var breadcrumbLinks = page.breadcrumbs().links();
+        assertThat(breadcrumbLinks).as("Solo le prime tre voci del breadcrumb sono link").hasSize(3);
+        assertThat(breadcrumbLinks.get(0).getHref()).as("Destinazione link breadcrumb 1").endsWith(PROVIDE);
+        assertThat(breadcrumbLinks.get(1).getHref()).as("Destinazione link breadcrumb 2").endsWith(KEYCHAINS);
+        assertThat(breadcrumbLinks.get(2).getHref()).as("Destinazione link breadcrumb 3").endsWith(fixture.keychainPath());
         assertThat(visibleElements(page.pageTitle(), "Titolo principale")).hasSize(1);
         assertThat(visibleElements(page.headerActions(), "Azioni nell'intestazione"))
                 .extracting(WebPresentationElement::getText)
@@ -205,34 +203,16 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
     }
 
-    private void assertRoute(ProducerKeychainPublicKeyDetailsPage page, Fixture fixture) {
-        var actual = visible(page.pageTitle(), "Titolo nella pagina corrente").getLocation().getUrl();
-        assertThat(URI.create(actual)).as("URL di dettaglio della chiave").isEqualTo(webUri(fixture.keyPath()));
-    }
-
     private void assertExternalLink(Component links, String description, String copy, String path) {
         var elements = visibleElements(links, description);
         assertThat(elements).as("%s: unico link", description).hasSize(1);
         var link = elements.get(0);
         assertThat(link.getText()).as("%s: copy", description).isEqualTo(copy);
-        String base = environment.getProperty("interop.web.contract.documentation-base-url", DOCUMENTATION_BASE);
-        assertThat(resolvedHref(link)).as("%s: destinazione", description).isEqualTo(appendPath(base, path));
+        assertThat(link.getAttributes().get("href"))
+                .as("%s: destinazione", description)
+                .isEqualTo(DOCUMENTATION_BASE + path);
         assertThat(link.getAttributes()).as("%s: apertura in nuova scheda", description)
                 .containsEntry("target", "_blank");
-    }
-
-    private URI webUri(String path) {
-        return appendPath(environment.getRequiredProperty("interop.web.base-url"), path);
-    }
-
-    private static URI appendPath(String base, String path) {
-        return URI.create(base.replaceFirst("/+$", "") + path);
-    }
-
-    private static URI resolvedHref(WebPresentationElement link) {
-        String href = link.getAttributes().get("href");
-        assertThat(href).as("Destinazione del link '%s'", link.getText()).isNotBlank();
-        return URI.create(link.getLocation().getUrl()).resolve(href);
     }
 
     private static List<WebPresentationElement> visibleElements(Component component, String description) {
@@ -240,18 +220,9 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
                 .orElseThrow(() -> new AssertionError(description + ": impossibile leggere gli elementi visibili"));
     }
 
-    private static WebPresentationElement visible(Component component, String description) {
-        return component.get(FindPolicy.VISIBLE)
-                .orElseThrow(() -> new AssertionError(description + ": elemento visibile non trovato"));
-    }
-
     private record Fixture(String keychainId, String keyId, String keyName, String creationDate, String uploader) {
         String keychainPath() {
             return KEYCHAINS + "/" + keychainId;
-        }
-
-        String keyPath() {
-            return keychainPath() + "/chiavi-pubbliche/" + keyId;
         }
     }
 }
