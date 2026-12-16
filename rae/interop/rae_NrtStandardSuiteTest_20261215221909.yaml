@@ -5289,8 +5289,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog6::Should see correct values
@@ -5382,10 +5390,17 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$5(WebConsumerAgreementsListPageContractTest.java:90)
-  procedure: ''
-  result: ''
+  procedure: |
+    Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata 
+    verificata la bontà dell'XPATH definito con quello in HTML.
+  result: |
+    La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+    A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo 
+    e diverso fallimento dovuto alla modifica delle properties di alcuni componenti come i 
+    TextField e le celle della tabella: 
+    [E-Service filter initial value] Expecting actual not to be null; [Cell with detail button at row 1] Expecting not blank but was: "
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20143
 - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
     shows the expected content and filters
   error_log: |
@@ -5403,10 +5418,16 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
-  procedure: ''
-  result: ''
+  procedure: |
+    Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata 
+    la bontà dell'XPATH definito con quello in HTML.
+  result: |
+    La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+    A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo 
+    e diverso fallimento dovuto alla modifica delle properties di alcuni componenti come le celle 
+    della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was: "
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20144
 - id_test: WebEServiceCatalogContractTest::eServiceCatalogContractTests::Verifica contratto drawer "Filtri" catalogo
     E-Service
   error_log: |
@@ -5435,8 +5456,16 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:166)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:637)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceCatalogContractTest::eServiceCatalogContractTests::Verifica contratto ConsumerEServiceCatalogPage
@@ -5450,8 +5479,16 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy284.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceCatalogContractTest.lambda$eServiceCatalogContractTests$1(WebEServiceCatalogContractTest.java:52)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerAgreementsListPageContractTest::noResultOnConsumerAgreementPageContract::Consumer agreements
@@ -5466,8 +5503,14 @@ ko:
     Expecting value to be true but was false
     at WebConsumerAgreementsListPageContractTest.lambda$noResultContractScenarios$7(WebConsumerAgreementsListPageContractTest.java:202)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$noResultContractScenarios$8(WebConsumerAgreementsListPageContractTest.java:200)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare lo stato della pagina web nello
+    scenario senza risultati, concentrandosi sulle due asserzioni fallite
+    in WebConsumerAgreementsListPageContractTest alle righe 201 e 202.
+  result: |
+    Il test fallisce su entrambe le asserzioni e porta la pagina web in errore non gestito correttamente,
+    invece di mostrare correttamente la pagina Consumer agreements senza
+    risultati e nascondere il selettore delle righe per pagina.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposeTemplateDetailsPageContractTest::pageMustBeCorrectlyLoaded::Consumer purpose template
@@ -5484,8 +5527,12 @@ ko:
       [null]
 
     	at it.pagopa.interop.suite.contract.WebConsumerPurposeTemplateDetailsPageContractTest.lambda$pageMustBeCorrectlyLoaded$1(WebConsumerPurposeTemplateDetailsPageContractTest.java:69)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare il fallimento relativo ai breadcrumb e rieseguire in locale
+    WebConsumerPurposeTemplateDetailsPageContractTest::pageMustBeCorrectlyLoaded
+    per verificare se l'errore è riproducibile.
+  result: |
+    La riesecuzione del test in locale si è conclusa senza errori.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page
@@ -5505,10 +5552,19 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$10(WebAgreementProducerPageContractTest.java:94)
-  procedure: ''
-  result: ''
+  procedure: |
+    Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà 
+    dell'XPATH definito con quello in HTML.
+  result: |
+    La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+    A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo 
+    fallimento: (java.lang.IllegalStateException: Polling in timeout dopo 15 secondi.
+    Agreement row not found for e-service: eservice-xxxxxx, v. 1 ). Manualmente l'eservice del test 
+    viene però trovato e cliccando sul bottone 'Cerca' il filtro sulla tabella avviene correttamente.
+    Per risolvere il problema è necessario mappare il bottone 'Cerca' ed effettuare il click sul 
+    bottone dopo aver inserito il nome dell'eservice nel TextField.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20145
 - id_test: WebProducerEServiceTemplateDetailsPageContractTest::producerEServiceTemplateDetailsPageContract::Producer
     e-service template details page shows expected content in Details tab
   error_log: |
@@ -5639,10 +5695,17 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-  procedure: ''
-  result: ''
+  procedure: |
+    Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata 
+    verificata la bontà dell'XPATH definito con quello in HTML.
+  result: |
+    La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+    A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però il verificarsi 
+    di un nuovo fallimento dovuto alla modifica delle properties di alcuni componenti della pagina come 
+    ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting 
+    not blank but was
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20147
 - id_test: 'WebRiskAnalysisEServiceAssociatedPageContractTest::riskAnalysisEServiceAssociatedPageContract::Pagina
     analisi del rischio associata: navigazione, riepilogo e selezione'
   error_log: |
@@ -5650,8 +5713,13 @@ ko:
     Expecting value to be true but was false
     	at it.pagopa.interop.suite.contract.WebRiskAnalysisEServiceAssociatedPageContractTest.assertNavigation(WebRiskAnalysisEServiceAssociatedPageContractTest.java:151)
     	at it.pagopa.interop.suite.contract.WebRiskAnalysisEServiceAssociatedPageContractTest.lambda$pageScenario$4(WebRiskAnalysisEServiceAssociatedPageContractTest.java:140)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare il fallimento dell'asserzione sulla navigazione e verificare
+    nella pagina di analisi del rischio associata la presenza del pulsante
+    «Torna all'e-service».
+  result: |
+    Il pulsante «Torna all'e-service» non è presente nella pagina; di
+    conseguenza, l'asserzione sulla sua presenza fallisce.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: 'WebTOSContractTest::shouldDisplayTermsOfService::Visuale TOS: copy esatto del titolo pagina'
@@ -5674,9 +5742,15 @@ ko:
     	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
     	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
     	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontare indice e intestazioni visibili dei termini di servizio con
+    la revisione pubblicata e con le costanti usate da assertSections.
+  result: |
+    La sezione Proprietà intellettuale viene visualizzata con il numero 8,
+    mentre la sequenza attesa prevede il numero 9. Il difetto riguarda la
+    numerazione dei termini di servizio ed è tracciato come prodotto in
+    PIN-11378. Mantenere l'aspettativa coerente con la numerazione prevista.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11378
   link_suite_bug: ''
 - id_test: 'WebTOSContractTest::shouldDisplayTermsOfService::Visuale TOS: 11 sezioni ordinate, titoli esatti e paragrafi
     non vuoti'
@@ -5686,9 +5760,15 @@ ko:
     	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
     	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
     	at it.pagopa.interop.suite.contract.WebTOSContractTest.assertSections(WebTOSContractTest.java:111)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontare indice e intestazioni visibili dei termini di servizio con
+    la revisione pubblicata e con le costanti usate da assertSections.
+  result: |
+    La sezione Proprietà intellettuale viene visualizzata con il numero 8,
+    mentre la sequenza attesa prevede il numero 9. Il difetto riguarda la
+    numerazione dei termini di servizio ed è tracciato come prodotto in
+    PIN-11378. Mantenere l'aspettativa coerente con la numerazione prevista.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11378
   link_suite_bug: ''
 - id_test: 'WebPublishThankYouPageContractTest::shouldPublishDraftEServiceAndVerifyPublishThankYouPageContract::Pubblicazione
     bozza e-service da wizard UI: verifica modale di conferma e pagina di feedback'
@@ -5705,8 +5785,14 @@ ko:
 
     	at it.pagopa.interop.suite.contract.WebPublishThankYouPageContractTest.assertPublishThankYouPageContract(WebPublishThankYouPageContractTest.java:232)
     	at it.pagopa.interop.suite.contract.WebPublishThankYouPageContractTest.lambda$publishThankYouPageScenario$4(WebPublishThankYouPageContractTest.java:124)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare l'asserzione sui breadcrumb della pagina di dettaglio dopo aver
+    chiuso la pagina di feedback della pubblicazione e confrontare il percorso
+    visualizzato con quello atteso dal test.
+  result: |
+    Dopo aver chiuso la pagina di feedback, il breadcrumb mostra «Gestisci
+    e-service» al posto di «Visualizza e-service», causando il fallimento
+    dell'asserzione sul percorso atteso.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: 'WebAgreementRequestPaginationContractTest::shouldShowPaginationNavbarRegardlessOfOffset::offset = 0:
