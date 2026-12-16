@@ -2,6 +2,7 @@ package it.pagopa.send.bff.legal_notification.infrastructure;
 
 import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.TestChain;
+import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.infrastructure.PdfSignatureReader;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffDocumentDownloadMetadataResponse;
 import it.pagopa.utils.async.PollingUtils;
@@ -28,14 +29,27 @@ public class BffDocumentDownloader {
 
     /** @return il nome del file PDF scaricato */
     public String downloadPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String description) {
-        BffDocumentDownloadMetadataResponse document = PollingUtils.pollUntil(
+        BffDocumentDownloadMetadataResponse document = waitUntilReady(download, description);
+        pdfSignatureReader.assertPdf(document.getUrl(), description);
+        return document.getFilename();
+    }
+
+    /** Come {@link #downloadPdf(Supplier, String)}, ma fallisce anche se il file non è del tipo richiesto. */
+    public String downloadPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download,
+                              NotificationDocumentType type, String description) {
+        BffDocumentDownloadMetadataResponse document = waitUntilReady(download, description);
+        pdfSignatureReader.assertPdf(document.getUrl(), type, description);
+        return document.getFilename();
+    }
+
+    private static BffDocumentDownloadMetadataResponse waitUntilReady(
+            Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String description) {
+        return PollingUtils.pollUntil(
                 () -> read(download.get(), description),
                 response -> response.getUrl() != null,
                 READY_TIMEOUT,
                 READY_INTERVAL,
                 description + " non è pronto");
-        pdfSignatureReader.assertPdf(document.getUrl(), description);
-        return document.getFilename();
     }
 
     private static BffDocumentDownloadMetadataResponse read(TestChain<BffDocumentDownloadMetadataResponse> download,

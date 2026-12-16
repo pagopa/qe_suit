@@ -31,9 +31,9 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
         if (isSender()) {
             clickDocumentAsSender(iun, type);
         } else {
-            clickDocumentAsRecipient(iun, type);
+            clickDocumentAsRecipient(iun);
         }
-        return pdfDownloader.downloadPdfFromCurrentUrl();
+        return pdfDownloader.downloadPdfFromCurrentUrl(type);
     }
 
     @Override
@@ -54,12 +54,9 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
                 .click();
     }
 
-    private void clickDocumentAsRecipient(String iun, NotificationDocumentType type) {
-        if (type != NotificationDocumentType.ATTACHMENT) {
-            throw new UnsupportedOperationException("Il destinatario può scaricare solo l'atto, non il documento " + type);
-        }
+    private void clickDocumentAsRecipient(String iun) {
         receivedNotificationPages.openDetail(iun);
-        receivedNotificationPages.firstDocument().click();
+        receivedNotificationPages.firstAttachment().click();
     }
 
     private boolean isSender() {

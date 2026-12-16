@@ -43,20 +43,17 @@ public class BffDownloadNotificationDocumentGateway implements DownloadNotificat
     private String downloadAsSender(String iun, NotificationDocumentType type, String description) {
         return switch (type) {
             case ATTACHMENT -> documentDownloader.downloadPdf(
-                    () -> restClient.downloadDocument(iun, type.name(), 0), description);
+                    () -> restClient.downloadDocument(iun, type.name(), 0), type, description);
             case AAR -> {
                 String receiptNoticeId = firstReceiptNoticeId(iun);
                 yield documentDownloader.downloadPdf(
-                        () -> restClient.downloadDocumentById(iun, type.name(), receiptNoticeId), description);
+                        () -> restClient.downloadDocumentById(iun, type.name(), receiptNoticeId), type, description);
             }
         };
     }
 
     private String downloadAsRecipient(String iun, NotificationDocumentType type, String description) {
-        if (type != NotificationDocumentType.ATTACHMENT) {
-            throw new UnsupportedOperationException("Il destinatario può scaricare solo l'atto, non il documento " + type);
-        }
-        return documentDownloader.downloadPdf(() -> receivedRestClient.downloadAttachment(iun, 0), description);
+        return documentDownloader.downloadPdf(() -> receivedRestClient.downloadAttachment(iun, 0), type, description);
     }
 
     private boolean isSender() {

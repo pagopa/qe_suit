@@ -1,5 +1,6 @@
 package it.pagopa.send.common.legal_notification.infrastructure;
 
+import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
@@ -32,6 +33,14 @@ public class PdfSignatureReader {
         if (!startsWithPdfSignature(url)) {
             throw new AssertionError(description + " non è un PDF: " + fileName(url));
         }
+    }
+
+    /** Fallisce se il documento all'indirizzo dato non è un PDF del tipo richiesto. */
+    public void assertPdf(String url, NotificationDocumentType type, String description) {
+        if (!type.isTypeOf(fileName(url))) {
+            throw new AssertionError(description + " non è del tipo richiesto " + type + ": " + fileName(url));
+        }
+        assertPdf(url, description);
     }
 
     /** Il nome del file nell'indirizzo, senza i parametri della firma. */

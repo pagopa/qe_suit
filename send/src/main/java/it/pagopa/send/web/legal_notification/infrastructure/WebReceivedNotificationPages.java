@@ -79,7 +79,7 @@ class WebReceivedNotificationPages {
     }
 
     // va chiamato con il dettaglio aperto
-    Button firstDocument() {
+    Button firstAttachment() {
         return isLegalPerson() ? pgDetail.firstDocument() : pfDetail.firstDocumentButton();
     }
 
