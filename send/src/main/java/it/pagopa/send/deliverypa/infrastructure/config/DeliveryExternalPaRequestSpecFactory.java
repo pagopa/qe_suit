@@ -48,6 +48,6 @@ public class DeliveryExternalPaRequestSpecFactory {
                                 .defaultObjectMapper(JacksonObjectMapper.jackson())
                 ))
                 .addHeader("x-api-key", apiKey)
-                .addFilter(new HttpLoggingFilter());
+                .addFilter(new RedactedHttpLoggingFilter());
     }
 }

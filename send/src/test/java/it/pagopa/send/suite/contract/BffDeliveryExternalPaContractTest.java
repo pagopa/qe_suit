@@ -1,6 +1,7 @@
 package it.pagopa.send.suite.contract;
 
 import io.restassured.response.Response;
+import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
@@ -23,6 +24,7 @@ import org.springframework.test.context.TestConstructor;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -61,11 +63,18 @@ public class BffDeliveryExternalPaContractTest {
 
     // ---------- nessuna risorsa esistente necessaria ----------
 
+    /**
+     * Niente scope payload/path/query: una factory con solo .tests() non genera casi,
+     * quindi la chiamata e l'asserzione vanno eseguite esplicitamente.
+     */
     @TestFactory
     Stream<DynamicTest> status() {
-        return validator.as(UserAlias.COMUNE_1)
-                .apiCall(() -> apiClient.healthCheck().status())
-                .tests();
+        return Stream.of(DynamicTest.dynamicTest("status", () -> {
+            currentUserSession.setUser(userProvider.resolve(UserAlias.COMUNE_1));
+            apiClient.healthCheck().status()
+                    .execute(Function.identity())
+                    .then().statusCode(200);
+        }));
     }
 
     @TestFactory
@@ -97,12 +106,19 @@ public class BffDeliveryExternalPaContractTest {
 
     // ---------- richiesta inviata (POST, ancora in validazione) ----------
 
+    /**
+     * Senza notificationRequestId non resta nessun identificativo: l'API richiede
+     * requestId oppure la coppia paProtocolNumber + idempotenceToken. Sia la rimozione
+     * sia il null (serializzato come stringa "null") vanno quindi respinti con 400.
+     */
     @TestFactory
     Stream<DynamicTest> retrieveNotificationRequestStatus() {
         Fixture f = createdFixture();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveNotificationRequestStatusV26())
                 .queryParams(() -> requestFactory.notificationRequestStatusQuery(f.requestId()))
+                .scenario(List.of(FuzzScenario.REMOVED, FuzzScenario.REPLACED_WITH_NULL),
+                        r -> r.then().statusCode(400))
                 .tests();
     }
 
@@ -135,22 +151,41 @@ public class BffDeliveryExternalPaContractTest {
                 .tests();
     }
 
+    /**
+     * REPLACED_WITH_ZERO lascia docIdx al valore valido della fixture (0): il server risponde 200.
+     */
     @TestFactory
     Stream<DynamicTest> retrieveSentNotificationDocument() {
         Fixture f = acceptedFixture();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveSentNotificationDocument())
                 .pathParams(() -> requestFactory.sentNotificationDocumentPath(f.iun()))
+                .targets(FuzzScenario.REPLACED_WITH_ZERO,
+                        r -> r.then().statusCode(200),
+                        List.of(params -> params.get("docIdx")))
                 .tests();
     }
 
+    /**
+     * - REPLACED_WITH_ZERO su recipientIdx e attachmentIdx lascia il valore valido 0: 200.
+     * - attachmentIdx=null viene inviato come "null" (non omesso) e viola il tipo integer: 400.
+     *   La rimozione di attachmentIdx resta un caso di omissione valida.
+     */
     @TestFactory
     Stream<DynamicTest> retrieveSentNotificationAttachment() {
         Fixture f = acceptedFixture();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveSentNotificationAttachment())
                 .pathParams(() -> requestFactory.sentNotificationAttachmentPath(f.iun()))
+                .targets(FuzzScenario.REPLACED_WITH_ZERO,
+                        r -> r.then().statusCode(200),
+                        List.of(params -> params.get("recipientIdx")))
                 .queryParams(requestFactory::sentNotificationAttachmentQuery)
+                .scenario(FuzzScenario.REPLACED_WITH_NULL,
+                        r -> r.then().statusCode(400))
+                .targets(FuzzScenario.REPLACED_WITH_ZERO,
+                        r -> r.then().statusCode(200),
+                        List.of(params -> params.get("attachmentIdx")))
                 .tests();
     }
 

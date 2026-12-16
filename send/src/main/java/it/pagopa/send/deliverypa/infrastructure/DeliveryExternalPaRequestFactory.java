@@ -65,7 +65,7 @@ public class DeliveryExternalPaRequestFactory {
     public PaymentEventsRequestF24 paymentEventsRequestF24(String iun, String recipientTaxId) {
         return new PaymentEventsRequestF24().addEventsItem(new PaymentEventF24()
                 .iun(iun)
-                .paymentDate(LocalDate.now().toString())
+                .paymentDate(OffsetDateTime.now().toString())
                 .recipientTaxId(recipientTaxId)
                 .recipientType("PF")
                 .amount(100));
