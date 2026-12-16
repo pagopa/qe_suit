@@ -42,6 +42,9 @@ public interface ProducerPurposesListPage extends Page {
     @XPath(".//label[normalize-space()='Stato della finalità']/following::input[@role='combobox'][1]")
     TextField statusFilterInput();
 
+    @XPath(".//button[.='Cerca']")
+    Button searchButton();
+
     @XPath(".//table")
     Table purposesTable();
 
