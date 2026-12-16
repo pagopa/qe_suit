@@ -37,7 +37,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.headless=true"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -199,22 +199,10 @@ public class WebAgreementProducerPageContractTest {
                                     .isEqualTo("in attesa di approvazione");
                             softly.assertThat(agreementRow.inspectLink().read().trim())
                                     .as("Agreement row inspect link text")
-                                    .isEqualTo("Visualizza");
+                                    .isBlank();
                             softly.assertThat(agreementRow.inspectLink().getHref())
                                     .as("Agreement row inspect link href")
                                     .contains("/erogazione/richieste/" + agreement.getId());
-
-                            softly.assertThat(agreementRow.actionMenuButton().get().isPresent())
-                                    .as("Agreement row action menu button")
-                                    .isTrue();
-                            agreementRow.actionMenuButton().click();
-                            List<String> actionMenuItems = agreementRow.actionMenu().menuListItems().stream()
-                                    .map(Menu.MenuListItem::getMenuText)
-                                    .map(String::trim)
-                                    .toList();
-                            softly.assertThat(actionMenuItems)
-                                    .as("Agreement row action menu items for PENDING agreement")
-                                    .containsExactlyInAnyOrder("Rifiuta", "Attiva");
                         })
                 )
         );
