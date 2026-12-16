@@ -1,14 +1,13 @@
-package it.pagopa.interop.web.client.infrastructure.page.component;
+package it.pagopa.interop.web.client_management.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
 
 @XPath("//div[contains(@class, 'MuiDrawer-root') and @role='presentation' and not(@aria-hidden='true')]")
-public interface ClientAddMembersDrawer extends Component {
+public interface ClientUpdateMetadataDrawer extends Component {
 
     @XPath(".//button[@aria-label='Chiudi il drawer']")
     Button closeButton();
@@ -16,12 +15,15 @@ public interface ClientAddMembersDrawer extends Component {
     @XPath(".//h6[contains(@class, 'MuiTypography-h6')]")
     Label title();
 
-    @XPath(".//div[contains(@class, 'MuiAutocomplete-root')]//input[@role='combobox']")
-    TextField selectedUsersInput();
+    @XPath(".//p[contains(@class, 'MuiTypography-body2')]")
+    Label description();
 
-    @XPath(".//div[contains(@class, 'MuiAlert-root') and @role='alert']")
-    Alert adminInfoAlert();
+    @XPath(".//input[@id='name']")
+    TextField nameInput();
 
-    @XPath(".//button[contains(@class, 'MuiButton-contained') and normalize-space()='Aggiungi']")
-    Button confirmAddButton();
+    @XPath(".//textarea[@id='description']")
+    TextField descriptionInput();
+
+    @XPath(".//button[normalize-space()='Salva modifiche']")
+    Button saveChangesButton();
 }

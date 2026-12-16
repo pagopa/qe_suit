@@ -299,7 +299,7 @@ class BffAgreementLifecycleTransportTest {
                 + "\",\"producer\":{\"id\":\"" + producerId + "\"},"
                 + "\"consumer\":{\"id\":\"" + consumerId + "\"},"
                 + "\"eservice\":{\"id\":\"" + eServiceId + "\"},"
-                + "\"state\":\"" + state + "\",\"isContractPresent\":false,"
+                + "\"state\":\"" + state + "\","
                 + "\"createdAt\":\"2025-01-01T00:00:00Z\"}";
     }
 }
