@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.application.context.EntityStore;
+import it.pagopa.infrastructure.contract.browser.WebContractStages;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -89,14 +90,16 @@ public class WebEServiceDetailAgreementRequestContractTest {
         interopJourney.withConsumer(DELEGATE, UserRole.ADMIN).linkAgreement(eService, AgreementState.ACTIVE);
 
         // La verifica dei bottoni è fatta dal delegato (Comune B)
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Richiedi fruizione per il delegato",
-                        page -> {},
-                        page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Visualizza richiesta per il delegato",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Richiedi fruizione per il delegato",
+                                page -> {},
+                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Visualizza richiesta per il delegato",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT))
+                ));
     }
 
     /**
@@ -106,16 +109,18 @@ public class WebEServiceDetailAgreementRequestContractTest {
     Stream<DynamicTest> checkAgreementRequestAvailableOnCatalog() {
         EService eService = publishEService();
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica Richiedi fruizione abilitato con requisiti soddisfatti",
-                        page -> {},
-                        page -> Assertions.assertThat(page.agreementButton().isDisabled())
-                                .as("'Richiedi fruizione' abilitato").isFalse()),
-                new WebScenario<>("Verifica assenza dell’avviso attributi mancanti con requisiti soddisfatti",
-                        page -> {},
-                        page -> Assertions.assertThat(page.missingAttributesAlert().exists())
-                                .as("Alert attributi mancanti").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica Richiedi fruizione abilitato con requisiti soddisfatti",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().isDisabled())
+                                        .as("'Richiedi fruizione' abilitato").isFalse()),
+                        new WebScenario<>("Verifica assenza dell’avviso attributi mancanti con requisiti soddisfatti",
+                                page -> {},
+                                page -> Assertions.assertThat(page.missingAttributesAlert().exists())
+                                        .as("Alert attributi mancanti").isFalse())
+                ));
     }
 
     /**
@@ -135,23 +140,25 @@ public class WebEServiceDetailAgreementRequestContractTest {
                 .updateDescriptor(updateCommand, EServiceDescriptorState.PUBLISHED);
         EService eService = entityStore.getLastOrThrow(EService.class);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica avviso attributi mancanti",
-                        page -> {},
-                        page -> Assertions.assertThat(page.missingAttributesAlert().read())
-                                .as("Alert attributi mancanti")
-                                .contains(EServiceDetailPage.MISSING_ATTRIBUTES_FRAGMENT)),
-                // Senza attributi richiesti il bottone "Richiedi fruizione" non è presente
-                new WebScenario<>("Verifica assenza di Richiedi fruizione senza gli attributi richiesti",
-                        page -> {
-                        },
-                        page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Bottone 'Richiedi fruizione'").isFalse()),
-                new WebScenario<>("Verifica apertura della tab Requisiti di accesso dall’avviso attributi mancanti",
-                        page -> page.missingAttributesLink().click(),
-                        page -> Assertions.assertThat(page.entryRequirementsTab().isActive())
-                                .as("Tab 'Requisiti di accesso' attiva").isTrue())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso attributi mancanti",
+                                page -> {},
+                                page -> Assertions.assertThat(page.missingAttributesAlert().read())
+                                        .as("Alert attributi mancanti")
+                                        .contains(EServiceDetailPage.MISSING_ATTRIBUTES_FRAGMENT)),
+                        // Senza attributi richiesti il bottone "Richiedi fruizione" non è presente
+                        new WebScenario<>("Verifica assenza di Richiedi fruizione senza gli attributi richiesti",
+                                page -> {
+                                },
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Bottone 'Richiedi fruizione'").isFalse()),
+                        new WebScenario<>("Verifica apertura della tab Requisiti di accesso dall’avviso attributi mancanti",
+                                page -> page.missingAttributesLink().click(),
+                                page -> Assertions.assertThat(page.entryRequirementsTab().isActive())
+                                        .as("Tab 'Requisiti di accesso' attiva").isTrue())
+                ));
     }
 
     private EService publishEService() {
@@ -163,11 +170,14 @@ public class WebEServiceDetailAgreementRequestContractTest {
         return entityStore.getLastOrThrow(EService.class);
     }
 
-    private Stream<DynamicTest> onCatalogDetail(EService eService, Stream<WebScenario<EServiceDetailPage>> scenarios) {
-        return webContractValidator
-                .as(User.getTenantAdmin(DELEGATE), DELEGATE)
-                .on(EServiceDetailPage.class, eService.getId().toString(),
-                        eService.getActiveDescriptor().getId().toString())
-                .tests(scenarios);
+    private WebContractStages.UserStage asDelegate() {
+        return webContractValidator.as(User.getTenantAdmin(DELEGATE), DELEGATE);
+    }
+
+    /**
+     * Parametri di path del dettaglio della versione attiva.
+     */
+    private static String[] activeVersionPath(EService eService) {
+        return new String[]{eService.getId().toString(), eService.getActiveDescriptor().getId().toString()};
     }
 }

@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.application.context.EntityStore;
+import it.pagopa.infrastructure.contract.browser.WebContractStages;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -77,25 +78,27 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> requestDialogWithoutDelegations() {
         EService eService = publishEService(null);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica titolo del dialog di richiesta di fruizione",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().title().readAndAssert(AgreementRequestDialog.TITLE)),
-                new WebScenario<>("Verifica descrizione di conferma",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_NO_DELEGATIONS)),
-                new WebScenario<>("Verifica assenza del campo ente fruitore",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().exists())
-                                .as("Campo 'Ente fruitore'").isFalse()),
-                new WebScenario<>("Verifica bottone Annulla",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
-                new WebScenario<>("Verifica bottone Conferma",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().confirmButton().readAndAssert(AgreementRequestDialog.BTN_CONFIRM))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica titolo del dialog di richiesta di fruizione",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().title().readAndAssert(AgreementRequestDialog.TITLE)),
+                        new WebScenario<>("Verifica descrizione di conferma",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_NO_DELEGATIONS)),
+                        new WebScenario<>("Verifica assenza del campo ente fruitore",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().exists())
+                                        .as("Campo 'Ente fruitore'").isFalse()),
+                        new WebScenario<>("Verifica bottone Annulla",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
+                        new WebScenario<>("Verifica bottone Conferma",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().confirmButton().readAndAssert(AgreementRequestDialog.BTN_CONFIRM))
+                ));
     }
 
     /**
@@ -106,41 +109,43 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> requestDialogDelegateWithoutAttributes() {
         EService eService = publishEServiceWithDelegation(null);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica descrizione per il delegato",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE)),
-                new WebScenario<>("Verifica etichetta del campo ente fruitore",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().getLabelText())
-                                .as("Etichetta campo ente fruitore")
-                                .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
-                new WebScenario<>("Verifica delegante e delegato tra le opzioni dell’ente fruitore",
-                        page -> {
-                            page.openAgreementRequestDialog();
-                            },
-                        // Confronto per contenuto: il testo dell'opzione può includere altro oltre al nome dell'ente
-                        page -> {
-                            List<String> options = page.agreementRequestDialog().consumerTenantOptionNames();
-                            Assertions.assertThat(options).as("Opzioni 'Ente fruitore': delegante")
-                                    .anyMatch(option -> option.contains(DELEGATOR.getName()));
-                            Assertions.assertThat(options).as("Opzioni 'Ente fruitore': ente stesso (delegato)")
-                                    .anyMatch(option -> option.contains(DELEGATE.getName()));
-                        }),
-                new WebScenario<>("Verifica avviso delegante privo degli attributi certificati",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES)),
-                new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable),
-                new WebScenario<>("Verifica avviso delegato privo degli attributi certificati",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        page -> assertAlert(page, AgreementRequestDialog.ALERT_SELF_WITHOUT_ATTRIBUTES)),
-                new WebScenario<>("Verifica Conferma non cliccabile con delegato privo degli attributi",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable)
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica descrizione per il delegato",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE)),
+                        new WebScenario<>("Verifica etichetta del campo ente fruitore",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().getLabelText())
+                                        .as("Etichetta campo ente fruitore")
+                                        .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
+                        new WebScenario<>("Verifica delegante e delegato tra le opzioni dell’ente fruitore",
+                                page -> {
+                                    page.openAgreementRequestDialog();
+                                    },
+                                // Confronto per contenuto: il testo dell'opzione può includere altro oltre al nome dell'ente
+                                page -> {
+                                    List<String> options = page.agreementRequestDialog().consumerTenantOptionNames();
+                                    Assertions.assertThat(options).as("Opzioni 'Ente fruitore': delegante")
+                                            .anyMatch(option -> option.contains(DELEGATOR.getName()));
+                                    Assertions.assertThat(options).as("Opzioni 'Ente fruitore': ente stesso (delegato)")
+                                            .anyMatch(option -> option.contains(DELEGATE.getName()));
+                                }),
+                        new WebScenario<>("Verifica avviso delegante privo degli attributi certificati",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES)),
+                        new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable),
+                        new WebScenario<>("Verifica avviso delegato privo degli attributi certificati",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> assertAlert(page, AgreementRequestDialog.ALERT_SELF_WITHOUT_ATTRIBUTES)),
+                        new WebScenario<>("Verifica Conferma non cliccabile con delegato privo degli attributi",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable)
+                ));
     }
 
     /**
@@ -151,15 +156,17 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> requestDialogDelegatorWithAttributes() {
         EService eService = publishEServiceWithDelegation(DELEGATOR);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica avviso delegante in possesso degli attributi certificati",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITH_ATTRIBUTES)),
-                new WebScenario<>("Verifica passaggio alla bozza confermando un delegante con gli attributi",
-                        page -> selectAndConfirm(page, DELEGATOR),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().exists())
-                                .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso delegante in possesso degli attributi certificati",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITH_ATTRIBUTES)),
+                        new WebScenario<>("Verifica passaggio alla bozza confermando un delegante con gli attributi",
+                                page -> selectAndConfirm(page, DELEGATOR),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().exists())
+                                        .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
+                ));
     }
 
     /**
@@ -170,16 +177,18 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> requestDialogDelegateItselfWithAttributes() {
         EService eService = publishEServiceWithDelegation(DELEGATE);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica assenza di avvisi con delegato in possesso degli attributi",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().alert().exists())
-                                .as("Alert del dialog").isFalse()),
-                new WebScenario<>("Verifica passaggio alla bozza confermando il delegato con gli attributi",
-                        page -> selectAndConfirm(page, DELEGATE),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().exists())
-                                .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica assenza di avvisi con delegato in possesso degli attributi",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().alert().exists())
+                                        .as("Alert del dialog").isFalse()),
+                        new WebScenario<>("Verifica passaggio alla bozza confermando il delegato con gli attributi",
+                                page -> selectAndConfirm(page, DELEGATE),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().exists())
+                                        .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
+                ));
     }
 
     //----------E-SERVICE DELL'ENTE STESSO (l'utente è anche erogatore)---------
@@ -192,22 +201,24 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> ownEServiceRequestDialogWithoutDelegations() {
         EService eService = publishOwnEService(null, false);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica descrizione di approvazione automatica sul proprio e-service",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_OWN_ESERVICE)),
-                new WebScenario<>("Verifica assenza del campo ente fruitore sul proprio e-service",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().exists())
-                                .as("Campo 'Ente fruitore'").isFalse()),
-                new WebScenario<>("Verifica bottone Annulla sul proprio e-service",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
-                new WebScenario<>("Verifica bottone Conferma sul proprio e-service",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().confirmButton().readAndAssert(AgreementRequestDialog.BTN_CONFIRM))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica descrizione di approvazione automatica sul proprio e-service",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_OWN_ESERVICE)),
+                        new WebScenario<>("Verifica assenza del campo ente fruitore sul proprio e-service",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().exists())
+                                        .as("Campo 'Ente fruitore'").isFalse()),
+                        new WebScenario<>("Verifica bottone Annulla sul proprio e-service",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
+                        new WebScenario<>("Verifica bottone Conferma sul proprio e-service",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().confirmButton().readAndAssert(AgreementRequestDialog.BTN_CONFIRM))
+                ));
     }
 
     /**
@@ -219,25 +230,27 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> ownEServiceRequestDialogDelegateWithoutAttributes() {
         EService eService = publishOwnEService(null, true);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica descrizione per il delegato sul proprio e-service",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE_OWN_ESERVICE)),
-                new WebScenario<>("Verifica avviso delegante privo degli attributi del proprio e-service",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES_OWN_ESERVICE)),
-                new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi sul proprio e-service",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable),
-                new WebScenario<>("Verifica avviso di approvazione automatica scegliendo il proprio ente",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        page -> assertAlert(page, AgreementRequestDialog.DESCRIPTION_OWN_ESERVICE)),
-                new WebScenario<>("Verifica passaggio alla bozza scegliendo il proprio ente",
-                        page -> selectAndConfirm(page, DELEGATE),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().exists())
-                                .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica descrizione per il delegato sul proprio e-service",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE_OWN_ESERVICE)),
+                        new WebScenario<>("Verifica avviso delegante privo degli attributi del proprio e-service",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES_OWN_ESERVICE)),
+                        new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi sul proprio e-service",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable),
+                        new WebScenario<>("Verifica avviso di approvazione automatica scegliendo il proprio ente",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> assertAlert(page, AgreementRequestDialog.DESCRIPTION_OWN_ESERVICE)),
+                        new WebScenario<>("Verifica passaggio alla bozza scegliendo il proprio ente",
+                                page -> selectAndConfirm(page, DELEGATE),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().exists())
+                                        .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
+                ));
     }
 
     /**
@@ -248,15 +261,17 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> ownEServiceRequestDialogDelegatorWithAttributes() {
         EService eService = publishOwnEService(DELEGATOR, true);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica avviso attributi del delegante considerati sul proprio e-service",
-                        page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITH_ATTRIBUTES_OWN_ESERVICE)),
-                new WebScenario<>("Verifica passaggio alla bozza confermando un delegante con gli attributi sul proprio e-service",
-                        page -> selectAndConfirm(page, DELEGATOR),
-                        page -> Assertions.assertThat(page.agreementRequestDialog().exists())
-                                .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso attributi del delegante considerati sul proprio e-service",
+                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITH_ATTRIBUTES_OWN_ESERVICE)),
+                        new WebScenario<>("Verifica passaggio alla bozza confermando un delegante con gli attributi sul proprio e-service",
+                                page -> selectAndConfirm(page, DELEGATOR),
+                                page -> Assertions.assertThat(page.agreementRequestDialog().exists())
+                                        .as("Dialog di richiesta di fruizione dopo 'Conferma'").isFalse())
+                ));
     }
 
     //----------DOPPIO BOTTONE "Visualizza richiesta" + "Richiedi fruizione"---------
@@ -274,14 +289,16 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
         createApprovedDelegation(eService);
         interopJourney.withConsumer(DELEGATE, UserRole.ADMIN).linkAgreement(eService, AgreementState.ACTIVE);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta con richiesta attiva",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Richiedi fruizione con delegante senza richiesta",
-                        page -> {},
-                        page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta con richiesta attiva",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Richiedi fruizione con delegante senza richiesta",
+                                page -> {},
+                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT))
+                ));
     }
 
     //----------PIÙ RICHIESTE ATTIVE (dialog "Visualizza richiesta")---------
@@ -297,40 +314,42 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> activeAgreementsViewRequestDialog() {
         EService eService = publishEServiceWithRequests(AgreementState.ACTIVE, DELEGATOR, SECOND_DELEGATOR);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta con più richieste attive",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Richiedi fruizione con più richieste attive",
-                        page -> {},
-                        page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
-                new WebScenario<>("Verifica titolo del dialog Visualizza richiesta",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
-                new WebScenario<>("Verifica etichetta del campo ente fruitore nel dialog Visualizza richiesta",
-                        page -> page.openAgreementViewDialog(),
-                        page -> Assertions.assertThat(page.agreementViewDialog().consumerTenantInput().getLabelText())
-                                .as("Etichetta campo ente fruitore")
-                                .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
-                new WebScenario<>("Verifica bottone Annulla nel dialog Visualizza richiesta",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
-                new WebScenario<>("Verifica bottone Visualizza richiesta nel dialog",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().viewRequestButton().readAndAssert(AgreementRequestDialog.BTN_VIEW_REQUEST)),
-                new WebScenario<>("Verifica apertura della richiesta scegliendo l’ente nel dialog Visualizza richiesta",
-                        page -> {
-                            AgreementRequestDialog dialog = page.openAgreementViewDialog();
-                            dialog.selectConsumerTenant(DELEGATOR.getName());
-                            dialog.viewRequestButton().click();
-                        },
-                        page -> Assertions.assertThat(page.agreementViewDialog().exists())
-                                .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta con più richieste attive",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Richiedi fruizione con più richieste attive",
+                                page -> {},
+                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
+                        new WebScenario<>("Verifica titolo del dialog Visualizza richiesta",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
+                        new WebScenario<>("Verifica etichetta del campo ente fruitore nel dialog Visualizza richiesta",
+                                page -> page.openAgreementViewDialog(),
+                                page -> Assertions.assertThat(page.agreementViewDialog().consumerTenantInput().getLabelText())
+                                        .as("Etichetta campo ente fruitore")
+                                        .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
+                        new WebScenario<>("Verifica bottone Annulla nel dialog Visualizza richiesta",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
+                        new WebScenario<>("Verifica bottone Visualizza richiesta nel dialog",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().viewRequestButton().readAndAssert(AgreementRequestDialog.BTN_VIEW_REQUEST)),
+                        new WebScenario<>("Verifica apertura della richiesta scegliendo l’ente nel dialog Visualizza richiesta",
+                                page -> {
+                                    AgreementRequestDialog dialog = page.openAgreementViewDialog();
+                                    dialog.selectConsumerTenant(DELEGATOR.getName());
+                                    dialog.viewRequestButton().click();
+                                },
+                                page -> Assertions.assertThat(page.agreementViewDialog().exists())
+                                        .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
+                ));
     }
 
     //----------VERSIONE OBSOLETA (dialog "Aggiorna richiesta di fruizione")---------
@@ -344,49 +363,51 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> deprecatedVersionUpgradeDialogWithoutAttributes() {
         EService eService = publishDeprecatedVersionWithRequests();
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta sulla versione obsoleta",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Aggiorna a nuova versione sulla versione obsoleta",
-                        page -> {},
-                        page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                new WebScenario<>("Verifica avviso della versione obsoleta",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina").contains(EServiceDetailPage.ALERT_DEPRECATED_VERSION)),
-                new WebScenario<>("Verifica titolo del dialog Aggiorna richiesta",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().title().readAndAssert(AgreementRequestDialog.UPGRADE_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Aggiorna richiesta",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_UPGRADE)),
-                new WebScenario<>("Verifica etichetta del campo ente fruitore nel dialog Aggiorna richiesta",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> Assertions.assertThat(page.agreementUpgradeRequestDialog().consumerTenantInput().getLabelText())
-                                .as("Etichetta campo ente fruitore")
-                                .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
-                new WebScenario<>("Verifica bottone Annulla nel dialog Aggiorna richiesta",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
-                new WebScenario<>("Verifica bottone Aggiorna richiesta nel dialog prima della scelta dell’ente",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().upgradeRequestButton()
-                                .readAndAssert(AgreementRequestDialog.BTN_UPGRADE_REQUEST)),
-                new WebScenario<>("Verifica avviso delegante privo degli attributi della nuova versione",
-                        page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES_NEW_VERSION)),
-                new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi della nuova versione",
-                        page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertUpgradeConfirmNotClickable(page)),
-                new WebScenario<>("Verifica avviso delegato privo degli attributi della nuova versione",
-                        page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_SELF_WITHOUT_ATTRIBUTES_NEW_VERSION)),
-                new WebScenario<>("Verifica Conferma non cliccabile con delegato privo degli attributi della nuova versione",
-                        page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        page -> assertUpgradeConfirmNotClickable(page))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta sulla versione obsoleta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione sulla versione obsoleta",
+                                page -> {},
+                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso della versione obsoleta",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina").contains(EServiceDetailPage.ALERT_DEPRECATED_VERSION)),
+                        new WebScenario<>("Verifica titolo del dialog Aggiorna richiesta",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().title().readAndAssert(AgreementRequestDialog.UPGRADE_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Aggiorna richiesta",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_UPGRADE)),
+                        new WebScenario<>("Verifica etichetta del campo ente fruitore nel dialog Aggiorna richiesta",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> Assertions.assertThat(page.agreementUpgradeRequestDialog().consumerTenantInput().getLabelText())
+                                        .as("Etichetta campo ente fruitore")
+                                        .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
+                        new WebScenario<>("Verifica bottone Annulla nel dialog Aggiorna richiesta",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
+                        new WebScenario<>("Verifica bottone Aggiorna richiesta nel dialog prima della scelta dell’ente",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().upgradeRequestButton()
+                                        .readAndAssert(AgreementRequestDialog.BTN_UPGRADE_REQUEST)),
+                        new WebScenario<>("Verifica avviso delegante privo degli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES_NEW_VERSION)),
+                        new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertUpgradeConfirmNotClickable(page)),
+                        new WebScenario<>("Verifica avviso delegato privo degli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_SELF_WITHOUT_ATTRIBUTES_NEW_VERSION)),
+                        new WebScenario<>("Verifica Conferma non cliccabile con delegato privo degli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> assertUpgradeConfirmNotClickable(page))
+                ));
     }
 
     /**
@@ -398,21 +419,23 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> deprecatedVersionUpgradeDialogWithAttributes() {
         EService eService = publishDeprecatedVersionWithRequests(DELEGATOR, DELEGATE);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica avviso delegante in possesso degli attributi della nuova versione",
-                        page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
-                        page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITH_ATTRIBUTES_NEW_VERSION)),
-                new WebScenario<>("Verifica apertura dell’aggiornamento confermando un delegante con gli attributi",
-                        page -> upgradeSelectAndConfirm(page, DELEGATOR),
-                        page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
-                new WebScenario<>("Verifica assenza di avvisi con delegato in possesso degli attributi della nuova versione",
-                        page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                        page -> Assertions.assertThat(page.agreementUpgradeRequestDialog().alert().exists())
-                                .as("Alert del dialog").isFalse()),
-                new WebScenario<>("Verifica apertura dell’aggiornamento confermando il delegato con gli attributi",
-                        page -> upgradeSelectAndConfirm(page, DELEGATE),
-                        page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso delegante in possesso degli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITH_ATTRIBUTES_NEW_VERSION)),
+                        new WebScenario<>("Verifica apertura dell’aggiornamento confermando un delegante con gli attributi",
+                                page -> upgradeSelectAndConfirm(page, DELEGATOR),
+                                page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
+                        new WebScenario<>("Verifica assenza di avvisi con delegato in possesso degli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> Assertions.assertThat(page.agreementUpgradeRequestDialog().alert().exists())
+                                        .as("Alert del dialog").isFalse()),
+                        new WebScenario<>("Verifica apertura dell’aggiornamento confermando il delegato con gli attributi",
+                                page -> upgradeSelectAndConfirm(page, DELEGATE),
+                                page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE))
+                ));
     }
 
     /**
@@ -424,34 +447,36 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> archivingDeprecatedVersionUpgradeDialog() {
         EService eService = publishArchivingDeprecatedVersionWithRequests();
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica etichetta in archiviazione della versione per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
-                new WebScenario<>("Verifica bottone Aggiorna a nuova versione sulla versione in archiviazione",
-                        page -> {},
-                        page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                new WebScenario<>("Verifica link Vedi ultima versione sulla versione in archiviazione per il fruitore",
-                        page -> {},
-                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Verifica avviso di versione in archiviazione per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_VERSION_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica titolo del dialog Aggiorna richiesta sulla versione in archiviazione",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().title().readAndAssert(AgreementRequestDialog.UPGRADE_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Aggiorna richiesta sulla versione in archiviazione",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_UPGRADE)),
-                new WebScenario<>("Verifica bottone Aggiorna richiesta nel dialog sulla versione in archiviazione",
-                        page -> page.openAgreementUpgradeRequestDialog(),
-                        page -> page.agreementUpgradeRequestDialog().upgradeRequestButton()
-                                .readAndAssert(AgreementRequestDialog.BTN_UPGRADE_REQUEST))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica etichetta in archiviazione della versione per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
+                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione sulla versione in archiviazione",
+                                page -> {},
+                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
+                        new WebScenario<>("Verifica link Vedi ultima versione sulla versione in archiviazione per il fruitore",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                        new WebScenario<>("Verifica avviso di versione in archiviazione per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_VERSION_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica titolo del dialog Aggiorna richiesta sulla versione in archiviazione",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().title().readAndAssert(AgreementRequestDialog.UPGRADE_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Aggiorna richiesta sulla versione in archiviazione",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_UPGRADE)),
+                        new WebScenario<>("Verifica bottone Aggiorna richiesta nel dialog sulla versione in archiviazione",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> page.agreementUpgradeRequestDialog().upgradeRequestButton()
+                                        .readAndAssert(AgreementRequestDialog.BTN_UPGRADE_REQUEST))
+                ));
     }
 
     /**
@@ -464,34 +489,36 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> suspendedVersionViewRequestDialog() {
         EService eService = publishSuspendedVersionWithRequests();
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta sulla versione sospesa",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica avviso di versione sospesa per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.contains(EServiceDetailPage.ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT))),
-                new WebScenario<>("Verifica titolo del dialog Visualizza richiesta sulla versione sospesa",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta sulla versione sospesa",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
-                new WebScenario<>("Verifica bottone Visualizza richiesta nel dialog sulla versione sospesa",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().viewRequestButton().readAndAssert(AgreementRequestDialog.BTN_VIEW_REQUEST)),
-                new WebScenario<>("Verifica apertura della richiesta dal dialog sulla versione sospesa",
-                        page -> {
-                            AgreementRequestDialog dialog = page.openAgreementViewDialog();
-                            dialog.selectConsumerTenant(DELEGATOR.getName());
-                            dialog.viewRequestButton().click();
-                        },
-                        page -> Assertions.assertThat(page.agreementViewDialog().exists())
-                                .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta sulla versione sospesa",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso di versione sospesa per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.contains(EServiceDetailPage.ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT))),
+                        new WebScenario<>("Verifica titolo del dialog Visualizza richiesta sulla versione sospesa",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta sulla versione sospesa",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
+                        new WebScenario<>("Verifica bottone Visualizza richiesta nel dialog sulla versione sospesa",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().viewRequestButton().readAndAssert(AgreementRequestDialog.BTN_VIEW_REQUEST)),
+                        new WebScenario<>("Verifica apertura della richiesta dal dialog sulla versione sospesa",
+                                page -> {
+                                    AgreementRequestDialog dialog = page.openAgreementViewDialog();
+                                    dialog.selectConsumerTenant(DELEGATOR.getName());
+                                    dialog.viewRequestButton().click();
+                                },
+                                page -> Assertions.assertThat(page.agreementViewDialog().exists())
+                                        .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
+                ));
     }
 
     /**
@@ -505,38 +532,40 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> archivingEServiceViewRequestDialog() {
         EService eService = publishArchivingEServiceWithRequests();
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta sull’e-service in archiviazione",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica etichetta in archiviazione sull’e-service in archiviazione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
-                new WebScenario<>("Verifica avviso di e-service in archiviazione per il fruitore con più richieste",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica titolo del dialog Visualizza richiesta sull’e-service in archiviazione",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta sull’e-service in archiviazione",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
-                new WebScenario<>("Verifica bottone Visualizza richiesta nel dialog sull’e-service in archiviazione",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().viewRequestButton().readAndAssert(AgreementRequestDialog.BTN_VIEW_REQUEST)),
-                new WebScenario<>("Verifica apertura della richiesta dal dialog sull’e-service in archiviazione",
-                        page -> {
-                            AgreementRequestDialog dialog = page.openAgreementViewDialog();
-                            dialog.selectConsumerTenant(DELEGATOR.getName());
-                            dialog.viewRequestButton().click();
-                        },
-                        page -> Assertions.assertThat(page.agreementViewDialog().exists())
-                                .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta sull’e-service in archiviazione",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica etichetta in archiviazione sull’e-service in archiviazione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
+                        new WebScenario<>("Verifica avviso di e-service in archiviazione per il fruitore con più richieste",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica titolo del dialog Visualizza richiesta sull’e-service in archiviazione",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta sull’e-service in archiviazione",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
+                        new WebScenario<>("Verifica bottone Visualizza richiesta nel dialog sull’e-service in archiviazione",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().viewRequestButton().readAndAssert(AgreementRequestDialog.BTN_VIEW_REQUEST)),
+                        new WebScenario<>("Verifica apertura della richiesta dal dialog sull’e-service in archiviazione",
+                                page -> {
+                                    AgreementRequestDialog dialog = page.openAgreementViewDialog();
+                                    dialog.selectConsumerTenant(DELEGATOR.getName());
+                                    dialog.viewRequestButton().click();
+                                },
+                                page -> Assertions.assertThat(page.agreementViewDialog().exists())
+                                        .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
+                ));
     }
 
     /**
@@ -550,38 +579,40 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> archivingEServiceDeprecatedVersionViewRequestDialog() {
         EService eService = publishArchivingEServiceDeprecatedVersionWithRequests();
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta sulla versione obsoleta di e-service in archiviazione",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica link Vedi ultima versione sulla versione obsoleta di e-service in archiviazione",
-                        page -> {},
-                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta di e-service in archiviazione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
-                new WebScenario<>("Verifica avviso sulla versione obsoleta di e-service in archiviazione per il fruitore con più richieste",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica titolo del dialog Visualizza richiesta sulla versione obsoleta di e-service in archiviazione",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta sulla versione obsoleta di e-service in archiviazione",
-                        page -> page.openAgreementViewDialog(),
-                        page -> page.agreementViewDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
-                new WebScenario<>("Verifica apertura della richiesta dal dialog sulla versione obsoleta di e-service in archiviazione",
-                        page -> {
-                            AgreementRequestDialog dialog = page.openAgreementViewDialog();
-                            dialog.selectConsumerTenant(DELEGATOR.getName());
-                            dialog.viewRequestButton().click();
-                        },
-                        page -> Assertions.assertThat(page.agreementViewDialog().exists())
-                                .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta sulla versione obsoleta di e-service in archiviazione",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica link Vedi ultima versione sulla versione obsoleta di e-service in archiviazione",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                        new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta di e-service in archiviazione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
+                        new WebScenario<>("Verifica avviso sulla versione obsoleta di e-service in archiviazione per il fruitore con più richieste",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica titolo del dialog Visualizza richiesta sulla versione obsoleta di e-service in archiviazione",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().title().readAndAssert(AgreementRequestDialog.VIEW_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Visualizza richiesta sulla versione obsoleta di e-service in archiviazione",
+                                page -> page.openAgreementViewDialog(),
+                                page -> page.agreementViewDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_VIEW)),
+                        new WebScenario<>("Verifica apertura della richiesta dal dialog sulla versione obsoleta di e-service in archiviazione",
+                                page -> {
+                                    AgreementRequestDialog dialog = page.openAgreementViewDialog();
+                                    dialog.selectConsumerTenant(DELEGATOR.getName());
+                                    dialog.viewRequestButton().click();
+                                },
+                                page -> Assertions.assertThat(page.agreementViewDialog().exists())
+                                        .as("Dialog 'Visualizza richiesta' dopo il click su 'Visualizza richiesta'").isFalse())
+                ));
     }
 
     private static void upgradeSelectAndConfirm(EServiceDetailPage page, Tenant consumer) {
@@ -613,31 +644,33 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> activeAndDraftRequestsActionsMenu() {
         EService eService = publishEServiceWithActiveAndDraftRequests();
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica pulsante principale Visualizza richiesta con tre azioni",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica voce Richiedi fruizione nel menu delle azioni",
-                        page -> {},
-                        page -> Assertions.assertThat(page.openActionsMenuAndReadItems())
-                                .as("Voci del menu delle azioni").contains(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
-                new WebScenario<>("Verifica voce Completa richiesta nel menu delle azioni",
-                        page -> {},
-                        page -> Assertions.assertThat(page.openActionsMenuAndReadItems())
-                                .as("Voci del menu delle azioni").contains(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
-                new WebScenario<>("Verifica assenza del pulsante separato Richiedi fruizione con tre azioni",
-                        page -> {},
-                        page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Pulsante separato 'Richiedi fruizione'").isFalse()),
-                new WebScenario<>("Verifica assenza del pulsante separato Completa richiesta con tre azioni",
-                        page -> {},
-                        page -> Assertions.assertThat(page.completeAgreementButton().exists())
-                                .as("Pulsante separato 'Completa richiesta'").isFalse()),
-                new WebScenario<>("Verifica apertura del dialog di richiesta da Richiedi fruizione nel menu",
-                        page -> page.clickActionsMenuItem(EServiceDetailPage.BTN_REQUEST_AGREEMENT),
-                        page -> page.agreementRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica pulsante principale Visualizza richiesta con tre azioni",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica voce Richiedi fruizione nel menu delle azioni",
+                                page -> {},
+                                page -> Assertions.assertThat(page.openActionsMenuAndReadItems())
+                                        .as("Voci del menu delle azioni").contains(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
+                        new WebScenario<>("Verifica voce Completa richiesta nel menu delle azioni",
+                                page -> {},
+                                page -> Assertions.assertThat(page.openActionsMenuAndReadItems())
+                                        .as("Voci del menu delle azioni").contains(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
+                        new WebScenario<>("Verifica assenza del pulsante separato Richiedi fruizione con tre azioni",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Pulsante separato 'Richiedi fruizione'").isFalse()),
+                        new WebScenario<>("Verifica assenza del pulsante separato Completa richiesta con tre azioni",
+                                page -> {},
+                                page -> Assertions.assertThat(page.completeAgreementButton().exists())
+                                        .as("Pulsante separato 'Completa richiesta'").isFalse()),
+                        new WebScenario<>("Verifica apertura del dialog di richiesta da Richiedi fruizione nel menu",
+                                page -> page.clickActionsMenuItem(EServiceDetailPage.BTN_REQUEST_AGREEMENT),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE))
+                ));
     }
 
     //----------RICHIESTE IN BOZZA ("Completa richiesta" + "Richiedi fruizione")---------
@@ -653,18 +686,20 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> draftRequestDialogDelegateWithOneDraft() {
         EService eService = publishEServiceWithRequests(AgreementState.DRAFT, null, DELEGATOR);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Completa richiesta con una richiesta in bozza",
-                        page -> {},
-                        page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Richiedi fruizione con una richiesta in bozza",
-                        page -> {},
-                        page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
-                new WebScenario<>("Verifica descrizione per il delegato con una richiesta in bozza",
-                        page -> page.openAgreementRequestDialog(),
-                        page -> page.agreementRequestDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE))
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Completa richiesta con una richiesta in bozza",
+                                page -> {},
+                                page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Richiedi fruizione con una richiesta in bozza",
+                                page -> {},
+                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
+                        new WebScenario<>("Verifica descrizione per il delegato con una richiesta in bozza",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE))
+                ));
     }
 
     /**
@@ -677,40 +712,42 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     Stream<DynamicTest> draftRequestDialogDelegateWithDrafts() {
         EService eService = publishEServiceWithRequests(AgreementState.DRAFT, DELEGATOR, SECOND_DELEGATOR);
 
-        return onCatalogDetail(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Completa richiesta con più richieste in bozza",
-                        page -> {},
-                        page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Richiedi fruizione con più richieste in bozza",
-                        page -> {},
-                        page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
-                new WebScenario<>("Verifica titolo del dialog Completa richiesta",
-                        page -> page.openAgreementCompletionDialog(),
-                        page -> page.agreementCompletionDialog().title().readAndAssert(AgreementRequestDialog.COMPLETE_TITLE)),
-                new WebScenario<>("Verifica descrizione del dialog Completa richiesta",
-                        page -> page.openAgreementCompletionDialog(),
-                        page -> page.agreementCompletionDialog().description()
-                                .readAndAssert(AgreementRequestDialog.DESCRIPTION_COMPLETE)),
-                new WebScenario<>("Verifica etichetta del campo ente fruitore nel dialog Completa richiesta",
-                        page -> page.openAgreementCompletionDialog(),
-                        page -> Assertions.assertThat(page.agreementCompletionDialog().consumerTenantInput().getLabelText())
-                                .as("Etichetta campo ente fruitore")
-                                .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
-                new WebScenario<>("Verifica bottone Annulla nel dialog Completa richiesta",
-                        page -> page.openAgreementCompletionDialog(),
-                        page -> page.agreementCompletionDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
-                new WebScenario<>("Verifica bottone Conferma nel dialog Completa richiesta",
-                        page -> page.openAgreementCompletionDialog(),
-                        page -> page.agreementCompletionDialog().confirmButton().readAndAssert(AgreementRequestDialog.BTN_CONFIRM)),
-                new WebScenario<>("Verifica apertura della bozza esistente confermando il dialog Completa richiesta",
-                        page -> {
-                            AgreementRequestDialog dialog = page.openAgreementCompletionDialog();
-                            dialog.selectConsumerTenant(DELEGATOR.getName());
-                            dialog.confirmButton().click();
-                        },
-                        page -> Assertions.assertThat(page.agreementCompletionDialog().exists())
-                                .as("Dialog 'Completa richiesta' dopo 'Conferma'").isFalse())
-        ));
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Completa richiesta con più richieste in bozza",
+                                page -> {},
+                                page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Richiedi fruizione con più richieste in bozza",
+                                page -> {},
+                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
+                        new WebScenario<>("Verifica titolo del dialog Completa richiesta",
+                                page -> page.openAgreementCompletionDialog(),
+                                page -> page.agreementCompletionDialog().title().readAndAssert(AgreementRequestDialog.COMPLETE_TITLE)),
+                        new WebScenario<>("Verifica descrizione del dialog Completa richiesta",
+                                page -> page.openAgreementCompletionDialog(),
+                                page -> page.agreementCompletionDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_COMPLETE)),
+                        new WebScenario<>("Verifica etichetta del campo ente fruitore nel dialog Completa richiesta",
+                                page -> page.openAgreementCompletionDialog(),
+                                page -> Assertions.assertThat(page.agreementCompletionDialog().consumerTenantInput().getLabelText())
+                                        .as("Etichetta campo ente fruitore")
+                                        .startsWith(AgreementRequestDialog.CONSUMER_TENANT_LABEL)),
+                        new WebScenario<>("Verifica bottone Annulla nel dialog Completa richiesta",
+                                page -> page.openAgreementCompletionDialog(),
+                                page -> page.agreementCompletionDialog().cancelButton().readAndAssert(AgreementRequestDialog.BTN_CANCEL)),
+                        new WebScenario<>("Verifica bottone Conferma nel dialog Completa richiesta",
+                                page -> page.openAgreementCompletionDialog(),
+                                page -> page.agreementCompletionDialog().confirmButton().readAndAssert(AgreementRequestDialog.BTN_CONFIRM)),
+                        new WebScenario<>("Verifica apertura della bozza esistente confermando il dialog Completa richiesta",
+                                page -> {
+                                    AgreementRequestDialog dialog = page.openAgreementCompletionDialog();
+                                    dialog.selectConsumerTenant(DELEGATOR.getName());
+                                    dialog.confirmButton().click();
+                                },
+                                page -> Assertions.assertThat(page.agreementCompletionDialog().exists())
+                                        .as("Dialog 'Completa richiesta' dopo 'Conferma'").isFalse())
+                ));
     }
 
     private static void selectAndConfirm(EServiceDetailPage page, Tenant consumer) {
@@ -951,15 +988,22 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
         return entityStore.getLastOrThrow(EService.class);
     }
 
+    private WebContractStages.UserStage asDelegate() {
+        return webContractValidator.as(User.getTenantAdmin(DELEGATE), DELEGATE);
+    }
+
     /**
-     * Apre il dettaglio della versione 1 (obsoleta, sospesa o in archiviazione) invece della versione attiva.
+     * Parametri di path del dettaglio della versione 1 (obsoleta, sospesa o in archiviazione) invece della versione attiva.
      */
-    private Stream<DynamicTest> onFirstVersion(EService eService, Stream<WebScenario<EServiceDetailPage>> scenarios) {
-        return webContractValidator
-                .as(User.getTenantAdmin(DELEGATE), DELEGATE)
-                .on(EServiceDetailPage.class, eService.getId().toString(),
-                        eService.getDescriptorOrThrow(1).getId().toString())
-                .tests(scenarios);
+    private static String[] firstVersionPath(EService eService) {
+        return new String[]{eService.getId().toString(), eService.getDescriptorOrThrow(1).getId().toString()};
+    }
+
+    /**
+     * Parametri di path del dettaglio della versione attiva.
+     */
+    private static String[] activeVersionPath(EService eService) {
+        return new String[]{eService.getId().toString(), eService.getActiveDescriptor().getId().toString()};
     }
 
     private void createApprovedDelegation(EService eService) {
@@ -979,13 +1023,5 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
                 .withConsumer(DELEGATE, UserRole.ADMIN)
                 .approveConsumerDelegation(delegation.getRef());
         return delegation;
-    }
-
-    private Stream<DynamicTest> onCatalogDetail(EService eService, Stream<WebScenario<EServiceDetailPage>> scenarios) {
-        return webContractValidator
-                .as(User.getTenantAdmin(DELEGATE), DELEGATE)
-                .on(EServiceDetailPage.class, eService.getId().toString(),
-                        eService.getActiveDescriptor().getId().toString())
-                .tests(scenarios);
     }
 }

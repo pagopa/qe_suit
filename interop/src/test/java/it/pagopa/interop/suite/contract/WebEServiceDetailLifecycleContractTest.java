@@ -1,6 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.application.context.EntityStore;
+import it.pagopa.infrastructure.contract.browser.WebContractStages;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
@@ -66,14 +67,16 @@ public class WebEServiceDetailLifecycleContractTest {
                 .bringEServiceDescriptorToState(published, 1, EServiceDescriptorState.SUSPENDED);
         EService eService = entityStore.getLastOrThrow(EService.class);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica avviso versione sospesa che blocca nuove richieste",
-                        page -> {},
-                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_SUSPENDED_NO_NEW_REQUESTS_FRAGMENT)),
-                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
-                        page -> {},
-                        page -> assertRequestAgreementAbsent(page))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso versione sospesa che blocca nuove richieste",
+                                page -> {},
+                                page -> assertAlertContains(page, EServiceDetailPage.ALERT_SUSPENDED_NO_NEW_REQUESTS_FRAGMENT)),
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
+                                page -> {},
+                                page -> assertRequestAgreementAbsent(page))
+                ));
     }
 
     //----------versione sospesa, con richiesta---------
@@ -86,14 +89,16 @@ public class WebEServiceDetailLifecycleContractTest {
                 .bringEServiceDescriptorToState(published, 1, EServiceDescriptorState.SUSPENDED);
         EService eService = entityStore.getLastOrThrow(EService.class);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica avviso versione sospesa che blocca lo scambio di dati",
-                        page -> {},
-                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso versione sospesa che blocca lo scambio di dati",
+                                page -> {},
+                                page -> assertAlertContains(page, EServiceDetailPage.ALERT_SUSPENDED_NO_DATA_EXCHANGE_FRAGMENT))
+                ));
     }
 
     //----------e-service in archiviazione, nessuna richiesta---------
@@ -104,27 +109,29 @@ public class WebEServiceDetailLifecycleContractTest {
         interopJourney.withProducer(PRODUCER, UserRole.ADMIN).archiveEService(GracePeriodDays.NUMBER_30);
         EService eService = entityStore.getLastOrThrow(EService.class);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica avviso e-service in archiviazione che blocca nuove richieste",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
-                                        && message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
-                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
-                        page -> {},
-                        page -> assertRequestAgreementAbsent(page)),
-                // Non fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
-                new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per un non fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica etichetta in archiviazione della versione attiva per un non fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso e-service in archiviazione che blocca nuove richieste",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
+                                                && message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
+                                page -> {},
+                                page -> assertRequestAgreementAbsent(page)),
+                        // Non fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
+                        new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per un non fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica etichetta in archiviazione della versione attiva per un non fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
+                ));
     }
 
     //----------e-service in archiviazione, con richiesta---------
@@ -136,27 +143,29 @@ public class WebEServiceDetailLifecycleContractTest {
         interopJourney.withProducer(PRODUCER, UserRole.ADMIN).archiveEService(GracePeriodDays.NUMBER_30);
         EService eService = entityStore.getLastOrThrow(EService.class);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica avviso e-service in archiviazione senza blocco della richiesta esistente",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
-                                        && !message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
-                // Fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
-                new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica etichetta in archiviazione della versione attiva per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso e-service in archiviazione senza blocco della richiesta esistente",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)
+                                                && !message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
+                        // Fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
+                        new WebScenario<>("Verifica testo completo dell’avviso di e-service in archiviazione per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica etichetta in archiviazione della versione attiva per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
+                ));
     }
 
     //----------versione obsoleta di e-service in archiviazione, nessuna richiesta---------
@@ -167,24 +176,26 @@ public class WebEServiceDetailLifecycleContractTest {
         interopJourney.withConsumer(OTHER_CONSUMER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
         EService eService = publishSecondVersionAndArchive(published);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica link Vedi ultima versione",
-                        page -> {},
-                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Verifica avviso e-service in archiviazione",
-                        page -> {},
-                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
-                // Non fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
-                new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per un non fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta per un non fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica link Vedi ultima versione",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                        new WebScenario<>("Verifica avviso e-service in archiviazione",
+                                page -> {},
+                                page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
+                        // Non fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
+                        new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per un non fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_NOT_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta per un non fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
+                ));
     }
 
     //----------versione obsoleta di e-service in archiviazione, con richiesta---------
@@ -195,27 +206,29 @@ public class WebEServiceDetailLifecycleContractTest {
         interopJourney.withConsumer(PORTAL_USER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
         EService eService = publishSecondVersionAndArchive(published);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica link Vedi ultima versione",
-                        page -> {},
-                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Verifica avviso e-service in archiviazione",
-                        page -> {},
-                        page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
-                // Fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
-                new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta per il fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica link Vedi ultima versione",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                        new WebScenario<>("Verifica avviso e-service in archiviazione",
+                                page -> {},
+                                page -> assertAlertContains(page, EServiceDetailPage.ALERT_ESERVICE_ARCHIVING_FRAGMENT)),
+                        // Fruitore: testo completo dell'avviso ed etichetta "in archiviazione"
+                        new WebScenario<>("Verifica testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_ESERVICE_DEPRECATED_VERSION_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica etichetta in archiviazione sulla versione obsoleta per il fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING))
+                ));
     }
 
     //----------versione obsoleta in archiviazione, non fruitore---------
@@ -230,24 +243,26 @@ public class WebEServiceDetailLifecycleContractTest {
         interopJourney.withConsumer(OTHER_CONSUMER, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
         EService eService = publishSecondVersionAndArchiveFirst(published);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica etichetta in archiviazione della versione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChipTexts())
-                                .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
-                new WebScenario<>("Verifica link Vedi ultima versione sulla versione in archiviazione",
-                        page -> {},
-                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
-                new WebScenario<>("Verifica avviso di versione in archiviazione per un non fruitore",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_VERSION_NOT_CONSUMER_PATTERN))),
-                new WebScenario<>("Verifica assenza di Richiedi fruizione sulla versione in archiviazione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Pulsante 'Richiedi fruizione'").isFalse())
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica etichetta in archiviazione della versione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChipTexts())
+                                        .as("Etichette della versione").contains(EServiceDetailPage.VERSION_STATE_ARCHIVING)),
+                        new WebScenario<>("Verifica link Vedi ultima versione sulla versione in archiviazione",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION)),
+                        new WebScenario<>("Verifica avviso di versione in archiviazione per un non fruitore",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(alert -> alert.matches(EServiceDetailPage.ALERT_ARCHIVING_VERSION_NOT_CONSUMER_PATTERN))),
+                        new WebScenario<>("Verifica assenza di Richiedi fruizione sulla versione in archiviazione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Pulsante 'Richiedi fruizione'").isFalse())
+                ));
     }
 
     /**
@@ -289,12 +304,14 @@ public class WebEServiceDetailLifecycleContractTest {
                 .bringEServiceDescriptorToState(published, 1, EServiceDescriptorState.SUSPENDED);
         EService eService = entityStore.getLastOrThrow(EService.class);
 
-        return onFirstVersion(eService, Stream.of(
-                new WebScenario<>("Verifica stato sospeso della versione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.versionStateChip().text().read()).as("Stato della versione")
-                                .isEqualTo(EServiceDetailPage.VERSION_STATE_SUSPENDED))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica stato sospeso della versione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.versionStateChip().text().read()).as("Stato della versione")
+                                        .isEqualTo(EServiceDetailPage.VERSION_STATE_SUSPENDED))
+                ));
     }
 
     //==========SUPPORTO==========
@@ -328,15 +345,15 @@ public class WebEServiceDetailLifecycleContractTest {
         return entityStore.getLastOrThrow(EService.class);
     }
 
+    private WebContractStages.UserStage asPortalUser() {
+        return webContractValidator.as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER);
+    }
+
     /**
-     * Apre il dettaglio della versione 1 (unica versione o versione obsoleta).
+     * Parametri di path del dettaglio della versione 1 (unica versione o versione obsoleta).
      */
-    private Stream<DynamicTest> onFirstVersion(EService eService, Stream<WebScenario<EServiceDetailPage>> scenarios) {
-        return webContractValidator
-                .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
-                .on(EServiceDetailPage.class, eService.getId().toString(),
-                        eService.getDescriptorOrThrow(1).getId().toString())
-                .tests(scenarios);
+    private static String[] firstVersionPath(EService eService) {
+        return new String[]{eService.getId().toString(), eService.getDescriptorOrThrow(1).getId().toString()};
     }
 
     private static void assertAlertContains(EServiceDetailPage page, String fragment) {

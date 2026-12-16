@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.infrastructure.contract.browser.WebContractStages;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.mocking.ApiMock;
 import it.pagopa.infrastructure.suit.mocking.ApiMockBuilder;
@@ -89,14 +90,16 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica dettaglio con richiesta di fruizione in bozza")
     Stream<DynamicTest> draftAgreement() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica bottone Completa richiesta",
-                        page -> {},
-                        page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
-                new WebScenario<>("Verifica presenza del bottone Richiedi fruizione",
-                        page -> {},
-                        page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Completa richiesta",
+                                page -> {},
+                                page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
+                        new WebScenario<>("Verifica presenza del bottone Richiedi fruizione",
+                                page -> {},
+                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT))
+                ));
     }
 
     //----------richiesta attiva---------
@@ -104,15 +107,17 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica dettaglio con richiesta di fruizione attiva")
     Stream<DynamicTest> activeAgreement() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Bottone Richiedi fruizione").isFalse())
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Bottone Richiedi fruizione").isFalse())
+                ));
     }
 
     //----------versione obsoleta, richiesta aggiornabile---------
@@ -120,29 +125,31 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica dettaglio con richiesta aggiornabile a nuova versione")
     Stream<DynamicTest> upgradableAgreement() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica bottone Visualizza richiesta",
-                        page -> {},
-                        page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
-                        page -> {},
-                        page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                new WebScenario<>("Verifica avviso nuova versione disponibile",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_NEW_VERSION_AVAILABLE_FRAGMENT))),
-                new WebScenario<>("Verifica apertura del dialog di aggiornamento della richiesta",
-                        page -> page.upgradeAgreementButton().click(),
-                        page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
-                new WebScenario<>("Verifica azioni Annulla e Aggiorna nel dialog di aggiornamento",
-                        page -> page.upgradeAgreementButton().click(),
-                        page -> {
-                            AgreementUpgradeDialog dialog = page.agreementUpgradeDialog();
-                            dialog.cancelButton().readAndAssert(AgreementUpgradeDialog.BTN_CANCEL);
-                            dialog.upgradeButton().readAndAssert(AgreementUpgradeDialog.BTN_UPGRADE);
-                        })
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
+                                page -> {},
+                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso nuova versione disponibile",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_NEW_VERSION_AVAILABLE_FRAGMENT))),
+                        new WebScenario<>("Verifica apertura del dialog di aggiornamento della richiesta",
+                                page -> page.upgradeAgreementButton().click(),
+                                page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
+                        new WebScenario<>("Verifica azioni Annulla e Aggiorna nel dialog di aggiornamento",
+                                page -> page.upgradeAgreementButton().click(),
+                                page -> {
+                                    AgreementUpgradeDialog dialog = page.agreementUpgradeDialog();
+                                    dialog.cancelButton().readAndAssert(AgreementUpgradeDialog.BTN_CANCEL);
+                                    dialog.upgradeButton().readAndAssert(AgreementUpgradeDialog.BTN_UPGRADE);
+                                })
+                ));
     }
 
     //----------versione in archiviazione, nessuna richiesta---------
@@ -150,20 +157,22 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica dettaglio di versione in archiviazione senza richiesta")
     Stream<DynamicTest> archivingVersionWithoutAgreement() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica avviso di archiviazione che blocca nuove richieste",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
-                new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.agreementButton().exists())
-                                .as("Bottone Richiedi fruizione").isFalse()),
-                new WebScenario<>("Verifica link Vedi ultima versione",
-                        page -> {},
-                        page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica avviso di archiviazione che blocca nuove richieste",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_NO_NEW_REQUESTS_FRAGMENT))),
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Bottone Richiedi fruizione").isFalse()),
+                        new WebScenario<>("Verifica link Vedi ultima versione",
+                                page -> {},
+                                page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION))
+                ));
     }
 
     //----------versione in archiviazione, richiesta aggiornabile---------
@@ -171,16 +180,18 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica dettaglio di versione in archiviazione con richiesta aggiornabile")
     Stream<DynamicTest> archivingVersionWithUpgradableAgreement() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
-                        page -> {},
-                        page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                new WebScenario<>("Verifica avviso di archiviazione che rimanda alla nuova versione",
-                        page -> {},
-                        page -> Assertions.assertThat(page.alertMessages())
-                                .as("Avvisi della pagina")
-                                .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_ONLY_NEW_VERSION_FRAGMENT)))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
+                                page -> {},
+                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso di archiviazione che rimanda alla nuova versione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_ONLY_NEW_VERSION_FRAGMENT)))
+                ));
     }
 
     //----------Requisiti di accesso: requisito certificato posseduto (verde)---------
@@ -188,15 +199,17 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica requisito certificato posseduto (stato verde)")
     Stream<DynamicTest> certifiedRequirementOwned() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica messaggio attributo posseduto (verde)",
-                        EServiceDetailPage::openEntryRequirementsTab,
-                        page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_SATISFIED_HINT)),
-                new WebScenario<>("Verifica segno solo sull’attributo posseduto",
-                        EServiceDetailPage::openEntryRequirementsTab,
-                        page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
-                                .as("Segni degli attributi posseduti").hasSize(1))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica messaggio attributo posseduto (verde)",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_SATISFIED_HINT)),
+                        new WebScenario<>("Verifica segno solo sull’attributo posseduto",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
+                                        .as("Segni degli attributi posseduti").hasSize(1))
+                ));
     }
 
     //----------Requisiti di accesso: requisito certificato non posseduto (rosso)---------
@@ -204,15 +217,17 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica requisito certificato non posseduto (stato rosso)")
     Stream<DynamicTest> certifiedRequirementMissing() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica messaggio nessun attributo posseduto (rosso)",
-                        EServiceDetailPage::openEntryRequirementsTab,
-                        page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_MISSING_HINT)),
-                new WebScenario<>("Verifica nessun attributo segnato come posseduto",
-                        EServiceDetailPage::openEntryRequirementsTab,
-                        page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
-                                .as("Segni degli attributi posseduti").isEmpty())
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica messaggio nessun attributo posseduto (rosso)",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_MISSING_HINT)),
+                        new WebScenario<>("Verifica nessun attributo segnato come posseduto",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
+                                        .as("Segni degli attributi posseduti").isEmpty())
+                ));
     }
 
     //----------Requisiti di accesso: requisito verificato da verificare (giallo)---------
@@ -220,15 +235,17 @@ public class WebEServiceDetailMockContractTest {
     @TestFactory
     @DisplayName("Verifica requisito verificato da verificare (stato giallo)")
     Stream<DynamicTest> verifiedRequirementToVerify() {
-        return onDetail(V1, Stream.of(
-                new WebScenario<>("Verifica messaggio attributi da verificare dall’erogatore (giallo)",
-                        EServiceDetailPage::openEntryRequirementsTab,
-                        page -> Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
-                                .extracting(card -> card.read())
-                                .as("Card dei requisiti")
-                                .anyMatch(text -> text.contains(EServiceEntryRequirementsPanel.VERIFIED_REQUIREMENT_LABEL)
-                                        && text.contains(EServiceEntryRequirementsPanel.REQUIREMENT_TO_VERIFY_HINT_FRAGMENT)))
-        ));
+        return asPortalUser()
+                .on(EServiceDetailPage.class, detailPath(V1))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica messaggio attributi da verificare dall’erogatore (giallo)",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
+                                        .extracting(card -> card.read())
+                                        .as("Card dei requisiti")
+                                        .anyMatch(text -> text.contains(EServiceEntryRequirementsPanel.VERIFIED_REQUIREMENT_LABEL)
+                                                && text.contains(EServiceEntryRequirementsPanel.REQUIREMENT_TO_VERIFY_HINT_FRAGMENT)))
+                ));
     }
 
     private static void assertRequirementHint(EServiceDetailPage page, String hint) {
@@ -238,11 +255,15 @@ public class WebEServiceDetailMockContractTest {
                 .anyMatch(text -> text.contains(hint));
     }
 
-    private Stream<DynamicTest> onDetail(UUID descriptorId, Stream<WebScenario<EServiceDetailPage>> scenarios) {
-        return webContractValidator
-                .as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER)
-                .on(EServiceDetailPage.class, ESERVICE_ID.toString(), descriptorId.toString())
-                .tests(scenarios);
+    private WebContractStages.UserStage asPortalUser() {
+        return webContractValidator.as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER);
+    }
+
+    /**
+     * Parametri di path del dettaglio della versione indicata dell'e-service simulato.
+     */
+    private static String[] detailPath(UUID descriptorId) {
+        return new String[]{ESERVICE_ID.toString(), descriptorId.toString()};
     }
 
     //==========MOCK==========
