@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP]-2.26.0'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19844'
   data_ora: '2026-12-15T14:06:56Z'
   durata: 00:04:06
   numero_ko: 7
@@ -29,8 +29,9 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$5(WebConsumerAgreementsListPageContractTest.java:90)
-  procedure: ''
-  result: ''
+  procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttua. 
+  A valle dell aggiornamento del componente l'errore non si verifica."
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
@@ -50,8 +51,9 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
-  procedure: ''
-  result: ''
+  procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttua. 
+  A valle dell aggiornamento del componente l'errore non si verifica."
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page
@@ -71,8 +73,9 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$10(WebAgreementProducerPageContractTest.java:94)
-  procedure: ''
-  result: ''
+  procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttua. 
+  A valle dell aggiornamento del componente l'errore non si verifica."
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerKeychainDetailsPageContractTest::producerKeychainDetailsPageContract::Producer keychain details
@@ -85,8 +88,11 @@ ko:
     Expecting value to be true but was false
     at WebProducerKeychainDetailsPageContractTest.assertEditNameAndDescription(WebProducerKeychainDetailsPageContractTest.java:242)
     	at it.pagopa.interop.suite.contract.WebProducerKeychainDetailsPageContractTest.lambda$producerKeychainDetailsScenario$2(WebProducerKeychainDetailsPageContractTest.java:162)
-  procedure: ''
-  result: ''
+  procedure: "Il test è stato rieseguito in locale ed è emersa una mancanza di coerenza nei risultati. In particolare viene segnalata la mancanza di un campo piuttosto che un altro: 
+   org.opentest4j.AssertionFailedError: [HDR-06: Edit name and description button visible] Expecting value to be true but was false
+   org.opentest4j.AssertionFailedError: [ProducerKeychainEditNameAndDescriptionSection title visible] Expecting value to be true but was false
+   org.opentest4j.AssertionFailedError: [MEM-06: 'Rimuovi dal portachiavi' menu item visible] Expecting value to be true but was false"
+  result: "L'errore è causato da una mancata gestione delle attese di apertura e chiusura dei vari menu e drawer."
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerKeychainListPageContractTest::producerKeychainListPageContract::Producer keychain list page
