@@ -54,9 +54,9 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
         String sessionToken = sessionTokenFor(currentUser);
         String sessionPayload = buildSessionPayload(currentUser, sessionToken);
 
-        // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato
-        // sul portale, o è su un altro portale, il payload verrebbe scritto sull'origin sbagliato.
-        if (!isOnOriginOf(targetUrl)) {
+        // Il sessionStorage è legato all'origin corrente. Se il browser non è ancora atterrato sul portale, o ne è
+        // uscito (es. su un documento aperto con un click), il payload verrebbe scritto sull'origin sbagliato.
+        if (browserContext.getCurrentUrl() == null || !isOnOriginOf(targetUrl)) {
             adapter.navigateTo(targetUrl);
         }
 
@@ -68,8 +68,7 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
     }
 
     private boolean isOnOriginOf(Url targetUrl) {
-        Url currentUrl = browserContext.getCurrentUrl();
-        return currentUrl != null && originOf(currentUrl).equals(originOf(targetUrl));
+        return originOf(adapter.getLocation()).equals(originOf(targetUrl));
     }
 
     private static String originOf(Url url) {

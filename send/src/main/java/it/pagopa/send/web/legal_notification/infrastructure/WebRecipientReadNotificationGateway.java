@@ -47,6 +47,11 @@ public class WebRecipientReadNotificationGateway implements RecipientReadNotific
 
     private static boolean isFound(RecipientNotificationsPage notifications, String iun) {
         notifications.navigateTo();
+        // i filtri mancano finché il destinatario non ha ricevuto almeno una notifica; get, a differenza di exists,
+        // aspetta che la pagina li mostri
+        if (notifications.iunSearchInput().get(FindPolicy.PRESENT).isEmpty()) {
+            return false;
+        }
         notifications.assertLoaded();
         notifications.iunSearchInput().cleanAndWrite(iun);
         notifications.filterButton().click();
