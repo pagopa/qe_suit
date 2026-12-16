@@ -2,16 +2,15 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsAttributesSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.AgreementDetailsGeneralInfoSection;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.Assertions;
 
 import java.util.List;
 
@@ -21,10 +20,7 @@ public interface ConsumerAgreementDetailsPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
-
-    @XPath(".//a[normalize-space()='Torna alle richieste']")
-    Button backToRequestsButton();
+    Label pageTitle();
 
     @XPath(".//div[contains(@class,'MuiChip-root')]")
     Chip statusChip();
@@ -53,7 +49,7 @@ public interface ConsumerAgreementDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getPath().equals("Fruizione/Richieste inoltrate/Gestisci richiesta")
+                () -> breadcrumbs().getPath().equals("Fruizione/Richieste inviate/Gestisci richiesta")
                         && pageTitle().read().equals("Gestisci richiesta di fruizione"),
                 isLoaded -> isLoaded,
                 "ConsumerAgreementDetailsPage not loaded"

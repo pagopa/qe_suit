@@ -3,9 +3,9 @@ package it.pagopa.interop.suite.contract;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.TestBootApp;
-import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposesListPage;
@@ -13,10 +13,12 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
+import it.frontend.e2e.framework.web.capability.core.Readable;
 
 import java.time.Duration;
 import java.util.List;
@@ -35,11 +37,13 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 public class WebConsumerPurposesListPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Fruizione", "Finalità inviate");
 
     /**
      * Verifies that the consumer purposes list page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerPurposesListPageContract() {
         return webContractValidator
@@ -58,9 +62,18 @@ public class WebConsumerPurposesListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+
+                                    softly.assertThat(page.pageTitle().read())
+                                            .as("Page Title")
+                                            .isEqualTo("Finalità inviate");
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
-                                            .isEqualTo("Quando le tue richieste di fruizione vengono accettate, dovrai compilare una finalità per descrivere come tratterai i dati che ricevi. Le tue finalità vengono raccolte in questa area.");
+                                            .isEqualTo("Quando le tue richieste di fruizione sono approvate, dovrai compilare una finalità per descrivere come tratterai i dati che ricevi. Qui puoi gestirle o crearne di nuove.");
+
                                     softly.assertThat(page.createPurposeButton().read())
                                             .as("Create Purpose button")
                                             .isEqualTo("Crea nuovo");
