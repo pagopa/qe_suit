@@ -57,7 +57,7 @@ public interface EServiceCatalogFiltersDrawer extends Component {
     TextField providerCategoryInput();
 
     //----------TEMPLATE---------
-    @XPath(".//p[normalize-space()='" + SECTION_TEMPLATE + "']")
+    @XPath(".//*[not(*) and normalize-space()='" + SECTION_TEMPLATE + "']")
     Label templateTitle();
 
     // "Creati da template"

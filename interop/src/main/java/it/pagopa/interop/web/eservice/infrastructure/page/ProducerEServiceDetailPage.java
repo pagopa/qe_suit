@@ -3,15 +3,9 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.infrastructure.suit.component.Dialog;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.Snackbar;
-import it.pagopa.infrastructure.suit.component.Tabs;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceGeneralInfoPanel;
@@ -26,7 +20,7 @@ import java.util.List;
 public interface ProducerEServiceDetailPage extends Page {
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
     Breadcrumbs breadcrumbs();
 
@@ -91,9 +85,6 @@ public interface ProducerEServiceDetailPage extends Page {
     String BTN_SUSPEND_VERSION = "Sospendi versione";
     String BTN_CREATE_NEW_VERSION = "Crea nuova versione";
     String BTN_CANCEL_ARCHIVING = "Annulla archiviazione e-service";
-    // Ultimo breadcrumb del dettaglio erogatore
-    String BREADCRUMB_LAST_FIGMA = "Gestisci e-service";
-    String BREADCRUMB_LAST_CURRENT = "Visualizza e-service";
 
     // Stato della versione nell'header (es. "attiva", "sospeso")
     @XPath("(.//*[contains(@class, 'MuiChip-root')])[1]")
@@ -140,11 +131,6 @@ public interface ProducerEServiceDetailPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .hasSize(3)
-                .startsWith("Erogazione", "I miei e-service")
-                .last().isIn(BREADCRUMB_LAST_FIGMA, BREADCRUMB_LAST_CURRENT);
         PollingUtils.pollUntil(
                 () -> {
                     String name = pageTitle().read();

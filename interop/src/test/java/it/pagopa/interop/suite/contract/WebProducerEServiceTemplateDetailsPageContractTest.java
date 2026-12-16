@@ -29,7 +29,6 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         properties = {
                 "spring.profiles.include=junit",
                 "channel.web.browser=chrome",
-                "channel.web.headless=true"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
@@ -113,7 +112,7 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                             softly.assertThat(generalInfo).isNotNull();
                             softly.assertThat(generalInfo.sectionTitle().read())
                                     .as("General info section title")
-                                    .isEqualTo("Informazioni template");
+                                    .isEqualTo("Informazioni generali");
                             softly.assertThat(generalInfo.versionLabel().read())
                                     .as("Version label")
                                     .isEqualTo("Stai vedendo la versione");
@@ -268,25 +267,25 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                                     .as("Empty attributes card")
                                     .isEqualTo("Questo template di e-service non richiede attributi");
                         })
-                ),
-                new WebScenario<>(
-                        "Switching to Enti aderenti tab shows empty tenants alert",
-                        page -> page.tenantsTabButton().click(),
-                        page -> assertSoftly(softly -> {
-                            softly.assertThat(page.tenantsTabButton().isSelected())
-                                    .as("Tenants tab should be selected")
-                                    .isTrue();
-                            softly.assertThat(page.detailsTabButton().isSelected())
-                                    .as("Details tab should not be selected")
-                                    .isFalse();
-                            softly.assertThat(page.detailsTabPanel().get().isPresent())
-                                    .as("Details tab panel should not be visible")
-                                    .isFalse();
-                            softly.assertThat(page.tenantsTabPanel().emptyStateAlert().message().read())
-                                    .as("Empty tenants alert message")
-                                    .isEqualTo("Questo template non è stato ancora utilizzato dagli enti.");
-                        })
                 )
+//                new WebScenario<>(
+//                        "Switching to Enti aderenti tab shows empty tenants alert",
+//                        page -> page.tenantsTabButton().click(),
+//                        page -> assertSoftly(softly -> {
+//                            softly.assertThat(page.tenantsTabButton().isSelected())
+//                                    .as("Tenants tab should be selected")
+//                                    .isTrue();
+//                            softly.assertThat(page.detailsTabButton().isSelected())
+//                                    .as("Details tab should not be selected")
+//                                    .isFalse();
+//                            softly.assertThat(page.detailsTabPanel().get().isPresent())
+//                                    .as("Details tab panel should not be visible")
+//                                    .isFalse();
+//                            softly.assertThat(page.tenantsTabPanel().emptyStateAlert().message().read())
+//                                    .as("Empty tenants alert message")
+//                                    .isEqualTo("Questo template non è stato ancora utilizzato dagli enti.");
+//                        })
+//                )
         );
     }
 

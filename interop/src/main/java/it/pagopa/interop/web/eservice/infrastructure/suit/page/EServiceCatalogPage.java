@@ -9,6 +9,8 @@ import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCollectionView;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.FeaturedEServicesPanel;
+import it.pagopa.interop.web.infrastructure.config.suit.component.SideNav;
+import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.catalog}")
 public interface EServiceCatalogPage extends Page {
@@ -18,6 +20,8 @@ public interface EServiceCatalogPage extends Page {
     String DESCRIPTION_LINK = "cerca tra tutti gli e-service";
     String TAB_FEATURED = "In evidenza";
     String TAB_ALL_ESERVICES = "Tutti gli e-service";
+
+    SideNav sideNav();
 
     @XPath(".//h1")
     Label pageTitle();
@@ -91,10 +95,18 @@ public interface EServiceCatalogPage extends Page {
 
     /**
      * Criterio di pagina caricata:
-     * Verifica la comparsa del titolo h1 e delle due tab (la ricerca è visibile solo nella tab "Tutti gli e-service").
+     * Attende la comparsa del titolo h1, poi verifica titolo e due tab (la ricerca è visibile solo nella tab "Tutti gli e-service").
      */
     @Override
     default void assertLoaded() {
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "EService Catalog page did not load within the expected time"
+        );
         pageTitle().readAndAssert(PAGE_TITLE);
         featuredTab().readAndAssert(TAB_FEATURED);
         allEServicesTab().readAndAssert(TAB_ALL_ESERVICES);

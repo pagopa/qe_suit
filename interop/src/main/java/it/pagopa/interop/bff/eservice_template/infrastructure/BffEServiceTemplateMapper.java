@@ -5,6 +5,7 @@ import it.pagopa.interop.bff.infrastructure.mapping.BffCommonMapper;
 import it.pagopa.interop.common.eservice_template.domain.*;
 import it.pagopa.interop.common.infrastructure.SharedMapper;
 import it.pagopa.interop.common.infrastructure.config.TestMapperConfig;
+import it.pagopa.interop.common.kernel.domain.Document;
 import it.pagopa.interop.common.kernel.domain.DocumentRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
 import it.pagopa.interop.common.kernel.domain.EServiceTemplateRef;
@@ -65,6 +66,7 @@ public interface BffEServiceTemplateMapper {
     @Mapping(target = "version", expression = "java(source.getVersion() == null ? null : String.valueOf(source.getVersion()))")
     @Mapping(target = "interfaceDocument", expression = "java(toInterface(source.getInterface(), source.getEserviceTemplate().getId(), source.getId()))")
     @Mapping(target = "docs", source = "docs", qualifiedByName = "templateDocumentRefs")
+    @Mapping(target = "documents", source = "docs", nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "publishedAt", ignore = true)
     @Mapping(target = "suspendedAt", ignore = true)
@@ -72,6 +74,8 @@ public interface BffEServiceTemplateMapper {
     @Mapping(target = "audience", expression = "java(new java.util.ArrayList<>())")
     @Mapping(target = "serverUrls", expression = "java(new java.util.ArrayList<>())")
     EServiceTemplateVersion toDetailedTemplateVersion(EServiceTemplateVersionDetails source);
+
+    Document toDocument(EServiceDoc source);
 
     @ValueMapping(source = MappingConstants.ANY_REMAINING, target = "UNKNOWN")
     EServiceTemplateVersionState toDomainVersionState(it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTemplateVersionState source);
@@ -166,6 +170,15 @@ public interface BffEServiceTemplateMapper {
                     : new ArrayList<>();
         }
 
+        return toRiskAnalyses(riskAnalyses);
+    }
+
+    default List<EServiceRiskAnalysis> toRiskAnalyses(
+            List<it.pagopa.interop.generated.openapi.clients.bff.model.EServiceTemplateRiskAnalysis> riskAnalyses
+    ) {
+        if (riskAnalyses == null) {
+            return new ArrayList<>();
+        }
         return riskAnalyses.stream()
                 .map(riskAnalysis -> EServiceRiskAnalysis.builder()
                         .id(riskAnalysis.getId())

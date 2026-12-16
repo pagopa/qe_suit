@@ -55,6 +55,7 @@ Feature: Modifica dei metadati degli e-service
       # | archiviata | nome        | Servizio anagrafico aggiornato      |
 
   @work-item:QA-19036
+  @producer-delegation-settings
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [ESERVICE_METADATA_1b] Modifica di un singolo metadato con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato in attesa di approvazione,
@@ -75,6 +76,7 @@ Feature: Modifica dei metadati degli e-service
     Then l'e-service "ES-1" presenta i metadati richiesti e conserva quelli non modificati, le versioni, gli stati e le configurazioni dei descrittori
 
   @work-item:QA-19036 @m2m
+  @producer-delegation-settings
   @channel:Given=BFF,When=M2M,Then=BFF
   Scenario: [ESERVICE_METADATA_1b_M2M] Modifica di un singolo metadato con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato in attesa di approvazione,
@@ -217,6 +219,7 @@ Feature: Modifica dei metadati degli e-service
       # | archiviata |
 
   @work-item:QA-19036
+  @producer-delegation-settings
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [ESERVICE_METADATA_2b] - Modifica congiunta dei metadati con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato previsto,
@@ -238,6 +241,7 @@ Feature: Modifica dei metadati degli e-service
     Then l'e-service "ES-1" presenta i metadati richiesti e conserva quelli non modificati, le versioni, gli stati e le configurazioni dei descrittori
 
   @work-item:QA-19036 @m2m
+  @producer-delegation-settings
   @channel:Given=BFF,When=M2M,Then=BFF
   Scenario: [ESERVICE_METADATA_2b_M2M] - Modifica congiunta dei metadati con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato previsto,
@@ -475,6 +479,7 @@ Feature: Modifica dei metadati degli e-service
       | Comune di Milano   | M2M       |
 
   @work-item:QA-19036
+  @producer-delegation-settings
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario Outline: [ESERVICE_METADATA_AUTHORIZATION_2] - Rispetto della titolarità e delle deleghe sulle risorse delegabili
   Dato una risorsa delegabile con delega nello stato previsto,
@@ -499,6 +504,7 @@ Feature: Modifica dei metadati degli e-service
       | revocata                  |
 
   @work-item:QA-19036 @m2m
+  @producer-delegation-settings
   @channel:Given=BFF,When=M2M,Then=BFF
   Scenario Outline: [ESERVICE_METADATA_AUTHORIZATION_2_M2M] - Rispetto della titolarità e delle deleghe sulle risorse delegabili
   Dato una risorsa delegabile con delega nello stato previsto,
