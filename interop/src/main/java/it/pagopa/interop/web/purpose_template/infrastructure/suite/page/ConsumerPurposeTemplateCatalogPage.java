@@ -2,8 +2,8 @@ package it.pagopa.interop.web.purpose_template.infrastructure.suite.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.component.PurposeTemplateCatalogFilter;
 
@@ -13,10 +13,10 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> title();
+    Label title();
 
-    @XPath(".//h1/following-sibling::p[1]")
-    Readable<String> description();
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
+    Label description();
 
     @XPath(".//input[@name='q']/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
     PurposeTemplateCatalogFilter nameFilter();
@@ -60,6 +60,6 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
 
     @Override
     default void assertLoaded() {
-        title().readAndAssert("Compilazione agevolata delle finalità");
+        title().readAndAssert("Tutti i template di finalità");
     }
 }
