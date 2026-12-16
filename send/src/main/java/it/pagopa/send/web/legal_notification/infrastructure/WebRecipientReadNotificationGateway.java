@@ -5,7 +5,7 @@ import it.pagopa.send.common.legal_notification.application.RecipientReadNotific
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-/** Apre il dettaglio della notifica ricevuta nel portale del destinatario. */
+/** Cerca la notifica tra quelle ricevute nel portale del destinatario e ne apre il dettaglio. */
 @Service
 @RequiredArgsConstructor
 public class WebRecipientReadNotificationGateway implements RecipientReadNotificationGateway {
@@ -14,7 +14,7 @@ public class WebRecipientReadNotificationGateway implements RecipientReadNotific
 
     @Override
     public void readNotificationAsRecipient(String iun) {
-        pages.openDetail(iun);
+        pages.openDetailFromList(iun);
     }
 
     @Override

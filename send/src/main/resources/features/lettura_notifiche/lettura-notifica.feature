@@ -13,8 +13,9 @@ Feature: Lettura di una notifica da parte del destinatario
     And la notifica raggiunge lo stato "Invio in corso"
     When l'utente <destinatario> consulta il dettaglio della notifica
     Then l'utente <destinatario> può scaricare gli atti della notifica
-    And la PA Comune_1 vede la notifica in stato "Avvenuto accesso"
     And l'utente <destinatario> può scaricare l'attestazione di avvenuto accesso della notifica
+    And la PA Comune_1 vede la notifica in stato "Avvenuto accesso"
+    And la cronologia della notifica riporta lo stato "Avvenuto accesso"
 
     Examples:
       | destinatario |

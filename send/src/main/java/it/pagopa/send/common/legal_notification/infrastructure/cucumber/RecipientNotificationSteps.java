@@ -13,7 +13,7 @@ import org.assertj.core.api.Assertions;
 
 /**
  * Lettura, da parte del destinatario, dell'ultima notifica creata nello scenario: consultazione del dettaglio, download
- * dell'atto e dell'attestazione di avvenuto accesso; più lo stato della notifica visto dalla PA mittente.
+ * dell'atto e dell'attestazione di avvenuto accesso; più lo stato e la cronologia della notifica visti dalla PA mittente.
  */
 @RequiredArgsConstructor
 public class RecipientNotificationSteps {
@@ -53,5 +53,13 @@ public class RecipientNotificationSteps {
         Assertions.assertThat(legalNotificationUseCase.readNotification(notification.getIun()).getStatus())
                 .as("Stato della notifica %s visto dalla PA", notification.getIun())
                 .isEqualTo(status);
+    }
+
+    /** La cronologia è quella vista dalla PA, utente della sessione dopo lo step sullo stato. */
+    @Then("la cronologia {legalNotification} riporta lo stato {notificationStatus}")
+    public void assertTimelineContainsStatus(LegalNotificationDomain notification, NotificationStatus status) {
+        Assertions.assertThat(legalNotificationUseCase.readNotificationTimeline(notification.getIun()).statuses())
+                .as("Stati nella cronologia della notifica %s", notification.getIun())
+                .contains(status);
     }
 }

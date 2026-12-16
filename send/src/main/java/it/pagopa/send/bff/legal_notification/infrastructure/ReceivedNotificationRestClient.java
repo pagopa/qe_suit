@@ -6,22 +6,38 @@ import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffDocumentDownloadMetadataResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationV1;
+import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationsResponse;
 import org.springframework.stereotype.Component;
 
 import java.util.function.Function;
 
 /**
  * API del BFF per le notifiche ricevute, chiamate con la sessione dell'utente dello scenario (il destinatario):
- * dettaglio della notifica e download di atti, attestazioni e bollettini.
+ * ricerca, dettaglio della notifica e download di atti, attestazioni e bollettini.
  */
 @Component
 public class ReceivedNotificationRestClient extends RestClient {
+
+    private static final int SEARCH_PAGE_SIZE = 10;
 
     private final ApiClient apiClient;
 
     public ReceivedNotificationRestClient(TestChainFactory chainFactory, ApiClient apiClient) {
         super(chainFactory);
         this.apiClient = apiClient;
+    }
+
+    /**
+     * Notifiche ricevute con lo IUN indicato; il BFF vuole sempre le date, come istanti, e la dimensione della pagina.
+     */
+    public TestChain<BffFullNotificationsResponse> searchByIun(String iun, String startDate, String endDate) {
+        return execute(
+                () -> apiClient.notificationReceived().searchReceivedNotificationsV1()
+                        .iunMatchQuery(iun).startDateQuery(startDate).endDateQuery(endDate)
+                        .sizeQuery(SEARCH_PAGE_SIZE)
+                        .execute(Function.identity()),
+                BffFullNotificationsResponse.class
+        );
     }
 
     public TestChain<BffFullNotificationV1> read(String iun) {
