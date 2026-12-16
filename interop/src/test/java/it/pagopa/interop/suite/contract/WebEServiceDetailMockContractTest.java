@@ -79,8 +79,6 @@ public class WebEServiceDetailMockContractTest {
     private static final UUID V1 = MockIds.DESCRIPTOR_V1_ID;
     private static final UUID V2 = MockIds.DESCRIPTOR_V2_ID;
     private static final String ARCHIVABLE_ON = "2027-01-30T00:00:00Z";
-    private static final UUID CERTIFIED_ATTRIBUTE_1 = UUID.fromString("19657000-0000-4000-8000-000000000011");
-    private static final UUID CERTIFIED_ATTRIBUTE_2 = UUID.fromString("19657000-0000-4000-8000-000000000012");
     private static final UUID VERIFIED_ATTRIBUTE_1 = UUID.fromString("19657000-0000-4000-8000-000000000021");
     private static final UUID VERIFIED_ATTRIBUTE_2 = UUID.fromString("19657000-0000-4000-8000-000000000022");
 
@@ -195,42 +193,6 @@ public class WebEServiceDetailMockContractTest {
                 ));
     }
 
-    //----------Requisiti di accesso: requisito certificato posseduto (verde)---------
-    @ApiMock(CertifiedRequirementOwnedMock.class)
-    @TestFactory
-    @DisplayName("Verifica requisito certificato posseduto (stato verde)")
-    Stream<DynamicTest> certifiedRequirementOwned() {
-        return asPortalUser()
-                .on(EServiceDetailPage.class, detailPath(V1))
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica messaggio attributo posseduto (verde)",
-                                EServiceDetailPage::openEntryRequirementsTab,
-                                page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_SATISFIED_HINT)),
-                        new WebScenario<>("Verifica segno solo sull’attributo posseduto",
-                                EServiceDetailPage::openEntryRequirementsTab,
-                                page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
-                                        .as("Segni degli attributi posseduti").hasSize(1))
-                ));
-    }
-
-    //----------Requisiti di accesso: requisito certificato non posseduto (rosso)---------
-    @ApiMock(CertifiedRequirementMissingMock.class)
-    @TestFactory
-    @DisplayName("Verifica requisito certificato non posseduto (stato rosso)")
-    Stream<DynamicTest> certifiedRequirementMissing() {
-        return asPortalUser()
-                .on(EServiceDetailPage.class, detailPath(V1))
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica messaggio nessun attributo posseduto (rosso)",
-                                EServiceDetailPage::openEntryRequirementsTab,
-                                page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_MISSING_HINT)),
-                        new WebScenario<>("Verifica nessun attributo segnato come posseduto",
-                                EServiceDetailPage::openEntryRequirementsTab,
-                                page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
-                                        .as("Segni degli attributi posseduti").isEmpty())
-                ));
-    }
-
     //----------Requisiti di accesso: requisito verificato da verificare (giallo)---------
     @ApiMock(VerifiedRequirementToVerifyMock.class)
     @TestFactory
@@ -249,13 +211,6 @@ public class WebEServiceDetailMockContractTest {
                 ));
     }
 
-    private static void assertRequirementHint(EServiceDetailPage page, String hint) {
-        Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
-                .extracting(card -> card.read())
-                .as("Card dei requisiti")
-                .anyMatch(text -> text.contains(hint));
-    }
-
     private WebContractStages.UserStage asPortalUser() {
         return webContractValidator.as(User.getTenantAdmin(PORTAL_USER), PORTAL_USER);
     }
@@ -268,40 +223,6 @@ public class WebEServiceDetailMockContractTest {
     }
 
     //==========MOCK==========
-
-    /**
-     * Requisito certificato con due attributi in OPPURE; il tenant connesso possiede il primo.
-     */
-    public static final class CertifiedRequirementOwnedMock implements ApiMockScenario {
-        @Override
-        public void configure(ApiMockBuilder mock) {
-            requirementsDetail(mock, new DescriptorAttributes()
-                    .certified(List.of(List.of(
-                            requiredAttribute(CERTIFIED_ATTRIBUTE_1, "QA-19657 certified attribute 1", AttributeKind.CERTIFIED),
-                            requiredAttribute(CERTIFIED_ATTRIBUTE_2, "QA-19657 certified attribute 2", AttributeKind.CERTIFIED))))
-                    .declared(List.of()).verified(List.of()));
-            tenantAttributes(mock, List.of(new CertifiedTenantAttribute()
-                    .kind(CertifiedTenantAttribute.KindEnum.CERTIFIED)
-                    .id(CERTIFIED_ATTRIBUTE_1).name("QA-19657 certified attribute 1")
-                    .description("Synthetic certified attribute")
-                    .assignmentTimestamp("2026-10-01T10:00:00Z")));
-        }
-    }
-
-    /**
-     * Stesso requisito certificato; il tenant connesso non possiede nessuno dei due attributi.
-     */
-    public static final class CertifiedRequirementMissingMock implements ApiMockScenario {
-        @Override
-        public void configure(ApiMockBuilder mock) {
-            requirementsDetail(mock, new DescriptorAttributes()
-                    .certified(List.of(List.of(
-                            requiredAttribute(CERTIFIED_ATTRIBUTE_1, "QA-19657 certified attribute 1", AttributeKind.CERTIFIED),
-                            requiredAttribute(CERTIFIED_ATTRIBUTE_2, "QA-19657 certified attribute 2", AttributeKind.CERTIFIED))))
-                    .declared(List.of()).verified(List.of()));
-            tenantAttributes(mock, List.of());
-        }
-    }
 
     /**
      * Requisito verificato con due attributi in OPPURE; il tenant connesso non ha attributi verificati.

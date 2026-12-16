@@ -20,8 +20,10 @@ import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.DelegationRef;
 import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -160,6 +162,76 @@ public class WebEServiceDetailAgreementRequestContractTest {
                                 page -> Assertions.assertThat(page.entryRequirementsTab().isActive())
                                         .as("Tab 'Requisiti di accesso' attiva").isTrue())
                 ));
+    }
+
+    /**
+     * Requisito certificato con due attributi in OPPURE; DELEGATE possiede il primo (stato verde).
+     */
+    @TestFactory
+    @DisplayName("Verifica requisito certificato posseduto (stato verde)")
+    Stream<DynamicTest> checkCertifiedRequirementOwnedOnCatalog() {
+        List<Attribute> requirement = createCertifiedRequirementWithTwoAttributes();
+        interopJourney.assignCertifiedAttribute(TenantRef.of(DELEGATE.getOrganizationId()), requirement.get(0).getRef());
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica messaggio attributo posseduto (verde)",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_SATISFIED_HINT)),
+                        new WebScenario<>("Verifica segno solo sull’attributo posseduto",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
+                                        .as("Segni degli attributi posseduti").hasSize(1))
+                ));
+    }
+
+    /**
+     * Requisito certificato con due attributi in OPPURE; DELEGATE non ne possiede nessuno (stato rosso).
+     */
+    @TestFactory
+    @DisplayName("Verifica requisito certificato non posseduto (stato rosso)")
+    Stream<DynamicTest> checkCertifiedRequirementMissingOnCatalog() {
+        createCertifiedRequirementWithTwoAttributes();
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica messaggio nessun attributo posseduto (rosso)",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> assertRequirementHint(page, EServiceEntryRequirementsPanel.REQUIREMENT_MISSING_HINT)),
+                        new WebScenario<>("Verifica nessun attributo segnato come posseduto",
+                                EServiceDetailPage::openEntryRequirementsTab,
+                                page -> Assertions.assertThat(page.entryRequirementsPanel().ownedAttributeMarks())
+                                        .as("Segni degli attributi posseduti").isEmpty())
+                ));
+    }
+
+    /**
+     * Pubblica un e-service di PRODUCER che richiede due attributi certificati nello stesso gruppo (OPPURE).
+     */
+    private List<Attribute> createCertifiedRequirementWithTwoAttributes() {
+        interopJourney.withProducer(PRODUCER, UserRole.ADMIN);
+        List<Attribute> requirement = List.of(
+                interopJourney.createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED"),
+                interopJourney.createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED"));
+        UpdateEServiceDescriptorCommand updateCommand =
+                eServiceDescriptorUseCase.getUpdateEServiceDescriptorCommand(CONSUMER_THRESHOLD, TOTAL_THRESHOLD);
+        updateCommand.attributes(Attributes.builder().certified(requirement).build());
+        interopJourney
+                .withProducer(PRODUCER, UserRole.ADMIN)
+                .createEService(eServiceDescriptorUseCase.getDefaultEServiceCreationCommand(false), EServiceDescriptorState.DRAFT)
+                .updateDescriptor(updateCommand, EServiceDescriptorState.PUBLISHED);
+        return requirement;
+    }
+
+    private static void assertRequirementHint(EServiceDetailPage page, String hint) {
+        Assertions.assertThat(page.entryRequirementsPanel().certifiedRequirementCards())
+                .extracting(card -> card.read())
+                .as("Card dei requisiti")
+                .anyMatch(text -> text.contains(hint));
     }
 
     private EService publishEService() {
