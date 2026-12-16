@@ -19,7 +19,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRef;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PublicKey;
-import it.pagopa.interop.web.client.infrastructure.page.component.ClientDeleteConfirmationDialog;
+import it.pagopa.interop.web.client_management.infrastructure.page.component.ClientDeleteConfirmationDialog;
 import it.pagopa.interop.web.client_management.infrastructure.page.MyEServiceApiClientKeyDetailPage;
 import it.pagopa.interop.web.client_management.infrastructure.page.component.ClientKeyGeneralInfoSection;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
