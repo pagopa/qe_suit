@@ -1,4 +1,4 @@
-package it.pagopa.send.suite.helpdesk;
+package it.pagopa.send.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.send.TestBootApp;
