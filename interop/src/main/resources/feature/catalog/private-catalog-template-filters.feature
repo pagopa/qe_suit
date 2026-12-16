@@ -80,7 +80,7 @@ Feature: Filtri sui template nel catalogo privato
 
   # Il gruppo è restituito come un'unica raccolta con il nome del template: le singole istanze non compaiono.
   # La presenza di ES-3 è attesa per prima, così da dare tempo all'indicizzazione delle risorse predisposte.
-  @work-item:QA-19657
+  @work-item:QA-19657 @private-catalog-2
   Scenario: [PRIVATE_CATALOG_TEMPLATE_FILTERS_5] Le istanze dello stesso template sono raggruppate in un unico risultato
     Given i seguenti template e-service pubblicati:
       | alias | nome                  | tecnologia |
@@ -100,7 +100,7 @@ Feature: Filtri sui template nel catalogo privato
     And l'e-service "ES-1" non è presente tra i risultati della ricerca
     And l'e-service "ES-2" non è presente tra i risultati della ricerca
 
-  @work-item:QA-19657
+  @work-item:QA-19657 @private-catalog-2
   Scenario: [PRIVATE_CATALOG_TEMPLATE_FILTERS_6] Senza raggruppamento compaiono tutte le istanze dello stesso template
     Given i seguenti template e-service pubblicati:
       | alias | nome                    | tecnologia |

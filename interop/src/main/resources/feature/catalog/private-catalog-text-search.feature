@@ -84,7 +84,7 @@ Feature: Ricerca testuale nel catalogo privato degli e-service
   # di occorrenze della parola. ES-1 la contiene due volte (nome e descrizione), ES-2 una sola: ES-1 precede ES-2 anche se
   # creato per primo. La rilevanza va richiesta esplicitamente: senza ordinamento il default del BFF è la data di
   # creazione decrescente, che restituirebbe l'ordine inverso.
-  @work-item:QA-19657
+  @work-item:QA-19657 @private-catalog-2
   Scenario: [PRIVATE_CATALOG_TEXT_SEARCH_7] Ricerca per parola chiave ordinata per rilevanza
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                      | descrizione                                 |

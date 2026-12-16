@@ -30,6 +30,7 @@ import java.util.stream.Stream;
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 @Tag("private-catalog")
+@Tag("private-catalog-2")
 @DisplayName("Web Contract Test - Catalogo E-Service, tab In evidenza")
 public class WebEServiceCatalogFeaturedContractTest {
 

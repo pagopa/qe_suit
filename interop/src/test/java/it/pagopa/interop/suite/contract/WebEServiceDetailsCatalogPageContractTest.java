@@ -48,6 +48,7 @@ import java.util.stream.Stream;
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @Tag("private-catalog")
+@Tag("private-catalog-2")
 @RequiredArgsConstructor
 public class WebEServiceDetailsCatalogPageContractTest {
 

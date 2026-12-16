@@ -20,7 +20,7 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines({"cucumber", "junit-jupiter"})
 @SelectClasspathResource("feature-expanded")
 @SelectPackages("it.pagopa.interop.suite.contract")
-@IncludeTags({"private-catalog"})
+@IncludeTags({"private-catalog-2"})
 @ExcludeTags({"wait_for_qa", "ignore"})
 @ConfigurationParameters({
         @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty"),

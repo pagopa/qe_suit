@@ -116,6 +116,7 @@ public class BffEServiceContractTest {
     }
 
     @Tag("private-catalog")
+    @Tag("private-catalog-2")
     @TestFactory
     Stream<DynamicTest> queryEServicesCatalog() {
         return httpContractValidator

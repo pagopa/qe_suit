@@ -40,6 +40,7 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.G
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 @Tag("private-catalog")
+@Tag("private-catalog-2")
 @DisplayName("Web Contract Test - Catalogo E-Service con mock BFF")
 public class WebEServiceCatalogMockContractTest {
 

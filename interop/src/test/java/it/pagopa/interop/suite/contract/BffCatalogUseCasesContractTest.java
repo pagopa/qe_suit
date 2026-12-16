@@ -54,6 +54,7 @@ public class BffCatalogUseCasesContractTest {
      * e alle varianti dell'header Accept-Language, che per contratto ricade sull'italiano.
      */
     @Tag("private-catalog")
+    @Tag("private-catalog-2")
     @TestFactory
     Stream<DynamicTest> getCatalogUseCases() {
         Stream<DynamicTest> baseline = httpContractValidator
