@@ -4,6 +4,7 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Dropdown;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -23,6 +24,9 @@ public interface ProducerAgreementListPage extends Page {
 
     @XPath(".//label[normalize-space()='Stato della richiesta']/following::input[@role='combobox'][1]")
     Dropdown statusFilterInput();
+
+    @XPath(".//button[.='Cerca']")
+    Button searchButton();
 
     @XPath(".//table[contains(@class,'MuiTable-root')]")
     Table resultList();
