@@ -277,8 +277,8 @@ public class WebProducerEServiceTemplateDetailsPageContractTest {
                         "Switching to Enti aderenti tab shows empty tenants alert",
                         page -> page.tenantsTabButton().click(),
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.tenantsTabPanel().emptyStateAlert().message().read())
-                                    .as("Empty tenants alert message")
+                            softly.assertThat(page.tenantsTabPanel().emptyStateCard().read())
+                                    .as("Empty tenants card message")
                                     .isEqualTo("Questo template non è stato ancora utilizzato dagli enti.");
                             softly.assertThat(page.tenantsTabButton().isSelected())
                                     .as("Tenants tab should be selected")
