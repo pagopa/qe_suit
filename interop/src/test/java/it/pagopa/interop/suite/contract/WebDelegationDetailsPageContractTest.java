@@ -16,6 +16,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.interop.web.mandate.infrastructure.ProducerDelegationDetailsPage;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
@@ -84,9 +85,7 @@ public class WebDelegationDetailsPageContractTest {
                         page -> assertSoftly(softly -> {
                                     FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-                                    softly.assertThat(page.backToDelegationsButton().read())
-                                            .as("Back to delegations button")
-                                            .isEqualTo("Torna a deleghe");
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
                                     softly.assertThat(page.revokeButton().read())
                                             .as("Revoke button")
                                             .isEqualTo("Revoca");

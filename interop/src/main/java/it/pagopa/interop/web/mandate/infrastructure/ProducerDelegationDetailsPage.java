@@ -12,9 +12,6 @@ public interface ProducerDelegationDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//a[normalize-space()='Torna a deleghe']")
-    Button backToDelegationsButton();
-
     @XPath(".//h1")
     Label pageTitle();
 
