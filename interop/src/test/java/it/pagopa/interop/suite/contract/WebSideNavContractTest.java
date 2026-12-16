@@ -94,10 +94,6 @@ public class WebSideNavContractTest {
     //Map definition with the expected structure of the admin menu
 
     private static Map<String, List<String>> adminMenu() {
-        boolean dashboardEnabled = Boolean.getBoolean(
-                "qa.producer-dashboard.expected-enabled"
-        );
-
         Map<String, List<String>> menu = new LinkedHashMap<>();
 
         menu.put("Catalogo e-service", List.of());
@@ -112,9 +108,7 @@ public class WebSideNavContractTest {
 
         List<String> providerMenu = new ArrayList<>();
 
-        if (dashboardEnabled) {
-            providerMenu.add("Panoramica");
-        }
+        providerMenu.add("Panoramica");
 
         providerMenu.addAll(List.of(
                 "I miei e-service",
