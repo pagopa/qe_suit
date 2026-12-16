@@ -30,8 +30,10 @@ ko:
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementsListPageContractTest.lambda$contractScenarios$5(WebConsumerAgreementsListPageContractTest.java:90)
   procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
-  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttua. 
-  A valle dell aggiornamento del componente l'errore non si verifica."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+  A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo e diverso fallimento dovuto alla modifica delle 
+  properties di alcuni componenti come i TextField e le celle della tabella: 
+  [E-Service filter initial value] Expecting actual not to be null; [Cell with detail button at row 1] Expecting not blank but was: """
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
@@ -52,8 +54,9 @@ ko:
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
   procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
-  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttua. 
-  A valle dell aggiornamento del componente l'errore non si verifica."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+  A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo e diverso fallimento dovuto alla modifica delle 
+  properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was: """
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page
@@ -74,8 +77,10 @@ ko:
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebAgreementProducerPageContractTest.lambda$contractScenario$10(WebAgreementProducerPageContractTest.java:94)
   procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
-  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttua. 
-  A valle dell aggiornamento del componente l'errore non si verifica."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+  A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo fallimento: (java.lang.IllegalStateException: Polling in timeout dopo 15 secondi.
+  Agreement row not found for e-service: eservice-xxxxxx, v. 1 ). Manualmente l'eservice del test viene però trovato e cliccando sul bottone 'Cerca' il filtro sulla tabella avviene correttamente.
+  Per risolvere il problema è necessario mappare il bottone 'Cerca' ed effettuare il click sul bottone dopo aver inserito il nome dell'eservice nel TextField."
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerKeychainDetailsPageContractTest::producerKeychainDetailsPageContract::Producer keychain details
@@ -92,7 +97,8 @@ ko:
    org.opentest4j.AssertionFailedError: [HDR-06: Edit name and description button visible] Expecting value to be true but was false
    org.opentest4j.AssertionFailedError: [ProducerKeychainEditNameAndDescriptionSection title visible] Expecting value to be true but was false
    org.opentest4j.AssertionFailedError: [MEM-06: 'Rimuovi dal portachiavi' menu item visible] Expecting value to be true but was false"
-  result: "L'errore è causato da una mancata gestione delle attese di apertura e chiusura dei vari menu e drawer."
+  result: "L'errore è causato da una mancata gestione delle attese di apertura e chiusura dei vari menu e drawer. Inseriti, nel branch di run, i Polling corretti e verificato che il 
+  il test va a buon fine."
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerKeychainListPageContractTest::producerKeychainListPageContract::Producer keychain list page
@@ -113,8 +119,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 4 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è andato a buon fine.'
+  result: 'Nessun errore rilevato.'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
@@ -128,8 +134,10 @@ ko:
     	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
     	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
     	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-  procedure: ''
-  result: ''
+  procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
+  result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+  A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento dovuto alla modifica delle properties di
+  alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was: """
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
@@ -182,7 +190,7 @@ ko:
         "Portachiavi erogatore"]]
 
     	at it.pagopa.interop.suite.contract.WebSideNavContractTest.lambda$sideNavMustShowExpectedEntriesForAdmin$1(WebSideNavContractTest.java:69)
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è emerso un refuso. Il refuso è stato corretto nel branch della run.'
+  result: 'La riesecuzione del test corretto ha dato esito positivo.'
   link_prod_bug: ''
   link_suite_bug: ''
