@@ -411,22 +411,27 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina finalità ricevute")
     Stream<DynamicTest> aooUoNamesInProducerPurposeListContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant producer = Tenant.COMUNE_DI_MILANO;
-        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant aooConsumer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoConsumer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoConsumer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withProducer(producer, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(aooConsumer, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE)
-                .withConsumer(uoConsumer1, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE)
-                .withConsumer(uoConsumer2, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE);
+                .createEService(EServiceDescriptorState.PUBLISHED);
 
         EService eService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(aooConsumer, UserRole.ADMIN)
+                .linkAgreement(eService, AgreementState.ACTIVE)
+                .createPurpose(PurposeVersionState.ACTIVE)
+                .withConsumer(uoConsumer1, UserRole.ADMIN)
+                .linkAgreement(eService, AgreementState.ACTIVE)
+                .createPurpose(PurposeVersionState.ACTIVE)
+                .withConsumer(uoConsumer2, UserRole.ADMIN)
+                .linkAgreement(eService, AgreementState.ACTIVE)
+                .createPurpose(PurposeVersionState.ACTIVE);
 
         return webContractValidator
                 .as(User.getTenantAdmin(producer), producer)
@@ -435,12 +440,18 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e colonna tabella",
                                 page -> {
                                     page.eServiceFilterInput().selectOption(eService.getName());
+                                    page.searchButton().click();
                                 },
                                 page -> {
-                                    // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
-                                    //page.resultList().readCurrentRows().get(0).get(1).
-                                    // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
-                                    // da controllare in tabella
+                                    Assertions.assertThat(page.purposesTable().readCurrentRows().get(2).get(1))
+                                            .as("Colonna Fruitore su tabella")
+                                            .isEqualToIgnoringCase(aooConsumer.getName() + "\n" + mainTenant.getName());
+                                    Assertions.assertThat(page.purposesTable().readCurrentRows().get(1).get(1))
+                                            .as("Colonna Fruitore su tabella")
+                                            .isEqualToIgnoringCase(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName());
+                                    Assertions.assertThat(page.purposesTable().readCurrentRows().get(0).get(1))
+                                            .as("Colonna Fruitore su tabella")
+                                            .isEqualToIgnoringCase(uoConsumer2.getName() + " - " + mainTenant.getName() + "\n" + mainTenant.getName());
                                 }
                         )
                 ));
