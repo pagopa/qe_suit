@@ -15,11 +15,11 @@ import org.junit.platform.suite.api.*;
 )
 @ConfigurationParameter(
         key = "junit.jupiter.execution.parallel.mode.default",
-        value = "concurrent"
+        value = "same_thread"
 )
 @ConfigurationParameter(
         key = "junit.jupiter.execution.parallel.mode.classes.default",
-        value = "concurrent"
+        value = "same_thread"
 )
 @ConfigurationParameter(
         key = "junit.jupiter.execution.parallel.config.strategy",

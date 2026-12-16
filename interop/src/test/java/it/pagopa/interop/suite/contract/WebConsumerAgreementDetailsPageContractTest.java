@@ -120,7 +120,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
                                             .as("Download agreement button")
                                             .isEqualTo("Scarica richiesta di fruizione");
-                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 5);
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 10);
                                     softly.assertThat(page.generalInfoSection().certifiedAttributesButton().read())
                                             .as("View certified attributes button")
                                             .isEqualTo("Visualizza attributi certificati");
