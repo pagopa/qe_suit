@@ -103,15 +103,15 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Nomi degli erogatori su dropdown presenti su 2 righe
-                                    page.searchByProvider().menu().assertItemExists(
+                                    page.searchByProvider().assertItemExists(
                                             aooProducer.getName(),
                                             mainTenant.getName()
                                     );
-                                    page.searchByProvider().menu().assertItemExists(
+                                    page.searchByProvider().assertItemExists(
                                             uoProducer1.getName() + " - " + aooProducer.getName(),
                                             mainTenant.getName()
                                     );
-                                    page.searchByProvider().menu().assertItemExists(
+                                    page.searchByProvider().assertItemExists(
                                             uoProducer2.getName() + " - " + mainTenant.getName(),
                                             mainTenant.getName()
                                     );
@@ -342,10 +342,11 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina richieste fruizione ricevute")
     Stream<DynamicTest> aooUoNamesInProducerAgreementListContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant producer = Tenant.COMUNE_DI_MILANO;
-        Tenant aooConsumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoConsumer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoConsumer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant aooConsumer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoConsumer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoConsumer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withProducer(producer, UserRole.ADMIN)
@@ -375,14 +376,33 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e colonna tabella",
                                 page -> {
                                     page.eServiceFilterInput().selectOption(eService.getName());
+                                    page.searchButton().click();
                                     page.consumerFilterInput().openButton().click();
                                 },
                                 page -> {
-                                    // Verificare nomi UO e AOO nel dropdown menu aperto
-                                    // TODO serve mappare una cella speciale con 2 righe non ancora in DEV
-                                    //page.resultList().readCurrentRows().get(0).get(1).
-                                    // L'e-service dovrebbe permettere di avere i 3 tipi di risultati
-                                    // da controllare in tabella
+                                    // Nomi fruitori su dropdown presenti su 2 righe
+                                    page.consumerFilterInput().assertItemExists(2,
+                                            aooConsumer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.consumerFilterInput().assertItemExists(2,
+                                            uoConsumer1.getName() + " - " + aooConsumer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.consumerFilterInput().assertItemExists(2,
+                                            uoConsumer2.getName() + " - " + mainTenant.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    // Nomi fruitori su colonna tabella presenti su 2 righe
+                                    Assertions.assertThat(page.resultList().readCurrentRows().get(2).get(1))
+                                            .as("Colonna Fruitore su tabella")
+                                            .isEqualToIgnoringCase(aooConsumer.getName() + "\n" + mainTenant.getName());
+                                    Assertions.assertThat(page.resultList().readCurrentRows().get(1).get(1))
+                                            .as("Colonna Fruitore su tabella")
+                                            .isEqualToIgnoringCase(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName());
+                                    Assertions.assertThat(page.resultList().readCurrentRows().get(0).get(1))
+                                            .as("Colonna Fruitore su tabella")
+                                            .isEqualToIgnoringCase(uoConsumer2.getName() + " - " + mainTenant.getName() + "\n" + mainTenant.getName());
                                 }
                         )
                 ));
