@@ -79,8 +79,7 @@ public interface NotificationTimelinePFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        // il portale sta passando a "Stato della notifica SEND": per ora il titolo dipende dall'utente
-        title().readAndAssert(h -> Assertions.assertThat(h).isIn("Stato della notifica", "Stato della notifica SEND"));
+        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della notifica"));
         notificationsBreadcrumb().assertLoaded();
     }
 }

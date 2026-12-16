@@ -19,8 +19,6 @@ import org.assertj.core.api.Assertions;
 public interface NotificationTimelinePGPage extends Page {
 
     String TITLE = "Stato della notifica";
-    // il portale sta passando a questo titolo: per ora dipende dall'utente
-    String TITLE_SEND = "Stato della notifica SEND";
 
     // breadcrumb: "In arrivo per <impresa>" > oggetto della notifica > "Stato della notifica"
 
@@ -63,6 +61,6 @@ public interface NotificationTimelinePGPage extends Page {
 
     @Override
     default void assertLoaded() {
-        title().readAndAssert(h -> Assertions.assertThat(h).isIn(TITLE, TITLE_SEND));
+        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TITLE));
     }
 }

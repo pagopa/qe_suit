@@ -17,7 +17,7 @@ import java.util.Map;
 /**
  * Casi d'uso per la creazione/gestione di una notifica legale: prepararla con i dati base,
  * aggiungerle destinatari (entrambi ripetibili/richiamabili da step Cucumber separati), inviarla e
- * attendere lo stato, eliminarla, leggerla, leggerne la cronologia, cercarla, ritrovarla tra quelle della PA scaricarne i documenti e le attestazioni, elencarne gli avvisi di avvenuta ricezione, verificare cosa resta disponibile al destinatario; per il destinatario, aprirne il dettaglio, scaricarne l'atto e l'attestazione di avvenuto accesso. Puro pass-through verso un gateway per
+ * attendere lo stato, eliminarla, leggerla, leggerne la cronologia, cercarla, ritrovarla tra quelle della PA scaricarne i documenti e le attestazioni, elencarne gli avvisi di avvenuta ricezione, verificare cosa resta disponibile al destinatario; per il destinatario, aprirne il dettaglio e scaricarne l'attestazione di avvenuto accesso. Puro pass-through verso un gateway per
  * ciascuna operazione: non ha logica né stato propri, sono le implementazioni dei gateway (una per
  * canale) a sapere come procedere.
  */
@@ -39,8 +39,7 @@ public class LegalNotificationUseCase {
     private final DownloadLegalFactsGateway downloadLegalFactsGateway;
     private final ReadReceiptNoticesGateway readReceiptNoticesGateway;
     private final CheckRecipientNotificationAvailabilityGateway checkRecipientNotificationAvailabilityGateway;
-    private final ConsultReceivedNotificationGateway consultReceivedNotificationGateway;
-    private final DownloadReceivedNotificationDocumentGateway downloadReceivedNotificationDocumentGateway;
+    private final RecipientReadNotificationGateway recipientReadNotificationGateway;
     private final DownloadRecipientAccessLegalFactGateway downloadRecipientAccessLegalFactGateway;
 
     public void prepareNotification(LegalNotificationCreationCommand command) {
@@ -99,12 +98,8 @@ public class LegalNotificationUseCase {
         return checkRecipientNotificationAvailabilityGateway.checkRecipientNotificationAvailability(iun);
     }
 
-    public void consultReceivedNotification(String iun) {
-        consultReceivedNotificationGateway.consultReceivedNotification(iun);
-    }
-
-    public String downloadReceivedNotificationDocument(String iun) {
-        return downloadReceivedNotificationDocumentGateway.downloadReceivedNotificationDocument(iun);
+    public void readNotificationAsRecipient(String iun) {
+        recipientReadNotificationGateway.readNotificationAsRecipient(iun);
     }
 
     public String downloadRecipientAccessLegalFact(String iun) {

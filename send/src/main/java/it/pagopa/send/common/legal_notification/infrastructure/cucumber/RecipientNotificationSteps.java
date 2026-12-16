@@ -5,6 +5,7 @@ import io.cucumber.java.en.When;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.legal_notification.application.LegalNotificationUseCase;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
+import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.user.domain.User;
 import lombok.RequiredArgsConstructor;
@@ -24,13 +25,14 @@ public class RecipientNotificationSteps {
     @When("l'utente {user} consulta il dettaglio {legalNotification}")
     public void consultNotification(User recipient, LegalNotificationDomain notification) {
         currentUserSession.setUser(recipient);
-        legalNotificationUseCase.consultReceivedNotification(notification.getIun());
+        legalNotificationUseCase.readNotificationAsRecipient(notification.getIun());
     }
 
     @Then("l'utente {user} può scaricare gli atti {legalNotification}")
     public void assertDocumentDownloadable(User recipient, LegalNotificationDomain notification) {
         currentUserSession.setUser(recipient);
-        Assertions.assertThat(legalNotificationUseCase.downloadReceivedNotificationDocument(notification.getIun()))
+        Assertions.assertThat(legalNotificationUseCase.downloadDocument(
+                        notification.getIun(), NotificationDocumentType.ATTACHMENT))
                 .as("File dell'atto della notifica %s scaricato dal destinatario", notification.getIun())
                 .endsWithIgnoringCase(".pdf");
     }
