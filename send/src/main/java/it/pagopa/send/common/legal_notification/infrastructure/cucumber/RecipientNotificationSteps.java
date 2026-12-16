@@ -13,7 +13,7 @@ import org.assertj.core.api.Assertions;
 
 /**
  * Lettura, da parte del destinatario, dell'ultima notifica creata nello scenario: consultazione del dettaglio, download
- * dell'atto e dell'attestazione di avvenuto accesso; più lo stato e la cronologia della notifica visti dalla PA mittente.
+ * dell'atto e dell'attestazione di avvenuto accesso, perfezionamento in cronologia; più lo stato e la cronologia della notifica visti dalla PA mittente.
  */
 @RequiredArgsConstructor
 public class RecipientNotificationSteps {
@@ -43,6 +43,15 @@ public class RecipientNotificationSteps {
         Assertions.assertThat(legalNotificationUseCase.downloadRecipientAccessLegalFact(notification.getIun()))
                 .as("File dell'attestazione di avvenuto accesso della notifica %s", notification.getIun())
                 .endsWithIgnoringCase(".pdf");
+    }
+
+    /** Il perfezionamento per legge è uno stato a sé della cronologia, distinto dall'avvenuto accesso del destinatario. */
+    @Then("l'utente {user} vede {legalNotification} perfezionata per decorrenza termini")
+    public void assertRecipientSeesRefinement(User recipient, LegalNotificationDomain notification) {
+        currentUserSession.setUser(recipient);
+        Assertions.assertThat(legalNotificationUseCase.readNotificationTimeline(notification.getIun()).statuses())
+                .as("Stati nella cronologia della notifica %s vista dal destinatario", notification.getIun())
+                .contains(NotificationStatus.EFFECTIVE_DATE);
     }
 
     /** Lo stato si aggiorna per la PA poco dopo l'evento che lo determina: lo si attende prima di verificarlo. */

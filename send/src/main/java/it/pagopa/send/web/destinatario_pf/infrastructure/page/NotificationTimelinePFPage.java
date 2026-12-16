@@ -6,6 +6,7 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
@@ -76,6 +77,9 @@ public interface NotificationTimelinePFPage extends Page {
     // ("...download dell'attestazione di avvenuto accesso." nel portale SEND, nell'etichetta del link altrimenti)
     @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][contains(normalize-space(..),\"avvenuto accesso\")]")
     Button recipientAccessLegalFact();
+
+    // stati della cronologia, con la stessa struttura di quella della PA
+    TimelineComponent timeline();
 
     @Override
     default void assertLoaded() {

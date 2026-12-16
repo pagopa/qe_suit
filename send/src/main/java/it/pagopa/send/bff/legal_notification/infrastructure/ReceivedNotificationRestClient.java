@@ -7,13 +7,14 @@ import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffDocumentDownloadMetadataResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationV1;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationsResponse;
+import it.pagopa.send.generated.openapi.clients.bff.model.BffNotificationTimelineResponse;
 import org.springframework.stereotype.Component;
 
 import java.util.function.Function;
 
 /**
  * API del BFF per le notifiche ricevute, chiamate con la sessione dell'utente dello scenario (il destinatario):
- * ricerca, dettaglio della notifica e download di atti, attestazioni e bollettini.
+ * ricerca, dettaglio e cronologia della notifica e download di atti, attestazioni e bollettini.
  */
 @Component
 public class ReceivedNotificationRestClient extends RestClient {
@@ -44,6 +45,13 @@ public class ReceivedNotificationRestClient extends RestClient {
         return execute(
                 () -> apiClient.notificationReceived().getReceivedNotificationV1().iunPath(iun).execute(Function.identity()),
                 BffFullNotificationV1.class
+        );
+    }
+
+    public TestChain<BffNotificationTimelineResponse> readTimeline(String iun) {
+        return execute(
+                () -> apiClient.notificationReceived().getReceivedNotificationTimelineV1().iunPath(iun).execute(Function.identity()),
+                BffNotificationTimelineResponse.class
         );
     }
 

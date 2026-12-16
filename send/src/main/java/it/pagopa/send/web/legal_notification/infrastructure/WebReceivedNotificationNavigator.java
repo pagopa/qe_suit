@@ -10,6 +10,7 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetail
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
 import it.pagopa.send.web.notification_search.infrastructure.suit.RecipientNotificationsPage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -66,6 +67,11 @@ class WebReceivedNotificationNavigator {
             pfTimeline.navigateTo(iun);
             pfTimeline.assertLoaded();
         }
+    }
+
+    // va chiamato con la cronologia aperta
+    TimelineComponent timeline() {
+        return isLegalPerson() ? pgTimeline.timeline() : pfTimeline.timeline();
     }
 
     // va chiamato con la cronologia aperta

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Cronologia di una notifica vista dalla PA mittente: gli stati attraversati, dal più recente al primo, ognuno con la
+ * Cronologia di una notifica vista dalla PA mittente o dal destinatario: gli stati attraversati, dal più recente al primo, ognuno con la
  * data da cui è attivo, e gli eventi di invio raggruppati per destinatario.
  */
 public record NotificationTimeline(String iun, List<StatusChange> history, List<RecipientEvents> recipientEvents) {
