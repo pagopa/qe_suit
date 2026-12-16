@@ -295,7 +295,7 @@ class BffAgreementLifecycleTransportTest {
             String state
     ) {
         return "{\"id\":\"" + agreementId + "\","
-                + "\"descriptorId\":\"" + descriptorId + "\"},"
+                + "\"descriptorId\":\"" + descriptorId + "\","
                 + "\"producer\":{\"id\":\"" + producerId + "\"},"
                 + "\"consumer\":{\"id\":\"" + consumerId + "\"},"
                 + "\"eservice\":{\"id\":\"" + eServiceId + "\"},"
