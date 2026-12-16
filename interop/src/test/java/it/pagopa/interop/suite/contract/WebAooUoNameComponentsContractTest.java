@@ -457,40 +457,46 @@ public class WebAooUoNameComponentsContractTest {
                 ));
     }
 
-    @TestFactory
-    @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
-    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
-        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
-        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
-        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
-
-        interopJourney
-                .withProducer(aooProducer)
-                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
-                .withProducer(uoProducer1)
-                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
-                .withProducer(uoProducer2)
-                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED);
-
-        return webContractValidator
-                .as(User.getTenantAdmin(aooProducer), aooProducer)
-                .on(ProducerEServiceTemplatesCatalogPage.class)
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
-                                page -> {
-                                    // TODO selezionare 3 creatori: AOO e UO, lasciare il menu aperto
-                                    page.creatorFilterInput().openButton();
-                                    page.creatorFilterInput().menu().checkItem("AOO");
-                                    page.creatorFilterInput().menu().checkItem("UO sotto ente");
-                                    page.creatorFilterInput().menu().checkItem("UO sotto AOO");
-                                },
-                                page -> {
-                                    // TODO controllare che il dropdown menu ha i nomi attesi AOO e UO su 2 righe
-                                    // Controllare intestazione della card per i nomi attesi AOO e UO
-                                }
-                        )
-                ));
-    }
+    // TODO La pagina Erogazione > Tutti i template e-service verrà rilasciata con 2.26 RC-2
+//    @TestFactory
+//    @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
+//    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
+//        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+//        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+//        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+//
+//        interopJourney
+//                .withProducer(aooProducer)
+//                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+//                .withProducer(uoProducer1)
+//                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+//                .withProducer(uoProducer2)
+//                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED);
+//
+//        return webContractValidator
+//                .as(User.getTenantAdmin(aooProducer), aooProducer)
+//                .on(ProducerEServiceTemplatesCatalogPage.class)
+//                .tests(Stream.of(
+//                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
+//                                page -> {
+//                                    // TODO attualmente il dropdown è un auto-complete, però quando verrà rilasciata
+//                                    // la 2.26 RC-2 potrebbe cambiare e risultare adeguata all'attuale dropdown
+//                                    // L'idea è quella di selezionare 3 creatori di interesse
+//                                    page.creatorFilterInput().openButton().click();
+//                                    page.creatorFilterInput().menu().checkItem(aooProducer.getName());
+//                                    page.creatorFilterInput().menu().checkItem(uoProducer1.getName());
+//                                    page.creatorFilterInput().menu().checkItem(uoProducer2.getName());
+//                                    page.searchButton().click();
+//                                    // e poi lasciare il dropdown menu aperto per ulteriori controlli
+//                                    page.creatorFilterInput().openButton().click();
+//                                },
+//                                page -> {
+//                                    // TODO controllare che il dropdown menu ha i nomi attesi AOO e UO su 2 righe
+//                                    // Controllare intestazione della card per i nomi attesi AOO e UO
+//                                }
+//                        )
+//                ));
+//    }
 
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina i miei template e-service")
