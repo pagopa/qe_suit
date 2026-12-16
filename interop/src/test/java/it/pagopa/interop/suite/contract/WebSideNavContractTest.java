@@ -11,7 +11,6 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.infrastructure.config.suit.component.SideNav;
 import it.pagopa.interop.web.infrastructure.config.suit.component.SideNavItem;
-import it.frontend.e2e.framework.core.capability.core.Gettable;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
