@@ -1,7 +1,7 @@
 rae:
-  release: ''
+  release: '[RELEASE-2.26.0-RC1]'
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-20141'
   data_ora: '2026-12-15T21:10:30Z'
   durata: 01:07:54
   numero_ko: 131
@@ -4423,8 +4423,17 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 14 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificare il log e la schermata della pagina di dettaglio della richiesta
+    durante il tentativo dell'erogatore di scaricare il documento firmato.
+    Controllare che il pulsante necessario al download sia presente e che,
+    quando il documento non è ancora disponibile, il sistema mostri il bottone
+    disabiltato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è abilitato. 
+    Il tentativo di download e la verifica del relativo messaggio non vengono eseguiti,
+    poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
+    nel frattempo.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[ERROR_168] - Impossibilità di scaricare un documento firmato non ancora disponibile [Given=BFF:en,When=BFF:en,Then=BFF:en]'
@@ -4454,8 +4463,17 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 14 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificare il log e la schermata della pagina di dettaglio della richiesta
+    durante il tentativo dell'erogatore di scaricare il documento firmato.
+    Controllare che il pulsante necessario al download sia presente e che,
+    quando il documento non è ancora disponibile, il sistema mostri il bottone
+    disabiltato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è abilitato. 
+    Il tentativo di download e la verifica del relativo messaggio non vengono eseguiti,
+    poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
+    nel frattempo.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[AGREEMENT_DEPRECATED_DESCRIPTOR_1] - Impossibilità di richiedere la fruizione di una versione obsoleta
@@ -4499,10 +4517,14 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.shouldFailToCreateAgreement(AgreementUseCase.java:79)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.createAgreement(AgreementSteps.java:127)
     	at ✽.il sistema impedisce al Comune di Pozzallo di inoltrare una richiesta di fruizione per la versione deprecata dell'EService(classpath:feature-expanded/agreement/create-agreement.feature:16)
-  procedure: ''
-  result: ''
+  procedure: |
+    Controllare che il pulsante necessario al download sia presente e che sia disabilitato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è visibile:
+    al suo posto viene mostrato un alert. 
+    Il problema è tracciato in QA-20149.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
 - id_test: '[AGREEMENT_DEPRECATED_DESCRIPTOR_2] - Impossibilità di richiedere la fruizione di una versione obsoleta
     di un EService in fase di archiviazione [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -4544,10 +4566,12 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.shouldFailToCreateAgreement(AgreementUseCase.java:79)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.createAgreement(AgreementSteps.java:127)
     	at ✽.il sistema impedisce al Comune di Pozzallo di inoltrare una richiesta di fruizione per la versione deprecata dell'EService(classpath:feature-expanded/agreement/create-agreement.feature:25)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
-  link_suite_bug: ''
+  procedure: |
+    Controllare che il pulsante necessario al download sia presente e che sia disabilitato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è visibile:
+    al suo posto viene mostrato un alert. 
+    Il problema è tracciato in QA-20149.
 - id_test: '[CONSUMER_AGREEMENT_DOWNLOAD_1] Il link per scaricare il documento della richiesta di fruizione si abilita
     quando pronto per il fruitore [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -4567,8 +4591,17 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.verifyConsumerAgreementDownloadAvailability(AgreementUseCase.java:37)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.verifyAgreementDownloadAvailabilityForConsumer(AgreementSteps.java:86)
     	at ✽.il fruitore può scaricare il documento della richiesta di fruizione solo quanto è pronto(classpath:feature-expanded/agreement/download-agreement.feature:10)
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificare il log e la schermata della pagina di dettaglio della richiesta
+    durante il tentativo dell'erogatore di scaricare il documento firmato.
+    Controllare che il pulsante necessario al download sia presente e che,
+    quando il documento non è ancora disponibile, il sistema mostri il bottone
+    disabiltato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è abilitato. 
+    Il tentativo di download e la verifica del relativo messaggio non vengono eseguiti,
+    poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
+    nel frattempo.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[PRODUCER_AGREEMENT_DOWNLOAD_1] Il link per scaricare il documento della richiesta di fruizione si abilita
@@ -4590,8 +4623,17 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.verifyProducerAgreementDownloadAvailability(AgreementUseCase.java:41)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.verifyAgreementDownloadAvailabilityForProducer(AgreementSteps.java:70)
     	at ✽.l'erogatore può scaricare il documento della richiesta di fruizione solo quanto è pronto(classpath:feature-expanded/agreement/download-agreement.feature:17)
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificare il log e la schermata della pagina di dettaglio della richiesta
+    durante il tentativo dell'erogatore di scaricare il documento firmato.
+    Controllare che il pulsante necessario al download sia presente e che,
+    quando il documento non è ancora disponibile, il sistema mostri il bottone
+    disabiltato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è abilitato. 
+    Il tentativo di download e la verifica del relativo messaggio non vengono eseguiti,
+    poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
+    nel frattempo.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_3] Con una parola chiave la rilevanza precede l''ordinamento richiesto
@@ -4609,9 +4651,30 @@ ko:
     	at it.pagopa.interop.common.eservice.application.EServiceCatalogUseCase.shouldContainInOrder(EServiceCatalogUseCase.java:66)
     	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCatalogAssertionSteps.shouldContainEServicesInOrder(EServiceCatalogAssertionSteps.java:57)
     	at ✽.tra i risultati della ricerca sono presenti, in quest'ordine, i seguenti e-service:(classpath:feature-expanded/catalog/private-catalog-ordering-pagination.feature:65)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Rieseguire in locale PRIVATE_CATALOG_ORDERING_PAGINATION_2 per
+    l'esempio in KO, con un breakpoint all'inizio dell'hook After, prima che
+    il teardown archivi o elimini gli e-service. Con l'esecuzione in pausa,
+    consultare i log della riesecuzione e risalire ai nomi dei tre e-service
+    a partire dagli ID riportati nell'asserzione. Confrontare il loro ordine
+    relativo con quello atteso per il criterio selezionato. Mantenere
+    l'esecuzione in pausa e ripetere da frontend la ricerca del Gherkin nel
+    catalogo autenticato come PagoPA. Cercare «Sorte», filtrare per
+    erogatore «Comune di Milano» e selezionare lo stesso ordinamento
+    dell'esempio in KO. Scorrere tutte le pagine e verificare l'ordine
+    relativo dei tre e-service identificati nei log. Ripetere la ricerca con
+    gli stessi dati, filtri e ordinamento per verificare se la sequenza
+    resta stabile.
+  result: |
+    Nel KO analizzato sono presenti tutti e tre gli e-service attesi, ma il
+    loro ordine relativo è diverso da quello previsto. La ri-esecuzione ha
+    restituito una sequenza diversa da quella del KO iniziale. In QA il
+    disallineamento è stato osservato per tutti e quattro i criteri
+    espliciti di ordinamento per nome e data di creazione, sia crescente sia
+    decrescente. L'ordine relativo deve rispettare il criterio selezionato
+    sull'insieme dei risultati paginati e restare stabile a parità di dati,
+    filtri e criterio. La causa tecnica resta da accertare.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11313
   link_suite_bug: ''
 - id_test: '[ERROR_009] - Impossibilità di revocare una delega in fruizione già revocata [Given=BFF,When=BFF,Then=BFF]'
   error_log: |
@@ -4637,8 +4700,17 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy177.revokeConsumerDelegationAsDelegator(Unknown Source)
     	at it.pagopa.interop.common.journey.infrastructure.cucumber.DelegationJourneySteps.revokeConsumerDelegation(DelegationJourneySteps.java:27)
     	at ✽.la delega in fruizione viene revocata da Comune di Milano(classpath:feature-expanded/delegation/delegation-error-messages.feature:240)
-  procedure: ''
-  result: ''
+  procedure: |
+    Lo stack trace individua il KO nella prima revoca, eseguita durante il setup dopo 
+    l'attesa dello stato ACTIVE. La DELETE (la revoca) non prevede retry e la risposta 
+    HTTP 409 interrompe lo scenario prima dell'azione sotto test. Nel log il codice 
+    010-10034 segnala un'operazione ancora in corso sulla delega. Una successiva 
+    riesecuzione locale del test ha avuto esito positivo, coerentemente con la natura 
+    intermittente del problema.
+  result: |
+    Il test fallisce durante la revoca di preparazione, che riceve HTTP 409 e non 
+    prevede retry. L'esecuzione locale si conclude come atteso e conferma un conflitto 
+    transitorio con un'operazione ancora in corso sulla delega.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
@@ -4986,10 +5058,20 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 24 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::queryEServicesCatalog su POST /catalog. Inviare
+    un null JSON esplicito in /groupByTemplate, mantenendo presenti e validi
+    gli altri campi. Confrontare lo status atteso con la risposta e leggere
+    codice e dettaglio dell'eventuale errore.
+  result: |
+    OpenAPI consente di omettere groupByTemplate. Il BFF riceve un null esplicito e
+    restituisce HTTP 400, come previsto dal contratto. La suite classifica
+    la mutazione come INFERRED_VALID e attende HTTP 200. Il test fallisce
+    perché la suite tratta il null esplicito come valido per un campo
+    opzionale. Per questa mutazione deve attendersi HTTP 400.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: BffEServiceContractTest::queryEServicesCatalog::[payload] REPLACED_WITH_NULL @ /isConsumerDelegable
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5024,10 +5106,20 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:61)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 7 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    BffEServiceContractTest::queryEServicesCatalog su POST /catalog. Inviare
+    un null JSON esplicito in /isConsumerDelegable, mantenendo presenti e validi
+    gli altri campi. Confrontare lo status atteso con la risposta e leggere
+    codice e dettaglio dell'eventuale errore.
+  result: |
+    OpenAPI consente di omettere isConsumerDelegable. Il BFF riceve un null esplicito e
+    restituisce HTTP 400, come previsto dal contratto. La suite classifica
+    la mutazione come INFERRED_VALID e attende HTTP 200. Il test fallisce
+    perché la suite tratta il null esplicito come valido per un campo
+    opzionale. Per questa mutazione deve attendersi HTTP 400.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: WebConsumerAgreementContractTest::agreementOnArchivingDescriptorOfArchivingEServiceMustShowObsoleteBanner::Should
     see obsolete version banner when descriptor and e-service are archiving
   error_log: |
@@ -5042,8 +5134,10 @@ ko:
 
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementContractTest.assertBannerIsVisible(WebConsumerAgreementContractTest.java:189)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementContractTest.lambda$agreementOnArchivingDescriptorOfArchivingEServiceMustShowObsoleteBanner$12(WebConsumerAgreementContractTest.java:179)
-  procedure: ''
-  result: ''
+  procedure: |
+    Attraverso l'ispezione dei log è emerso che un elemento della pagina non è stato trovato.
+  result: |
+    Il test è stato rieseguito in locale e il messaggio di errore restituito è ugguale a quello atteso.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceCreatePageContractTest::attributesSectionMustShowCorrectLinksAndCopy::The description of the
@@ -5053,9 +5147,15 @@ ko:
     expected: "https://developer.pagopa.it/it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/attributi/gli-attributi-piu-utilizzati"
      but was: "https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/attributi/gli-attributi-piu-utilizzati"
     	at it.pagopa.interop.suite.contract.WebEServiceCreatePageContractTest.lambda$attributesSectionMustShowCorrectLinksAndCopy$13(WebEServiceCreatePageContractTest.java:401)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Dall'analisi dell'errore è emerso che l'URL atteso include il prefisso
+    "/it/", mentre il link mostrato dalla pagina ne è privo. La correzione
+    dell'URL è tracciata nel ticket PIN-11075, che non è ancora stato lavorato.
+  result: |
+    Il test fallisce per la difformità tra l'URL atteso e quello effettivamente
+    mostrato. La correzione è ancora in attesa di lavorazione sul ticket
+    PIN-11075.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11075
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog1::Should see correct values
     for thresholds and custom thresholds
@@ -5063,8 +5163,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog10::Should see correct values
@@ -5073,8 +5181,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$3(WebEServiceDetailsCatalogPageContractTest.java:449)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog11::Should see correct values
@@ -5083,8 +5199,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog12::Should see correct values
@@ -5093,8 +5217,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog2::Should see correct values
@@ -5103,8 +5235,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog3::Should see correct values
@@ -5113,8 +5253,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog4::Should see correct values
@@ -5123,8 +5271,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog5::Should see correct values
@@ -5143,8 +5299,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForYourTenant$1(WebEServiceDetailsCatalogPageContractTest.java:377)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog7::Should see correct values
@@ -5153,8 +5317,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$3(WebEServiceDetailsCatalogPageContractTest.java:449)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog8::Should see correct values
@@ -5163,8 +5335,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$3(WebEServiceDetailsCatalogPageContractTest.java:449)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailsCatalogPageContractTest::checkCustomThresholdsOnCatalog9::Should see correct values
@@ -5173,8 +5353,16 @@ ko:
     java.lang.AssertionError: [Section title] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailsCatalogPageContractTest.lambda$prepareCustomThresholdsForOtherTenant$3(WebEServiceDetailsCatalogPageContractTest.java:449)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare il valore del titolo della sezione
+    letto dalla pagina durante la preparazione dei custom thresholds. Rieseguire
+    il test in locale per confermare che l'asserzione fallisca perché il titolo
+    risulta null.
+  result: |
+    La riesecuzione locale conferma che il titolo della sezione non viene
+    recuperato: la mappatura degli elementi HTML del test non è aggiornata
+    rispetto alle modifiche della pagina. L'adeguamento è in corso nel branch
+    feature/QA-19657.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerAgreementsListPageContractTest::consumerAgreementsListPageContract::Consumer agreements list
