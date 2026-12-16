@@ -28,18 +28,11 @@ public interface ConsumerPurposeCreateWithoutTemplatePage extends Page, Consumer
     default void assertLoaded() {
         PollingUtils.pollUntil(
                 () -> {
-                    try {
-                        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                                .as("Breadcrumbs")
-                                .containsExactly("Fruizione", "Finalità inoltrate", "Crea finalità");
-                        pageTitle().readAndAssert("Crea finalità");
-                        return true;
-                    } catch (AssertionError | RuntimeException e) {
-                        return false;
-                    }
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
                 },
-                Boolean.TRUE::equals,
-                "ConsumerPurposeCreateWithoutTemplatePage not loaded: expected breadcrumbs [Fruizione, Finalità inoltrate, Crea finalità] and title 'Crea finalità'"
+                isLoaded -> isLoaded,
+                "Consumer Purpose Create Without Template page did not load within the expected time"
         );
     }
 

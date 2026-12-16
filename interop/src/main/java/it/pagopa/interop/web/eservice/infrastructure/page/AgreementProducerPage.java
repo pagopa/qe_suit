@@ -2,7 +2,6 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -20,9 +19,9 @@ public interface AgreementProducerPage extends Page {
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
-    @XPath(".//h1/following::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//label[normalize-space()='Cerca per e-service']/following::input[@role='combobox'][1]")
