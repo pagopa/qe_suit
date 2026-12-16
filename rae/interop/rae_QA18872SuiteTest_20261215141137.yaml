@@ -33,7 +33,7 @@ ko:
   result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
   A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo e diverso fallimento dovuto alla modifica delle 
   properties di alcuni componenti come i TextField e le celle della tabella: 
-  [E-Service filter initial value] Expecting actual not to be null; [Cell with detail button at row 1] Expecting not blank but was: """
+  [E-Service filter initial value] Expecting actual not to be null; [Cell with detail button at row 1] Expecting not blank but was: "
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20143'
 - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
@@ -56,7 +56,7 @@ ko:
   procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
   result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
   A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo e diverso fallimento dovuto alla modifica delle 
-  properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was: """
+  properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was: "
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20144'
 - id_test: WebAgreementProducerPageContractTest::producerAgreementsListPageContract::Producer agreements list page
@@ -137,7 +137,7 @@ ko:
   procedure: "Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell'XPATH definito con quello in HTML."
   result: "La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
   A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento dovuto alla modifica delle properties di
-  alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was: """
+  alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was: "
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
 - id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
