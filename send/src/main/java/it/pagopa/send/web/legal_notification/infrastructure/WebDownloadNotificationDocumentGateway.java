@@ -5,6 +5,7 @@ import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.DownloadNotificationDocumentGateway;
 import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
+import it.pagopa.send.common.legal_notification.infrastructure.StoredFilePrefix;
 import it.pagopa.send.common.user.domain.UserType;
 import it.pagopa.send.web.notification_details.infrastructure.page.MittenteNotificationDetailsPage;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
 
     private final CurrentUserSession currentUserSession;
     private final MittenteNotificationDetailsPage notificationDetailsPage;
-    private final WebReceivedNotificationPages receivedNotificationPages;
+    private final WebReceivedNotificationNavigator receivedNotificationNavigator;
     private final WebPdfDownloader pdfDownloader;
 
     @Override
@@ -33,7 +34,7 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
         } else {
             clickDocumentAsRecipient(iun);
         }
-        return pdfDownloader.downloadPdfFromCurrentUrl(type);
+        return pdfDownloader.downloadPdfFromCurrentUrl(StoredFilePrefix.of(type).getValue());
     }
 
     @Override
@@ -55,8 +56,8 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
     }
 
     private void clickDocumentAsRecipient(String iun) {
-        receivedNotificationPages.openDetail(iun);
-        receivedNotificationPages.firstAttachment().click();
+        receivedNotificationNavigator.openDetail(iun);
+        receivedNotificationNavigator.firstAttachment().click();
     }
 
     private boolean isSender() {

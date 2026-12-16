@@ -2,7 +2,6 @@ package it.pagopa.send.bff.legal_notification.infrastructure;
 
 import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.TestChain;
-import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.infrastructure.PdfSignatureReader;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffDocumentDownloadMetadataResponse;
 import it.pagopa.utils.async.PollingUtils;
@@ -34,11 +33,11 @@ public class BffDocumentDownloader {
         return document.getFilename();
     }
 
-    /** Come {@link #downloadPdf(Supplier, String)}, ma fallisce anche se il file non è del tipo richiesto. */
+    /** Come {@link #downloadPdf(Supplier, String)}, ma fallisce anche se il nome del file non inizia come atteso. */
     public String downloadPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download,
-                              NotificationDocumentType type, String description) {
+                              String expectedFilePrefix, String description) {
         BffDocumentDownloadMetadataResponse document = waitUntilReady(download, description);
-        pdfSignatureReader.assertPdf(document.getUrl(), type, description);
+        pdfSignatureReader.assertPdf(document.getUrl(), expectedFilePrefix, description);
         return document.getFilename();
     }
 

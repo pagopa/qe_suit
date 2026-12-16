@@ -5,6 +5,7 @@ import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.DownloadNotificationDocumentGateway;
 import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
+import it.pagopa.send.common.legal_notification.infrastructure.StoredFilePrefix;
 import it.pagopa.send.common.user.domain.UserType;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationV1;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffNotificationDetailDocument;
@@ -43,17 +44,20 @@ public class BffDownloadNotificationDocumentGateway implements DownloadNotificat
     private String downloadAsSender(String iun, NotificationDocumentType type, String description) {
         return switch (type) {
             case ATTACHMENT -> documentDownloader.downloadPdf(
-                    () -> restClient.downloadDocument(iun, type.name(), 0), type, description);
+                    () -> restClient.downloadDocument(iun, type.name(), 0),
+                    StoredFilePrefix.of(type).getValue(), description);
             case AAR -> {
                 String receiptNoticeId = firstReceiptNoticeId(iun);
                 yield documentDownloader.downloadPdf(
-                        () -> restClient.downloadDocumentById(iun, type.name(), receiptNoticeId), type, description);
+                        () -> restClient.downloadDocumentById(iun, type.name(), receiptNoticeId),
+                        StoredFilePrefix.of(type).getValue(), description);
             }
         };
     }
 
     private String downloadAsRecipient(String iun, NotificationDocumentType type, String description) {
-        return documentDownloader.downloadPdf(() -> receivedRestClient.downloadAttachment(iun, 0), type, description);
+        return documentDownloader.downloadPdf(() -> receivedRestClient.downloadAttachment(iun, 0),
+                StoredFilePrefix.of(type).getValue(), description);
     }
 
     private boolean isSender() {

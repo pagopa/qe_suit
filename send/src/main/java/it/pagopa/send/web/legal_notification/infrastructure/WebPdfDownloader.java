@@ -1,6 +1,5 @@
 package it.pagopa.send.web.legal_notification.infrastructure;
 
-import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.infrastructure.PdfSignatureReader;
 import it.pagopa.send.web.infrastructure.WebBrowserLocation;
 import it.pagopa.utils.async.PollingUtils;
@@ -40,11 +39,11 @@ public class WebPdfDownloader {
         return PdfSignatureReader.fileName(url);
     }
 
-    /** Come {@link #downloadPdfFromCurrentUrl()}, ma fallisce anche se il file non è del tipo richiesto. */
-    public String downloadPdfFromCurrentUrl(NotificationDocumentType type) {
+    /** Come {@link #downloadPdfFromCurrentUrl()}, ma fallisce anche se il nome del file non inizia come atteso. */
+    public String downloadPdfFromCurrentUrl(String expectedFilePrefix) {
         String clickedFrom = browserLocation.currentUrl();
         String url = waitForPdf(clickedFrom);
-        pdfSignatureReader.assertPdf(url, type, "Il documento aperto dalla pagina " + clickedFrom);
+        pdfSignatureReader.assertPdf(url, expectedFilePrefix, "Il documento aperto dalla pagina " + clickedFrom);
         return PdfSignatureReader.fileName(url);
     }
 

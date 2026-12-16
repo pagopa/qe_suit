@@ -22,6 +22,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class BffDownloadRecipientAccessLegalFactGateway implements DownloadRecipientAccessLegalFactGateway {
 
+    // la chiave è il nome del file sul server documentale, preceduto da questo schema
+    private static final String KEY_SCHEME = "safestorage://";
     private static final Duration LEGAL_FACT_TIMEOUT = Duration.ofSeconds(60);
     private static final Duration LEGAL_FACT_INTERVAL = Duration.ofSeconds(5);
 
@@ -38,7 +40,7 @@ public class BffDownloadRecipientAccessLegalFactGateway implements DownloadRecip
                         LEGAL_FACT_INTERVAL,
                         "Nessuna attestazione di avvenuto accesso nella cronologia della notifica " + iun)
                 .orElseThrow();
-        return documentDownloader.downloadPdf(() -> restClient.downloadLegalFact(iun, key),
+        return documentDownloader.downloadPdf(() -> restClient.downloadLegalFact(iun, key), key.replace(KEY_SCHEME, ""),
                 "L'attestazione di avvenuto accesso della notifica " + iun);
     }
 
