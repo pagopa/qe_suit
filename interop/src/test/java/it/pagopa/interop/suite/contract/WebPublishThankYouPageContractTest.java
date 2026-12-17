@@ -229,7 +229,7 @@ public class WebPublishThankYouPageContractTest {
         );
         Assertions.assertThat(thankYouPage.breadcrumbs().items().stream().map(Readable::read).toList())
                 .as("TY-07: Detail page breadcrumbs after clicking Chiudi")
-                .containsExactly("Erogazione", "I miei e-service", "Visualizza e-service");
+                .containsExactly("Erogazione", "I miei e-service", "Gestisci e-service");
         Assertions.assertThat(thankYouPage.title().read())
                 .as("TY-07: Detail page title matches published E-Service name")
                 .isEqualTo(eService.getName());

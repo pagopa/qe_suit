@@ -31,7 +31,7 @@ public interface ReviewerRiskAnalysisPage extends Page {
     @XPath(".//h1")
     Label title();
 
-    @XPath(".//h1/following-sibling::*[1]")
+    @XPath(".//h1/parent::div/parent::div/following-sibling::p")
     Label subtitle();
 
     @XPath(".//*[@role='tablist']")
