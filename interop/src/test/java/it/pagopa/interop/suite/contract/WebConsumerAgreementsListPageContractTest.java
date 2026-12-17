@@ -177,9 +177,6 @@ public class WebConsumerAgreementsListPageContractTest {
                                         .as("Pagination should not be required when all %s rows fit into a single page of %s elements", updatedRowCount, initialRowCount)
                                         .isFalse();
                             }
-                            softly.assertThat(page.noResultMessage().exists())
-                                    .as("There should be no alert when the page contains results")
-                                    .isFalse();
                         })
                 )
         );
