@@ -16,7 +16,8 @@ import java.util.Optional;
  */
 public enum NotificationStatus {
     IN_VALIDATION,
-    ACCEPTED("Depositata", "Notifica SEND pronta per l’invio"),
+    // senza "SEND" negli ambienti che hanno ancora i testi precedenti del portale del cittadino
+    ACCEPTED("Depositata", "Notifica SEND pronta per l’invio", "Notifica pronta per l’invio"),
     DELIVERING("Invio in corso", "Invio della notifica SEND in corso"),
     // nel portale cambia con i destinatari e la giacenza della raccomandata
     DELIVERED("Consegnata", "Consegnata o in giacenza", "In giacenza", "Giacenza scaduta", "Ritirata",
