@@ -99,8 +99,13 @@ class WebIntegrationEServicePersonalDataTest {
         List<String> submissions = new CopyOnWriteArrayList<>();
         List<HttpMethod> unexpectedWrites = new CopyOnWriteArrayList<>();
 
-        var waits = webSuitConfig.getWaits().toSettings();
-        var settings = BrowserSettings.of("CHROME", webSuitConfig.isHeadless(), webSuitConfig.getArguments(), waits);
+        var settings = BrowserSettings.of(
+                "CHROME",
+                webSuitConfig.isHeadless(),
+                webSuitConfig.getDownloadDirectory(),
+                webSuitConfig.getArguments(),
+                webSuitConfig.getWaits().toSettings()
+        );
         var adapter = new SeleniumApiAdapter(settings);
         try (AutoCloseable closeBrowser = adapter::close;
              var interceptor = adapter.interceptNetwork(stubSave(save, responseBody, submissions, unexpectedWrites))) {
