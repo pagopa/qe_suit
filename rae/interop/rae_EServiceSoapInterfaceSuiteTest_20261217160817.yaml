@@ -1,0 +1,238 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-17T15:54:28Z'
+  durata: 00:02:57
+  numero_ko: 4
+  run: https://github.com/pagopa/qe_suit/actions/runs/50094056232/attempts/2
+  suite: EServiceSoapInterfaceSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: develop
+ko_know: []
+ko:
+- id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+    [Examples: markup-e-virgolette | Example #1]'
+  error_log: |
+    java.lang.AssertionError: Expected status code 409 but was 400
+    	at it.pagopa.infrastructure.template.action.ResponseFinalizer.assertStatusCode(ResponseFinalizer.java:46)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorInterfaceGateway.shouldFailToConfigureSOAP(BffEServiceDescriptorInterfaceGateway.java:71)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.shouldFailToConfigureSOAPInterface(BffEServiceDescriptorGateway.java:175)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy164.shouldFailToConfigureSOAPInterface(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase.shouldFailToConfigureSOAPInterface(EServiceDescriptorUseCase.java:176)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateInstanceSteps.rejectSoapInterface(EServiceTemplateInstanceSteps.java:95)
+    	at ✽.l'erogatore tenta di configurare l'interfaccia SOAP del descrittore dell'e-service appena istanziato ottenendo un rifiuto per "URL non ammesso" con i seguenti indirizzi:(classpath:feature-expanded/eservice-template/eservice-template-instance-interface.feature:140)
+  procedure: |
+    Confrontare i valori inviati nel campo
+    serverUrls e le risposte del BFF con il rifiuto atteso dalla feature.
+
+    Verificare dallo stack trace se il test raggiunge anche i controlli
+    sull'interfaccia del descrittore e su quella del template.
+  result: |
+    Dopo la creazione di un e-service da template SOAP pubblicato,
+    il BFF ha ricevuto indirizzi contenenti markup o virgolette.
+
+    Per tutti e quattro gli esempi la richiesta di configurazione ha ricevuto
+    HTTP 200 con l'ID del descrittore, anziché il rifiuto atteso. La run
+    riportava un'attesa di HTTP 409.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11710
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_EServiceSoapInterfaceSuiteTest_20261126204327.yaml
+    source_id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+      [Examples: markup-e-virgolette | Example #1]'
+    proposed_digest: aab5c83bb1c7e3ba001752d8352cf6a92f44e39b3c008781af7c130fe228237c
+    review_evidence:
+    - code: MESSAGE_CHANGED
+      historical_value: '200'
+      current_value: '400'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '70'
+      current_value: '71'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '168'
+      current_value: '175'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '173'
+      current_value: '176'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '73'
+      current_value: '95'
+- id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+    [Examples: markup-e-virgolette | Example #2]'
+  error_log: |
+    java.lang.AssertionError: Expected status code 409 but was 400
+    	at it.pagopa.infrastructure.template.action.ResponseFinalizer.assertStatusCode(ResponseFinalizer.java:46)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorInterfaceGateway.shouldFailToConfigureSOAP(BffEServiceDescriptorInterfaceGateway.java:71)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.shouldFailToConfigureSOAPInterface(BffEServiceDescriptorGateway.java:175)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy164.shouldFailToConfigureSOAPInterface(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase.shouldFailToConfigureSOAPInterface(EServiceDescriptorUseCase.java:176)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateInstanceSteps.rejectSoapInterface(EServiceTemplateInstanceSteps.java:95)
+    	at ✽.l'erogatore tenta di configurare l'interfaccia SOAP del descrittore dell'e-service appena istanziato ottenendo un rifiuto per "URL non ammesso" con i seguenti indirizzi:(classpath:feature-expanded/eservice-template/eservice-template-instance-interface.feature:140)
+  procedure: |
+    Confrontare i valori inviati nel campo
+    serverUrls e le risposte del BFF con il rifiuto atteso dalla feature.
+
+    Verificare dallo stack trace se il test raggiunge anche i controlli
+    sull'interfaccia del descrittore e su quella del template.
+  result: |
+    Dopo la creazione di un e-service da template SOAP pubblicato,
+    il BFF ha ricevuto indirizzi contenenti markup o virgolette.
+
+    Per tutti e quattro gli esempi la richiesta di configurazione ha ricevuto
+    HTTP 200 con l'ID del descrittore, anziché il rifiuto atteso. La run
+    riportava un'attesa di HTTP 409.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11710
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_EServiceSoapInterfaceSuiteTest_20261126204327.yaml
+    source_id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+      [Examples: markup-e-virgolette | Example #2]'
+    proposed_digest: aab5c83bb1c7e3ba001752d8352cf6a92f44e39b3c008781af7c130fe228237c
+    review_evidence:
+    - code: MESSAGE_CHANGED
+      historical_value: '200'
+      current_value: '400'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '70'
+      current_value: '71'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '168'
+      current_value: '175'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '173'
+      current_value: '176'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '73'
+      current_value: '95'
+- id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+    [Examples: markup-e-virgolette | Example #3]'
+  error_log: |
+    java.lang.AssertionError: Expected status code 409 but was 400
+    	at it.pagopa.infrastructure.template.action.ResponseFinalizer.assertStatusCode(ResponseFinalizer.java:46)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorInterfaceGateway.shouldFailToConfigureSOAP(BffEServiceDescriptorInterfaceGateway.java:71)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.shouldFailToConfigureSOAPInterface(BffEServiceDescriptorGateway.java:175)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy164.shouldFailToConfigureSOAPInterface(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase.shouldFailToConfigureSOAPInterface(EServiceDescriptorUseCase.java:176)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateInstanceSteps.rejectSoapInterface(EServiceTemplateInstanceSteps.java:95)
+    	at ✽.l'erogatore tenta di configurare l'interfaccia SOAP del descrittore dell'e-service appena istanziato ottenendo un rifiuto per "URL non ammesso" con i seguenti indirizzi:(classpath:feature-expanded/eservice-template/eservice-template-instance-interface.feature:140)
+  procedure: |
+    Confrontare i valori inviati nel campo
+    serverUrls e le risposte del BFF con il rifiuto atteso dalla feature.
+
+    Verificare dallo stack trace se il test raggiunge anche i controlli
+    sull'interfaccia del descrittore e su quella del template.
+  result: |
+    Dopo la creazione di un e-service da template SOAP pubblicato,
+    il BFF ha ricevuto indirizzi contenenti markup o virgolette.
+
+    Per tutti e quattro gli esempi la richiesta di configurazione ha ricevuto
+    HTTP 200 con l'ID del descrittore, anziché il rifiuto atteso. La run
+    riportava un'attesa di HTTP 409.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11710
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_EServiceSoapInterfaceSuiteTest_20261126204327.yaml
+    source_id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+      [Examples: markup-e-virgolette | Example #3]'
+    proposed_digest: aab5c83bb1c7e3ba001752d8352cf6a92f44e39b3c008781af7c130fe228237c
+    review_evidence:
+    - code: MESSAGE_CHANGED
+      historical_value: '200'
+      current_value: '400'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '70'
+      current_value: '71'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '168'
+      current_value: '175'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '173'
+      current_value: '176'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '73'
+      current_value: '95'
+- id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+    [Examples: markup-e-virgolette | Example #4]'
+  error_log: |
+    java.lang.AssertionError: Expected status code 409 but was 400
+    	at it.pagopa.infrastructure.template.action.ResponseFinalizer.assertStatusCode(ResponseFinalizer.java:46)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorInterfaceGateway.shouldFailToConfigureSOAP(BffEServiceDescriptorInterfaceGateway.java:71)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.shouldFailToConfigureSOAPInterface(BffEServiceDescriptorGateway.java:175)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy164.shouldFailToConfigureSOAPInterface(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase.shouldFailToConfigureSOAPInterface(EServiceDescriptorUseCase.java:176)
+    	at it.pagopa.interop.common.eservice_template.infrastructure.cucumber.EServiceTemplateInstanceSteps.rejectSoapInterface(EServiceTemplateInstanceSteps.java:95)
+    	at ✽.l'erogatore tenta di configurare l'interfaccia SOAP del descrittore dell'e-service appena istanziato ottenendo un rifiuto per "URL non ammesso" con i seguenti indirizzi:(classpath:feature-expanded/eservice-template/eservice-template-instance-interface.feature:140)
+  procedure: |
+    Confrontare i valori inviati nel campo
+    serverUrls e le risposte del BFF con il rifiuto atteso dalla feature.
+
+    Verificare dallo stack trace se il test raggiunge anche i controlli
+    sull'interfaccia del descrittore e su quella del template.
+  result: |
+    Dopo la creazione di un e-service da template SOAP pubblicato,
+    il BFF ha ricevuto indirizzi contenenti markup o virgolette.
+
+    Per tutti e quattro gli esempi la richiesta di configurazione ha ricevuto
+    HTTP 200 con l'ID del descrittore, anziché il rifiuto atteso. La run
+    riportava un'attesa di HTTP 409.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11710
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_EServiceSoapInterfaceSuiteTest_20261126204327.yaml
+    source_id_test: '[ESERVICE_TEMPLATE_INTERFACE_6] Rifiuto di valori non ammessi come indirizzi SOAP [Given=BFF,When=BFF,Then=BFF]
+      [Examples: markup-e-virgolette | Example #4]'
+    proposed_digest: aab5c83bb1c7e3ba001752d8352cf6a92f44e39b3c008781af7c130fe228237c
+    review_evidence:
+    - code: MESSAGE_CHANGED
+      historical_value: '200'
+      current_value: '400'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '70'
+      current_value: '71'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '168'
+      current_value: '175'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '173'
+      current_value: '176'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '73'
+      current_value: '95'
