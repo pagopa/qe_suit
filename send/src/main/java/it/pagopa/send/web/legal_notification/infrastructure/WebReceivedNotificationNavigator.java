@@ -1,5 +1,6 @@
 package it.pagopa.send.web.legal_notification.infrastructure;
 
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.user.domain.UserType;
@@ -14,8 +15,11 @@ import it.pagopa.send.web.notification_details.infrastructure.page.RecipientNoti
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.RecipientNotificationTimelinePage;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
 import it.pagopa.send.web.notification_search.infrastructure.suit.RecipientNotificationsPage;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+
+import java.time.Duration;
 
 /**
  * Apre le pagine della notifica ricevuta nel portale del destinatario della sessione: quello dei cittadini per una
@@ -24,6 +28,9 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 class WebReceivedNotificationNavigator {
+
+    private static final Duration RECIPIENT_ACCESS_TIMEOUT = Duration.ofSeconds(60);
+    private static final Duration RECIPIENT_ACCESS_INTERVAL = Duration.ofSeconds(5);
 
     private final CurrentUserSession currentUserSession;
     private final NotificationPFPage pfNotifications;
@@ -74,6 +81,22 @@ class WebReceivedNotificationNavigator {
             pfTimeline.navigateTo(iun);
             pfTimeline.assertLoaded();
         }
+    }
+
+    /**
+     * Apre la cronologia con l'attestazione di avvenuto accesso: la pagina la elenca solo se al caricamento l'accesso era
+     * già registrato, quindi la si riapre finché compare.
+     */
+    void openTimelineWithRecipientAccess(String iun) {
+        PollingUtils.pollUntil(
+                () -> {
+                    openTimeline(iun);
+                    return recipientAccessLegalFact().exists(FindPolicy.PRESENT);
+                },
+                Boolean::booleanValue,
+                RECIPIENT_ACCESS_TIMEOUT,
+                RECIPIENT_ACCESS_INTERVAL,
+                "La cronologia della notifica " + iun + " non mostra l'attestazione di avvenuto accesso");
     }
 
     // va letta con la cronologia aperta

@@ -42,3 +42,25 @@ Feature: Lettura di una notifica da parte del destinatario
       | tipo | destinatario |
       | PF   | User_1       |
       | PG   | Impresa_1    |
+
+  # SEND non ha un download unico del fascicolo: è l'insieme dei documenti che il destinatario scarica uno per uno. Le
+  # ricevute PEC non ne fanno parte, perché sono del gestore e non attestazioni di SEND.
+  @channel:Given=BFF,When=WEB,Then=WEB
+  @channel:Given=BFF,When=BFF,Then=BFF
+  Scenario Outline: [FASCICOLO_PROBATORIO] Il destinatario scarica tutti i documenti di una notifica perfezionata
+    Given una notifica monodestinatario creata dalla PA Comune_1 con destinatario di tipo <tipo> con domicilio digitale
+    And la notifica raggiunge lo stato "Perfezionata per decorrenza termini"
+    When l'utente <destinatario> scarica il fascicolo della notifica
+    Then il fascicolo contiene esattamente i seguenti documenti:
+      | atto notificato                          |
+      | avviso di avvenuta ricezione             |
+      | attestazione di notifica presa in carico |
+      | attestazione di notifica digitale        |
+      | attestazione di avvenuto accesso         |
+    And l'atto del fascicolo è identico a quello inviato dalla PA
+
+    # il destinatario è quello a cui è inviata la notifica del tipo indicato
+    Examples:
+      | tipo | destinatario |
+      | PF   | User_1       |
+      | PG   | Impresa_1    |

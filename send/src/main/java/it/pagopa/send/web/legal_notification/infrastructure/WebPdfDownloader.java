@@ -47,6 +47,13 @@ public class WebPdfDownloader {
         return PdfSignatureReader.fileName(url);
     }
 
+    /** Come {@link #downloadPdfFromCurrentUrl(String)}, ma restituisce il contenuto del file, letto per intero. */
+    public byte[] readPdfFromCurrentUrl(String expectedFilePrefix) {
+        String clickedFrom = browserLocation.currentUrl();
+        return pdfSignatureReader.readPdf(waitForPdf(clickedFrom), expectedFilePrefix,
+                "Il documento aperto dalla pagina " + clickedFrom);
+    }
+
     private String waitForPdf(String clickedFrom) {
         return PollingUtils.pollUntil(
                         this::pdfUrl,

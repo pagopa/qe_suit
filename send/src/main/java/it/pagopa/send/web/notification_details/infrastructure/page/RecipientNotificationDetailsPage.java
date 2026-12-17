@@ -6,6 +6,8 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 
+import java.util.List;
+
 /**
  * Elementi comuni al dettaglio di una notifica a valore legale del cittadino ({@code NotificationDetailsPFPage}) e
  * dell'impresa ({@code NotificationDetailPGPage}): quelli che dicono se il destinatario può ancora scaricarne gli atti e
@@ -19,6 +21,14 @@ public interface RecipientNotificationDetailsPage extends Page {
 
     @XPath("//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"]")
     Component documentButtons();
+
+    // gli stessi documenti, uno per uno
+    @XPath("//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"]")
+    List<Button> attachmentButtons();
+
+    // avviso di avvenuta ricezione
+    @XPath("//*[@data-testid=\"aarDownload\"]//*[@data-testid=\"documentButton\"]")
+    List<Button> receiptNoticeButtons();
 
     // non va premuto: avvia il pagamento
     @XPath("//*[@data-testid=\"pay-button\"]")

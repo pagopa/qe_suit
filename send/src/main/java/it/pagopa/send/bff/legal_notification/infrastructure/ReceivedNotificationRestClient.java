@@ -65,6 +65,16 @@ public class ReceivedNotificationRestClient extends RestClient {
         );
     }
 
+    /** Avviso di avvenuta ricezione, per id. */
+    public TestChain<BffDocumentDownloadMetadataResponse> downloadReceiptNotice(String iun, String documentId) {
+        return execute(
+                () -> apiClient.notificationReceived().getReceivedNotificationDocumentV1()
+                        .iunPath(iun).documentTypePath("AAR").documentIdQuery(documentId)
+                        .execute(Function.identity()),
+                BffDocumentDownloadMetadataResponse.class
+        );
+    }
+
     /** Attestazione opponibile a terzi, per chiave (es. {@code safestorage://PN_LEGAL_FACTS-...}). */
     public TestChain<BffDocumentDownloadMetadataResponse> downloadLegalFact(String iun, String legalFactKey) {
         return execute(

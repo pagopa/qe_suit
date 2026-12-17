@@ -1,31 +1,66 @@
 package it.pagopa.send.common.legal_notification.infrastructure.cucumber;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.legal_notification.application.LegalNotificationUseCase;
+import it.pagopa.send.common.legal_notification.domain.CaseFileDocument;
+import it.pagopa.send.common.legal_notification.domain.CaseFileDocumentType;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
 import it.pagopa.send.common.legal_notification.domain.NotificationDocumentType;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.user.domain.User;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
+import org.springframework.core.io.ClassPathResource;
+
+import java.io.IOException;
+import java.util.List;
 
 /**
  * Lettura, da parte del destinatario, dell'ultima notifica creata nello scenario: consultazione del dettaglio, download
- * dell'atto e dell'attestazione di avvenuto accesso, perfezionamento in cronologia; più lo stato e la cronologia della notifica visti dalla PA mittente.
+ * dell'atto, dell'attestazione di avvenuto accesso e dell'intero fascicolo, perfezionamento in cronologia; più lo stato e la cronologia della notifica visti dalla PA mittente.
  */
 @RequiredArgsConstructor
 public class RecipientNotificationSteps {
 
+    // l'atto che la PA allega a ogni notifica creata dai test
+    private static final ClassPathResource ORIGINAL_ATTACHMENT = new ClassPathResource("documents/test-attachment.pdf");
+
     private final LegalNotificationUseCase legalNotificationUseCase;
     private final CurrentUserSession currentUserSession;
+
+    private List<CaseFileDocument> caseFileDocuments;
 
     /** Per SEND è l'accesso del destinatario alla notifica: se non è annullata né perfezionata, ne determina la presa visione. */
     @When("l'utente {user} consulta il dettaglio {legalNotification}")
     public void consultNotification(User recipient, LegalNotificationDomain notification) {
         currentUserSession.setUser(recipient);
         legalNotificationUseCase.readNotificationAsRecipient(notification.getIun());
+    }
+
+    @When("l'utente {user} scarica il fascicolo {legalNotification}")
+    public void downloadCaseFileDocuments(User recipient, LegalNotificationDomain notification) {
+        currentUserSession.setUser(recipient);
+        caseFileDocuments = legalNotificationUseCase.downloadCaseFileDocuments(notification.getIun());
+    }
+
+    /** Né un documento in meno né uno in più di quelli della tabella. */
+    @Then("il fascicolo contiene esattamente i seguenti documenti:")
+    public void assertCaseFileDocuments(DataTable expectedDocuments) {
+        Assertions.assertThat(caseFileDocuments)
+                .as("Documenti del fascicolo scaricato dal destinatario")
+                .extracting(CaseFileDocument::type)
+                .containsExactlyInAnyOrderElementsOf(
+                        expectedDocuments.asList().stream().map(CaseFileDocumentType::fromLabel).toList());
+    }
+
+    @Then("l'atto del fascicolo è identico a quello inviato dalla PA")
+    public void assertOriginalAttachment() throws IOException {
+        Assertions.assertThat(caseFileDocuments)
+                .as("Atto del fascicolo con lo stesso contenuto di quello inviato dalla PA")
+                .contains(CaseFileDocument.of(CaseFileDocumentType.ATTACHMENT, ORIGINAL_ATTACHMENT.getContentAsByteArray()));
     }
 
     @Then("l'utente {user} può scaricare gli atti {legalNotification}")

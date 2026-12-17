@@ -9,6 +9,7 @@ import it.pagopa.send.common.legal_notification.application.AddRecipientGateway;
 import it.pagopa.send.common.legal_notification.application.SendNotificationGateway;
 import it.pagopa.send.common.legal_notification.application.WaitForNotificationStatusGateway;
 import it.pagopa.send.common.legal_notification.application.DeleteNotificationGateway;
+import it.pagopa.send.common.legal_notification.application.DownloadCaseFileDocumentsGateway;
 import it.pagopa.send.common.legal_notification.application.DownloadLegalFactsGateway;
 import it.pagopa.send.common.legal_notification.application.DownloadNotificationDocumentGateway;
 import it.pagopa.send.common.legal_notification.application.FindNotificationGateway;
@@ -58,7 +59,8 @@ import org.springframework.plugin.core.config.EnablePluginRegistries;
         ReadReceiptNoticesGateway.class,
         CheckRecipientNotificationAvailabilityGateway.class,
         RecipientReadNotificationGateway.class,
-        DownloadRecipientAccessLegalFactGateway.class
+        DownloadRecipientAccessLegalFactGateway.class,
+        DownloadCaseFileDocumentsGateway.class
 })
 public class LegalNotificationRoutingConfig {
 
@@ -161,6 +163,13 @@ public class LegalNotificationRoutingConfig {
     public DownloadRecipientAccessLegalFactGateway transparentDownloadRecipientAccessLegalFactGateway(
             PluginRegistry<DownloadRecipientAccessLegalFactGateway, Channel> registry) {
         return transparent(DownloadRecipientAccessLegalFactGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public DownloadCaseFileDocumentsGateway transparentDownloadCaseFileDocumentsGateway(
+            PluginRegistry<DownloadCaseFileDocumentsGateway, Channel> registry) {
+        return transparent(DownloadCaseFileDocumentsGateway.class, registry);
     }
 
     /**

@@ -41,6 +41,12 @@ public class BffDocumentDownloader {
         return document.getFilename();
     }
 
+    /** @return il contenuto del file PDF, letto per intero */
+    public byte[] readPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String expectedFilePrefix,
+                          String description) {
+        return pdfSignatureReader.readPdf(waitUntilReady(download, description).getUrl(), expectedFilePrefix, description);
+    }
+
     private static BffDocumentDownloadMetadataResponse waitUntilReady(
             Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String description) {
         return PollingUtils.pollUntil(
