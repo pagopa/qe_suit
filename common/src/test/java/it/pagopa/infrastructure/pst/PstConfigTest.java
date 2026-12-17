@@ -2,9 +2,12 @@ package it.pagopa.infrastructure.pst;
 
 import it.pagopa.infrastructure.contract.http.RequestScope;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.NodePath;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,6 +36,14 @@ class PstConfigTest {
     @Test
     void rejectsConfigurationMissingAnyScenarioStatus() throws Exception {
         assertThrows(PstConfigurationException.class, () -> load(configuration(false)));
+    }
+
+    @ParameterizedTest
+    @EnumSource(PersonalDataSample.class)
+    void rejectsConfigurationMissingEachPersonalDataScenario(PersonalDataSample sample) {
+        String missing = "  " + sample.scenario() + ": 400\n";
+        assertThrows(PstConfigurationException.class,
+                () -> load(configuration(true).replace(missing, "")));
     }
 
     private PstConfig load(String yaml) throws Exception {
