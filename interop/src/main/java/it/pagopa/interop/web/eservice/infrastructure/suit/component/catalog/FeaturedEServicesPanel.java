@@ -50,7 +50,8 @@ public interface FeaturedEServicesPanel extends Component {
     @XPath(".//div[contains(@class, 'MuiStack-root')][./div[contains(@class, 'MuiGrid-container')]]")
     EServiceGridSection eServicesSection();
 
-    @XPath(".//div[contains(@class, 'MuiStack-root')][./h6[normalize-space()='" + USE_CASES_TITLE + "']]")
+    // Selettore assoluto: con "In evidenza" vuoto la sezione è fuori dal tabpanel
+    @XPath("(//main//div[contains(@class, 'MuiStack-root')][./h6[normalize-space()='" + USE_CASES_TITLE + "']])[1]")
     UseCasesSection useCasesSection();
 
     interface EServiceGridSection extends Component {
