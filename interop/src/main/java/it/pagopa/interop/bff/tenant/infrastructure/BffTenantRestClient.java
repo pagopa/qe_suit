@@ -22,6 +22,20 @@ public class BffTenantRestClient extends RestClient {
         this.tenantsApi = apiClient.tenants();
     }
 
+    public TestChain<Void> setTenantContact(@Nonnull UUID tenantId, @Nonnull TenantContactSeed seed) {
+        return execute(
+                () -> tenantsApi.setTenantContact().tenantIdPath(tenantId).body(seed).execute(Function.identity()),
+                Void.class
+        );
+    }
+
+    public TestChain<Void> deleteTenantContact(@Nonnull UUID tenantId) {
+        return execute(
+                () -> tenantsApi.deleteTenantContact().tenantIdPath(tenantId).execute(Function.identity()),
+                Void.class
+        );
+    }
+
     public TestChain<Void> updateDelegatedFeatures(@Nonnull TenantDelegatedFeaturesFlagsUpdateSeed payload) {
         return execute(
                 () -> tenantsApi.updateTenantDelegatedFeatures()
