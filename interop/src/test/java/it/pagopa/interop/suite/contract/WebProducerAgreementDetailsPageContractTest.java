@@ -14,12 +14,14 @@ import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerAgreementDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -32,7 +34,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webProducerAgreementDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -42,11 +44,15 @@ public class WebProducerAgreementDetailsPageContractTest {
     private final InteropJourney interopJourney;
     private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Richieste ricevute", "Gestisci richiesta");
 
+    @Value("${channel.web.downloadDirectory}")
+    private String downloadFolder;
+
     /**
      * Verifies that the producer agreement details page shows the expected actions,
      * general information and requested-attribute sections for the tenant administrator.
      */
     @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> producerAgreementDetailsPageContract() {
         Agreement agreement = interopJourney
@@ -71,6 +77,7 @@ public class WebProducerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
                                     page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                                     softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                                             .as("E-service creation breadcrumb labels in order")
@@ -103,6 +110,7 @@ public class WebProducerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
                                             .as("Download agreement button")
                                             .isEqualTo("Scarica richiesta di fruizione");
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 5);
                                     softly.assertThat(page.generalInfoSection().contactsButton().read())
                                             .as("View consumer contacts button")
                                             .isEqualTo("Visualizza contatti fruitore");

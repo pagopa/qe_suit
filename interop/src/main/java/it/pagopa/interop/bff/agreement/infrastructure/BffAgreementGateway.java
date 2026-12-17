@@ -195,14 +195,6 @@ public class BffAgreementGateway implements AgreementGateway {
     }
 
     @Override
-    public Agreement awaitContractAvailable(Agreement agreement) {
-        return PollingUtils.pollUntil(
-                () -> getAgreement(agreement.getRef()),
-                current -> Boolean.TRUE.equals(current.getIsContractPresent())
-        );
-    }
-
-    @Override
     public Agreement addConsumerDocument(Agreement agreement, @Nullable String fileName) {
         String defaultFileName = "allegato-a.pdf";
         String effectiveFileName = fileName != null && !fileName.isBlank() ? fileName : defaultFileName;

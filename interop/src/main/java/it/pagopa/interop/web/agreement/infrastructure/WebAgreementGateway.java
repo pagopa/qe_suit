@@ -145,11 +145,6 @@ public class WebAgreementGateway implements AgreementGateway, WebAgreementSecuri
     }
 
     @Override
-    public Agreement awaitContractAvailable(Agreement agreement) {
-        throw new UnsupportedOperationException("WebAgreementGateway does not support awaitContractAvailable operation");
-    }
-
-    @Override
     public Agreement addConsumerDocument(Agreement agreement, @Nullable String fileName) {
         throw new UnsupportedOperationException("WebAgreementGateway does not support addConsumerDocument operation");
     }

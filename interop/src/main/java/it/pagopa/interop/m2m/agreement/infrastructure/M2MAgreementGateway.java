@@ -166,11 +166,6 @@ public class M2MAgreementGateway implements AgreementGateway {
     }
 
     @Override
-    public Agreement awaitContractAvailable(Agreement agreement) {
-        throw unsupportedOperation("awaitContractAvailable");
-    }
-
-    @Override
     public Agreement addConsumerDocument(Agreement agreement, @Nullable String fileName) {
         throw unsupportedOperation("addConsumerDocument");
     }

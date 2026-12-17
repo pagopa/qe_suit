@@ -63,8 +63,6 @@ public interface AgreementGateway extends Plugin<Channel> {
 
     Agreement awaitState(Agreement agreement, Set<AgreementState> expectedStates);
 
-    Agreement awaitContractAvailable(Agreement agreement);
-
     Agreement addConsumerDocument(Agreement agreement, @Nullable String fileName);
 
     Agreement removeConsumerDocument(Agreement agreement, Document document);
