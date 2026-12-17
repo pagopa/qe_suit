@@ -14,6 +14,7 @@ import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.application.command.UpdateEServiceDescriptorCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -23,6 +24,7 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementUpgradeDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
@@ -234,6 +236,98 @@ public class WebEServiceDetailAgreementRequestContractTest {
                 .anyMatch(text -> text.contains(hint));
     }
 
+    /**
+     * Fruitore senza deleghe con una richiesta di fruizione ACTIVE sulla versione pubblicata.
+     */
+    @TestFactory
+    @DisplayName("Verifica dettaglio con richiesta di fruizione attiva")
+    Stream<DynamicTest> checkActiveAgreementOnCatalog() {
+        EService eService = publishEService();
+        interopJourney.withConsumer(DELEGATE, UserRole.ADMIN).linkAgreement(eService, AgreementState.ACTIVE);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Bottone Richiedi fruizione").isFalse())
+                ));
+    }
+
+    /**
+     * Fruitore senza deleghe con una richiesta ACTIVE sulla versione 1; PRODUCER pubblica la versione 2 e la v1
+     * diventa obsoleta. Si apre la versione 1.
+     */
+    @TestFactory
+    @DisplayName("Verifica dettaglio con richiesta aggiornabile a nuova versione")
+    Stream<DynamicTest> checkUpgradableAgreementOnCatalog() {
+        EService published = publishEService();
+        interopJourney.withConsumer(DELEGATE, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
+        interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
+                .addDescriptor(published, EServiceDescriptorState.PUBLISHED)
+                .waitUntilEService(e -> e.getDescriptorOrThrow(1).getState() == EServiceDescriptorState.DEPRECATED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Visualizza richiesta",
+                                page -> {},
+                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
+                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
+                                page -> {},
+                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso nuova versione disponibile",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_NEW_VERSION_AVAILABLE_FRAGMENT))),
+                        new WebScenario<>("Verifica apertura del dialog di aggiornamento della richiesta",
+                                page -> page.upgradeAgreementButton().click(),
+                                page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
+                        new WebScenario<>("Verifica azioni Annulla e Aggiorna nel dialog di aggiornamento",
+                                page -> page.upgradeAgreementButton().click(),
+                                page -> {
+                                    AgreementUpgradeDialog dialog = page.agreementUpgradeDialog();
+                                    dialog.cancelButton().readAndAssert(AgreementUpgradeDialog.BTN_CANCEL);
+                                    dialog.upgradeButton().readAndAssert(AgreementUpgradeDialog.BTN_UPGRADE);
+                                })
+                ));
+    }
+
+    /**
+     * Fruitore senza deleghe con una richiesta ACTIVE sulla versione 1; PRODUCER pubblica la versione 2 (senza
+     * attributi certificati) e, dopo che la v1 risulta obsoleta, la mette in archiviazione. Si apre la versione 1.
+     */
+    @TestFactory
+    @DisplayName("Verifica dettaglio di versione in archiviazione con richiesta aggiornabile")
+    Stream<DynamicTest> checkArchivingVersionWithUpgradableAgreementOnCatalog() {
+        EService published = publishEService();
+        interopJourney.withConsumer(DELEGATE, UserRole.ADMIN).linkAgreement(published, AgreementState.ACTIVE);
+        interopJourney.withProducer(PRODUCER, UserRole.ADMIN)
+                .addDescriptor(published, EServiceDescriptorState.PUBLISHED)
+                .waitUntilEService(e -> e.getDescriptorOrThrow(1).getState() == EServiceDescriptorState.DEPRECATED)
+                .archiveFirstEServiceDescriptor(GracePeriodDays.NUMBER_30);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, firstVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
+                                page -> {},
+                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
+                        new WebScenario<>("Verifica avviso di archiviazione che rimanda alla nuova versione",
+                                page -> {},
+                                page -> Assertions.assertThat(page.alertMessages())
+                                        .as("Avvisi della pagina")
+                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_ONLY_NEW_VERSION_FRAGMENT)))
+                ));
+    }
+
     private EService publishEService() {
         interopJourney
                 .withProducer(PRODUCER, UserRole.ADMIN)
@@ -252,5 +346,12 @@ public class WebEServiceDetailAgreementRequestContractTest {
      */
     private static String[] activeVersionPath(EService eService) {
         return new String[]{eService.getId().toString(), eService.getActiveDescriptor().getId().toString()};
+    }
+
+    /**
+     * Parametri di path del dettaglio della versione 1.
+     */
+    private static String[] firstVersionPath(EService eService) {
+        return new String[]{eService.getId().toString(), eService.getDescriptorOrThrow(1).getId().toString()};
     }
 }

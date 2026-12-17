@@ -31,7 +31,6 @@ import it.pagopa.interop.suite.contract.mock.CompactAgreementMock;
 import it.pagopa.interop.suite.contract.mock.CompactDescriptorMock;
 import it.pagopa.interop.suite.contract.mock.EServiceDocMock;
 import it.pagopa.interop.suite.contract.mock.MockIds;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.AgreementUpgradeDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
@@ -41,6 +40,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -68,6 +68,7 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.U
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
+@Isolated
 @Tag("private-catalog")
 @Tag("private-catalog-2")
 @DisplayName("Web Contract Test - Dettaglio e-service, richiesta di fruizione con mock BFF")
@@ -101,56 +102,6 @@ public class WebEServiceDetailMockContractTest {
                 ));
     }
 
-    //----------richiesta attiva---------
-    @ApiMock(ActiveAgreementMock.class)
-    @TestFactory
-    @DisplayName("Verifica dettaglio con richiesta di fruizione attiva")
-    Stream<DynamicTest> activeAgreement() {
-        return asPortalUser()
-                .on(EServiceDetailPage.class, detailPath(V1))
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica bottone Visualizza richiesta",
-                                page -> {},
-                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione",
-                                page -> {},
-                                page -> Assertions.assertThat(page.agreementButton().exists())
-                                        .as("Bottone Richiedi fruizione").isFalse())
-                ));
-    }
-
-    //----------versione obsoleta, richiesta aggiornabile---------
-    @ApiMock(UpgradableAgreementMock.class)
-    @TestFactory
-    @DisplayName("Verifica dettaglio con richiesta aggiornabile a nuova versione")
-    Stream<DynamicTest> upgradableAgreement() {
-        return asPortalUser()
-                .on(EServiceDetailPage.class, detailPath(V1))
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica bottone Visualizza richiesta",
-                                page -> {},
-                                page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT)),
-                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
-                                page -> {},
-                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                        new WebScenario<>("Verifica avviso nuova versione disponibile",
-                                page -> {},
-                                page -> Assertions.assertThat(page.alertMessages())
-                                        .as("Avvisi della pagina")
-                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_NEW_VERSION_AVAILABLE_FRAGMENT))),
-                        new WebScenario<>("Verifica apertura del dialog di aggiornamento della richiesta",
-                                page -> page.upgradeAgreementButton().click(),
-                                page -> page.agreementUpgradeDialog().title().readAndAssert(AgreementUpgradeDialog.TITLE)),
-                        new WebScenario<>("Verifica azioni Annulla e Aggiorna nel dialog di aggiornamento",
-                                page -> page.upgradeAgreementButton().click(),
-                                page -> {
-                                    AgreementUpgradeDialog dialog = page.agreementUpgradeDialog();
-                                    dialog.cancelButton().readAndAssert(AgreementUpgradeDialog.BTN_CANCEL);
-                                    dialog.upgradeButton().readAndAssert(AgreementUpgradeDialog.BTN_UPGRADE);
-                                })
-                ));
-    }
-
     //----------versione in archiviazione, nessuna richiesta---------
     @ApiMock(ArchivingVersionWithoutAgreementMock.class)
     @TestFactory
@@ -171,25 +122,6 @@ public class WebEServiceDetailMockContractTest {
                         new WebScenario<>("Verifica link Vedi ultima versione",
                                 page -> {},
                                 page -> page.seeLatestVersionLink().readAndAssert(EServiceDetailPage.SEE_LATEST_VERSION))
-                ));
-    }
-
-    //----------versione in archiviazione, richiesta aggiornabile---------
-    @ApiMock(ArchivingVersionUpgradableMock.class)
-    @TestFactory
-    @DisplayName("Verifica dettaglio di versione in archiviazione con richiesta aggiornabile")
-    Stream<DynamicTest> archivingVersionWithUpgradableAgreement() {
-        return asPortalUser()
-                .on(EServiceDetailPage.class, detailPath(V1))
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica bottone Aggiorna a nuova versione",
-                                page -> {},
-                                page -> page.upgradeAgreementButton().readAndAssert(EServiceDetailPage.BTN_UPGRADE_AGREEMENT)),
-                        new WebScenario<>("Verifica avviso di archiviazione che rimanda alla nuova versione",
-                                page -> {},
-                                page -> Assertions.assertThat(page.alertMessages())
-                                        .as("Avvisi della pagina")
-                                        .anyMatch(message -> message.contains(EServiceDetailPage.ALERT_ARCHIVING_ONLY_NEW_VERSION_FRAGMENT)))
                 ));
     }
 
@@ -276,49 +208,12 @@ public class WebEServiceDetailMockContractTest {
         }
     }
 
-    public static final class ActiveAgreementMock implements ApiMockScenario {
-        @Override
-        public void configure(ApiMockBuilder mock) {
-            common(mock);
-            var v1 = new CompactDescriptorMock().id(V1).version("1").state(EServiceDescriptorState.PUBLISHED);
-            descriptor(mock, V1, publishedDescriptor(V1, "1", List.of(v1), v1, true,
-                    List.of(new CompactAgreementMock().state(AgreementState.ACTIVE).canBeUpgraded(false))));
-        }
-    }
-
-    public static final class UpgradableAgreementMock implements ApiMockScenario {
-        @Override
-        public void configure(ApiMockBuilder mock) {
-            common(mock);
-            var v1 = new CompactDescriptorMock().id(V1).version("1").state(EServiceDescriptorState.DEPRECATED);
-            var v2 = new CompactDescriptorMock().id(V2).version("2").state(EServiceDescriptorState.PUBLISHED);
-            List<CompactAgreement> agreements =
-                    List.of(new CompactAgreementMock().state(AgreementState.ACTIVE).canBeUpgraded(true));
-            var deprecated = publishedDescriptor(V1, "1", List.of(v1, v2), v2, true, agreements)
-                    .state(EServiceDescriptorState.DEPRECATED)
-                    .deprecatedAt("2026-11-01T10:00:00Z");
-            descriptor(mock, V1, deprecated);
-            latestDescriptor(mock, List.of(v1, v2), v2, true, agreements);
-        }
-    }
-
     public static final class ArchivingVersionWithoutAgreementMock implements ApiMockScenario {
         @Override
         public void configure(ApiMockBuilder mock) {
             common(mock);
             descriptor(mock, V1, archivingDescriptor(List.of()));
             latestDescriptor(mock, archivingVersions(), ARCHIVING_ACTIVE_VERSION, false, List.of());
-        }
-    }
-
-    public static final class ArchivingVersionUpgradableMock implements ApiMockScenario {
-        @Override
-        public void configure(ApiMockBuilder mock) {
-            common(mock);
-            List<CompactAgreement> agreements =
-                    List.of(new CompactAgreementMock().state(AgreementState.ACTIVE).canBeUpgraded(true));
-            descriptor(mock, V1, archivingDescriptor(agreements));
-            latestDescriptor(mock, archivingVersions(), ARCHIVING_ACTIVE_VERSION, true, agreements);
         }
     }
 
