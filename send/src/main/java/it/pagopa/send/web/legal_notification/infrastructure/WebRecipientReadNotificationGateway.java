@@ -53,8 +53,14 @@ public class WebRecipientReadNotificationGateway implements RecipientReadNotific
             return false;
         }
         notifications.assertLoaded();
-        // la pagina è appena stata aperta, quindi il campo è vuoto: non serve svuotarlo
-        notifications.iunSearchInput().write(iun);
+        // i filtri compaiono anche a caricamento in corso, quando non si può ancora scrivere
+        PollingUtils.pollUntil(
+                () -> !notifications.loadingSpinner().exists(FindPolicy.PRESENT),
+                Boolean::booleanValue,
+                RESULTS_TIMEOUT,
+                RESULTS_INTERVAL,
+                "L'elenco delle notifiche ricevute non finisce di caricare");
+        notifications.iunSearchInput().cleanAndWrite(iun);
         notifications.filterButton().click();
         return PollingUtils.pollUntil(
                         () -> searchResult(notifications, iun),
