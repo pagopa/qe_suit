@@ -602,7 +602,7 @@ public class WebAooUoNameComponentsContractTest {
                                     Pagination pagination = page.pagination();
                                     while (true) {
                                         for (TableRow row : page.assignedAttributesTable().tBody().rows()) {
-                                            String assigneeName = row.cells().get(0).read();
+                                            String assigneeName = row.cells().get().get().getText();
                                             for (Map.Entry<String, Boolean> expected : foundValues.entrySet()) {
                                                 if (!expected.getValue() && expected.getKey().equalsIgnoreCase(assigneeName)) {
                                                     expected.setValue(true);
