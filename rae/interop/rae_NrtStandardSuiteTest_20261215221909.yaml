@@ -5720,6 +5720,8 @@ ko:
   result: |
     Il pulsante «Torna all'e-service» non è presente nella pagina; di
     conseguenza, l'asserzione sulla sua presenza fallisce.
+    Nello scenario è stato corretto il testo contenuto nel breadcrumbs e rimosso
+    il back button.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: 'WebTOSContractTest::shouldDisplayTermsOfService::Visuale TOS: copy esatto del titolo pagina'
@@ -5793,6 +5795,7 @@ ko:
     Dopo aver chiuso la pagina di feedback, il breadcrumb mostra «Gestisci
     e-service» al posto di «Visualizza e-service», causando il fallimento
     dell'asserzione sul percorso atteso.
+    È stato modificato il testo del breadcrumb.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: 'WebAgreementRequestPaginationContractTest::shouldShowPaginationNavbarRegardlessOfOffset::offset = 0:
@@ -5826,10 +5829,23 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 17 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Aprire la pagina delle richieste di accordo con offset 0 e verificare
+    che la navbar di paginazione sia presente.
+  result: |
+    L'asserzione di caricamento della AgreementRequestPage fallisce perché
+    l'H1 della pagina è cambiato. La pagina non viene quindi riconosciuta
+    come caricata e il polling termina in timeout prima di verificare la navbar.
+    l'H1 della pagina è cambiato da "Richieste di fruizione inoltrate" 
+    a "Richieste di fruizione inviate" e l'implementazione è stata adeguata.
+    Adesso è presente un errore conoscito:
+    la causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+    A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però un nuovo 
+    e diverso fallimento dovuto alla modifica delle properties di alcuni componenti come i 
+    TextField e le celle della tabella: 
+    [E-Service filter initial value] Expecting actual not to be null; [Cell with detail button at row 1] Expecting not blank but was: "
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20143
 - id_test: WebAgreementRequestPaginationContractTest::shouldShowPaginationNavbarRegardlessOfOffset::offset elevato
     mantiene la navbar visibile a fine pagina
   error_log: |
@@ -5858,10 +5874,23 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 14 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Aprire la pagina delle richieste di accordo con offset 0 e verificare
+    che la navbar di paginazione sia presente.
+  result: |
+    L'asserzione di caricamento della AgreementRequestPage fallisce perché
+    l'H1 della pagina è cambiato. La pagina non viene quindi riconosciuta
+    come caricata e il polling termina in timeout prima di verificare la navbar.
+    L'H1 della pagina è cambiato da "Richieste di fruizione inoltrate" 
+    a "Richieste di fruizione inviate" e l'implementazione è stata adeguata.
+    Adesso si presenta un errore conosciuto:
+    la causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. 
+    A valle dell aggiornamento del componente l'errore non si verifica. Si segnala però il verificarsi 
+    di un nuovo fallimento dovuto alla modifica delle properties di alcuni componenti della pagina come 
+    ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting 
+    not blank but was...
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20147
 - id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
     sections, entries and hierarchy
   error_log: |
@@ -5881,8 +5910,14 @@ ko:
     	at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
     	at it.pagopa.interop.suite.contract.WebSideNavContractTest.readMenu(WebSideNavContractTest.java:88)
     	at it.pagopa.interop.suite.contract.WebSideNavContractTest.lambda$sideNavMustShowExpectedEntriesForAdmin$1(WebSideNavContractTest.java:67)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere alla console come utente ADMIN e verificare che la side
+    navigation mostri le sezioni, le voci e la gerarchia previste.
+  result: |
+    La lettura delle voci della side navigation fallisce perché l'elemento
+    all'indice 1 "Panoramica" non è risolto con la policy PRESENT. L'asserzione sulla
+    struttura attesa del menu non può quindi essere completata.
+    Lo scenario di test è stato modificato come previsto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerEServiceTemplatesListPageContractTest::testProducerEServiceTemplatesListPageContract::Verify
@@ -5892,8 +5927,13 @@ ko:
     Expecting value to be true but was false
     	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplatesListPageContractTest.assertHeaderElements(WebProducerEServiceTemplatesListPageContractTest.java:102)
     	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplatesListPageContractTest.lambda$testProducerEServiceTemplatesListPageContract$1(WebProducerEServiceTemplatesListPageContractTest.java:69)
-  procedure: ''
-  result: ''
+  procedure: |
+    Aprire la pagina con l'elenco dei template di e-service del produttore
+    e verificare la presenza degli elementi dell'header, incluso il sottotitolo.
+  result: |
+    Il testo del sottotitolo della pagina nel DOM non è quello aspettato; fallisce quindi
+    l'asserzione di presenza dell'header e il contratto visuale non è verificato.
+    Il testo dell'elemento è stato modificato come previsto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisDetailContractTest::testVerifyApprovedRiskAnalysisDetailPageContent::Verify the
@@ -5910,8 +5950,16 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy280.isDisabled(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisDetailContractTest.verifyHeaderAndBreadcrumb(WebReviewerRiskAnalysisDetailContractTest.java:217)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisDetailContractTest.lambda$testVerifyApprovedRiskAnalysisDetailPageContent$1(WebReviewerRiskAnalysisDetailContractTest.java:108)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere come REVIEWER al dettaglio di una finalità con analisi del rischio
+    approvata e verificare titolo, header, breadcrumb, stato, tab e contenuti
+    delle sezioni informative.
+  result: |
+    Durante la verifica dell'header viene controllato lo stato di un button
+    che non è presente nella pagina. La chiamata a isDisabled() genera
+    NoSuchElementException e interrompe il test prima del completamento
+    delle verifiche successive.
+    Il button non è previsto nella nuova release ed è stato rimosso dalla pagina.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisDetailContractTest::testVerifyRejectedRiskAnalysisDetailPageContent::Verify the
@@ -5928,8 +5976,16 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy280.isDisabled(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisDetailContractTest.verifyHeaderAndBreadcrumb(WebReviewerRiskAnalysisDetailContractTest.java:217)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisDetailContractTest.lambda$testVerifyRejectedRiskAnalysisDetailPageContent$3(WebReviewerRiskAnalysisDetailContractTest.java:143)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere come REVIEWER al dettaglio di una finalità con analisi del rischio
+    approvata e verificare titolo, header, breadcrumb, stato, tab e contenuti
+    delle sezioni informative.
+  result: |
+    Durante la verifica dell'header viene controllato lo stato di un button
+    che non è presente nella pagina. La chiamata a isDisabled() genera
+    NoSuchElementException e interrompe il test prima del completamento
+    delle verifiche successive.
+    Il button non è previsto nella nuova release ed è stato rimosso dalla pagina.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisApprovalContractTest::testVerifyRiskAnalysisApprovalPageContent::Tests layout,
@@ -5946,8 +6002,16 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy280.isDisabled(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisApprovalContractTest.assertHeaderAndBreadcrumbs(WebReviewerRiskAnalysisApprovalContractTest.java:131)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisApprovalContractTest.lambda$testVerifyRiskAnalysisApprovalPageContent$1(WebReviewerRiskAnalysisApprovalContractTest.java:97)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere come REVIEWER alla pagina di approvazione di un'analisi del
+    rischio in attesa di valutazione e verificare layout, breadcrumb,
+    informazioni, pulsanti e flusso di conferma dell'approvazione.
+  result: |
+    La verifica dell'header tenta di controllare lo stato di un button non
+    presente nella pagina. La chiamata a isDisabled() genera
+    NoSuchElementException e interrompe il test durante il controllo
+    di header e breadcrumb.
+    Il button non è previsto nella nuova release ed è stato rimosso dalla pagina.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisCompilationContractTest::testVerifyRiskAnalysisCompilationPageContent::Compilation
@@ -5967,8 +6031,18 @@ ko:
 
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisCompilationContractTest.assertNavigationAndLayout(WebReviewerRiskAnalysisCompilationContractTest.java:105)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisCompilationContractTest.lambda$testVerifyRiskAnalysisCompilationPageContent$1(WebReviewerRiskAnalysisCompilationContractTest.java:79)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere come REVIEWER alla pagina di compilazione dell'analisi del
+    rischio e verificare layout, contenuti visibili, risposte e controlli
+    condizionali.
+  result: |
+    L'asserzione si aspetta i breadcrumb «Analisi del rischio»,
+    «Informazioni finalità» e «Compilazione analisi del rischio», ma la
+    pagina non ne restituisce alcuno. Il controllo della navigazione fallisce
+    e le verifiche successive non vengono eseguite.
+    Nella nuova implementazione non ci sono breacrumbs e il bottone 
+    backToRiskAnalysesLink.
+    Lo scenario è stato corretto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisInfoContractTest::testVerifyRiskAnalysisInfoPageContent::Verify the correct rendering
@@ -5985,8 +6059,17 @@ ko:
     	at jdk.proxy2/jdk.proxy2.$Proxy280.isDisabled(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisInfoContractTest.verifyHeaderAndBreadcrumb(WebReviewerRiskAnalysisInfoContractTest.java:107)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisInfoContractTest.lambda$testVerifyRiskAnalysisInfoPageContent$1(WebReviewerRiskAnalysisInfoContractTest.java:92)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere come REVIEWER alla pagina informativa di una finalità con
+    analisi del rischio da compilare e verificare header, breadcrumb,
+    informazioni generali, stima delle chiamate API e assegnazione.
+  result: |
+    Il controllo dell'header tenta di verificare lo stato di un button non
+    presente nella pagina. La chiamata a isDisabled() genera
+    NoSuchElementException e interrompe il test prima delle verifiche
+    dei contenuti e del pulsante di avvio della compilazione.
+    Nella nuova implementazione non ci sono breacrumbs e il back button.
+    L'implementazione dello scenario è stata corretta.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisContractTest::testVerifyRiskAnalysisPageContent::Reviewer visualize its risk analysis
@@ -6000,8 +6083,16 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy284.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisContractTest.lambda$testVerifyRiskAnalysisPageContent$1(WebReviewerRiskAnalysisContractTest.java:64)
-  procedure: ''
-  result: ''
+  procedure: |
+    Accedere come REVIEWER alla pagina delle analisi del rischio e verificare
+    il titolo, il sottotitolo e lo stato della pagina (analisi assegnate o
+    messaggio di assenza), inclusi tabella e filtri quando presenti.
+  result: |
+    Il sottotitolo atteso «Qui trovi le analisi del rischio assegnate a te.
+    Se una finalità sarà eliminata, non la vedrai più in questa sezione.»
+    viene letto come null. L'asserzione sul sottotitolo fallisce e le
+    verifiche successive dello stato della pagina non vengono eseguite.
+    L'XPath del sottotitolo è stato modificato.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebReviewerRiskAnalysisSummaryContractTest::testVerifyRiskAnalysisSummaryPageContent::Save draft and
@@ -6012,7 +6103,15 @@ ko:
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisSummaryContractTest.assertHeaderAndActions(WebReviewerRiskAnalysisSummaryContractTest.java:125)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisSummaryContractTest.assertPageData(WebReviewerRiskAnalysisSummaryContractTest.java:117)
     	at it.pagopa.interop.suite.contract.WebReviewerRiskAnalysisSummaryContractTest.lambda$testVerifyRiskAnalysisSummaryPageContent$1(WebReviewerRiskAnalysisSummaryContractTest.java:99)
-  procedure: ''
-  result: ''
+  procedure: |
+    Come REVIEWER, salvare la bozza dell'analisi del rischio e proseguire
+    fino alla pagina di riepilogo. Verificare breadcrumb, titolo, messaggio
+    informativo e contenuto delle sezioni.
+  result: |
+    Nella pagina di riepilogo non sono presenti breadcrumb, ma il test ne
+    asserisce la presenza. L'asserzione fallisce e interrompe la verifica
+    prima dei controlli sul titolo, sul messaggio e sulle sezioni.
+    Nella nuova implementazione non ci sono breacrumbs e il back button.
+    L'implementazione dello scenario è stata corretta.
   link_prod_bug: ''
   link_suite_bug: ''
