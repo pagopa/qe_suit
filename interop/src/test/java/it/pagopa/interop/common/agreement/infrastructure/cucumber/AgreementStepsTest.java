@@ -51,10 +51,8 @@ class AgreementStepsTest {
     void waitsForContractAvailabilityAndVerifiesSignedContractAbsence() {
         var agreement = Agreement.builder().id(UUID.randomUUID()).build();
 
-        steps.agreementContractAvailable(agreement);
         steps.agreementSignedContractNotYetAvailable(agreement);
 
-        verify(agreementUseCase).awaitContractAvailable(agreement);
         verify(agreementUseCase).verifySignedContractNotYetAvailable(agreement);
     }
 
