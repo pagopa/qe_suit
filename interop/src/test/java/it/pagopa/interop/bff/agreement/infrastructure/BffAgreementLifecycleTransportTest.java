@@ -7,7 +7,6 @@ import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
-import it.pagopa.interop.common.kernel.domain.AgreementRef;
 import it.pagopa.interop.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.interop.generated.openapi.clients.bff.api.AgreementsApi;
 import it.pagopa.interop.generated.openapi.clients.bff.model.DelegationRef;
@@ -295,8 +294,9 @@ class BffAgreementLifecycleTransportTest {
             UUID eServiceId,
             String state
     ) {
-        return "{\"id\":\"" + agreementId + "\",\"descriptorId\":\"" + descriptorId
-                + "\",\"producer\":{\"id\":\"" + producerId + "\"},"
+        return "{\"id\":\"" + agreementId + "\","
+                + "\"descriptorId\":\"" + descriptorId + "\","
+                + "\"producer\":{\"id\":\"" + producerId + "\"},"
                 + "\"consumer\":{\"id\":\"" + consumerId + "\"},"
                 + "\"eservice\":{\"id\":\"" + eServiceId + "\"},"
                 + "\"state\":\"" + state + "\",\"isDocumentReady\":false,"
