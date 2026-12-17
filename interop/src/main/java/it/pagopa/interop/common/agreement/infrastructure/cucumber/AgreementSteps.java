@@ -152,11 +152,6 @@ public class AgreementSteps {
         agreementUseCase.attemptAgreementCreation(eService, eService.getLatestDescriptor());
     }
 
-    @Given("il contratto della {currentAgreement} è disponibile")
-    public void agreementContractAvailable(Agreement agreement) {
-        agreementUseCase.awaitContractAvailable(agreement);
-    }
-
     @Given("il documento firmato della {currentAgreement} non è ancora disponibile")
     public void agreementSignedContractNotYetAvailable(Agreement agreement) {
         agreementUseCase.verifySignedContractNotYetAvailable(agreement);
