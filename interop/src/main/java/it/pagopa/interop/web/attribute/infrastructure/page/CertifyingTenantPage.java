@@ -20,6 +20,15 @@ public interface CertifyingTenantPage extends Page {
     @XPath(".//div[@role='tablist']")
     Tabs attributeTabs();
 
+    @XPath(".//table[@aria-label='Attributi assegnati']")
+    Table assignedAttributesTable();
+
+    @XPath(".//div[@data-testid='items-per-page-select']//div[contains(@class,'MuiInputBase-root')]")
+    Dropdown resultsPerPageSelector();
+
+    @XPath(".//nav[contains(@class,'MuiPagination-root')]")
+    Pagination pagination();
+
     @Override
     default void assertLoaded() {
         pageTitle().readAndAssert(tenantName -> Assertions.assertThat(tenantName).as("Page title is not blank").isNotBlank());
