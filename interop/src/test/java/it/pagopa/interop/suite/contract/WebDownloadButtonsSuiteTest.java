@@ -33,5 +33,5 @@ import org.junit.platform.suite.api.*;
         key = "junit.jupiter.execution.parallel.config.fixed.max-pool-size",
         value = "4"
 )
-public class WebDownloadButtonsTest {
+public class WebDownloadButtonsSuiteTest {
 }
