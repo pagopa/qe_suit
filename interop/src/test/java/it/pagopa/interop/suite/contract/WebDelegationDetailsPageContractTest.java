@@ -16,9 +16,11 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.pagopa.interop.web.mandate.infrastructure.ProducerDelegationDetailsPage;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -50,6 +52,8 @@ public class WebDelegationDetailsPageContractTest {
      * Verifies that the ProducerDelegationDetailsPage shows the expected elements for the tenant administrator.
      */
     @TestFactory
+    @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     Stream<DynamicTest> ProducerDelegationDetailsPageContract() {
         EService eService = interopJourney
                 .withProducer(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
@@ -80,9 +84,8 @@ public class WebDelegationDetailsPageContractTest {
                         },
                         page -> assertSoftly(softly -> {
                                     FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
-                                    softly.assertThat(page.backToDelegationsButton().read())
-                                            .as("Back to delegations button")
-                                            .isEqualTo("Torna a deleghe");
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
                                     softly.assertThat(page.revokeButton().read())
                                             .as("Revoke button")
                                             .isEqualTo("Revoca");

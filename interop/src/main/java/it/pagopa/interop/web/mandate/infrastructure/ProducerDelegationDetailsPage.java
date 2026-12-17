@@ -12,9 +12,6 @@ public interface ProducerDelegationDetailsPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//a[normalize-space()='Torna a deleghe']")
-    Button backToDelegationsButton();
-
     @XPath(".//h1")
     Label pageTitle();
 
@@ -66,7 +63,7 @@ public interface ProducerDelegationDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getPath().equals("Il tuo ente/Gestione delle deleghe/Gestisci delega")
+                () -> breadcrumbs().getPath().equals("Profilo ente/Deleghe/Gestisci delega")
                         && pageTitle().read().equals("Gestisci delega"),
                 isLoaded -> isLoaded,
                 "delegationDetailsPage not loaded"

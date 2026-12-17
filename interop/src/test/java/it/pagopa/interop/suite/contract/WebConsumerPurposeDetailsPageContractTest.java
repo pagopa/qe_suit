@@ -51,6 +51,7 @@ public class WebConsumerPurposeDetailsPageContractTest {
      * title, description, filter labels and table of elements for the tenant administrator.
      */
     @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> consumerPurposeDetailsPageContract() {
         Purpose purpose = interopJourney
@@ -76,14 +77,14 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
-                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
-                            softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
-                                    .as("Breadcrumbs should be present and in the correct order")
-                                    .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
+                                            .as("Breadcrumbs should be present and in the correct order")
+                                            .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
 
-                            softly.assertThat(page.purposeTitle().read())
+                                    softly.assertThat(page.purposeTitle().read())
                                             .as("Purpose title")
                                             .isEqualTo(purpose.getTitle());
                                     softly.assertThat(page.statusChip().text().read())

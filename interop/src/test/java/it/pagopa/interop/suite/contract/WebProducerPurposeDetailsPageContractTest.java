@@ -56,6 +56,7 @@ public class WebProducerPurposeDetailsPageContractTest {
      * general information, technical specifications and load estimate sections for the producer tenant administrator.
      */
     @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> purposeProducerDetailsPageContract() {
         EService eservice = interopJourney

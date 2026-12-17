@@ -52,6 +52,7 @@ public class WebProducerAgreementDetailsPageContractTest {
      * general information and requested-attribute sections for the tenant administrator.
      */
     @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> producerAgreementDetailsPageContract() {
         Agreement agreement = interopJourney

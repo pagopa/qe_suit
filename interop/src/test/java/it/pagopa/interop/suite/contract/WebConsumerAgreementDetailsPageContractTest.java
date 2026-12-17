@@ -33,7 +33,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webConsumerAgreementDetailsPage", "channel.web.headless=false"}
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webConsumerAgreementDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -51,6 +51,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
      * title, description, filter labels and table of elements for the tenant administrator.
      */
     @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> consumerAgreementDetailsPageContract() {
         Agreement agreement = interopJourney

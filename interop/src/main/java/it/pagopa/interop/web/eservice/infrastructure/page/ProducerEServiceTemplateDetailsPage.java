@@ -10,13 +10,13 @@ import it.pagopa.infrastructure.suit.component.Drawer;
 import it.pagopa.infrastructure.suit.component.Snackbar;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ProducerEServiceTemplateDetailsTab;
 import it.pagopa.interop.web.eservice_template.infrastructure.page.component.ProducerEServiceTemplateTenantsTab;
+import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.producer-e-service-template-list}/${eserviceTemplateId}/${versionId}")
 public interface ProducerEServiceTemplateDetailsPage extends Page {
 
-    @XPath(".//a[normalize-space()='Torna ai template'] | .//button[normalize-space()='Torna ai template']")
-    Button backToTemplatesButton();
+    Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
     Readable<String> pageTitle();
@@ -48,10 +48,10 @@ public interface ProducerEServiceTemplateDetailsPage extends Page {
     @XPath(".//button[@role='tab' and contains(.,'Enti aderenti')]")
     Button tenantsTabButton();
 
-    @XPath(".//div[@role='tabpanel' and not(@hidden) and .//h2[normalize-space()='Informazioni generali']]")
+    @XPath(".//div[@role='tabpanel' and contains(@id,'P-eserviceTemplateDetails') and not(@hidden)]")
     ProducerEServiceTemplateDetailsTab detailsTabPanel();
 
-    @XPath(".//div[@role='tabpanel' and not(@hidden) and not(.//h2[normalize-space()='Informazioni generali'])]")
+    @XPath(".//div[@role='tabpanel' and contains(@id,'P-eserviceTemplateTenants') and not(@hidden)]")
     ProducerEServiceTemplateTenantsTab tenantsTabPanel();
 
     @XPath("(.//button[normalize-space()='Aggiungi attributi'])[1]")
