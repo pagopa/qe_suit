@@ -19,6 +19,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -39,6 +40,7 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.G
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
+@Isolated
 @Tag("private-catalog")
 @Tag("private-catalog-2")
 @DisplayName("Web Contract Test - Catalogo E-Service con mock BFF")
