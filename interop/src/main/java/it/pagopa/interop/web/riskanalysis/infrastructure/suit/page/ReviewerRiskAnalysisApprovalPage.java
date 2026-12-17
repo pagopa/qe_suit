@@ -18,9 +18,6 @@ import it.pagopa.utils.async.PollingUtils;
 @Url("${interop.web.base-url}/analisi-del-rischio/${riskAnalysisId}/approvazione")
 public interface ReviewerRiskAnalysisApprovalPage extends Page {
 
-    @XPath(".//a[contains(., 'Torna alle analisi del rischio')]")
-    Button backToEServicesButton();
-
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
