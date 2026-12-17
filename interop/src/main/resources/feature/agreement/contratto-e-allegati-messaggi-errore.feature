@@ -16,7 +16,6 @@ Feature: Messaggi di errore durante il download del documento firmato e il caric
       | alias | erogatore        |
       | ES-1  | Comune di Milano |
     And l'e-service "ES-1" del Comune di Milano sottoscritto da PagoPA con una richiesta di fruizione attiva
-    And il contratto della richiesta di fruizione è disponibile
     And il documento firmato della richiesta di fruizione non è ancora disponibile
     And un admin appartenente all'erogatore Comune di Milano
     When l'erogatore tenta di scaricare il documento firmato della richiesta di fruizione
