@@ -1,0 +1,14 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-17T16:19:32Z'
+  durata: 00:02:33
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/50099138615/attempts/1
+  suite: EServiceSoapInterfaceSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: feature/QA-20018
+ko_know: []
+ko: []
