@@ -2,6 +2,7 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
+import it.pagopa.infrastructure.suit.component.DownloadButton;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
 
@@ -27,6 +28,9 @@ public interface ProducerPurposeDetailsGeneralInfoSection extends Component {
 
     @XPath(".//div[.//p[normalize-space()='Descrizione della finalità'] and .//span and not(.//div[.//p[normalize-space()='Descrizione della finalità'] and .//span])]//span")
     Label purposeDescriptionValue();
+
+    @XPath("//button[.//span[normalize-space()='Scarica analisi del rischio']]")
+    DownloadButton downloadRiskAnalysisButton();
 
     @XPath(".//a[normalize-space()='Vai a richiesta di fruizione']")
     Link goToAgreementLink();
