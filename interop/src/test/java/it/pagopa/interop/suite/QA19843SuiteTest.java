@@ -17,7 +17,7 @@ import org.junit.platform.suite.api.Suite;
 @GenerateContractReport
 @IncludeEngines({"cucumber", "junit-jupiter"})
 @SelectClasspathResource("feature-expanded")
-@IncludeTags("work-item:QA-19843")
+@IncludeTags("aoo-uo-attributes")
 @ExcludeTags({"wait_for_qa", "ignore"})
 @ConfigurationParameters({
         @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty"),
