@@ -13,6 +13,7 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
 import it.pagopa.send.web.notification_details.infrastructure.suit.NotificationDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.suit.section.AttachmentSection;
+import it.pagopa.send.web.notification_details.infrastructure.page.RecipientNotificationDetailsPage;
 import org.assertj.core.api.Assertions;
 
 import java.util.Optional;
@@ -30,16 +31,13 @@ import java.util.Optional;
  * l'utente ha delle notifiche, quindi non ha un contract test: va verificata con dei test di business.
  */
 @Url("${url.notifiche.cittadino.notifiche-dettaglio}")
-public interface NotificationDetailsPFPage extends NotificationDetailsPage {
+public interface NotificationDetailsPFPage extends NotificationDetailsPage, RecipientNotificationDetailsPage {
 
     @XPath("//*[@data-testid=\"breadcrumb-root-button\"]")
     Button notificationsBreadcrumb();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> title();
-
-    @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//button[normalize-space()=\"Vai al dettaglio\"]")
-    Button timelineDetailsButton();
 
     @XPath("//main")
     NotificationTimelinePFPage notificationTimeline();
@@ -76,9 +74,6 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     @XPath("//*[@data-testid=\"documentsMessage\"]")
     Readable<String> documentsMessage();
 
-    @XPath("//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"]")
-    Component documentButtons();
-
     @XPath("(//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"])[1]")
     Button firstDocumentButton();
 
@@ -110,10 +105,6 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     @XPath("//*[@data-testid=\"notification-payment-recipient-title\"]")
     Readable<String> paymentsTitle();
 
-    // non va premuto: avvia il pagamento
-    @XPath("//*[@data-testid=\"pay-button\"]")
-    Button payButton();
-
     @XPath("//h2[normalize-space()=\"Contatta il mittente\"]")
     Readable<String> contactSenderTitle();
 
@@ -123,10 +114,6 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
 
     @XPath("//*[@id=\"title-of-page\"]")
     Chip fullPecMessage();
-
-    // "Questa notifica è stata annullata dall'ente mittente per cui i documenti non sono più disponibili."
-    @XPath("//*[@data-testid=\"cancelledAlertText\"]")
-    Component notificationCancelledMessage();
 
     interface AttachmentDocumentSection extends AttachmentSection {
         @XPath("//*[@id=\"notification-detail-document-attached\"]")

@@ -10,6 +10,8 @@ import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetail
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.send.web.notification_details.infrastructure.page.RecipientNotificationDetailsPage;
+import it.pagopa.send.web.notification_details.infrastructure.page.timeline.RecipientNotificationTimelinePage;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
 import it.pagopa.send.web.notification_search.infrastructure.suit.RecipientNotificationsPage;
 import lombok.RequiredArgsConstructor;
@@ -54,6 +56,11 @@ class WebReceivedNotificationNavigator {
         }
     }
 
+    // va letto con il dettaglio aperto
+    RecipientNotificationDetailsPage detail() {
+        return isLegalPerson() ? pgDetail : pfDetail;
+    }
+
     // va chiamato con il dettaglio aperto
     Button firstAttachment() {
         return isLegalPerson() ? pgDetail.firstDocument() : pfDetail.firstDocumentButton();
@@ -69,14 +76,19 @@ class WebReceivedNotificationNavigator {
         }
     }
 
+    // va letta con la cronologia aperta
+    RecipientNotificationTimelinePage timelinePage() {
+        return isLegalPerson() ? pgTimeline : pfTimeline;
+    }
+
     // va chiamato con la cronologia aperta
     TimelineComponent timeline() {
-        return isLegalPerson() ? pgTimeline.timeline() : pfTimeline.timeline();
+        return timelinePage().timeline();
     }
 
     // va chiamato con la cronologia aperta
     Button recipientAccessLegalFact() {
-        return isLegalPerson() ? pgTimeline.recipientAccessLegalFact() : pfTimeline.recipientAccessLegalFact();
+        return timelinePage().recipientAccessLegalFact();
     }
 
     private boolean isLegalPerson() {

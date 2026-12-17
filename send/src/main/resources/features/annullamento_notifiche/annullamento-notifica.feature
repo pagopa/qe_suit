@@ -14,14 +14,22 @@ Feature: Annullamento di una notifica inviata
     And la cronologia riporta l'annullamento della notifica
 
   # Il blocco si verifica solo per il destinatario: SEND consente ancora alla PA mittente di scaricare l'atto di una
-  # notifica annullata.
+  # notifica annullata. La motivazione dell'annullamento non si verifica: SEND non la chiede all'ente e non la mostra.
   @channel:Given=BFF,When=WEB,Then=WEB
   @channel:Given=BFF,When=BFF,Then=BFF
-  Scenario: [BLOCCO_DI_ACCESSO_AGLI_ATTI_E_AI_PAGAMENTI] Il destinatario di una notifica annullata non può scaricare gli atti né pagare
-    Given la PA Comune_1 ha creato ed annullato una notifica di tipo singolo destinatario con bollettino pagoPA per il destinatario User_1
-    When l'utente User_1 consulta il dettaglio della notifica
-    Then l'utente non può scaricare gli atti della notifica
+  Scenario Outline: [BLOCCO_DI_ACCESSO_AGLI_ATTI_E_AI_PAGAMENTI] Il destinatario di una notifica annullata non può scaricare gli atti né pagare
+    Given la PA Comune_1 ha creato ed annullato una notifica di tipo singolo destinatario con bollettino <bollettino> per il destinatario <destinatario>
+    When l'utente <destinatario> consulta il dettaglio della notifica
+    Then la cronologia riporta l'annullamento della notifica
+    And l'utente non può scaricare gli atti della notifica
     And l'utente non può pagare la notifica
+
+    Examples:
+      | destinatario | bollettino |
+      | User_1       | pagoPA     |
+      | User_1       | F24        |
+      | Impresa_1    | pagoPA     |
+      | Impresa_1    | F24        |
 
   # La notifica è annullata mentre è in recapito: la PEC può risultare già consegnata, ma SEND non prosegue e la
   # notifica non si perfeziona (senza annullamento si perfezionerebbe circa un minuto dopo la consegna).

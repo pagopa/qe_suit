@@ -3,13 +3,9 @@ package it.pagopa.send.web.destinatario_pf.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.frontend.e2e.framework.web.domain.Component;
-import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
+import it.pagopa.send.web.notification_details.infrastructure.page.timeline.RecipientNotificationTimelinePage;
 import org.assertj.core.api.Assertions;
-
-import java.util.List;
 
 /**
  * {@code {baseUrl}/notifiche/<IUN>/dettaglio/timeline}
@@ -21,7 +17,7 @@ import java.util.List;
  * verificati da {@code WebNotificationTimelinePFContractTest}.
  */
 @Url("${url.notifiche.cittadino.notifiche}/${iun}/dettaglio/timeline")
-public interface NotificationTimelinePFPage extends Page {
+public interface NotificationTimelinePFPage extends RecipientNotificationTimelinePage {
 
     @XPath("//*[@data-testid=\"breadcrumb-root-button\"]")
     Button notificationsBreadcrumb();
@@ -58,28 +54,6 @@ public interface NotificationTimelinePFPage extends Page {
     // link per scaricare l'attestazione opponibile a terzi dell'evento
     @XPath("((//*[@data-testid=\"NotificationEventsTimeline\"]/ul/li)[last()]//*[starts-with(@data-testid,\"download-legalfact\")])[1]")
     Readable<String> firstEventLegalFact();
-
-    // "download dell'attestazione" di tutti gli eventi; la dichiarazione di annullamento ha lo stesso data-testid
-    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][not(contains(normalize-space(),\"dichiarazione di annullamento\"))]")
-    List<Button> legalFactDownloadButtons();
-
-    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][not(contains(normalize-space(),\"dichiarazione di annullamento\"))]")
-    Component anyLegalFactDownloadButton();
-
-    // "Documento non disponibile perché la notifica SEND è stata annullata.", mostrato al posto del download
-    @XPath("//*[@role=\"alert\"][starts-with(@aria-label,\"Documento non disponibile\")]")
-    Component documentUnavailableAlert();
-
-    @XPath("//*[@role=\"alert\"][starts-with(@aria-label,\"Documento non disponibile\")]//button")
-    Button documentUnavailableAlertCloseButton();
-
-    // attestazione di avvenuto accesso del destinatario: il testo che contiene il link cita l'avvenuto accesso
-    // ("...download dell'attestazione di avvenuto accesso." nel portale SEND, nell'etichetta del link altrimenti)
-    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][contains(normalize-space(..),\"avvenuto accesso\")]")
-    Button recipientAccessLegalFact();
-
-    // stati della cronologia, con la stessa struttura di quella della PA
-    TimelineComponent timeline();
 
     @Override
     default void assertLoaded() {
