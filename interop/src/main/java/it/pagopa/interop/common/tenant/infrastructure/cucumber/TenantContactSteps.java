@@ -13,12 +13,12 @@ public class TenantContactSteps {
     private final TenantUseCase tenantUseCase;
     private final AuthSession session;
 
-    @When("l'admin tenta di impostare il contatto {string} del tenant {tenant}")
+    @When("l'utente tenta di impostare il contatto {string} del tenant {tenant}")
     public void trySetTenantContact(String address, Tenant tenant) {
         tenantUseCase.trySetTenantContact(TenantRef.of(tenant.getOrganizationId()), address);
     }
 
-    @When("l'admin tenta di rimuovere il contatto del tenant {tenant}")
+    @When("l'utente tenta di rimuovere il contatto del tenant {tenant}")
     public void tryDeleteTenantContact(Tenant tenant) {
         tenantUseCase.tryDeleteTenantContact(TenantRef.of(tenant.getOrganizationId()));
     }
