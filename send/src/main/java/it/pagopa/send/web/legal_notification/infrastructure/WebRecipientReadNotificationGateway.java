@@ -53,7 +53,8 @@ public class WebRecipientReadNotificationGateway implements RecipientReadNotific
             return false;
         }
         notifications.assertLoaded();
-        notifications.iunSearchInput().cleanAndWrite(iun);
+        // la pagina è appena stata aperta, quindi il campo è vuoto: non serve svuotarlo
+        notifications.iunSearchInput().write(iun);
         notifications.filterButton().click();
         return PollingUtils.pollUntil(
                         () -> searchResult(notifications, iun),
