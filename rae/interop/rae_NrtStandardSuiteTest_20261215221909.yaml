@@ -4435,7 +4435,7 @@ ko:
     poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
     nel frattempo.
   link_prod_bug: ''
-  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
+  link_suite_bug: ''
 - id_test: '[ERROR_168] - Impossibilità di scaricare un documento firmato non ancora disponibile [Given=BFF:en,When=BFF:en,Then=BFF:en]'
   error_log: |
     java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
@@ -4475,7 +4475,7 @@ ko:
     poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
     nel frattempo.
   link_prod_bug: ''
-  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
+  link_suite_bug: ''
 - id_test: '[AGREEMENT_DEPRECATED_DESCRIPTOR_1] - Impossibilità di richiedere la fruizione di una versione obsoleta
     dell''EService [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -4572,6 +4572,8 @@ ko:
     Il pulsante richiesto per scaricare il documento firmato non è visibile:
     al suo posto viene mostrato un alert. 
     Il problema è tracciato in QA-20149.
+  link_prod_bug: ''
+  link_suite_bug: ''
 - id_test: '[CONSUMER_AGREEMENT_DOWNLOAD_1] Il link per scaricare il documento della richiesta di fruizione si abilita
     quando pronto per il fruitore [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -4603,7 +4605,7 @@ ko:
     poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
     nel frattempo.
   link_prod_bug: ''
-  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
+  link_suite_bug: ''
 - id_test: '[PRODUCER_AGREEMENT_DOWNLOAD_1] Il link per scaricare il documento della richiesta di fruizione si abilita
     quando pronto per l''erogatore [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -4635,7 +4637,7 @@ ko:
     poiché l'elaborazione può richiedere fino a 10 minuti e il pulsante resta inattivo 
     nel frattempo.
   link_prod_bug: ''
-  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
+  link_suite_bug: ''
 - id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_3] Con una parola chiave la rilevanza precede l''ordinamento richiesto
     [Given=BFF,When=BFF,Then=BFF]'
   error_log: |
@@ -5511,6 +5513,7 @@ ko:
     Il test fallisce su entrambe le asserzioni e porta la pagina web in errore non gestito correttamente,
     invece di mostrare correttamente la pagina Consumer agreements senza
     risultati e nascondere il selettore delle righe per pagina.
+    Il branch /hotfix/QA-18443_Validation_PIN-9329 contiene gli aggiornamenti per lo scenario.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposeTemplateDetailsPageContractTest::pageMustBeCorrectlyLoaded::Consumer purpose template
