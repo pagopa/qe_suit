@@ -5,28 +5,27 @@ import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
 import it.frontend.e2e.framework.web.adapter.model.WebWaitSettings;
-import it.frontend.e2e.framework.web.capability.core.Gettable;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
-import it.frontend.e2e.framework.web.model.WebPresentationElement;
-import it.frontend.e2e.framework.web.model.location.Url;
-import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperations;
 import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperationsFactory;
+import it.frontend.e2e.framework.web.capability.core.Gettable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
+import it.frontend.e2e.framework.web.mocking.MockConfiguration;
+import it.frontend.e2e.framework.web.model.WebPresentationElement;
+import it.frontend.e2e.framework.web.model.location.Url;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.bidi.HasBiDi;
 import org.openqa.selenium.bidi.browsingcontext.BrowsingContext;
 import org.openqa.selenium.bidi.module.Script;
 import org.openqa.selenium.bidi.script.EvaluateResultSuccess;
+import org.openqa.selenium.devtools.NetworkInterceptor;
+import org.openqa.selenium.remote.http.Filter;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Supplier;
 
 @Slf4j
@@ -52,8 +51,11 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         try {
             this.operations = BrowserOperationsFactory.create(driver, mockConfiguration);
         } catch (RuntimeException | Error failure) {
-            try { driver.quit(); }
-            catch (RuntimeException | Error cleanup) { if (failure != cleanup) failure.addSuppressed(cleanup); }
+            try {
+                driver.quit();
+            } catch (RuntimeException | Error cleanup) {
+                if (failure != cleanup) failure.addSuppressed(cleanup);
+            }
             throw failure;
         }
 
@@ -96,6 +98,10 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         this.defaultWaitTimeoutSeconds = settings.defaultWaitTimeoutSeconds();
         this.retryWaitTimeoutSeconds = settings.retryWaitTimeoutSeconds();
         this.existsTimeoutSeconds = settings.existsTimeoutSeconds();
+    }
+
+    public AutoCloseable interceptNetwork(Filter filter) {
+        return new NetworkInterceptor(driver, filter);
     }
 
     @Override
@@ -658,7 +664,10 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
                 for (String known : List.of("Invalid time value", "TypeError", "ReferenceError", "SyntaxError", "RangeError",
                         "ChunkLoadError", "ZodError", "AxiosError", "ERR_FAILED", "ERR_BLOCKED_BY_CLIENT",
                         "Failed to load resource", "Cannot read properties of undefined", "Cannot read properties of null")) {
-                    if (message.contains(known)) { category = known; break; }
+                    if (message.contains(known)) {
+                        category = known;
+                        break;
+                    }
                 }
                 categories.merge(category, 1L, Long::sum);
             }
@@ -705,14 +714,11 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         );
 
         return switch (policy) {
-            case CLICKABLE ->
-                    wait.until(ExpectedConditions.elementToBeClickable(by));
+            case CLICKABLE -> wait.until(ExpectedConditions.elementToBeClickable(by));
 
-            case VISIBLE ->
-                    wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+            case VISIBLE -> wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-            case PRESENT ->
-                    wait.until(ExpectedConditions.presenceOfElementLocated(by));
+            case PRESENT -> wait.until(ExpectedConditions.presenceOfElementLocated(by));
         };
     }
 
@@ -729,26 +735,23 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         );
 
         return switch (policy) {
-            case VISIBLE ->
-                    wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
+            case VISIBLE -> wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
 
-            case PRESENT ->
-                    wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(by));
+            case PRESENT -> wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(by));
 
-            case CLICKABLE ->
-                    wait.until(driver -> {
-                        List<WebElement> elements =
-                                ExpectedConditions.presenceOfAllElementsLocatedBy(by)
-                                        .apply(driver);
+            case CLICKABLE -> wait.until(driver -> {
+                List<WebElement> elements =
+                        ExpectedConditions.presenceOfAllElementsLocatedBy(by)
+                                .apply(driver);
 
-                        if (elements == null || elements.isEmpty()) {
-                            return null;
-                        }
+                if (elements == null || elements.isEmpty()) {
+                    return null;
+                }
 
-                        return elements.stream().allMatch(WebElement::isEnabled)
-                                ? elements
-                                : null;
-                    });
+                return elements.stream().allMatch(WebElement::isEnabled)
+                        ? elements
+                        : null;
+            });
         };
     }
 

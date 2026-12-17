@@ -1,28 +1,25 @@
 package it.pagopa.interop.bff.eservice.infrastructure;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.application.context.LastApiResponseStore;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
+import it.pagopa.infrastructure.response.ApiResponse;
+import it.pagopa.infrastructure.template.action.ResponseFinalizer;
 import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
 import it.pagopa.interop.bff.eservice.application.BffEServiceCreationCommand;
 import it.pagopa.interop.bff.eservice.application.BffEServiceUpdateCommand;
 import it.pagopa.interop.common.eservice.application.EServiceGateway;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
-import it.pagopa.interop.common.eservice.domain.*;
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
-import it.pagopa.interop.common.eservice.domain.EService;
-import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
-import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
+import it.pagopa.interop.common.eservice.domain.*;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
-import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
-import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
-import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceArchivingSeed;
-import it.pagopa.interop.generated.openapi.clients.bff.model.FileResource;
-import it.pagopa.interop.generated.openapi.clients.bff.model.PresignedUrl;
-import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerEServices;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
+import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import it.pagopa.utils.FileUtils;
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
@@ -30,17 +27,11 @@ import lombok.RequiredArgsConstructor;
 import org.instancio.Instancio;
 import org.springframework.stereotype.Service;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.time.Duration;
+import java.util.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -85,9 +76,19 @@ public class BffEServiceGateway implements EServiceGateway {
     public void tryUpdateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command) {
         if (!(command instanceof BffEServiceUpdateCommand bffCommand))
             throw new IllegalArgumentException("Command must be an instance of BffEServiceUpdateCommand");
-        restClient.updateEServiceMetadata(eServiceRef.id(), bffCommand.getBffUpdatePayload())
-                .withoutPolling()
-                .get();
+        restClient.updateEServiceMetadata(eServiceRef.id(), bffCommand.getBffUpdatePayload()).withoutPolling();
+    }
+
+    @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        throw new UnsupportedOperationException("Draft description attempt is not supported on the BFF channel; use the metadata update");
+    }
+
+    @Override
+    public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
+        var response = lastApiResponseStore.getLastResponse();
+        assertThat(response).as("Response of the e-service operation under test").isNotNull();
+        BffPersonalDataProblemValidator.assertClassified(response, field, category);
     }
 
     @Override
@@ -215,20 +216,41 @@ public class BffEServiceGateway implements EServiceGateway {
             SoapInterfaceUploadFailureReason reason
     ) {
         byte[] zipBytes = buildSoapImportZip(eserviceName, wsdlResourcePath);
-        String zipFileName = eserviceName + ".zip";
+        var rawResponse = uploadAndImport(eserviceName + ".zip", zipBytes).assertStatusCode(400).getRaw();
+        BffSoapInterfaceProblemValidator.assertSoapInterfaceProblem(rawResponse, reason);
+    }
+
+    @Override
+    public String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                                    EServicePersonalDataCategory category) {
+        String neutralName = RandomUtils.randomAlphanumericName("e-service-IMPORTED", 15);
+        String sample = PersonalDataSample.valueOf(category.name()).uniqueValue();
+        String importedName = field == EServicePersonalDataField.NAME ? sample : neutralName;
+        byte[] archive = buildPersonalDataImportZip(neutralName, field, sample);
+        var response = (ApiResponse) uploadAndImport(neutralName + ".zip", archive).getRaw();
+        if (response.is2xxSuccessful()) {
+            var created = response.as(CreatedEServiceDescriptor.class);
+            entityStore.upsert(EService.builder()
+                    .id(Objects.requireNonNull(created.getId(), "Import succeeded without an e-service ID"))
+                    .producerId(producer.id().toString())
+                    .descriptors(List.of())
+                    .build());
+        }
+        return importedName;
+    }
+
+    private ResponseFinalizer<CreatedEServiceDescriptor> uploadAndImport(
+            String zipFileName, byte[] zipBytes) {
         PresignedUrl presignedUrl = restClient.getImportEservicePresignedUrl(zipFileName)
                 .withPolling(PollingStrategy.UNTIL_SUCCESS)
                 .get();
+        // DEV. NOTE 10/12/2026: timeout allargato poiché spesso si riscontrava timeout
+        // durante le esecuzioni in parallelo
         restClient.uploadToPresignedUrl(presignedUrl.getUrl(), zipBytes)
-                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .withPolling(PollingStrategy.UNTIL_SUCCESS, Duration.ofSeconds(90), Duration.ofSeconds(1))
                 .get();
         FileResource fileResource = new FileResource().filename(zipFileName).url(presignedUrl.getUrl());
-        var rawResponse = restClient.importEService(fileResource)
-//                .withPolling(PollingStrategy.UNTIL_ERROR)
-                .withoutPolling()
-                .assertStatusCode(400)
-                .getRaw();
-        BffSoapInterfaceProblemValidator.assertSoapInterfaceProblem(rawResponse, reason);
+        return restClient.importEService(fileResource).withoutPolling();
     }
 
     @Override
@@ -241,7 +263,6 @@ public class BffEServiceGateway implements EServiceGateway {
     }
 
     private byte[] buildSoapImportZip(String eserviceName, String wsdlResourcePath) {
-        File wsdlFile = FileUtils.loadClasspathResourceAsTempFile(wsdlResourcePath);
         String wsdlFileName = Path.of(wsdlResourcePath).getFileName().toString();
         Map<String, Object> descriptor = new LinkedHashMap<>();
         descriptor.put("description", "Descrizione valida della versione e-service SOAP");
@@ -259,18 +280,48 @@ public class BffEServiceGateway implements EServiceGateway {
         configuration.put("mode", "DELIVER");
         configuration.put("descriptor", descriptor);
         configuration.put("riskAnalysis", List.of());
+        return buildImportZip(configuration, Map.of(wsdlFileName, wsdlResourcePath));
+    }
+
+    static byte[] buildPersonalDataImportZip(String neutralName, EServicePersonalDataField field, String sample) {
+        try (InputStream template = openAsset("assets/eservice-import/configuration.json")) {
+            ObjectNode configuration = OBJECT_MAPPER.readValue(template, ObjectNode.class);
+            configuration.put("name", neutralName);
+            configuration.put(field.property(), sample);
+            Map<String, String> assets = new LinkedHashMap<>();
+            assets.put("origin-interface.yaml", "assets/origin-interface.yaml");
+            assets.put("documents/pdf-4mb.pdf", "assets/allegato-a.pdf");
+            return buildImportZip(configuration, assets);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Unable to load the e-service import template", e);
+        }
+    }
+
+    private static InputStream openAsset(String path) throws IOException {
+        InputStream asset = BffEServiceGateway.class.getClassLoader().getResourceAsStream(path);
+        if (asset == null) {
+            throw new IOException("Missing e-service import asset: " + path);
+        }
+        return asset;
+    }
+
+    private static byte[] buildImportZip(Object configuration, Map<String, String> assets) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
              ZipOutputStream zos = new ZipOutputStream(baos)) {
             zos.putNextEntry(new ZipEntry("configuration.json"));
             zos.write(OBJECT_MAPPER.writeValueAsBytes(configuration));
             zos.closeEntry();
-            zos.putNextEntry(new ZipEntry(wsdlFileName));
-            zos.write(Files.readAllBytes(wsdlFile.toPath()));
-            zos.closeEntry();
+            for (var entry : assets.entrySet()) {
+                zos.putNextEntry(new ZipEntry(entry.getKey()));
+                try (InputStream asset = openAsset(entry.getValue())) {
+                    asset.transferTo(zos);
+                }
+                zos.closeEntry();
+            }
             zos.finish();
             return baos.toByteArray();
         } catch (IOException e) {
-            throw new UncheckedIOException("Errore nella creazione del pacchetto ZIP di importazione E-Service SOAP", e);
+            throw new UncheckedIOException("Unable to build the e-service import ZIP", e);
         }
     }
 
@@ -311,13 +362,13 @@ public class BffEServiceGateway implements EServiceGateway {
         return isApplied(actual.getName(), requested.getName())
                 && isApplied(actual.getDescription(), requested.getDescription())
                 && isApplied(
-                        actual.getTechnology() == null ? null : actual.getTechnology().getValue(),
-                        requested.getTechnology() == null ? null : requested.getTechnology().getValue()
-                )
+                actual.getTechnology() == null ? null : actual.getTechnology().getValue(),
+                requested.getTechnology() == null ? null : requested.getTechnology().getValue()
+        )
                 && isApplied(
-                        actual.getMode() == null ? null : actual.getMode().getValue(),
-                        requested.getMode() == null ? null : requested.getMode().getValue()
-                )
+                actual.getMode() == null ? null : actual.getMode().getValue(),
+                requested.getMode() == null ? null : requested.getMode().getValue()
+        )
                 && isApplied(actual.getIsSignalHubEnabled(), requested.getIsSignalHubEnabled())
                 && isApplied(actual.getIsConsumerDelegable(), requested.getIsConsumerDelegable())
                 && isApplied(actual.getIsClientAccessDelegable(), requested.getIsClientAccessDelegable())
