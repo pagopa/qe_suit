@@ -71,7 +71,7 @@ public class WebEServiceDetailAgreementRequestContractTest {
     private final EntityStore entityStore;
 
     /**
-     * Sulla versione 2 compaiono sia "Richiedi fruizione" sia "Visualizza richiesta".
+     * Sulla versione 2 compare solo "Visualizza richiesta": dopo la richiesta inoltrata "Richiedi fruizione" non c'è.
      * Sequenza: A crea v1 e v2, delega l'erogazione a B; B accetta la delega e inoltra la richiesta di fruizione
      * verso A, poi apre il dettaglio dal catalogo e verifica i bottoni.
      */
@@ -98,9 +98,10 @@ public class WebEServiceDetailAgreementRequestContractTest {
         return asDelegate()
                 .on(EServiceDetailPage.class, activeVersionPath(eService))
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica bottone Richiedi fruizione per il delegato",
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione per il delegato",
                                 page -> {},
-                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT)),
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Bottone 'Richiedi fruizione'").isFalse()),
                         new WebScenario<>("Verifica bottone Visualizza richiesta per il delegato",
                                 page -> {},
                                 page -> page.viewAgreementButton().readAndAssert(EServiceDetailPage.BTN_VIEW_AGREEMENT))
