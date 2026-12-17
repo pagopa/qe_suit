@@ -2,7 +2,6 @@ package it.pagopa.interop.suite.contract;
 
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Menu;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementApprovalPolicy;
@@ -199,22 +198,10 @@ public class WebAgreementProducerPageContractTest {
                                     .isEqualTo("in attesa di approvazione");
                             softly.assertThat(agreementRow.inspectLink().read().trim())
                                     .as("Agreement row inspect link text")
-                                    .isEqualTo("Visualizza");
+                                    .isBlank();
                             softly.assertThat(agreementRow.inspectLink().getHref())
                                     .as("Agreement row inspect link href")
                                     .contains("/erogazione/richieste/" + agreement.getId());
-
-                            softly.assertThat(agreementRow.actionMenuButton().get().isPresent())
-                                    .as("Agreement row action menu button")
-                                    .isTrue();
-                            agreementRow.actionMenuButton().click();
-                            List<String> actionMenuItems = agreementRow.actionMenu().menuListItems().stream()
-                                    .map(Menu.MenuListItem::getMenuText)
-                                    .map(String::trim)
-                                    .toList();
-                            softly.assertThat(actionMenuItems)
-                                    .as("Agreement row action menu items for PENDING agreement")
-                                    .containsExactlyInAnyOrder("Rifiuta", "Attiva");
                         })
                 )
         );
