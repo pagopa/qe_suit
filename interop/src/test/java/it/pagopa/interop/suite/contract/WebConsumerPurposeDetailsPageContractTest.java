@@ -14,12 +14,14 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -31,9 +33,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {
-                "channel.web.browser=chrome"
-        }
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webConsumerPurposeDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -43,11 +43,15 @@ public class WebConsumerPurposeDetailsPageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    @Value("${channel.web.downloadDirectory}")
+    private String downloadFolder;
+
     /**
      * Verifies that the consumer purpose details page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
     @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> consumerPurposeDetailsPageContract() {
         Purpose purpose = interopJourney
@@ -73,13 +77,14 @@ public class WebConsumerPurposeDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
-                            WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
-                            softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
-                                    .as("Breadcrumbs should be present and in the correct order")
-                                    .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle finalità", softly);
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
+                                            .as("Breadcrumbs should be present and in the correct order")
+                                            .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
 
-                            softly.assertThat(page.purposeTitle().read())
+                                    softly.assertThat(page.purposeTitle().read())
                                             .as("Purpose title")
                                             .isEqualTo(purpose.getTitle());
                                     softly.assertThat(page.statusChip().text().read())
@@ -137,6 +142,10 @@ public class WebConsumerPurposeDetailsPageContractTest {
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().purposeDescriptionValue().read())
                                             .as("General Info Purpose description value")
                                             .isNotBlank();
+                                    softly.assertThat(page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().read())
+                                            .as("General Info download risk analysis button")
+                                            .isEqualTo("Scarica analisi del rischio");
+                                    page.detailsTabPanel().generalInfoSection().downloadRiskAnalysisButton().testDownload(downloadFolder, 5);
                                     softly.assertThat(page.detailsTabPanel().generalInfoSection().goToAgreementLink().read())
                                             .as("General Info Agreement link text")
                                             .isEqualTo("Vai a richiesta di fruizione");

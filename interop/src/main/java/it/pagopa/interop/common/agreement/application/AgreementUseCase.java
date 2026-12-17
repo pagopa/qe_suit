@@ -127,10 +127,6 @@ public class AgreementUseCase {
         return agreementGateway.awaitState(agreement, expectedStates);
     }
 
-    public Agreement awaitContractAvailable(Agreement agreement) {
-        return agreementGateway.awaitContractAvailable(agreement);
-    }
-
     public void verifySignedContractNotYetAvailable(Agreement agreement) {
         Agreement refreshed = getAgreement(agreement);
         assertThat(refreshed.getIsDocumentReady())
