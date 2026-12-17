@@ -383,7 +383,8 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
 
     /**
      * Versione 1 obsoleta con richieste attive del delegato per sé e per Comun Nuovo; la versione 2 richiede un
-     * attributo certificato nuovo che nessuno possiede. Si apre la versione 1.
+     * attributo certificato nuovo che nessuno possiede. Si apre la versione 1. Il delegato, privo dei nuovi attributi,
+     * non compare tra gli enti selezionabili: solo le richieste dei deleganti restano aggiornabili.
      */
     @TestFactory
     @DisplayName("Versione obsoleta con più richieste: dialog Aggiorna richiesta, nessun ente possiede i nuovi attributi")
@@ -428,12 +429,11 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
                         new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi della nuova versione",
                                 page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
                                 page -> assertUpgradeConfirmNotClickable(page)),
-                        new WebScenario<>("Verifica avviso delegato privo degli attributi della nuova versione",
-                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                                page -> assertUpgradeAlert(page, AgreementRequestDialog.ALERT_SELF_WITHOUT_ATTRIBUTES_NEW_VERSION)),
-                        new WebScenario<>("Verifica Conferma non cliccabile con delegato privo degli attributi della nuova versione",
-                                page -> page.openAgreementUpgradeRequestDialog().selectConsumerTenant(DELEGATE.getName()),
-                                page -> assertUpgradeConfirmNotClickable(page))
+                        new WebScenario<>("Verifica assenza del delegato tra le opzioni senza gli attributi della nuova versione",
+                                page -> page.openAgreementUpgradeRequestDialog(),
+                                page -> Assertions.assertThat(page.agreementUpgradeRequestDialog().consumerTenantOptionNames())
+                                        .as("Opzioni 'Ente fruitore': delegato privo degli attributi della nuova versione")
+                                        .noneMatch(option -> option.contains(DELEGATE.getName())))
                 ));
     }
 

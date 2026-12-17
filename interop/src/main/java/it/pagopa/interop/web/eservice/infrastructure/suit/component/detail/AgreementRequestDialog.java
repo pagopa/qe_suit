@@ -71,11 +71,9 @@ public interface AgreementRequestDialog extends Component {
     String DESCRIPTION_UPGRADE = "Seleziona l’ente per cui vuoi aggiornare la richiesta di fruizione.";
     String BTN_UPGRADE_REQUEST = "Aggiorna richiesta";
     String ALERT_DELEGATOR_WITHOUT_ATTRIBUTES_NEW_VERSION = "L’ente selezionato non possiede gli attributi certificati "
-            + "richiesti dalla nuova versione dell’e-service, seleziona un altro ente.";
+            + "richiesti dalla nuova versione dell'e-service, seleziona un altro ente.";
     String ALERT_DELEGATOR_WITH_ATTRIBUTES_NEW_VERSION = "L’ente selezionato possiede gli attributi certificati richiesti "
             + "dalla nuova versione dell’e-service. Per l’approvazione saranno verificati anche gli altri requisiti di accesso.";
-    String ALERT_SELF_WITHOUT_ATTRIBUTES_NEW_VERSION = "Il tuo ente non possiede gli attributi certificati richiesti dalla "
-            + "nuova versione dell’e-service. Puoi fare richiesta per un ente che ti ha delegato, se possiede gli attributi richiesti.";
 
     @XPath(".//button[normalize-space()='" + BTN_UPGRADE_REQUEST + "']")
     Button upgradeRequestButton();
