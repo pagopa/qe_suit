@@ -22,10 +22,10 @@ public interface RecipientNotificationTimelinePage extends Page {
     TimelineComponent timeline();
 
     // attestazioni di tutti gli eventi; la dichiarazione di annullamento ha lo stesso data-testid
-    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][not(contains(normalize-space(),\"annullamento\"))]")
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\" or @data-testid=\"download-legalfact-micro\"][not(contains(normalize-space(),\"annullamento\"))]")
     List<Button> legalFactDownloadButtons();
 
-    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][not(contains(normalize-space(),\"annullamento\"))]")
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\" or @data-testid=\"download-legalfact-micro\"][not(contains(normalize-space(),\"annullamento\"))]")
     Component anyLegalFactDownloadButton();
 
     // "Documento non disponibile perché la notifica SEND è stata annullata.", mostrato al posto del download
