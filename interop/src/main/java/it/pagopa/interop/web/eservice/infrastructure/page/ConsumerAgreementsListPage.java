@@ -6,7 +6,7 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
-import org.assertj.core.api.Assertions;
+import it.pagopa.utils.async.PollingUtils;
 
 
 @Url("${interop.web.base-url}/fruizione/richieste${queryParams}")
@@ -17,17 +17,17 @@ public interface ConsumerAgreementsListPage extends Page {
     @XPath(".//h1")
     Readable<String> pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
-    @XPath(".//div[contains(@class,'MuiAutocomplete-root') and @label='Cerca per e-service']//input")
-    TextField eServiceFilterInput();
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Cerca per e-service']]")
+    Dropdown eServiceFilterInput();
 
-    @XPath(".//div[contains(@class,'MuiAutocomplete-root') and @label='Cerca per erogatore']//input")
-    TextField providerFilterInput();
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Cerca per erogatore']]")
+    Dropdown providerFilterInput();
 
-    @XPath(".//div[contains(@class,'MuiAutocomplete-root') and @label='Stato della richiesta']//input")
-    TextField statusFilterInput();
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Stato della richiesta']]")
+    Dropdown statusFilterInput();
 
     @XPath("//table")
     Table agreementsTable();
@@ -37,19 +37,18 @@ public interface ConsumerAgreementsListPage extends Page {
     @XPath("//nav[contains(@aria-label,'pagination')]")
     Pagination pagination();
 
-    @XPath("//*[contains(@class,'MuiAlert-message') and .='La ricerca corrente non ha prodotto risultati']")
-    Alert noResultMessage();
+    @XPath("//*[contains(@class,'MuiPaper-root') ]")
+    Label noResultMessage();
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs should be present and in the correct order")
-                .containsExactly("Fruizione", "Richieste inoltrate");
-
-        Assertions.assertThat(agreementsTable().get())
-                .as("Agreements table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert("Richieste di fruizione inoltrate");
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "Consumer Agreements List page did not load within the expected time"
+        );
     }
 }

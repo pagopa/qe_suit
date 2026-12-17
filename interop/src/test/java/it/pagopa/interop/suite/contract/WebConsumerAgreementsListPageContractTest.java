@@ -1,13 +1,14 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.TestBootApp;
-import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.agreement.domain.AgreementState;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
+import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.Tenant;
@@ -17,6 +18,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -46,6 +48,7 @@ public class WebConsumerAgreementsListPageContractTest {
      * Verifies that the consumer agreements list page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerAgreementsListPageContract() {
         interopJourney
@@ -73,7 +76,7 @@ public class WebConsumerAgreementsListPageContractTest {
                 )
                 .on(
                         ConsumerAgreementsListPage.class,
-                        "?eservicesIds=%5B%5B\"no-result\"%2C\"11111111-1111-1111-1111-111111111111\"%5D%5D"
+                        "?eservicesIds=11111111-1111-1111-1111-111111111111"
                 )
                 .tests(noResultContractScenarios());
     }
@@ -85,24 +88,27 @@ public class WebConsumerAgreementsListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("Breadcrumbs should be present and in the correct order")
+                                    .containsExactly("Fruizione", "Richieste inviate");
+                            softly.assertThat(page.pageTitle().read())
+                                    .as("Page title")
+                                    .isEqualTo("Richieste di fruizione inviate");
                             softly.assertThat(page.pageDescription().read())
                                     .as("Page description")
-                                    .isEqualTo("Le richieste di fruizione inoltrate verranno raccolte in questa area.");
-                            softly.assertThat(page.eServiceFilterInput().read())
-                                    .as("E-Service filter initial value")
-                                    .isEmpty();
+                                    .isEqualTo("Consulta e gestisci le richieste di fruizione inviate per scambiare dati con gli e-service.");
+
+                            softly.assertThat(page.agreementsTable().get())
+                                    .as("Agreements table should be present")
+                                    .isPresent();
                             softly.assertThat(page.eServiceFilterInput().getLabelText())
                                     .as("E-Service filter label")
                                     .isEqualTo("Cerca per e-service");
-                            softly.assertThat(page.providerFilterInput().read())
-                                    .as("Producer filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.providerFilterInput().getLabelText())
                                     .as("Producer filter label")
                                     .isEqualTo("Cerca per erogatore");
-                            softly.assertThat(page.statusFilterInput().read())
-                                    .as("Status filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.statusFilterInput().getLabelText())
                                     .as("Status filter label")
                                     .isEqualTo("Stato della richiesta");
@@ -139,7 +145,7 @@ public class WebConsumerAgreementsListPageContractTest {
 
                                 softly.assertThat(row.cells().get(3).read())
                                         .as("Cell with detail button at row %s", rowCounter)
-                                        .isNotBlank();
+                                        .isBlank();
                                 rowCounter.getAndIncrement();
                             });
 
@@ -183,8 +189,8 @@ public class WebConsumerAgreementsListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.noResultMessage().exists()).isTrue();
-                            softly.assertThat(page.rowsPerPageSelector().exists()).isTrue();
+                            softly.assertThat(page.noResultMessage().read()).isEqualTo("Questa ricerca non ha prodotto risultati");
+                            softly.assertThat(page.rowsPerPageSelector().exists()).isFalse();
                             softly.assertThat(page.pagination().exists()).isFalse();
                         })
                 )

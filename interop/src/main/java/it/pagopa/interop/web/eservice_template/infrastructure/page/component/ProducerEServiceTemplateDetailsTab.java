@@ -5,7 +5,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 
 public interface ProducerEServiceTemplateDetailsTab extends Component {
 
-    @XPath(".//section[.//h2[normalize-space()='Informazioni template']]")
+    @XPath(".//section[.//h2[normalize-space()='Informazioni generali']]")
     ProducerEServiceTemplateGeneralInfoSection generalInfoSection();
 
     @XPath(".//section[.//h2[normalize-space()='Specifiche tecniche e-service']]")
