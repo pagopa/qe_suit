@@ -155,6 +155,7 @@ public class BffEServiceContractTest {
     }
 
     @Tag("private-catalog")
+    @Tag("private-catalog-2")
     @TestFactory
     Stream<DynamicTest> queryEServicesCatalog() {
         return httpContractValidator
@@ -192,6 +193,11 @@ public class BffEServiceContractTest {
                         List.of(CatalogFilterPayload::getKeyword)
                 )
                 .targets(
+                        FuzzScenario.REPLACED_WITH_LONG_STRING,
+                        response -> response.then().statusCode(is(DEFAULT_SUCCESS_STATUS_CODE)),
+                        List.of(CatalogFilterPayload::getKeyword)
+                )
+                .targets(
                         FuzzScenario.REPLACED_WITH_NIL_UUID,
                         response -> response.then().statusCode(is(DEFAULT_SUCCESS_STATUS_CODE)),
                         List.of(CatalogFilterPayload::getTemplateId)
@@ -214,6 +220,8 @@ public class BffEServiceContractTest {
                                 CatalogFilterPayload::getOnlyTemplateInstances,
                                 CatalogFilterPayload::getHasLinkedPurposeTemplates,
                                 CatalogFilterPayload::getProducerCategories,
+                                CatalogFilterPayload::getGroupByTemplate,
+                                CatalogFilterPayload::getIsConsumerDelegable,
                                 //p -> p.getRequesterDelegationRoles().get(0),
                                 p -> p.getProducerCategories().get(0)
                         )

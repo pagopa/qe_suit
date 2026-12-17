@@ -86,6 +86,7 @@ class BffEServiceCatalogTransportTest {
                     .mode(EServiceMode.DELIVER)
                     .onlySignalHubEnabled(enabled)
                     .templateId(templateId)
+                    .groupByTemplate(enabled)
                     .producersIds(List.of(producerId));
 
             var first = catalog.search(command);
@@ -104,10 +105,10 @@ class BffEServiceCatalogTransportTest {
                       "onlyTemplateInstances": %s, "hasLinkedPurposeTemplates": %s,
                       "producerCategories": ["COMUNI"], "asyncExchange": %s,
                       "mode": "DELIVER", "onlySignalHubEnabled": %s,
-                      "templateId": "%s", "producersIds": ["%s"]
+                      "templateId": "%s", "producersIds": ["%s"], "groupByTemplate": %s
                     }
                     """.formatted(enabled, enabled, enabled, enabled, enabled, enabled, enabled,
-                    templateId, producerId), ObjectNode.class);
+                    templateId, producerId, enabled), ObjectNode.class);
             assertThat(bodies).hasSize(2);
             assertThat(bodies.get(0)).isEqualTo(expected);
             assertThat(bodies.get(1)).isEqualTo(expected.deepCopy().put("offset", 200));

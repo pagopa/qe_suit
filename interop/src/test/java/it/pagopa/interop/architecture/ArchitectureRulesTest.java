@@ -180,6 +180,7 @@ public class ArchitectureRulesTest {
     @Test
     void java_test_files_must_end_with_test_suffix() throws Exception {
         Path testRoot = Path.of("src/test/java");
+        Path contractMockRoot = testRoot.resolve("it/pagopa/interop/suite/contract/mock");
         Set<String> violations = new TreeSet<>();
 
         try (Stream<Path> paths = Files.walk(testRoot)) {
@@ -189,14 +190,41 @@ public class ArchitectureRulesTest {
                         if ("package-info.java".equals(fileName) || "module-info.java".equals(fileName)) {
                             return;
                         }
-                        if (!fileName.endsWith("Test.java")) {
+                        if (!fileName.endsWith("Test.java") && !isContractMockPayload(path, contractMockRoot)) {
                             violations.add(path.toString());
                         }
                     });
         }
 
         if (!violations.isEmpty()) {
-            fail("I file sotto src/test/java devono terminare con 'Test': " + violations);
+            fail("I file sotto src/test/java devono terminare con 'Test', salvo i DTO mock e le costanti "
+                    + "nel package suite.contract.mock: " + violations);
+        }
+    }
+
+    private static boolean isContractMockPayload(Path path, Path contractMockRoot) {
+        if (!contractMockRoot.equals(path.getParent())) {
+            return false;
+        }
+        String fileName = path.getFileName().toString();
+        if (Set.of("MockIds.java", "MockDefaults.java").contains(fileName)) {
+            return true;
+        }
+        if (!fileName.endsWith("Mock.java")) {
+            return false;
+        }
+        String className = fileName.substring(0, fileName.length() - ".java".length());
+        String dtoName = className.substring(0, className.length() - "Mock".length());
+        try {
+            Class<?> mock = Class.forName("it.pagopa.interop.suite.contract.mock." + className,
+                    false, ArchitectureRulesTest.class.getClassLoader());
+            Class<?> dto = mock.getSuperclass();
+            return dto != null
+                    && dto.getName().equals("it.pagopa.interop.generated.openapi.clients.bff.model." + dtoName)
+                    && Arrays.stream(mock.getDeclaredFields())
+                            .allMatch(field -> java.lang.reflect.Modifier.isStatic(field.getModifiers()));
+        } catch (ClassNotFoundException e) {
+            return false;
         }
     }
 
