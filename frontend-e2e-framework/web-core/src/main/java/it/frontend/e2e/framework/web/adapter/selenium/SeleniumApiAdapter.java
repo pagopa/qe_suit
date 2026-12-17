@@ -5,26 +5,27 @@ import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
 import it.frontend.e2e.framework.web.adapter.model.WebWaitSettings;
-import it.frontend.e2e.framework.web.capability.core.Gettable;
-import it.frontend.e2e.framework.web.config.WebSuiteContext;
-import it.frontend.e2e.framework.web.model.WebPresentationElement;
-import it.frontend.e2e.framework.web.model.location.Url;
-import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperations;
 import it.frontend.e2e.framework.web.adapter.selenium.operations.BrowserOperationsFactory;
+import it.frontend.e2e.framework.web.capability.core.Gettable;
+import it.frontend.e2e.framework.web.config.WebSuiteContext;
+import it.frontend.e2e.framework.web.mocking.MockConfiguration;
+import it.frontend.e2e.framework.web.model.WebPresentationElement;
+import it.frontend.e2e.framework.web.model.location.Url;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.bidi.HasBiDi;
+import org.openqa.selenium.bidi.browsingcontext.BrowsingContext;
+import org.openqa.selenium.bidi.module.Script;
+import org.openqa.selenium.bidi.script.EvaluateResultSuccess;
 import org.openqa.selenium.devtools.NetworkInterceptor;
 import org.openqa.selenium.remote.http.Filter;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Supplier;
 
 @Slf4j
@@ -50,8 +51,11 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         try {
             this.operations = BrowserOperationsFactory.create(driver, mockConfiguration);
         } catch (RuntimeException | Error failure) {
-            try { driver.quit(); }
-            catch (RuntimeException | Error cleanup) { if (failure != cleanup) failure.addSuppressed(cleanup); }
+            try {
+                driver.quit();
+            } catch (RuntimeException | Error cleanup) {
+                if (failure != cleanup) failure.addSuppressed(cleanup);
+            }
             throw failure;
         }
 
@@ -416,6 +420,131 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
+    public String documentIdentity() {
+        if (!(driver instanceof JavascriptExecutor js)) {
+            throw new IllegalStateException("Document identity requires JavascriptExecutor");
+        }
+        return String.valueOf(js.executeScript("return performance.timeOrigin;"));
+    }
+
+    @Override
+    public long mockRequestCount(String ruleId) {
+        return operations.mockRequestCount(ruleId);
+    }
+
+    @Override
+    public Duration withPageInBackground(Runnable observation) {
+        java.util.Objects.requireNonNull(observation, "Background observation is required");
+        if (!(driver instanceof JavascriptExecutor js)) {
+            throw new IllegalStateException("Page visibility observation requires JavascriptExecutor");
+        }
+        String original = driver.getWindowHandle();
+        String key = "__suitVisibility_" + UUID.randomUUID();
+        js.executeScript("""
+                if (document.visibilityState !== 'visible') throw new Error('Page is not initially visible');
+                const state = { hiddenAt: null, visibleAt: null, transitions: [] };
+                state.listener = () => {
+                    if (state.transitions.length < 32) {
+                        state.transitions.push({ state: document.visibilityState, at: Date.now() });
+                    }
+                    if (document.visibilityState === 'hidden' && state.hiddenAt === null) {
+                        state.hiddenAt = performance.now();
+                    } else if (document.visibilityState === 'visible' && state.hiddenAt !== null
+                            && state.visibleAt === null) {
+                        state.visibleAt = performance.now();
+                    }
+                };
+                window[arguments[0]] = state;
+                document.addEventListener('visibilitychange', state.listener);
+                """, key);
+        String background = null;
+        Throwable primary = null;
+        Duration hiddenFor = Duration.ZERO;
+        try {
+            // A real second tab changes visibility without changing the app or reloading it.
+            // The observation callback must use session-level state, not the DOM of the hidden tab.
+            driver.switchTo().newWindow(WindowType.TAB);
+            background = driver.getWindowHandle();
+            if (original.equals(background)) throw new IllegalStateException("A separate browser tab is required");
+            if (driver instanceof HasBiDi bidi && bidi.maybeGetBiDi().isPresent()) {
+                // Switching the WebDriver handle alone need not activate the new tab.
+                new BrowsingContext(driver, background).activate();
+                // Inspect the original context without switching back or changing visibility.
+                try (Script script = new Script(original, driver)) {
+                    new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTimeoutSeconds))
+                            .withMessage("Polling setup failed: original page did not become hidden")
+                            .until(ignored -> isContinuouslyHidden(script, original, key));
+                    log.info("[POLLING VISIBILITY] observation started with original context hidden");
+                    observation.run();
+                    if (!isContinuouslyHidden(script, original, key)) {
+                        throw new AssertionError("Polling setup failed: original page became visible during observation");
+                    }
+                }
+            } else {
+                observation.run();
+            }
+        } catch (RuntimeException | Error failure) {
+            primary = failure;
+            throw failure;
+        } finally {
+            try {
+                if (background != null && !original.equals(background)
+                        && driver.getWindowHandles().contains(background)) {
+                    driver.switchTo().window(background);
+                    driver.close();
+                }
+                driver.switchTo().window(original);
+                try {
+                    Object visibility = js.executeScript("""
+                            const state = window[arguments[0]];
+                            return state ? { transitions: state.transitions, current: document.visibilityState,
+                                hiddenAt: state.hiddenAt, visibleAt: state.visibleAt } : { documentReplaced: true };
+                            """, key);
+                    log.info("[POLLING VISIBILITY] context={} history={}", original, visibility);
+                } catch (RuntimeException diagnosticFailure) {
+                    log.debug("Visibility diagnostics unavailable ({})", diagnosticFailure.getClass().getSimpleName());
+                }
+                if (primary == null) {
+                    hiddenFor = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTimeoutSeconds))
+                            .withMessage("Original page did not transition from hidden to visible")
+                            .until(ignored -> {
+                                Object elapsed = js.executeScript("""
+                                        const state = window[arguments[0]];
+                                        if (!state) throw new Error('Document was replaced during visibility observation');
+                                        if (state.hiddenAt === null || state.visibleAt === null
+                                                || document.visibilityState !== 'visible') return null;
+                                        return state.visibleAt - state.hiddenAt;
+                                        """, key);
+                                return elapsed instanceof Number millis
+                                        ? Duration.ofMillis(millis.longValue()) : null;
+                            });
+                }
+                js.executeScript("""
+                        const state = window[arguments[0]];
+                        if (state) {
+                            document.removeEventListener('visibilitychange', state.listener);
+                            delete window[arguments[0]];
+                        }
+                        """, key);
+            } catch (RuntimeException | Error cleanup) {
+                if (primary == null) throw cleanup;
+                if (primary != cleanup) primary.addSuppressed(cleanup);
+            }
+        }
+        return hiddenFor;
+    }
+
+    private static boolean isContinuouslyHidden(Script script, String context, String key) {
+        // key is generated locally from a UUID, never from application/user input.
+        String expression = "(() => { const state = window['" + key + "']; "
+                + "return !!state && state.hiddenAt !== null && state.visibleAt === null "
+                + "&& document.visibilityState === 'hidden'; })()";
+        var result = script.evaluateFunctionInBrowsingContext(context, expression, false, Optional.empty());
+        return result instanceof EvaluateResultSuccess success
+                && Boolean.TRUE.equals(success.getResult().getValue().orElse(null));
+    }
+
+    @Override
     public void navigateToAndAssert(Url locator, AssertionAction<Url> assertion) {
         navigateTo(locator);
         Url current = getLocation();
@@ -524,9 +653,46 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         }
     }
 
+    private void logBrowserDiagnostics() {
+        if (!(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) return;
+        try {
+            Map<String, Long> categories = new java.util.TreeMap<>();
+            for (var entry : driver.manage().logs().get("browser")) {
+                if (entry.getLevel().intValue() < java.util.logging.Level.WARNING.intValue()) continue;
+                String message = entry.getMessage();
+                String category = "other";
+                for (String known : List.of("Invalid time value", "TypeError", "ReferenceError", "SyntaxError", "RangeError",
+                        "ChunkLoadError", "ZodError", "AxiosError", "ERR_FAILED", "ERR_BLOCKED_BY_CLIENT",
+                        "Failed to load resource", "Cannot read properties of undefined", "Cannot read properties of null")) {
+                    if (message.contains(known)) {
+                        category = known;
+                        break;
+                    }
+                }
+                categories.merge(category, 1L, Long::sum);
+            }
+            if (!categories.isEmpty()) log.info("[BROWSER CONSOLE] warning/error categories={}", categories);
+            if (driver instanceof JavascriptExecutor js) {
+                Object page = js.executeScript("""
+                        const title = document.querySelector('h1')?.textContent?.trim() || '';
+                        return { ready: document.readyState, hasTitle: !!title,
+                            catalogTitle: title === 'Catalogo degli e-service',
+                            errorTitle: title === 'Errore inaspettato',
+                            keywordLabel: !!document.querySelector('label[for=keyword]'),
+                            allServicesTab: [...document.querySelectorAll('[role=tab]')].some(tab =>
+                                tab.getAttribute('aria-selected') === 'true' && tab.textContent.trim() === 'Tutti gli e-service') };
+                        """);
+                log.info("[BROWSER PAGE] {}", page);
+            }
+        } catch (RuntimeException diagnosticFailure) {
+            log.debug("Browser diagnostics unavailable ({})", diagnosticFailure.getClass().getSimpleName());
+        }
+    }
+
     @Override
     public synchronized void close() {
         try {
+            if (!contextReset) logBrowserDiagnostics();
             log.info("Closing Chrome WebDriver: {}", driver);
             operations.close();
             log.info("Chrome WebDriver closed: {}", driver);
@@ -548,14 +714,11 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         );
 
         return switch (policy) {
-            case CLICKABLE ->
-                    wait.until(ExpectedConditions.elementToBeClickable(by));
+            case CLICKABLE -> wait.until(ExpectedConditions.elementToBeClickable(by));
 
-            case VISIBLE ->
-                    wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+            case VISIBLE -> wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-            case PRESENT ->
-                    wait.until(ExpectedConditions.presenceOfElementLocated(by));
+            case PRESENT -> wait.until(ExpectedConditions.presenceOfElementLocated(by));
         };
     }
 
@@ -572,26 +735,23 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
         );
 
         return switch (policy) {
-            case VISIBLE ->
-                    wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
+            case VISIBLE -> wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
 
-            case PRESENT ->
-                    wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(by));
+            case PRESENT -> wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(by));
 
-            case CLICKABLE ->
-                    wait.until(driver -> {
-                        List<WebElement> elements =
-                                ExpectedConditions.presenceOfAllElementsLocatedBy(by)
-                                        .apply(driver);
+            case CLICKABLE -> wait.until(driver -> {
+                List<WebElement> elements =
+                        ExpectedConditions.presenceOfAllElementsLocatedBy(by)
+                                .apply(driver);
 
-                        if (elements == null || elements.isEmpty()) {
-                            return null;
-                        }
+                if (elements == null || elements.isEmpty()) {
+                    return null;
+                }
 
-                        return elements.stream().allMatch(WebElement::isEnabled)
-                                ? elements
-                                : null;
-                    });
+                return elements.stream().allMatch(WebElement::isEnabled)
+                        ? elements
+                        : null;
+            });
         };
     }
 

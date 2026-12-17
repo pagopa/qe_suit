@@ -36,8 +36,10 @@ public final class ContractValidationFilterFactory {
                 .withLevel(REQUEST_VALIDATION, ValidationReport.Level.IGNORE)
                 .withLevel(UNKNOWN_RESPONSE_STATUS, ValidationReport.Level.WARN)
                 .withLevel(REQUIRED_RESPONSE_BODY_SCHEMA, ValidationReport.Level.WARN)
+                //.withLevel(REQUIRED_RESPONSE_BODY_SCHEMA, ValidationReport.Level.ERROR) Bug da segnalare
                 .withLevel(UNEXPECTED_RESPONSE_BODY, ValidationReport.Level.ERROR)
                 .withLevel(UNEXPECTED_CONTENT_TYPE, ValidationReport.Level.WARN)
+                //.withLevel(UNEXPECTED_CONTENT_TYPE, ValidationReport.Level.ERROR) Bug da segnalare
                 .build();
     }
 }

@@ -20,6 +20,7 @@
 
     <properties>
         <java.version>17</java.version>
+        <selenium.version>4.44.0</selenium.version>
         <cucumber.version>7.34.6</cucumber.version>
         <jjwt.version>0.12.6</jjwt.version>
         <spring-plugin.version>4.1.0</spring-plugin.version>
