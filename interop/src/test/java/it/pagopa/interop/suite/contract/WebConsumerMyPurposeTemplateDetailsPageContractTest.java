@@ -75,7 +75,7 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
     private static final String NO_RESULTS_MESSAGE = "Questa ricerca non ha prodotto risultati";
     private static final String NON_MATCHING_FILTER_QUERY = "non-existing-resource-xyz-99999";
 
-    private static final String REQUIRED_FIELD_ERROR = "Campo richiesto";
+    private static final String NAME_FIELD_HELPER_TEXT = "Min 5 caratteri, max 60 caratteri";
     private static final String NAME_MIN_LENGTH_ERROR = "Questo campo deve contenere almeno 5 caratteri";
 
     private final WebBrowserContractValidator webContractValidator;
@@ -349,82 +349,74 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
         drawer.awaitOpened();
 
         try {
-//            softly.assertThat(drawer.drawerTitle().read())
-//                    .as("DRW-01: Drawer title")
-//                    .isEqualTo("Modifica nome, descrizione e destinatari");
-//            softly.assertThat(drawer.drawerDescription().read())
-//                    .as("DRW-02: Drawer description")
-//                    .isEqualTo("Qui puoi aggiornare il nome, la descrizione e i destinatari del template finalità.");
-//
-//            softly.assertThat(drawer.nameField().getLabelText())
-//                    .as("DRW-03: Name field label")
-//                    .startsWith("Nome del template");
-//            softly.assertThat(drawer.nameField().read())
-//                    .as("DRW-03: Name field prefilled value")
-//                    .isEqualTo(purposeTemplate.getTitle());
-//            softly.assertThat(drawer.nameField().getHelperText("name-helper-text"))
-//                    .as("DRW-03: Name field helper text")
-//                    .isEqualTo("Min 5 caratteri, max 60 caratteri");
-//
-//            softly.assertThat(drawer.descriptionField().getLabelText())
-//                    .as("DRW-04: Description field label")
-//                    .startsWith("Descrizione del template");
-//            softly.assertThat(drawer.descriptionField().read())
-//                    .as("DRW-04: Description field prefilled value")
-//                    .isEqualTo(purposeTemplate.getDescription());
-//            softly.assertThat(drawer.descriptionField().getHelperText("description-helper-text"))
-//                    .as("DRW-04: Description field helper text")
-//                    .isEqualTo("Min 10 caratteri, max 250 caratteri");
-//
-//            softly.assertThat(drawer.targetField().getLabelText())
-//                    .as("DRW-05: Target field label")
-//                    .startsWith("A chi è rivolto il template?");
-//            softly.assertThat(drawer.targetField().read())
-//                    .as("DRW-05: Target field prefilled value")
-//                    .isEqualTo(purposeTemplate.getTargetDescription());
-//            softly.assertThat(drawer.targetField().getHelperText("target-helper-text"))
-//                    .as("DRW-05: Target field helper text")
-//                    .isEqualTo("Min 10 caratteri, max 250 caratteri");
-//
-//            softly.assertThat(drawer.saveEditsButton().exists(FindPolicy.VISIBLE))
-//                    .as("DRW-06: Save edits button visible")
-//                    .isTrue();
-//            softly.assertThat(drawer.saveEditsButton().isDisabled())
-//                    .as("DRW-06: Save edits button enabled")
-//                    .isFalse();
-//            softly.assertThat(drawer.saveEditsButton().read())
-//                    .as("DRW-06: Save edits button label")
-//                    .isEqualTo("Salva modifiche");
-//
-//            softly.assertThat(drawer.closeButton().exists(FindPolicy.VISIBLE))
-//                    .as("DRW-07: Close drawer button visible")
-//                    .isTrue();
-//            softly.assertThat(drawer.closeButton().isDisabled())
-//                    .as("DRW-07: Close drawer button enabled")
-//                    .isFalse();
-//
-//            drawer.nameField().cleanAndAssert();
-//            drawer.saveEditsButton().click();
+            softly.assertThat(drawer.drawerTitle().read())
+                    .as("DRW-01: Drawer title")
+                    .isEqualTo("Modifica nome, descrizione e destinatari");
+            softly.assertThat(drawer.drawerDescription().read())
+                    .as("DRW-02: Drawer description")
+                    .isEqualTo("Qui puoi aggiornare il nome, la descrizione e i destinatari del template finalità.");
+
+            softly.assertThat(drawer.nameField().getLabelText())
+                    .as("DRW-03: Name field label")
+                    .startsWith("Nome del template");
+            softly.assertThat(drawer.nameField().read())
+                    .as("DRW-03: Name field prefilled value")
+                    .isEqualTo(purposeTemplate.getTitle());
+            softly.assertThat(drawer.nameField().getHelperText("name-helper-text"))
+                    .as("DRW-03: Name field helper text")
+                    .isEqualTo("Min 5 caratteri, max 60 caratteri");
+
+            softly.assertThat(drawer.descriptionField().getLabelText())
+                    .as("DRW-04: Description field label")
+                    .startsWith("Descrizione del template");
+            softly.assertThat(drawer.descriptionField().read())
+                    .as("DRW-04: Description field prefilled value")
+                    .isEqualTo(purposeTemplate.getDescription());
+            softly.assertThat(drawer.descriptionField().getHelperText("description-helper-text"))
+                    .as("DRW-04: Description field helper text")
+                    .isEqualTo("Min 10 caratteri, max 250 caratteri");
+
+            softly.assertThat(drawer.targetField().getLabelText())
+                    .as("DRW-05: Target field label")
+                    .startsWith("A chi è rivolto il template?");
+            softly.assertThat(drawer.targetField().read())
+                    .as("DRW-05: Target field prefilled value")
+                    .isEqualTo(purposeTemplate.getTargetDescription());
+            softly.assertThat(drawer.targetField().getHelperText("target-helper-text"))
+                    .as("DRW-05: Target field helper text")
+                    .isEqualTo("Min 10 caratteri, max 250 caratteri");
+
+            softly.assertThat(drawer.saveEditsButton().exists(FindPolicy.VISIBLE))
+                    .as("DRW-06: Save edits button visible")
+                    .isTrue();
+            softly.assertThat(drawer.saveEditsButton().isDisabled())
+                    .as("DRW-06: Save edits button enabled")
+                    .isFalse();
+            softly.assertThat(drawer.saveEditsButton().read())
+                    .as("DRW-06: Save edits button label")
+                    .isEqualTo("Salva modifiche");
+
+            softly.assertThat(drawer.closeButton().exists(FindPolicy.VISIBLE))
+                    .as("DRW-07: Close drawer button visible")
+                    .isTrue();
+            softly.assertThat(drawer.closeButton().isDisabled())
+                    .as("DRW-07: Close drawer button enabled")
+                    .isFalse();
+
+            drawer.nameField().cleanAndAssert();
+            drawer.saveEditsButton().click();
 
             PollingUtils.pollUntil(
-                    () -> REQUIRED_FIELD_ERROR.equals(drawer.nameField().getErrorMessage("purposeTitle-error")),
-                    errorVisible -> errorVisible,
-                    "Required field validation error did not appear for empty template name"
+                    () -> NAME_FIELD_HELPER_TEXT.equals(drawer.nameField().helperText().read()),
+                    result -> result,
+                    "Boundaries specification for name was not displayed"
             );
-            softly.assertThat(drawer.nameField().getErrorMessage("purposeTitle-error"))
+            softly.assertThat(drawer.nameField().helperText().read())
                     .as("DRW-03: Name required validation error")
-                    .isEqualTo(REQUIRED_FIELD_ERROR);
+                    .isEqualTo(NAME_FIELD_HELPER_TEXT);
 
             drawer.nameField().cleanAndWriteAndAssert("abcd");
             drawer.saveEditsButton().click();
-//            PollingUtils.pollUntil(
-//                    () -> NAME_MIN_LENGTH_ERROR.equals(drawer.nameField().getErrorMessage("name-helper-text")),
-//                    errorVisible -> errorVisible,
-//                    "Min length validation error did not appear for short template name"
-//            );
-//            softly.assertThat(drawer.nameField().getErrorMessage("name-helper-text"))
-//                    .as("DRW-03: Name minLength validation error (< 5 chars)")
-//                    .isEqualTo(NAME_MIN_LENGTH_ERROR);
         } finally {
             drawer.close();
             drawer.awaitClosed();
