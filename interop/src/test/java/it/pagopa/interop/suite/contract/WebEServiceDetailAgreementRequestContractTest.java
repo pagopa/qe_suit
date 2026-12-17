@@ -329,6 +329,29 @@ public class WebEServiceDetailAgreementRequestContractTest {
                 ));
     }
 
+    /**
+     * Fruitore senza deleghe con una richiesta in bozza: 1 richiesta su 1 fruitore possibile, quindi solo
+     * "Completa richiesta" e non "Richiedi fruizione".
+     */
+    @TestFactory
+    @DisplayName("Verifica dettaglio con richiesta di fruizione in bozza")
+    Stream<DynamicTest> checkDraftAgreementOnCatalog() {
+        EService eService = publishEService();
+        interopJourney.withConsumer(DELEGATE, UserRole.ADMIN).linkAgreement(eService, AgreementState.DRAFT);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica bottone Completa richiesta",
+                                page -> {},
+                                page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
+                        new WebScenario<>("Verifica assenza del bottone Richiedi fruizione con una bozza e senza deleghe",
+                                page -> {},
+                                page -> Assertions.assertThat(page.agreementButton().exists())
+                                        .as("Bottone 'Richiedi fruizione'").isFalse())
+                ));
+    }
+
     private EService publishEService() {
         interopJourney
                 .withProducer(PRODUCER, UserRole.ADMIN)

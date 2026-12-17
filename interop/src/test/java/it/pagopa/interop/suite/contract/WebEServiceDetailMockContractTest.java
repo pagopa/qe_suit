@@ -11,7 +11,6 @@ import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.generated.openapi.clients.bff.model.AgreementState;
 import it.pagopa.interop.generated.openapi.clients.bff.model.ArchivingScope;
 import it.pagopa.interop.generated.openapi.clients.bff.model.AttributeKind;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CatalogEServiceDescriptor;
@@ -27,7 +26,6 @@ import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceDescriptorS
 import it.pagopa.interop.suite.contract.mock.ArchivingScheduleMock;
 import it.pagopa.interop.suite.contract.mock.CatalogDescriptorEServiceMock;
 import it.pagopa.interop.suite.contract.mock.CatalogEServiceDescriptorMock;
-import it.pagopa.interop.suite.contract.mock.CompactAgreementMock;
 import it.pagopa.interop.suite.contract.mock.CompactDescriptorMock;
 import it.pagopa.interop.suite.contract.mock.EServiceDocMock;
 import it.pagopa.interop.suite.contract.mock.MockIds;
@@ -74,7 +72,6 @@ import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.U
 @DisplayName("Web Contract Test - Dettaglio e-service, richiesta di fruizione con mock BFF")
 public class WebEServiceDetailMockContractTest {
 
-    // Il consumer dei CompactAgreementMock è Comune di Milano
     private static final Tenant PORTAL_USER = Tenant.COMUNE_DI_MILANO;
     private static final UUID ESERVICE_ID = MockIds.ESERVICE_ID;
     private static final UUID V1 = MockIds.DESCRIPTOR_V1_ID;
@@ -84,23 +81,6 @@ public class WebEServiceDetailMockContractTest {
     private static final UUID VERIFIED_ATTRIBUTE_2 = UUID.fromString("19657000-0000-4000-8000-000000000022");
 
     private final WebBrowserContractValidator webContractValidator;
-
-    //----------richiesta in bozza---------
-    @ApiMock(DraftAgreementMock.class)
-    @TestFactory
-    @DisplayName("Verifica dettaglio con richiesta di fruizione in bozza")
-    Stream<DynamicTest> draftAgreement() {
-        return asPortalUser()
-                .on(EServiceDetailPage.class, detailPath(V1))
-                .tests(Stream.of(
-                        new WebScenario<>("Verifica bottone Completa richiesta",
-                                page -> {},
-                                page -> page.completeAgreementButton().readAndAssert(EServiceDetailPage.BTN_COMPLETE_AGREEMENT)),
-                        new WebScenario<>("Verifica presenza del bottone Richiedi fruizione",
-                                page -> {},
-                                page -> page.agreementButton().readAndAssert(EServiceDetailPage.BTN_REQUEST_AGREEMENT))
-                ));
-    }
 
     //----------versione in archiviazione, nessuna richiesta---------
     @ApiMock(ArchivingVersionWithoutAgreementMock.class)
@@ -196,16 +176,6 @@ public class WebEServiceDetailMockContractTest {
     private static DescriptorAttribute requiredAttribute(UUID id, String name, AttributeKind kind) {
         return new DescriptorAttribute().id(id).name(name).description("Synthetic required attribute")
                 .explicitAttributeVerification(false).kind(kind);
-    }
-
-    public static final class DraftAgreementMock implements ApiMockScenario {
-        @Override
-        public void configure(ApiMockBuilder mock) {
-            common(mock);
-            var v1 = new CompactDescriptorMock().id(V1).version("1").state(EServiceDescriptorState.PUBLISHED);
-            descriptor(mock, V1, publishedDescriptor(V1, "1", List.of(v1), v1, false,
-                    List.of(new CompactAgreementMock().state(AgreementState.DRAFT).canBeUpgraded(false))));
-        }
     }
 
     public static final class ArchivingVersionWithoutAgreementMock implements ApiMockScenario {
