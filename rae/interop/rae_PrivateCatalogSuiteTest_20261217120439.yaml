@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP]-2.26.0'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19657'
   data_ora: '2026-12-17T11:55:01Z'
   durata: 00:08:56
   numero_ko: 22
@@ -22,9 +22,11 @@ ko:
       "Ente fruitore"
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAgreementsViewRequestDialog$66(WebEServiceDetailAgreementRequestDialogContractTest.java:364)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Nel dialog l'etichetta del campo di selezione dell'ente è Seleziona ente *, mentre il test si aspetta che inizi con Ente fruitore.
+  result: |
+    Il portale etichetta il campo di selezione dell'ente come Seleziona ente. Il prodotto deve usare l'etichetta Ente fruitore per il campo di selezione dell'ente nel dialog.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11831'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Verifica etichetta in
     archiviazione della versione
@@ -38,9 +40,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingDeprecatedVersionNotConsumer$49(WebEServiceDetailLifecycleContractTest.java:253)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingDeprecatedVersionUpgradeDialog::Verifica
     etichetta in archiviazione della versione per il fruitore
@@ -54,9 +58,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingDeprecatedVersionUpgradeDialog$105(WebEServiceDetailAgreementRequestDialogContractTest.java:483)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
     etichetta in archiviazione sulla versione obsoleta di e-service in archiviazione
@@ -70,9 +76,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$152(WebEServiceDetailAgreementRequestDialogContractTest.java:621)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione (attiva o obsoleta) quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
     avviso sulla versione obsoleta di e-service in archiviazione per il fruitore con più richieste
@@ -82,9 +90,11 @@ ko:
       ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 17/01/2027."]
     to match given predicate but none did.
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$155(WebEServiceDetailAgreementRequestDialogContractTest.java:626)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata impossibilità di ricerca della chip data assenza
+  result: |
+    Il test fallisce poichè non trova la chip su cui verificare il tooltip. Attualmente in luogo della chip testuale è presente un'icona.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceViewRequestDialog::Verifica etichetta
     in archiviazione sull’e-service in archiviazione
@@ -98,9 +108,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceViewRequestDialog$135(WebEServiceDetailAgreementRequestDialogContractTest.java:571)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithAgreement::Verifica etichetta in archiviazione
     della versione attiva per il fruitore
@@ -114,9 +126,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithAgreement$27(WebEServiceDetailLifecycleContractTest.java:168)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithoutAgreement::Verifica etichetta in archiviazione
     della versione attiva per un non fruitore
@@ -130,9 +144,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithoutAgreement$17(WebEServiceDetailLifecycleContractTest.java:134)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestContractTest::checkCertifiedRequirementMissingOnCatalog::Verifica messaggio
     nessun attributo posseduto (rosso)
@@ -147,9 +163,11 @@ ko:
     to match given predicate but none did.
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.assertRequirementHint(WebEServiceDetailAgreementRequestContractTest.java:237)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.lambda$checkCertifiedRequirementMissingOnCatalog$16(WebEServiceDetailAgreementRequestContractTest.java:207)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata discrepanza tra i campi.
+  result: |
+    Il portale usa un testo diverso da quello previsto per il requisito non soddisfatto. Il prodotto deve mostrare nella card del requisito il messaggio Per ora non possiedi nessuno di questi attributi.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11890'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestContractTest::checkCertifiedRequirementOwnedOnCatalog::Verifica messaggio
     attributo posseduto (verde)
@@ -164,9 +182,11 @@ ko:
     to match given predicate but none did.
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.assertRequirementHint(WebEServiceDetailAgreementRequestContractTest.java:237)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.lambda$checkCertifiedRequirementOwnedOnCatalog$14(WebEServiceDetailAgreementRequestContractTest.java:185)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata discrepanza tra i campi.
+  result: |
+    Il portale usa un testo diverso da quello previsto per il requisito soddisfatto. Il prodotto deve mostrare nella card del requisito il messaggio Possiedi almeno uno di questi attributi.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11891'
   link_suite_bug: ''
 - id_test: WebEServiceDetailTabsContractTest::checkGeneralInfoTabOnCatalog::Verifica intestazione della versione
     con numero e stato
@@ -175,18 +195,22 @@ ko:
     expected: "Versione"
      but was: "VERSIONE"
     	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkGeneralInfoTabOnCatalog$1(WebEServiceDetailTabsContractTest.java:78)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata discrepanza tra i campi; versione viene letto come VERSIONE, mentre il test si aspetta Versione.
+  result: |
+    Il portale visualizza il titolo della sezione versione tutto in maiuscolo (VERSIONE). Il prodotto deve mostrare il titolo come Versione, con la sola iniziale maiuscola.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11793'
   link_suite_bug: ''
 - id_test: WebEServiceDetailTabsContractTest::checkGeneralInfoTabOnCatalog::Verifica impostazioni di delega
   error_log: |
     java.lang.AssertionError: [Consenti la fruizione con delega] 
     Expecting not blank but was: null
     	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkGeneralInfoTabOnCatalog$7(WebEServiceDetailTabsContractTest.java:107)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costata differenza nelle due sezioni.
+  result: |
+    Nella tab Informazioni generali il portale non mostra il campo Consenti la fruizione con delega con il relativo valore. Il prodotto deve visualizzare la voce Consenti la fruizione con delega con il suo valore nelle impostazioni di delega dell'e-service.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11764'
   link_suite_bug: ''
 - id_test: WebEServiceDetailTabsContractTest::checkPurposeTemplatesTabWithLinkedTemplateOnCatalog::Verifica apertura
     del drawer Filtri avanzati dei template finalità
@@ -200,9 +224,11 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkPurposeTemplatesTabWithLinkedTemplateOnCatalog$25(WebEServiceDetailTabsContractTest.java:292)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata discrepanza: il filtro è etichettato Destinatario, mentre il test si aspetta Ente destinatario.
+  result: |
+    Il portale etichetta il filtro come Destinatario. Il prodotto deve usare l'etichetta Ente destinatario nel drawer Filtri avanzati dei template finalità.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11780'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica etichetta
     in archiviazione sulla versione obsoleta per il fruitore
@@ -216,9 +242,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$47(WebEServiceDetailLifecycleContractTest.java:231)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica testo
     completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore
@@ -228,9 +256,11 @@ ko:
       ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 17/01/2027."]
     to match given predicate but none did.
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$45(WebEServiceDetailLifecycleContractTest.java:227)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata impossibilità di ricerca della chip data assenza
+  result: |
+    Il test fallisce poichè non trova la chip su cui verificare il tooltip. Attualmente in luogo della chip testuale è presente un'icona.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithoutAgreement::Verifica
     etichetta in archiviazione sulla versione obsoleta per un non fruitore
@@ -244,9 +274,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithoutAgreement$36(WebEServiceDetailLifecycleContractTest.java:198)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
     etichetta del campo ente fruitore nel dialog Aggiorna richiesta
@@ -258,9 +290,11 @@ ko:
       "Ente fruitore"
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$84(WebEServiceDetailAgreementRequestDialogContractTest.java:418)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento. Nel dialog l'etichetta del campo di selezione dell'ente è Seleziona ente *, mentre il test si aspetta che inizi con Ente fruitore.
+  result: |
+    Il portale etichetta il campo di selezione dell'ente come Seleziona ente. Il prodotto deve usare l'etichetta Ente fruitore per il campo di selezione dell'ente nel dialog.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11831'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica etichetta
     del campo ente fruitore nel dialog Completa richiesta
@@ -272,9 +306,11 @@ ko:
       "Ente fruitore"
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$189(WebEServiceDetailAgreementRequestDialogContractTest.java:763)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento. Nel dialog l'etichetta del campo di selezione dell'ente è Seleziona ente *, mentre il test si aspetta che inizi con Ente fruitore.
+  result: |
+    Il portale etichetta il campo di selezione dell'ente come Seleziona ente. Il prodotto deve usare l'etichetta Ente fruitore per il campo di selezione dell'ente nel dialog.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11831'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica titolo
     del dialog Completa richiesta
@@ -288,9 +324,11 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$185(WebEServiceDetailAgreementRequestDialogContractTest.java:754)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costata discrepanza tra le due label
+  result: |
+    Il portale tronca il titolo del dialog a Completa richiesta di fruizione. Il prodotto deve mostrare il titolo completo Completa richiesta di fruizione dell’e-service.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11894'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithOneDraft::Verifica
     descrizione per il delegato con una richiesta in bozza
@@ -304,9 +342,11 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithOneDraft$179(WebEServiceDetailAgreementRequestDialogContractTest.java:729)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Per un utente delegato il dialog mostra la descrizione Seleziona per chi vuoi creare la richiesta di fruizione dell’e-service <nome>., mentre il test si aspetta Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service.
+  result: |
+    Il portale mostra la descrizione generica anche quando l'utente ha ricevuto deleghe in fruizione, senza distinguere il caso del delegato. Il prodotto deve mostrare al delegato la descrizione Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11895'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::ownEServiceRequestDialogDelegateWithoutAttributes::Verifica
     avviso delegante privo degli attributi del proprio e-service
@@ -316,9 +356,11 @@ ko:
      but was: "L’ente selezionato non possiede gli attributi certificati richiesti dall’e-service, seleziona un altro ente."
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertAlert(WebEServiceDetailAgreementRequestDialogContractTest.java:803)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$ownEServiceRequestDialogDelegateWithoutAttributes$43(WebEServiceDetailAgreementRequestDialogContractTest.java:266)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Selezionando un delegante privo degli attributi su un e-service proprio, l'avviso del dialog è L’ente selezionato non possiede gli attributi certificati richiesti dall’e-service, seleziona un altro ente., mentre il test si aspetta ... richiesti dal tuo e-service, seleziona un altro ente.
+  result: |
+    Il portale usa lo stesso avviso previsto per gli e-service di altri enti e non distingue il caso dell'e-service proprio. Quando l'e-service appartiene all'ente dell'utente, il prodotto deve mostrare l'avviso L’ente selezionato non possiede gli attributi certificati richiesti dal tuo e-service, seleziona un altro ente.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11836'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateDescription::Verifica descrizione
     per il delegato
@@ -332,7 +374,9 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegateDescription$11(WebEServiceDetailAgreementRequestDialogContractTest.java:125)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Per un utente delegato il dialog mostra la descrizione Seleziona per chi vuoi creare la richiesta di fruizione dell’e-service <nome>., mentre il test si aspetta Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service.
+  result: |
+    Il portale mostra la descrizione generica anche quando l'utente ha ricevuto deleghe in fruizione, senza distinguere il caso del delegato. Il prodotto deve mostrare al delegato la descrizione Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11895'
   link_suite_bug: ''
