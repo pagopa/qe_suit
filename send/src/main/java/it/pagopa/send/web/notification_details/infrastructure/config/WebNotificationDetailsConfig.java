@@ -4,6 +4,9 @@ import io.cucumber.spring.ScenarioScope;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationDetailsPFPage;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationPFPage;
+import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationTimelinePFPage;
+import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetailPGPage;
+import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
 import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
 import it.pagopa.send.web.notification_details.infrastructure.page.MittenteNotificationDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineDetailsPage;
@@ -36,6 +39,24 @@ public class WebNotificationDetailsConfig {
     @ScenarioScope
     public NotificationDetailsPFPage notificationDetailsPFPage(WebPresentationGateway webPresentationGateway) {
         return webPresentationGateway.bind(NotificationDetailsPFPage.class);
+    }
+
+    @Bean
+    @ScenarioScope
+    public NotificationTimelinePFPage notificationTimelinePFPage(WebPresentationGateway webPresentationGateway) {
+        return webPresentationGateway.bind(NotificationTimelinePFPage.class);
+    }
+
+    @Bean
+    @ScenarioScope
+    public NotificationDetailPGPage notificationDetailPGPage(WebPresentationGateway webPresentationGateway) {
+        return webPresentationGateway.bind(NotificationDetailPGPage.class);
+    }
+
+    @Bean
+    @ScenarioScope
+    public NotificationTimelinePGPage notificationTimelinePGPage(WebPresentationGateway webPresentationGateway) {
+        return webPresentationGateway.bind(NotificationTimelinePGPage.class);
     }
 
     @Bean

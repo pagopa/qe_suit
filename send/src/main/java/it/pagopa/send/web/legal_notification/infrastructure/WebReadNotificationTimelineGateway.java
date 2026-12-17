@@ -1,12 +1,14 @@
 package it.pagopa.send.web.legal_notification.infrastructure;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
+import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.ReadNotificationTimelineGateway;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline.RecipientEvents;
 import it.pagopa.send.common.legal_notification.domain.NotificationTimeline.StatusChange;
+import it.pagopa.send.common.user.domain.UserType;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineComponent;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineItemComponent;
@@ -17,22 +19,22 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Legge la cronologia della notifica dalla pagina "Stato della notifica" del portale della PA: una card per stato,
- * dal più recente, con l'etichetta dello stato come titolo e la data da cui è attivo; gli eventi di invio si leggono
+ * Legge la cronologia della notifica dalla pagina "Stato della notifica" del portale dell'utente della sessione, la PA o il
+ * destinatario: una card per stato, dal più recente, con l'etichetta dello stato come titolo e la data da cui è attivo; gli eventi di invio si leggono
  * dai gruppi dei destinatari, aperti prima della lettura.
  */
 @Service
 @RequiredArgsConstructor
 public class WebReadNotificationTimelineGateway implements ReadNotificationTimelineGateway {
 
+    private final CurrentUserSession currentUserSession;
     private final TimelineDetailsPage timelineDetailsPage;
+    private final WebReceivedNotificationNavigator receivedNotificationNavigator;
     private final WebPortalDateMapper dateMapper;
 
     @Override
     public NotificationTimeline readNotificationTimeline(String iun) {
-        timelineDetailsPage.navigateTo(iun);
-        timelineDetailsPage.assertLoaded();
-        TimelineComponent timeline = timelineDetailsPage.timeline();
+        TimelineComponent timeline = isSender() ? openTimelineAsSender(iun) : openTimelineAsRecipient(iun);
         timeline.expandGroups();
         List<StatusChange> history = timeline.items().stream()
                 .map(item -> toStatusChange(iun, item))
@@ -46,6 +48,21 @@ public class WebReadNotificationTimelineGateway implements ReadNotificationTimel
     @Override
     public boolean supports(Channel channel) {
         return channel == Channel.WEB_BROWSER;
+    }
+
+    private TimelineComponent openTimelineAsSender(String iun) {
+        timelineDetailsPage.navigateTo(iun);
+        timelineDetailsPage.assertLoaded();
+        return timelineDetailsPage.timeline();
+    }
+
+    private TimelineComponent openTimelineAsRecipient(String iun) {
+        receivedNotificationNavigator.openTimeline(iun);
+        return receivedNotificationNavigator.timeline();
+    }
+
+    private boolean isSender() {
+        return currentUserSession.getUser().getType() == UserType.PA;
     }
 
     private StatusChange toStatusChange(String iun, TimelineItemComponent item) {
