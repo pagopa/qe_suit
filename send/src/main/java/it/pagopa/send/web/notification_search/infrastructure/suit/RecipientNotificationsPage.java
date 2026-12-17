@@ -98,4 +98,8 @@ public interface RecipientNotificationsPage extends Page {
     // al posto della tabella, quando la ricerca non ha risultati
     @XPath("//*[@data-testid=\"emptyState\"]")
     Component emptyState();
+
+    // caricamento in corso, sopra tutta la pagina: finché c'è, nei campi non si può scrivere
+    @XPath("//*[@data-testid=\"loading-spinner\"]")
+    Component loadingSpinner();
 }
