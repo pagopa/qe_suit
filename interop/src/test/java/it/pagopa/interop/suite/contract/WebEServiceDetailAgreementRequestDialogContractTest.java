@@ -439,7 +439,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
 
     /**
      * Versione 1 obsoleta con richieste attive del delegato per sé e per Comun Nuovo; il nuovo attributo certificato
-     * della versione 2 è posseduto da entrambi. "Conferma" apre il dialog "Aggiornamento richiesta di fruizione".
+     * della versione 2 è posseduto da entrambi. "Aggiorna richiesta" apre il dialog "Aggiornamento richiesta di fruizione".
      */
     @TestFactory
     @DisplayName("Versione obsoleta con più richieste: dialog Aggiorna richiesta, enti in possesso dei nuovi attributi")
@@ -645,7 +645,7 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     private static void upgradeSelectAndConfirm(EServiceDetailPage page, Tenant consumer) {
         AgreementRequestDialog dialog = page.openAgreementUpgradeRequestDialog();
         dialog.selectConsumerTenant(consumer.getName());
-        dialog.confirmButton().click();
+        dialog.upgradeRequestButton().click();
     }
 
     private static void assertUpgradeAlert(EServiceDetailPage page, String expected) {
@@ -654,8 +654,8 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     private static void assertUpgradeConfirmNotClickable(EServiceDetailPage page) {
-        Assertions.assertThat(page.agreementUpgradeRequestDialog().confirmButton().isDisabled())
-                .as("'Conferma' non cliccabile con ente privo degli attributi della nuova versione")
+        Assertions.assertThat(page.agreementUpgradeRequestDialog().upgradeRequestButton().isDisabled())
+                .as("'Aggiorna richiesta' non cliccabile con ente privo degli attributi della nuova versione")
                 .isTrue();
     }
 
