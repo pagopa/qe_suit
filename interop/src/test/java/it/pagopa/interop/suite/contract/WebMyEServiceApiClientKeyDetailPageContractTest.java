@@ -356,9 +356,15 @@ public class WebMyEServiceApiClientKeyDetailPageContractTest {
             softly.assertThat(item.link().exists(FindPolicy.VISIBLE))
                     .as("Breadcrumb link '%s' should be visible", label)
                     .isTrue();
-            softly.assertThat(item.link().getHref())
+            var link = item.link().get(FindPolicy.VISIBLE).orElseThrow();
+            var actual = java.net.URI.create(link.getLocation().getUrl())
+                    .resolve(link.getAttributes().get("href"));
+            var expected = java.net.URI.create(
+                    environment.getRequiredProperty("interop.web.base-url").replaceFirst("/+$", "")
+                            + expectedPathSuffix);
+            softly.assertThat(actual)
                     .as("Breadcrumb link '%s' destination", label)
-                    .endsWith(expectedPathSuffix);
+                    .isEqualTo(expected);
         });
     }
 
