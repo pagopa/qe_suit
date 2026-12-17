@@ -52,7 +52,10 @@ public class WebProducerMonitoringArchivingContractTest {
     @DisplayName("D10 - Intestazione, singolare e assenza paginazione")
     @Description("Con un fruitore, D10 mostra versione e cambio versione, data e countdown, 1 risultato e nessuna paginazione (PIN-11859).")
     Stream<DynamicTest> renderSingleArchivingConsumer() {
-        return archivingPresentationScenarios(1, true);
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
+                .tests(Stream.of(archivingPresentationScenario(1, true)));
     }
 
     @TestFactory
@@ -60,7 +63,10 @@ public class WebProducerMonitoringArchivingContractTest {
     @DisplayName("D10 - Plurale senza paginazione sotto dieci risultati")
     @Description("Con nove fruitori, D10 mostra 9 risultati e non mostra i controlli di paginazione (PIN-11859).")
     Stream<DynamicTest> renderNineArchivingConsumers() {
-        return archivingPresentationScenarios(9, false);
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
+                .tests(Stream.of(archivingPresentationScenario(9, false)));
     }
 
     @TestFactory
@@ -68,14 +74,15 @@ public class WebProducerMonitoringArchivingContractTest {
     @DisplayName("D10 - Paginazione con più di dieci risultati")
     @Description("Con undici fruitori, D10 mostra 11 risultati, dieci righe e la paginazione utilizzabile (PIN-11859).")
     Stream<DynamicTest> renderElevenArchivingConsumers() {
-        return archivingPresentationScenarios(11, false);
-    }
-
-    private Stream<DynamicTest> archivingPresentationScenarios(int total, boolean checkHeader) {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
-                .tests(Stream.of(new WebScenario<>(
+                .tests(Stream.of(archivingPresentationScenario(11, false)));
+    }
+
+    private WebScenario<ProducerEServiceMonitoringArchivingVersionsConsumersPage> archivingPresentationScenario(
+            int total, boolean checkHeader) {
+        return new WebScenario<>(
                         "D10 - Presentazione con " + total + " fruitori",
                         page -> {},
                         (page, browser) -> assertSoftly(softly -> {
@@ -126,7 +133,7 @@ public class WebProducerMonitoringArchivingContractTest {
                             if (total > 10 && paginationVisible) {
                                 softly.assertThat(page.pagination().hasNext()).as("D10 next page available").isTrue();
                             }
-                        }))));
+                        }));
     }
 
     @TestFactory
