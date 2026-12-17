@@ -2,9 +2,9 @@ package it.pagopa.interop.web.eservice_template.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
+import it.pagopa.infrastructure.suit.component.Dropdown;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.infrastructure.suit.component.TextField;
 
 public interface ProducerEServiceTemplateTenantsTab extends Component {
 
@@ -12,7 +12,7 @@ public interface ProducerEServiceTemplateTenantsTab extends Component {
     Label emptyStateCard();
 
     @XPath(".//label[normalize-space()='Cerca per erogatore']/following::input[1]")
-    TextField searchProducerInput();
+    Dropdown searchProducerInput();
 
     @XPath(".//label[normalize-space()='Stato istanza']")
     Label instanceStateFilterLabel();
@@ -20,4 +20,3 @@ public interface ProducerEServiceTemplateTenantsTab extends Component {
     @XPath(".//table")
     Table instancesTable();
 }
-
