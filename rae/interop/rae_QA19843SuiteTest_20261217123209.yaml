@@ -1,0 +1,48 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-17T12:30:27Z'
+  durata: 00:01:11
+  numero_ko: 1
+  run: https://github.com/pagopa/qe_suit/actions/runs/50053092532/attempts/1
+  suite: QA19843SuiteTest
+  environment: qa
+  executor: silvanogz
+  source_branch: feature/QA-19843
+ko_know: []
+ko:
+- id_test: '[SUB_UNIT_ATTRIBUTE_2] La UO riceve un attributo certificato IPA che resta esclusivo della UO [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #1 | line: 103]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.agreement.infrastructure.BffAgreementGateway.submitAgreement(BffAgreementGateway.java:109)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy153.submitAgreement(Unknown Source)
+    	at it.pagopa.interop.common.agreement.application.AgreementUseCase.submitAgreement(AgreementUseCase.java:103)
+    	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.createAgreement(AgreementSteps.java:120)
+    	at ✽.Ufficio del Commissario Antiracket ed Usura invia una richiesta di fruizione verso l'e-service(classpath:feature-expanded/attributes/aoo-uo-attributes.feature:89)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@42448cab> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 16 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
