@@ -11,7 +11,7 @@ public interface PurposeTemplateRiskAnalysisTabPanel extends Component {
     @XPath(".//h2")
     Label sectionTitle();
 
-    @XPath(".//div[(contains(@class, 'MuiPaper-root') or contains(@class, 'MuiCard-root')) and .//p[contains(normalize-space(), 'Risposta:') or contains(normalize-space(), 'Risposte:')]]")
+    @XPath(".//ul[contains(@class, 'MuiList-root')]/section[contains(@class, 'MuiPaper-root') and .//p[contains(normalize-space(), 'Risposta:') or contains(normalize-space(), 'Risposte:')]]")
     List<PurposeTemplateRiskAnalysisQuestionCard> questionCards();
 }
 

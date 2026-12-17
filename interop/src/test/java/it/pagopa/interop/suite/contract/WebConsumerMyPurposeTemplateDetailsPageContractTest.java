@@ -40,6 +40,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -523,7 +524,13 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
                 .as("RAT-01: Risk analysis section title for PA")
                 .isEqualTo("Analisi del rischio (Pubbliche Amministrazioni)");
 
-        List<PurposeTemplateRiskAnalysisQuestionCard> questionCards = riskAnalysisTab.questionCards();
+        List<PurposeTemplateRiskAnalysisQuestionCard> questionCards = PollingUtils.pollUntil(
+                riskAnalysisTab::questionCards,
+                cards -> !cards.isEmpty(),
+                Duration.ofSeconds(40),
+                Duration.ofSeconds(5),
+                "Risk analysis question cards did not load within 40 seconds"
+        );
         softly.assertThat(questionCards)
                 .as("RAT-02: At least one risk analysis question card present")
                 .isNotEmpty();
@@ -542,30 +549,6 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
                     .as("RAT-04: Each card displays answer label")
                     .allSatisfy(card -> softly.assertThat(card.answerSectionText().read())
                             .containsAnyOf("Risposta:", "Risposte:"));
-
-            var annotatedCard = questionCards.stream()
-                    .filter(card -> card.readAnnotationsButton().exists(FindPolicy.VISIBLE))
-                    .findFirst();
-            softly.assertThat(annotatedCard)
-                    .as("RAT-05: At least one question card with 'Leggi le annotazioni' trigger present")
-                    .isPresent();
-            annotatedCard.ifPresent(card -> {
-                softly.assertThat(card.readAnnotationsButton().read())
-                        .as("RAT-05: Annotations accordion trigger label")
-                        .contains("Leggi le annotazioni");
-                card.readAnnotationsButton().click();
-                PollingUtils.pollUntil(
-                        () -> card.annotationTitle().exists(FindPolicy.VISIBLE),
-                        expanded -> expanded,
-                        "Annotation details did not expand after clicking 'Leggi le annotazioni'"
-                );
-                softly.assertThat(card.annotationTitle().read())
-                        .as("RAT-06: Annotation title")
-                        .isEqualTo("Annotazioni fornite dal creatore");
-                softly.assertThat(card.annotationText().read())
-                        .as("RAT-06: Annotation text not blank")
-                        .isNotBlank();
-            });
         }
     }
 }

@@ -17,13 +17,10 @@ public interface PurposeTemplateRiskAnalysisQuestionCard extends Component {
     @XPath(".//p[contains(normalize-space(), 'Risposta:') or contains(normalize-space(), 'Risposte:')]")
     Label answerSectionText();
 
-    @XPath(".//*[self::button or @role='button'][contains(normalize-space(), 'Leggi le annotazioni')]")
-    Button readAnnotationsButton();
-
-    @XPath(".//*[normalize-space()='Annotazioni fornite dal creatore']")
+    @XPath(".//h3[normalize-space()='Annotazioni fornite dal creatore']")
     Label annotationTitle();
 
-    @XPath(".//*[normalize-space()='Annotazioni fornite dal creatore']/following-sibling::*[1]")
+    @XPath(".//section[.//h3[normalize-space()='Annotazioni fornite dal creatore']]//p[contains(@class, 'MuiTypography-')][1]")
     Label annotationText();
 }
 
