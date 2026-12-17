@@ -18,9 +18,12 @@ import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.Pagination;
+import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose.application.PurposeCommandFactory;
 import it.pagopa.interop.common.purpose.application.PurposeCreateCommand;
@@ -28,6 +31,7 @@ import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
+import it.pagopa.interop.web.attribute.infrastructure.component.CertifiedAttribute;
 import it.pagopa.interop.web.attribute.infrastructure.page.CertifyingTenantPage;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.*;
@@ -48,6 +52,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -564,10 +571,18 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO-UO in pagina ente certificatore")
     Stream<DynamicTest> aooUoNamesInCertifyingTenantContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant producer = Tenant.COMUNE_DI_MILANO;
-        Tenant consumer = Tenant.COMANDO_VVF_DI_RIETI; // TODO Data preparation con AOO e UO
+        Tenant aooConsumer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoConsumer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoConsumer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
-        // Assegnare attributi certificati
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createCertifiedAttribute()
+                .assignCertifiedAttribute(TenantRef.of(aooConsumer.getOrganizationId()))
+                .assignCertifiedAttribute(TenantRef.of(uoConsumer1.getOrganizationId()))
+                .assignCertifiedAttribute(TenantRef.of(uoConsumer2.getOrganizationId()));
 
         return webContractValidator
                 .as(User.getTenantAdmin(producer), producer)
@@ -576,10 +591,38 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.attributeTabs().tabs().get(1).click();
+                                    page.resultsPerPageSelector().selectOption("36");
                                 },
                                 page -> {
-                                    // Verifica nome assegnatario AOO/UO: nome su 2 righe
-                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
+                                    Map<String, Boolean> foundValues = new LinkedHashMap<>();
+                                    foundValues.put(aooConsumer.getName() + "\n" + mainTenant.getName(), false);
+                                    foundValues.put(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName(), false);
+                                    foundValues.put(uoConsumer2.getName() + "\n" + mainTenant.getName(), false);
+
+                                    Pagination pagination = page.pagination();
+                                    while (true) {
+                                        for (TableRow row : page.assignedAttributesTable().tBody().rows()) {
+                                            String assigneeName = row.cells().get(0).read();
+                                            for (Map.Entry<String, Boolean> expected : foundValues.entrySet()) {
+                                                if (!expected.getValue() && expected.getKey().equalsIgnoreCase(assigneeName)) {
+                                                    expected.setValue(true);
+                                                }
+                                            }
+                                            if (!foundValues.containsValue(false)) {
+                                                return;
+                                            }
+                                        }
+                                        if (!pagination.exists(FindPolicy.PRESENT) || !pagination.hasNext()) {
+                                            break;
+                                        }
+                                        pagination.nextBtn().click();
+                                    }
+
+                                    List<String> missingValues = foundValues.entrySet().stream()
+                                            .filter(expected -> !expected.getValue())
+                                            .map(Map.Entry::getKey)
+                                            .toList();
+                                    Assertions.fail("Valori attesi non trovati nella colonna Ente assegnatario: %s", missingValues);
                                 }
                         )
                 ));
