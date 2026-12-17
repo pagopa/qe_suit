@@ -16,7 +16,9 @@ import org.junit.platform.suite.api.*;
         @ConfigurationParameter(
                 key = "contract.fuzz.scenarios.exclude",
                 value = "REPLACED_WITH_EMPTY_STRING,REPLACED_WITH_BLANK_STRING,REPLACED_WITH_LONG_STRING,"
-                        + "REPLACED_WITH_SQL_INJECTION,REPLACED_WITH_URL_INJECTION,REPLACED_WITH_XSS"
+                        + "REPLACED_WITH_SQL_INJECTION,REPLACED_WITH_URL_INJECTION,REPLACED_WITH_XSS,"
+                        + "REPLACED_WITH_EMAIL,REPLACED_WITH_TAX_CODE,REPLACED_WITH_VAT_CODE,REPLACED_WITH_IBAN,"
+                        + "REPLACED_WITH_CREDIT_CARD,REPLACED_WITH_PHONE_NUMBER,REPLACED_WITH_CIE,REPLACED_WITH_DRIVER_LICENSE"
         ),
         // Sovrascrive eventuali inclusioni fatte al livello di configurazione globale, così che queste non cambino il comportamento di questa suite
         @ConfigurationParameter(key = "contract.fuzz.scenarios.include", value = ""),
