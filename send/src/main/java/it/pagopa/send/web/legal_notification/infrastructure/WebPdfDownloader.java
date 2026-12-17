@@ -34,15 +34,27 @@ public class WebPdfDownloader {
     public String downloadPdfFromCurrentUrl() {
         // la pagina del portale da cui si è cliccato (contiene lo IUN), per il messaggio d'errore
         String clickedFrom = browserLocation.currentUrl();
-        String url = PollingUtils.pollUntil(
+        String url = waitForPdf(clickedFrom);
+        pdfSignatureReader.assertPdf(url, "Il documento aperto dalla pagina " + clickedFrom);
+        return PdfSignatureReader.fileName(url);
+    }
+
+    /** Come {@link #downloadPdfFromCurrentUrl()}, ma fallisce anche se il nome del file non inizia come atteso. */
+    public String downloadPdfFromCurrentUrl(String expectedFilePrefix) {
+        String clickedFrom = browserLocation.currentUrl();
+        String url = waitForPdf(clickedFrom);
+        pdfSignatureReader.assertPdf(url, expectedFilePrefix, "Il documento aperto dalla pagina " + clickedFrom);
+        return PdfSignatureReader.fileName(url);
+    }
+
+    private String waitForPdf(String clickedFrom) {
+        return PollingUtils.pollUntil(
                         this::pdfUrl,
                         Optional::isPresent,
                         OPEN_TIMEOUT,
                         OPEN_INTERVAL,
                         "Il browser non arriva su un PDF dopo il click dalla pagina " + clickedFrom)
                 .orElseThrow();
-        pdfSignatureReader.assertPdf(url, "Il documento aperto dalla pagina " + clickedFrom);
-        return PdfSignatureReader.fileName(url);
     }
 
     private Optional<String> pdfUrl() {

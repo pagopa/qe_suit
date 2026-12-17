@@ -34,6 +34,14 @@ public class PdfSignatureReader {
         }
     }
 
+    /** Fallisce se il documento all'indirizzo dato non è un PDF o se il nome del file non inizia come atteso. */
+    public void assertPdf(String url, String expectedFilePrefix, String description) {
+        if (!fileName(url).startsWith(expectedFilePrefix)) {
+            throw new AssertionError(description + " non è il file atteso " + expectedFilePrefix + ": " + fileName(url));
+        }
+        assertPdf(url, description);
+    }
+
     /** Il nome del file nell'indirizzo, senza i parametri della firma. */
     public static String fileName(String url) {
         String path = URI.create(url).getPath();

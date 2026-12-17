@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -96,12 +97,22 @@ public class LegalNotificationConsultationSteps {
      */
     @Then("la cronologia riporta la data di perfezionamento della notifica")
     public void assertRefinementDate() {
-        NotificationTimeline.StatusChange refinement = timeline.find(NotificationStatus.EFFECTIVE_DATE)
-                .orElseThrow(() -> new AssertionError("Stato di perfezionamento assente nella cronologia della notifica "
-                        + timeline.iun() + ": " + timeline.statuses()));
-        Assertions.assertThat(refinement.activeFrom())
+        Assertions.assertThat(refinementDate(timeline))
                 .as("Data di perfezionamento della notifica %s", timeline.iun())
                 .isNotNull();
+    }
+
+    /** Confronta la data di perfezionamento attuale con quella della cronologia consultata prima nello scenario. */
+    @Then("la data di perfezionamento vista dalla PA {user} non è cambiata")
+    public void assertRefinementDateUnchanged(User sender) {
+        currentUserSession.setUser(sender);
+        LocalDateTime dateBefore = refinementDate(timeline);
+        Assertions.assertThat(dateBefore)
+                .as("Data di perfezionamento della notifica %s nella cronologia consultata prima", timeline.iun())
+                .isNotNull();
+        Assertions.assertThat(refinementDate(legalNotificationUseCase.readNotificationTimeline(timeline.iun())))
+                .as("Data di perfezionamento della notifica %s rispetto a prima", timeline.iun())
+                .isEqualTo(dateBefore);
     }
 
     /**
@@ -145,6 +156,13 @@ public class LegalNotificationConsultationSteps {
                 .as("File dei documenti scaricati")
                 .isNotEmpty()
                 .allSatisfy(file -> Assertions.assertThat(file).endsWithIgnoringCase(".pdf"));
+    }
+
+    private static LocalDateTime refinementDate(NotificationTimeline timeline) {
+        return timeline.find(NotificationStatus.EFFECTIVE_DATE)
+                .orElseThrow(() -> new AssertionError("Stato di perfezionamento assente nella cronologia della notifica "
+                        + timeline.iun() + ": " + timeline.statuses()))
+                .activeFrom();
     }
 
     // eventi di tutti i gruppi mostrati sotto il destinatario con questo codice fiscale
