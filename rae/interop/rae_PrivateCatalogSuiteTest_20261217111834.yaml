@@ -1,0 +1,426 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-17T11:07:36Z'
+  durata: 00:10:28
+  numero_ko: 25
+  run: https://github.com/pagopa/qe_suit/actions/runs/50038365226/attempts/1
+  suite: PrivateCatalogSuiteTest
+  environment: qa
+  executor: igorcortese-apprendo
+  source_branch: feature/QA-19657
+ko_know: []
+ko:
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAgreementsViewRequestDialog::Verifica etichetta
+    del campo ente fruitore nel dialog Visualizza richiesta
+  error_log: |
+    java.lang.AssertionError: [Etichetta campo ente fruitore] 
+    Expecting actual:
+      "Seleziona ente *"
+    to start with:
+      "Ente fruitore"
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAgreementsViewRequestDialog$66(WebEServiceDetailAgreementRequestDialogContractTest.java:364)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Verifica etichetta in
+    archiviazione della versione
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingDeprecatedVersionNotConsumer$49(WebEServiceDetailLifecycleContractTest.java:253)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingDeprecatedVersionUpgradeDialog::Verifica
+    etichetta in archiviazione della versione per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingDeprecatedVersionUpgradeDialog$105(WebEServiceDetailAgreementRequestDialogContractTest.java:483)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
+    etichetta in archiviazione sulla versione obsoleta di e-service in archiviazione
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$152(WebEServiceDetailAgreementRequestDialogContractTest.java:621)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
+    avviso sulla versione obsoleta di e-service in archiviazione per il fruitore con più richieste
+  error_log: |
+    java.lang.AssertionError: [Avvisi della pagina] 
+    Expecting any elements of:
+      ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 17/01/2027."]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$155(WebEServiceDetailAgreementRequestDialogContractTest.java:626)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceViewRequestDialog::Verifica etichetta
+    in archiviazione sull’e-service in archiviazione
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceViewRequestDialog$135(WebEServiceDetailAgreementRequestDialogContractTest.java:571)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithAgreement::Verifica etichetta in archiviazione
+    della versione attiva per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithAgreement$27(WebEServiceDetailLifecycleContractTest.java:168)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithoutAgreement::Verifica etichetta in archiviazione
+    della versione attiva per un non fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithoutAgreement$17(WebEServiceDetailLifecycleContractTest.java:134)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestContractTest::checkCertifiedRequirementMissingOnCatalog::Verifica messaggio
+    nessun attributo posseduto (rosso)
+  error_log: |
+    java.lang.AssertionError: [Card dei requisiti] 
+    Expecting any elements of:
+      ["Requisito 1 | Attributi Certificati
+    Per ora non possiedi nessuno degli attributi indicati
+    attribute-1fb21ead-caea-43c1-8205-67f9c80e2a2d-CERTIFIED
+    OPPURE
+    attribute-abef7010-b1cf-4ff6-a6e6-b01bf257bfc2-CERTIFIED"]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.assertRequirementHint(WebEServiceDetailAgreementRequestContractTest.java:237)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.lambda$checkCertifiedRequirementMissingOnCatalog$16(WebEServiceDetailAgreementRequestContractTest.java:207)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestContractTest::checkCertifiedRequirementOwnedOnCatalog::Verifica messaggio
+    attributo posseduto (verde)
+  error_log: |
+    java.lang.AssertionError: [Card dei requisiti] 
+    Expecting any elements of:
+      ["Requisito 1 | Attributi Certificati
+    Possiedi almeno uno dei seguenti attributi
+    attribute-4e2a4316-00cb-403c-b301-c9862427319b-CERTIFIED
+    OPPURE
+    attribute-f2d61b44-b3a0-404d-8599-75263fadee41-CERTIFIED"]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.assertRequirementHint(WebEServiceDetailAgreementRequestContractTest.java:237)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.lambda$checkCertifiedRequirementOwnedOnCatalog$14(WebEServiceDetailAgreementRequestContractTest.java:185)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkGeneralInfoTabOnCatalog::Verifica intestazione della versione
+    con numero e stato
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Titolo della versione] 
+    expected: "Versione"
+     but was: "VERSIONE"
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkGeneralInfoTabOnCatalog$1(WebEServiceDetailTabsContractTest.java:78)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkGeneralInfoTabOnCatalog::Verifica impostazioni di delega
+  error_log: |
+    java.lang.AssertionError: [Consenti la fruizione con delega] 
+    Expecting not blank but was: null
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkGeneralInfoTabOnCatalog$7(WebEServiceDetailTabsContractTest.java:107)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkPurposeTemplatesTabWithLinkedTemplateOnCatalog::Verifica apertura
+    del drawer Filtri avanzati dei template finalità
+  error_log: |
+    java.lang.AssertionError: Expected Ente destinatario found Destinatario
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkPurposeTemplatesTabWithLinkedTemplateOnCatalog$25(WebEServiceDetailTabsContractTest.java:292)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica etichetta
+    in archiviazione sulla versione obsoleta per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$47(WebEServiceDetailLifecycleContractTest.java:231)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica testo
+    completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Avvisi della pagina] 
+    Expecting any elements of:
+      ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 17/01/2027."]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$45(WebEServiceDetailLifecycleContractTest.java:227)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithoutAgreement::Verifica
+    etichetta in archiviazione sulla versione obsoleta per un non fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithoutAgreement$36(WebEServiceDetailLifecycleContractTest.java:198)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
+    etichetta del campo ente fruitore nel dialog Aggiorna richiesta
+  error_log: |
+    java.lang.AssertionError: [Etichetta campo ente fruitore] 
+    Expecting actual:
+      "Seleziona ente *"
+    to start with:
+      "Ente fruitore"
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$84(WebEServiceDetailAgreementRequestDialogContractTest.java:418)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica etichetta
+    del campo ente fruitore nel dialog Completa richiesta
+  error_log: |
+    java.lang.AssertionError: [Etichetta campo ente fruitore] 
+    Expecting actual:
+      "Seleziona ente *"
+    to start with:
+      "Ente fruitore"
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$189(WebEServiceDetailAgreementRequestDialogContractTest.java:763)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica titolo
+    del dialog Completa richiesta
+  error_log: |
+    java.lang.AssertionError: Expected Completa richiesta di fruizione dell’e-service found Completa richiesta di fruizione
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$185(WebEServiceDetailAgreementRequestDialogContractTest.java:754)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithOneDraft::Verifica
+    descrizione per il delegato con una richiesta in bozza
+  error_log: |
+    java.lang.AssertionError: Expected Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service. found Seleziona per chi vuoi creare la richiesta di fruizione dell’e-service eservice-KR7kctCl5vPGR80.
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithOneDraft$179(WebEServiceDetailAgreementRequestDialogContractTest.java:729)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithUseCasesUnavailable::Verifica messaggio di errore
+    temporaneo di caricamento
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED_NETWORK_ERROR=4, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:242)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:90)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED_NETWORK_ERROR=4, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:91)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:86)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 6 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica titolo della card senza suggerimenti
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:242)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:90)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:91)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:86)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 6 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica messaggio senza suggerimenti
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:242)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:90)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=1, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:127)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:91)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:86)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:525)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 6 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::ownEServiceRequestDialogDelegateWithoutAttributes::Verifica
+    avviso delegante privo degli attributi del proprio e-service
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Alert del dialog] 
+    expected: "L’ente selezionato non possiede gli attributi certificati richiesti dal tuo e-service, seleziona un altro ente."
+     but was: "L’ente selezionato non possiede gli attributi certificati richiesti dall’e-service, seleziona un altro ente."
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertAlert(WebEServiceDetailAgreementRequestDialogContractTest.java:803)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$ownEServiceRequestDialogDelegateWithoutAttributes$43(WebEServiceDetailAgreementRequestDialogContractTest.java:266)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateDescription::Verifica descrizione
+    per il delegato
+  error_log: |
+    java.lang.AssertionError: Expected Seleziona il tuo ente o un ente da cui hai ricevuto una delega. L’ente deve possedere gli attributi certificati richiesti dall’e-service. found Seleziona per chi vuoi creare la richiesta di fruizione dell’e-service eservice-aUTRvJezHdsbsE4.
+    	at it.frontend.e2e.framework.web.capability.impl.ReadableImpl.readAndAssert(ReadableImpl.java:35)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy280.readAndAssert(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegateDescription$11(WebEServiceDetailAgreementRequestDialogContractTest.java:125)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
