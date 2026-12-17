@@ -563,12 +563,12 @@ public class WebAooUoNameComponentsContractTest {
     @DisplayName("Verifica nomi AOO-UO in pagina ente certificatore")
     Stream<DynamicTest> aooUoNamesInCertifyingTenantContractTests() {
         Tenant producer = Tenant.COMUNE_DI_MILANO;
-        Tenant consumer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
+        Tenant consumer = Tenant.COMANDO_VVF_DI_RIETI; // TODO Data preparation con AOO e UO
 
         // Assegnare attributi certificati
 
         return webContractValidator
-                .as(User.getTenantAdmin(consumer), consumer)
+                .as(User.getTenantAdmin(producer), producer)
                 .on(CertifyingTenantPage.class)
                 .tests(Stream.of(
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
@@ -729,6 +729,53 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> {
                                     // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
                                     org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
+                                }
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina visualizza template finalità")
+    Stream<DynamicTest> aooUoNamesInConsumerPurposeTemplateDetailsContractTests() {
+        Tenant consumer = Tenant.COMUNE_DI_MILANO;
+        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
+        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
+        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+
+        interopJourney
+                .withProducer(aooProducer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN);
+
+        PurposeCreateCommand purposeCommand = purposeCommandFactory.defaultCreateCommand()
+                .title("aoo-uo-purpose-" + System.currentTimeMillis());
+        interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
+        EService aooEService = entityStore.getLastOrThrow(EService.class);
+
+        interopJourney
+                .withProducer(uoProducer1, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE);
+        EService uo1EService = entityStore.getLastOrThrow(EService.class);
+
+        interopJourney
+                .withProducer(uoProducer2, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED)
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurpose(PurposeVersionState.ACTIVE);
+        EService uo2EService = entityStore.getLastOrThrow(EService.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerPurposeTemplateDetailsPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica colonna tabella Erogatore con nome AOO e UO",
+                                page -> {
+                                },
+                                page -> {
+                                    // Verifica Campi con nomi AOO/UO: nome su 1 riga
+                                    org.junit.jupiter.api.Assertions.fail("Verifica campi non ancora implementata");
                                 }
                         )
                 ));
