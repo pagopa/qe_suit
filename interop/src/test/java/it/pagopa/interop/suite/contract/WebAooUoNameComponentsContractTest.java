@@ -55,7 +55,7 @@ import java.util.stream.Stream;
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
 @Tag("aoo-uo-attributes")
-@DisplayName("Web Contract Test - AOO and UO names on web components")
+@DisplayName("Web Contract Test - AOO and UO names on web components for all kind of API calls")
 public class WebAooUoNameComponentsContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
