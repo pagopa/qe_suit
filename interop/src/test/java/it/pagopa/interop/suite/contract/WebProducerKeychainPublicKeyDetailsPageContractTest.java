@@ -24,6 +24,7 @@ import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PublicKey;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainPublicKeyDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.infrastructure.config.suit.component.BreadcrumbItem;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.AfterEach;
@@ -56,6 +57,12 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     private static final User ADMIN = User.getTenantAdmin(TENANT);
     private static final String PROVIDE = "/erogazione";
     private static final String KEYCHAINS = PROVIDE + "/portachiavi";
+    private static final List<String> EXPECTED_BREADCRUMBS = List.of(
+            "Erogazione",
+            "Portachiavi erogatore",
+            "Gestisci portachiavi",
+            "Gestisci chiave"
+    );
     private static final String KID_LABEL = "ID della chiave (kid)";
     private static final String DOCUMENTATION_BASE =
             "https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0";
@@ -140,6 +147,9 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         assertThat(page.pageTitle().read())
                 .as("Titolo del dettaglio della chiave caricata")
                 .isEqualTo(fixture.keyName());
+        assertThat(page.breadcrumbs().items().stream().map(BreadcrumbItem::read).toList())
+                .as("Voci del breadcrumb nell'ordine atteso")
+                .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
         var breadcrumbLinks = page.breadcrumbs().links();
         assertThat(breadcrumbLinks).as("Solo le prime tre voci del breadcrumb sono link").hasSize(3);
         var breadcrumbTargets = breadcrumbLinks.stream()
