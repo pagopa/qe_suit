@@ -48,6 +48,10 @@ public interface EServiceGateway extends Plugin<Channel> {
 
     void requestEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays);
 
+    void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays);
+
+    void approveDelegatedEServiceArchiving(EServiceRef eServiceRef);
+
     void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);
 
     void shouldFailToArchiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays, EServiceArchivingFailureReason reason);

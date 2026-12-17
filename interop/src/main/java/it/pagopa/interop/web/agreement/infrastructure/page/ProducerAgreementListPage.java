@@ -7,6 +7,7 @@ import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Dropdown;
 import it.pagopa.infrastructure.suit.component.Table;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import org.assertj.core.api.Assertions;
 
@@ -32,6 +33,9 @@ public interface ProducerAgreementListPage extends Page {
     Table resultList();
 
     Breadcrumbs breadcrumbs();
+
+    @XPath(".//p[strong and (contains(normalize-space(.), ' risultati') or contains(normalize-space(.), ' risultato'))]")
+    Label resultsCount();
 
     @Override
     default void assertLoaded() {

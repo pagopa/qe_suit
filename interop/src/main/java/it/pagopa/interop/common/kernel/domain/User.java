@@ -31,6 +31,7 @@ public enum User implements InteropActor {
     D_ALIGHIERI_SUPPORT(SUPPORT, UUID.fromString("e490f02e-9429-4b38-bb11-ddb8a561fb62"), "DanteAlighieri", "test", new Tenant[]{SOGECAP}),
     C_MARINI(REVIEWER, UUID.fromString("c1c8ec42-82b2-4ea3-8088-f18846668d23"), "cmarini", "test", new Tenant[]{SOGECAP}),
     MICHELANGELO(VIEWER, UUID.fromString("29d47f36-85d2-42a2-aa49-f520e16d9e00"), "michelangelo", "password123", new Tenant[]{SOGECAP}),
+    A_BIANCHI(ADMIN, UUID.fromString("4ea722c3-defd-4372-a0c4-b4613072b632"), "andrea.bianchi", "CPE*FOM(WI.f7", new Tenant[]{AGID}),
     K_LEVINE(ADMIN, UUID.fromString("a375191b-80c1-4c22-8e7a-7ad12550558c"), "k.levine", "test", new Tenant[]{MINISTERO_DELL_INTERNO, COMANDO_VVF_DI_RIETI, COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI, UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI, UFFICIO_COMMISSARIO_STRAORDINARIO_DEL_GOVERNO_COORDINAMENTO_INIZIATIVE_ANTIRACKET_E_ANTIUSURA, UFFICIO_DEL_COMMISSARIO_ANTIRACKET_ED_USURA, DLCI_UFFICIO_COMMISSARIO_GOVERNO_ANTIRACKET_ANTIUSURA}),
     A_RYAN(ADMIN, UUID.fromString("50407ee4-97aa-46bb-94c7-53905cb6e3c5"), "a.ryan", "test", new Tenant[]{MINISTERO_DELL_INTERNO, COMANDO_VVF_DI_RIETI, COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI, UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI, UFFICIO_COMMISSARIO_STRAORDINARIO_DEL_GOVERNO_COORDINAMENTO_INIZIATIVE_ANTIRACKET_E_ANTIUSURA, UFFICIO_DEL_COMMISSARIO_ANTIRACKET_ED_USURA, DLCI_UFFICIO_COMMISSARIO_GOVERNO_ANTIRACKET_ANTIUSURA});
 
@@ -46,6 +47,7 @@ public enum User implements InteropActor {
 
     public static User getTenantUser(Tenant tenant, UserRole role) {
         return Arrays.stream(User.values()).filter(user -> user.getRole() == role)
+                .filter(user -> user.getUserId() != null)
                 .filter(user -> Arrays.asList(user.getTenants()).contains(tenant))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(String.format("No user found in tenant %s for role %s", tenant.name(), role.name())));
@@ -58,6 +60,7 @@ public enum User implements InteropActor {
 
     public static List<User> getTenantUsers(Tenant tenant, UserRole role) {
         List<User> users = Arrays.stream(User.values()).filter(user -> user.getRole() == role)
+                .filter(user -> user.getUserId() != null)
                 .filter(user -> Arrays.asList(user.getTenants()).contains(tenant))
                 .toList();
         if (users.isEmpty()) {

@@ -156,7 +156,7 @@ public enum Tenant {
 
     public static Tenant fromOrganizationId(UUID organizationId) {
         for (Tenant tenant : Tenant.values()) {
-            if (tenant.getOrganizationId().equals(organizationId)) {
+            if (organizationId != null && organizationId.equals(tenant.getOrganizationId())) {
                 return tenant;
             }
         }
@@ -165,7 +165,7 @@ public enum Tenant {
 
     public static Tenant fromSelfcareId(UUID selfcareId) {
         for (Tenant tenant : Tenant.values()) {
-            if (tenant.getSelfcareId().equals(selfcareId)) {
+            if (selfcareId != null && selfcareId.equals(tenant.getSelfcareId())) {
                 return tenant;
             }
         }
@@ -193,9 +193,21 @@ public enum Tenant {
     public static Tenant fromAlias(String alias) {
         for (Tenant tenant : Tenant.values()) {
             if (tenant.getAlias().equalsIgnoreCase(alias)) {
-                return tenant;
+                return tenant.requireConfigured();
             }
         }
         throw new IllegalArgumentException("No enum constant for alias " + alias);
+    }
+
+    static UUID configuredUuid(String key) {
+        String value = System.getProperty(key);
+        return value == null || value.isBlank() ? null : UUID.fromString(value);
+    }
+
+    public Tenant requireConfigured() {
+        if (organizationId == null || selfcareId == null || externalIdOrigin == null || externalIdValue == null) {
+            throw new IllegalStateException("Missing tenant configuration for " + alias + "; see qa.dashboard.* properties");
+        }
+        return this;
     }
 }

@@ -12,43 +12,27 @@ import it.pagopa.interop.bff.eservice.application.BffEServiceCreationCommand;
 import it.pagopa.interop.bff.eservice.application.BffEServiceUpdateCommand;
 import it.pagopa.interop.common.eservice.application.EServiceGateway;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
-import it.pagopa.interop.common.eservice.domain.*;
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
-import it.pagopa.interop.common.eservice.domain.EService;
-import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
-import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
+import it.pagopa.interop.common.eservice.domain.*;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
-import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
-import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceArchivingSeed;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
-import it.pagopa.interop.generated.openapi.clients.bff.model.CreatedEServiceDescriptor;
-import it.pagopa.interop.generated.openapi.clients.bff.model.FileResource;
-import it.pagopa.interop.generated.openapi.clients.bff.model.PresignedUrl;
-import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerEServices;
+import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import it.pagopa.utils.FileUtils;
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
-import java.io.File;
-import java.nio.file.Files;
-import java.time.Duration;
 import lombok.RequiredArgsConstructor;
 import org.instancio.Instancio;
 import org.springframework.stereotype.Service;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UncheckedIOException;
+import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.time.Duration;
+import java.util.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -164,8 +148,7 @@ public class BffEServiceGateway implements EServiceGateway {
 
     @Override
     public void tryToArchiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
-        var payload = requestFactory.archivingRequest(gracePeriodDays);
-
+        EServiceArchivingSeed payload = archivingSeed(gracePeriodDays);
         restClient.scheduleArchiveEservice(eServiceRef.id(), payload)
                 .withoutPolling()
                 .get();
@@ -181,6 +164,33 @@ public class BffEServiceGateway implements EServiceGateway {
             throw new IllegalStateException("Delegated archiving request for e-service "
                     + eServiceRef.id() + " failed (HTTP " + status + ")");
         }
+    }
+
+    @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        restClient.submitDelegatedEServiceArchiving(eServiceRef.id(), archivingSeed(gracePeriodDays))
+                .withoutPolling()
+                .assertStatusCode(204)
+                .get();
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
+        // Submission writes an event; approval reads the asynchronously updated read model.
+        // Poll the read-only endpoint as owner, not the non-idempotent approval POST.
+        PollingUtils.pollUntil(
+                () -> restClient.readEService(eServiceRef.id()).withoutPolling().assertStatusCode(200).get(),
+                details -> {
+                    var request = details.getDelegatedArchivingRequest();
+                    return request != null && request.getDescriptorId() == null
+                            && request.getAcceptedAt() == null && request.getRejectedAt() == null;
+                },
+                "Pending whole e-service archiving request not visible for " + eServiceRef.id()
+        );
+        restClient.approveDelegatedEServiceArchiving(eServiceRef.id())
+                .withoutPolling()
+                .assertStatusCode(204)
+                .get();
     }
 
     private EServiceArchivingSeed archivingSeed(GracePeriodDays gracePeriodDays) {
@@ -371,13 +381,13 @@ public class BffEServiceGateway implements EServiceGateway {
         return isApplied(actual.getName(), requested.getName())
                 && isApplied(actual.getDescription(), requested.getDescription())
                 && isApplied(
-                        actual.getTechnology() == null ? null : actual.getTechnology().getValue(),
-                        requested.getTechnology() == null ? null : requested.getTechnology().getValue()
-                )
+                actual.getTechnology() == null ? null : actual.getTechnology().getValue(),
+                requested.getTechnology() == null ? null : requested.getTechnology().getValue()
+        )
                 && isApplied(
-                        actual.getMode() == null ? null : actual.getMode().getValue(),
-                        requested.getMode() == null ? null : requested.getMode().getValue()
-                )
+                actual.getMode() == null ? null : actual.getMode().getValue(),
+                requested.getMode() == null ? null : requested.getMode().getValue()
+        )
                 && isApplied(actual.getIsSignalHubEnabled(), requested.getIsSignalHubEnabled())
                 && isApplied(actual.getIsConsumerDelegable(), requested.getIsConsumerDelegable())
                 && isApplied(actual.getIsClientAccessDelegable(), requested.getIsClientAccessDelegable())

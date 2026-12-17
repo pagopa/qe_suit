@@ -131,7 +131,17 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public void requestEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
         throw unsupportedOperation();
     }
 
