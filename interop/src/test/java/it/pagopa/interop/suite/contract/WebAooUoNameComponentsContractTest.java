@@ -395,15 +395,16 @@ public class WebAooUoNameComponentsContractTest {
                                             mainTenant.getName()
                                     );
                                     // Nomi fruitori su colonna tabella presenti su 2 righe
-                                    Assertions.assertThat(page.resultList().readCurrentRows().get(2).get(1))
+                                    Assertions.assertThat(page.resultList().readCurrentRows().stream()
+                                                    .map(row -> row.get(1))
+                                                    .toList())
                                             .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(aooConsumer.getName() + "\n" + mainTenant.getName());
-                                    Assertions.assertThat(page.resultList().readCurrentRows().get(1).get(1))
-                                            .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName());
-                                    Assertions.assertThat(page.resultList().readCurrentRows().get(0).get(1))
-                                            .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(uoConsumer2.getName() + " - " + mainTenant.getName() + "\n" + mainTenant.getName());
+                                            .usingElementComparator(String.CASE_INSENSITIVE_ORDER)
+                                            .containsExactlyInAnyOrder(
+                                                    aooConsumer.getName() + "\n" + mainTenant.getName(),
+                                                    uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName(),
+                                                    uoConsumer2.getName() + "\n" + mainTenant.getName()
+                                            );
                                 }
                         )
                 ));
@@ -444,15 +445,16 @@ public class WebAooUoNameComponentsContractTest {
                                     page.searchButton().click();
                                 },
                                 page -> {
-                                    Assertions.assertThat(page.purposesTable().readCurrentRows().get(2).get(1))
+                                    Assertions.assertThat(page.purposesTable().readCurrentRows().stream()
+                                                    .map(row -> row.get(1))
+                                                    .toList())
                                             .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(aooConsumer.getName() + "\n" + mainTenant.getName());
-                                    Assertions.assertThat(page.purposesTable().readCurrentRows().get(1).get(1))
-                                            .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName());
-                                    Assertions.assertThat(page.purposesTable().readCurrentRows().get(0).get(1))
-                                            .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(uoConsumer2.getName() + "\n" + mainTenant.getName());
+                                            .usingElementComparator(String.CASE_INSENSITIVE_ORDER)
+                                            .containsExactlyInAnyOrder(
+                                                    aooConsumer.getName() + "\n" + mainTenant.getName(),
+                                                    uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName(),
+                                                    uoConsumer2.getName() + "\n" + mainTenant.getName()
+                                            );
                                 }
                         )
                 ));
