@@ -35,6 +35,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.organization_profile.infrastructure.page.OrganizationDelegationsPage;
 import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposesListPage;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerPurposeTemplateDetailsPage;
 import it.pagopa.interop.web.purpose_template.infrastructure.suite.page.ConsumerPurposeTemplateCatalogPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -499,11 +500,12 @@ public class WebAooUoNameComponentsContractTest {
 //    }
 
     @TestFactory
-    @DisplayName("Verifica nomi AOO e UO in pagina i miei template e-service")
-    Stream<DynamicTest> aooUoNamesInProducerMyEServiceTemplatesContractTests() {
-        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+    @DisplayName("Verifica nomi AOO e UO in pagina dettagli dai miei template e-service")
+    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplateDetailsContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         final BffEServiceTemplateRequestFactory factory = new BffEServiceTemplateRequestFactory();
         interopJourney
@@ -526,16 +528,32 @@ public class WebAooUoNameComponentsContractTest {
                         "ES-3"
                 );
 
+        EServiceTemplate template = entityStore.getLastOrThrow(EServiceTemplate.class);
+
         return webContractValidator
                 .as(User.getTenantAdmin(aooProducer), aooProducer)
-                .on(ProducerEServiceTemplateDetailsPage.class)
+                .on(ProducerEServiceTemplateDetailsPage.class,
+                        template.getId().toString(), template.getLatestVersion().getId().toString()
+                )
                 .tests(Stream.of(
                         new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
                                 page -> {
                                     page.tenantsTabButton().click();
+                                    // TODO fallirà il click a causa del bug PIN-11893
+                                    page.tenantsTabPanel().searchProducerInput().openButton().click();
                                 },
                                 page -> {
-                                    // TODO controllare colonna Ente: 2 righe, sotto Ente, sopra Sub unità [- AOO]
+                                    // TODO quando il bug PIN-11893 è fixato, controllare la dropdown
+                                    Assertions.assertThat(page.tenantsTabPanel().instancesTable().readCurrentRows().stream()
+                                                    .map(row -> row.get(0))
+                                                    .toList())
+                                            .as("Colonna Ente (erogatore) su tabella")
+                                            .usingElementComparator(String.CASE_INSENSITIVE_ORDER)
+                                            .containsExactlyInAnyOrder(
+                                                    aooProducer.getName() + "\n" + mainTenant.getName(),
+                                                    uoProducer1.getName() + " - " + aooProducer.getName() + "\n" + mainTenant.getName(),
+                                                    uoProducer2.getName() + "\n" + mainTenant.getName()
+                                            );
                                 }
                         )
                 ));
@@ -559,6 +577,7 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Verifica nome assegnatario AOO/UO: nome su 2 righe
+                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
                                 }
                         )
                 ));
@@ -609,6 +628,7 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Verifica Delega conferita a AOO/UO: nome su 2 righe
+                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
                                 }
                         )
                 ));
@@ -658,6 +678,7 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
+                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
                                 }
                         )
                 ));
@@ -707,6 +728,7 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
+                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
                                 }
                         )
                 ));
@@ -742,6 +764,7 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> {
                                     // Verifica creatore nel footer nome composto su 2 righe
+                                    org.junit.jupiter.api.Assertions.fail("Verifica modale non ancora implementata");
                                     String subunitName = "Nome della AOO / UO";
                                     Assertions.assertThat(
                                             page.archivingConfirmationDialog().messageContent().read()
@@ -765,6 +788,7 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> {
                                 },
                                 page -> {
+                                    org.junit.jupiter.api.Assertions.fail("Verifica badge non ancora implementata");
                                     var attribute = page.certifiedAttributeItems().stream()
                                             .filter(item -> ipaAttributeName.equals(item.name().read()))
                                             .findFirst()
