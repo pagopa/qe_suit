@@ -142,9 +142,16 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
                 .isEqualTo(fixture.keyName());
         var breadcrumbLinks = page.breadcrumbs().links();
         assertThat(breadcrumbLinks).as("Solo le prime tre voci del breadcrumb sono link").hasSize(3);
-        assertThat(breadcrumbLinks.get(0).getHref()).as("Destinazione link breadcrumb 1").endsWith(PROVIDE);
-        assertThat(breadcrumbLinks.get(1).getHref()).as("Destinazione link breadcrumb 2").endsWith(KEYCHAINS);
-        assertThat(breadcrumbLinks.get(2).getHref()).as("Destinazione link breadcrumb 3").endsWith(fixture.keychainPath());
+        var breadcrumbTargets = breadcrumbLinks.stream()
+                .map(link -> link.get(FindPolicy.VISIBLE).orElseThrow())
+                .map(link -> java.net.URI.create(link.getLocation().getUrl())
+                        .resolve(link.getAttributes().get("href")))
+                .toList();
+        String webBase = environment.getRequiredProperty("interop.web.base-url").replaceFirst("/+$", "");
+        assertThat(breadcrumbTargets).as("Destinazioni dei link del breadcrumb")
+                .containsExactly(java.net.URI.create(webBase + PROVIDE),
+                        java.net.URI.create(webBase + KEYCHAINS),
+                        java.net.URI.create(webBase + fixture.keychainPath()));
         assertThat(visibleElements(page.pageTitle(), "Titolo principale")).hasSize(1);
         assertThat(visibleElements(page.headerActions(), "Azioni nell'intestazione"))
                 .extracting(WebPresentationElement::getText)
