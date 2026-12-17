@@ -27,7 +27,6 @@ Feature: Modifica della descrizione di un e-service in bozza
       | IT_DRIVER_LICENSE | Patente di prova: U1YE00001X               |
       | IT_DRIVER_LICENSE | Patente di prova: U12345678X               |
 
-  # FIXME 10/12/2026: work in progress
   @work-item:QA-19839 @clean-up
   @channel:Given=BFF,When=WEB,Then=WEB
   Scenario: [ESERVICE_DPIA_01_FE] Il portale segnala il codice fiscale nella descrizione della bozza
@@ -80,12 +79,7 @@ Feature: Modifica della descrizione di un e-service in bozza
       | IT_IBAN_CODE      | IBAN di prova: IT4300000000000000000000000          |
 
       # Cifra di controllo errata: per le prime 10 cifre il valore corretto è 8
-      # TODO 11/12/2026 - al momento questo caso è in dubbio: dagli esami fatti su P.IVA reale
-      # risulta che ci sia sempre questo carattere di controllo, calcolato come si calcola
-      # quello del codice fiscale (https://www.gazzettaufficiale.it/eli/gu/1976/12/29/345/so/0/sg/pdf pag. 6 Art. 9);
-      # tuttavia non sono state trovate basi legali che asseriscano che il carattere di controllo
-      # si calcoli esattamente in questo modo anche per le P.IVA.
-      # Aperta discussione con prod https://pagopaspa.slack.com/archives/C0C5AHR7PT2/p1796988735730149
+      # Ticket aperto https://pagopa.atlassian.net/jira/browse/PIN-11840
       | IT_VAT_CODE       | Partita IVA di prova: 00000000019                   |
 
       # 10 cifre: la partita IVA ne ha 11
