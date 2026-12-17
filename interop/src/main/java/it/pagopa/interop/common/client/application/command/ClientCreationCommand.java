@@ -10,9 +10,7 @@ import java.util.function.Consumer;
 public interface ClientCreationCommand {
     ClientCreationCommand name(String name);
 
-    default ClientCreationCommand description(String description) {
-        throw new UnsupportedOperationException("Client description is not supported by " + getClass().getSimpleName());
-    }
+    ClientCreationCommand description(String description);
 
     ClientCreationCommand alias(@Nullable String alias);
 

@@ -30,6 +30,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class BffAgreementLifecycleTransportTest {
+
+
     @ParameterizedTest
     @NullSource
     @ValueSource(strings = "3f391cae-3187-4e56-8b5e-2b4673b93daf")
