@@ -123,7 +123,8 @@ public interface AgreementRequestDialog extends Component {
     @XPath(".//button[normalize-space()='" + BTN_CANCEL + "']")
     Button cancelButton();
 
-    @XPath(".//button[normalize-space()='" + BTN_CONFIRM + "']")
+    // Bottone di conferma: "Conferma" oppure "Richiedi fruizione" a seconda della variante del dialog
+    @XPath(".//button[normalize-space()='" + BTN_CONFIRM + "' or normalize-space()='" + BTN_REQUEST + "']")
     Button confirmButton();
 
     // Bottone di conferma della variante aperta dal menu con richieste esistenti

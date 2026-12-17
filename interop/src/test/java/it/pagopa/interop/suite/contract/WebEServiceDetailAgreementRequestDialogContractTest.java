@@ -27,6 +27,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPag
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
+import org.awaitility.Awaitility;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
@@ -35,6 +36,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
@@ -103,6 +105,28 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
+     * Descrizione del dialog aperto da "Richiedi fruizione" sulla versione attiva, come amministratore del delegato:
+     * - il delegato ha ricevuto una delega di fruizione per l'e-service (dal delegante);
+     * - il delegato non ha delegato la fruizione ad altri enti;
+     * - il delegato non è l'erogatore (l'e-service è di PRODUCER);
+     * - nessun fruitore possibile (delegato e delegante) ha una richiesta di fruizione.
+     */
+    @TestFactory
+    @DisplayName("Dialog di richiesta di fruizione del delegato, descrizione")
+    Stream<DynamicTest> requestDialogDelegateDescription() {
+        EService eService = publishEServiceWithDelegation(null);
+
+        return asDelegate()
+                .on(EServiceDetailPage.class, activeVersionPath(eService))
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica descrizione per il delegato",
+                                page -> page.openAgreementRequestDialog(),
+                                page -> page.agreementRequestDialog().description()
+                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE))
+                ));
+    }
+
+    /**
      * Delegato: né il delegante né il delegato possiedono l'attributo certificato richiesto.
      */
     @TestFactory
@@ -113,10 +137,6 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
         return asDelegate()
                 .on(EServiceDetailPage.class, activeVersionPath(eService))
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica descrizione per il delegato",
-                                page -> page.openAgreementRequestDialog(),
-                                page -> page.agreementRequestDialog().description()
-                                        .readAndAssert(AgreementRequestDialog.DESCRIPTION_DELEGATE)),
                         new WebScenario<>("Verifica etichetta del campo ente fruitore",
                                 page -> page.openAgreementRequestDialog(),
                                 page -> Assertions.assertThat(page.agreementRequestDialog().consumerTenantInput().getLabelText())
@@ -144,7 +164,10 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
                                 page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
                                 page -> assertAlert(page, AgreementRequestDialog.ALERT_SELF_WITHOUT_ATTRIBUTES)),
                         new WebScenario<>("Verifica Conferma non cliccabile con delegato privo degli attributi",
-                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
+                                page -> {
+                                    page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName());
+                                    page.agreementRequestDialog().confirmButton().click();
+                                },
                                 WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable)
                 ));
     }
@@ -242,7 +265,10 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
                                 page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
                                 page -> assertAlert(page, AgreementRequestDialog.ALERT_DELEGATOR_WITHOUT_ATTRIBUTES_OWN_ESERVICE)),
                         new WebScenario<>("Verifica Conferma non cliccabile con delegante privo degli attributi sul proprio e-service",
-                                page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName()),
+                                page -> {
+                                    page.openAgreementRequestDialog().selectConsumerTenant(DELEGATOR.getName());
+                                    page.agreementRequestDialog().confirmButton().click();
+                                },
                                 WebEServiceDetailAgreementRequestDialogContractTest::assertConfirmNotClickable),
                         new WebScenario<>("Verifica avviso di approvazione automatica scegliendo il proprio ente",
                                 page -> page.openAgreementRequestDialog().selectConsumerTenant(DELEGATE.getName()),
@@ -759,13 +785,17 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
     }
 
     /**
-     * Con un ente privo degli attributi "Conferma" non è cliccabile (disabilitato),
-     * anche se il bottone resta rosso e non grigio.
+     * Con un ente privo degli attributi il click su "Conferma" non produce effetti: il bottone non è disabilitato
+     * (resta rosso) ma il dialog resta aperto.
      */
     private static void assertConfirmNotClickable(EServiceDetailPage page) {
-        Assertions.assertThat(page.agreementRequestDialog().confirmButton().isDisabled())
-                .as("'Conferma' non cliccabile con ente privo degli attributi")
-                .isTrue();
+        // Il click su "Conferma" non produce effetti: il dialog resta aperto e non si apre la bozza
+        Awaitility.await()
+                .alias("'Conferma' ha chiuso il dialog con ente privo degli attributi")
+                .during(Duration.ofSeconds(3))
+                .atMost(Duration.ofSeconds(5))
+                .pollInterval(Duration.ofMillis(500))
+                .until(() -> page.agreementRequestDialog().exists());
     }
 
     private static void assertAlert(EServiceDetailPage page, String expected) {
@@ -815,6 +845,8 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
         }
 
         EService eService = entityStore.getLastOrThrow(EService.class);
+        // La delega di fruizione richiede che l'e-service pubblicato sia già visibile nel catalogo
+        interopJourney.waitUntilEService(e -> e.getDescriptorOrThrow(1).getState() == EServiceDescriptorState.PUBLISHED);
         interopJourney
                 .withConsumer(DELEGATOR, UserRole.ADMIN)
                 .createConsumerDelegation(TenantRef.of(DELEGATE.getOrganizationId()), eService.getRef())
@@ -844,6 +876,8 @@ public class WebEServiceDetailAgreementRequestDialogContractTest {
 
         EService eService = entityStore.getLastOrThrow(EService.class);
         if (withDelegation) {
+            // La delega di fruizione richiede che l'e-service pubblicato sia già visibile nel catalogo
+            interopJourney.waitUntilEService(e -> e.getDescriptorOrThrow(1).getState() == EServiceDescriptorState.PUBLISHED);
             interopJourney
                     .withConsumer(DELEGATOR, UserRole.ADMIN)
                     .createConsumerDelegation(TenantRef.of(DELEGATE.getOrganizationId()), eService.getRef())
