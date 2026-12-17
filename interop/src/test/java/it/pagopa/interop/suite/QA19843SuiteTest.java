@@ -5,18 +5,14 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
 import it.pagopa.infrastructure.reporting.contract.lifecycle.GenerateContractReport;
-import org.junit.platform.suite.api.ConfigurationParameter;
-import org.junit.platform.suite.api.ConfigurationParameters;
-import org.junit.platform.suite.api.ExcludeTags;
-import org.junit.platform.suite.api.IncludeEngines;
-import org.junit.platform.suite.api.IncludeTags;
-import org.junit.platform.suite.api.SelectClasspathResource;
-import org.junit.platform.suite.api.Suite;
+import it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest;
+import org.junit.platform.suite.api.*;
 
 @Suite
 @GenerateContractReport
 @IncludeEngines({"cucumber", "junit-jupiter"})
 @SelectClasspathResource("feature-expanded")
+@SelectClasses(WebAooUoNameComponentsContractTest.class)
 @IncludeTags("aoo-uo-attributes")
 @ExcludeTags({"wait_for_qa", "ignore"})
 @ConfigurationParameters({
