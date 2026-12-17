@@ -20,6 +20,7 @@ import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPa
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
+import org.awaitility.Awaitility;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
@@ -28,6 +29,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Duration;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -101,7 +103,13 @@ public class WebEServiceCollectionContractTest {
                                     AllEServicesPanel instances = page.collectionView().instancesPanel();
                                     Assertions.assertThat(instances.resultsCounterLabel().read().trim())
                                             .matches(AllEServicesPanel.RESULTS_COUNTER_PATTERN);
-                                    Assertions.assertThat(instances.totalResults()).as("Istanze nella raccolta").isEqualTo(2);
+                                    // Il contatore mostra 0 finché la ricerca delle istanze non è completata
+                                    Awaitility.await()
+                                            .atMost(Duration.ofSeconds(15))
+                                            .pollInterval(Duration.ofMillis(500))
+                                            .ignoreExceptions()
+                                            .untilAsserted(() -> Assertions.assertThat(instances.totalResults())
+                                                    .as("Istanze nella raccolta").isEqualTo(2));
                                     Assertions.assertThat(instances.cards())
                                             .extracting(card -> card.eServiceName().read().trim())
                                             .containsExactlyInAnyOrder(instanceA, instanceB);
