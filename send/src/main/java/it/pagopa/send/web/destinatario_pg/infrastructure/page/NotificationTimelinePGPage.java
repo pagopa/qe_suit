@@ -3,6 +3,7 @@ package it.pagopa.send.web.destinatario_pg.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.frontend.e2e.framework.web.domain.Page;
 import org.assertj.core.api.Assertions;
 
@@ -52,6 +53,11 @@ public interface NotificationTimelinePGPage extends Page {
     // link per scaricare l'attestazione opponibile a terzi dell'evento
     @XPath("((//*[@data-testid=\"NotificationEventsTimeline\"]/ul/li)[last()]//*[starts-with(@data-testid,\"download-legalfact\")])[1]")
     Readable<String> firstEventLegalFact();
+
+    // attestazione di avvenuto accesso del destinatario: il testo che contiene il link cita l'avvenuto accesso
+    // ("...download dell'attestazione di avvenuto accesso." nel portale SEND, nell'etichetta del link altrimenti)
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][contains(normalize-space(..),\"avvenuto accesso\")]")
+    Button recipientAccessLegalFact();
 
     @Override
     default void assertLoaded() {

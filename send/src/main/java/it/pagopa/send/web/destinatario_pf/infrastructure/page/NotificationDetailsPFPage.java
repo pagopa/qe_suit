@@ -79,6 +79,9 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     @XPath("//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"]")
     Component documentButtons();
 
+    @XPath("(//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"])[1]")
+    Button firstDocumentButton();
+
     // notifica a valore legale: stato, avviso di avvenuta ricezione e disservizi
 
     @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//h2")
