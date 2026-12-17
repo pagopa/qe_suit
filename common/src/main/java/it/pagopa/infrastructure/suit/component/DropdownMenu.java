@@ -18,6 +18,14 @@ public interface DropdownMenu extends Component {
         @XPath(".//span[contains(@class,'MuiTypography-caption') and @title]")
         Label itemSubLabel();
 
+        @XPath(".//span[contains(@class, 'MuiCheckbox-root')]")
+        Checkbox checkbox();
+
+        @Override
+        default boolean isChecked() {
+            return checkbox().isChecked();
+        }
+
         default String getMenuText() {
             return this.description().read();
         }

@@ -20,12 +20,16 @@ public interface ConsumerAgreementsListPage extends Page {
     @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
+    // TODO i seguenti 3 xpath commentati sono arrivati da develop con un merge, quale versione usare?
+    // @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Cerca per e-service']]")
     @XPath(".//label[.='Cerca per e-service']/parent::div//input")
     Dropdown eServiceFilterInput();
 
+    // @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Cerca per erogatore']]")
     @XPath(".//label[.='Cerca per erogatore']/parent::div//input")
     Dropdown providerFilterInput();
 
+    // @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Stato della richiesta']]")
     @XPath(".//label[.='Stato della richiesta']/parent::div//input")
     Dropdown statusFilterInput();
 
@@ -40,8 +44,8 @@ public interface ConsumerAgreementsListPage extends Page {
     @XPath("//nav[contains(@aria-label,'pagination')]")
     Pagination pagination();
 
-    @XPath("//*[contains(@class,'MuiAlert-message') and .='La ricerca corrente non ha prodotto risultati']")
-    Alert noResultMessage();
+    @XPath("//*[contains(@class,'MuiPaper-root') ]")
+    Label noResultMessage();
 
     @Override
     default void assertLoaded() {

@@ -6,12 +6,15 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import org.springframework.plugin.core.Plugin;
 
 public interface EServiceGateway extends Plugin<Channel> {
@@ -28,6 +31,8 @@ public interface EServiceGateway extends Plugin<Channel> {
     EService createEService(EServiceCreationCommand command);
 
     void tryUpdateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command);
+
+    void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description);
 
     void updateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command);
 
@@ -84,4 +89,10 @@ public interface EServiceGateway extends Plugin<Channel> {
     void attemptEServiceImportFromFile(String filePath);
 
     void attemptGeneralDataUpdateWithName(EServiceRef eServiceRef, String name);
+
+    void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category);
+
+    String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                            EServicePersonalDataCategory category);
+
 }
