@@ -1,0 +1,194 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-17T13:04:35Z'
+  durata: 00:03:32
+  numero_ko: 9
+  run: https://github.com/pagopa/qe_suit/actions/runs/50059186576/attempts/1
+  suite: QA19843SuiteTest
+  environment: qa
+  executor: silvanogz
+  source_branch: feature/QA-19843
+ko_know: []
+ko:
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInCertifyingTenantContractTests::Verifica colonna tabella
+    con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica colonna tabella non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInCertifyingTenantContractTests$23(WebAooUoNameComponentsContractTest.java:580)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInConsumerPurposeListContractTests::Precondition failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose.infrastructure.BffPurposeGateway.createPurpose(BffPurposeGateway.java:211)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy175.createPurpose(Unknown Source)
+    	at it.pagopa.interop.common.purpose.application.PurposeUseCase.createPurpose(PurposeUseCase.java:124)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeJourneyImpl.createPurpose(PurposeJourneyImpl.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy177.createPurpose(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.aooUoNamesInConsumerPurposeListContractTests(WebAooUoNameComponentsContractTest.java:702)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4a03eddc> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 22 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInConsumerPurposeTemplateDetailsContractTests::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose.infrastructure.BffPurposeGateway.createPurpose(BffPurposeGateway.java:211)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy175.createPurpose(Unknown Source)
+    	at it.pagopa.interop.common.purpose.application.PurposeUseCase.createPurpose(PurposeUseCase.java:124)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeJourneyImpl.createPurpose(PurposeJourneyImpl.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy177.createPurpose(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.aooUoNamesInConsumerPurposeTemplateDetailsContractTests(WebAooUoNameComponentsContractTest.java:752)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@3789f978> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 22 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInGrantedDelegationsContractTests::Verifica colonna tabella
+    con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica colonna tabella non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInGrantedDelegationsContractTests$25(WebAooUoNameComponentsContractTest.java:631)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInProducerEServiceTemplateDetailsContractTests::Verifica
+    nome fruitore AOO-UO su dropdown e intestazione card
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:649)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:165)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:25)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy276.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInProducerEServiceTemplateDetailsContractTests$19(WebAooUoNameComponentsContractTest.java:543)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: .//div[@role='tabpanel' and contains(@id,'P-eserviceTemplateTenants') and not(@hidden)]//label[normalize-space()='Cerca per erogatore']/following::input[1]/ancestor-or-self::div[contains(@class,'MuiFormControl-root')]//button[contains(@class, 'MuiIconButton-root')] (tried for 3 second(s) with 500 milliseconds interval)
+    Build info: version: '4.37.0', revision: '3c1da1e342'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1077-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.107 (2a7b1f031fc..., userDataDir: /tmp/chrome-profile-5652000...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39081}, goog:processID: 6247, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39081/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 3132e5149ae54f80127dedc4a163b6f3
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:523)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:166)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:637)
+    	... 11 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInProducerPurposeListContractTests::Verifica nome fruitore
+    AOO-UO su dropdown e colonna tabella
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Colonna Fruitore su tabella] 
+    expected: "Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili - Comando VVF di Rieti
+    Ministero dell'Interno"
+     but was: "Ufficio III Staff Relazioni Internazionali - Ministero dell'Interno
+    Ministero dell'Interno"
+    ignoring case considerations
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInProducerPurposeListContractTests$18(WebAooUoNameComponentsContractTest.java:452)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInReceivedDelegationsContractTests::Verifica colonna tabella
+    con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica colonna tabella non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInReceivedDelegationsContractTests$27(WebAooUoNameComponentsContractTest.java:681)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::archivingRequestModalWithAooUoNamesContractTests::Modale richiesta
+    di archiviazione con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica modale non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$archivingRequestModalWithAooUoNamesContractTests$33(WebAooUoNameComponentsContractTest.java:814)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::extendedAttributeBadgeForAooUoContractTests::Verifica badge attributo
+    esteso IPA per AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica badge non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$extendedAttributeBadgeForAooUoContractTests$37(WebAooUoNameComponentsContractTest.java:838)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
