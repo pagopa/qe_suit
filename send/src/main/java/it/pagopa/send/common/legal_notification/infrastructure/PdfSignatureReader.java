@@ -23,7 +23,7 @@ import java.util.concurrent.TimeoutException;
 public class PdfSignatureReader {
 
     private static final String PDF_SIGNATURE = "%PDF-";
-    // chiude ogni PDF: se manca, il file è troncato
+    // chiude ogni PDF: se non è alla fine, il file è troncato (un PDF firmato può averne altri prima)
     private static final String PDF_END = "%%EOF";
     private static final Duration READ_TIMEOUT = Duration.ofSeconds(30);
     // un solo client per tutti i download: legge pochi byte da URL già firmati, senza stato né autenticazione
@@ -50,7 +50,7 @@ public class PdfSignatureReader {
         assertFileName(url, expectedFilePrefix, description);
         byte[] content = send(HttpRequest.newBuilder(URI.create(url)).GET().build(), url);
         String text = new String(content, StandardCharsets.ISO_8859_1);
-        if (!text.startsWith(PDF_SIGNATURE) || !text.contains(PDF_END)) {
+        if (!text.startsWith(PDF_SIGNATURE) || !text.stripTrailing().endsWith(PDF_END)) {
             throw new AssertionError(description + " non è un PDF completo: " + fileName(url));
         }
         return content;

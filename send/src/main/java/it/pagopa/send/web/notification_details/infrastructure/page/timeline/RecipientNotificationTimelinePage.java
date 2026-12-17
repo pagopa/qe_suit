@@ -37,6 +37,6 @@ public interface RecipientNotificationTimelinePage extends Page {
 
     // attestazione di avvenuto accesso del destinatario: il testo che contiene il link cita l'avvenuto accesso
     // ("...download dell'attestazione di avvenuto accesso." nel portale SEND, nell'etichetta del link altrimenti)
-    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][contains(normalize-space(..),\"avvenuto accesso\")]")
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\" or @data-testid=\"download-legalfact-micro\"][contains(normalize-space(..),\"avvenuto accesso\")]")
     Button recipientAccessLegalFact();
 }

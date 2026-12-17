@@ -26,15 +26,15 @@ public interface TimelineItemComponent extends Component {
     @XPath(".//*[@data-testid='dateItem'][not(ancestor::*[@data-testid='timeline-group'])]")
     Component statusDate();
 
-    // attestazioni dello stato, escluse le ricevute degli eventi nei gruppi; nel portale del cittadino hanno tutte lo
-    // stesso testo, a distinguerle è lo stato
+    // attestazioni dello stato e dei suoi gruppi aperti, escluse le ricevute PEC ("ricevuta di consegna"); nel portale
+    // del cittadino hanno tutte lo stesso testo, a distinguerle è lo stato
     @XPath(".//*[@data-testid='download-legalfact' or @data-testid='download-legalfact-micro']"
-            + "[not(ancestor::*[@data-testid='timeline-group'])]")
+            + "[contains(normalize-space(.),'ttestazione')]")
     List<Button> legalFactButtons();
 
     // un'attestazione qualsiasi, per sapere senza attese se lo stato ne ha
     @XPath(".//*[@data-testid='download-legalfact' or @data-testid='download-legalfact-micro']"
-            + "[not(ancestor::*[@data-testid='timeline-group'])]")
+            + "[contains(normalize-space(.),'ttestazione')]")
     Component anyLegalFactButton();
 
     // "Espandi tutti" / "Comprimi tutti": nel titolo di "Invio in corso" quando la card ha più gruppi

@@ -62,6 +62,7 @@ public class WebDownloadCaseFileDocumentsGateway implements DownloadCaseFileDocu
 
     private List<CaseFileDocument> downloadLegalFacts(String iun) {
         navigator.openTimelineWithRecipientAccess(iun);
+        navigator.timeline().expandGroups();
         List<TimelineItemComponent> items = navigator.timeline().items();
         // le posizioni si raccolgono tutte prima dei download, che fanno uscire dalla cronologia
         List<LegalFactPosition> positions = IntStream.range(0, items.size())
@@ -84,6 +85,7 @@ public class WebDownloadCaseFileDocumentsGateway implements DownloadCaseFileDocu
 
     private CaseFileDocument downloadLegalFact(String iun, LegalFactPosition position) {
         navigator.openTimeline(iun);
+        navigator.timeline().expandGroups();
         navigator.timeline().items().get(position.itemIndex()).legalFactButtons().get(position.buttonIndex()).click();
         return CaseFileDocument.of(position.type(),
                 pdfDownloader.readPdfFromCurrentUrl(StoredFilePrefix.LEGAL_FACT.getValue()));
@@ -95,7 +97,8 @@ public class WebDownloadCaseFileDocumentsGateway implements DownloadCaseFileDocu
                 new IllegalStateException("Stato non riconosciuto nella cronologia: " + statusLabel));
         return switch (status) {
             case ACCEPTED -> CaseFileDocumentType.SENDER_ACK;
-            case DELIVERED -> CaseFileDocumentType.DIGITAL_DELIVERY;
+            // con più destinatari l'attestazione del primo recapito è nel gruppo dell'invio ancora in corso
+            case DELIVERING, DELIVERED -> CaseFileDocumentType.DIGITAL_DELIVERY;
             case VIEWED -> CaseFileDocumentType.RECIPIENT_ACCESS;
             default -> throw new IllegalStateException("Attestazione non prevista nello stato: " + statusLabel);
         };
