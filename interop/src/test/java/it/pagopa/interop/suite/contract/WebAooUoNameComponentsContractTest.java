@@ -113,7 +113,7 @@ public class WebAooUoNameComponentsContractTest {
                                             mainTenant.getName()
                                     );
                                     page.searchByProvider().assertItemExists(
-                                            uoProducer2.getName() + " - " + mainTenant.getName(),
+                                            uoProducer2.getName(),
                                             mainTenant.getName()
                                     );
 
@@ -127,7 +127,7 @@ public class WebAooUoNameComponentsContractTest {
                                             mainTenant.getName()
                                     );
                                     page.assertCardWithHeadingExists(
-                                            uoProducer2.getName() + " - " + mainTenant.getName(),
+                                            uoProducer2.getName(),
                                             mainTenant.getName()
                                     );
                                 }
@@ -179,7 +179,7 @@ public class WebAooUoNameComponentsContractTest {
                 .tests(Stream.of(
                         new EServiceData(aooEService, aooProducer.getName(), "AOO"),
                         new EServiceData(uo1EService, uoProducer1.getName() + " - " + aooProducer.getName(), "UO - AOO"),
-                        new EServiceData(uo2EService, uoProducer2.getName() + " - " + mainTenant.getName(), "UO - Ente")
+                        new EServiceData(uo2EService, uoProducer2.getName(), "UO - Ente")
                 )
                         .map(eServiceData -> new WebScenario<>(
                                 "Verifica colonna tabella con nome Erogatore " + eServiceData.subunitNameFormat(),
@@ -452,7 +452,7 @@ public class WebAooUoNameComponentsContractTest {
                                             .isEqualToIgnoringCase(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName());
                                     Assertions.assertThat(page.purposesTable().readCurrentRows().get(0).get(1))
                                             .as("Colonna Fruitore su tabella")
-                                            .isEqualToIgnoringCase(uoConsumer2.getName() + " - " + mainTenant.getName() + "\n" + mainTenant.getName());
+                                            .isEqualToIgnoringCase(uoConsumer2.getName() + "\n" + mainTenant.getName());
                                 }
                         )
                 ));
