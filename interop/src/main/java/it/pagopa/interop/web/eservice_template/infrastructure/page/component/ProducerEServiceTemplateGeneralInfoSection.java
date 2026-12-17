@@ -6,25 +6,28 @@ import it.pagopa.infrastructure.suit.component.Label;
 
 public interface ProducerEServiceTemplateGeneralInfoSection extends EServiceTemplateGeneralInfoSection {
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Nome del template di e-service']")
+    @XPath(".//h3[normalize-space()='Nome, descrizione e destinatari']")
+    Label metadataSectionHeading();
+
+    @XPath(".//h3[normalize-space()='Nome, descrizione e destinatari']/ancestor::section[1]//button[normalize-space()='Modifica']")
+    Button editMetadataButton();
+
+    @XPath(".//p[normalize-space()='Nome del template']")
     Label nameHeading();
 
-    @XPath(".//*[(self::section or self::div) and contains(@class, 'MuiPaper-root') and .//*[normalize-space()='Nome del template di e-service']]//p")
+    @XPath(".//p[normalize-space()='Nome del template']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
     Label nameValue();
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Nome del template di e-service']/ancestor::div[2]//button[normalize-space()='Modifica']")
-    Button editNameButton();
-
-    @XPath(".//*[(self::section or self::div) and contains(@class, 'MuiPaper-root') and .//*[normalize-space()='A chi è rivolto il template']]//p")
+    @XPath(".//p[normalize-space()='A chi è rivolto il template']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
     Label intendedTargetValue();
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Descrizione dell’e-service']")
+    @XPath(".//p[normalize-space()='Descrizione del template']")
     Label descriptionHeading();
 
-    @XPath(".//*[(self::section or self::div) and contains(@class, 'MuiPaper-root') and .//*[normalize-space()='Descrizione dell’e-service']]//p")
+    @XPath(".//p[normalize-space()='Descrizione del template']/ancestor::div[1]/following-sibling::div//*[normalize-space()][1]")
     Label descriptionValue();
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Descrizione dell’e-service']/ancestor::div[2]//button[normalize-space()='Modifica']")
-    Button editDescriptionButton();
+    @XPath(".//h3[normalize-space()='Versione']")
+    Label versionSectionHeading();
 }
 
