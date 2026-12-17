@@ -25,13 +25,12 @@ public class Agreement implements Identifiable {
     Boolean suspendedByConsumer;
     Boolean suspendedByProducer;
     String rejectionReason;
-    Boolean isContractPresent;
     Boolean isDocumentReady;
 
     @Singular("consumerDocument")
     List<Document> consumerDocuments;
 
-    public AgreementRef getRef(){
+    public AgreementRef getRef() {
         return new AgreementRef(id);
     }
 }
