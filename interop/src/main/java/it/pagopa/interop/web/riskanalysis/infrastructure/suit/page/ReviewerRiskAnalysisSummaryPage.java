@@ -15,9 +15,6 @@ public interface ReviewerRiskAnalysisSummaryPage extends Page {
     @XPath(".//nav[contains(@class, 'MuiBreadcrumbs-root')]")
     Breadcrumbs breadcrumbs();
 
-    @XPath(".//a[contains(@href, 'analisi-del-rischio') and contains(normalize-space(), 'Torna alle analisi del rischio')]")
-    Button backButton();
-
     @XPath(".//h1")
     Label pageTitle();
 
