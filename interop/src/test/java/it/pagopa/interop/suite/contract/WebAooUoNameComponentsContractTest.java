@@ -548,11 +548,8 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
                                 page -> {
                                     page.tenantsTabButton().click();
-                                    // TODO fallirà il click a causa del bug PIN-11893
-                                    page.tenantsTabPanel().searchProducerInput().openButton().click();
                                 },
                                 page -> {
-                                    // TODO quando il bug PIN-11893 è fixato, controllare la dropdown
                                     Assertions.assertThat(page.tenantsTabPanel().instancesTable().readCurrentRows().stream()
                                                     .map(row -> row.get(0))
                                                     .toList())
