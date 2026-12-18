@@ -116,6 +116,21 @@ public class BffEServiceRestClient extends RestClient {
         return execute(() -> eservicesApi.scheduleArchiveEservice().eServiceIdPath(eserviceId).body(payload).execute(Function.identity()), Void.class);
     }
 
+    public TestChain<Void> submitDelegatedEServiceArchiving(@Nonnull UUID eserviceId, @Nonnull EServiceArchivingSeed payload) {
+        return execute(() -> eservicesApi.submitDelegatedEServiceArchiving().eServiceIdPath(eserviceId).body(payload).execute(Function.identity()), Void.class);
+    }
+
+    public TestChain<Void> approveDelegatedEServiceArchiving(
+            @Nonnull UUID eserviceId) {
+        return execute(
+                () -> eservicesApi.approveDelegatedEServiceArchiving()
+                        .eServiceIdPath(eserviceId)
+                        .reqSpec(reqSpec -> reqSpec.setContentType("application/json"))
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
+
     public TestChain<Void> suspendDescriptor(@Nonnull UUID eserviceId, @Nonnull UUID descriptorId) {
         return execute(
                 () -> eservicesApi.suspendDescriptor()
@@ -246,11 +261,6 @@ public class BffEServiceRestClient extends RestClient {
 
     public TestChain<Void> updateName(@Nonnull UUID eserviceId, @Nonnull EServiceNameUpdateSeed payload) {
         return execute(() -> eservicesApi.updateEServiceName().eServiceIdPath(eserviceId)
-                .body(payload).execute(Function.identity()), Void.class);
-    }
-
-    public TestChain<Void> submitDelegatedEServiceArchiving(@Nonnull UUID eserviceId, @Nonnull EServiceArchivingSeed payload) {
-        return execute(() -> eservicesApi.submitDelegatedEServiceArchiving().eServiceIdPath(eserviceId)
                 .body(payload).execute(Function.identity()), Void.class);
     }
 
