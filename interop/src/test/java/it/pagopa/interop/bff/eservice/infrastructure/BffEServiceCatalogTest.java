@@ -291,7 +291,7 @@ class BffEServiceCatalogTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"NAME_ASC", "NAME_DESC", "CREATED_AT_ASC", "CREATED_AT_DESC"})
+    @ValueSource(strings = {"NAME_ASC", "NAME_DESC", "CREATED_AT_ASC", "CREATED_AT_DESC", "RELEVANCE"})
     void mapsCommonSortModesToGeneratedBffValues(String mode) {
         var command = new BffSearchEServiceCatalogCommand();
         command.sortBy(it.pagopa.interop.common.eservice.domain.EServiceCatalogSortBy.valueOf(mode));

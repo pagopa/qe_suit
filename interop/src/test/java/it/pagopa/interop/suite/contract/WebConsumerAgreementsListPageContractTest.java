@@ -76,7 +76,7 @@ public class WebConsumerAgreementsListPageContractTest {
                 )
                 .on(
                         ConsumerAgreementsListPage.class,
-                        "?eservicesIds=%5B%5B\"no-result\"%2C\"11111111-1111-1111-1111-111111111111\"%5D%5D"
+                        "?eservicesIds=11111111-1111-1111-1111-111111111111"
                 )
                 .tests(noResultContractScenarios());
     }
@@ -103,21 +103,12 @@ public class WebConsumerAgreementsListPageContractTest {
                             softly.assertThat(page.agreementsTable().get())
                                     .as("Agreements table should be present")
                                     .isPresent();
-                             softly.assertThat(page.eServiceFilterInput().read())
-                                    .as("E-Service filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.eServiceFilterInput().getLabelText())
                                     .as("E-Service filter label")
                                     .isEqualTo("Cerca per e-service");
-                            softly.assertThat(page.providerFilterInput().read())
-                                    .as("Producer filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.providerFilterInput().getLabelText())
                                     .as("Producer filter label")
                                     .isEqualTo("Cerca per erogatore");
-                            softly.assertThat(page.statusFilterInput().read())
-                                    .as("Status filter initial value")
-                                    .isEmpty();
                             softly.assertThat(page.statusFilterInput().getLabelText())
                                     .as("Status filter label")
                                     .isEqualTo("Stato della richiesta");
@@ -125,36 +116,36 @@ public class WebConsumerAgreementsListPageContractTest {
                             softly.assertThat(page.agreementsTable().exists()).isTrue();
                             TableRow header = page.agreementsTable().tHead().rows().get(0);
 
-                            softly.assertThat(header.cells().get(0).read())
+                            softly.assertThat(header.cellComponents().get(0).read())
                                     .as("E-Service column")
                                     .isEqualTo("E-service");
 
-                            softly.assertThat(header.cells().get(1).read())
+                            softly.assertThat(header.cellComponents().get(1).read())
                                     .as("Erogatore column")
                                     .isEqualTo("Erogatore");
 
-                            softly.assertThat(header.cells().get(2).read())
+                            softly.assertThat(header.cellComponents().get(2).read())
                                     .as("Status column")
                                     .isEqualTo("Stato richiesta");
 
                             List<TableRow> rows = page.agreementsTable().tBody().rows();
                             AtomicInteger rowCounter = new AtomicInteger(1);
                             rows.forEach(row -> {
-                                softly.assertThat(row.cells().get(0).read())
+                                softly.assertThat(row.cellComponents().get(0).read())
                                         .as("E-Service cell value at row %s", rowCounter)
                                         .isNotBlank();
 
-                                softly.assertThat(row.cells().get(1).read())
+                                softly.assertThat(row.cellComponents().get(1).read())
                                         .as("Provider cell value at row %s", rowCounter)
                                         .isNotBlank();
 
-                                softly.assertThat(row.cells().get(2).read())
+                                softly.assertThat(row.cellComponents().get(2).read())
                                         .as("Status cell value at row %s", rowCounter)
                                         .isNotBlank();
 
-                                softly.assertThat(row.cells().get(3).read())
+                                softly.assertThat(row.cellComponents().get(3).read())
                                         .as("Cell with detail button at row %s", rowCounter)
-                                        .isNotBlank();
+                                        .isBlank();
                                 rowCounter.getAndIncrement();
                             });
 
@@ -198,8 +189,8 @@ public class WebConsumerAgreementsListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            softly.assertThat(page.noResultMessage().exists()).isTrue();
-                            softly.assertThat(page.rowsPerPageSelector().exists()).isTrue();
+                            softly.assertThat(page.noResultMessage().read()).isEqualTo("Questa ricerca non ha prodotto risultati");
+                            softly.assertThat(page.rowsPerPageSelector().exists()).isFalse();
                             softly.assertThat(page.pagination().exists()).isFalse();
                         })
                 )

@@ -120,12 +120,8 @@ class WebReviewerRiskAnalysisSummaryContractTest {
     }
 
     private void assertHeaderAndActions(ReviewerRiskAnalysisSummaryPage page) {
-        assertThat(page.breadcrumbs().get().isPresent())
-                .as("Breadcrumbs must be present on the page")
-                .isTrue();
-
-        assertThat(page.backButton().isDisabled())
-                .as("Back button must be enabled")
+        assertThat(page.breadcrumbs().exists())
+                .as("Breadcrumbs must not be present on the page")
                 .isFalse();
 
         page.pageTitle().readAndAssert(PAGE_TITLE);

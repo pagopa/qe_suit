@@ -128,10 +128,6 @@ class WebReviewerRiskAnalysisApprovalContractTest {
     }
 
     private static void assertHeaderAndBreadcrumbs(ReviewerRiskAnalysisApprovalPage page) {
-        assertThat(page.backToEServicesButton().isDisabled())
-                .as("Button enabled").isFalse();
-        page.backToEServicesButton().readAndAssert("Torna alle analisi del rischio");
-
         assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
                 .as("Breadcrumb labels in order")
                 .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);

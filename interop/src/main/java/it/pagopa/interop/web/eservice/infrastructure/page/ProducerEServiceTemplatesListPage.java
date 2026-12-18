@@ -15,7 +15,7 @@ public interface ProducerEServiceTemplatesListPage extends Page {
     @XPath(".//h1[normalize-space()='I miei template e-service']")
     Label title();
 
-    @XPath(".//p[contains(@class, 'MuiTypography-root') and contains(normalize-space(), 'Gestisci ed eroga nuovi template di e-service')]")
+    @XPath(".//p[contains(@class, 'MuiTypography-root') and contains(normalize-space(), 'Crea e condividi un template di e-service utile per casi d’uso ricorrenti.')]")
     Label subtitle();
 
     @XPath(".//button[normalize-space()='Crea nuovo']")
