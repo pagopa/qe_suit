@@ -54,9 +54,6 @@ public interface MyEServiceApiClientPage extends Page {
     @XPath("//ul[@role='menu']//li[contains(@class, 'MuiMenuItem-root') and normalize-space()='Elimina']")
     Button deleteMenuItem();
 
-    @XPath("//ul[@role='menu']")
-    Writable<String> openActionMenu();
-
     ClientDeleteConfirmationDialog deleteConfirmationDialog();
 
     @XPath(".//tr[contains(@class, 'MuiTableRow-root')]")
@@ -98,17 +95,6 @@ public interface MyEServiceApiClientPage extends Page {
         } catch (IllegalStateException ignored) {
             return Optional.empty();
         }
-    }
-
-    default void closeActionMenu() {
-        openActionMenu().write(Keys.ESCAPE.toString());
-        PollingUtils.pollUntil(
-                () -> !deleteMenuItem().exists(Gettable.FindPolicy.VISIBLE),
-                Boolean::booleanValue,
-                Duration.ofSeconds(5),
-                Duration.ofMillis(250),
-                "Action menu did not close after pressing Escape"
-        );
     }
 
     @Override
