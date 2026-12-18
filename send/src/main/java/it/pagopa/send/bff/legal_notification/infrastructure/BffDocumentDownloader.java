@@ -28,14 +28,33 @@ public class BffDocumentDownloader {
 
     /** @return il nome del file PDF scaricato */
     public String downloadPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String description) {
-        BffDocumentDownloadMetadataResponse document = PollingUtils.pollUntil(
+        BffDocumentDownloadMetadataResponse document = waitUntilReady(download, description);
+        pdfSignatureReader.assertPdf(document.getUrl(), description);
+        return document.getFilename();
+    }
+
+    /** Come {@link #downloadPdf(Supplier, String)}, ma fallisce anche se il nome del file non inizia come atteso. */
+    public String downloadPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download,
+                              String expectedFilePrefix, String description) {
+        BffDocumentDownloadMetadataResponse document = waitUntilReady(download, description);
+        pdfSignatureReader.assertPdf(document.getUrl(), expectedFilePrefix, description);
+        return document.getFilename();
+    }
+
+    /** @return il contenuto del file PDF, letto per intero */
+    public byte[] readPdf(Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String expectedFilePrefix,
+                          String description) {
+        return pdfSignatureReader.readPdf(waitUntilReady(download, description).getUrl(), expectedFilePrefix, description);
+    }
+
+    private static BffDocumentDownloadMetadataResponse waitUntilReady(
+            Supplier<TestChain<BffDocumentDownloadMetadataResponse>> download, String description) {
+        return PollingUtils.pollUntil(
                 () -> read(download.get(), description),
                 response -> response.getUrl() != null,
                 READY_TIMEOUT,
                 READY_INTERVAL,
                 description + " non è pronto");
-        pdfSignatureReader.assertPdf(document.getUrl(), description);
-        return document.getFilename();
     }
 
     private static BffDocumentDownloadMetadataResponse read(TestChain<BffDocumentDownloadMetadataResponse> download,

@@ -3,6 +3,7 @@ package it.pagopa.send.web.notification_search.infrastructure.suit;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Table;
@@ -89,4 +90,16 @@ public interface RecipientNotificationsPage extends Page {
 
     @XPath("//*[@data-testid=\"notificationsTable\"]")
     Table notificationsTable();
+
+    // "Apri" della prima notifica in tabella
+    @XPath("(//*[@data-testid=\"notificationsTable.body.row\"]//*[@data-testid=\"goToNotificationDetail\"])[1]")
+    Button firstNotificationDetailButton();
+
+    // al posto della tabella, quando la ricerca non ha risultati
+    @XPath("//*[@data-testid=\"emptyState\"]")
+    Component emptyState();
+
+    // caricamento in corso, sopra tutta la pagina: finché c'è, nei campi non si può scrivere
+    @XPath("//*[@data-testid=\"loading-spinner\"]")
+    Component loadingSpinner();
 }

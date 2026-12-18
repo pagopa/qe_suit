@@ -9,6 +9,7 @@ import it.pagopa.send.common.legal_notification.application.AddRecipientGateway;
 import it.pagopa.send.common.legal_notification.application.SendNotificationGateway;
 import it.pagopa.send.common.legal_notification.application.WaitForNotificationStatusGateway;
 import it.pagopa.send.common.legal_notification.application.DeleteNotificationGateway;
+import it.pagopa.send.common.legal_notification.application.DownloadCaseFileDocumentsGateway;
 import it.pagopa.send.common.legal_notification.application.DownloadLegalFactsGateway;
 import it.pagopa.send.common.legal_notification.application.DownloadNotificationDocumentGateway;
 import it.pagopa.send.common.legal_notification.application.FindNotificationGateway;
@@ -17,6 +18,8 @@ import it.pagopa.send.common.legal_notification.application.ReadNotificationTime
 import it.pagopa.send.common.legal_notification.application.ObserveNotificationStatusGateway;
 import it.pagopa.send.common.legal_notification.application.ReadReceiptNoticesGateway;
 import it.pagopa.send.common.legal_notification.application.CheckRecipientNotificationAvailabilityGateway;
+import it.pagopa.send.common.legal_notification.application.RecipientReadNotificationGateway;
+import it.pagopa.send.common.legal_notification.application.DownloadRecipientAccessLegalFactGateway;
 import it.pagopa.send.common.legal_notification.application.SearchNotificationGateway;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationCreationRequest;
 import lombok.RequiredArgsConstructor;
@@ -54,7 +57,10 @@ import org.springframework.plugin.core.config.EnablePluginRegistries;
         DownloadNotificationDocumentGateway.class,
         DownloadLegalFactsGateway.class,
         ReadReceiptNoticesGateway.class,
-        CheckRecipientNotificationAvailabilityGateway.class
+        CheckRecipientNotificationAvailabilityGateway.class,
+        RecipientReadNotificationGateway.class,
+        DownloadRecipientAccessLegalFactGateway.class,
+        DownloadCaseFileDocumentsGateway.class
 })
 public class LegalNotificationRoutingConfig {
 
@@ -143,6 +149,27 @@ public class LegalNotificationRoutingConfig {
     public CheckRecipientNotificationAvailabilityGateway transparentCheckRecipientNotificationAvailabilityGateway(
             PluginRegistry<CheckRecipientNotificationAvailabilityGateway, Channel> registry) {
         return transparent(CheckRecipientNotificationAvailabilityGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public RecipientReadNotificationGateway transparentRecipientReadNotificationGateway(
+            PluginRegistry<RecipientReadNotificationGateway, Channel> registry) {
+        return transparent(RecipientReadNotificationGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public DownloadRecipientAccessLegalFactGateway transparentDownloadRecipientAccessLegalFactGateway(
+            PluginRegistry<DownloadRecipientAccessLegalFactGateway, Channel> registry) {
+        return transparent(DownloadRecipientAccessLegalFactGateway.class, registry);
+    }
+
+    @Bean
+    @Primary
+    public DownloadCaseFileDocumentsGateway transparentDownloadCaseFileDocumentsGateway(
+            PluginRegistry<DownloadCaseFileDocumentsGateway, Channel> registry) {
+        return transparent(DownloadCaseFileDocumentsGateway.class, registry);
     }
 
     /**
