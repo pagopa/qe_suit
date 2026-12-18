@@ -1,4 +1,4 @@
-package it.pagopa.interop.suite.contract;
+package it.pagopa.interop.suite.contract.producer_dashboard;
 
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.bff.infrastructure.config.BffApiContractConfig;
@@ -13,14 +13,11 @@ import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.generated.openapi.clients.bff.ApiClient;
-import it.pagopa.interop.generated.openapi.clients.bff.model.ConsumerEServicesSortBy;
-import it.pagopa.interop.generated.openapi.clients.bff.model.DateNameSortBy;
-import it.pagopa.interop.generated.openapi.clients.bff.model.ProducerConsumersSortBy;
-import it.pagopa.interop.generated.openapi.clients.bff.model.PurposeVersionState;
-import it.pagopa.interop.generated.openapi.clients.bff.model.SaturationSortBy;
+import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -33,11 +30,9 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-import static it.pagopa.interop.bff.infrastructure.config.BffApiContractConfig.DEFAULT_SUCCESS_STATUS_CODE;
-
 /**
  * RBAC contract test for all ten producer dashboard BFF operations.
- *
+ * <p>
  * The same valid requests are executed with all permitted and denied roles.
  * Real producer-owned fixtures keep resource visibility independent of role checks.
  * No frontend mocks or process-service calls are used.
@@ -48,7 +43,7 @@ import static it.pagopa.interop.bff.infrastructure.config.BffApiContractConfig.D
 @Tag("producer-dashboard")
 @Tag("authorization")
 @Execution(ExecutionMode.SAME_THREAD)
-public class BffProducerDashboardAuthorizationContractTest {
+public class BffProducerDashboardFeatureFlagContractTest {
 
     // All six roles have configured users for this tenant.
     private static final Tenant PRODUCER = Tenant.COMUNE_DI_POZZALLO;
@@ -56,16 +51,14 @@ public class BffProducerDashboardAuthorizationContractTest {
     private static final int OFFSET = 0;
     private static final int LIMIT = 10;
 
-    private static final List<UserRole> ALLOWED_ROLES =
-            List.of(UserRole.ADMIN, UserRole.API, UserRole.SUPPORT, UserRole.VIEWER, UserRole.API_SECURITY);
     private static final List<UserRole> FORBIDDEN_ROLES =
-            List.of(UserRole.REVIEWER, UserRole.SECURITY);
+            List.of(UserRole.ADMIN, UserRole.API, UserRole.SUPPORT, UserRole.VIEWER, UserRole.API_SECURITY, UserRole.REVIEWER, UserRole.SECURITY);
 
     private final ApiClient apiClient;
     private final InteropHttpContractValidator validator;
     private final InteropJourney interopJourney;
 
-    public BffProducerDashboardAuthorizationContractTest(
+    public BffProducerDashboardFeatureFlagContractTest(
             ApiClient apiClient,
             @Qualifier("bffInteropHttpContractValidator") InteropHttpContractValidator validator,
             InteropJourney interopJourney) {
@@ -75,23 +68,18 @@ public class BffProducerDashboardAuthorizationContractTest {
     }
 
     @TestFactory
-    Stream<DynamicTest> dashboardAuthorization() {
+    @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
+    Stream<DynamicTest> dashboardFeatureFlag() {
         // Prepare the fixtures once for both groups. Each supplier then creates a fresh
         // API operation only after authentication with the role under test.
         var subscribed = subscribedFixture();
         var archiving = archivingFixture();
         var calls = dashboardApiCalls(subscribed, archiving);
 
-        return Stream.concat(
-                validator.as(PRODUCER, ALLOWED_ROLES)
-                        .apiCalls(calls)
-                        .expectedStatus(DEFAULT_SUCCESS_STATUS_CODE)
-                        .tests(),
-                validator.as(PRODUCER, FORBIDDEN_ROLES)
-                        .apiCalls(calls)
-                        .expectedStatus(403)
-                        .tests()
-        );
+        return validator.as(PRODUCER, FORBIDDEN_ROLES)
+                .apiCalls(calls)
+                .expectedStatus(501)
+                .tests();
     }
 
     /**
@@ -173,9 +161,10 @@ public class BffProducerDashboardAuthorizationContractTest {
                 .waitUntilEService(service -> service.getId().equals(fixture.eserviceId())
                         && service.findDescriptor(fixture.descriptorId()) != null
                         && service.findDescriptor(fixture.descriptorId()).getState()
-                                == EServiceDescriptorState.ARCHIVING);
+                        == EServiceDescriptorState.ARCHIVING);
         return fixture;
     }
 
-    private record DashboardFixture(UUID eserviceId, UUID descriptorId) {}
+    private record DashboardFixture(UUID eserviceId, UUID descriptorId) {
+    }
 }

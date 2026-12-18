@@ -1,4 +1,4 @@
-package it.pagopa.interop.suite.contract;
+package it.pagopa.interop.suite.contract.producer_dashboard;
 
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.contract.http.HttpContractStages.QueryParamsStage;

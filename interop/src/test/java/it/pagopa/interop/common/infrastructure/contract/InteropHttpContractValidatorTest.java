@@ -5,16 +5,8 @@ import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.channel.CurrentChannel;
 import it.pagopa.infrastructure.context.InMemoryCurrentChannel;
-import it.pagopa.infrastructure.contract.http.HttpContractAuthentication;
-import it.pagopa.infrastructure.contract.http.HttpContractIdentity;
-import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
-import it.pagopa.infrastructure.contract.http.HttpContractStages;
-import it.pagopa.infrastructure.contract.http.HttpContractValidator;
-import it.pagopa.infrastructure.fuzzing.FuzzEngine;
-import it.pagopa.infrastructure.fuzzing.FuzzCase;
-import it.pagopa.infrastructure.fuzzing.FuzzMutation;
-import it.pagopa.infrastructure.fuzzing.FuzzMutationKind;
-import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.contract.http.*;
+import it.pagopa.infrastructure.fuzzing.*;
 import it.pagopa.infrastructure.objectgraph.DefaultObjectGraphDecomposer;
 import it.pagopa.infrastructure.objectgraph.JacksonObjectDecomposer;
 import it.pagopa.infrastructure.objectgraph.NodePath;
@@ -24,17 +16,13 @@ import it.pagopa.interop.common.client.domain.Client;
 import it.pagopa.interop.common.infrastructure.context.CucumberUserSession;
 import it.pagopa.interop.common.infrastructure.context.InMemoryUserSession;
 import it.pagopa.interop.common.kernel.context.AuthSession;
-import it.pagopa.interop.common.kernel.domain.Channel;
-import it.pagopa.interop.common.kernel.domain.InteropActor;
-import it.pagopa.interop.common.kernel.domain.InteropRole;
-import it.pagopa.interop.common.kernel.domain.Tenant;
-import it.pagopa.interop.common.kernel.domain.User;
-import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.kernel.domain.*;
 import it.pagopa.interop.m2m.kernel.domain.M2MRole;
 import it.pagopa.interop.m2m.v3.infrastructure.auth.InMemoryM2Mv3Session;
 import it.pagopa.interop.m2m.v3.infrastructure.auth.M2Mv3ApiClientProvider;
 import it.pagopa.interop.m2m.v3.infrastructure.config.M2Mv3ApiContractConfig;
 import it.pagopa.interop.suite.contract.*;
+import it.pagopa.interop.suite.contract.producer_dashboard.BffProducerDashboardAuthorizationContractTest;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.ObjectProvider;
@@ -190,9 +178,11 @@ class InteropHttpContractValidatorTest {
                 new FuzzCase(path, new FuzzMutation(FuzzScenario.REPLACED_WITH_NULL,
                         FuzzMutationKind.REPLACE, null), objectMapper.createObjectNode().putNull("name"))
         );
-        var policy = HttpContractPolicy.builder().success(response -> {});
+        var policy = HttpContractPolicy.builder().success(response -> {
+        });
         for (var scenario : FuzzScenario.values()) {
-            policy.scenario(scenario, response -> {});
+            policy.scenario(scenario, response -> {
+            });
         }
         var realDelegate = new HttpContractValidator(objectMapper, fuzz, fuzz,
                 new DefaultObjectGraphDecomposer(new JacksonObjectDecomposer(objectMapper)), policy.build());
@@ -363,7 +353,8 @@ class InteropHttpContractValidatorTest {
         return provider;
     }
 
-    record Payload(String name) {}
+    record Payload(String name) {
+    }
 
     public static class TestOperation {
         public TestOperation reqSpec(Consumer<RequestSpecBuilder> customizer) {
