@@ -23,7 +23,10 @@
         <cucumber.version>7.34.6</cucumber.version>
         <jjwt.version>0.12.6</jjwt.version>
         <spring-plugin.version>4.1.0</spring-plugin.version>
+        <selenium.version>4.44.0</selenium.version>
         <rest-assured.version>6.0.1</rest-assured.version>
+        <!-- Allinea Selenium al framework di mocking BiDi (web-core): il BOM di Spring Boot 4.0.3 imporrebbe 4.37.0 -->
+        <selenium.version>4.44.0</selenium.version>
         <swagger-request-validator.version>2.46.1</swagger-request-validator.version>
         <auth.openapi.url>
             https://raw.githubusercontent.com/pagopa/interop-be-monorepo/refs/tags/2.26.0-RC1/packages/api-clients/open-api/authorizationServerApi.yml
@@ -810,6 +813,29 @@ import java.io.File;
                 <version>3.5.1</version>
 
                 <executions>
+                    <!-- Generate operation metadata after the existing OpenAPI client generation,
+                         before javac. The generated Java root is already registered by OpenAPI Generator. -->
+                    <execution>
+                        <id>generate-bff-mock-operations</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>it.pagopa.infrastructure.openapi.codegen.OpenApiOperationEnumGenerator</mainClass>
+                            <classpathScope>compile</classpathScope>
+                            <includeProjectDependencies>true</includeProjectDependencies>
+                            <includePluginDependencies>false</includePluginDependencies>
+                            <addOutputToClasspath>false</addOutputToClasspath>
+                            <arguments>
+                                <argument>${bff.openapi.url}</argument>
+                                <argument>${project.build.directory}/generated-sources/openapi/src/main/java</argument>
+                                <argument>it.pagopa.interop.generated.openapi.clients.bff.api</argument>
+                                <argument>BffOperation</argument>
+                                <argument>it.pagopa.interop.generated.openapi.clients.bff.model</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>expand-channel-features</id>
                         <phase>generate-test-resources</phase>
