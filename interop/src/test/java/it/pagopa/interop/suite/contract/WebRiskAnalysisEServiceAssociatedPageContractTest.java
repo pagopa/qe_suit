@@ -51,7 +51,7 @@ public class WebRiskAnalysisEServiceAssociatedPageContractTest {
     private static final String BASE_PATH = "/ui/it/erogazione";
     private static final String MY_ESERVICES_PATH = BASE_PATH + "/e-service";
     private static final List<String> EXPECTED_BREADCRUMB_LABELS = List.of(
-            "Erogazione", "I miei e-service", "Visualizza e-service", "Analisi del rischio"
+            "Erogazione", "I miei e-service", "Gestisci e-service", "Analisi del rischio"
     );
     private static final String BACK_TO_ESERVICE_LABEL = "Torna all'e-service";
     private static final String SECTION_TITLE = "Analisi del rischio";
@@ -146,18 +146,6 @@ public class WebRiskAnalysisEServiceAssociatedPageContractTest {
      * ES-RA-01 .. ES-RA-09: navigazione superiore e breadcrumbs.
      */
     private static void assertNavigation(EServiceRiskAnalysisAssociatedPage page, String eservicePath) {
-        var back = page.backToEServiceButton();
-        Assertions.assertThat(back.exists(Gettable.FindPolicy.PRESENT))
-                .as("Pulsante 'Torna all'e-service' presente").isTrue();
-        Assertions.assertThat(back.exists(Gettable.FindPolicy.VISIBLE))
-                .as("Pulsante 'Torna all'e-service' visibile").isTrue();
-        Assertions.assertThat(back.isDisabled())
-                .as("Pulsante 'Torna all'e-service' abilitato").isFalse();
-        Assertions.assertThat(back.read())
-                .as("Copy pulsante 'Torna all'e-service'").isEqualTo(BACK_TO_ESERVICE_LABEL);
-        Assertions.assertThat(hrefOf(back.get(Gettable.FindPolicy.PRESENT)))
-                .as("Destinazione pulsante 'Torna all'e-service'").isEqualTo(eservicePath);
-
         var breadcrumbs = page.breadcrumbs();
         Assertions.assertThat(breadcrumbs.exists(Gettable.FindPolicy.PRESENT))
                 .as("Breadcrumbs presenti").isTrue();

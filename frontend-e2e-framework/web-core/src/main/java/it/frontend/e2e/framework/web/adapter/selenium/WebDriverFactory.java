@@ -32,6 +32,9 @@ public final class WebDriverFactory {
         BrowserSettings safeSettings = settings == null ? BrowserSettings.defaults() : settings;
         Browser resolvedBrowser = browser != null ? browser : safeSettings.browser();
 
+        if (safeSettings.bidiEnabled() && resolvedBrowser == Browser.SAFARI) {
+            throw new IllegalArgumentException("API mocking with BiDi is not supported on Safari by this framework");
+        }
         return switch (resolvedBrowser) {
             case CHROME -> createChromeDriver(safeSettings);
             case FIREFOX -> createFirefoxDriver(safeSettings);
@@ -42,6 +45,7 @@ public final class WebDriverFactory {
 
     private static WebDriver createChromeDriver(BrowserSettings settings) {
         ChromeOptions options = new ChromeOptions();
+        if (settings.bidiEnabled()) options.setCapability("webSocketUrl", true);
 
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
@@ -81,6 +85,7 @@ public final class WebDriverFactory {
 
     private static WebDriver createFirefoxDriver(BrowserSettings settings) {
         FirefoxOptions options = new FirefoxOptions();
+        if (settings.bidiEnabled()) options.setCapability("webSocketUrl", true);
         if (settings.headless()) {
             options.addArguments("-headless");
         }
@@ -90,6 +95,7 @@ public final class WebDriverFactory {
 
     private static WebDriver createEdgeDriver(BrowserSettings settings) {
         EdgeOptions options = new EdgeOptions();
+        if (settings.bidiEnabled()) options.setCapability("webSocketUrl", true);
         if (settings.headless()) {
             options.addArguments(CHROME_HEADLESS_ARG);
         }

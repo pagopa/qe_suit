@@ -49,6 +49,9 @@ public interface ProducerPurposesListPage extends Page {
     @XPath(".//table")
     Table purposesTable();
 
+    @XPath(".//p[strong and (contains(normalize-space(.), ' risultati') or contains(normalize-space(.), ' risultato'))]")
+    Label resultsCount();
+
     @XPath(".//nav[@aria-label='pagination navigation']")
     Pagination pagination();
 
