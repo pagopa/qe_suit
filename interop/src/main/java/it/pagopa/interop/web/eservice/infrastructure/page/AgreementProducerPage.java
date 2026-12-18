@@ -59,8 +59,8 @@ public interface AgreementProducerPage extends Page {
         DelayUtils.waitFor(Duration.ofSeconds(3));
         return PollingUtils.pollUntil(
                 () -> agreementRows().stream()
-                        .filter(row -> !row.cells().isEmpty()
-                                && row.cells().get(0).read().trim().equals(expectedLabel))
+                        .filter(row -> !row.cellComponents().isEmpty()
+                                && row.cellComponents().get(0).read().trim().equals(expectedLabel))
                         .findFirst(),
                 Optional::isPresent,
                 Duration.ofSeconds(15),

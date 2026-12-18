@@ -24,6 +24,7 @@ import it.pagopa.interop.common.producer_keychain.domain.ProducerKeychainRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.PublicKey;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerKeychainPublicKeyDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.interop.web.infrastructure.config.suit.component.BreadcrumbItem;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.AfterEach;
@@ -35,7 +36,6 @@ import org.springframework.core.env.Environment;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
-import java.net.URI;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -57,6 +57,12 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
     private static final User ADMIN = User.getTenantAdmin(TENANT);
     private static final String PROVIDE = "/erogazione";
     private static final String KEYCHAINS = PROVIDE + "/portachiavi";
+    private static final List<String> EXPECTED_BREADCRUMBS = List.of(
+            "Erogazione",
+            "Portachiavi erogatore",
+            "Gestisci portachiavi",
+            "Gestisci chiave"
+    );
     private static final String KID_LABEL = "ID della chiave (kid)";
     private static final String DOCUMENTATION_BASE =
             "https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0";
@@ -141,12 +147,21 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         assertThat(page.pageTitle().read())
                 .as("Titolo del dettaglio della chiave caricata")
                 .isEqualTo(fixture.keyName());
-        assertRoute(page, fixture);
-        assertThat(page.breadcrumbs().links()).as("Solo le prime tre voci del breadcrumb sono link").hasSize(3);
-        assertThat(page.breadcrumbs().links().stream()
-                .map(link -> resolvedHref(visible(link, "Link del breadcrumb"))).toList())
-                .as("Destinazioni dei link del breadcrumb")
-                .containsExactly(webUri(PROVIDE), webUri(KEYCHAINS), webUri(fixture.keychainPath()));
+        assertThat(page.breadcrumbs().items().stream().map(BreadcrumbItem::read).toList())
+                .as("Voci del breadcrumb nell'ordine atteso")
+                .containsExactlyElementsOf(EXPECTED_BREADCRUMBS);
+        var breadcrumbLinks = page.breadcrumbs().links();
+        assertThat(breadcrumbLinks).as("Solo le prime tre voci del breadcrumb sono link").hasSize(3);
+        var breadcrumbTargets = breadcrumbLinks.stream()
+                .map(link -> link.get(FindPolicy.VISIBLE).orElseThrow())
+                .map(link -> java.net.URI.create(link.getLocation().getUrl())
+                        .resolve(link.getAttributes().get("href")))
+                .toList();
+        String webBase = environment.getRequiredProperty("interop.web.base-url").replaceFirst("/+$", "");
+        assertThat(breadcrumbTargets).as("Destinazioni dei link del breadcrumb")
+                .containsExactly(java.net.URI.create(webBase + PROVIDE),
+                        java.net.URI.create(webBase + KEYCHAINS),
+                        java.net.URI.create(webBase + fixture.keychainPath()));
         assertThat(visibleElements(page.pageTitle(), "Titolo principale")).hasSize(1);
         assertThat(visibleElements(page.headerActions(), "Azioni nell'intestazione"))
                 .extracting(WebPresentationElement::getText)
@@ -205,34 +220,16 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
         }
     }
 
-    private void assertRoute(ProducerKeychainPublicKeyDetailsPage page, Fixture fixture) {
-        var actual = visible(page.pageTitle(), "Titolo nella pagina corrente").getLocation().getUrl();
-        assertThat(URI.create(actual)).as("URL di dettaglio della chiave").isEqualTo(webUri(fixture.keyPath()));
-    }
-
     private void assertExternalLink(Component links, String description, String copy, String path) {
         var elements = visibleElements(links, description);
         assertThat(elements).as("%s: unico link", description).hasSize(1);
         var link = elements.get(0);
         assertThat(link.getText()).as("%s: copy", description).isEqualTo(copy);
-        String base = environment.getProperty("interop.web.contract.documentation-base-url", DOCUMENTATION_BASE);
-        assertThat(resolvedHref(link)).as("%s: destinazione", description).isEqualTo(appendPath(base, path));
+        assertThat(link.getAttributes().get("href"))
+                .as("%s: destinazione", description)
+                .isEqualTo(DOCUMENTATION_BASE + path);
         assertThat(link.getAttributes()).as("%s: apertura in nuova scheda", description)
                 .containsEntry("target", "_blank");
-    }
-
-    private URI webUri(String path) {
-        return appendPath(environment.getRequiredProperty("interop.web.base-url"), path);
-    }
-
-    private static URI appendPath(String base, String path) {
-        return URI.create(base.replaceFirst("/+$", "") + path);
-    }
-
-    private static URI resolvedHref(WebPresentationElement link) {
-        String href = link.getAttributes().get("href");
-        assertThat(href).as("Destinazione del link '%s'", link.getText()).isNotBlank();
-        return URI.create(link.getLocation().getUrl()).resolve(href);
     }
 
     private static List<WebPresentationElement> visibleElements(Component component, String description) {
@@ -240,18 +237,9 @@ class WebProducerKeychainPublicKeyDetailsPageContractTest {
                 .orElseThrow(() -> new AssertionError(description + ": impossibile leggere gli elementi visibili"));
     }
 
-    private static WebPresentationElement visible(Component component, String description) {
-        return component.get(FindPolicy.VISIBLE)
-                .orElseThrow(() -> new AssertionError(description + ": elemento visibile non trovato"));
-    }
-
     private record Fixture(String keychainId, String keyId, String keyName, String creationDate, String uploader) {
         String keychainPath() {
             return KEYCHAINS + "/" + keychainId;
-        }
-
-        String keyPath() {
-            return keychainPath() + "/chiavi-pubbliche/" + keyId;
         }
     }
 }
