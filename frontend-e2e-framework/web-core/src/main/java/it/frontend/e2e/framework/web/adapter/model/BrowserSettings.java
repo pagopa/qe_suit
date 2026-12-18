@@ -25,6 +25,10 @@ public record BrowserSettings(Browser browser, boolean headless, String download
         this(browser, headless, null, arguments, WebWaitSettings.defaults(), false);
     }
 
+    public BrowserSettings(Browser browser, boolean headless, List<String> arguments) {
+        this(browser, headless, null, arguments, WebWaitSettings.defaults(), false);
+    }
+
     public static BrowserSettings defaults() {
         return new BrowserSettings(Browser.CHROME, false, List.of());
     }
