@@ -111,6 +111,7 @@ public class WebSideNavContractTest {
         providerMenu.add("Panoramica");
 
         providerMenu.addAll(List.of(
+                "Panoramica",
                 "I miei e-service",
                 "Richieste ricevute",
                 "Finalità ricevute",

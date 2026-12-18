@@ -13,6 +13,12 @@ import java.util.UUID;
 
 public interface TenantGateway extends Plugin<Channel> {
 
+    void trySetTenantContact(TenantRef tenantRef, String address);
+
+    void tryDeleteTenantContact(TenantRef tenantRef);
+
+    void shouldFailBecauseContactOperationIsNotImplemented();
+
     void enableProducerDelegationAvailability(TenantRef tenantRef);
 
     void enableConsumerDelegationAvailability(TenantRef tenantRef);
@@ -23,6 +29,10 @@ public interface TenantGateway extends Plugin<Channel> {
 
     default void ensureProducerDelegationEnabled(TenantRef tenantRef) {
         enableProducerDelegationAvailability(tenantRef);
+    }
+
+    default void ensureConsumerDelegationEnabled(TenantRef tenantRef) {
+        throw new UnsupportedOperationException("Consumer delegation configuration is not supported by this channel");
     }
 
     Set<UUID> getActiveCertifiedAttributeIds(TenantRef tenantRef);

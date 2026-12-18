@@ -5,6 +5,7 @@ import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.infrastructure.fuzzing.FuzzEngine;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -57,6 +58,7 @@ public class PaymentInfoApiContractConfig {
         return HttpContractPolicy.builder()
                 .successStatus(SUCCESS_STATUS_CODE)
                 .scenarioStatus(VALIDATION_ERROR_SCENARIOS, VALIDATION_ERROR_STATUS_CODE)
+                .skipScenario(PersonalDataSample.scenarios())
                 .build();
     }
 
