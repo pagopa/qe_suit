@@ -11,6 +11,15 @@ public interface DropdownMenu extends Component {
     List<MenuListItem> items();
 
     interface MenuListItem extends Checkbox {
+
+        @XPath(".//span[contains(@class, 'MuiCheckbox-root')]")
+        Checkbox checkbox();
+
+        @Override
+        default boolean isChecked() {
+            return checkbox().isChecked();
+        }
+
         default String getMenuText() {
             return this.description().read();
         }
