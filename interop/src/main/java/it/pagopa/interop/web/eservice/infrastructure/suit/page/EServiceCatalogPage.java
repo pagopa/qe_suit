@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Link;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.AllEServicesPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCollectionView;
@@ -67,6 +68,10 @@ public interface EServiceCatalogPage extends Page {
     // Drawer "Filtri avanzati": renderizzato fuori da <main>, quindi selettore assoluto
     @XPath("//div[contains(@class, 'MuiDrawer-root')][.//h5[normalize-space()='" + EServiceCatalogFiltersDrawer.TITLE + "']]")
     EServiceCatalogFiltersDrawer filtersDrawer();
+
+    // Primo link del breadcrumb della pagina di dettaglio e-service ("Catalogo"), raggiunta da "Vai all'e-service"
+    @XPath("(//nav[contains(@class, 'MuiBreadcrumbs-root')]//a)[1]")
+    Link breadcrumbCatalogLink();
 
     // Pagina "Visualizza raccolta" (stessa SPA, raggiunta con "Vai alla raccolta"): contenuto di <main>
     @XPath(".//main")
