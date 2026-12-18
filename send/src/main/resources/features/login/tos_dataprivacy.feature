@@ -19,18 +19,23 @@ Scenario: [TOS_DATAPRIVACY_02] Verifica raggiungibilità pagina Data Privacy pos
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_03] Verifica banner cookie post login su portale SEND PA
+Scenario: [TOS_DATAPRIVACY_03] Verifica visualizzazione banner cookie post login su portale SEND PA
     Given l'accesso al portale SEND PA da parte dell'ente mittente 
     When l'utente visualizza il banner relativo ai cookie
     And Il banner contiene il link "informativa sul trattamento dei dati personali"
     Then la pagina "informativa sul trattamento dei dati personali" si visualizza correttamente
     And si viene reindirizzati al link "https://selfcare.notifichedigitali.it/informativa-privacy"
     And la pagina risulta correttamente navigabile
+
+@manual @work-item:QA-20155
+Scenario: [TOS_DATAPRIVACY_04] Verifica accettazione cookie tramite banner post login su portale SEND PA
+    Given l'accesso al portale SEND PA da parte dell'ente mittente 
+    And il banner relativo ai cookie è visualizzato dall'utente
     When l'utente clicca su "Accetta tutti" presente nel banner
     Then i cookie risultano correttamente accettati e il banner non è più visualizzato
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_04] Verifica raggiungibilità pagina TOS pre login sul portale SEND PF
+Scenario: [TOS_DATAPRIVACY_05] Verifica raggiungibilità pagina TOS pre login sul portale SEND PF
     Given l'accesso al portale SEND PF da parte di utente privo di TOS e Data Privacy accettati
     When l'utente clicca sul link "Termini e condizioni d’uso" presente nella pagina di atterraggio
     Then la pagina "Termini e condizioni d’uso" deve essere visualizzata correttamente
@@ -38,7 +43,7 @@ Scenario: [TOS_DATAPRIVACY_04] Verifica raggiungibilità pagina TOS pre login su
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_05] Verifica raggiungibilità pagina Data Privacy pre login sul portale SEND PF
+Scenario: [TOS_DATAPRIVACY_06] Verifica raggiungibilità pagina Data Privacy pre login sul portale SEND PF
     Given l'accesso al portale SEND PF da parte di utente privo di TOS e Data Privacy accettati
     When l'utente clicca sul link "Informativa Privacy" presente nella pagina di atterraggio
     Then la pagina "Informativa Privacy" deve essere visualizzata correttamente
@@ -46,7 +51,7 @@ Scenario: [TOS_DATAPRIVACY_05] Verifica raggiungibilità pagina Data Privacy pre
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_06] Verifica raggiungibilità pagina TOS post login sul portale SEND PF
+Scenario: [TOS_DATAPRIVACY_07] Verifica raggiungibilità pagina TOS post login sul portale SEND PF
     Given l'accesso al portale SEND PF da parte di utente con TOS e Data Privacy accettati
     When l'utente clicca sul link "Termini e Condizioni" presente nel footer della pagina
     Then la pagina "Termini e Condizioni" deve essere visualizzata correttamente
@@ -54,7 +59,7 @@ Scenario: [TOS_DATAPRIVACY_06] Verifica raggiungibilità pagina TOS post login s
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_07] Verifica raggiungibilità pagina Data Privacy post login sul portale SEND PF
+Scenario: [TOS_DATAPRIVACY_08] Verifica raggiungibilità pagina Data Privacy post login sul portale SEND PF
     Given l'accesso al portale SEND PF da parte di utente con TOS e Data Privacy accettati
     When l'utente clicca sul link "Informativa Privacy" presente nel footer della pagina
     Then la pagina "Informativa Privacy" deve essere visualizzata correttamente
@@ -62,18 +67,23 @@ Scenario: [TOS_DATAPRIVACY_07] Verifica raggiungibilità pagina Data Privacy pos
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_08] Verifica banner cookie post login su portale SEND PF
+Scenario: [TOS_DATAPRIVACY_09] Verifica visualizzazione banner cookie post login su portale SEND PF
     Given l'accesso al portale SEND PF da parte dell'utente con TOS e Data Privacy accettati
     When l'utente visualizza il banner relativo ai cookie
     And Il banner contiene il link "informativa sul trattamento dei dati personali"
     Then la pagina "informativa sul trattamento dei dati personali" si visualizza correttamente
     And si viene reindirizzati al link "https://cittadini.notifichedigitali.it/informativa-privacy"
     And la pagina risulta correttamente navigabile
+
+@manual @work-item:QA-20155
+Scenario: [TOS_DATAPRIVACY_10] Verifica accettazione cookie tramite banner post login su portale SEND PF
+    Given l'accesso al portale SEND PF da parte dell'utente con TOS e Data Privacy accettati
+    And il banner relativo ai cookie è visualizzato dall'utente
     When l'utente clicca su "Accetta tutti" presente nel banner
     Then i cookie risultano correttamente accettati e il banner non è più visualizzato
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_09] Verifica raggiungibilità pagina TOS pre login sul portale SEND PG
+Scenario: [TOS_DATAPRIVACY_11] Verifica raggiungibilità pagina TOS pre login sul portale SEND PG
     Given l'accesso al portale SEND PG da parte di utente privo di TOS e Data Privacy accettati
     When l'utente clicca sul link "Termini e condizioni d’uso" presente nel footer della pagina
     Then la pagina "Termini e condizioni d’uso" deve essere visualizzata correttamente
@@ -81,7 +91,7 @@ Scenario: [TOS_DATAPRIVACY_09] Verifica raggiungibilità pagina TOS pre login su
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_10] Verifica raggiungibilità pagina Data Privacy pre login sul portale SEND PG
+Scenario: [TOS_DATAPRIVACY_12] Verifica raggiungibilità pagina Data Privacy pre login sul portale SEND PG
     Given l'accesso al portale SEND PG da parte di utente privo di TOS e Data Privacy accettati
     When l'utente clicca sul link "Informativa Privacy" presente nel footer della pagina
     Then la pagina "Informativa Privacy" deve essere visualizzata correttamente
@@ -89,7 +99,7 @@ Scenario: [TOS_DATAPRIVACY_10] Verifica raggiungibilità pagina Data Privacy pre
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_11] Verifica raggiungibilità pagina TOS post login sul portale SEND PG
+Scenario: [TOS_DATAPRIVACY_13] Verifica raggiungibilità pagina TOS post login sul portale SEND PG
     Given l'accesso al portale SEND PG da parte di utente con TOS e Data Privacy accettati
     When l'utente clicca sul link "Termini e Condizioni" presente nel footer della pagina
     Then la pagina "Termini e Condizioni" deve essere visualizzata correttamente
@@ -97,7 +107,7 @@ Scenario: [TOS_DATAPRIVACY_11] Verifica raggiungibilità pagina TOS post login s
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_12] Verifica raggiungibilità pagina Data Privacy post login sul portale SEND PG
+Scenario: [TOS_DATAPRIVACY_14] Verifica raggiungibilità pagina Data Privacy post login sul portale SEND PG
     Given l'accesso al portale SEND PG da parte di utente con TOS e Data Privacy accettati
     When l'utente clicca sul link "Informativa Privacy" presente nel footer della pagina
     Then la pagina "Informativa Privacy" deve essere visualizzata correttamente
@@ -105,12 +115,17 @@ Scenario: [TOS_DATAPRIVACY_12] Verifica raggiungibilità pagina Data Privacy pos
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20155
-Scenario: [TOS_DATAPRIVACY_13] Verifica banner cookie post login su portale SEND PG
+Scenario: [TOS_DATAPRIVACY_15] Verifica visualizzazione banner cookie post login su portale SEND PG
     Given l'accesso al portale SEND PG da parte dell'utente con TOS e Data Privacy accettati
     When l'utente visualizza il banner relativo ai cookie
     And Il banner contiene il link "informativa sul trattamento dei dati personali"
     Then la pagina "informativa sul trattamento dei dati personali" si visualizza correttamente
     And si viene reindirizzati al link "https://imprese.notifichedigitali.it/informativa-privacy"
     And la pagina risulta correttamente navigabile
+
+@manual @work-item:QA-20155
+Scenario: [TOS_DATAPRIVACY_16] Verifica accettazione cookie tramite banner post login su portale SEND PG
+    Given l'accesso al portale SEND PG da parte dell'utente con TOS e Data Privacy accettati
+    And il banner relativo ai cookie è visualizzato dall'utente
     When l'utente clicca su "Accetta tutti" presente nel banner
     Then i cookie risultano correttamente accettati e il banner non è più visualizzato
