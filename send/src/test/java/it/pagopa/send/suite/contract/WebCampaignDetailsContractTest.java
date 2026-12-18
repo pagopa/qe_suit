@@ -114,7 +114,7 @@ public class WebCampaignDetailsContractTest {
                     Assertions.assertThat(page.communications().getColumnHeaders()).as("Intestazioni tabella")
                             .containsExactly("Codice fiscale", "Codice IUN", "Stato", "Esito", "");
                     page.communications().tBody().rows().forEach(row ->
-                            Assertions.assertThat(row.cells().get(4).read()).as("Pulsante della riga").isEqualTo("Apri"));
+                            Assertions.assertThat(row.cellComponents().get(4).read()).as("Pulsante della riga").isEqualTo("Apri"));
                 }
         );
     }
@@ -130,8 +130,8 @@ public class WebCampaignDetailsContractTest {
                 page -> {
                     var rows = page.communications().tBody().rows();
                     Assertions.assertThat(rows.size()).as("Le comunicazioni trovate sono diverse da 1").isEqualTo(1);
-                    Assertions.assertThat(rows.get(0).cells().get(0).read()).as("Valore campo recipientId non congruo").isEqualTo(recipientTaxId);
-                    Assertions.assertThat(rows.get(0).cells().get(1).read()).as("Valore campo iun non congruo").isEqualTo(iun);
+                    Assertions.assertThat(rows.get(0).cellComponents().get(0).read()).as("Valore campo recipientId non congruo").isEqualTo(recipientTaxId);
+                    Assertions.assertThat(rows.get(0).cellComponents().get(1).read()).as("Valore campo iun non congruo").isEqualTo(iun);
                 }
         );
     }
