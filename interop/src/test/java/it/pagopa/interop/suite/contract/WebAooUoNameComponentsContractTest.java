@@ -23,6 +23,7 @@ import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Pagination;
+import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose.application.PurposeCommandFactory;
@@ -31,7 +32,6 @@ import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementListPage;
-import it.pagopa.interop.web.attribute.infrastructure.component.CertifiedAttribute;
 import it.pagopa.interop.web.attribute.infrastructure.page.CertifyingTenantPage;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.*;
@@ -593,37 +593,9 @@ public class WebAooUoNameComponentsContractTest {
                                     page.attributeTabs().tabs().get(1).click();
                                     page.resultsPerPageSelector().selectOption("36");
                                 },
-                                page -> {
-                                    Map<String, Boolean> foundValues = new LinkedHashMap<>();
-                                    foundValues.put(aooConsumer.getName() + "\n" + mainTenant.getName(), false);
-                                    foundValues.put(uoConsumer1.getName() + " - " + aooConsumer.getName() + "\n" + mainTenant.getName(), false);
-                                    foundValues.put(uoConsumer2.getName() + "\n" + mainTenant.getName(), false);
-
-                                    Pagination pagination = page.pagination();
-                                    while (true) {
-                                        for (TableRow row : page.assignedAttributesTable().tBody().rows()) {
-                                            String assigneeName = row.cells().get().get().getText();
-                                            for (Map.Entry<String, Boolean> expected : foundValues.entrySet()) {
-                                                if (!expected.getValue() && expected.getKey().equalsIgnoreCase(assigneeName)) {
-                                                    expected.setValue(true);
-                                                }
-                                            }
-                                            if (!foundValues.containsValue(false)) {
-                                                return;
-                                            }
-                                        }
-                                        if (!pagination.exists(FindPolicy.PRESENT) || !pagination.hasNext()) {
-                                            break;
-                                        }
-                                        pagination.nextBtn().click();
-                                    }
-
-                                    List<String> missingValues = foundValues.entrySet().stream()
-                                            .filter(expected -> !expected.getValue())
-                                            .map(Map.Entry::getKey)
-                                            .toList();
-                                    Assertions.fail("Valori attesi non trovati nella colonna Ente assegnatario: %s", missingValues);
-                                }
+                                page -> assertAooUoNamesInColumn(
+                                        page.assignedAttributesTable(), page.pagination(), 0, "Ente assegnatario",
+                                        mainTenant, aooConsumer, uoConsumer1, uoConsumer2)
                         )
                 ));
     }
@@ -631,6 +603,7 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO-UO in pagina deleghe conferite")
     Stream<DynamicTest> aooUoNamesInGrantedDelegationsContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant producer = Tenant.COMUNE_DI_MILANO;
         Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
@@ -670,11 +643,13 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.delegationTabs().tabs().get(0).click();
+                                    page.resultsPerPageSelector().selectOption("36");
                                 },
-                                page -> {
-                                    // Verifica Delega conferita a AOO/UO: nome su 2 righe
-                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
-                                }
+                                page -> assertAooUoNamesInColumn(
+                                        page.grantedDelegationsTable(), page.pagination(),
+                                        2, "Delega conferita a",
+                                        mainTenant, aooProducer, uoProducer1, uoProducer2
+                                )
                         )
                 ));
     }
@@ -682,11 +657,13 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO-UO in pagina deleghe ricevute")
     Stream<DynamicTest> aooUoNamesInReceivedDelegationsContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant producer = Tenant.COMUNE_DI_MILANO;
         Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
         Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
+        // Vari producer AOO/UO conferiscono deleghe a un tenant
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
@@ -720,11 +697,13 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.delegationTabs().tabs().get(1).click();
+                                    page.resultsPerPageSelector().selectOption("36");
                                 },
-                                page -> {
-                                    // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
-                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
-                                }
+                                page -> assertAooUoNamesInColumn(
+                                        page.receivedDelegationsTable(), page.pagination(),
+                                        2, "Delega richiesta da",
+                                        mainTenant, aooProducer, uoProducer1, uoProducer2
+                                )
                         )
                 ));
     }
@@ -891,5 +870,42 @@ public class WebAooUoNameComponentsContractTest {
                                 }
                         )
                 ));
+    }
+
+    private static void assertAooUoNamesInColumn(
+            Table table, Pagination pagination, int columnIndex, String columnName,
+            Tenant mainTenant, Tenant aooTenant, Tenant uoTenant1, Tenant uoTenant2) {
+
+        // uoTenant1 è atteso come una UO sotto AOO
+        // uoTenant2 è atteso come una UO sotto Ente principale
+
+        Map<String, Boolean> foundValues = new LinkedHashMap<>();
+        foundValues.put(aooTenant.getName() + "\n" + mainTenant.getName(), false);
+        foundValues.put(uoTenant1.getName() + " - " + aooTenant.getName() + "\n" + mainTenant.getName(), false);
+        foundValues.put(uoTenant2.getName() + "\n" + mainTenant.getName(), false);
+
+        while (true) {
+            for (TableRow row : table.tBody().rows()) {
+                String cellText = row.cellComponents().get(columnIndex).get().orElseThrow().getText();
+                for (Map.Entry<String, Boolean> expected : foundValues.entrySet()) {
+                    if (!expected.getValue() && expected.getKey().equalsIgnoreCase(cellText)) {
+                        expected.setValue(true);
+                    }
+                }
+                if (!foundValues.containsValue(false)) {
+                    return;
+                }
+            }
+            if (!pagination.exists(FindPolicy.PRESENT) || !pagination.hasNext()) {
+                break;
+            }
+            pagination.nextBtn().click();
+        }
+
+        List<String> missingValues = foundValues.entrySet().stream()
+                .filter(expected -> !expected.getValue())
+                .map(Map.Entry::getKey)
+                .toList();
+        Assertions.fail("Valori attesi non trovati nella colonna %s: %s", columnName, missingValues);
     }
 }
