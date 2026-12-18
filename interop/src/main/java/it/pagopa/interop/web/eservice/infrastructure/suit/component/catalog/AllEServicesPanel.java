@@ -99,6 +99,10 @@ public interface AllEServicesPanel extends Component {
     //----------GRIGLIA---------
     List<EServiceCatalogCard> cards();
 
+    // Prima card: elemento singolo, letto con i retry del framework per attendere i risultati
+    @XPath("./descendant::*[contains(@class, 'MuiCard-root')][1]")
+    EServiceCatalogCard firstCard();
+
     //----------FOOTER---------
     // Select "elementi per pagina" (il componente comune PageSize usa un id diverso)
     @XPath(".//*[@id='items-per-page-select']")
