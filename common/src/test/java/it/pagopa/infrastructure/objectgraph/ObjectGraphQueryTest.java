@@ -79,6 +79,17 @@ class ObjectGraphQueryTest {
     }
 
     @Test
+    void rootMapKeyNavigationResolvesParameterPath() {
+        Map<String, Object> parameters = new java.util.LinkedHashMap<>();
+        parameters.put("iun", "ABCD-EFGH-IJKL-202611-A-1");
+        parameters.put("recipientIdx", 0);
+        ObjectGraph graph = decomposer.decompose(parameters);
+
+        assertEquals("/iun", graph.find(ObjectGraphQuery.root().key("iun")).path().toString());
+        assertEquals("/recipientIdx", graph.find(ObjectGraphQuery.root().key("recipientIdx")).path().toString());
+    }
+
+    @Test
     void queryIsImmutableAndValueLike() throws Exception {
         Method customers = CustomerPayload.class.getMethod("getCustomers");
         ObjectGraphQuery root = ObjectGraphQuery.root();
