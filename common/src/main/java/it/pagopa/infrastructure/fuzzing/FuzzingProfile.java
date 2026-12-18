@@ -5,9 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 /**
  * Single source of truth for the fuzzing configuration of one API family.
  * <p>
- * The same profile must feed both the runtime contract tests (e.g. through Spring beans)
- * and the PST generator, so that both pipelines share the same {@link ObjectMapper}
- * and the same rule sets per request scope.
+ * The profile provides the baseline shared by the runtime contract tests and the PST generator.
+ * Any deliberate runtime-only rules must be documented because they are not represented in PST.
  * <p>
  * Implementations used by the PST Maven goal must expose a public no-arg constructor
  * and must not require external services.

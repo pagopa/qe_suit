@@ -14,6 +14,14 @@ public interface HttpContractPolicy {
 
     boolean isSkipped(FuzzScenario scenario);
 
+    /**
+     * Whether the scenario is planned only at targets that declare a target-specific expectation
+     * through {@code targets(...)}. Such scenarios are excluded everywhere else.
+     */
+    default boolean isOnlyOnDeclaredTargets(FuzzScenario scenario) {
+        return false;
+    }
+
     static Builder builder() {
         return new DefaultHttpContractPolicy.BuilderImpl();
     }
@@ -35,6 +43,12 @@ public interface HttpContractPolicy {
         Builder skipScenario(FuzzScenario scenario);
 
         Builder skipScenario(List<FuzzScenario> scenarios);
+
+        /**
+         * Plans the given scenarios only at targets where an invocation declares a target-specific
+         * expectation. The scenarios still need an expectation or a skip for policy completeness.
+         */
+        Builder onlyOnDeclaredTargets(List<FuzzScenario> scenarios);
 
         HttpContractPolicy build();
     }

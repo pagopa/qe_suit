@@ -7,9 +7,14 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceEntryRequirementsPanel;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceGeneralInfoPanel;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceTechnicalSpecsPanel;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
+
+import java.util.List;
 
 @Url("${interop.web.producer-e-service-list}/${eserviceId}/${descriptorId}")
 public interface ProducerEServiceDetailPage extends Page {
@@ -72,6 +77,57 @@ public interface ProducerEServiceDetailPage extends Page {
 
     @XPath("//main[not(//div[contains(@class, 'MuiSnackbar-root')]//div[contains(@class, 'MuiAlert-standardError') or contains(@class, 'MuiAlert-outlinedError')])]")
     Snackbar noErrorSnackbar();
+
+    //----------REDESIGN DETTAGLIO EROGATORE---------
+    String TAB_GENERAL_INFO = "Informazioni generali";
+    String TAB_TECHNICAL_SPECS = "Specifiche tecniche";
+    String TAB_ENTRY_REQUIREMENTS = "Requisiti di accesso";
+    String BTN_SUSPEND_VERSION = "Sospendi versione";
+    String BTN_CREATE_NEW_VERSION = "Crea nuova versione";
+    String BTN_CANCEL_ARCHIVING = "Annulla archiviazione e-service";
+
+    // Stato della versione nell'header (es. "attiva", "sospeso")
+    @XPath("(.//*[contains(@class, 'MuiChip-root')])[1]")
+    Chip versionStateChip();
+
+    @XPath(".//button[normalize-space()='" + BTN_SUSPEND_VERSION + "']")
+    Button suspendVersionButton();
+
+    @XPath(".//button[normalize-space()='" + BTN_CREATE_NEW_VERSION + "']")
+    Button createNewVersionButton();
+
+    @XPath(".//button[normalize-space()='" + BTN_CANCEL_ARCHIVING + "']")
+    Button cancelArchivingButton();
+
+    @XPath(".//button[@role='tab']")
+    List<Tabs.Tab> tabs();
+
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_GENERAL_INFO + "']")
+    Tabs.Tab generalInfoTab();
+
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_TECHNICAL_SPECS + "']")
+    Tabs.Tab technicalSpecsTab();
+
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_ENTRY_REQUIREMENTS + "']")
+    Tabs.Tab entryRequirementsTab();
+
+    // Pannello della tab attiva (i pannelli nascosti hanno l'attributo hidden)
+    @XPath(".//div[@role='tabpanel'][not(@hidden)]")
+    ProducerEServiceGeneralInfoPanel generalInfoPanel();
+
+    @XPath(".//div[@role='tabpanel'][not(@hidden)]")
+    ProducerEServiceTechnicalSpecsPanel technicalSpecsPanel();
+
+    @XPath(".//div[@role='tabpanel'][not(@hidden)]")
+    ProducerEServiceEntryRequirementsPanel entryRequirementsPanel();
+
+    default void openTechnicalSpecsTab() {
+        technicalSpecsTab().click();
+    }
+
+    default void openEntryRequirementsTab() {
+        entryRequirementsTab().click();
+    }
 
     @Override
     default void assertLoaded() {
