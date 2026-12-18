@@ -131,7 +131,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledOverviewDirect() {
@@ -153,7 +153,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledConsumersDirect() {
@@ -175,7 +175,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledConsumerDetailDirect() {
@@ -197,7 +197,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledSaturationDirect() {
@@ -219,7 +219,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledMonitoringSaturationDirect() {
@@ -241,7 +241,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledArchivingDirect() {
@@ -263,7 +263,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledMonitoringPurposesDirect() {
@@ -285,7 +285,7 @@ public class WebProducerDashboardFeatureFlagContractTest {
 
     @TestFactory
     @EnabledIfSystemProperty(named = "qa.producer-dashboard.expected-enabled", matches = "false")
-    @ApiMock(DashboardFlowMock.DisabledDashboardMock.class)
+    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
     @DisplayName("Accesso diretto negato con funzionalità disattivata")
     @Description("Con la funzionalità disattivata la route della dashboard non è accessibile nemmeno tramite URL diretto.")
     Stream<DynamicTest> disabledDashboardPurposesDirect() {

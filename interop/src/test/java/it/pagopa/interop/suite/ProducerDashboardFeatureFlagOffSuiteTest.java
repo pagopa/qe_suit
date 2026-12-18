@@ -1,5 +1,6 @@
 package it.pagopa.interop.suite;
 
+import it.pagopa.infrastructure.reporting.contract.lifecycle.GenerateContractReport;
 import it.pagopa.interop.suite.contract.WebSideNavContractTest;
 import it.pagopa.interop.suite.contract.producer_dashboard.BffProducerDashboardFeatureFlagContractTest;
 import it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardFeatureFlagContractTest;
@@ -14,6 +15,7 @@ import org.junit.platform.suite.api.Suite;
  * {@code @EnabledIfSystemProperty} is evaluated against the JVM system properties.
  */
 @Suite
+@GenerateContractReport
 @IncludeEngines({"junit-jupiter"})
 @SelectClasses({
         BffProducerDashboardFeatureFlagContractTest.class,
