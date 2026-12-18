@@ -20,6 +20,13 @@ public class AttributeUseCase {
         return attributeGateway.getAttribute(attributeRef);
     }
 
+    public Attribute getCertifiedAttributeByName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Attribute name is required");
+        }
+        return attributeGateway.getCertifiedAttributeByName(name);
+    }
+
     public Attribute createCertifiedAttribute() {
         String name = RandomUtils.randomAlphanumericName("certified-", 10);
         return createCertifiedAttribute("attribute-" + UUID.randomUUID() + "-CERTIFIED");

@@ -20,14 +20,17 @@ public interface ConsumerAgreementsListPage extends Page {
     @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
-    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Cerca per e-service']]")
+    @XPath(".//label[.='Cerca per e-service']/parent::div//input")
     Dropdown eServiceFilterInput();
 
-    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Cerca per erogatore']]")
+    @XPath(".//label[.='Cerca per erogatore']/parent::div//input")
     Dropdown providerFilterInput();
 
-    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//*[(self::label or self::span) and normalize-space()='Stato della richiesta']]")
+    @XPath(".//label[.='Stato della richiesta']/parent::div//input")
     Dropdown statusFilterInput();
+
+    @XPath(".//button[.='Cerca']")
+    Button searchButton();
 
     @XPath("//table")
     Table agreementsTable();

@@ -7,6 +7,7 @@ import it.pagopa.interop.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.interop.generated.openapi.clients.bff.api.AttributesApi;
 import it.pagopa.interop.generated.openapi.clients.bff.model.Attribute;
 import it.pagopa.interop.generated.openapi.clients.bff.model.AttributeSeed;
+import it.pagopa.interop.generated.openapi.clients.bff.model.Attributes;
 import it.pagopa.interop.generated.openapi.clients.bff.model.CreatedResource;
 import jakarta.annotation.Nonnull;
 import org.springframework.stereotype.Component;
@@ -35,6 +36,15 @@ public class BffAttributeRestClient extends RestClient {
         return execute(
                 () -> attributesApi.getAttributeById().attributeIdPath(attributeId).execute(Function.identity()),
                 Attribute.class
+        );
+    }
+
+    public TestChain<Attributes> getCertifiedAttributesByName(String name, int offset, int limit) {
+        return execute(
+                () -> attributesApi.getAttributes().qQuery(name)
+                        .kindsQuery("CERTIFIED").offsetQuery(offset).limitQuery(limit)
+                        .execute(Function.identity()),
+                Attributes.class
         );
     }
 

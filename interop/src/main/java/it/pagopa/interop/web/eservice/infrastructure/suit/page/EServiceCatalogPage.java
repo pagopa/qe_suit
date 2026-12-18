@@ -3,6 +3,8 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.*;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
@@ -31,6 +33,20 @@ public interface EServiceCatalogPage extends Page {
     // insieme al titolo h1 e al link "cerca tra tutti gli e-service". Usare pageDescriptionText() per il solo testo.
     @XPath(".//*[@data-testid='page-container-header']/parent::div")
     Label pageDescription();
+
+    @XPath(".//div[@role='tablist']")
+    Tabs eServiceTabs();
+
+    // Campi di ricerca
+    @XPath(".//label[@for='keyword']/parent::div[contains(@class,'MuiFormControl-root')]//input")
+    TextField searchByName();
+
+    @XPath(".//label[normalize-space()='Cerca per erogatore']/parent::div[contains(@class,'MuiFormControl-root')]//input")
+    Dropdown searchByProvider();
+
+    //Bottone di ricerca
+    @XPath(".//button[.='Cerca']")
+    Button searchButton();
 
     // Link nella descrizione che porta alla tab "Tutti gli e-service"
     @XPath(".//*[@data-testid='page-container-header']/parent::div/button[normalize-space()='" + DESCRIPTION_LINK + "']")
@@ -96,6 +112,30 @@ public interface EServiceCatalogPage extends Page {
     default void search(String name) {
         openAllEServicesTab();
         allEServicesPanel().search(name);
+    }
+
+    default void assertCardWithHeadingExists(String titleFirstRow, String titleSecondRow) {
+        boolean found = false;
+        for (EServiceCatalogCard card : allEServicesPanel().cards()) {
+            if (compareTruncatedValueWithFullValue(card.header().title().read(), titleFirstRow) &&
+                    compareTruncatedValueWithFullValue(card.header().subtitle().read(), titleSecondRow)) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            throw new AssertionError("No card found with the specified heading '" + titleFirstRow + "' and '" + titleSecondRow + "'");
+        }
+    }
+
+    default boolean compareTruncatedValueWithFullValue(String truncatedValue, String fullValue) {
+        String ellipsis = "...";
+        if (!truncatedValue.endsWith(ellipsis)) {
+            return truncatedValue.equalsIgnoreCase(fullValue);
+        }
+        return fullValue.toLowerCase().startsWith(
+                truncatedValue.substring(0, truncatedValue.length() - ellipsis.length()).toLowerCase()
+        );
     }
 
     /**

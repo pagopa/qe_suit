@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.application.context.LastApiResponseStore;
-import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.response.ApiResponse;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.template.action.ResponseFinalizer;
 import it.pagopa.infrastructure.template.action.strategy.PollingStrategy;
 import it.pagopa.interop.bff.eservice.application.BffEServiceCreationCommand;
@@ -18,6 +18,7 @@ import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
+import it.pagopa.interop.generated.openapi.clients.bff.model.EServiceArchivingSeed;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import it.pagopa.utils.FileUtils;
@@ -140,11 +141,29 @@ public class BffEServiceGateway implements EServiceGateway {
 
     @Override
     public void archiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
-        EServiceArchivingSeed payload = archivingSeed(gracePeriodDays);
+        restClient.scheduleArchiveEservice(eServiceRef.id(), archivingSeed(gracePeriodDays))
+                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .get();
+    }
 
+    @Override
+    public void tryToArchiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        EServiceArchivingSeed payload = archivingSeed(gracePeriodDays);
         restClient.scheduleArchiveEservice(eServiceRef.id(), payload)
                 .withoutPolling()
                 .get();
+    }
+
+    @Override
+    public void requestEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        var response = restClient.submitDelegatedEServiceArchiving(eServiceRef.id(), archivingSeed(gracePeriodDays))
+                .withoutPolling().getRaw();
+        if (!response.isSuccess()) {
+            String status = response instanceof ApiResponse apiResponse
+                    ? Integer.toString(apiResponse.getStatusCode()) : "unknown";
+            throw new IllegalStateException("Delegated archiving request for e-service "
+                    + eServiceRef.id() + " failed (HTTP " + status + ")");
+        }
     }
 
     @Override

@@ -20,4 +20,3 @@ public interface ProducerEServiceTemplateTenantsTab extends Component {
     @XPath(".//table")
     Table instancesTable();
 }
-

@@ -31,6 +31,12 @@ public interface ConsumerAgreementDetailsPage extends Page {
     @XPath(".//section[.//h2[normalize-space()='Informazioni generali']]")
     AgreementDetailsGeneralInfoSection generalInfoSection();
 
+    @XPath(".//p[.='Erogatore']/parent::div[contains(@class,'MuiBox-root')]/following-sibling::div[contains(@class,'MuiBox-root')]//p")
+    Label producerNameLabel();
+
+    @XPath(".//p[.='Fruitore']/parent::div[contains(@class,'MuiBox-root')]/following-sibling::div[contains(@class,'MuiBox-root')]//p")
+    Label consumerNameLabel();
+
     @XPath(".//section[.//h2[normalize-space()='Attributi Certificati']]")
     AgreementDetailsAttributesSection certifiedAttributesSection();
 

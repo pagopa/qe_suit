@@ -28,7 +28,7 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
     TextField nameFilterInput();
 
     @XPath(".//input[@role='combobox']")
-    TextField creatorFilterInput();
+    Dropdown creatorFilterInput();
 
     @XPath(".//div[normalize-space(.)='Cerca per nome']/button")
     Button searchButton();
@@ -55,4 +55,3 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
         );
     }
 }
-

@@ -38,6 +38,11 @@ public class WebAttributeGateway implements AttributeGateway {
     }
 
     @Override
+    public Attribute getCertifiedAttributeByName(String name) {
+        throw new UnsupportedOperationException("Certified attribute lookup by name is not supported on WEB");
+    }
+
+    @Override
     public Optional<Attribute> findAttributeByOriginAndCode(String origin, String code) {
         throw new UnsupportedOperationException("Not implemented yet");
     }
