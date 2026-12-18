@@ -44,7 +44,7 @@ class WebProducerEServiceTemplatesListPageContractTest {
 
     private static final String PAGE_TITLE = "I miei template e-service";
     private static final String PAGE_SUBTITLE =
-            "Gestisci ed eroga nuovi template di e-service da questa area dedicata.";
+            "Crea e condividi un template di e-service utile per casi d’uso ricorrenti.";
     private static final String CREATE_BUTTON_LABEL = "Crea nuovo";
     private static final String SEARCH_INPUT_LABEL = "Cerca per nome";
     private static final List<String> EXPECTED_COLUMN_HEADERS =
@@ -52,7 +52,6 @@ class WebProducerEServiceTemplatesListPageContractTest {
     private static final List<String> EXPECTED_BREADCRUMB_LABELS =
             List.of("Erogazione", "I miei template e-service");
     private static final String EXPECTED_FIRST_BREADCRUMB_HREF = "ui/it/erogazione";
-
 
     @TestFactory
     @DisplayName("Verify visual contract for producer e-service templates list page")

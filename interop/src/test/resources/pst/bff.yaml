@@ -1,5 +1,5 @@
 # PST configuration for the BFF codegen (execution generate-bff-client).
-# Status values mirror BffApiContractConfig#bffApiContractPolicy.
+# Baseline PST statuses; see pst-generator.md for known runtime differences.
 successStatus: 200
 
 scenarioStatus:
@@ -21,6 +21,14 @@ scenarioStatus:
   REPLACED_WITH_NIL_UUID: 400
   REPLACED_WITH_UNKNOWN_ENUM: 400
   REPLACED_WITH_URL_INJECTION: 403
+  REPLACED_WITH_EMAIL: 400
+  REPLACED_WITH_TAX_CODE: 400
+  REPLACED_WITH_VAT_CODE: 400
+  REPLACED_WITH_IBAN: 400
+  REPLACED_WITH_CREDIT_CARD: 400
+  REPLACED_WITH_PHONE_NUMBER: 400
+  REPLACED_WITH_CIE: 400
+  REPLACED_WITH_DRIVER_LICENSE: 400
 
 #operations:
 #  - createAgreement

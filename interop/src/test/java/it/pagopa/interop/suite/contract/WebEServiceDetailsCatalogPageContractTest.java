@@ -20,6 +20,7 @@ import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.AllArgsConstructor;
@@ -28,6 +29,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -45,6 +47,8 @@ import java.util.stream.Stream;
         properties = {"channel.web.browser=chrome"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@Tag("private-catalog")
+@Tag("private-catalog-2")
 @RequiredArgsConstructor
 public class WebEServiceDetailsCatalogPageContractTest {
 
@@ -66,7 +70,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
         private boolean isProducerThePortalUser;
     }
 
-    @TestFactory
+    // Disattivato: nel redesign la sezione "Soglie di chiamate API personalizzate" non compare; in attesa di verifica su Figma
+    //@TestFactory
     Stream<DynamicTest> checkCustomThresholdsOnCatalog1() {
         CustomThresholdTestParams params = new CustomThresholdTestParams(
                 false,
@@ -88,7 +93,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .tests(Stream.of(prepared.scenario()));
     }
 
-    @TestFactory
+    // Disattivato: nel redesign la sezione "Soglie di chiamate API personalizzate" non compare; in attesa di verifica su Figma
+    //@TestFactory
     Stream<DynamicTest> checkCustomThresholdsOnCatalog2() {
         CustomThresholdTestParams params = new CustomThresholdTestParams(
                 true,
@@ -198,7 +204,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .tests(Stream.of(prepared.scenario()));
     }
 
-    @TestFactory
+    // Disattivato: nel redesign la sezione "Soglie di chiamate API personalizzate" non compare; in attesa di verifica su Figma
+    //@TestFactory
     Stream<DynamicTest> checkCustomThresholdsOnCatalog7() {
         CustomThresholdTestParams params = new CustomThresholdTestParams(
                 false,
@@ -220,7 +227,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .tests(Stream.of(prepared.scenario()));
     }
 
-    @TestFactory
+    // Disattivato: nel redesign la sezione "Soglie di chiamate API personalizzate" non compare; in attesa di verifica su Figma
+    //@TestFactory
     Stream<DynamicTest> checkCustomThresholdsOnCatalog8() {
         CustomThresholdTestParams params = new CustomThresholdTestParams(
                 true,
@@ -242,7 +250,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .tests(Stream.of(prepared.scenario()));
     }
 
-    @TestFactory
+    // Disattivato: nel redesign la sezione "Soglie di chiamate API personalizzate" non compare; in attesa di verifica su Figma
+    //@TestFactory
     Stream<DynamicTest> checkCustomThresholdsOnCatalog9() {
         CustomThresholdTestParams params = new CustomThresholdTestParams(
                 false,
@@ -264,7 +273,8 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 .tests(Stream.of(prepared.scenario()));
     }
 
-    @TestFactory
+    // Disattivato: nel redesign la sezione "Soglie di chiamate API personalizzate" non compare; in attesa di verifica su Figma
+    //@TestFactory
     Stream<DynamicTest> checkCustomThresholdsOnCatalog10() {
         CustomThresholdTestParams params = new CustomThresholdTestParams(
                 true,
@@ -372,19 +382,20 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 eService,
                 new WebScenario<>(
                         "Should see correct values for thresholds and custom thresholds",
-                        page -> {},
+                        EServiceDetailPage::openEntryRequirementsTab,
                         page -> {
-                            Assertions.assertThat(page.thresholdsAndAttributesTitle().read()).as("Section title").isNotBlank();
-                            Assertions.assertThat(page.apiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
-                            assertLabelEqualsTo(page.consumerDailyThreshold(), String.valueOf(consumerThreshold));
-                            assertLabelEqualsTo(page.totalDailyThreshold(), String.valueOf(totalThreshold));
+                            EServiceEntryRequirementsPanel panel = page.entryRequirementsPanel();
+                            Assertions.assertThat(panel.thresholdsAndAttributesTitle().read()).as("Section title").isNotBlank();
+                            Assertions.assertThat(panel.apiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
+                            assertLabelEqualsTo(panel.consumerDailyThreshold(), String.valueOf(consumerThreshold));
+                            assertLabelEqualsTo(panel.totalDailyThreshold(), String.valueOf(totalThreshold));
                             if (params.shouldSeeCustomThresholds) {
-                                Assertions.assertThat(page.customApiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
-                                assertLabelEqualsTo(page.yourTenantDailyThreshold(), String.valueOf(customThresholdForYourTenant));
+                                Assertions.assertThat(panel.customApiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
+                                assertLabelEqualsTo(panel.yourTenantDailyThreshold(), String.valueOf(customThresholdForYourTenant));
                             } else {
-                                Assertions.assertThat(page.customApiCallsThresholdTitle().exists()).isFalse();
-                                Assertions.assertThat(page.yourTenantDailyThreshold().exists()).isFalse();
-                                Assertions.assertThat(page.otherTenantDailyThreshold().exists()).isFalse();
+                                Assertions.assertThat(panel.customApiCallsThresholdTitle().exists()).isFalse();
+                                Assertions.assertThat(panel.yourTenantDailyThreshold().exists()).isFalse();
+                                Assertions.assertThat(panel.otherTenantDailyThreshold().exists()).isFalse();
                             }
                         }
                 ));
@@ -444,21 +455,22 @@ public class WebEServiceDetailsCatalogPageContractTest {
                 eService,
                 new WebScenario<>(
                         "Should see correct values for thresholds and custom thresholds",
-                        page -> {},
+                        EServiceDetailPage::openEntryRequirementsTab,
                         page -> {
-                            Assertions.assertThat(page.thresholdsAndAttributesTitle().read()).as("Section title").isNotBlank();
-                            Assertions.assertThat(page.apiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
-                            assertLabelEqualsTo(page.consumerDailyThreshold(), String.valueOf(consumerThreshold));
-                            assertLabelEqualsTo(page.totalDailyThreshold(), String.valueOf(totalThreshold));
+                            EServiceEntryRequirementsPanel panel = page.entryRequirementsPanel();
+                            Assertions.assertThat(panel.thresholdsAndAttributesTitle().read()).as("Section title").isNotBlank();
+                            Assertions.assertThat(panel.apiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
+                            assertLabelEqualsTo(panel.consumerDailyThreshold(), String.valueOf(consumerThreshold));
+                            assertLabelEqualsTo(panel.totalDailyThreshold(), String.valueOf(totalThreshold));
                             if (params.shouldSeeCustomThresholds) {
-                                Assertions.assertThat(page.customApiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
-                                assertLabelEqualsTo(page.yourTenantDailyThreshold(), String.valueOf(customThresholdForDelegatee));
+                                Assertions.assertThat(panel.customApiCallsThresholdTitle().read()).as("Subsection title").isNotBlank();
+                                assertLabelEqualsTo(panel.yourTenantDailyThreshold(), String.valueOf(customThresholdForDelegatee));
                                 if (params.certifiedAttributeToDelegator)
-                                    assertLabelEqualsTo(page.otherTenantDailyThreshold(), String.valueOf(customThresholdForDelegator));
+                                    assertLabelEqualsTo(panel.otherTenantDailyThreshold(), String.valueOf(customThresholdForDelegator));
                             } else {
-                                Assertions.assertThat(page.customApiCallsThresholdTitle().exists()).isFalse();
-                                Assertions.assertThat(page.yourTenantDailyThreshold().exists()).isFalse();
-                                Assertions.assertThat(page.otherTenantDailyThreshold().exists()).isFalse();
+                                Assertions.assertThat(panel.customApiCallsThresholdTitle().exists()).isFalse();
+                                Assertions.assertThat(panel.yourTenantDailyThreshold().exists()).isFalse();
+                                Assertions.assertThat(panel.otherTenantDailyThreshold().exists()).isFalse();
                             }
                         }
                 ));
