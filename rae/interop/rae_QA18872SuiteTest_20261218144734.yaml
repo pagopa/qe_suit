@@ -37,7 +37,7 @@ ko:
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
     procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
-    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all'interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebConsumerAgreementDetailsPageContractTest::consumerAgreementDetailsPageContract::Consumer agreement
@@ -65,7 +65,7 @@ ko:
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
     procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
-    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all'interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebConsumerPurposeDetailsPageContractTest::consumerPurposeDetailsPageContract::Consumer purpose details
@@ -93,7 +93,7 @@ ko:
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
     procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
-    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all'interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
@@ -135,7 +135,7 @@ ko:
       at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$4(WebConsumerPurposesListPageContractTest.java:176)
       	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
     procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
-    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all'interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
@@ -163,7 +163,7 @@ ko:
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
     procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
-    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all'interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebProducerKeychainListPageContractTest::producerKeychainListPageContract::Producer keychain list page
@@ -257,7 +257,7 @@ ko:
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
     procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
-    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all'interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
   - id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
