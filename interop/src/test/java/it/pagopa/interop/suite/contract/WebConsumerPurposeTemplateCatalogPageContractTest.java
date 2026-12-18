@@ -238,9 +238,15 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
                                             .containsExactly(6, 9, 12, 15, 18, 21);
                                     page.rowsPerPageSelector().setSize(6);
 
-                                    softly.assertThat(page.pagination().exists())
-                                            .as("PAG-02: Pagination present when results exist")
-                                            .isTrue();
+                                    if (Integer.parseInt(resultsMatcher.group(1)) > 6) {
+                                        softly.assertThat(page.pagination().exists())
+                                                .as("PAG-02: Pagination present when more than 6 results exist")
+                                                .isTrue();
+                                    } else {
+                                        softly.assertThat(page.pagination().exists())
+                                                .as("PAG-02: Pagination absent when all results fit on one page")
+                                                .isFalse();
+                                    }
 
                                     // Fase 4 — Filtro sul Purpose Template creato & Verifica Card (GRD-01, CRD-01..CRD-06, FLT-09)
                                     page.nameFilter().fill(purposeTemplate.getTitle());
