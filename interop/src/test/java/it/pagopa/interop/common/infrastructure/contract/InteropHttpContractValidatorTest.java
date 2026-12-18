@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import it.pagopa.infrastructure.channel.CurrentChannel;
 import it.pagopa.infrastructure.context.InMemoryCurrentChannel;
 import it.pagopa.infrastructure.contract.http.HttpContractAuthentication;
+import it.pagopa.infrastructure.contract.http.HttpContractIdentity;
 import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
 import it.pagopa.infrastructure.contract.http.HttpContractStages;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
@@ -47,6 +48,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -111,6 +113,71 @@ class InteropHttpContractValidatorTest {
         assertThatNullPointerException().isThrownBy(() -> validator.as(null, UserRole.ADMIN));
         assertThatNullPointerException().isThrownBy(() -> validator.as(TENANT, (InteropRole) null));
         assertThatNullPointerException().isThrownBy(() -> validator.as(TENANT, (InteropActor) null));
+    }
+
+    @Test
+    void authorizationRolesAreResolvedLazilyAndCheckTheChannelForEachIdentity() {
+        channel.setCurrentChannel(Channel.BFF);
+        var validator = new InteropHttpContractValidator(delegate, session, Channel.BFF, channelProvider);
+        var stage = mock(HttpContractStages.AuthorizationApiCallsStage.class);
+        var identities = new ArrayList<HttpContractIdentity>();
+        when(delegate.authorization(any())).thenAnswer(invocation -> {
+            identities.addAll(invocation.<List<HttpContractIdentity>>getArgument(0));
+            return stage;
+        });
+
+        assertThat(validator.as(TENANT, List.of(UserRole.ADMIN, UserRole.SECURITY))).isSameAs(stage);
+        assertThat(identities).extracting(HttpContractIdentity::name)
+                .containsExactly(TENANT.name() + ":ADMIN", TENANT.name() + ":SECURITY");
+        verifyNoInteractions(session);
+
+        identities.get(0).authentication().authenticate();
+        verify(session).set(UserRole.ADMIN, TENANT);
+
+        channel.setCurrentChannel(Channel.M2M_V3);
+        assertThatThrownBy(identities.get(1).authentication()::authenticate)
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("Expected channel BFF");
+        verifyNoMoreInteractions(session);
+
+        channel.setCurrentChannel(Channel.BFF);
+        identities.get(1).authentication().authenticate();
+        verify(session).set(UserRole.SECURITY, TENANT);
+    }
+
+    @Test
+    void authorizationStreamIsMaterializedWithoutAuthenticating() {
+        channel.setCurrentChannel(Channel.BFF);
+        var validator = new InteropHttpContractValidator(delegate, session, Channel.BFF, channelProvider);
+        var stage = mock(HttpContractStages.AuthorizationApiCallsStage.class);
+        var identities = new ArrayList<HttpContractIdentity>();
+        when(delegate.authorization(any())).thenAnswer(invocation -> {
+            identities.addAll(invocation.<List<HttpContractIdentity>>getArgument(0));
+            return stage;
+        });
+
+        assertThat(validator.as(TENANT, Stream.of(UserRole.VIEWER, UserRole.SUPPORT))).isSameAs(stage);
+        assertThat(identities).extracting(HttpContractIdentity::name)
+                .containsExactly(TENANT.name() + ":VIEWER", TENANT.name() + ":SUPPORT");
+        verifyNoInteractions(session);
+
+        identities.get(0).authentication().authenticate();
+        identities.get(1).authentication().authenticate();
+        verify(session).set(UserRole.VIEWER, TENANT);
+        verify(session).set(UserRole.SUPPORT, TENANT);
+    }
+
+    @Test
+    void authorizationNullRolesFailAtDeclaration() {
+        var validator = new InteropHttpContractValidator(delegate, session, Channel.BFF, channelProvider);
+        assertThatNullPointerException().isThrownBy(() -> validator.as(null, List.of(UserRole.ADMIN)));
+        assertThatNullPointerException().isThrownBy(() ->
+                validator.as(TENANT, (List<InteropRole>) null));
+        assertThatNullPointerException().isThrownBy(() ->
+                validator.as(TENANT, (Stream<InteropRole>) null));
+        assertThatNullPointerException().isThrownBy(() ->
+                validator.as(TENANT, java.util.Arrays.asList(UserRole.ADMIN, null)));
+        verifyNoInteractions(delegate, session);
     }
 
     @Test
@@ -219,7 +286,7 @@ class InteropHttpContractValidatorTest {
                 BffCertifiedDiscreteAttributeContractTest.class, BffClientContractTest.class,
                 BffDeclaredAttributeContractTest.class, BffDelegationContractTest.class,
                 BffEServiceContractTest.class, BffEServiceTemplateContractTest.class,
-                BffProducerKeychainContractTest.class, BffPurposeContractTest.class,
+                BffProducerDashboardAuthorizationContractTest.class, BffProducerKeychainContractTest.class, BffPurposeContractTest.class,
                 BffPurposeTemplateContractTest.class, BffVerifiedAttributeContractTest.class);
         var m2mTests = List.of(M2Mv3AgreementContractTest.class, M2Mv3EServiceTemplateInterfaceContractTest.class);
         bffTests.forEach(test -> assertValidatorQualifier(test, "bffInteropHttpContractValidator"));
