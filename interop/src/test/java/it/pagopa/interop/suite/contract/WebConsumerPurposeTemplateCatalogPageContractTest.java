@@ -49,7 +49,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         },
         properties = {
                 "channel.web.browser=chrome",
-                "channel.web.headless=false"
+                "channel.web.headless=true"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
