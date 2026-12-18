@@ -114,8 +114,8 @@ public class WebConsumerMyPurposeTemplateDetailsPageContractTest {
                                 page -> {
                                 },
                                 page -> assertSoftly(softly -> {
-//                                    assertNavigationHeaderAndTabs(softly, page, purposeTemplate);
-//                                    assertDetailsTab(softly, page, purposeTemplate);
+                                    assertNavigationHeaderAndTabs(softly, page, purposeTemplate);
+                                    assertDetailsTab(softly, page, purposeTemplate);
                                     assertUpdateMetadataDrawer(softly, page, purposeTemplate);
                                     assertLinkedResourcesTab(softly, page, eService);
                                     assertRiskAnalysisTab(softly, page);
