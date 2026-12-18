@@ -21,8 +21,6 @@ import it.pagopa.interop.generated.openapi.clients.bff.model.SaturationSortBy;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
-import org.junit.jupiter.api.parallel.Execution;
-import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -47,7 +45,6 @@ import static it.pagopa.interop.bff.infrastructure.config.BffApiContractConfig.D
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @Tag("producer-dashboard")
 @Tag("authorization")
-@Execution(ExecutionMode.SAME_THREAD)
 public class BffProducerDashboardAuthorizationContractTest {
 
     // All six roles have configured users for this tenant.
@@ -74,89 +71,101 @@ public class BffProducerDashboardAuthorizationContractTest {
         this.interopJourney = interopJourney;
     }
 
+    // Factory names match the BFF operationIds, as required by contract reporting.
     @TestFactory
-    Stream<DynamicTest> dashboardAuthorization() {
-        // Prepare the fixtures once for both groups. Each supplier then creates a fresh
-        // API operation only after authentication with the role under test.
-        var subscribed = subscribedFixture();
-        var archiving = archivingFixture();
-        var calls = dashboardApiCalls(subscribed, archiving);
+    Stream<DynamicTest> getProducerDashboard() {
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerDashboard());
+    }
 
+    @TestFactory
+    Stream<DynamicTest> getProducerDashboardArchiving() {
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerDashboardArchiving()
+                .offsetQuery(OFFSET).limitQuery(LIMIT));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerDashboardSaturation() {
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerDashboardSaturation()
+                .offsetQuery(OFFSET).limitQuery(LIMIT)
+                .sortByQuery(SaturationSortBy.PERCENTAGE_DESC.getValue()));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerDashboardConsumers() {
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerDashboardConsumers()
+                .offsetQuery(OFFSET).limitQuery(LIMIT)
+                .sortByQuery(ProducerConsumersSortBy.NAME_ASC.getValue()));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerDashboardConsumer() {
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerDashboardConsumer()
+                .consumerIdPath(CONSUMER.getOrganizationId())
+                .offsetQuery(OFFSET).limitQuery(LIMIT)
+                .sortByQuery(ConsumerEServicesSortBy.NAME_ASC.getValue()));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerEServiceMonitoring() {
+        var subscribed = subscribedFixture();
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerEServiceMonitoring()
+                .eserviceIdPath(subscribed.eserviceId())
+                .descriptorIdPath(subscribed.descriptorId()));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerEServiceMonitoringArchiving() {
+        var archiving = archivingFixture();
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerEServiceMonitoringArchiving()
+                .eserviceIdPath(archiving.eserviceId())
+                .offsetQuery(OFFSET).limitQuery(LIMIT));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerEServiceMonitoringSaturation() {
+        var subscribed = subscribedFixture();
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerEServiceMonitoringSaturation()
+                .eserviceIdPath(subscribed.eserviceId())
+                .descriptorIdPath(subscribed.descriptorId())
+                .offsetQuery(OFFSET).limitQuery(LIMIT)
+                .sortByQuery(SaturationSortBy.PERCENTAGE_DESC.getValue()));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerEServiceMonitoringArchivingAgreements() {
+        var archiving = archivingFixture();
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerEServiceMonitoringArchivingAgreements()
+                .eserviceIdPath(archiving.eserviceId())
+                .descriptorIdPath(archiving.descriptorId())
+                .offsetQuery(OFFSET).limitQuery(LIMIT)
+                .sortByQuery(DateNameSortBy.DATE_DESC.getValue()));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> getProducerEServiceMonitoringConsumerPurposes() {
+        var subscribed = subscribedFixture();
+        return authorizationTests(() -> apiClient.producersDashboard().getProducerEServiceMonitoringConsumerPurposes()
+                .eserviceIdPath(subscribed.eserviceId())
+                .descriptorIdPath(subscribed.descriptorId())
+                .consumerIdPath(CONSUMER.getOrganizationId())
+                .offsetQuery(OFFSET).limitQuery(LIMIT)
+                .sortByQuery(DateNameSortBy.DATE_DESC.getValue())
+                .statesQuery(PurposeVersionState.ACTIVE.getValue(), PurposeVersionState.SUSPENDED.getValue())
+                .includeArchivedQuery(false));
+    }
+
+    // The supplier creates a fresh API operation only after authentication with the role under test.
+    private Stream<DynamicTest> authorizationTests(Supplier<?> call) {
         return Stream.concat(
                 validator.as(PRODUCER, ALLOWED_ROLES)
-                        .apiCalls(calls)
+                        .apiCalls(call)
                         .expectedStatus(DEFAULT_SUCCESS_STATUS_CODE)
                         .tests(),
                 validator.as(PRODUCER, FORBIDDEN_ROLES)
-                        .apiCalls(calls)
+                        .apiCalls(call)
                         .expectedStatus(403)
                         .tests()
         );
-    }
-
-    /**
-     * Order follows BffProducerDashboardContractTest: api#1 through api#10.
-     * Path and query parameters are valid for the selected producer and fixture.
-     */
-    private Supplier<?>[] dashboardApiCalls(DashboardFixture subscribed, DashboardFixture archiving) {
-        return new Supplier<?>[]{
-                // api#1 - Overview
-                () -> apiClient.producersDashboard().getProducerDashboard(),
-
-                // api#2 - Overview archiving
-                () -> apiClient.producersDashboard().getProducerDashboardArchiving()
-                        .offsetQuery(OFFSET).limitQuery(LIMIT),
-
-                // api#3 - Overview saturation
-                () -> apiClient.producersDashboard().getProducerDashboardSaturation()
-                        .offsetQuery(OFFSET).limitQuery(LIMIT)
-                        .sortByQuery(SaturationSortBy.PERCENTAGE_DESC.getValue()),
-
-                // api#4 - Overview consumers
-                () -> apiClient.producersDashboard().getProducerDashboardConsumers()
-                        .offsetQuery(OFFSET).limitQuery(LIMIT)
-                        .sortByQuery(ProducerConsumersSortBy.NAME_ASC.getValue()),
-
-                // api#5 - Consumer detail
-                () -> apiClient.producersDashboard().getProducerDashboardConsumer()
-                        .consumerIdPath(CONSUMER.getOrganizationId())
-                        .offsetQuery(OFFSET).limitQuery(LIMIT)
-                        .sortByQuery(ConsumerEServicesSortBy.NAME_ASC.getValue()),
-
-                // api#6 - Monitoring
-                () -> apiClient.producersDashboard().getProducerEServiceMonitoring()
-                        .eserviceIdPath(subscribed.eserviceId())
-                        .descriptorIdPath(subscribed.descriptorId()),
-
-                // api#7 - Monitoring archiving
-                () -> apiClient.producersDashboard().getProducerEServiceMonitoringArchiving()
-                        .eserviceIdPath(archiving.eserviceId())
-                        .offsetQuery(OFFSET).limitQuery(LIMIT),
-
-                // api#8 - Monitoring saturation
-                () -> apiClient.producersDashboard().getProducerEServiceMonitoringSaturation()
-                        .eserviceIdPath(subscribed.eserviceId())
-                        .descriptorIdPath(subscribed.descriptorId())
-                        .offsetQuery(OFFSET).limitQuery(LIMIT)
-                        .sortByQuery(SaturationSortBy.PERCENTAGE_DESC.getValue()),
-
-                // api#9 - Monitoring archiving agreements
-                () -> apiClient.producersDashboard().getProducerEServiceMonitoringArchivingAgreements()
-                        .eserviceIdPath(archiving.eserviceId())
-                        .descriptorIdPath(archiving.descriptorId())
-                        .offsetQuery(OFFSET).limitQuery(LIMIT)
-                        .sortByQuery(DateNameSortBy.DATE_DESC.getValue()),
-
-                // api#10 - Monitoring consumer purposes
-                () -> apiClient.producersDashboard().getProducerEServiceMonitoringConsumerPurposes()
-                        .eserviceIdPath(subscribed.eserviceId())
-                        .descriptorIdPath(subscribed.descriptorId())
-                        .consumerIdPath(CONSUMER.getOrganizationId())
-                        .offsetQuery(OFFSET).limitQuery(LIMIT)
-                        .sortByQuery(DateNameSortBy.DATE_DESC.getValue())
-                        .statesQuery(PurposeVersionState.ACTIVE.getValue(), PurposeVersionState.SUSPENDED.getValue())
-                        .includeArchivedQuery(false)
-        };
     }
 
     private DashboardFixture subscribedFixture() {
