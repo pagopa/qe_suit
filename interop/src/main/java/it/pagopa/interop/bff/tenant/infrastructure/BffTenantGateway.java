@@ -1,7 +1,5 @@
 package it.pagopa.interop.bff.tenant.infrastructure;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import it.pagopa.application.context.LastApiResponseStore;
 import it.pagopa.infrastructure.response.ApiResponse;
 import it.pagopa.infrastructure.template.action.TestChain;
@@ -15,6 +13,7 @@ import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.tenant.application.TenantGateway;
 import it.pagopa.interop.generated.openapi.clients.bff.model.Tenant;
 import it.pagopa.interop.generated.openapi.clients.bff.model.TenantContactSeed;
+import it.pagopa.interop.generated.openapi.clients.bff.model.TenantDelegatedFeaturesFlagsUpdateSeed;
 import it.pagopa.interop.generated.openapi.clients.bff.model.UpdateVerifiedTenantAttributeSeed;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +23,8 @@ import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Service
 @RequiredArgsConstructor
@@ -195,6 +196,7 @@ public class BffTenantGateway implements TenantGateway {
     public boolean supports(Channel delimiter) {
         return delimiter == Channel.BFF;
     }
+
     @Override
     public void attemptVerifiedAttributeExpirationUpdate(TenantRef tenantRef, AttributeRef attributeRef, OffsetDateTime expirationDate) {
         var payload = new UpdateVerifiedTenantAttributeSeed().expirationDate(expirationDate.toString());
@@ -248,5 +250,24 @@ public class BffTenantGateway implements TenantGateway {
         var command = bffCommand(requestFactory.assignVerifiedAttributeCommand(attributeRef, agreementRef)
                 .expirationDate(expirationDate.toString()), BffAssignVerifiedAttributeCommand.class);
         restClient.verifyVerifiedAttribute(tenantRef.id(), command.getBffPayload()).withoutPolling();
+    }
+
+    private static boolean isProducerDelegationEnabled(Tenant tenant) {
+        return tenant.getFeatures().stream().anyMatch(feature -> feature.getDelegatedProducer() != null);
+    }
+
+    private static boolean isConsumerDelegationEnabled(Tenant tenant) {
+        return tenant.getFeatures().stream().anyMatch(feature -> feature.getDelegatedConsumer() != null);
+    }
+
+    @Override
+    public void ensureConsumerDelegationEnabled(TenantRef tenantRef) {
+        Tenant tenant = restClient.getTenant(tenantRef.id()).withoutPolling().assertStatusCode(200).get();
+        if (isConsumerDelegationEnabled(tenant)) return;
+        executeWithPolling(restClient.updateDelegatedFeatures(new TenantDelegatedFeaturesFlagsUpdateSeed()
+                .isDelegatedProducerFeatureEnabled(isProducerDelegationEnabled(tenant))
+                .isDelegatedConsumerFeatureEnabled(true)));
+        restClient.getTenant(tenantRef.id()).withPolling(response -> response.isSuccess()
+                && isConsumerDelegationEnabled(response.as(Tenant.class))).get();
     }
 }

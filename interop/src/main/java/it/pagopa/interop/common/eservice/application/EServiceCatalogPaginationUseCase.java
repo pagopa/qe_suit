@@ -3,6 +3,7 @@ package it.pagopa.interop.common.eservice.application;
 import it.pagopa.interop.common.eservice.application.command.SearchEServiceCatalogCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceCatalog;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,26 @@ public class EServiceCatalogPaginationUseCase {
 
     public List<EServiceCatalog> searchPages(SearchEServiceCatalogCommand command) {
         return searchPages(command, catalog.search(command));
+    }
+
+    /**
+     * Ripete la ricerca su tutte le pagine finché tra i risultati compare la raccolta con il nome indicato.
+     * Una scansione incoerente (totale cambiato tra le pagine durante l'indicizzazione) viene ritentata.
+     */
+    public List<EServiceCatalog> awaitCollection(SearchEServiceCatalogCommand command, String collectionName) {
+        return PollingUtils.pollUntil(
+                () -> {
+                    try {
+                        return searchPages(command);
+                    } catch (IllegalStateException inconsistentScan) {
+                        return List.<EServiceCatalog>of();
+                    }
+                },
+                pages -> pages.stream()
+                        .flatMap(page -> page.getResults().stream())
+                        .anyMatch(entry -> collectionName.equals(entry.getName())),
+                "Raccolta '" + collectionName + "' non presente nei risultati del catalogo"
+        );
     }
 
     public List<EServiceCatalog> searchPages(
