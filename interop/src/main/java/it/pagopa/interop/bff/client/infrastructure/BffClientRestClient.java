@@ -37,6 +37,13 @@ public class BffClientRestClient extends RestClient {
         );
     }
 
+    public TestChain<PublicKey> getClientKey(UUID clientId, String keyId) {
+        return execute(
+                () -> clientsApi.getClientKeyById().clientIdPath(clientId).keyIdPath(keyId).execute(Function.identity()),
+                PublicKey.class
+        );
+    }
+
     public TestChain<CompactUser> getClientUsers(UUID clientId) {
         return execute(
                 () -> clientsApi.getClientUsers().clientIdPath(clientId).execute(Function.identity()),

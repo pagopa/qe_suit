@@ -2,6 +2,7 @@ package it.pagopa.infrastructure.contract.browser;
 
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.domain.Page;
+import org.opentest4j.TestAbortedException;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -38,16 +39,29 @@ final class WebContractRuntimeCaseExecutor {
 
         WebPresentationGateway gateway = webPresentationGatewayProvider.get();
 
+        Throwable primary = null;
         try {
             P page = gateway.bind(pageType);
 
             page.navigateTo(pathParams);
             page.assertLoaded();
 
-            scenario.action().accept(page);
-            scenario.assertion().accept(page);
+            scenario.action().accept(page, gateway);
+            scenario.assertion().accept(page, gateway);
+        } catch (RuntimeException | Error failure) {
+            primary = failure;
+            throw failure;
         } finally {
-            gateway.close();
+            try { gateway.close(); }
+            catch (RuntimeException | Error cleanup) {
+                if (primary == null) throw cleanup;
+                // An assumption failure must not mask a teardown or mock quality-gate failure.
+                if (primary instanceof TestAbortedException) {
+                    if (primary != cleanup) cleanup.addSuppressed(primary);
+                    throw cleanup;
+                }
+                if (primary != cleanup) primary.addSuppressed(cleanup);
+            }
         }
     }
 }
