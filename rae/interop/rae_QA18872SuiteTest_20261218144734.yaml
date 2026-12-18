@@ -184,8 +184,8 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 4 more
-    procedure: Il test è stato rieseguito in locale ed è andato a buon fine.
-    result: Nessun errore rilevato.
+    procedure: 'Il test è stato rieseguito in locale ed è andato a buon fine.'
+    result: 'Nessun errore rilevato.'
     link_prod_bug: ''
     link_suite_bug: ''
     matching:
@@ -205,14 +205,13 @@ ko:
       	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
       	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
       	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-    procedure: Per individuare la causa dell'errore il componente PageSize è stato analizzato ed è stata verificata
-      la bontà dell'XPATH definito con quello in HTML.
+    procedure: 'Per individuare la causa dell errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell XPATH definito con quello in HTML.'
     result: 'La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. A valle dell
-       aggiornamento del componente l''errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento
+       aggiornamento del componente l errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento
        dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella:
        java.lang.AssertionError: [ Purpose cell value at row 1 ] Expecting not blank but was: '
     link_prod_bug: ''
-    link_suite_bug: https://pagopa.atlassian.net/browse/QA-20147
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
     matching:
       status: pending_confirmation
       source_rae: rae_QA18872SuiteTest_20261215141137.yaml
@@ -312,11 +311,10 @@ ko:
           "Portachiavi erogatore"]]
       
       	at it.pagopa.interop.suite.contract.WebSideNavContractTest.lambda$sideNavMustShowExpectedEntriesForAdmin$1(WebSideNavContractTest.java:69)
-    procedure: Il test è stato rieseguito in locale ed è emerso un refuso. Il refuso è stato corretto nel branch della
-      run.
-    result: La riesecuzione del test corretto ha dato esito positivo.
+    procedure: 'Il test è stato rieseguito in locale ed è emerso un refuso. Il refuso è stato corretto nel branch della run.'
+    result: 'La riesecuzione del test corretto ha dato esito positivo.'
     link_prod_bug: ''
-    link_suite_bug: https://pagopa.atlassian.net/browse/QA-20148
+    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20148'
     matching:
       status: pending_confirmation
       source_rae: rae_QA18872SuiteTest_20261215141137.yaml
