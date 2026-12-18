@@ -36,7 +36,7 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
-    procedure: 'Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/aderente/deleghe/f91fe413-9f4f-4d89-ac67-37e6540050f2'
+    procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/aderente/deleghe/f91fe413-9f4f-4d89-ac67-37e6540050f2'
     result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
     link_prod_bug: ''
     link_suite_bug: ''
@@ -64,7 +64,7 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
-    procedure: 'Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/richieste/3b738a05-33da-4a00-9484-0cfe877f42a2'
+    procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/richieste/3b738a05-33da-4a00-9484-0cfe877f42a2'
     result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
     link_prod_bug: ''
     link_suite_bug: ''
@@ -92,7 +92,7 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
-    procedure: 'Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/finalita/322d61aa-e01a-4d92-9dbb-b312810e003c'
+    procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/finalita/322d61aa-e01a-4d92-9dbb-b312810e003c'
     result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
     link_prod_bug: ''
     link_suite_bug: ''
@@ -120,7 +120,7 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
-    procedure: 'Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/richieste/c833c889-bbb8-42a4-86db-5464dc7fb46e'
+    procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/richieste/c833c889-bbb8-42a4-86db-5464dc7fb46e'
     result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
     link_prod_bug: ''
     link_suite_bug: ''
@@ -148,7 +148,7 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 10 more
-    procedure: 'Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/finalita/44e4678c-cd20-490b-aa00-f21905647f64'
+    procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/finalita/44e4678c-cd20-490b-aa00-f21905647f64'
     result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
     link_prod_bug: ''
     link_suite_bug: ''
