@@ -54,7 +54,7 @@ Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleator
 
 **PROCEDURE**
 
-Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/aderente/deleghe/f91fe413-9f4f-4d89-ac67-37e6540050f2
+Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/aderente/deleghe/f91fe413-9f4f-4d89-ac67-37e6540050f2
 
 **ERROR LOG**
 
@@ -94,7 +94,7 @@ Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleator
 
 **PROCEDURE**
 
-Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/richieste/3b738a05-33da-4a00-9484-0cfe877f42a2
+Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/richieste/3b738a05-33da-4a00-9484-0cfe877f42a2
 
 **ERROR LOG**
 
@@ -134,7 +134,7 @@ Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleator
 
 **PROCEDURE**
 
-Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/finalita/322d61aa-e01a-4d92-9dbb-b312810e003c
+Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/finalita/322d61aa-e01a-4d92-9dbb-b312810e003c
 
 **ERROR LOG**
 
@@ -174,7 +174,7 @@ Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleator
 
 **PROCEDURE**
 
-Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/richieste/c833c889-bbb8-42a4-86db-5464dc7fb46e
+Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/richieste/c833c889-bbb8-42a4-86db-5464dc7fb46e
 
 **ERROR LOG**
 
@@ -214,7 +214,7 @@ Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleator
 
 **PROCEDURE**
 
-Verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/finalita/44e4678c-cd20-490b-aa00-f21905647f64
+Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/finalita/44e4678c-cd20-490b-aa00-f21905647f64
 
 **ERROR LOG**
 
