@@ -1,4 +1,4 @@
-package it.pagopa.ndc.web.infrastructure.component;
+package it.pagopa.ndc.web.infrastructure.component.utilitybar;
 
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.domain.Component;
