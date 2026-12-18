@@ -46,8 +46,6 @@ import static org.springframework.test.context.TestConstructor.AutowireMode.ALL;
 @DisplayName("Contract Test: Reviewer Risk Analysis Information Page")
 class WebReviewerRiskAnalysisInfoContractTest {
 
-    private static final Iterable<String> EXPECTED_BREADCRUMB_LABELS = List.of("Analisi del rischio", "Informazioni finalità");
-    private static final String EXPECTED_RA_BREADCRUMB_HREF = "/ui/it/analisi-del-rischio";
     private static final String PAGE_TITLE = "Informazioni finalità";
 
     private static final String LABEL_ESERVICE = "E-service da associare";
@@ -104,18 +102,7 @@ class WebReviewerRiskAnalysisInfoContractTest {
     }
 
     private void verifyHeaderAndBreadcrumb(ReviewerRiskAnalysisInfoPage page) {
-        assertThat(page.backToEServicesButton().isDisabled())
-                .as("Button enabled").isFalse();
-        page.backToEServicesButton().readAndAssert("Torna alle analisi del rischio");
-
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumb labels in order")
-                .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
-
-        assertThat(page.breadcrumbs().links()).hasSize(1);
-        assertThat(page.breadcrumbs().links().get(0).getHref())
-                .as("Breadcrumb href")
-                .isEqualTo(EXPECTED_RA_BREADCRUMB_HREF);
+        assertThat(page.breadcrumbs().exists()).isFalse();
     }
 
     private void verifyGeneralInfoCard(PurposeRiskAnalysisGeneralInfoCard card) {

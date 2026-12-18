@@ -684,7 +684,7 @@ public class WebMyEServiceApiClientDetailPageContractTest {
                     .as("%s table empty state row has single merged cell", tableName)
                     .hasSize(1);
             if (cells.size() == 1) {
-                softly.assertThat(table.tBody().rows().get(0).cells().get(0).exists(FindPolicy.VISIBLE))
+                softly.assertThat(table.tBody().rows().get(0).cellComponents().get(0).exists(FindPolicy.VISIBLE))
                         .as("%s table empty state message visible", tableName)
                         .isTrue();
                 softly.assertThat(cells.get(0).trim())
