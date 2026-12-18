@@ -4,6 +4,9 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
+import it.pagopa.interop.common.kernel.context.AuthSession;
+import it.pagopa.interop.common.kernel.domain.Delegation;
+import it.pagopa.interop.common.kernel.domain.Tenant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +19,7 @@ import static it.pagopa.interop.common.eservice.domain.EServiceDescriptorState.*
 public class EServiceArchivingUseCase {
     private final EServiceUseCase services;
     private final EServiceDescriptorUseCase descriptors;
+    private final AuthSession session;
 
     public void archiveEntireEService(EService eService) {
         List<EServiceDescriptor> current = eService.getDescriptors().stream()
@@ -35,7 +39,12 @@ public class EServiceArchivingUseCase {
                             + latest.getState());
         }
 
-        services.archiveEService(eService, GracePeriodDays.NUMBER_60);
+        Delegation delegation = latest.getDelegation();
+        if (delegation == null) {
+            services.archiveEService(eService, GracePeriodDays.NUMBER_60);
+        } else {
+            archiveDelegatedEService(eService, delegation);
+        }
         for (EServiceDescriptor descriptor : current) {
             EServiceDescriptorState expected = archivingState(descriptor.getState());
             EServiceDescriptor actual = descriptors.awaitState(eService, descriptor, expected);
@@ -43,6 +52,19 @@ public class EServiceArchivingUseCase {
                 throw new IllegalStateException("Expected descriptor " + descriptor.getId()
                         + " in state " + expected + " but was " + actual.getState());
             }
+        }
+    }
+
+    private void archiveDelegatedEService(EService eService, Delegation delegation) {
+        Tenant delegate = Tenant.fromOrganizationId(delegation.getDelegate().getId());
+        Tenant delegator = Tenant.fromOrganizationId(delegation.getDelegator().getId());
+        // The descriptor is freshly read from the owner perspective. Keep the original
+        // session for the subsequent descriptor checks, including on failure.
+        try (var ignored = session.snapshot()) {
+            session.set(delegate);
+            services.submitDelegatedEServiceArchiving(eService, GracePeriodDays.NUMBER_60);
+            session.set(delegator);
+            services.approveDelegatedEServiceArchiving(eService);
         }
     }
 

@@ -6,8 +6,6 @@ import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.interop.generated.openapi.clients.bff.ApiClient;
 import it.pagopa.interop.generated.openapi.clients.bff.api.AgreementsApi;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
-import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipart;
-import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 import org.springframework.stereotype.Component;
@@ -79,6 +77,15 @@ public class BffAgreementRestClient extends RestClient {
         );
     }
 
+    public TestChain<Agreement> upgrade(UUID agreementId) {
+        return execute(
+                () -> agreementsApi.upgradeAgreement().agreementIdPath(agreementId)
+                        .reqSpec(reqSpec -> reqSpec.setContentType("application/json"))
+                        .execute(Function.identity()),
+                Agreement.class
+        );
+    }
+
     public TestChain<Agreement> unsuspend(@Nonnull UUID agreementId, @Nullable UUID delegationId) {
         var payload = new DelegationRef().delegationId(delegationId);
         return execute(
@@ -96,7 +103,7 @@ public class BffAgreementRestClient extends RestClient {
                         .nameForm(name).prettyNameForm(prettyName)
                         .reqSpec(reqSpec -> reqSpec.addMultiPart("doc", document, "application/octet-stream"))
                         .execute(Function.identity()),
-            byte[].class
+                byte[].class
         );
     }
 
