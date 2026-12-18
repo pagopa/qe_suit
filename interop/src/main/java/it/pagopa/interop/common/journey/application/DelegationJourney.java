@@ -22,6 +22,11 @@ public interface DelegationJourney<SELF extends DelegationJourney<SELF>> extends
 
     SELF approveConsumerDelegation(DelegationRef delegationRef);
 
+    /**
+     * Approva la delega in erogazione come utente corrente (il delegato, impostato con withProducer/withConsumer).
+     */
+    SELF approveProducerDelegation(DelegationRef delegationRef);
+
     SELF setUpProducerDelegation(ProducerDelegationSetupCommand command);
 
     SELF revokeProducerDelegationAsDelegator(DelegationRef delegationRef, Tenant delegator);
