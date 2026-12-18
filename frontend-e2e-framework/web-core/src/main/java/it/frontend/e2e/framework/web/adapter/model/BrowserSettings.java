@@ -4,8 +4,8 @@ import it.frontend.e2e.framework.web.adapter.enums.Browser;
 
 import java.util.List;
 
-public record BrowserSettings(Browser browser, boolean headless, String downloadDirectory, List<String> arguments,
-                              WebWaitSettings waits, boolean bidiEnabled) {
+public record BrowserSettings(Browser browser, boolean headless, String downloadDirectory, List<String> arguments, WebWaitSettings waits,
+                              boolean bidiEnabled) {
     public BrowserSettings {
         browser = browser == null ? Browser.CHROME : browser;
         downloadDirectory = downloadDirectory == null ? "target/downloads" : downloadDirectory;
@@ -13,21 +13,16 @@ public record BrowserSettings(Browser browser, boolean headless, String download
         waits = waits == null ? WebWaitSettings.defaults() : waits;
     }
 
-    public BrowserSettings(Browser browser, boolean headless, String downloadDirectory, List<String> arguments,
-                           WebWaitSettings waits) {
-        this(browser, headless, downloadDirectory, arguments, waits, false);
-    }
-
     public BrowserSettings(Browser browser, boolean headless, List<String> arguments, WebWaitSettings waits) {
-        this(browser, headless, null, arguments, waits);
-    }
-
-    public BrowserSettings(Browser browser, boolean headless, List<String> arguments) {
-        this(browser, headless, null, arguments, WebWaitSettings.defaults());
+        this(browser, headless, null, arguments, waits, false);
     }
 
     public BrowserSettings withBiDiEnabled(boolean enabled) {
         return new BrowserSettings(browser, headless, downloadDirectory, arguments, waits, enabled);
+    }
+
+    public BrowserSettings(Browser browser, boolean headless, List<String> arguments) {
+        this(browser, headless, null, arguments, WebWaitSettings.defaults(), false);
     }
 
     public static BrowserSettings defaults() {
@@ -39,6 +34,6 @@ public record BrowserSettings(Browser browser, boolean headless, String download
     }
 
     public static BrowserSettings of(String browserName, boolean headless, String downloadDirectory, List<String> arguments, WebWaitSettings waits) {
-        return new BrowserSettings(Browser.from(browserName), headless, downloadDirectory, arguments, waits);
+        return new BrowserSettings(Browser.from(browserName), headless, downloadDirectory, arguments, waits, false);
     }
 }

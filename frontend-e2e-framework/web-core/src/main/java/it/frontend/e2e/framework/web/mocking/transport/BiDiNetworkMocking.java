@@ -84,6 +84,8 @@ public final class BiDiNetworkMocking {
 
     public void onRefresh() { engine.onRefresh(); }
 
+    public long requestCount(String ruleId) { return engine.requestCount(ruleId); }
+
     public boolean isClosing() { return closing; }
 
     /** Re-check the quality gate without closing the browser or resetting suite context twice. */
@@ -108,6 +110,18 @@ public final class BiDiNetworkMocking {
     }
 
     private void onRequest(BeforeRequestSent event) {
+        var url = event.getRequest().getUrl();
+
+        if (url.contains("/producers/dashboard/consumers?")) {
+            LOG.info(
+                    "[PAGING DEBUG] offset10={}, blocked={}, owned={}",
+                    url.matches(".*[?&]offset=10(?:&.*)?$"),
+                    event.isBlocked(),
+                    interceptId != null
+                            && event.getIntercepts().contains(interceptId)
+            );
+        }
+
         if (!event.isBlocked()) return;
         String ownIntercept = interceptId;
         if (ownIntercept != null && !event.getIntercepts().contains(ownIntercept)) return;
@@ -122,6 +136,13 @@ public final class BiDiNetworkMocking {
             MockingEngine.Decision decision = null;
             try {
                 decision = engine.decide(method, request.getUrl());
+                if (decision.action() == MockingEngine.Action.MOCK && decision.ruleId() != null
+                        && (decision.ruleId().equals("dashboard-metrics")
+                        || decision.ruleId().equals("dashboard-consumers-preview")
+                        || decision.ruleId().startsWith("monitoring-metrics-")
+                        || decision.ruleId().startsWith("monitoring-saturation-"))) {
+                    LOG.info("[MOCK POLLING] rule={} stage={}", decision.ruleId(), decision.responseIndex());
+                }
                 // Leave late requests suspended until quit destroys the intercept.
                 // Never count an undelivered mock as a successful response.
                 if (closing) return;

@@ -11,13 +11,13 @@ import java.util.NoSuchElementException;
 public interface PageSize extends Component, Clickable {
 
     @XPath("""
-            //ul[@role='listbox' and (
-                @aria-labelledby='rows-per-page-select' or
-                @aria-labelledby='items-per-page-select' or
-                @id = //*[@role='combobox' and @aria-expanded='true'
-                    and ancestor::*[@data-testid='items-per-page-select']]/@aria-controls
-            )]/li[@role='option']
-            """)
+        //ul[@role='listbox' and (
+            @aria-labelledby='rows-per-page-select' or
+            @aria-labelledby='items-per-page-select' or
+            @id = //*[@role='combobox' and @aria-expanded='true'
+                and ancestor::*[@data-testid='items-per-page-select']]/@aria-controls
+        )]/li[@role='option']
+        """)
     List<Button> sizes();
 
     default void setSize(int rowPerPage) {
