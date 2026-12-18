@@ -30,7 +30,7 @@ public interface BffCommonMapper {
             return null;
         }
         return Arrays.stream(User.values())
-                .filter(user -> user.getUserId().equals(source.getUserId())).findFirst()
+                .filter(user -> source.getUserId() != null && source.getUserId().equals(user.getUserId())).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("No User found with userId %s".formatted(source.getUserId())));
     }
 }
