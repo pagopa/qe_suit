@@ -4,7 +4,7 @@ import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
-import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
+import it.pagopa.infrastructure.suit.mocking.ApiMockTestContext;
 import it.frontend.e2e.framework.web.config.WebSuiteBuilder;
 import it.frontend.e2e.framework.web.model.location.Url;
 import it.pagopa.infrastructure.context.InMemoryBrowserContext;
@@ -69,7 +69,7 @@ public class WebJUnitSuitConfig {
                 webConfig.isHeadless(),
                 webConfig.getArguments()
         );
-        IWebPresentationApiAdapter adapter = new SeleniumApiAdapter(settings);
+        IWebPresentationApiAdapter adapter = ApiMockTestContext.createAdapter(settings, environment::resolveRequiredPlaceholders);
 
         AuthenticatedLocatableCapabilityImpl capability = new AuthenticatedLocatableCapabilityImpl(
                 adapter, currentUserSession, new InMemoryBrowserContext(), sessionPayloadFactory, tokenProvider);

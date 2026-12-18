@@ -5,7 +5,7 @@ import it.frontend.e2e.framework.core.model.selector.XPathSelector;
 import it.frontend.e2e.framework.web.WebPresentationGateway;
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
-import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
+import it.pagopa.infrastructure.suit.mocking.ApiMockTestContext;
 import it.frontend.e2e.framework.web.config.WebSuiteBuilder;
 import it.frontend.e2e.framework.web.model.location.Url;
 import it.pagopa.send.web.infrastructure.config.suit.AuthenticatedLocatableCapabilityHandler;
@@ -31,10 +31,10 @@ public class WebConfig {
 
     @Bean
     @ScenarioScope
-    public IWebPresentationApiAdapter webAdapter() {
+    public IWebPresentationApiAdapter webAdapter(Environment environment) {
         BrowserSettings settings = BrowserSettings.of(browser, headless, arguments);
 
-        return new SeleniumApiAdapter(settings);
+        return ApiMockTestContext.createAdapter(settings, environment::resolveRequiredPlaceholders);
     }
 
     @Bean

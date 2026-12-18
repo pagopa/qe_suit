@@ -22,6 +22,11 @@ def find = { String scope, String target, String scenario ->
 assert html.contains('data-operation-id="updateWidget"') : "selected operation missing"
 assert !html.contains('data-operation-id="getWidget"') : "operation filter from PST config not applied"
 assert !html.contains('getGadget') : "other OpenAPI Generator execution must not be used"
+['REPLACED_WITH_EMAIL', 'REPLACED_WITH_TAX_CODE', 'REPLACED_WITH_VAT_CODE', 'REPLACED_WITH_IBAN',
+ 'REPLACED_WITH_CREDIT_CARD', 'REPLACED_WITH_PHONE_NUMBER', 'REPLACED_WITH_CIE',
+ 'REPLACED_WITH_DRIVER_LICENSE'].each { scenario ->
+    assert !html.contains(scenario) : "widget PST must not contain personal-data rows: ${scenario}"
+}
 assert html.contains('/widgets/{widgetId}')
 assert html.contains('Expected status code')
 assert !html.contains('Expectation origin')
