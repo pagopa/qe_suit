@@ -218,3 +218,10 @@ combo:
 national-registries:
   api:
     base-url: http://localhost:8886
+
+pn.campaign:
+  contract:
+    workflow-id: ${PN_CAMPAIGN_CONTRACT_WORKFLOW_ID:workflow-contract-test}
+    taxonomy-code: ${PN_CAMPAIGN_CONTRACT_TAXONOMY_CODE:taxonomy-contract-test}
+  api:
+    base-url: http://localhost:8886
