@@ -23,7 +23,7 @@ import java.util.logging.Logger;
  */
 @AutoService(javax.annotation.processing.Processor.class)
 @SupportedAnnotationTypes("*")
-@SupportedSourceVersion(SourceVersion.RELEASE_17)
+@SupportedSourceVersion(SourceVersion.RELEASE_27)
 public final class Processor extends AbstractProcessor {
 
     private static final Logger LOGGER = Logger.getLogger(Processor.class.getName());
