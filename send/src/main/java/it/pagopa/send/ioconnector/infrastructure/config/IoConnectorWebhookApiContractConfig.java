@@ -1,0 +1,50 @@
+package it.pagopa.send.ioconnector.infrastructure.config;
+
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
+import it.pagopa.infrastructure.contract.http.HttpContractValidator;
+import it.pagopa.infrastructure.fuzzing.FuzzEngine;
+import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
+import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
+import it.pagopa.send.common.kernel.context.CurrentUserSession;
+import it.pagopa.send.common.user.domain.UserProvider;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
+
+@Configuration(proxyBeanMethods = false)
+public class IoConnectorWebhookApiContractConfig {
+
+    @Bean("ioConnectorWebhookApiContract")
+    HttpContractValidator ioConnectorWebhookApiContract(
+            ObjectMapper objectMapper,
+            @Qualifier("payloadFuzzEngine") FuzzEngine payloadFuzzEngine,
+            @Qualifier("pathParamsFuzzEngine") FuzzEngine pathParamsFuzzEngine,
+            @Qualifier("queryParamsFuzzEngine") FuzzEngine queryParamsFuzzEngine,
+            ObjectGraphDecomposer objectGraphDecomposer,
+            @Qualifier("ioConnectorWebhookApiContractPolicy") HttpContractPolicy policy
+    ) {
+        return new HttpContractValidator(objectMapper, payloadFuzzEngine, pathParamsFuzzEngine, queryParamsFuzzEngine, objectGraphDecomposer, policy);
+    }
+
+    @Bean("ioConnectorWebhookHttpContractValidator")
+    SendHttpContractValidator ioConnectorWebhookHttpContractValidator(
+            @Qualifier("ioConnectorWebhookApiContract") HttpContractValidator contract,
+            CurrentUserSession currentUserSession,
+            UserProvider userProvider
+    ) {
+        return new SendHttpContractValidator(contract, currentUserSession, userProvider);
+    }
+
+    @Bean("ioConnectorWebhookApiContractPolicy")
+    HttpContractPolicy ioConnectorWebhookApiContractPolicy() {
+        return HttpContractPolicy.builder()
+                .successStatus(204)
+                .scenarioStatus(List.of(FuzzScenario.values()), 204)
+                .build();
+    }
+}
