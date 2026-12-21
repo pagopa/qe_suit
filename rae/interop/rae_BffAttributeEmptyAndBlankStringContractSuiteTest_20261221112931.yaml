@@ -1,0 +1,14 @@
+rae:
+  release: '[Interop] Core 2.26.0'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19852'
+  data_ora: '2026-12-21T11:28:13Z'
+  durata: 00:00:41
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/50790453597/attempts/1
+  suite: BffAttributeEmptyAndBlankStringContractSuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: develop
+ko_know: []
+ko: []
