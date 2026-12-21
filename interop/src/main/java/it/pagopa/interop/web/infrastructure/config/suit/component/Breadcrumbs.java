@@ -70,19 +70,19 @@ public interface Breadcrumbs extends Component {
                     .as("Last breadcrumb item should not contain a link")
                     .isFalse();
 
-            for (int i = 1; i < items.size() - 1; i++) {
+            for (int i = 0; i < items.size() - 1; i++) {
                 var item = items.get(i);
                 softly.assertThat(item.link().exists(FindPolicy.PRESENT))
-                        .as("Middle breadcrumb item '%s' should have exactly one link", item.read())
+                        .as("First and Middle breadcrumb item '%s' should have exactly one link", item.read())
                         .isTrue();
                 if (!item.link().exists(FindPolicy.PRESENT)) {
                     continue;
                 }
                 softly.assertThat(item.link().exists(Gettable.FindPolicy.CLICKABLE))
-                        .as("Middle breadcrumb link '%s' should be clickable", item.read())
+                        .as("First and Middle breadcrumb link '%s' should be clickable", item.read())
                         .isTrue();
                 softly.assertThat(item.link().getHref())
-                        .as("Middle breadcrumb link '%s' should have an href", item.read())
+                        .as("First and Middle breadcrumb link '%s' should have an href", item.read())
                         .isNotBlank();
             }
         });
