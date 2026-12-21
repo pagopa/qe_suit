@@ -60,8 +60,6 @@ public interface EServiceGateway extends Plugin<Channel> {
             SoapInterfaceUploadFailureReason reason
     );
 
-    void assertEServiceNotPresentInProducerCatalog(String eserviceName);
-
     void attemptProducerEServiceDetailsRead(EServiceRef eServiceRef);
 
     void attemptNameUpdate(EServiceRef eServiceRef, String name);
@@ -95,4 +93,5 @@ public interface EServiceGateway extends Plugin<Channel> {
     String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
                                             EServicePersonalDataCategory category);
 
+    void assertEServiceHasNoInterface(String eserviceName);
 }
