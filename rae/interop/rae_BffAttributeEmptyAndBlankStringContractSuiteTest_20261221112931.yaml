@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[Interop] Core 2.26.0'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19852'
   data_ora: '2026-12-21T11:28:13Z'
   durata: 00:00:41
   numero_ko: 0
