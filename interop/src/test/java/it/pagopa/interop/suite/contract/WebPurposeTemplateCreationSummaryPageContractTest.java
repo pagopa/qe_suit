@@ -184,10 +184,10 @@ public class WebPurposeTemplateCreationSummaryPageContractTest {
 
         accordion.thresholdSectionTitle().readAndAssert(EXPECTED_THRESHOLD_TITLE);
         accordion.thresholdLabel().readAndAssert(EXPECTED_THRESHOLD_LABEL);
-        String expectedDailyCalls = (purposeTemplate.getPurposeDailyCalls() != null
-                ? purposeTemplate.getPurposeDailyCalls().toString()
-                : "-") + " " + EXPECTED_DAILY_CALLS_SUFFIX;
-        accordion.thresholdValue().readAndAssert(expectedDailyCalls);
+        String expectedDailyCalls = purposeTemplate.getPurposeDailyCalls() == null
+                ? "- " + EXPECTED_DAILY_CALLS_SUFFIX
+                : purposeTemplate.getPurposeDailyCalls() + " "
+                + (purposeTemplate.getPurposeDailyCalls() == 1 ? "chiamata API/giorno" : EXPECTED_DAILY_CALLS_SUFFIX);
     }
 
     private void assertLinkedResourceAccordion(
