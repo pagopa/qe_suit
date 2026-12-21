@@ -292,6 +292,25 @@ public class BffEServiceGateway implements EServiceGateway {
         }
     }
 
+    @Override
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        final int limit = 50;
+        List<String> foundNames = new ArrayList<>();
+        int offset = 0;
+        int total;
+        do {
+            ProducerEServices page = restClient.getProducerEServices(eserviceName, offset, limit)
+                    .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                    .get();
+            page.getResults().forEach(eService -> foundNames.add(eService.getName()));
+            total = page.getPagination().getTotalCount();
+            offset += limit;
+        } while (offset < total);
+        assertThat(foundNames)
+                .as("L'e-service '%s' non deve essere presente tra gli e-service dell'erogatore", eserviceName)
+                .doesNotContain(eserviceName);
+    }
+
     private byte[] buildSoapImportZip(String eserviceName, String wsdlResourcePath) {
         String wsdlFileName = Path.of(wsdlResourcePath).getFileName().toString();
         Map<String, Object> descriptor = new LinkedHashMap<>();

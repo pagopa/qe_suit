@@ -40,6 +40,11 @@ public class EServiceSteps {
         eServiceUseCase.shouldRejectLastOperationForPersonalData(field, category);
     }
 
+    @Then("l'e-service importato non è presente tra gli e-service dell'erogatore")
+    public void assertImportedEServiceNotAmongProducerEServices() {
+        eServiceUseCase.assertEServiceNotAmongProducerEServices(lastImportedEServiceName);
+    }
+
     @Given("un e-service SOAP in bozza creato dall'erogatore")
     public void createDraftSoapEService() {
         interopJourney.createEService(
