@@ -26,7 +26,7 @@ public class WebHeaderContractTest {
     private final WebContractValidator webContractValidator;
 
     @TestFactory
-    Stream<DynamicTest> shouldDisplayHeaderTitleAndSubtitle() {
+    Stream<DynamicTest> shouldDisplayHeaderCorrectly() {
         return webContractValidator.withContext(() -> {})
                 .on(CatalogPage.class)
                 .tests(Stream.of(new WebScenario<>(
@@ -50,6 +50,7 @@ public class WebHeaderContractTest {
                             Assertions.assertThat(header.headerNavSection().rightNavBarMenu().get())
                                     .as("navigazione secondaria")
                                     .isPresent();
+                            //TODO: Add assertions for TopBar, Menu voices and other header elements
                         }
                 )));
     }
