@@ -2,7 +2,7 @@ package it.pagopa.ndc.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.ndc.NdcTestBootApp;
+import it.pagopa.ndc.TestBootApp;
 import it.pagopa.ndc.web.catalog.CatalogPage;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
@@ -14,7 +14,7 @@ import org.springframework.test.context.TestConstructor;
 
 import java.util.stream.Stream;
 
-@SpringBootTest(classes = {NdcTestBootApp.class, WebContractTestConfig.class})
+@SpringBootTest(classes = {TestBootApp.class, WebContractTestConfig.class})
 @ActiveProfiles("local")
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
