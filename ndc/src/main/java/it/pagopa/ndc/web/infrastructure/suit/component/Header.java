@@ -17,9 +17,16 @@ public interface Header extends Component {
     @XPath(".//*[normalize-space()='Il catalogo nazionale della semantica dei dati' and not(./*)]")
     Label subtitle();
 
-    @XPath(".//nav[@aria-label='Navigazione principale']")
-    NavBarMenu leftNavBarMenu();
+    HeaderNavSection headerNavSection();
 
-    @XPath(".//nav[@aria-label='Navigazione secondaria']")
-    NavBarMenu rightNavBarMenu();
+    @XPath("//section[contains(@class, 'it-header-sticky')]")
+    interface HeaderNavSection extends Component {
+
+        @XPath(".//div[@id='main-menu-left']//nav[@aria-label='Navigazione principale']")
+        NavBarMenu leftNavBarMenu();
+
+        @XPath(".//div[@id='main-menu-right']//nav[@aria-label='Navigazione secondaria']")
+        NavBarMenu rightNavBarMenu();
+    }
+
 }

@@ -44,10 +44,10 @@ public class WebHeaderContractTest {
                             Assertions.assertThat(header.topBar().get())
                                     .as("top bar")
                                     .isPresent();
-                            Assertions.assertThat(header.leftNavBarMenu().get())
+                            Assertions.assertThat(header.headerNavSection().leftNavBarMenu().get())
                                     .as("navigazione principale")
                                     .isPresent();
-                            Assertions.assertThat(header.rightNavBarMenu().get())
+                            Assertions.assertThat(header.headerNavSection().rightNavBarMenu().get())
                                     .as("navigazione secondaria")
                                     .isPresent();
                         }

@@ -2,12 +2,12 @@ package it.pagopa.interop.web.purpose_template.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Alert;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
+import it.pagopa.infrastructure.suit.component.mui.Table;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 public interface PurposeTemplateLinkedResourcesTabPanel extends Component {
 

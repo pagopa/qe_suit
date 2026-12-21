@@ -1,9 +1,9 @@
 package it.pagopa.interop.web.purpose_template.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Drawer;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.utils.async.PollingUtils;
 
 @XPath("//div[contains(@class, 'MuiDrawer-root') and @role='presentation' and not(@aria-hidden='true')]")
