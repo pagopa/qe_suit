@@ -1,0 +1,14 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-21T16:54:08Z'
+  durata: 00:27:27
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/50851155604/attempts/1
+  suite: ProducerDashboardBackendSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: develop
+ko_know: []
+ko: []
