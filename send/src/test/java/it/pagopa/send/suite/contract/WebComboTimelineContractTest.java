@@ -100,10 +100,8 @@ public class WebComboTimelineContractTest {
                     var timeline = bffComboRestClient.getComboTimeline(campaignId, iun)
                             .withoutPolling()
                             .get();
-                    return timeline != null
-                            && timeline.getNotificationStatusHistory() != null
-                            && timeline.getNotificationStatusHistory().stream()
-                                    .anyMatch(h -> h.getSteps() != null && !h.getSteps().isEmpty());
+                    return timeline != null && timeline.getNotificationStatusHistory().stream()
+                            .anyMatch(h -> !h.getSteps().isEmpty());
                 });
 
         return webContractValidator.as(userProvider.resolve(UserAlias.COMUNE_1))
@@ -116,7 +114,7 @@ public class WebComboTimelineContractTest {
                 new WebScenario<>(
                         "Controllo caricamento atomico componenti pagina Timeline Combo",
                         page -> {},
-                        page -> page.assertLoaded()
+                        MittenteComboTimelinePage::assertLoaded
                 ),
                 new WebScenario<>(
                         "Controllo caricamento items timeline e titolo della pagina",
