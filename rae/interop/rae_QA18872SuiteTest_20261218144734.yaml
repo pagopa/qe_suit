@@ -218,15 +218,7 @@ ko:
       review_evidence:
         - code: INSUFFICIENT_QA_CONFIRMATIONS
           historical_value: 'rae_QA18872SuiteTest_20261215141137.yaml|webproducer purposeslistpagecontracttest::producerpurposeslistpagecontract::producer purposes list page shows the expected content and filters: 1 occorrenza QA'
-          current_value:
-            java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
-              at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
-              at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
-              at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
-              at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$4(WebProducerPurposesListPageContractTest.java:102)
-              at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
-              at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
-              at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
+          current_value: 'java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT'
   - id_test: WebProducerPurposeDetailsPageContractTest::purposeProducerDetailsPageContract::Producer purpose details
       page shows the expected content
     error_log: |
