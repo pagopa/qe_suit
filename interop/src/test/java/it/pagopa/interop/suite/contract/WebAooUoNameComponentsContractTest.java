@@ -338,7 +338,7 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> {
                                     Assertions.assertThat(page.purposeTemplateCard().footer().nameFirstRow().read())
                                             .as("Prima riga su card footer")
-                                            .isEqualToIgnoringCase(uoConsumer2.getName() + " - " + mainTenant.getName());
+                                            .isEqualToIgnoringCase(uoConsumer2.getName());
                                     Assertions.assertThat(page.purposeTemplateCard().footer().nameSecondRow().read())
                                             .as("Seconda riga su card footer")
                                             .isEqualToIgnoringCase(mainTenant.getName());
@@ -398,7 +398,7 @@ public class WebAooUoNameComponentsContractTest {
                                             mainTenant.getName()
                                     );
                                     page.consumerFilterInput().assertItemExists(2,
-                                            uoConsumer2.getName() + " - " + mainTenant.getName(),
+                                            uoConsumer2.getName(),
                                             mainTenant.getName()
                                     );
                                     // Nomi fruitori su colonna tabella presenti su 2 righe
