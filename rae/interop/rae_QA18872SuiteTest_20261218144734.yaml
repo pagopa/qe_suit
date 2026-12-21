@@ -197,7 +197,7 @@ ko:
   - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
       shows the expected content and filters
     error_log: |
-      java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
+      java.util.NoSuchElementException: Elemento all indice 0 non risolto con policy PRESENT
       	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
       	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
       	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
