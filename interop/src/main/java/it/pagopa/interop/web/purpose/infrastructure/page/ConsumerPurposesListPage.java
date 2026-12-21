@@ -51,7 +51,7 @@ public interface ConsumerPurposesListPage extends Page {
     Label providerFilterLabel();
 
     @XPath(".//label[normalize-space()='Cerca per erogatore']/following::input[@role='combobox'][1]")
-    TextField providerFilterInput();
+    Dropdown providerFilterInput();
 
     @XPath(".//label[normalize-space()='Stato della finalità']")
     Label statusFilterLabel();
