@@ -8,8 +8,11 @@ import it.pagopa.infrastructure.suit.component.Link;
 @XPath(".//div[contains(@class, 'MuiCard-root')]")
 public interface EServiceTemplateCatalogCard extends Component {
 
-    @XPath(".//span[contains(@class, 'MuiTypography-caption')]")
+    @XPath(".//span[contains(@class, 'MuiTypography-caption')][1]")
     Readable<String> producerName();
+
+    @XPath(".//span[contains(@class, 'MuiTypography-caption')][2]")
+    Readable<String> mainTenantName();
 
     @XPath(".//h6")
     Readable<String> title();
@@ -30,4 +33,3 @@ public interface EServiceTemplateCatalogCard extends Component {
                 ));
     }
 }
-
