@@ -10,8 +10,10 @@ import it.pagopa.interop.common.eservice.application.EServiceUseCase;
 import it.pagopa.interop.common.eservice.domain.*;
 import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import it.pagopa.interop.common.journey.application.InteropJourney;
+import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.utils.RandomUtils;
 import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.common.kernel.domain.UserRole;
 import lombok.RequiredArgsConstructor;
 
@@ -22,9 +24,21 @@ public class EServiceSteps {
     private final EServiceDescriptorUseCase descriptorUseCase;
     private final InteropJourney interopJourney;
     private final EServiceUseCase eServiceUseCase;
+    private final AuthSession authSession;
     private final EServiceDescriptorApprovalUseCase approvalUseCase;
     private final EntityStore entityStore;
     private String lastImportedEServiceName;
+
+    @When("l'erogatore tenta di importare un e-service con dati personali di categoria {personalDataCategory} nel campo \"{personalDataField}\"")
+    public void tryImportEServiceWithPersonalData(EServicePersonalDataCategory category, EServicePersonalDataField field) {
+        var producer = TenantRef.of(authSession.getTenant().getOrganizationId());
+        lastImportedEServiceName = eServiceUseCase.tryImportEServiceWithPersonalData(producer, field, category);
+    }
+
+    @Then("l'importazione viene rifiutata per dati personali di categoria {personalDataCategory} nel campo \"{personalDataField}\"")
+    public void shouldRejectImportForPersonalData(EServicePersonalDataCategory category, EServicePersonalDataField field) {
+        eServiceUseCase.shouldRejectLastOperationForPersonalData(field, category);
+    }
 
     @Given("un e-service SOAP in bozza creato dall'erogatore")
     public void createDraftSoapEService() {
@@ -40,9 +54,9 @@ public class EServiceSteps {
         interopJourney.shouldFailToImportSOAPEService(lastImportedEServiceName, "assets/wsdl/" + fixture, reason);
     }
 
-    @Then("l'e-service importato non è presente tra gli e-service dell'erogatore")
-    public void assertImportedEServiceNotPresentInProducerCatalog() {
-        interopJourney.assertEServiceNotPresentInProducerCatalog(lastImportedEServiceName);
+    @Then("l'e-service importato non è legato a nessun file di interfaccia")
+    public void assertImportedEServiceHasNoInterface() {
+        interopJourney.assertEServiceHasNoInterface(lastImportedEServiceName);
     }
 
     @Given("un e-service in modalità di {eServiceMode} creato e pubblicato da/dal {tenant}")

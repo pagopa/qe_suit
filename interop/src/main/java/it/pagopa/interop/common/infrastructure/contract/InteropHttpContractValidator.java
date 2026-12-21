@@ -2,6 +2,7 @@ package it.pagopa.interop.common.infrastructure.contract;
 
 import it.pagopa.infrastructure.channel.CurrentChannel;
 import it.pagopa.infrastructure.contract.http.HttpContractAuthentication;
+import it.pagopa.infrastructure.contract.http.HttpContractIdentity;
 import it.pagopa.infrastructure.contract.http.HttpContractStages;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.interop.common.kernel.context.AuthSession;
@@ -11,7 +12,9 @@ import it.pagopa.interop.common.kernel.domain.InteropRole;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import org.springframework.beans.factory.ObjectProvider;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 public class InteropHttpContractValidator {
     private final HttpContractValidator delegate;
@@ -43,8 +46,37 @@ public class InteropHttpContractValidator {
         return authenticated(() -> authSession.set(role, tenant));
     }
 
+    /**
+     * Authorization matrix: execute each API with each role of the selected tenant.
+     * Resolve the identity and verify the channel only when the dynamic case runs.
+     */
+    public HttpContractStages.AuthorizationApiCallsStage as(
+            Tenant tenant, List<? extends InteropRole> roles) {
+        Objects.requireNonNull(tenant, "tenant must not be null");
+        Objects.requireNonNull(roles, "roles must not be null");
+
+        return delegate.authorization(roles.stream()
+                .map(role -> {
+                    Objects.requireNonNull(role, "role must not be null");
+                    return new HttpContractIdentity(
+                            tenant.name() + ":" + role,
+                            checkedAuthentication(() -> authSession.set(role, tenant)));
+                })
+                .toList());
+    }
+
+    public HttpContractStages.AuthorizationApiCallsStage as(
+            Tenant tenant, Stream<? extends InteropRole> roles) {
+        Objects.requireNonNull(roles, "roles must not be null");
+        return as(tenant, roles.toList());
+    }
+
     private HttpContractStages.ApiCallSelectionStage authenticated(HttpContractAuthentication authentication) {
-        return operationSupplier -> delegate.apiCall(() -> {
+        return operationSupplier -> delegate.apiCall(checkedAuthentication(authentication), operationSupplier);
+    }
+
+    private HttpContractAuthentication checkedAuthentication(HttpContractAuthentication authentication) {
+        return () -> {
             Channel activeChannel = currentChannel.getObject().getCurrentChannel();
             if (activeChannel != expectedChannel) {
                 throw new IllegalStateException(
@@ -52,6 +84,6 @@ public class InteropHttpContractValidator {
                 );
             }
             authentication.authenticate();
-        }, operationSupplier);
+        };
     }
 }

@@ -1,0 +1,281 @@
+rae:
+  release: '[INTEROP] 2.26.0 - RC-1'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19843'
+  data_ora: '2026-12-17T13:46:00Z'
+  durata: 00:03:13
+  numero_ko: 12
+  run: https://github.com/pagopa/qe_suit/actions/runs/50067180426/attempts/1
+  suite: QA19843SuiteTest
+  environment: qa
+  executor: silvanogz
+  source_branch: feature/QA-19843
+ko_know: []
+ko:
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInCertifyingTenantContractTests::Verifica colonna tabella
+    con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica colonna tabella non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInCertifyingTenantContractTests$23(WebAooUoNameComponentsContractTest.java:580)
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    Un fallimento forzato ricorda che l'implementazione non è conclusa.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInConsumerAgreementListContractTests::Verifica colonna
+    tabella con nome Erogatore UO - Ente
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Erogatore colonna tabella] 
+    expected: "Ufficio III Staff Relazioni Internazionali
+    Ministero dell'Interno"
+     but was: "Ufficio III Staff Relazioni Internazionali - Ministero dell'Interno
+    Ministero dell'Interno"
+    ignoring case considerations
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInConsumerAgreementListContractTests$3(WebAooUoNameComponentsContractTest.java:194)
+  procedure: |
+    Verificato il log e riscontrato l'errore noto sul formato nome composto delle UO direttamente
+    sotto ente principale nei componenti web dove il nome è su 2 righe, prima riga: UO, e la seconda
+    riga avrà Ente principale. Invece già la prima riga mostra UO - Ente e fallisce.
+  result: |
+    Il nome nella prima riga per UO direttamente sotto un ente principale non è quello atteso.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11885'
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInConsumerPurposeListContractTests::Precondition failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose.infrastructure.BffPurposeGateway.createPurpose(BffPurposeGateway.java:211)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy175.createPurpose(Unknown Source)
+    	at it.pagopa.interop.common.purpose.application.PurposeUseCase.createPurpose(PurposeUseCase.java:124)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeJourneyImpl.createPurpose(PurposeJourneyImpl.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy177.createPurpose(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.aooUoNamesInConsumerPurposeListContractTests(WebAooUoNameComponentsContractTest.java:702)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@5f2ca01c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 22 more
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    La data preparation in bozza porta ad operazione contraddittorie.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInConsumerPurposeTemplateDetailsContractTests::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.purpose.infrastructure.BffPurposeGateway.createPurpose(BffPurposeGateway.java:211)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy175.createPurpose(Unknown Source)
+    	at it.pagopa.interop.common.purpose.application.PurposeUseCase.createPurpose(PurposeUseCase.java:124)
+    	at it.pagopa.interop.common.journey.infrastructure.PurposeJourneyImpl.createPurpose(PurposeJourneyImpl.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy177.createPurpose(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.aooUoNamesInConsumerPurposeTemplateDetailsContractTests(WebAooUoNameComponentsContractTest.java:752)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@74702427> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 22 more
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    La data preparation in bozza porta ad operazione contraddittorie.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInEServiceCatalogContractTests::Verifica componenti dropdown
+    e titolo card con nomi AOO e UO
+  error_log: |
+    java.lang.AssertionError: Item with main label 'Ufficio III Staff Relazioni Internazionali' and sub label 'Ministero dell'Interno' not found
+    	at it.pagopa.infrastructure.suit.component.Dropdown.assertItemExists(Dropdown.java:70)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy282.assertItemExists(Unknown Source)
+    	at it.pagopa.infrastructure.suit.component.Dropdown.assertItemExists(Dropdown.java:56)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy282.assertItemExists(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInEServiceCatalogContractTests$1(WebAooUoNameComponentsContractTest.java:115)
+  procedure: |
+    Da log l'errore è chiaro e noto, aperto un bug lato prodotto.
+  result: |
+    Attualmente la main label di un item nel dropdown è: Ufficio III Staff Relazioni Internazionali - Ministero dell'Interno,
+    ma dovrebbe essere solo: Ufficio III Staff Relazioni Internazionali, e fallisce.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11885'
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInGrantedDelegationsContractTests::Verifica colonna tabella
+    con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica colonna tabella non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInGrantedDelegationsContractTests$25(WebAooUoNameComponentsContractTest.java:631)
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    Un fallimento forzato ricorda che l'implementazione non è conclusa.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInProducerAgreementListContractTests::Verifica nome fruitore
+    AOO-UO su dropdown e colonna tabella
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Colonna Fruitore su tabella] 
+    expected: "Comando VVF di Rieti
+    Ministero dell'Interno"
+     but was: "Ufficio III Staff Relazioni Internazionali - Ministero dell'Interno
+    Ministero dell'Interno"
+    ignoring case considerations
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInProducerAgreementListContractTests$16(WebAooUoNameComponentsContractTest.java:400)
+  procedure: |
+    In locale i controlli rispettavano l'ordine cronologico di creazione delle richieste di fruizione.
+    In remoto ciò non avviene e quindi dovrò fare un adattamento più flessibile dei controlli finali.
+    La lavorazione è inclusa nel ticket tecnico di implementazione DP e controlli per AOO-UO.
+  result: |
+    Un nome composto controllato non corrisponde a quello atteso e fallisce.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInProducerEServiceTemplateDetailsContractTests::Verifica
+    nome fruitore AOO-UO su dropdown e intestazione card
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:649)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:165)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:25)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy276.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInProducerEServiceTemplateDetailsContractTests$19(WebAooUoNameComponentsContractTest.java:543)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: .//div[@role='tabpanel' and contains(@id,'P-eserviceTemplateTenants') and not(@hidden)]//label[normalize-space()='Cerca per erogatore']/following::input[1]/ancestor-or-self::div[contains(@class,'MuiFormControl-root')]//button[contains(@class, 'MuiIconButton-root')] (tried for 3 second(s) with 500 milliseconds interval)
+    Build info: version: '4.37.0', revision: '3c1da1e342'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1073-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.107, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /tmp/chrome-profile-1698462...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:36595}, goog:processID: 6061, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:36595/devtoo..., se:cdpVersion: 158.0.8127.107, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 9ad972a550b9467f0acc79e1cc5b2b12
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:523)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:166)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:637)
+    	... 11 more
+  procedure: |
+    Nel log si vede che cerca un button e fallisce perché non lo trova. È noto il bug lato prodotto.
+  result: |
+    Fallisce nel cliccare sull'apertura di un dropdown menu perché trova un normale text field.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11893'
+  link_suite_bug: ''
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInProducerPurposeListContractTests::Verifica nome fruitore
+    AOO-UO su dropdown e colonna tabella
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Colonna Fruitore su tabella] 
+    expected: "Comando VVF di Rieti
+    Ministero dell'Interno"
+     but was: "Ufficio III Staff Relazioni Internazionali - Ministero dell'Interno
+    Ministero dell'Interno"
+    ignoring case considerations
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInProducerPurposeListContractTests$18(WebAooUoNameComponentsContractTest.java:449)
+  procedure: |
+    In locale i controlli rispettavano l'ordine cronologico di creazione delle finalità.
+    In remoto ciò non avviene e quindi dovrò fare un adattamento più flessibile dei controlli finali.
+    La lavorazione è inclusa nel ticket tecnico di implementazione DP e controlli per AOO-UO.
+  result: |
+    Un nome composto controllato non corrisponde a quello atteso e fallisce.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::aooUoNamesInReceivedDelegationsContractTests::Verifica colonna tabella
+    con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica colonna tabella non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$aooUoNamesInReceivedDelegationsContractTests$27(WebAooUoNameComponentsContractTest.java:681)
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    Un fallimento forzato ricorda che l'implementazione non è conclusa.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::archivingRequestModalWithAooUoNamesContractTests::Modale richiesta
+    di archiviazione con nome AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica modale non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$archivingRequestModalWithAooUoNamesContractTests$33(WebAooUoNameComponentsContractTest.java:814)
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    Un fallimento forzato ricorda che l'implementazione non è conclusa.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
+- id_test: WebAooUoNameComponentsContractTest::extendedAttributeBadgeForAooUoContractTests::Verifica badge attributo
+    esteso IPA per AOO e UO
+  error_log: |
+    org.opentest4j.AssertionFailedError: Verifica badge non ancora implementata
+    	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+    	at org.junit.jupiter.api.Assertions.fail(Assertions.java:143)
+    	at it.pagopa.interop.suite.contract.WebAooUoNameComponentsContractTest.lambda$extendedAttributeBadgeForAooUoContractTests$37(WebAooUoNameComponentsContractTest.java:838)
+  procedure: |
+    Il test è stato eseguito manualmente in anticipo, però l'inserimento della data preparation
+    e l'implementazione dei controlli sulla UI sono da concludere. Vedi ticket tecnico.
+  result: |
+    Un fallimento forzato ricorda che l'implementazione non è conclusa.
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'

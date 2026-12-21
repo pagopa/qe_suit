@@ -17,6 +17,7 @@
         <module>common</module>
         <module>interop</module>
         <module>send</module>
+        <module>ndc</module>
     </modules>
 </project>
 

@@ -1,0 +1,181 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.3</version>
+        <relativePath/>
+    </parent>
+    <groupId>it.pagopa</groupId>
+    <artifactId>ndc</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>ndc-suite</name>
+
+    <properties>
+    <java.version>17</java.version>
+    <cucumber.version>7.34.6</cucumber.version>
+    <jjwt.version>0.12.6</jjwt.version>
+    <spring-plugin.version>4.1.0</spring-plugin.version>
+    <rest-assured.version>6.0.1</rest-assured.version>
+    <swagger-request-validator.version>2.46.1</swagger-request-validator.version>
+    </properties>
+
+    <dependencyManagement>
+    <dependencies>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-bom</artifactId>
+        <version>${cucumber.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured-bom</artifactId>
+        <version>${rest-assured.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+    </dependency>
+    </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+
+    <!-- ========================= -->
+    <!-- COMMON MODULE -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>it.pagopa</groupId>
+        <artifactId>common</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- FE FRAMEWORK -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>it.frontend.e2e.framework</groupId>
+        <artifactId>web-core</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+    <dependency>
+        <groupId>it.frontend.e2e.framework</groupId>
+        <artifactId>annotations</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- CUCUMBER -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-java</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-spring</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-junit-platform-engine</artifactId>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- SPRING BOOT -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-web</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- SPRING PLUGIN -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.springframework.plugin</groupId>
+        <artifactId>spring-plugin-core</artifactId>
+        <version>${spring-plugin.version}</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- JUNIT PLATFORM SUITE API (@Suite) -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.junit.platform</groupId>
+        <artifactId>junit-platform-suite</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- INSTANCIO -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.instancio</groupId>
+        <artifactId>instancio-junit</artifactId>
+        <version>5.6.0</version>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- Lombok -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <scope>provided</scope>
+    </dependency>
+
+    <!-- ========================= -->
+    <!-- JWT -->
+    <!-- ========================= -->
+
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-api</artifactId>
+        <version>${jjwt.version}</version>
+    </dependency>
+
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-impl</artifactId>
+        <version>${jjwt.version}</version>
+        <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-jackson</artifactId>
+        <version>${jjwt.version}</version>
+        <scope>runtime</scope>
+    </dependency>
+
+    </dependencies>
+</project>

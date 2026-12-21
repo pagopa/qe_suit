@@ -16,9 +16,6 @@ import it.pagopa.utils.async.PollingUtils;
 @Url("${interop.web.base-url}/analisi-del-rischio/${riskAnalysisId}/dettaglio")
 public interface ReviewerRiskAnalysisDetailPage extends Page {
 
-    @XPath(".//a[contains(@href, '/ui/it/analisi-del-rischio') and contains(text(), 'Torna alle analisi del rischio')]")
-    Button backButton();
-
     @XPath(".//nav[contains(@class, 'MuiBreadcrumbs-root')]")
     Breadcrumbs breadcrumbs();
 
