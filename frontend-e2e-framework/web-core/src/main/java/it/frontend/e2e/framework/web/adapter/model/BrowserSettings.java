@@ -18,7 +18,7 @@ public record BrowserSettings(Browser browser, boolean headless, String download
     }
 
     public BrowserSettings withBiDiEnabled(boolean enabled) {
-        return new BrowserSettings(browser, headless, downloadDirectory, arguments, waits, enabled);
+        return new BrowserSettings(browser, headless, null, arguments, waits, enabled);
     }
 
     public BrowserSettings(Browser browser, boolean headless, List<String> arguments) {
