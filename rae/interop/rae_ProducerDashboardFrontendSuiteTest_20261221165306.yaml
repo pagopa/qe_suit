@@ -1,7 +1,7 @@
 rae:
-  release: ''
+  release: '[INTEROP]-2.26-0 RC-2'
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19755'
   data_ora: '2026-12-21T16:44:22Z'
   durata: 00:08:08
   numero_ko: 9
@@ -101,9 +101,15 @@ ko:
     		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
     		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
     		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontati lo stack trace e i mock attesi con il caso di riproduzione manuale QA di PIN-11906:
+    lista D9 con oltre dieci fruitori e tentativo di avanzamento pagina. Verificata la causa primaria
+    prima delle asserzioni di chiusura del mocking.
+  result: |
+    La lista iniziale viene caricata, ma Pagination.goNext non trova i controlli previsti. Le richieste
+    con offset=10 e limit=24 non vengono eseguite; le assenze dei mock sono conseguenze del blocco.
+    Difetto di prodotto PIN-11906, già riprodotto manualmente; non è una violazione OpenAPI.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11906
   link_suite_bug: ''
 - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToArchivingConsumers::Accesso ai fruitori della
     versione in archiviazione
@@ -168,9 +174,16 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Ricostruito il flusso D10 nel codice del test: apertura della lista, verifica del path e delle
+    righe, click sul breadcrumb Gestisci e-service diretto al descriptor precedente e verifica del
+    monitoraggio. Confrontato con PIN-11842 e i mock del descriptor 2.
+  result: |
+    La lista dei fruitori viene raggiunta; il timeout avviene al ritorno (assertLoaded, riga 343). Le
+    richieste monitoring-metrics-2 e monitoring-saturation-2 non risultano eseguite. Evidenza coerente
+    con PIN-11842, esteso al percorso D10; il log non attesta direttamente la tab selezionata e il
+    percorso specifico resta da confermare manualmente. Non è attribuito a PIN-11839 o PIN-11859.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
   link_suite_bug: ''
 - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToFullConsumerSaturation::Accesso a tutti i
     consumi previsti per fruitore
@@ -325,9 +338,15 @@ ko:
     		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
     		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
     		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato il KO del percorso dall’anteprima D4 alla lista completa D9 con il test diretto
+    changePageAndSize e la riproduzione manuale riportata in PIN-11906. Verificato il punto di arresto
+    su Pagination.goNext.
+  result: |
+    Dopo l’accesso alla lista completa non sono disponibili i controlli di paginazione attesi. Non si
+    raggiungono le richieste della seconda pagina e del cambio dimensione; stesso difetto di prodotto
+    PIN-11906, non un secondo bug né una violazione contrattuale.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11906
   link_suite_bug: ''
 - id_test: WebProducerDashboardContractTest::producerDashboardContract::La panoramica rappresenta le sezioni e le
     metriche restituite dal BFF
@@ -358,8 +377,16 @@ ko:
         ["Archivio", "Versione 2", "4", "21/02/2027 tra 62 giorni"]]
     at WebProducerDashboardContractTest.assertArchivingEServices(WebProducerDashboardContractTest.java:349)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardContractTest.lambda$contractScenarios$5(WebProducerDashboardContractTest.java:104)
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzato il report AssertJ e confrontata l’unica asserzione fallita (assertArchivingEServices,
+    riga 349) con il contratto della panoramica e il perimetro di PIN-11849. Verificata separatamente
+    la descrizione della sezione e la dicitura per l’archiviazione dell’intero e-service.
+  result: |
+    Il frontend mostra «Versione 2» e «Versione 1», mentre il test attende «2» e «1». Le righe di
+    intero e-service riportano correttamente «Tutte le versioni» e la descrizione non presenta errori:
+    PIN-11849 validato nel proprio perimetro. Il prefisso «Versione» è in attesa di conferma sul copy
+    atteso; non viene associato a un nuovo bug né classificato come errore suite finché tale conferma
+    non è disponibile. Le altre soft assertion della panoramica non risultano fallite.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerMonitoringArchivingContractTest::renderSingleArchivingConsumerResultCount::D10 - Contatore
@@ -369,9 +396,15 @@ ko:
     expected: "1 risultato"
      but was: "1 risultati"
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderSingleArchivingConsumerResultCount$1(WebProducerMonitoringArchivingContractTest.java:82)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguito il test dedicato D10 su una lista con un solo fruitore, separato dalle verifiche di
+    intestazione e paginazione PIN-11859. Confrontato l’esito dell’asserzione del contatore con
+    PIN-11908 e la decisione Jira di rinviare la correzione a dopo la 2.26.
+  result: |
+    Il contatore visualizza «1 risultati» invece di «1 risultato». Difetto di prodotto PIN-11908 noto e
+    rinviato a dopo la 2.26; il test rimane attivo e mantiene l’aspettativa corretta. PIN-11859 è
+    indipendente e i test di presentazione sono PASS.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11908
   link_suite_bug: ''
 - id_test: WebProducerEServiceMonitoringContractTest::renderSinglePendingRequests::D3/D7 - Concordanza richiesta
   error_log: |
@@ -383,7 +416,13 @@ ko:
      but was: "richieste"
     at WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$1(WebProducerEServiceMonitoringContractTest.java:83)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$2(WebProducerEServiceMonitoringContractTest.java:77)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Analizzato il test di concordanza D3/D7 con una sola richiesta e confrontato l’unico errore AssertJ
+    con il retest manuale del 21 dicembre documentato in PIN-11855. Distinte le due card e confrontato
+    lo scenario al plurale, superato.
+  result: |
+    La card D3 di cambio stima usa il singolare corretto, ma la card D7 di richiesta di fruizione
+    riporta «richieste» anziché «richiesta». Fix parziale: PIN-11855 non validato, in review. Il test
+    non va modificato né escluso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11855
   link_suite_bug: ''
