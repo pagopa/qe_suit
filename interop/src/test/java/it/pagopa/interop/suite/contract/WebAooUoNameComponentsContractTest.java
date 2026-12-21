@@ -35,6 +35,7 @@ import it.pagopa.interop.web.agreement.infrastructure.page.ProducerAgreementList
 import it.pagopa.interop.web.attribute.infrastructure.page.CertifyingTenantPage;
 import it.pagopa.interop.web.attribute.infrastructure.page.TenantDataAndAttributesPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.*;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceTemplateCatalogCard;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCatalogPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.organization_profile.infrastructure.page.OrganizationDelegationsPage;
@@ -467,46 +468,55 @@ public class WebAooUoNameComponentsContractTest {
                 ));
     }
 
-    // TODO La pagina Erogazione > Tutti i template e-service verrà rilasciata con 2.26 RC-2
-//    @TestFactory
-//    @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
-//    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
-//        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
-//        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
-//        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
-//
-//        interopJourney
-//                .withProducer(aooProducer)
-//                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
-//                .withProducer(uoProducer1)
-//                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
-//                .withProducer(uoProducer2)
-//                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED);
-//
-//        return webContractValidator
-//                .as(User.getTenantAdmin(aooProducer), aooProducer)
-//                .on(ProducerEServiceTemplatesCatalogPage.class)
-//                .tests(Stream.of(
-//                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
-//                                page -> {
-//                                    // TODO attualmente il dropdown è un auto-complete, però quando verrà rilasciata
-//                                    // la 2.26 RC-2 potrebbe cambiare e risultare adeguata all'attuale dropdown
-//                                    // L'idea è quella di selezionare 3 creatori di interesse
-//                                    page.creatorFilterInput().openButton().click();
-//                                    page.creatorFilterInput().menu().checkItem(aooProducer.getName());
-//                                    page.creatorFilterInput().menu().checkItem(uoProducer1.getName());
-//                                    page.creatorFilterInput().menu().checkItem(uoProducer2.getName());
-//                                    page.searchButton().click();
-//                                    // e poi lasciare il dropdown menu aperto per ulteriori controlli
-//                                    page.creatorFilterInput().openButton().click();
-//                                },
-//                                page -> {
-//                                    // TODO controllare che il dropdown menu ha i nomi attesi AOO e UO su 2 righe
-//                                    // Controllare intestazione della card per i nomi attesi AOO e UO
-//                                }
-//                        )
-//                ));
-//    }
+    @TestFactory
+    @DisplayName("Verifica nomi AOO e UO in pagina catalogo template e-service")
+    Stream<DynamicTest> aooUoNamesInProducerEServiceTemplatesCatalogContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+
+        interopJourney
+                .withProducer(aooProducer)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .withProducer(uoProducer1)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED)
+                .withProducer(uoProducer2)
+                .createEServiceTemplate(EServiceTemplateVersionState.PUBLISHED);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(aooProducer), aooProducer)
+                .on(ProducerEServiceTemplatesCatalogPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica nome fruitore AOO-UO su dropdown e intestazione card",
+                                page -> {
+                                    page.creatorFilterInput().openButton().click();
+                                    page.creatorFilterInput().menu().checkItem(aooProducer.getName());
+                                    page.creatorFilterInput().menu().checkItem(uoProducer1.getName() + " - " + aooProducer.getName());
+                                    page.creatorFilterInput().menu().checkItem(uoProducer2.getName());
+                                    page.searchButton().click();
+                                },
+                                page -> {
+                                    List<EServiceTemplateCatalogCard> cards = page.templateCards();
+                                    for (String expectedProducerName : List.of(
+                                            aooProducer.getName(),
+                                            uoProducer1.getName() + " - " + aooProducer.getName(),
+                                            uoProducer2.getName()
+                                    )) {
+                                        Assertions.assertThat(cards)
+                                                .as("Card template e-service con intestazione erogatore: '%s' e '%s'",
+                                                        expectedProducerName, mainTenant.getName())
+                                                .anySatisfy(card -> {
+                                                    Assertions.assertThat(card.producerName().read())
+                                                            .isEqualToIgnoringCase(expectedProducerName);
+                                                    Assertions.assertThat(card.mainTenantName().read())
+                                                            .isEqualToIgnoringCase(mainTenant.getName());
+                                                });
+                                    }
+                                }
+                        )
+                ));
+    }
 
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina dettagli dai miei template e-service")
