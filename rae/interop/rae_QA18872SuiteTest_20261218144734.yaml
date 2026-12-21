@@ -1,7 +1,7 @@
 rae:
   release: '2.26.0'
   scope: PROMO
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/jira/browse/QA-17502'
   data_ora: '2026-12-18T14:36:23Z'
   durata: 00:10:37
   numero_ko: 9
@@ -184,16 +184,10 @@ ko:
       	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
       	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
       	... 4 more
-    procedure: 'Il test è stato rieseguito in locale ed è andato a buon fine.'
-    result: 'Nessun errore rilevato.'
+    procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
     link_suite_bug: ''
-    matching:
-      status: pending_confirmation
-      source_rae: rae_QA18872SuiteTest_20261215141137.yaml
-      source_id_test: WebProducerKeychainListPageContractTest::producerKeychainListPageContract::Producer keychain
-        list page shows the expected content, filters, actions and created keychain
-      proposed_digest: 89a902703d40e3c1bde5f5f9693a11bf2538479c56f78ebf044a859fa6b2ce4f
   - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
       shows the expected content and filters
     error_log: |
@@ -205,20 +199,10 @@ ko:
       	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
       	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
       	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-    procedure: 'Per individuare la causa dell errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell XPATH definito con quello in HTML.'
-    result: 'La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. A valle dell aggiornamento del componente l errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was: '
+    procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
-    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
-    matching:
-      status: pending_confirmation
-      source_rae: rae_QA18872SuiteTest_20261215141137.yaml
-      source_id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes
-        list page shows the expected content and filters
-      proposed_digest: 5d0c83496b1481414fb14f4c00ddd0d74caa45ee7cfbcfdc9558a259aff3e1c1
-      review_evidence:
-        - code: INSUFFICIENT_QA_CONFIRMATIONS
-          historical_value: 'rae_QA18872SuiteTest_20261215141137.yaml|webproducer purposeslistpagecontracttest::producerpurposeslistpagecontract::producer purposes list page shows the expected content and filters: 1 occorrenza QA'
-          current_value: 'java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT'
+    link_suite_bug: ''
   - id_test: WebProducerPurposeDetailsPageContractTest::purposeProducerDetailsPageContract::Producer purpose details
       page shows the expected content
     error_log: |
@@ -299,38 +283,7 @@ ko:
           "Portachiavi erogatore"]]
       
       	at it.pagopa.interop.suite.contract.WebSideNavContractTest.lambda$sideNavMustShowExpectedEntriesForAdmin$1(WebSideNavContractTest.java:69)
-    procedure: 'Il test è stato rieseguito in locale ed è emerso un refuso. Il refuso è stato corretto nel branch della run.'
-    result: 'La riesecuzione del test corretto ha dato esito positivo.'
+    procedure: 'verifica che il test fallito non rientrasse nel perimetro della validazione per il PIN-9329'
+    result: 'Il ko è del tutto ininfluente per la validazione del ticket, in quanto il solo test interessato era consumerAgreementsListPageContract all interno della classe WebConsumerAgreementsListPageContractTest e che ha avuto esito positivo'
     link_prod_bug: ''
-    link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20148'
-    matching:
-      status: pending_confirmation
-      source_rae: rae_QA18872SuiteTest_20261215141137.yaml
-      source_id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows
-        the expected sections, entries and hierarchy
-      proposed_digest: 4f15913cf4db3951a39b71df045ab09740fab03ca33c760db69d548bb5c4fc75
-      review_evidence:
-        - code: MESSAGE_CHANGED
-          historical_value: 'java.lang.AssertionError: [Side navigation entries and hierarchy must be correct] Expecting
-        actual: {"Catalogo e-service"=[], "Erogazione"=["Panoramica", "I miei e-service", "Richieste ricevute",
-        "Finalità ricevute", "Tutti i template e-service", "I miei template e-service", "Portachiavi erogatore"],
-        "Fruizione"=["Richieste inviate", "Finalità inviate", "Tutti i template finalità", "I miei template finalità"],
-        "Gestione dei client"=["Client e-service", "Client interoperabilità"], "Gruppi"=[], "Notifiche"=[], "Profilo
-        ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"], "Strumenti per lo sviluppo"=[], "Utenti"=[]}
-        to contain exactly (and in same order): ["Catalogo e-service"=[], "Notifiche"=[], "Fruizione"=["Richieste
-        inviate", "Finalità inviate", "Tutti i template finalità", "I miei template finalità"], "Erogazione"=["I
-        miei e-service", "Richieste ricevute", "Finalità ricevute", "Tutti i template e-service", "I miei template
-        e-service", "Portachiavi erogatore"], "Gestione dei client"=["Client e-service", "Client interoperabilità"],
-        "Profilo ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"], "Strumenti per lo sviluppo"=[],
-        "Utenti"=[], "Gruppi"=[]] '
-          current_value: 'java.lang.AssertionError: [Side navigation entries and hierarchy must be correct] Expecting
-        actual: {"Catalogo e-service"=[], "Erogazione"=["I miei e-service", "Richieste ricevute", "Finalità ricevute",
-        "Tutti i template e-service", "I miei template e-service", "Portachiavi erogatore"], "Fruizione"=["Richieste
-        inviate", "Finalità inviate", "Tutti i template finalità", "I miei template finalità"], "Gestione dei client"=["Client
-        e-service", "Client interoperabilità"], "Gruppi"=[], "Notifiche"=[], "Profilo ente"=["Informazioni e attributi",
-        "Gestione attributi", "Deleghe"], "Strumenti per lo sviluppo"=[], "Utenti"=[]} to contain exactly (and in
-        same order): ["Catalogo e-service"=[], "Notifiche"=[], "Fruizione"=["Richieste inviate", "Finalità inviate",
-        "Tutti i template finalità", "I miei template finalità"], "Erogazione"=["Panoramica", "Panoramica", "I miei
-        e-service", "Richieste ricevute", "Finalità ricevute", "Tutti i template e-service", "I miei template e-service",
-        "Portachiavi erogatore"], "Gestione dei client"=["Client e-service", "Client interoperabilità"], "Profilo
-        ente"=["Informazioni e attributi", "Gestione attributi", "Deleghe"], "Strumenti per lo sviluppo"=[], "Utenti"=[],'
+    link_suite_bug: ''
