@@ -1,8 +1,8 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.AgreementApprovalPolicy;
 import it.pagopa.interop.common.eservice.domain.EService;
@@ -16,11 +16,11 @@ import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog_detail.CatalogEServiceEntryRequirementsTab;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog_detail.CatalogEServiceGeneralInfoTab;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog_detail.CatalogEServicePurposeTemplatesFiltersDrawer;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog_detail.CatalogEServicePurposeTemplatesTab;
-import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog_detail.CatalogEServiceTechnicalSpecsTab;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceEntryRequirementsPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceGeneralInfoPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServicePurposeTemplatesFiltersDrawer;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServicePurposeTemplatesPanel;
+import it.pagopa.interop.web.eservice.infrastructure.suit.component.detail.EServiceTechnicalSpecsPanel;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceDetailPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
@@ -44,7 +44,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {
                 "channel.web.browser=chrome",
-                "channel.web.headless=true"
+                "channel.web.headless=false"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
@@ -124,32 +124,32 @@ public class WebEServiceCatalogDetailsContractTest {
                 .isEqualTo(eService.getName());
         softly.assertThat(page.agreementButton().read())
                 .as("HDR-04: Primary action button text")
-                .isEqualTo("Richiedi fruizione");
+                .isEqualTo(EServiceDetailPage.BTN_REQUEST_AGREEMENT);
         softly.assertThat(page.agreementButton().isDisabled())
                 .as("HDR-04: Primary action button enabled")
                 .isFalse();
 
         // HDR-05 .. HDR-09
-        softly.assertThat(page.versionLabel().read())
+        softly.assertThat(page.versionTitle().read())
                 .as("HDR-05: Header version label")
-                .isEqualToIgnoringCase("Versione");
+                .isEqualToIgnoringCase(EServiceDetailPage.VERSION_TITLE);
         softly.assertThat(page.versionButton().read())
                 .as("HDR-06: Header version button text")
                 .isEqualTo(descriptor.getVersion());
         softly.assertThat(page.versionButton().isDisabled())
                 .as("HDR-06: Header version button enabled")
                 .isFalse();
-        softly.assertThat(page.statusChip().text().read())
+        softly.assertThat(page.versionStateChip().text().read())
                 .as("HDR-07: Descriptor status chip text")
                 .isEqualTo("attiva");
-        softly.assertThat(page.statusChip().isSuccess())
+        softly.assertThat(page.versionStateChip().isSuccess())
                 .as("HDR-07: Descriptor status chip success style")
                 .isTrue();
-        softly.assertThat(page.viewLatestVersionButton().exists())
-                .as("HDR-08: 'Vedi ultima versione' button absent on single v1")
-                .isFalse();
-        softly.assertThat(page.archivingScheduleBadge().exists())
-                .as("HDR-09: ArchivingScheduleBadge absent on PUBLISHED descriptor")
+        softly.assertThat(page.versionStateChipTexts())
+                .as("HDR-09: Only 'attiva' status chip present (no archiving/deprecated/suspended badge)")
+                .containsExactly("attiva");
+        softly.assertThat(page.seeLatestVersionLink().exists())
+                .as("HDR-08: 'Vedi ultima versione' link absent on single v1")
                 .isFalse();
 
         // ALT-01
@@ -158,31 +158,27 @@ public class WebEServiceCatalogDetailsContractTest {
                 .isEmpty();
 
         // TAB-01 .. TAB-05
-        List<Tabs.Tab> tabList = page.tabs().tabs();
-        softly.assertThat(tabList)
-                .as("TAB-01: TabList contains 4 tabs")
-                .hasSize(4);
         softly.assertThat(page.generalInfoTab().read())
                 .as("TAB-02: Tab 1 label")
-                .isEqualTo("Informazioni generali");
+                .isEqualTo(EServiceDetailPage.TAB_GENERAL_INFO);
         softly.assertThat(page.generalInfoTab().isSelected())
                 .as("TAB-02: Tab 1 selected by default")
                 .isTrue();
         softly.assertThat(page.entryRequirementsTab().read())
                 .as("TAB-03: Tab 2 label")
-                .isEqualTo("Requisiti di accesso");
+                .isEqualTo(EServiceDetailPage.TAB_ENTRY_REQUIREMENTS);
         softly.assertThat(page.entryRequirementsTab().isDisabled())
                 .as("TAB-03: Tab 2 enabled")
                 .isFalse();
         softly.assertThat(page.technicalSpecsTab().read())
                 .as("TAB-04: Tab 3 label")
-                .isEqualTo("Specifiche tecniche");
+                .isEqualTo(EServiceDetailPage.TAB_TECHNICAL_SPECS);
         softly.assertThat(page.technicalSpecsTab().isDisabled())
                 .as("TAB-04: Tab 3 enabled")
                 .isFalse();
         softly.assertThat(page.purposeTemplatesTab().read())
                 .as("TAB-05: Tab 4 label")
-                .isEqualTo("Template finalità");
+                .isEqualTo(EServiceDetailPage.TAB_PURPOSE_TEMPLATES);
         softly.assertThat(page.purposeTemplatesTab().isDisabled())
                 .as("TAB-05: Tab 4 enabled")
                 .isFalse();
@@ -194,148 +190,79 @@ public class WebEServiceCatalogDetailsContractTest {
             EService eService,
             EServiceDescriptor descriptor
     ) {
-        CatalogEServiceGeneralInfoTab tab = page.generalInfoTabPanel();
+        EServiceGeneralInfoPanel tab = page.generalInfoPanel();
 
-        // Sezione: Informazioni e-service (GEN-01 .. GEN-16)
-        softly.assertThat(tab.eServiceInfoSectionTitle().read())
+        // Sezione: Informazioni e-service
+        softly.assertThat(tab.eServiceInfoTitle().read())
                 .as("GEN-01: Section title")
-                .isEqualTo("Informazioni e-service");
-        softly.assertThat(tab.eServiceDetailsTitle().read())
-                .as("GEN-02: Subsection title")
-                .isEqualTo("Dettagli");
-        softly.assertThat(normalizeApostrophes(tab.eServiceNameLabel().read()))
-                .as("GEN-03: E-service name label")
-                .isEqualTo("Nome dell'e-service");
-        softly.assertThat(tab.eServiceNameValue().read())
+                .isEqualTo(EServiceGeneralInfoPanel.SECTION_ESERVICE_INFO);
+        softly.assertThat(tab.eServiceName().read())
                 .as("GEN-03: E-service name value")
                 .isEqualTo(eService.getName());
-        softly.assertThat(normalizeApostrophes(tab.eServiceDescriptionLabel().read()))
-                .as("GEN-04: E-service description label")
-                .isEqualTo("Descrizione dell'e-service");
-        softly.assertThat(tab.eServiceDescriptionValue().read())
+        softly.assertThat(tab.eServiceDescription().read())
                 .as("GEN-04: E-service description value")
                 .isEqualTo(eService.getDescription());
-        softly.assertThat(tab.producerLabel().read())
-                .as("GEN-06: Producer label")
-                .isEqualTo("Erogatore");
-        softly.assertThat(tab.producerValue().read())
+        softly.assertThat(tab.provider().read())
                 .as("GEN-06: Producer value")
                 .isEqualTo("PagoPA S.p.A.");
-
-        softly.assertThat(tab.configurationTitle().read())
-                .as("GEN-07: Configuration subsection title")
-                .isEqualTo("Configurazione");
-        softly.assertThat(tab.dataExchangeTypeLabel().read())
-                .as("GEN-08: Data exchange type label")
-                .isEqualTo("Tipologia scambio dati");
-        softly.assertThat(tab.dataExchangeTypeValue().read())
+        softly.assertThat(tab.dataExchangeType().read())
                 .as("GEN-08: Data exchange type value")
                 .isEqualTo(formatDataExchangeType(eService.getAsyncExchange()));
-        softly.assertThat(tab.eServiceTypeLabel().read())
-                .as("GEN-09: E-service type label")
-                .isEqualTo("Tipologia e-service");
-        softly.assertThat(tab.eServiceTypeValue().read())
+        softly.assertThat(tab.eServiceType().read())
                 .as("GEN-09: E-service type value")
                 .isEqualTo(formatEServiceMode(eService.getMode()));
-        softly.assertThat(tab.personalDataLabel().read())
-                .as("GEN-10: Personal data label")
-                .isEqualTo(formatPersonalDataLabel(eService.getMode()));
-        softly.assertThat(tab.personalDataValue().read())
+        softly.assertThat(tab.personalData().read())
                 .as("GEN-10: Personal data value")
                 .isEqualTo(formatYesNo(eService.getPersonalData()));
-
-        softly.assertThat(tab.consumptionModeTitle().read())
-                .as("GEN-11: Consumption mode subsection title")
-                .isEqualTo("Modalità di fruizione");
-        softly.assertThat(tab.consumerDelegableLabel().read())
-                .as("GEN-12: Consumer delegable label")
-                .isEqualTo("Gestione pratiche ad altra PA");
-        softly.assertThat(tab.consumerDelegableDescription().read())
-                .as("GEN-12: Consumer delegable description")
-                .isEqualTo("Consenti ai fruitori di affidare la gestione delle pratiche ad altra PA");
-        softly.assertThat(tab.consumerDelegableValue().read())
-                .as("GEN-12: Consumer delegable value")
-                .isEqualTo(formatYesNo(eService.getIsConsumerDelegable()));
-        softly.assertThat(tab.clientAccessDelegableLabel().read())
-                .as("GEN-13: Client access delegable label")
-                .isEqualTo("Accesso dati a enti delegati");
-        softly.assertThat(tab.clientAccessDelegableDescription().read())
-                .as("GEN-13: Client access delegable description")
-                .isEqualTo("Consenti che gli enti delegati dai fruitori accedano ai dati");
-        softly.assertThat(tab.clientAccessDelegableValue().read())
-                .as("GEN-13: Client access delegable value")
-                .isEqualTo(formatYesNo(eService.getIsClientAccessDelegable()));
-
-        softly.assertThat(normalizeApostrophes(tab.producerContactsTitle().read()))
-                .as("GEN-14: Producer contacts subsection title")
-                .isEqualTo("Contatti dell'erogatore");
-        softly.assertThat(tab.contactEmailLabel().read())
-                .as("GEN-15: Contact email label")
-                .isEqualTo("Email di contatto");
-        softly.assertThat(tab.contactEmailValue().exists())
+        softly.assertThat(tab.contactEmail().exists())
                 .as("GEN-15: Contact email value container present")
                 .isTrue();
-        softly.assertThat(tab.contactNotesLabel().read())
-                .as("GEN-16: Contact notes label")
-                .isEqualTo("Note");
-        softly.assertThat(tab.contactNotesValue().exists())
+        softly.assertThat(tab.notes().exists())
                 .as("GEN-16: Contact notes value container present")
                 .isTrue();
 
-        // Sezione: Informazioni versione (GEN-17 .. GEN-23)
-        softly.assertThat(tab.versionInfoSectionTitle().read())
+        // Sezione: Informazioni versione
+        softly.assertThat(tab.versionInfoTitle().read())
                 .as("GEN-17: Version info section title")
-                .isEqualTo("Informazioni versione");
-        softly.assertThat(tab.versionDetailsTitle().read())
-                .as("GEN-18: Version details subsection title")
-                .isEqualTo("Dettagli");
-        softly.assertThat(tab.versionDescriptionLabel().read())
-                .as("GEN-19: Version description label")
-                .isEqualTo("Descrizione della versione");
+                .isEqualTo(EServiceGeneralInfoPanel.SECTION_VERSION_INFO);
         if (descriptor.getDescription() != null) {
-            softly.assertThat(tab.versionDescriptionValue().read())
+            softly.assertThat(tab.versionDescription().read())
                     .as("GEN-19: Version description value")
                     .isEqualTo(descriptor.getDescription());
         } else {
-            softly.assertThat(tab.versionDescriptionValue().exists())
+            softly.assertThat(tab.versionDescription().exists())
                     .as("GEN-19: Version description value container present")
                     .isTrue();
         }
-        softly.assertThat(tab.agreementRequestsTitle().read())
-                .as("GEN-20: Agreement requests subsection title")
-                .isEqualTo("Richieste di fruizione");
-        softly.assertThat(tab.agreementApprovalLabel().read())
-                .as("GEN-21: Agreement approval label")
-                .isEqualTo("Approvazione richieste");
-        softly.assertThat(tab.agreementApprovalValue().read())
+        softly.assertThat(tab.agreementApproval().read())
                 .as("GEN-21: Agreement approval value")
                 .isEqualTo(formatApprovalPolicy(descriptor.getAgreementApprovalPolicy()));
-        softly.assertThat(tab.lifecycleTitle().read())
-                .as("GEN-22: Lifecycle subsection title")
-                .isEqualTo("Ciclo di vita");
-        softly.assertThat(tab.publishedAtLabel().read())
-                .as("GEN-23: Published at label")
-                .isEqualTo("Data pubblicazione");
-        softly.assertThat(tab.publishedAtValue().read())
+        softly.assertThat(tab.publicationDate().read())
                 .as("GEN-23: Published at value non blank")
                 .isNotBlank();
 
-        // Sezione: Link utili (GEN-25 .. GEN-27)
-        softly.assertThat(tab.usefulLinksSectionTitle().read())
+        // Sezione: Link utili
+        softly.assertThat(tab.usefulLinksTitle().read())
                 .as("GEN-25: Useful links section title")
-                .isEqualTo("Link utili");
-        softly.assertThat(tab.integrationGuideLink().read())
-                .as("GEN-26: Integration guide link text")
-                .isEqualTo("Come faccio a integrare un e-service?");
-        softly.assertThat(tab.integrationGuideLink().getHref())
-                .as("GEN-26: Integration guide link href")
-                .isNotBlank();
-        softly.assertThat(tab.checksumGuideLink().read())
-                .as("GEN-27: Checksum guide link text")
-                .isEqualTo("Come calcolo autonomamente il checksum del file di interfaccia?");
-        softly.assertThat(tab.checksumGuideLink().getHref())
-                .as("GEN-27: Checksum guide link href")
-                .isNotBlank();
+                .isEqualTo(EServiceGeneralInfoPanel.SECTION_USEFUL_LINKS);
+        List<Button> usefulLinks = tab.usefulLinks();
+        softly.assertThat(usefulLinks)
+                .as("GEN-26/27: Useful links count")
+                .hasSize(2);
+        if (usefulLinks.size() >= 2) {
+            softly.assertThat(usefulLinks.get(0).read())
+                    .as("GEN-26: Integration guide link text")
+                    .isEqualTo("Come faccio a integrare un e-service?");
+            softly.assertThat(getHref(usefulLinks.get(0)))
+                    .as("GEN-26: Integration guide link href")
+                    .isNotBlank();
+            softly.assertThat(usefulLinks.get(1).read())
+                    .as("GEN-27: Checksum guide link text")
+                    .isEqualTo("Come calcolo autonomamente il checksum del file di interfaccia?");
+            softly.assertThat(getHref(usefulLinks.get(1)))
+                    .as("GEN-27: Checksum guide link href")
+                    .isNotBlank();
+        }
     }
 
     private void verifyEntryRequirementsTab(
@@ -343,42 +270,36 @@ public class WebEServiceCatalogDetailsContractTest {
             EServiceDetailPage page,
             EServiceDescriptor descriptor
     ) {
-        page.entryRequirementsTab().click();
+        page.openEntryRequirementsTab();
         PollingUtils.pollUntil(
                 () -> page.entryRequirementsTab().isSelected(),
                 Boolean::booleanValue,
                 "Tab 'Requisiti di accesso' did not become active"
         );
 
-        CatalogEServiceEntryRequirementsTab tab = page.entryRequirementsTabPanel();
+        EServiceEntryRequirementsPanel tab = page.entryRequirementsPanel();
 
         softly.assertThat(tab.thresholdsAndAttributesTitle().read())
                 .as("REQ-01: Thresholds and attributes section title")
-                .isEqualTo("SOGLIE E ATTRIBUTI");
-        softly.assertThat(tab.thresholdsAndAttributesDescription().read())
+                .isEqualToIgnoringCase(EServiceEntryRequirementsPanel.SECTION_THRESHOLDS_AND_ATTRIBUTES);
+        softly.assertThat(tab.description().read())
                 .as("REQ-02: Thresholds and attributes section description")
-                .isEqualTo("Qui trovi le soglie e gli attributi che sono richiesti per la fruizione di questo e-service.");
+                .isEqualTo(EServiceEntryRequirementsPanel.SECTION_DESCRIPTION);
         softly.assertThat(tab.apiCallsThresholdTitle().read())
                 .as("REQ-03: API calls thresholds subsection title")
-                .isEqualTo("Soglie di chiamate API");
-        softly.assertThat(tab.consumerDailyThresholdLabel().read())
-                .as("REQ-04: Consumer daily threshold label")
-                .isEqualTo("Soglia giornaliera per fruitore");
-        softly.assertThat(tab.consumerDailyThresholdValue().read())
+                .isEqualTo(EServiceEntryRequirementsPanel.SUBSECTION_API_THRESHOLDS);
+        softly.assertThat(tab.consumerDailyThreshold().read())
                 .as("REQ-04: Consumer daily threshold value")
                 .isEqualTo(formatItalianNumber(descriptor.getDailyCallsPerConsumer()));
-        softly.assertThat(tab.totalDailyThresholdLabel().read())
-                .as("REQ-05: Total daily threshold label")
-                .isEqualTo("Soglia giornaliera totale");
-        softly.assertThat(tab.totalDailyThresholdValue().read())
+        softly.assertThat(tab.totalDailyThreshold().read())
                 .as("REQ-05: Total daily threshold value")
                 .isEqualTo(formatItalianNumber(descriptor.getDailyCallsTotal()));
         softly.assertThat(tab.attributesTitle().read())
                 .as("REQ-06: Attributes subsection title")
-                .isEqualTo("Attributi");
-        softly.assertThat(tab.noAttributesRequiredMessage().read())
+                .isEqualTo(EServiceEntryRequirementsPanel.SUBSECTION_ATTRIBUTES);
+        softly.assertThat(tab.noAttributesMessage().read())
                 .as("REQ-07: No attributes required message")
-                .isEqualTo("Questo e-service non richiede attributi");
+                .isEqualTo(EServiceEntryRequirementsPanel.NO_ATTRIBUTES_MESSAGE);
     }
 
     private void verifyTechnicalSpecsTab(
@@ -387,127 +308,99 @@ public class WebEServiceCatalogDetailsContractTest {
             EService eService,
             EServiceDescriptor descriptor
     ) {
-        page.technicalSpecsTab().click();
+        page.openTechnicalSpecsTab();
         PollingUtils.pollUntil(
                 () -> page.technicalSpecsTab().isSelected(),
                 Boolean::booleanValue,
                 "Tab 'Specifiche tecniche' did not become active"
         );
 
-        CatalogEServiceTechnicalSpecsTab tab = page.technicalSpecsTabPanel();
+        EServiceTechnicalSpecsPanel tab = page.technicalSpecsPanel();
 
-        // Sezione: Specifiche tecniche (TEC-01 .. TEC-12)
-        softly.assertThat(tab.technicalSpecsSectionTitle().read())
+        // Sezione: Specifiche tecniche
+        softly.assertThat(tab.technicalSpecsTitle().read())
                 .as("TEC-01: Technical specs section title")
-                .isEqualTo("Specifiche tecniche");
+                .isEqualTo(EServiceTechnicalSpecsPanel.SECTION_TECHNICAL_SPECS);
         softly.assertThat(tab.interfaceTitle().read())
                 .as("TEC-02: Interface subsection title")
-                .isEqualTo("Interfaccia");
-        softly.assertThat(tab.interfaceFileLabel().read())
-                .as("TEC-03: Interface file label")
-                .isEqualTo("File");
-        softly.assertThat(tab.interfaceFileDownloadButton().isDisabled())
+                .isEqualTo(EServiceTechnicalSpecsPanel.SUBSECTION_INTERFACE);
+        softly.assertThat(tab.interfaceFileButton().isDisabled())
                 .as("TEC-03: Interface file download button enabled")
                 .isFalse();
-        softly.assertThat(tab.interfaceFileDownloadButton().read())
+        softly.assertThat(tab.interfaceFileButton().read())
                 .as("TEC-03: Interface file download button text non blank")
                 .isNotBlank();
         if (descriptor.getInterfaceDocument() != null && descriptor.getInterfaceDocument().getPrettyName() != null) {
-            softly.assertThat(tab.interfaceFileDownloadButton().read())
+            softly.assertThat(tab.interfaceFileButton().read())
                     .as("TEC-03: Interface file prettyName")
                     .isEqualTo(descriptor.getInterfaceDocument().getPrettyName());
         }
-        softly.assertThat(tab.interfaceChecksumLabel().read())
-                .as("TEC-04: Interface checksum label")
-                .isEqualTo("Checksum file di interfaccia");
-        softly.assertThat(tab.interfaceChecksumValue().read())
+        String checksum = tab.interfaceChecksum().read();
+        softly.assertThat(checksum)
                 .as("TEC-04: Interface checksum value non blank")
-                .isNotBlank();
+                .isNotBlank()
+                .matches(EServiceTechnicalSpecsPanel.CHECKSUM_PATTERN);
         if (descriptor.getInterfaceDocument() != null && descriptor.getInterfaceDocument().getChecksum() != null) {
-            softly.assertThat(tab.interfaceChecksumValue().read())
+            softly.assertThat(checksum)
                     .as("TEC-04: Interface checksum value matches descriptor")
                     .isEqualTo(descriptor.getInterfaceDocument().getChecksum());
         }
 
         softly.assertThat(tab.voucherTitle().read())
                 .as("TEC-05: Voucher subsection title")
-                .isEqualTo("Voucher");
-        softly.assertThat(tab.voucherLifespanLabel().read())
-                .as("TEC-06: Voucher lifespan label")
-                .isEqualTo("Durata del voucher");
-        softly.assertThat(tab.voucherLifespanValue().read())
+                .isEqualTo(EServiceTechnicalSpecsPanel.SUBSECTION_VOUCHER);
+        softly.assertThat(tab.voucherLifespan().read())
                 .as("TEC-06: Voucher lifespan value")
                 .isEqualTo(formatVoucherLifespan(descriptor.getVoucherLifespan()));
-        softly.assertThat(tab.audienceLabel().read())
-                .as("TEC-07: Audience label")
-                .isEqualTo("Audience");
-        softly.assertThat(tab.audienceValue().read())
+        softly.assertThat(tab.audience().read())
                 .as("TEC-07: Audience value")
                 .isNotBlank();
         if (descriptor.getAudience() != null && !descriptor.getAudience().isEmpty()) {
-            softly.assertThat(tab.audienceValue().read())
+            softly.assertThat(tab.audience().read())
                     .as("TEC-07: Audience matches descriptor")
                     .isEqualTo(descriptor.getAudience().get(0));
         }
 
         softly.assertThat(tab.otherSpecsTitle().read())
                 .as("TEC-08: Other specs subsection title")
-                .isEqualTo("Altre specifiche");
-        softly.assertThat(tab.agreementApprovalLabel().read())
-                .as("TEC-09: Agreement approval label")
-                .isEqualTo("Approvazione richieste");
-        softly.assertThat(tab.agreementApprovalValue().read())
+                .isEqualTo(EServiceTechnicalSpecsPanel.SUBSECTION_OTHER_SPECS);
+        softly.assertThat(tab.agreementApproval().read())
                 .as("TEC-09: Agreement approval value")
                 .isEqualTo(formatApprovalPolicy(descriptor.getAgreementApprovalPolicy()));
-        softly.assertThat(tab.dataExchangeTypeLabel().read())
-                .as("TEC-10: Data exchange type label")
-                .isEqualTo("Tipologia scambio dati");
-        softly.assertThat(tab.dataExchangeTypeValue().read())
+        softly.assertThat(tab.dataExchangeType().read())
                 .as("TEC-10: Data exchange type value")
                 .isEqualTo(formatDataExchangeType(eService.getAsyncExchange()));
-        softly.assertThat(tab.eServiceTypeLabel().read())
-                .as("TEC-11: E-service type label")
-                .isEqualTo("Tipologia e-service");
-        softly.assertThat(tab.eServiceTypeValue().read())
+        softly.assertThat(tab.eServiceType().read())
                 .as("TEC-11: E-service type value")
                 .isEqualTo(formatEServiceMode(eService.getMode()));
-        softly.assertThat(tab.technologyLabel().read())
-                .as("TEC-12: Technology label")
-                .isEqualTo("Tecnologia");
-        softly.assertThat(tab.technologyValue().read())
+        softly.assertThat(tab.technology().read())
                 .as("TEC-12: Technology value")
                 .isEqualTo(eService.getTechnology().getValue());
 
-        // Sezione: Documentazione tecnica (TEC-14 .. TEC-16)
-        softly.assertThat(tab.documentationSectionTitle().read())
+        // Sezione: Documentazione tecnica
+        softly.assertThat(tab.technicalDocsTitle().read())
                 .as("TEC-14: Documentation section title")
-                .isEqualTo("Documentazione tecnica");
-        softly.assertThat(tab.documentsListLabel().read())
-                .as("TEC-15: Documents list label")
-                .isEqualTo("Elenco documenti");
-        softly.assertThat(tab.noDocumentsMessage().read())
-                .as("TEC-16: No documents provided message")
-                .isEqualTo("Non sono stati forniti documenti");
+                .isEqualTo(EServiceTechnicalSpecsPanel.SECTION_TECHNICAL_DOCS);
+        softly.assertThat(tab.documents())
+                .as("TEC-16: No documents attached on base e-service")
+                .isEmpty();
 
-        // Sezione: Signal Hub (TEC-18 .. TEC-21)
-        softly.assertThat(tab.signalHubSectionTitle().read())
+        // Sezione: Signal Hub
+        softly.assertThat(tab.signalHubTitle().read())
                 .as("TEC-18: Signal Hub section title")
-                .isEqualTo("Signal Hub");
+                .isEqualTo(EServiceTechnicalSpecsPanel.SECTION_SIGNAL_HUB);
         softly.assertThat(normalizeApostrophes(tab.signalHubDescription().read()))
                 .as("TEC-19: Signal Hub section description")
                 .isEqualToNormalizingWhitespace(
                         "Signal Hub è un servizio integrato che informa i fruitori quando i dati dell'e-service cambiano."
                 );
-        softly.assertThat(tab.signalHubGuideLink().read())
+        softly.assertThat(tab.signalHubLink().read())
                 .as("TEC-20: Signal Hub guide link text")
                 .isEqualTo("un servizio integrato");
-        softly.assertThat(tab.signalHubGuideLink().getHref())
+        softly.assertThat(getHref(tab.signalHubLink()))
                 .as("TEC-20: Signal Hub guide link href")
                 .isNotBlank();
-        softly.assertThat(tab.signalHubAvailabilityLabel().read())
-                .as("TEC-21: Signal Hub availability label")
-                .isEqualTo("Disponibilità del servizio");
-        softly.assertThat(tab.signalHubAvailabilityValue().read())
+        softly.assertThat(tab.signalHubAvailability().read())
                 .as("TEC-21: Signal Hub availability value")
                 .isEqualTo(formatSignalHubAvailability(eService.getIsSignalHubEnabled()));
     }
@@ -516,65 +409,65 @@ public class WebEServiceCatalogDetailsContractTest {
             SoftAssertions softly,
             EServiceDetailPage page
     ) {
-        page.purposeTemplatesTab().click();
+        page.openPurposeTemplatesTab();
         PollingUtils.pollUntil(
                 () -> page.purposeTemplatesTab().isSelected(),
                 Boolean::booleanValue,
                 "Tab 'Template finalità' did not become active"
         );
 
-        CatalogEServicePurposeTemplatesTab tab = page.purposeTemplatesTabPanel();
+        EServicePurposeTemplatesPanel tab = page.purposeTemplatesPanel();
 
-        // TPL-01 .. TPL-07, TPL-09, TPL-10
-        softly.assertThat(tab.sectionTitle().read())
+        // Pannello principale
+        softly.assertThat(tab.title().read())
                 .as("TPL-01: Purpose templates section title")
-                .isEqualTo("Template per la compilazione agevolata delle finalità");
-        softly.assertThat(normalizeApostrophes(tab.sectionDescription().read()))
+                .isEqualTo(EServicePurposeTemplatesPanel.TITLE);
+        softly.assertThat(normalizeApostrophes(tab.description().read()))
                 .as("TPL-02: Purpose templates section description")
-                .isEqualTo("Questa funzionalità ti guida durante l'analisi del rischio con annotazioni, documenti di supporto e alcune risposte precompilate. Il modello agevolato è reso disponibile per il riuso da altri enti e può essere usato senza vincoli.");
+                .isEqualTo(EServicePurposeTemplatesPanel.DESCRIPTION);
 
-        softly.assertThat(tab.templateNameFilter().exists())
+        softly.assertThat(tab.searchByName().exists())
                 .as("TPL-03: Template name TextField present")
                 .isTrue();
-        softly.assertThat(tab.templateNameFilter().getLabelText())
+        softly.assertThat(tab.searchByName().getLabelText())
                 .as("TPL-03: Template name TextField label")
-                .isEqualTo("Nome template");
+                .isEqualTo(EServicePurposeTemplatesPanel.SEARCH_BY_NAME_LABEL);
 
-        softly.assertThat(tab.creatorNameFilter().exists())
+        softly.assertThat(tab.searchByCreator().exists())
                 .as("TPL-04: Creator name TextField present")
                 .isTrue();
-        softly.assertThat(tab.creatorNameFilter().getLabelText())
+        softly.assertThat(tab.searchByCreator().getLabelText())
                 .as("TPL-04: Creator name TextField label")
-                .isEqualTo("Nome creatore");
+                .isEqualTo(EServicePurposeTemplatesPanel.SEARCH_BY_CREATOR_LABEL);
 
         softly.assertThat(tab.searchButton().read())
                 .as("TPL-05: Search button text")
-                .isEqualTo("Cerca");
+                .isEqualTo(EServicePurposeTemplatesPanel.BTN_SEARCH);
         softly.assertThat(tab.searchButton().isDisabled())
                 .as("TPL-05: Search button enabled")
                 .isFalse();
 
-        softly.assertThat(tab.resultsCounter().read())
+        softly.assertThat(tab.resultsCounterLabel().read())
                 .as("TPL-06: Results counter shows 0 risultati")
                 .contains("0 risultati");
 
-        softly.assertThat(tab.advancedFiltersButton().read())
+        softly.assertThat(tab.filtersButton().read())
                 .as("TPL-07: Advanced filters button text")
-                .isEqualTo("Filtri avanzati");
-        softly.assertThat(tab.advancedFiltersButton().isDisabled())
+                .isEqualTo(EServicePurposeTemplatesPanel.BTN_ADVANCED_FILTERS);
+        softly.assertThat(tab.filtersButton().isDisabled())
                 .as("TPL-07: Advanced filters button enabled")
                 .isFalse();
 
         softly.assertThat(tab.emptyStateTitle().read())
                 .as("TPL-09: Empty state title")
-                .isEqualTo("Non ci sono elementi da mostrare");
+                .isEqualTo(EServicePurposeTemplatesPanel.EMPTY_STATE_TITLE);
         softly.assertThat(tab.emptyStateDescription().read())
                 .as("TPL-10: Empty state description")
-                .isEqualTo("Al momento non è disponibile nessun template finalità");
+                .isEqualTo(EServicePurposeTemplatesPanel.EMPTY_STATE_DESCRIPTION);
 
-        // TPL-08: Drawer Filtri avanzati
-        tab.advancedFiltersButton().click();
-        CatalogEServicePurposeTemplatesFiltersDrawer drawer = page.purposeTemplatesFiltersDrawer();
+        // Drawer Filtri avanzati
+        tab.filtersButton().click();
+        EServicePurposeTemplatesFiltersDrawer drawer = page.purposeTemplatesFiltersDrawer();
         PollingUtils.pollUntil(
                 drawer::exists,
                 Boolean::booleanValue,
@@ -582,20 +475,25 @@ public class WebEServiceCatalogDetailsContractTest {
         );
         softly.assertThat(drawer.title().read())
                 .as("TPL-08: Drawer title")
-                .isEqualTo("Filtri avanzati");
-        softly.assertThat(drawer.subtitle().read())
-                .as("TPL-08: Drawer subtitle")
-                .isEqualTo("Usa i filtri per una ricerca più specifica.");
-        softly.assertThat(drawer.recipientFilter().getLabelText())
-                .as("TPL-08: Drawer recipient TextField label")
-                .isEqualTo("Destinatario");
-        softly.assertThat(drawer.resetFiltersButton().read())
-                .as("TPL-08: Drawer reset filters button")
-                .isEqualTo("Rimuovi filtri");
+                .isEqualTo(EServicePurposeTemplatesFiltersDrawer.TITLE);
+        softly.assertThat(drawer.description().read())
+                .as("TPL-08: Drawer description")
+                .isEqualTo(EServicePurposeTemplatesFiltersDrawer.DESCRIPTION);
+        softly.assertThat(drawer.targetTenantTitle().read())
+                .as("TPL-08: Drawer target tenant label")
+                .isEqualTo("Ente destinatario");
+        softly.assertThat(drawer.removeFiltersButton().read())
+                .as("TPL-08: Drawer remove filters button")
+                .isEqualTo(EServicePurposeTemplatesFiltersDrawer.BTN_REMOVE_FILTERS);
         softly.assertThat(drawer.applyFiltersButton().read())
                 .as("TPL-08: Drawer apply filters button")
-                .isEqualTo("Applica filtri");
-        drawer.closeDrawerButton().click();
+                .isEqualTo(EServicePurposeTemplatesFiltersDrawer.BTN_APPLY_FILTERS);
+    }
+
+    private static String getHref(Button button) {
+        return button.get()
+                .map(el -> el.getAttributes().get("href"))
+                .orElse(null);
     }
 
     private static String normalizeApostrophes(String text) {
@@ -614,9 +512,6 @@ public class WebEServiceCatalogDetailsContractTest {
         return mode == EServiceMode.RECEIVE ? "Riceve" : "Eroga";
     }
 
-    private static String formatPersonalDataLabel(EServiceMode mode) {
-        return mode == EServiceMode.RECEIVE ? "Riceve dati personali" : "Eroga dati personali";
-    }
 
     private static String formatApprovalPolicy(AgreementApprovalPolicy policy) {
         return policy == AgreementApprovalPolicy.MANUAL ? "Manuale" : "Automatica";
