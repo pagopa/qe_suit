@@ -3,6 +3,7 @@ package it.pagopa.infrastructure.suit.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @XPath(".//*[contains(@class, 'MuiTable-root')]")
@@ -19,10 +20,8 @@ public interface Table extends Component {
     }
 
     default List<String> getColumnHeaders() {
-        return tHead().rows().stream()
-                .map(TableRow::cells)
+        return readRows(tHead().rows()).stream()
                 .flatMap(List::stream)
-                .map(TableCell::read)
                 .toList();
     }
 
@@ -32,8 +31,17 @@ public interface Table extends Component {
      * @return table rows, each represented by its cell values
      */
     default List<List<String>> readCurrentRows() {
-        return tBody().rows().stream()
-                .map(row -> row.cells().stream().map(TableCell::read).toList())
-                .toList();
+        return readRows(tBody().rows());
+    }
+
+    private static List<List<String>> readRows(List<TableRow> rows) {
+        // PresentationElementList is live: size() performs a DOM lookup.
+        // Avoid AbstractList iteration, which repeatedly evaluates size().
+        int size = rows.size();
+        List<List<String>> result = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            result.add(rows.get(i).getRow());
+        }
+        return List.copyOf(result);
     }
 }

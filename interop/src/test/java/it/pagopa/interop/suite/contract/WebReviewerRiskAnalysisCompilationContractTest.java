@@ -101,14 +101,7 @@ class WebReviewerRiskAnalysisCompilationContractTest {
         page.personalDataWarning().message()
                 .readAndAssert("Non inserire dati personali all'interno dei campi di testo libero");
 
-        assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                .containsExactly("Analisi del rischio", "Informazioni finalità", "Compilazione analisi del rischio");
-        assertThat(page.breadcrumbs().links()).hasSize(2);
-        assertThat(page.breadcrumbs().links().get(0).getHref()).endsWith("/analisi-del-rischio");
-        assertThat(page.breadcrumbs().links().get(1).getHref()).endsWith("/analisi-del-rischio/" + purposeId);
-        page.backToRiskAnalysesLink().readAndAssert("Torna alle analisi del rischio");
-        assertThat(page.backToRiskAnalysesLink().getHref()).endsWith("/analisi-del-rischio");
-        assertThat(page.backToRiskAnalysesLink().get(FindPolicy.CLICKABLE)).isPresent();
+        assertThat(page.breadcrumbs().exists()).isFalse();
 
         assertThat(page.backButton().get(FindPolicy.CLICKABLE)).isPresent();
         page.saveDraftAndContinueButton().readAndAssert("Salva bozza e prosegui");

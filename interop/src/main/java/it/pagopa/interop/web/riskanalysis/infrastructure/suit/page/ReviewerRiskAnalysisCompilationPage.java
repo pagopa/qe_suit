@@ -27,9 +27,6 @@ public interface ReviewerRiskAnalysisCompilationPage extends Page {
     @XPath(".//h1[normalize-space()='Compilazione analisi del rischio']")
     Label title();
 
-    @XPath(".//a[normalize-space()='Torna alle analisi del rischio']")
-    Link backToRiskAnalysesLink();
-
     Breadcrumbs breadcrumbs();
 
     @XPath(".//p[normalize-space()='*Campi obbligatori']")
