@@ -36,7 +36,7 @@ than removing `mustBeCalled()` reflexively.
 
 ## Local validation
 
-Run from the repository root with Maven, Java 17+ and project dependencies.
+Run from the repository root with Maven, JDK 27 and project dependencies.
 
 ```bash
 # Framework unit tests, including the matching engine.

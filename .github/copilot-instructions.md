@@ -1,6 +1,6 @@
 # Istruzioni Copilot — qe_suit
 
-Il repository contiene un framework di test Java 17 organizzato in moduli
+Il repository contiene un framework di test Java 27 organizzato in moduli
 Maven. Prima di proporre modifiche, leggi:
 
 - `docs/architecture/repository-map.md`
