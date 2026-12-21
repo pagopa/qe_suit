@@ -31,6 +31,10 @@ public interface TenantGateway extends Plugin<Channel> {
         enableProducerDelegationAvailability(tenantRef);
     }
 
+    default void ensureConsumerDelegationEnabled(TenantRef tenantRef) {
+        throw new UnsupportedOperationException("Consumer delegation configuration is not supported by this channel");
+    }
+
     Set<UUID> getActiveCertifiedAttributeIds(TenantRef tenantRef);
 
     Set<UUID> getActiveAttributeIds(TenantRef tenantRef, AttributeKind kind);

@@ -1,0 +1,14 @@
+rae:
+  release: '[INTEROP]-2.26-0 RC-1'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19847'
+  data_ora: '2026-12-17T19:01:54Z'
+  durata: 00:01:36
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/50132780960/attempts/1
+  suite: QA19847SuiteTest
+  environment: qa
+  executor: igorcortese-apprendo
+  source_branch: feature/QA-19847
+ko_know: []
+ko: []

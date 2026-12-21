@@ -3,6 +3,7 @@ package it.pagopa.interop.common.eservice.application;
 import it.pagopa.interop.common.eservice.application.command.SearchEServiceCatalogCommand;
 import it.pagopa.interop.common.eservice.domain.EServiceCatalog;
 import it.pagopa.interop.common.eservice.domain.EService;
+import it.pagopa.interop.common.eservice_template.domain.EServiceTemplate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -110,6 +111,24 @@ public class EServiceCatalogUseCase {
         assertThat(occurrences)
                 .as("Occurrences of e-service %s across catalog pages", expected.getId())
                 .isEqualTo(1);
+    }
+
+    /**
+     * Con il raggruppamento per template le istanze sono restituite come un'unica raccolta che porta il nome del template.
+     */
+    public void shouldContainCollectionOnce(List<EServiceCatalog> pages, EServiceTemplate template) {
+        List<EServiceCatalog.Entry> collections = pages.stream()
+                .flatMap(page -> page.getResults().stream())
+                .filter(entry -> template.getName().equals(entry.getName()))
+                .toList();
+        List<String> observed = pages.stream()
+                .flatMap(page -> page.getResults().stream())
+                .map(entry -> entry.getId() + " '" + entry.getName() + "'")
+                .toList();
+        assertThat(collections)
+                .as("Collection of template '%s' across pages (exactly one expected); observed results: %s",
+                        template.getName(), observed)
+                .hasSize(1);
     }
 
     public void shouldBeEmptyWithTotalCount(EServiceCatalog result, int totalCount) {

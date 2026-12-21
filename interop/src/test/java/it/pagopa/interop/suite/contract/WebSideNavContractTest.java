@@ -1,7 +1,9 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import it.pagopa.infrastructure.suit.mocking.ApiMock;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.suite.contract.mock.UnreadNotificationsMock;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -43,12 +45,9 @@ public class WebSideNavContractTest {
 
     private static final int EXPECTED_SECTION_SEPARATORS = 3;
 
-    // Top-level entry -> nested entries, in rendered order. Sections are separated by horizontal lines:
-    // | [Catalogo e-service, Notifiche] | [Fruizione ... Strumenti per lo sviluppo] | [Utenti, Gruppi]
-    private static final Map<String, List<String>> ADMIN_MENU = adminMenu();
-
     @Tag("work-item:QA-18872")
     @TestFactory
+    @ApiMock(UnreadNotificationsMock.class)
     Stream<DynamicTest> sideNavMustShowExpectedEntriesForAdmin() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.COMUNE_DI_MILANO), Tenant.COMUNE_DI_MILANO)
@@ -66,7 +65,7 @@ public class WebSideNavContractTest {
                                             .hasSize(EXPECTED_SECTION_SEPARATORS);
                                     Assertions.assertThat(readMenu(sideNav))
                                             .as("Side navigation entries and hierarchy must be correct")
-                                            .containsExactlyEntriesOf(ADMIN_MENU);
+                                            .containsExactlyEntriesOf(adminMenu());
                                     Assertions.assertThat(sideNav.notificationsBadge().exists(Gettable.FindPolicy.PRESENT))
                                             .as("Notifications entry must show a badge").isTrue();
                                 }
@@ -94,10 +93,6 @@ public class WebSideNavContractTest {
     //Map definition with the expected structure of the admin menu
 
     private static Map<String, List<String>> adminMenu() {
-        boolean dashboardEnabled = Boolean.getBoolean(
-                "qa.producer-dashboard.expected-enabled"
-        );
-
         Map<String, List<String>> menu = new LinkedHashMap<>();
 
         menu.put("Catalogo e-service", List.of());
@@ -112,12 +107,9 @@ public class WebSideNavContractTest {
 
         List<String> providerMenu = new ArrayList<>();
 
-        if (dashboardEnabled) {
-            providerMenu.add("Panoramica");
-        }
+        providerMenu.add("Panoramica");
 
         providerMenu.addAll(List.of(
-                "Panoramica",
                 "I miei e-service",
                 "Richieste ricevute",
                 "Finalità ricevute",

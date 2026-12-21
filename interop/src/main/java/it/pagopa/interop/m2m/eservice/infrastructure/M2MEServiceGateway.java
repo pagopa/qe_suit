@@ -126,6 +126,16 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef) {
         throw unsupportedOperation();
     }
@@ -158,7 +168,7 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
-    public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
+    public void assertEServiceHasNoInterface(String eserviceName) {
         throw unsupportedOperation();
     }
 

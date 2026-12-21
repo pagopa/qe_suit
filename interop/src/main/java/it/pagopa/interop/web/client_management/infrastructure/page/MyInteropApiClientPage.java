@@ -3,7 +3,10 @@ package it.pagopa.interop.web.client_management.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.Table;
+import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.pagopa.utils.async.PollingUtils;
 
@@ -18,13 +21,20 @@ public interface MyInteropApiClientPage extends Page {
     @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label description();
 
+    @XPath(".//*[@data-testid='page-container-header-actions']//button")
+    Button createNewButton();
+
+    @XPath(".//input[@name='q']")
+    TextField nameFilterInput();
+
+    @XPath(".//table[contains(@class, 'MuiTable-root')]")
+    Table clientsTable();
+
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> {
-                    String title = title().read();
-                    return title != null && !title.isBlank();
-                },
+                () -> "Gestione dei client/Client Interoperabilità".equals(breadcrumbs().getPath())
+                        && "I miei client Interoperabilità".equals(title().read()),
                 isLoaded -> isLoaded,
                 "My Interop Api Client page did not load within the expected time"
         );

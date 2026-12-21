@@ -101,6 +101,16 @@ public class WebEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw new UnsupportedOperationException("Delegated EService archiving setup is not supported on the WEB channel");
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
+        throw new UnsupportedOperationException("Delegated EService archiving setup is not supported on the WEB channel");
+    }
+
+    @Override
     public void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
@@ -139,7 +149,7 @@ public class WebEServiceGateway implements EServiceGateway {
     }
 
     @Override
-    public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
+    public void assertEServiceHasNoInterface(String eserviceName) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 

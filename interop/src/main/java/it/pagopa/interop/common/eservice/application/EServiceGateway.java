@@ -44,6 +44,10 @@ public interface EServiceGateway extends Plugin<Channel> {
 
     void archiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays);
 
+    void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays);
+
+    void approveDelegatedEServiceArchiving(EServiceRef eServiceRef);
+
     void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef);
 
     void shouldFailToArchiveEService(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays, EServiceArchivingFailureReason reason);
@@ -55,8 +59,6 @@ public interface EServiceGateway extends Plugin<Channel> {
             String wsdlResourcePath,
             SoapInterfaceUploadFailureReason reason
     );
-
-    void assertEServiceNotPresentInProducerCatalog(String eserviceName);
 
     void attemptProducerEServiceDetailsRead(EServiceRef eServiceRef);
 
@@ -91,4 +93,5 @@ public interface EServiceGateway extends Plugin<Channel> {
     String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
                                             EServicePersonalDataCategory category);
 
+    void assertEServiceHasNoInterface(String eserviceName);
 }
