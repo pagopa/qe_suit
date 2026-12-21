@@ -2,10 +2,16 @@ package it.pagopa.interop.suite.contract.mock.producer_dashboard;
 
 import it.pagopa.infrastructure.suit.mocking.ApiMockBuilder;
 import it.pagopa.infrastructure.suit.mocking.ApiMockScenario;
+import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.generated.openapi.clients.bff.model.*;
 import it.pagopa.interop.suite.contract.mock.AgreementMock;
 import it.pagopa.interop.suite.contract.mock.AgreementsEServiceMock;
+import it.pagopa.interop.suite.contract.mock.ArchivingScheduleMock;
+import it.pagopa.interop.suite.contract.mock.CatalogDescriptorEServiceMock;
+import it.pagopa.interop.suite.contract.mock.CatalogEServiceDescriptorMock;
+import it.pagopa.interop.suite.contract.mock.EServiceDocMock;
 
+import java.util.List;
 import java.util.UUID;
 
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.*;
@@ -78,6 +84,40 @@ public abstract class DashboardFlowMock extends DashboardListsMock {
                             .version("2").activeDescriptor(descriptor(SERVICE, "3")));
             mock.on(GET_AGREEMENT_BY_ID).id("selected-archiving-agreement")
                     .pathParam("agreementId", ARCHIVING_AGREEMENT_ID).respondWith(agreement).mustBeCalled();
+
+            // The producer agreement details page loads these dependencies before rendering.
+            // Keep the synthetic service and agreement IDs out of the real BFF.
+            mock.on(GET_DELEGATIONS).id("selected-archiving-agreement-delegations")
+                    .query("limit", 1).query("offset", 0)
+                    .query("eserviceIds", ESERVICE_ID)
+                    .query("states", "ACTIVE").query("kind", "DELEGATED_PRODUCER")
+                    .query("delegateIds", Tenant.PAGO_PA.getOrganizationId())
+                    .respondWith(new CompactDelegations().results(List.of())
+                            .pagination(new Pagination().offset(0).limit(1).totalCount(0)))
+                    .mustBeCalled();
+
+            var catalogDescriptor = new CatalogEServiceDescriptorMock()
+                    .id(UUID.fromString(PREVIOUS_DESCRIPTOR_ID)).version("2")
+                    .state(EServiceDescriptorState.ARCHIVING)
+                    .publishedAt("2026-10-01T10:00:00Z")
+                    .dailyCallsPerConsumer(monitoringDailyCallsPerConsumer("2"))
+                    .dailyCallsTotal(800)
+                    .agreementApprovalPolicy(AgreementApprovalPolicy.MANUAL)
+                    .archivingSchedule(new ArchivingScheduleMock()
+                            .archivableOn(archivingDate(15)).startedAt("2026-12-01T10:00:00Z")
+                            .scope(ArchivingScope.DESCRIPTOR))
+                    .eservice(new CatalogDescriptorEServiceMock()
+                            .id(UUID.fromString(ESERVICE_ID)).name(SERVICE)
+                            .descriptors(monitoringDescriptors()).activeDescriptor(descriptor(SERVICE, "3"))
+                            .isMine(true).isSubscribed(false).agreements(List.of()));
+            catalogDescriptor.setInterface(new EServiceDocMock());
+            mock.on(GET_CATALOG_ESERVICE_DESCRIPTOR).id("selected-archiving-catalog-descriptor")
+                    .pathParam("eserviceId", ESERVICE_ID).pathParam("descriptorId", PREVIOUS_DESCRIPTOR_ID)
+                    .respondWith(catalogDescriptor).mustBeCalled();
+
+            mock.on(MARK_NOTIFICATIONS_AS_READ_BY_ENTITY_ID).id("selected-archiving-agreement-notifications")
+                    .pathParam("entityId", ARCHIVING_AGREEMENT_ID)
+                    .status(204).respondWithoutBody();
         }
     }
 
@@ -115,6 +155,15 @@ public abstract class DashboardFlowMock extends DashboardListsMock {
             }
         }
     }
+    /** Allow the SECURITY user's own service details, never the dashboard APIs. */
+    public static final class SecurityMonitoringTabMock extends DashboardMonitoringMock {
+        @Override public void configure(ApiMockBuilder mock) {
+            configureBase(mock);
+            descriptorSupport(mock, Tenant.COMUNE_DI_POZZALLO, TenantKind.PA);
+            mock.include(new ForbiddenDashboardMock());
+        }
+    }
+
     public static final class DisabledDashboardMock extends DashboardMonitoringMock {
         @Override public void configure(ApiMockBuilder mock) {
             configureBase(mock);

@@ -1,13 +1,18 @@
 package it.pagopa.interop.suite;
 
 import it.pagopa.infrastructure.reporting.contract.lifecycle.GenerateContractReport;
+import it.pagopa.interop.suite.contract.producer_dashboard.BffProducerDashboardAuthorizationContractTest;
+import it.pagopa.interop.suite.contract.producer_dashboard.BffProducerDashboardContractTest;
 import org.junit.platform.suite.api.*;
 import static io.cucumber.junit.platform.engine.Constants.*;
 
 @Suite
 @GenerateContractReport
 @IncludeEngines({"cucumber", "junit-jupiter"})
-@SelectPackages("it.pagopa.interop.suite.contract")
+@SelectClasses({
+        BffProducerDashboardContractTest.class,
+        BffProducerDashboardAuthorizationContractTest.class
+})
 @IncludeTags("producer-dashboard")
 @ExcludeTags({"wait_for_qa", "ignore", "wait_for_fix", "awaiting_for_qa"})
 @SelectClasspathResource("feature-expanded")
