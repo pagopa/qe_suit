@@ -12,8 +12,13 @@ import static io.restassured.config.RestAssuredConfig.config;
 @Component
 public class PnCampaignsRequestSpecFactory {
 
-    @Value("${webapi.base-url}")
-    private String baseUrl;
+    private final String baseUrl;
+
+    public PnCampaignsRequestSpecFactory(
+            @Value("${pn.campaign.private.api.base-url:${webapi.base-url}}") String baseUrl
+    ) {
+        this.baseUrl = baseUrl;
+    }
 
     public RequestSpecBuilder create() {
         return new RequestSpecBuilder()

@@ -51,7 +51,7 @@ public class PnCampaignsContractTest {
     @Tag("work-item:QA-20158")
     @TestFactory
     Stream<DynamicTest> getCampaignsBySender() {
-        User sender = sender();
+        User sender = userProvider.resolve(UserAlias.COMUNE_1);
         String senderId = sender.getOrganizationId();
         String nextPagesKey = nextPagesKey(senderId);
 
@@ -64,7 +64,7 @@ public class PnCampaignsContractTest {
     @Tag("work-item:QA-20158")
     @TestFactory
     Stream<DynamicTest> getCampaign() {
-        User sender = sender();
+        User sender = userProvider.resolve(UserAlias.COMUNE_1);
         String senderId = sender.getOrganizationId();
         String campaignId = firstCampaignId(senderId);
         TargetExpression<Map<String, String>> campaignIdTarget = params -> params.get("campaignId");
@@ -79,10 +79,6 @@ public class PnCampaignsContractTest {
                 )
                 .queryParams(() -> Map.of("strongly", false))
                 .tests();
-    }
-
-    private User sender() {
-        return userProvider.resolve(UserAlias.COMUNE_1);
     }
 
     private String nextPagesKey(String senderId) {
