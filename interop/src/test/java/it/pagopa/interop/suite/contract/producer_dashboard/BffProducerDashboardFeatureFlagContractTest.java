@@ -48,8 +48,11 @@ public class BffProducerDashboardFeatureFlagContractTest {
     private static final int OFFSET = 0;
     private static final int LIMIT = 10;
 
-    private static final List<UserRole> FORBIDDEN_ROLES =
-            List.of(UserRole.ADMIN, UserRole.API, UserRole.SUPPORT, UserRole.VIEWER, UserRole.API_SECURITY, UserRole.REVIEWER, UserRole.SECURITY);
+    // Roles allowed by the BFF authorization layer: the feature flag answers 501.
+    private static final List<UserRole> FLAG_CHECKED_ROLES =
+            List.of(UserRole.ADMIN, UserRole.API, UserRole.SUPPORT, UserRole.VIEWER, UserRole.API_SECURITY);
+    // Roles rejected by the BFF authorization layer before the feature flag is evaluated.
+    private static final List<UserRole> UNAUTHORIZED_ROLES = List.of(UserRole.REVIEWER, UserRole.SECURITY);
 
     private final ApiClient apiClient;
     private final InteropHttpContractValidator validator;
@@ -158,10 +161,15 @@ public class BffProducerDashboardFeatureFlagContractTest {
     }
 
     private Stream<DynamicTest> featureFlagTests(Supplier<?> call) {
-        return validator.as(PRODUCER, FORBIDDEN_ROLES)
-                .apiCalls(call)
-                .expectedStatus(501)
-                .tests();
+        return Stream.concat(
+                validator.as(PRODUCER, FLAG_CHECKED_ROLES)
+                        .apiCalls(call)
+                        .expectedStatus(501)
+                        .tests(),
+                validator.as(PRODUCER, UNAUTHORIZED_ROLES)
+                        .apiCalls(call)
+                        .expectedStatus(403)
+                        .tests());
     }
 
     private DashboardFixture subscribedFixture() {
