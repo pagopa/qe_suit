@@ -33,6 +33,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.text.NumberFormat;
+import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
@@ -417,6 +418,13 @@ public class WebEServiceCatalogDetailsContractTest {
         );
 
         EServicePurposeTemplatesPanel tab = page.purposeTemplatesPanel();
+        PollingUtils.pollUntil(
+                () -> isPurposeTemplatesPanelReady(tab),
+                Boolean::booleanValue,
+                Duration.ofSeconds(30),
+                Duration.ofSeconds(5),
+                "Purpose templates panel did not finish rendering"
+        );
 
         // Pannello principale
         softly.assertThat(tab.title().read())
@@ -469,9 +477,11 @@ public class WebEServiceCatalogDetailsContractTest {
         tab.filtersButton().click();
         EServicePurposeTemplatesFiltersDrawer drawer = page.purposeTemplatesFiltersDrawer();
         PollingUtils.pollUntil(
-                drawer::exists,
+                () -> isFiltersDrawerReady(drawer),
                 Boolean::booleanValue,
-                "Advanced filters drawer did not open"
+                Duration.ofSeconds(20),
+                Duration.ofMillis(500),
+                "Advanced filters drawer did not finish rendering"
         );
         softly.assertThat(drawer.title().read())
                 .as("TPL-08: Drawer title")
@@ -488,6 +498,34 @@ public class WebEServiceCatalogDetailsContractTest {
         softly.assertThat(drawer.applyFiltersButton().read())
                 .as("TPL-08: Drawer apply filters button")
                 .isEqualTo(EServicePurposeTemplatesFiltersDrawer.BTN_APPLY_FILTERS);
+    }
+
+    private static boolean isPurposeTemplatesPanelReady(EServicePurposeTemplatesPanel tab) {
+        try {
+            return tab.title().exists()
+                    && tab.searchByName().exists()
+                    && tab.searchByName().label().exists()
+                    && tab.searchByCreator().exists()
+                    && tab.searchByCreator().label().exists()
+                    && tab.searchButton().exists()
+                    && tab.filtersButton().exists()
+                    && tab.emptyStateTitle().exists();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static boolean isFiltersDrawerReady(EServicePurposeTemplatesFiltersDrawer drawer) {
+        try {
+            return drawer.exists()
+                    && drawer.title().exists()
+                    && drawer.description().exists()
+                    && drawer.targetTenantTitle().exists()
+                    && drawer.removeFiltersButton().exists()
+                    && drawer.applyFiltersButton().exists();
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     private static String getHref(Button button) {

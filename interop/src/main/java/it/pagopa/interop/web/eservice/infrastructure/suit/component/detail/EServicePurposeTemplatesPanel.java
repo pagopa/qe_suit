@@ -16,7 +16,7 @@ public interface EServicePurposeTemplatesPanel extends Component {
     String TITLE = "Template per la compilazione agevolata delle finalità";
     String DESCRIPTION = "Questa funzionalità ti guida durante l'analisi del rischio con annotazioni, documenti di supporto e alcune risposte precompilate. Il modello agevolato è reso disponibile per il riuso da altri enti e può essere usato senza vincoli.";
     String SEARCH_BY_NAME_LABEL = "Cerca per nome template finalità";
-    String SEARCH_BY_CREATOR_LABEL = "Nome creatore";
+    String SEARCH_BY_CREATOR_LABEL = "Cerca per nome creatore";
     String BTN_SEARCH = "Cerca";
     String BTN_ADVANCED_FILTERS = "Filtri avanzati";
     // Il numero di risultati è variabile: si verifica solo il formato (es. "0 risultati")
