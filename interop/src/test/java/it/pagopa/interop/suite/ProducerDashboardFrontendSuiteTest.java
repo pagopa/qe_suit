@@ -8,7 +8,6 @@ import org.junit.platform.suite.api.*;
 @IncludeEngines({"junit-jupiter"})
 @SelectPackages("it.pagopa.interop.suite.contract.producer_dashboard")
 @ExcludeTags({"wait_for_qa", "ignore", "wait_for_fix"})
-
 @ConfigurationParameter(
         key = "junit.jupiter.execution.parallel.enabled",
         value = "true"
