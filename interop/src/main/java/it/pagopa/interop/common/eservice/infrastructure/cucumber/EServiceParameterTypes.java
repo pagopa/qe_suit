@@ -2,12 +2,25 @@ package it.pagopa.interop.common.eservice.infrastructure.cucumber;
 
 import io.cucumber.java.ParameterType;
 import it.pagopa.interop.common.eservice.domain.EServiceMode;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 public class EServiceParameterTypes {
+
+    @ParameterType("IT_FISCAL_CODE|EMAIL_ADDRESS|IT_IBAN_CODE|IT_VAT_CODE|CREDIT_CARD|IT_PHONE_NUMBER|IT_CIE|IT_DRIVER_LICENSE")
+    public EServicePersonalDataCategory personalDataCategory(String value) {
+        return EServicePersonalDataCategory.valueOf(value);
+    }
+
+    @ParameterType("name|description")
+    public EServicePersonalDataField personalDataField(String value) {
+        return EServicePersonalDataField.valueOf(value.toUpperCase(Locale.ROOT));
+    }
 
     @ParameterType("30|60|90|120")
     public GracePeriodDays gracePeriodDays(String value) {

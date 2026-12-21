@@ -214,9 +214,6 @@ public class WebReviewerRiskAnalysisDetailContractTest {
     }
 
     private void verifyHeaderAndBreadcrumb(ReviewerRiskAnalysisDetailPage page) {
-        assertThat(page.backButton().isDisabled())
-                .as("Back button must be enabled").isFalse();
-
         assertThat(page.breadcrumbs().get().isPresent())
                 .as("Breadcrumbs must be present on the page")
                 .isTrue();

@@ -6,13 +6,18 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.function.Consumer;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Service
 @RequiredArgsConstructor
@@ -33,6 +38,12 @@ public class EServiceUseCase {
 
     public void tryUpdateEServiceMetadata(EService eService, EServiceUpdateCommand command) {
         eServiceGateway.tryUpdateEServiceMetadata(eService.getRef(), command);
+    }
+
+    public void tryUpdateDraftDescription(EService eService, String description) {
+        var draft = eService.findDraftDescriptor().orElseThrow(() ->
+                new IllegalStateException("No draft descriptor for e-service " + eService.getId()));
+        eServiceGateway.tryUpdateDraftDescription(eService.getRef(), draft.getRef(), description);
     }
 
     public void updateEServiceMetadata(EService eService, EServiceUpdateCommand command) {
@@ -59,6 +70,14 @@ public class EServiceUseCase {
         eServiceGateway.archiveEService(eService.getRef(), gracePeriodDays);
     }
 
+    public void submitDelegatedEServiceArchiving(EService eService, GracePeriodDays gracePeriodDays) {
+        eServiceGateway.submitDelegatedEServiceArchiving(eService.getRef(), gracePeriodDays);
+    }
+
+    public void approveDelegatedEServiceArchiving(EService eService) {
+        eServiceGateway.approveDelegatedEServiceArchiving(eService.getRef());
+    }
+
     public void cloneEService(EService eService) {
         eServiceGateway.cloneEService(eService.getRef(), eService.getLatestDescriptor().getRef());
     }
@@ -79,8 +98,8 @@ public class EServiceUseCase {
         eServiceGateway.shouldFailToImportSOAPEService(eserviceName, wsdlResourcePath, reason);
     }
 
-    public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
-        eServiceGateway.assertEServiceNotPresentInProducerCatalog(eserviceName);
+    public void assertEServiceHasNoInterface(String eserviceName) {
+        eServiceGateway.assertEServiceHasNoInterface(eserviceName);
     }
 
     public void openEServiceCreation() {
@@ -167,4 +186,20 @@ public class EServiceUseCase {
     public void attemptGeneralDataUpdateWithName(EService eService, String name) {
         eServiceGateway.attemptGeneralDataUpdateWithName(eService.getRef(), name);
     }
+
+    public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
+        eServiceGateway.shouldRejectLastOperationForPersonalData(field, category);
+    }
+
+    public void shouldHavePersistedDescription(EService eService, String expectedDescription) {
+        assertThat(expectedDescription.equals(getEService(eService).getDescription()))
+                .as("The persisted description of e-service %s matches the expected value", eService.getId())
+                .isTrue();
+    }
+
+    public String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                                    EServicePersonalDataCategory category) {
+        return eServiceGateway.tryImportEServiceWithPersonalData(producer, field, category);
+    }
+
 }
