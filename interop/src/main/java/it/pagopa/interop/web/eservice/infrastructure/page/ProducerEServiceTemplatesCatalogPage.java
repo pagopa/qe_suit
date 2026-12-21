@@ -30,7 +30,7 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
     @XPath(".//input[@role='combobox']")
     Dropdown creatorFilterInput();
 
-    @XPath(".//div[normalize-space(.)='Cerca per nome']/button")
+    @XPath(".//button[.='Cerca']")
     Button searchButton();
 
     @XPath(".//div[contains(@class, 'MuiAlert-root')]")
