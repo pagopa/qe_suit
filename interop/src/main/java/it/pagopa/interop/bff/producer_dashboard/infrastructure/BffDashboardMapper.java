@@ -17,7 +17,7 @@ public class BffDashboardMapper {
         return DashboardSnapshot.metrics(of(ESERVICES_TOTAL, es.getTotal(), ESERVICES_ACTIVE, es.getPublished(),
                 ESERVICES_SUSPENDED, es.getSuspended(), ESERVICES_ARCHIVING, es.getArchiving(),
                 ESERVICES_ARCHIVING_SUSPENDED, es.getArchivingSuspended(), PENDING_AGREEMENTS, dto.getPendingAgreements(),
-                PENDING_PURPOSES, dto.getWaitingForApprovalPurposes(), ACTIVE_AGREEMENTS, dto.getActiveAgreements(),
+                PENDING_PURPOSES, dto.getWaitingForApprovalPurposes(), CONSUMERS_WITH_ACTIVE_OR_SUSPENDED_AGREEMENTS, dto.getConsumersWithActiveOrSuspendedAgreements(),
                 ALIGNED, alignment.getAligned(), AGREEMENT_WITHOUT_PURPOSES, alignment.getAgreementWithoutPurposes(),
                 PURPOSES_WITHOUT_AGREEMENT, alignment.getPurposesWithoutAgreement(), AVERAGE_PURPOSES, dto.getAverageActivePurposesPerEService()));
     }
