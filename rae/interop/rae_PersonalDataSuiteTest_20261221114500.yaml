@@ -1,0 +1,1040 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-21T11:40:02Z'
+  durata: 00:04:27
+  numero_ko: 36
+  run: https://github.com/pagopa/qe_suit/actions/runs/50792371187/attempts/1
+  suite: PersonalDataSuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: develop
+ko_know: []
+ko:
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #1 | line: 19]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #2 | line: 20]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #3 | line: 21]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #4 | line: 22]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #5 | line: 23]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #6 | line: 24]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #7 | line: 25]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #8 | line: 26]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #9 | line: 27]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #10 | line: 28]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #11 | line: 29]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #12 | line: 30]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #13 | line: 31]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #14 | line: 32]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo name [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #15 | line: 33]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_IMPORT_DPIA_01] Rifiuto dell''importazione per dati personali nel campo description [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #16 | line: 34]'
+  error_log: 'Step l''e-service importato non è presente tra gli e-service dell''erogatore: undefined'
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_FISCAL_CODE non vengono salvati nella descrizione
+    [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #1 | line: 20]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@12009379> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria EMAIL_ADDRESS non vengono salvati nella descrizione
+    [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #2 | line: 21]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@6df59f6f> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_IBAN_CODE non vengono salvati nella descrizione
+    [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #3 | line: 22]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@5c027125> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_VAT_CODE non vengono salvati nella descrizione [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #4 | line: 23]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@14227ff3> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria CREDIT_CARD non vengono salvati nella descrizione [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #5 | line: 24]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@102c5678> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_PHONE_NUMBER non vengono salvati nella descrizione
+    [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #6 | line: 25]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@5ff8a908> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_CIE non vengono salvati nella descrizione [Given=BFF,When=BFF,Then=BFF]
+    [Examples: (senza nome) | Example #7 | line: 26]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at jdk.internal.reflect.GeneratedMethodAccessor389.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor388.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@3ed89ca7> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 26 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_DRIVER_LICENSE non vengono salvati nella descrizione
+    [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #8 | line: 27]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@25d9f7da> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01] I dati personali di categoria IT_DRIVER_LICENSE non vengono salvati nella descrizione
+    [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #9 | line: 28]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:9)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4183feb0> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_01_FE] Il portale segnala il codice fiscale nella descrizione della bozza [Given=BFF,When=WEB,Then=WEB]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:33)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@2eb8e7a> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_FISCAL_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #1 | line: 57]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@3d24dee2> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_FISCAL_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #2 | line: 59]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@7c3415d3> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_FISCAL_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #3 | line: 61]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@1b66e2c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_FISCAL_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #4 | line: 63]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@21e6cb3f> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_FISCAL_CODE ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #5 | line: 65]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@1ccc8754> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria EMAIL_ADDRESS ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #6 | line: 67]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at jdk.internal.reflect.GeneratedMethodAccessor389.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor388.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@325ff7f9> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 26 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria EMAIL_ADDRESS ma non conforme alla sua struttura
+    viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #7 | line: 69]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at jdk.internal.reflect.GeneratedMethodAccessor389.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor388.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@7cf74e96> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 26 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_DRIVER_LICENSE ma non conforme alla sua
+    struttura viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #26
+    | line: 110]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at jdk.internal.reflect.GeneratedMethodAccessor389.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at jdk.internal.reflect.GeneratedMethodAccessor388.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@7094f7fe> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 26 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_DRIVER_LICENSE ma non conforme alla sua
+    struttura viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #27
+    | line: 112]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@40749866> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[ESERVICE_DPIA_02] Un valore simile a un dato di categoria IT_DRIVER_LICENSE ma non conforme alla sua
+    struttura viene salvato nella descrizione [Given=BFF,When=BFF,Then=BFF] [Examples: (senza nome) | Example #28
+    | line: 114]'
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDescriptorGateway.getEServiceDescriptor(BffEServiceDescriptorGateway.java:34)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.lambda$createEService$0(BffEServiceGateway.java:79)
+    	at it.pagopa.infrastructure.template.action.PollingAction.map(PollingAction.java:61)
+    	at it.pagopa.interop.bff.eservice.infrastructure.BffEServiceGateway.createEService(BffEServiceGateway.java:75)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy172.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.application.EServiceUseCase.createEService(EServiceUseCase.java:36)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:58)
+    	at it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl.createEService(EServiceJourneyImpl.java:31)
+    	at it.pagopa.interop.common.journey.application.EServiceJourney.createEService(EServiceJourney.java:23)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createEService(Unknown Source)
+    	at it.pagopa.interop.common.eservice.infrastructure.cucumber.EServiceCreationJourneySteps.prepareEServicesForPublication(EServiceCreationJourneySteps.java:45)
+    	at ✽.i seguenti e-service in bozza:(classpath:feature-expanded/eservice/eservice-update.feature:46)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@7bff41f3> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 28 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
