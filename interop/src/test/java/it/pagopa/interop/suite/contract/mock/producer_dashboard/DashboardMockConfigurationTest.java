@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import it.frontend.e2e.framework.web.mocking.MockingEngine;
 import it.pagopa.infrastructure.suit.mocking.ApiMockScenario;
 import it.pagopa.infrastructure.suit.mocking.ApiMockTestContext;
+import it.pagopa.interop.common.kernel.domain.Tenant;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
@@ -82,6 +83,39 @@ class DashboardMockConfigurationTest {
         var destination = engine.decide("GET", consumersUrl + "?offset=0&limit=10&sortBy=NAME_ASC");
         assertThat(destination.action()).isEqualTo(MockingEngine.Action.MOCK);
         assertThat(destination.ruleId()).isEqualTo("destination-consumers");
+    }
+
+    @Test
+    void securityCanLoadOwnDescriptorWithoutAllowingAnyDashboardOperation() throws Exception {
+        var forbidden = ApiMockTestContext.configuration(DashboardFlowMock.ForbiddenDashboardMock.class,
+                ignored -> "https://bff.example.invalid");
+        var security = ApiMockTestContext.configuration(DashboardFlowMock.SecurityMonitoringTabMock.class,
+                ignored -> "https://bff.example.invalid");
+
+        assertThat(forbidden.forbidden()).hasSize(10);
+        assertThat(security.forbidden()).extracting(rule -> rule.request())
+                .containsExactlyInAnyOrderElementsOf(forbidden.forbidden().stream()
+                        .map(rule -> rule.request()).toList());
+
+        var descriptorRule = security.mocks().stream()
+                .filter(rule -> rule.id().equals("monitoring-descriptor-3")).findFirst().orElseThrow();
+        var descriptor = new ObjectMapper().readTree(descriptorRule.response().body());
+        assertThat(descriptor.path("eservice").path("producer").path("id").asText())
+                .isEqualTo(Tenant.COMUNE_DI_POZZALLO.getOrganizationId().toString());
+        assertThat(descriptor.path("eservice").path("name").asText()).isEqualTo(DashboardMonitoringMock.SERVICE);
+
+        var engine = new MockingEngine(security);
+        // Request.path() is the OpenAPI template, not an actual HTTP request path.
+        String descriptorPath = descriptorRule.request().path()
+                .replace("{eserviceId}", DashboardMonitoringMock.ESERVICE_ID)
+                .replace("{descriptorId}", DashboardMonitoringMock.DESCRIPTOR_ID);
+        var details = engine.decide("GET", "https://bff.example.invalid" + descriptorPath);
+        assertThat(details.action()).as("Own descriptor: %s", engine.journal()).isEqualTo(MockingEngine.Action.MOCK);
+        assertThat(details.ruleId()).isEqualTo("monitoring-descriptor-3");
+
+        var dashboard = engine.decide("GET", "https://bff.example.invalid/producers/dashboard");
+        assertThat(dashboard.action()).isEqualTo(MockingEngine.Action.BLOCK);
+        assertThat(security.forbidden().stream().map(rule -> rule.id()).toList()).contains(dashboard.ruleId());
     }
 
     @TestFactory

@@ -155,6 +155,15 @@ public abstract class DashboardFlowMock extends DashboardListsMock {
             }
         }
     }
+    /** Allow the SECURITY user's own service details, never the dashboard APIs. */
+    public static final class SecurityMonitoringTabMock extends DashboardMonitoringMock {
+        @Override public void configure(ApiMockBuilder mock) {
+            configureBase(mock);
+            descriptorSupport(mock, Tenant.COMUNE_DI_POZZALLO, TenantKind.PA);
+            mock.include(new ForbiddenDashboardMock());
+        }
+    }
+
     public static final class DisabledDashboardMock extends DashboardMonitoringMock {
         @Override public void configure(ApiMockBuilder mock) {
             configureBase(mock);
