@@ -2,7 +2,6 @@ package it.pagopa.send.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebContractValidator;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.TableCell;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -104,7 +103,6 @@ public class WebHelpdeskAggregatesContractTest {
                         openAggregates(),
                         login -> {
                             AggregatesPage page = login.aggregates();
-                            page.waitUntilAggregatesLoaded();
                             Assumptions.assumeTrue(page.aggregateRows().isEmpty(), "l'ambiente ha delle aggregazioni");
                             Assertions.assertThat(page.aggregatesTable().readCurrentRows()).containsExactly(List.of(EMPTY_LIST));
                         }
@@ -115,11 +113,10 @@ public class WebHelpdeskAggregatesContractTest {
                         openAggregates(),
                         login -> {
                             AggregatesPage page = login.aggregates();
-                            page.waitUntilAggregatesLoaded();
                             List<AggregatesPage.AggregateRow> rows = page.aggregateRows();
                             Assumptions.assumeFalse(rows.isEmpty(), "l'ambiente non ha aggregazioni");
                             rows.forEach(row -> {
-                                List<String> cells = row.cells().stream().map(TableCell::read).toList();
+                                List<String> cells = row.getRow();
                                 Assertions.assertThat(cells.subList(0, 4)).as("nome, usage plan e date").allSatisfy(c -> Assertions.assertThat(c).isNotBlank());
                                 Assertions.assertThat(cells.get(2)).as("data creazione").matches(DATE_TIME);
                                 Assertions.assertThat(cells.get(3)).as("data ultimo aggiornamento").matches(DATE_TIME);
@@ -133,7 +130,6 @@ public class WebHelpdeskAggregatesContractTest {
                         openAggregates(),
                         login -> {
                             AggregatesPage page = login.aggregates();
-                            page.waitUntilAggregatesLoaded();
                             Assumptions.assumeFalse(page.secondPageButton().isEmpty(), "l'ambiente non ha più di 10 aggregazioni");
                             Assertions.assertThat(page.firstPageButton().isSelected()).as("pagina 1 selezionata").isTrue();
                             Assertions.assertThat(page.secondPageButton().get(0).isDisabled()).as("pagina 2 disabilitata").isFalse();

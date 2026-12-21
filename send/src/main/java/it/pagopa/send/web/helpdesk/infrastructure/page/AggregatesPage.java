@@ -85,11 +85,12 @@ public interface AggregatesPage extends Page {
     Component errorAlert();
 
     /**
-     * Attende la fine del caricamento delle aggregazioni, cioè la chiusura dello spinner, e verifica che non ci sia una
-     * notifica di errore: in entrambi i casi la lista resterebbe vuota. Se il backend non risponde (es. ambiente spento)
-     * lo spinner resta aperto e l'attesa fallisce.
+     * Pagina caricata: titolo, spinner chiuso e nessuna notifica di errore. Durante il caricamento o se la chiamata
+     * fallisce la lista resta vuota; se il backend non risponde (es. ambiente spento) lo spinner resta aperto.
      */
-    default void waitUntilAggregatesLoaded() {
+    @Override
+    default void assertLoaded() {
+        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TITLE));
         PollingUtils.pollUntil(
                 () -> spinner().exists(FindPolicy.VISIBLE),
                 visible -> !visible,
@@ -100,10 +101,5 @@ public interface AggregatesPage extends Page {
         // subito dopo il caricamento: la notifica si chiude dopo 5 secondi
         Assertions.assertThat(errorAlert().exists(FindPolicy.PRESENT))
                 .as("notifica di errore: la chiamata delle aggregazioni è fallita").isFalse();
-    }
-
-    @Override
-    default void assertLoaded() {
-        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TITLE));
     }
 }
