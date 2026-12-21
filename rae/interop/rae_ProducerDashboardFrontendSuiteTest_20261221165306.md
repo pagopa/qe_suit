@@ -410,11 +410,13 @@ java.util.NoSuchElementException: Paginazione incompleta: attesi i pulsanti prec
 
 **RESULT**
 
-Il frontend mostra «Versione 2» e «Versione 1», mentre il test attende «2» e «1». Le righe di intero e-service riportano correttamente «Tutte le versioni» e la descrizione non presenta errori: PIN-11849 validato nel proprio perimetro. Il prefisso «Versione» è in attesa di conferma sul copy atteso; non viene associato a un nuovo bug né classificato come errore suite finché tale conferma non è disponibile. Le altre soft assertion della panoramica non risultano fallite.
+Le singole versioni sono rappresentate con le diciture «Versione 1» e «Versione 2» invece del solo numero, come previsto dal design Figma e confermato dal team. La difformità cosmetica è tracciata in PIN-11909. La descrizione della sezione e la dicitura «Tutte le versioni» risultano invece corrette. PIN-11849 rimane validato.
 
 **PROCEDURE**
 
-Analizzato il report AssertJ e confrontata l’unica asserzione fallita (assertArchivingEServices, riga 349) con il contratto della panoramica e il perimetro di PIN-11849. Verificata separatamente la descrizione della sezione e la dicitura per l’archiviazione dell’intero e-service.
+Verifica della rappresentazione delle versioni nella sezione In fase di archiviazione della Panoramica erogatore, confrontando le informazioni visualizzate con il design Figma.
+
+**LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11909
 
 **ERROR LOG**
 
