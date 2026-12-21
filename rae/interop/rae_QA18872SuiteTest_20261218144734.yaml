@@ -1,7 +1,7 @@
 rae:
   release: '2.26.0'
   scope: PROMO
-  issue_jira: 'https://pagopa.atlassian.net/jira/browse/QA-17502'
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-17502'
   data_ora: '2026-12-18T14:36:23Z'
   durata: 00:10:37
   numero_ko: 9
