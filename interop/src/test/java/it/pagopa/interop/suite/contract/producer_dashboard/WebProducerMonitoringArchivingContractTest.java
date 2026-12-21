@@ -51,13 +51,36 @@ public class WebProducerMonitoringArchivingContractTest {
 
     @TestFactory
     @ApiMock(DashboardListsMock.ArchivingSingleConsumerPresentationMock.class)
-    @DisplayName("D10 - Intestazione, singolare e assenza paginazione")
-    @Description("Con un fruitore, D10 mostra versione e cambio versione, data e countdown, 1 risultato e nessuna paginazione (PIN-11859).")
+    @DisplayName("D10 - Intestazione e assenza paginazione con un fruitore")
+    @Description("Con un fruitore, D10 mostra versione e cambio versione, data e countdown e nessuna paginazione (PIN-11859).")
     Stream<DynamicTest> renderSingleArchivingConsumer() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(archivingPresentationScenario(1, true)));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardListsMock.ArchivingSingleConsumerPresentationMock.class)
+    @DisplayName("D10 - Concordanza singolare del contatore dei risultati")
+    @Description("Con un solo fruitore, il contatore mostra 1 risultato anziché 1 risultati (PIN-11908).")
+    Stream<DynamicTest> renderSingleArchivingConsumerResultCount() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "D10 - Contatore con un solo risultato (PIN-11908)",
+                        page -> {},
+                        (page, browser) -> {
+                            awaitRows(page.consumersTable(), 1, "Comune di Milano");
+                            assertThat(browser.mockRequestCount("d10-presentation-strict")
+                                            + browser.mockRequestCount("d10-presentation-legacy-query"))
+                                    .as("D10 presentation response delivered").isPositive();
+                            assertThat(page.resultsCount().exists())
+                                    .as("PIN-11908 - results count visible").isTrue();
+                            assertThat(normalize(page.resultsCount().read()))
+                                    .as("PIN-11908 - singular count").isEqualTo("1 risultato");
+                        })));
     }
 
     @TestFactory
@@ -120,12 +143,15 @@ public class WebProducerMonitoringArchivingContractTest {
                                     softly.assertThat(normalize(page.countdown().read())).contains("tra 15 giorni");
                                 }
                             }
-                            boolean countVisible = page.resultsCount().exists();
-                            softly.assertThat(countVisible).as("PIN-11859 - results count").isTrue();
-                            if (countVisible) {
-                                softly.assertThat(normalize(page.resultsCount().read()))
-                                        .as("PIN-11859 - singular/plural count")
-                                        .isEqualTo(total == 1 ? "1 risultato" : total + " risultati");
+                            // The one-result copy is verified independently by the PIN-11908 scenario.
+                            // Keep the existing plural total checks for the nine- and eleven-row presentation.
+                            if (total > 1) {
+                                boolean countVisible = page.resultsCount().exists();
+                                softly.assertThat(countVisible).as("D10 - results count visible").isTrue();
+                                if (countVisible) {
+                                    softly.assertThat(normalize(page.resultsCount().read()))
+                                            .as("D10 - plural count").isEqualTo(total + " risultati");
+                                }
                             }
                             boolean paginationVisible = page.pagination().exists();
                             softly.assertThat(paginationVisible)
