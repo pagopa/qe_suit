@@ -24,9 +24,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.net.URI;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy.CLICKABLE;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -49,13 +51,36 @@ public class WebProducerMonitoringArchivingContractTest {
 
     @TestFactory
     @ApiMock(DashboardListsMock.ArchivingSingleConsumerPresentationMock.class)
-    @DisplayName("D10 - Intestazione, singolare e assenza paginazione")
-    @Description("Con un fruitore, D10 mostra versione e cambio versione, data e countdown, 1 risultato e nessuna paginazione (PIN-11859).")
+    @DisplayName("D10 - Intestazione e assenza paginazione con un fruitore")
+    @Description("Con un fruitore, D10 mostra versione e cambio versione, data e countdown e nessuna paginazione (PIN-11859).")
     Stream<DynamicTest> renderSingleArchivingConsumer() {
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
                 .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
                 .tests(Stream.of(archivingPresentationScenario(1, true)));
+    }
+
+    @TestFactory
+    @ApiMock(DashboardListsMock.ArchivingSingleConsumerPresentationMock.class)
+    @DisplayName("D10 - Concordanza singolare del contatore dei risultati")
+    @Description("Con un solo fruitore, il contatore mostra 1 risultato anziché 1 risultati (PIN-11908).")
+    Stream<DynamicTest> renderSingleArchivingConsumerResultCount() {
+        return webContractValidator
+                .as(User.getTenantAdmin(Tenant.PAGO_PA), Tenant.PAGO_PA)
+                .on(ProducerEServiceMonitoringArchivingVersionsConsumersPage.class, ESERVICE_ID, PREVIOUS_DESCRIPTOR_ID)
+                .tests(Stream.of(new WebScenario<>(
+                        "D10 - Contatore con un solo risultato (PIN-11908)",
+                        page -> {},
+                        (page, browser) -> {
+                            awaitRows(page.consumersTable(), 1, "Comune di Milano");
+                            assertThat(browser.mockRequestCount("d10-presentation-strict")
+                                            + browser.mockRequestCount("d10-presentation-legacy-query"))
+                                    .as("D10 presentation response delivered").isPositive();
+                            assertThat(page.resultsCount().exists())
+                                    .as("PIN-11908 - results count visible").isTrue();
+                            assertThat(normalize(page.resultsCount().read()))
+                                    .as("PIN-11908 - singular count").isEqualTo("1 risultato");
+                        })));
     }
 
     @TestFactory
@@ -118,12 +143,15 @@ public class WebProducerMonitoringArchivingContractTest {
                                     softly.assertThat(normalize(page.countdown().read())).contains("tra 15 giorni");
                                 }
                             }
-                            boolean countVisible = page.resultsCount().exists();
-                            softly.assertThat(countVisible).as("PIN-11859 - results count").isTrue();
-                            if (countVisible) {
-                                softly.assertThat(normalize(page.resultsCount().read()))
-                                        .as("PIN-11859 - singular/plural count")
-                                        .isEqualTo(total == 1 ? "1 risultato" : total + " risultati");
+                            // The one-result copy is verified independently by the PIN-11908 scenario.
+                            // Keep the existing plural total checks for the nine- and eleven-row presentation.
+                            if (total > 1) {
+                                boolean countVisible = page.resultsCount().exists();
+                                softly.assertThat(countVisible).as("D10 - results count visible").isTrue();
+                                if (countVisible) {
+                                    softly.assertThat(normalize(page.resultsCount().read()))
+                                            .as("D10 - plural count").isEqualTo(total + " risultati");
+                                }
                             }
                             boolean paginationVisible = page.pagination().exists();
                             softly.assertThat(paginationVisible)
@@ -301,18 +329,48 @@ public class WebProducerMonitoringArchivingContractTest {
                             awaitRows(page.consumersTable(), 10, "Comune di Milano");
                             page.changeVersionButton().click();
                             var drawer = page.versionSelectorDrawer();
+                            PollingUtils.pollUntil(() -> drawer.versionSelect().exists(CLICKABLE),
+                                    Boolean.TRUE::equals, "Il selettore versione non è utilizzabile");
                             drawer.versionSelect().click();
                             drawer.versionOptions().stream().filter(option -> option.getMenuText().matches("(?s).*\\b1\\b.*"))
                                     .findFirst().orElseThrow().click();
+                            PollingUtils.pollUntil(
+                                    () -> !drawer.versionMenuPopup().exists()
+                                            && drawer.versionSelect().exists()
+                                            && "1".equals(normalize(drawer.versionSelect().read()))
+                                            && drawer.confirmButton().exists(CLICKABLE),
+                                    Boolean.TRUE::equals,
+                                    "La versione 1 non è selezionata o il menu copre ancora il pulsante di conferma");
                             drawer.confirmButton().click();
                         },
-                        page -> assertSoftly(softly -> {
-                            assertThat(awaitRows(page.consumersTable(), 1, "Fruitore versione precedente")).hasSize(1);
-                            softly.assertThat(page.versionValue().read()).contains("1");
-                            softly.assertThat(rows(page.consumersTable()).stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
-                            softly.assertThat(page.countdown().read()).contains("tra 30 giorni");
-                            softly.assertThat(rows(page.consumersTable())).anySatisfy(row -> assertThat(row.get(1)).containsIgnoringCase("sospes"));
-                        }))));
+                        (page, browser) -> {
+                            String expectedPath = "/erogazione/e-service/" + ESERVICE_ID + "/"
+                                    + DashboardListsMock.OLDEST_DESCRIPTOR_ID + "/monitoraggio/versioni-in-archiviazione";
+                            PollingUtils.pollUntil(() -> URI.create(browser.getLocation().getUrl()).getPath(),
+                                    path -> path.endsWith(expectedPath),
+                                    "Il click di conferma non ha aperto D10 sulla versione 1");
+                            PollingUtils.pollUntil(() -> browser.mockRequestCount("list-archiving-1-0-10-DATE_DESC"),
+                                    count -> count > 0,
+                                    "La pagina D10 non ha richiesto la lista dei fruitori della versione 1");
+                            // Wait for the new header before reading the live table: React can replace
+                            // the previous ten rows with one row while the table is being traversed.
+                            PollingUtils.pollUntil(() -> {
+                                if (!page.versionValue().exists()) return false;
+                                String version = normalize(page.versionValue().read());
+                                return version != null && version.matches("(?is)(?:versione\\s*|v\\s*)?1\\b.*");
+                            }, Boolean.TRUE::equals, "D10 non mostra la versione 1 dopo l'aggiornamento");
+                            PollingUtils.pollUntil(() -> page.consumersTable().exists()
+                                            && page.consumersTable().getTotalRows() == 1,
+                                    Boolean.TRUE::equals, "D10 non mostra una sola riga per la versione 1");
+                            var currentRows = awaitRows(page.consumersTable(), 1, "Fruitore versione precedente");
+                            assertSoftly(softly -> {
+                                softly.assertThat(currentRows).hasSize(1);
+                                softly.assertThat(page.versionValue().read()).contains("1");
+                                softly.assertThat(currentRows.stream().map(row -> row.get(0))).doesNotContain("Comune di Milano");
+                                softly.assertThat(page.countdown().read()).contains("tra 30 giorni");
+                                softly.assertThat(currentRows).anySatisfy(row -> assertThat(row.get(1)).containsIgnoringCase("sospes"));
+                            });
+                        })));
     }
 
     private static String normalize(String value) {
