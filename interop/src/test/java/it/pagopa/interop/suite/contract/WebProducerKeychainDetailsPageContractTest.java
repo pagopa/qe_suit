@@ -206,7 +206,13 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .as("HDR-05: generic menu button enabled")
                 .isFalse();
 
-        page.optionMenu().click();          // click to open menu
+        page.optionMenu().click();// click to open menu
+        PollingUtils.pollUntil(
+                () -> page.editNameAndDescriptionButton().exists(FindPolicy.VISIBLE)
+                        && page.deleteKeychainButton().exists(FindPolicy.VISIBLE),
+                opened -> opened,
+                "Option menu did not open after clicking the action button"
+        );
         softly.assertThat(page.editNameAndDescriptionButton().exists(FindPolicy.VISIBLE))
                 .as("HDR-06: Edit name and description button visible")
                 .isTrue();
@@ -233,7 +239,12 @@ public class WebProducerKeychainDetailsPageContractTest {
             ProducerKeychainDetailsPage page
     ) {
         page.editNameAndDescriptionButton().click();        // click to open drawer
-
+        PollingUtils.pollUntil(
+                () -> page.keychainEditNameAndDescriptionSection().exists(FindPolicy.VISIBLE)
+                        && page.keychainEditNameAndDescriptionSection().title().exists(FindPolicy.VISIBLE),
+                opened -> opened,
+                "Edit Name and Description Section did not open after clicking the action button"
+        );
         ProducerKeychainEditNameAndDescriptionSection editNameAndDescriptionSection = page.keychainEditNameAndDescriptionSection();
 
         softly.assertThat(editNameAndDescriptionSection.title().exists(FindPolicy.VISIBLE))
@@ -384,6 +395,11 @@ public class WebProducerKeychainDetailsPageContractTest {
                     .isFalse();
 
             adminRow.actionMenuButton().click();
+            PollingUtils.pollUntil(
+                    () -> membersTab.removeFromKeychainMenuItem().exists(FindPolicy.VISIBLE),
+                    opened -> opened,
+                    "Members Tab did not open after clicking the action button"
+            );
             try {
                 softly.assertThat(membersTab.removeFromKeychainMenuItem().exists(FindPolicy.VISIBLE))
                         .as("MEM-06: 'Rimuovi dal portachiavi' menu item visible")
