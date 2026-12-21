@@ -47,7 +47,7 @@ jobs:
       - name: Set up Maven
         uses: s4u/setup-maven-action@6d44c18d67d9e1549907b8815efa5e4dada1801b
         with:
-          java-version: 17
+          java-version: 27
           maven-version: 3.9.8
 
       - name: Install Chrome Browser
