@@ -2,7 +2,7 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_es
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 public interface ThresholdsAttributesCard extends EServiceSummaryCard {
 

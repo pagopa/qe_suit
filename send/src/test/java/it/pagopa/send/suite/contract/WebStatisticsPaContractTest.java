@@ -3,7 +3,8 @@ package it.pagopa.send.suite.contract;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Checkbox;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Checkbox;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.bff.dashboard.infrastructure.BffDashboardRestClient;
 import it.pagopa.send.common.infrastructure.WebBrowserContractValidator;
@@ -65,7 +66,7 @@ public class WebStatisticsPaContractTest {
                 new WebScenario<>(
                         "Controllo caricamento pagina Statistiche",
                         page -> {},
-                        page -> page.assertLoaded()
+                        StatisticsPage::assertLoaded
                 ),
                 new WebScenario<>(
                         "Intestazione: titolo, sottotitolo e bottone Esporta JPEG abilitato",
@@ -139,7 +140,7 @@ public class WebStatisticsPaContractTest {
                                     .isEqualTo("Il giorno più recente di rilevazione corrisponde alla data di ultimo aggiornamento dei dati");
                             Assertions.assertThat(filter.periods().stream().map(Readable::read).toList()).as("Periodi")
                                     .containsExactly("Ultimi 12 mesi", "Ultimi 6 mesi", "Ultimi 3 mesi", "Ultimi 30 giorni");
-                            Assertions.assertThat(filter.periods().stream().map(p -> p.isDisabled()).toList())
+                            Assertions.assertThat(filter.periods().stream().map(Button::isDisabled).toList())
                                     .as("Solo il periodo selezionato (12 mesi) è disabilitato")
                                     .containsExactly(true, false, false, false);
                             Assertions.assertThat(filter.startDate().read()).as("Data inizio")

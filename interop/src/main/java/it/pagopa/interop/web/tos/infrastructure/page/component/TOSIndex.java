@@ -1,9 +1,7 @@
 package it.pagopa.interop.web.tos.infrastructure.page.component;
 
-import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.frontend.e2e.framework.web.domain.DomNode;
-import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.base.Link;
 
 import java.util.List;
 

@@ -2,9 +2,9 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.DownloadButton;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.mui.DownloadButton;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
 
 public interface PurposeDetailsGeneralInfoSection extends Component {
 

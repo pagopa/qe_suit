@@ -3,9 +3,8 @@ package it.pagopa.send.web.login.infrastructure.page;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.capability.core.Writable;
-import it.pagopa.send.web.login.infrastructure.page.AbstractComunePickerPage;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 
 import java.util.Optional;
 

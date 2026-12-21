@@ -3,8 +3,8 @@ package it.pagopa.send.web.mittente.infrastructure.page.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Chip;
 import org.assertj.core.api.SoftAssertions;
 
 @XPath("//div[@data-testid='NotificationDetailTimeline']")

@@ -1,13 +1,12 @@
 package it.pagopa.interop.suite.contract;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.RadioButton;
-import it.pagopa.infrastructure.suit.component.RadioGroup;
-import it.pagopa.infrastructure.suit.component.Switch;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.RadioButton;
+import it.pagopa.infrastructure.suit.component.mui.RadioGroup;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;

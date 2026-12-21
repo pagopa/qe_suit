@@ -5,10 +5,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.RadioButton;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.RadioButton;
 import it.pagopa.utils.async.PollingUtils;
-import org.assertj.core.api.SoftAssertions;
 
 import java.util.UUID;
 import java.util.regex.Matcher;

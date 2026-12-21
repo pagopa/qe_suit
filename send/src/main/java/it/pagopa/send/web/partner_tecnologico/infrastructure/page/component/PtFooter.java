@@ -2,7 +2,7 @@ package it.pagopa.send.web.partner_tecnologico.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 
 /**
  * Footer del BackOffice dei Partner Tecnologici: link a informativa privacy, termini e condizioni, service practice

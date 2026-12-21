@@ -9,7 +9,7 @@ import it.frontend.e2e.framework.web.model.location.Url;
 import it.pagopa.infrastructure.suit.capability.AuthenticatedLocatableCapabilityHandler;
 import it.pagopa.interop.web.infrastructure.suit.component.NotFoundComponent;
 import it.pagopa.interop.web.infrastructure.suit.component.ServerErrorComponent;
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.mui.Snackbar;
 import it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent;
 import lombok.Getter;
 import lombok.Setter;

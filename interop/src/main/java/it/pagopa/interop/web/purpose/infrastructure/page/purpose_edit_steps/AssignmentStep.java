@@ -2,9 +2,9 @@ package it.pagopa.interop.web.purpose.infrastructure.page.purpose_edit_steps;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Card;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.RadioButton;
+import it.pagopa.infrastructure.suit.component.mui.Card;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.RadioButton;
 
 @XPath("//form[.//section[contains(@class, 'MuiPaper-root') and .//h2[normalize-space()='Assegnazione']]]")
 public interface AssignmentStep extends Component {

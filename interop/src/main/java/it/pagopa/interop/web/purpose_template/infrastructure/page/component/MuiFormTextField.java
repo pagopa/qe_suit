@@ -1,8 +1,8 @@
 package it.pagopa.interop.web.purpose_template.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.FormHelperText;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.base.FormHelperText;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 /**
  * Estensione di {@link TextField} compatibile con componenti MUI Italia / {@code RHFNewTextField}

@@ -1,6 +1,6 @@
 package it.pagopa.send.web.legal_notification.infrastructure;
 
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.DownloadLegalFactsGateway;
 import it.pagopa.send.web.notification_details.infrastructure.page.timeline.TimelineDetailsPage;

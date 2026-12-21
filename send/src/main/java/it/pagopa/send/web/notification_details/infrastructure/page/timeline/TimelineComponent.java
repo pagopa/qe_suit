@@ -1,9 +1,8 @@
 package it.pagopa.send.web.notification_details.infrastructure.page.timeline;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
