@@ -5,8 +5,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 

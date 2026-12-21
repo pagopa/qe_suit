@@ -1,7 +1,7 @@
 package it.pagopa.interop.web.riskanalysis.infrastructure.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 import it.frontend.e2e.framework.web.domain.Component;
 

@@ -1,7 +1,7 @@
 package it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_summary_card;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.EServiceSummaryCard;
 
 @XPath(".//div[contains(@class, 'MuiAccordion-root') and .//h6[normalize-space()='Informazioni aggiuntive']]")

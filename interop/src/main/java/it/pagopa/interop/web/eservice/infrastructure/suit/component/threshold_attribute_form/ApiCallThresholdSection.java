@@ -2,7 +2,11 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.threshold_a
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.*;
+import it.pagopa.infrastructure.suit.component.base.FormHelperText;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.Alert;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 @XPath(".//*[contains(@class, 'MuiPaper-root') and (.//h2)[1][normalize-space(.)='Soglie di chiamate API']]")
 public interface ApiCallThresholdSection extends Component {

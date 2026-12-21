@@ -3,7 +3,7 @@ package it.pagopa.send.suite.contract;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Checkbox;
+import it.pagopa.infrastructure.suit.component.mui.Checkbox;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.bff.dashboard.infrastructure.BffDashboardRestClient;
 import it.pagopa.send.common.infrastructure.WebBrowserContractValidator;

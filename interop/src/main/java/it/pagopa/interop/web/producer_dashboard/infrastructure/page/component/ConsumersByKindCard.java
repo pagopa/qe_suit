@@ -1,8 +1,8 @@
 package it.pagopa.interop.web.producer_dashboard.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Card;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Card;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 /** D6: total and three tenant categories. */
 public interface ConsumersByKindCard extends Card {

@@ -2,7 +2,7 @@ package it.pagopa.send.web.notification_details.infrastructure.page.section;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.send.web.notification_details.infrastructure.suit.component.NotificationStatusDrawer;
 import it.pagopa.send.web.notification_details.infrastructure.suit.section.NotificationSummarySection;
 import org.assertj.core.api.Assertions;

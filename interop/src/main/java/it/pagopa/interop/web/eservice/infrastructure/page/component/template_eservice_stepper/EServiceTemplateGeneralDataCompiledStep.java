@@ -3,7 +3,11 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component.template_es
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.*;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Card;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 @XPath(".//form")
 public interface EServiceTemplateGeneralDataCompiledStep extends Component {

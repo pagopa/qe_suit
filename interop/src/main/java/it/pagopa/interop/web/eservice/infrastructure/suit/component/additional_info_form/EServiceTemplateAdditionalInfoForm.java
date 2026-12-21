@@ -3,11 +3,11 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.additional_
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Uploadable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.FormHelperText;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Switch;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.base.FormHelperText;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 import it.pagopa.utils.async.PollingUtils;
 
 @XPath(".//form[.//button[contains(normalize-space(.), 'Vai al riepilogo')]]")

@@ -1,6 +1,6 @@
 package it.pagopa.interop.web.attribute.infrastructure;
 
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.mui.Snackbar;
 import it.pagopa.interop.common.attribute.application.AttributeGateway;
 import it.pagopa.interop.common.attribute.domain.Attribute;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;

@@ -2,8 +2,8 @@ package it.pagopa.send.web.notification_creation.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.RadioButton;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.RadioButton;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 /**
  * Blocco di un destinatario nel passo "Destinatari" di "Invia una nuova notifica": il blocco si ripete per ogni

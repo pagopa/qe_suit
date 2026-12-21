@@ -4,9 +4,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Dialog;
-import it.pagopa.infrastructure.suit.component.Menu;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Dialog;
+import it.pagopa.infrastructure.suit.component.mui.Menu;
 
 @XPath(".//li[contains(@class, 'MuiBox-root')]")
 public interface CertifiedAttribute extends Component, Clickable {

@@ -12,7 +12,7 @@ BUG = 'https://pagopa.atlassian.net/browse/PIN-11528'
 
 def log(first, second, message='Impossibile verificare lo stato del button'):
     return (f'java.util.NoSuchElementException: {message}\n'
-            '    at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)\n'
+            '    at it.pagopa.infrastructure.suit.component.mui.Button.isDisabled(Button.java:17)\n'
             f'    at jdk.proxy2/jdk.proxy2.$Proxy{first}.isDisabled(Unknown Source)\n'
             '    at it.pagopa.interop.web.agreement.infrastructure.WebAgreementGateway.verifyAgreementDownloadAvailability(WebAgreementGateway.java:132)\n'
             f'    at jdk.proxy2/jdk.proxy2.$Proxy{second}.verifyConsumerAgreementDownloadAvailability(Unknown Source)\n')

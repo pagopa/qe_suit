@@ -1,5 +1,6 @@
 package it.pagopa.infrastructure.suit.component;
 
+import it.pagopa.infrastructure.suit.component.mui.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;

@@ -1,9 +1,9 @@
 package it.pagopa.interop.web.producer_dashboard.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Card;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Card;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 /** P3: purposes awaiting approval. */
 public interface PendingPurposesCard extends Card {

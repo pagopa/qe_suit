@@ -2,10 +2,10 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.general_dat
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.Switch;
+import it.pagopa.infrastructure.suit.component.mui.Alert;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
 
 @XPath(".//*[contains(@class, 'MuiPaper-root') and .//h2[normalize-space(.)='Signal Hub: servizio di notifica della variazione dei dati']]")
 public interface SignalHubSection extends Component {

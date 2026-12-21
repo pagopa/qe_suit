@@ -1,7 +1,7 @@
 package it.pagopa.send.suite.contract;
 
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
