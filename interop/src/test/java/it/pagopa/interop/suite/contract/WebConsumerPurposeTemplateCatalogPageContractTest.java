@@ -109,6 +109,7 @@ public class WebConsumerPurposeTemplateCatalogPageContractTest {
      * breadcrumbs, header copies, filters and dropdown options, results bar, pagination/page-size,
      * card rendering for a published purpose template, empty state and filter reset.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> shouldValidateConsumerPurposeTemplateCatalogPageContract() {
         EService eService = interopJourney
