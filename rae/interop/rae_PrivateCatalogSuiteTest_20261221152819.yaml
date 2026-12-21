@@ -1,0 +1,985 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-21T15:20:59Z'
+  durata: 00:06:49
+  numero_ko: 26
+  run: https://github.com/pagopa/qe_suit/actions/runs/50832487198/attempts/1
+  suite: PrivateCatalogSuiteTest
+  environment: qa
+  executor: igorcortese-apprendo
+  source_branch: develop
+ko_know: []
+ko:
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAgreementDelegateButtons::Precondition failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1048)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.activeAgreementDelegateButtons(WebEServiceDetailAgreementRequestDialogContractTest.java:316)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@b8d4360> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAgreementsViewRequestDialog::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:904)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.activeAgreementsViewRequestDialog(WebEServiceDetailAgreementRequestDialogContractTest.java:342)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@2e9aa709> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAndDraftRequestsActionsMenu::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithActiveAndDraftRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:924)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.activeAndDraftRequestsActionsMenu(WebEServiceDetailAgreementRequestDialogContractTest.java:672)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@35235e43> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Verifica etichetta in
+    archiviazione della versione
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingDeprecatedVersionNotConsumer$49(WebEServiceDetailLifecycleContractTest.java:253)
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11889
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_PrivateCatalogSuiteTest_20261217120439.yaml
+    source_id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Verifica etichetta
+      in archiviazione della versione
+    proposed_digest: eee3366df51d3d5b5dbe64b9456c9b1ffb477f4b9ea6f1edc19d1cbbda84daf2
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_PrivateCatalogSuiteTest_20261217120439.yaml|webeservicedetaillifecyclecontracttest::archivingdeprecatedversionnotconsumer::verifica
+        etichetta in archiviazione della versione: 1 occorrenza QA'
+      current_value: |-
+        java.lang.AssertionError: [Etichette della versione] 
+        Expecting ListN:
+          ["obsoleta"]
+        to contain:
+          ["in archiviazione"]
+        but could not find the following element(s):
+          ["in archiviazione"]
+
+        	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingDeprecatedVersionNotConsumer$49(WebEServiceDetailLifecycleContractTest.java:253)
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingDeprecatedVersionUpgradeDialog::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishArchivingDeprecatedVersionWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:969)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.archivingDeprecatedVersionUpgradeDialog(WebEServiceDetailAgreementRequestDialogContractTest.java:475)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@675f4c5> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishArchivingEServiceDeprecatedVersionWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:988)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.archivingEServiceDeprecatedVersionViewRequestDialog(WebEServiceDetailAgreementRequestDialogContractTest.java:607)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@4de876b2> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceViewRequestDialog::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishArchivingEServiceWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:1006)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.archivingEServiceViewRequestDialog(WebEServiceDetailAgreementRequestDialogContractTest.java:560)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@a0e13b3> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithAgreement::Verifica etichetta in archiviazione
+    della versione attiva per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithAgreement$27(WebEServiceDetailLifecycleContractTest.java:168)
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11889
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_PrivateCatalogSuiteTest_20261217120439.yaml
+    source_id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithAgreement::Verifica etichetta in
+      archiviazione della versione attiva per il fruitore
+    proposed_digest: eee3366df51d3d5b5dbe64b9456c9b1ffb477f4b9ea6f1edc19d1cbbda84daf2
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_PrivateCatalogSuiteTest_20261217120439.yaml|webeservicedetaillifecyclecontracttest::archivingeservicewithagreement::verifica
+        etichetta in archiviazione della versione attiva per il fruitore: 1 occorrenza QA'
+      current_value: |-
+        java.lang.AssertionError: [Etichette della versione] 
+        Expecting ListN:
+          ["attiva"]
+        to contain:
+          ["in archiviazione"]
+        but could not find the following element(s):
+          ["in archiviazione"]
+
+        	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithAgreement$27(WebEServiceDetailLifecycleContractTest.java:168)
+- id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithoutAgreement::Verifica etichetta in archiviazione
+    della versione attiva per un non fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["attiva"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithoutAgreement$17(WebEServiceDetailLifecycleContractTest.java:134)
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11889
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_PrivateCatalogSuiteTest_20261217120439.yaml
+    source_id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithoutAgreement::Verifica etichetta
+      in archiviazione della versione attiva per un non fruitore
+    proposed_digest: eee3366df51d3d5b5dbe64b9456c9b1ffb477f4b9ea6f1edc19d1cbbda84daf2
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_PrivateCatalogSuiteTest_20261217120439.yaml|webeservicedetaillifecyclecontracttest::archivingeservicewithoutagreement::verifica
+        etichetta in archiviazione della versione attiva per un non fruitore: 1 occorrenza QA'
+      current_value: |-
+        java.lang.AssertionError: [Etichette della versione] 
+        Expecting ListN:
+          ["attiva"]
+        to contain:
+          ["in archiviazione"]
+        but could not find the following element(s):
+          ["in archiviazione"]
+
+        	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithoutAgreement$17(WebEServiceDetailLifecycleContractTest.java:134)
+- id_test: WebEServiceDetailAgreementRequestContractTest::checkDelegateWithAgreementRequestOnCatalog::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Impossibile configurare la disponibilità alle deleghe per 80bc8c2a-0f36-47b5-9b7f-7b74c73d2b20
+    	at it.pagopa.interop.bff.tenant.infrastructure.BffTenantGateway.configureDelegationAvailability(BffTenantGateway.java:107)
+    	at it.pagopa.interop.bff.tenant.infrastructure.BffTenantGateway.enableProducerDelegationAvailability(BffTenantGateway.java:81)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy171.enableProducerDelegationAvailability(Unknown Source)
+    	at it.pagopa.interop.common.tenant.application.TenantUseCase.enableProducerDelegationAvailability(TenantUseCase.java:40)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createProducerDelegation(DelegationUseCase.java:75)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createProducerDelegation(DelegationJourneyImpl.java:151)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createProducerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestContractTest.checkDelegateWithAgreementRequestOnCatalog(WebEServiceDetailAgreementRequestContractTest.java:85)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailTabsContractTest::checkPurposeTemplatesTabWithoutTemplatesOnCatalog::Verifica ricerca
+    e filtri nella tab Template finalità
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Etichetta ricerca per nome] 
+    expected: "Nome template"
+     but was: "Cerca per nome template finalità"
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailTabsContractTest.lambda$checkPurposeTemplatesTabWithoutTemplatesOnCatalog$19(WebEServiceDetailTabsContractTest.java:226)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica etichetta
+    in archiviazione sulla versione obsoleta per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$47(WebEServiceDetailLifecycleContractTest.java:231)
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11889
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_PrivateCatalogSuiteTest_20261217120439.yaml
+    source_id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica
+      etichetta in archiviazione sulla versione obsoleta per il fruitore
+    proposed_digest: eee3366df51d3d5b5dbe64b9456c9b1ffb477f4b9ea6f1edc19d1cbbda84daf2
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_PrivateCatalogSuiteTest_20261217120439.yaml|webeservicedetaillifecyclecontracttest::deprecatedversionofarchivingeservicewithagreement::verifica
+        etichetta in archiviazione sulla versione obsoleta per il fruitore: 1 occorrenza QA'
+      current_value: |-
+        java.lang.AssertionError: [Etichette della versione] 
+        Expecting ListN:
+          ["obsoleta"]
+        to contain:
+          ["in archiviazione"]
+        but could not find the following element(s):
+          ["in archiviazione"]
+
+        	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$47(WebEServiceDetailLifecycleContractTest.java:231)
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica testo
+    completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore
+  error_log: |
+    java.lang.AssertionError: [Avvisi della pagina] 
+    Expecting any elements of:
+      ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 21/01/2027."]
+    to match given predicate but none did.
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$45(WebEServiceDetailLifecycleContractTest.java:227)
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata impossibilità di ricerca della chip data assenza
+  result: |
+    Il test fallisce poichè non trova la chip su cui verificare il tooltip. Attualmente in luogo della chip testuale è presente un'icona.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11889
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_PrivateCatalogSuiteTest_20261217120439.yaml
+    source_id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica
+      testo completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore
+    proposed_digest: dfb5040188cbeae81993996879e43bd5cbe1a8702de97c6835d63f755f1056f0
+    review_evidence:
+    - code: MESSAGE_CHANGED
+      historical_value: 17/01/2027."]
+      current_value: 21/01/2027."]
+      historical_context: il giorno 17/01/2027."] to match
+      current_context: il giorno 21/01/2027."] to match
+      location: Token 21 del testo iniziale
+- id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithoutAgreement::Verifica
+    etichetta in archiviazione sulla versione obsoleta per un non fruitore
+  error_log: |
+    java.lang.AssertionError: [Etichette della versione] 
+    Expecting ListN:
+      ["obsoleta"]
+    to contain:
+      ["in archiviazione"]
+    but could not find the following element(s):
+      ["in archiviazione"]
+
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithoutAgreement$36(WebEServiceDetailLifecycleContractTest.java:198)
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11889
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_PrivateCatalogSuiteTest_20261217120439.yaml
+    source_id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithoutAgreement::Verifica
+      etichetta in archiviazione sulla versione obsoleta per un non fruitore
+    proposed_digest: eee3366df51d3d5b5dbe64b9456c9b1ffb477f4b9ea6f1edc19d1cbbda84daf2
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_PrivateCatalogSuiteTest_20261217120439.yaml|webeservicedetaillifecyclecontracttest::deprecatedversionofarchivingeservicewithoutagreement::verifica
+        etichetta in archiviazione sulla versione obsoleta per un non fruitore: 1 occorrenza QA'
+      current_value: |-
+        java.lang.AssertionError: [Etichette della versione] 
+        Expecting ListN:
+          ["obsoleta"]
+        to contain:
+          ["in archiviazione"]
+        but could not find the following element(s):
+          ["in archiviazione"]
+
+        	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithoutAgreement$36(WebEServiceDetailLifecycleContractTest.java:198)
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishDeprecatedVersionWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:946)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.deprecatedVersionUpgradeDialogWithAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:447)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@698a1910> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishDeprecatedVersionWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:946)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.deprecatedVersionUpgradeDialogWithoutAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:392)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@1ac65e6> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:904)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.draftRequestDialogDelegateWithDrafts(WebEServiceDetailAgreementRequestDialogContractTest.java:741)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@e84f5ea> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithOneDraft::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at jdk.internal.reflect.GeneratedMethodAccessor739.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at jdk.internal.reflect.GeneratedMethodAccessor738.invoke(Unknown Source)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:908)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.draftRequestDialogDelegateWithOneDraft(WebEServiceDetailAgreementRequestDialogContractTest.java:715)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@2b697338> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 22 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceCatalogFeaturedContractTest::featuredTabContractTests::Verifica contratto drawer "Caso d'uso"
+    catalogo E-Service
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Drawer caso d'uso presente nel DOM] 
+    Expecting value to be true but was false
+    	at it.pagopa.interop.suite.contract.WebEServiceCatalogFeaturedContractTest.lambda$featuredTabContractTests$1(WebEServiceCatalogFeaturedContractTest.java:60)
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::ownEServiceRequestDialogDelegateWithoutAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishOwnEService(WebEServiceDetailAgreementRequestDialogContractTest.java:883)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.ownEServiceRequestDialogDelegateWithoutAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:255)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@5eb1294f> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::ownEServiceRequestDialogDelegatorWithAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishOwnEService(WebEServiceDetailAgreementRequestDialogContractTest.java:883)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.ownEServiceRequestDialogDelegatorWithAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:289)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@53924e0c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateDescription::Precondition failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:852)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.requestDialogDelegateDescription(WebEServiceDetailAgreementRequestDialogContractTest.java:117)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@6639d69c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateItselfWithAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:852)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.requestDialogDelegateItselfWithAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:202)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@6fb2f4ef> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateWithoutAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:852)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.requestDialogDelegateWithoutAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:135)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@d0796a6> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegatorWithAttributes::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishEServiceWithDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:852)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.requestDialogDelegatorWithAttributes(WebEServiceDetailAgreementRequestDialogContractTest.java:181)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@33f8005e> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 23 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebEServiceDetailAgreementRequestDialogContractTest::suspendedVersionViewRequestDialog::Precondition
+    failed
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:93)
+    	at it.pagopa.infrastructure.template.action.PollingAction.handle(PollingAction.java:32)
+    	at it.pagopa.infrastructure.template.action.TestChain.withPolling(TestChain.java:23)
+    	at it.pagopa.interop.bff.delegation.infrastructure.BffDelegationGateway.createConsumerDelegation(BffDelegationGateway.java:32)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.infrastructure.channel.ChannelRouter.invoke(ChannelRouter.java:43)
+    	at it.pagopa.interop.common.infrastructure.ChannelRoutingInterceptor.invoke(ChannelRoutingInterceptor.java:40)
+    	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+    	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+    	at jdk.proxy2/jdk.proxy2.$Proxy170.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.common.delegation.application.DelegationUseCase.createConsumerDelegation(DelegationUseCase.java:39)
+    	at it.pagopa.interop.common.journey.infrastructure.DelegationJourneyImpl.createConsumerDelegation(DelegationJourneyImpl.java:52)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at it.pagopa.interop.common.journey.infrastructure.config.JourneyInvocationHandler.invoke(JourneyInvocationHandler.java:25)
+    	at jdk.proxy2/jdk.proxy2.$Proxy186.createConsumerDelegation(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.createApprovedDelegation(WebEServiceDetailAgreementRequestDialogContractTest.java:1058)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.publishSuspendedVersionWithRequests(WebEServiceDetailAgreementRequestDialogContractTest.java:1020)
+    	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.suspendedVersionViewRequestDialog(WebEServiceDetailAgreementRequestDialogContractTest.java:517)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <it.pagopa.infrastructure.response.ApiResponse@6dea01c> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 24 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
