@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.3</version>
+        <version>4.0.10</version>
         <relativePath/>
     </parent>
 
@@ -16,7 +16,7 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <java.version>17</java.version>
+        <java.version>27</java.version>
         <widget.openapi.url>${project.basedir}/src/main/openapi/widget.yaml</widget.openapi.url>
         <other.openapi.url>${project.basedir}/src/main/openapi/other.yaml</other.openapi.url>
     </properties>
