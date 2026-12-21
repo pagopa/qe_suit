@@ -1,9 +1,8 @@
-package it.pagopa.ndc.web.catalog.section;
+package it.pagopa.ndc.web.catalog.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.ndc.web.catalog.component.StatCard;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 /** "Gli asset semantici di Schema": one statistic per type, with the increase on the previous year. */
 @XPath(".//*[self::h2 or self::h3][normalize-space()='Gli asset semantici di Schema']/ancestor::*[.//*[normalize-space()='Schemi dati']][1]")

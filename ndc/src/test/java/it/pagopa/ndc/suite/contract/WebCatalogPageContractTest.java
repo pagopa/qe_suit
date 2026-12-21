@@ -7,8 +7,8 @@ import it.pagopa.ndc.TestBootApp;
 import it.pagopa.ndc.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.ndc.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.ndc.common.infrastructure.config.JunitEnvironmentProfiles;
-import it.pagopa.ndc.web.catalog.CatalogPage;
-import it.pagopa.ndc.web.catalog.component.SemanticAssetCard;
+import it.pagopa.ndc.web.catalog.infrastructure.page.CatalogPage;
+import it.pagopa.ndc.web.catalog.infrastructure.page.component.SemanticAssetCard;
 import it.pagopa.ndc.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
@@ -88,7 +88,7 @@ public class WebCatalogPageContractTest {
                                             .containsExactly("Home", CatalogPage.EXPECTED_TITLE);
                                     softly.assertThat(header.pageTitle().read()).isEqualTo(CatalogPage.EXPECTED_TITLE);
                                     softly.assertThat(header.pageDescription().read()).isNotBlank();
-                                    softly.assertThat(page.searchForm().title().read()).isEqualTo("Cerca nel catalogo");
+                                    softly.assertThat(page.searchResultsSection().title().read()).isEqualTo("Cerca nel catalogo");
                                     softly.assertAll();
                                 }
                         ),
@@ -127,7 +127,7 @@ public class WebCatalogPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    var form = page.searchForm();
+                                    var form = page.searchResultsSection();
                                     SoftAssertions softly = new SoftAssertions();
                                     softly.assertThat(form.typeFilter().infoTooltip().exists(PRESENT)).as("(i) del tipo").isTrue();
                                     softly.assertThat(form.rightsHolderFilter().infoTooltip().exists(PRESENT)).as("(i) del Contributore NDC").isTrue();
@@ -139,73 +139,73 @@ public class WebCatalogPageContractTest {
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Spuntare una casella cambia solo il testo della tendina",
                                 (page, gateway) -> {
-                                    page.searchForm().typeFilter().toggleOptions("Ontologia", "Vocabolario Controllato");
-                                    page.searchForm().categoryFilter().toggleOptions(page.searchForm().categoryFilter().optionNames().get(0));
+                                    page.searchResultsSection().typeFilter().toggleOptions("Ontologia", "Vocabolario Controllato");
+                                    page.searchResultsSection().categoryFilter().toggleOptions(page.searchResultsSection().categoryFilter().optionNames().get(0));
                                 },
                                 (page, gateway) -> {
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(page.searchForm().typeFilter().selectionSummary()).isEqualTo("2 Strumenti selezionati");
-                                    softly.assertThat(page.searchForm().categoryFilter().selectionSummary()).isEqualTo("1 Categoria selezionata");
+                                    softly.assertThat(page.searchResultsSection().typeFilter().getToggleText()).isEqualTo("2 Strumenti selezionati");
+                                    softly.assertThat(page.searchResultsSection().categoryFilter().getToggleText()).isEqualTo("1 Categoria selezionata");
                                     softly.assertThat(decodedUrl(gateway)).as("indirizzo prima di «Applica»")
                                             .doesNotContain("type[]", "theme[]");
-                                    softly.assertThat(page.appliedFilters().chips()).as("chip prima di «Applica»").isEmpty();
+                                    softly.assertThat(page.searchResultsSection().appliedFilterChips()).as("chip prima di «Applica»").isEmpty();
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "«Applica» applica insieme parola chiave e filtri",
                                 (page, gateway) -> {
-                                    page.searchForm().typeFilter().toggleOptions("Ontologia");
-                                    page.searchForm().search(KEYWORD);
+                                    page.searchResultsSection().typeFilter().toggleOptions("Ontologia");
+                                    page.searchResultsSection().search(KEYWORD);
                                 },
                                 (page, gateway) -> {
                                     String url = waitForUrl(gateway, u -> u.contains("q=" + KEYWORD), "ricerca con parola chiave");
                                     SoftAssertions softly = new SoftAssertions();
                                     softly.assertThat(url).contains("type[]=ONTOLOGY");
-                                    softly.assertThat(page.appliedFilters().chipTexts()).as("un chip per valore")
+                                    softly.assertThat(page.searchResultsSection().appliedFilterTexts()).as("un chip per valore")
                                             .hasSize(2)
                                             .anySatisfy(chip -> assertThat(chip).contains(KEYWORD))
                                             .anySatisfy(chip -> assertThat(chip).contains("Ontologia"));
-                                    softly.assertThat(page.searchResults().cards()).allSatisfy(card ->
+                                    softly.assertThat(page.searchResultsSection().cards()).allSatisfy(card ->
                                             assertThat(card.typeBadge().read()).isEqualTo("Ontologia"));
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Invio nel campo della parola chiave avvia la ricerca",
-                                (page, gateway) -> page.searchForm().keywordInput().cleanAndWrite(KEYWORD + "\n"),
+                                (page, gateway) -> page.searchResultsSection().keywordInput().cleanAndWrite(KEYWORD + "\n"),
                                 (page, gateway) -> {
                                     waitForUrl(gateway, u -> u.contains("q=" + KEYWORD), "ricerca con Invio");
-                                    assertThat(page.appliedFilters().chipTexts()).singleElement().asString().contains(KEYWORD);
+                                    assertThat(page.searchResultsSection().appliedFilterTexts()).singleElement().asString().contains(KEYWORD);
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Una nuova ricerca riparte dai primi risultati",
                                 (page, gateway) -> {
                                     openWithQuery(page, gateway, "offset=" + PAGE_SIZE);
-                                    assertThat(page.searchResults().cards()).as("risultati con offset=12").hasSize(2 * PAGE_SIZE);
-                                    page.searchForm().typeFilter().toggleOptions("Schema");
-                                    page.searchForm().applyButton().click();
+                                    assertThat(page.searchResultsSection().cards()).as("risultati con offset=12").hasSize(2 * PAGE_SIZE);
+                                    page.searchResultsSection().typeFilter().toggleOptions("Schema");
+                                    page.searchResultsSection().applyButton().click();
                                 },
                                 (page, gateway) -> {
                                     String url = waitForUrl(gateway, u -> u.contains("type[]=SCHEMA"), "filtro per tipo applicato");
                                     SoftAssertions softly = new SoftAssertions();
                                     softly.assertThat(url).doesNotContain("offset=" + PAGE_SIZE);
-                                    softly.assertThat(page.searchResults().cards()).hasSizeLessThanOrEqualTo(PAGE_SIZE);
+                                    softly.assertThat(page.searchResultsSection().cards()).hasSizeLessThanOrEqualTo(PAGE_SIZE);
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Un Contributore NDC che non è nell'elenco si scarta",
                                 (page, gateway) -> openWithQuery(page, gateway, "rightsHolder[]=contributore-inesistente"),
                                 (page, gateway) -> {
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(page.appliedFilters().chips()).isEmpty();
-                                    softly.assertThat(page.searchForm().rightsHolderFilter().selectionSummary()).isEqualTo("Scegli un'opzione");
-                                    softly.assertThat(page.searchResults().cards()).isNotEmpty();
+                                    softly.assertThat(page.searchResultsSection().appliedFilterChips()).isEmpty();
+                                    softly.assertThat(page.searchResultsSection().rightsHolderFilter().getToggleText()).isEqualTo("Scegli un'opzione");
+                                    softly.assertThat(page.searchResultsSection().cards()).isNotEmpty();
                                     softly.assertAll();
                                 }
                         )
@@ -228,49 +228,49 @@ public class WebCatalogPageContractTest {
                                 page -> {
                                 },
                                 page -> {
-                                    var summary = page.appliedFilters();
+                                    var summary = page.searchResultsSection();
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(summary.heading().exists(PRESENT)).isTrue();
+                                    softly.assertThat(summary.appliedFiltersHeading().exists(PRESENT)).isTrue();
                                     softly.assertThat(summary.noFiltersMessage().read()).isEqualTo("Nessuna selezione effettuata.");
-                                    softly.assertThat(summary.chips()).isEmpty();
+                                    softly.assertThat(summary.appliedFilterChips()).isEmpty();
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Togliere un chip rifà la ricerca senza «Applica» e tiene ordinamento e vista",
                                 (page, gateway) -> {
                                     openWithQuery(page, gateway, "q=" + KEYWORD + "&type[]=ONTOLOGY&sortBy=TITLE&direction=ASC&columns=2");
-                                    assertThat(page.appliedFilters().chips()).hasSize(2);
-                                    page.appliedFilters().chips().stream()
+                                    assertThat(page.searchResultsSection().appliedFilterChips()).hasSize(2);
+                                    page.searchResultsSection().appliedFilterChips().stream()
                                             .filter(chip -> chip.read().contains("Ontologia"))
                                             .findFirst()
                                             .orElseThrow(() -> new AssertionError("Nessun chip «Ontologia». Chip presenti: "
-                                                    + page.appliedFilters().chipTexts()))
+                                                    + page.searchResultsSection().appliedFilterTexts()))
                                             .removeButton().click();
                                 },
                                 (page, gateway) -> {
                                     String url = waitForUrl(gateway, u -> !u.contains("type[]=ONTOLOGY"), "chip tolto");
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(page.appliedFilters().chipTexts()).singleElement().asString().contains(KEYWORD);
+                                    softly.assertThat(page.searchResultsSection().appliedFilterTexts()).singleElement().asString().contains(KEYWORD);
                                     softly.assertThat(url).contains("q=" + KEYWORD, "sortBy=TITLE", "direction=ASC", "columns=2");
-                                    softly.assertThat(page.resultsToolbar().twoColumnsButton().isPressed()).as("vista a 2 colonne").isTrue();
+                                    softly.assertThat(page.searchResultsSection().twoColumnsSwitch().isChecked()).as("vista a 2 colonne").isTrue();
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "«Rimuovi tutti i filtri» toglie tutti i chip e tiene ordinamento e vista",
                                 (page, gateway) -> {
                                     openWithQuery(page, gateway, "q=" + KEYWORD + "&type[]=ONTOLOGY&type[]=SCHEMA&sortBy=TITLE&direction=DESC&columns=2");
-                                    assertThat(page.appliedFilters().chips()).hasSize(3);
-                                    page.appliedFilters().removeAllFiltersButton().click();
+                                    assertThat(page.searchResultsSection().appliedFilterChips()).hasSize(3);
+                                    page.searchResultsSection().removeAllFiltersButton().click();
                                 },
                                 (page, gateway) -> {
                                     String url = waitForUrl(gateway, u -> !u.contains("q=" + KEYWORD), "tutti i filtri tolti");
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(page.appliedFilters().chips()).isEmpty();
-                                    softly.assertThat(page.appliedFilters().noFiltersMessage().read()).isEqualTo("Nessuna selezione effettuata.");
+                                    softly.assertThat(page.searchResultsSection().appliedFilterChips()).isEmpty();
+                                    softly.assertThat(page.searchResultsSection().noFiltersMessage().read()).isEqualTo("Nessuna selezione effettuata.");
                                     softly.assertThat(url).doesNotContain("type[]").contains("sortBy=TITLE", "direction=DESC", "columns=2");
-                                    softly.assertThat(page.searchForm().typeFilter().selectionSummary()).isEqualTo("Scegli un'opzione");
+                                    softly.assertThat(page.searchResultsSection().typeFilter().getToggleText()).isEqualTo("Scegli un'opzione");
                                     softly.assertAll();
                                 }
                         )
@@ -290,41 +290,42 @@ public class WebCatalogPageContractTest {
                 .tests(Stream.of(
                         new WebScenario<>(
                                 "Il menu propone i cinque ordinamenti",
-                                page -> page.resultsToolbar().sortMenuButton().open(),
-                                page -> assertThat(page.resultsToolbar().sortOptions()).extracting(option -> option.read().trim())
+                                page -> {
+                                },
+                                page -> assertThat(page.searchResultsSection().sortDropdown().optionNames())
                                         .containsExactlyElementsOf(SORT_OPTIONS)
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "«Nome (A-z)» ordina per titolo",
-                                (page, gateway) -> page.resultsToolbar().sortBy("Nome (A-z)"),
+                                (page, gateway) -> page.searchResultsSection().sortDropdown().select("Nome (A-z)"),
                                 (page, gateway) -> {
                                     String url = waitForUrl(gateway, u -> u.contains("sortBy=TITLE"), "ordinamento per nome");
                                     assertThat(url).contains("direction=ASC");
-                                    assertThat(page.searchResults().cardTitles()).isSortedAccordingTo(italianCollator());
+                                    assertThat(page.searchResultsSection().cardTitles()).isSortedAccordingTo(italianCollator());
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "«Nome (Z-a)» ordina per titolo al contrario",
-                                (page, gateway) -> page.resultsToolbar().sortBy("Nome (Z-a)"),
+                                (page, gateway) -> page.searchResultsSection().sortDropdown().select("Nome (Z-a)"),
                                 (page, gateway) -> {
                                     waitForUrl(gateway, u -> u.contains("sortBy=TITLE") && u.contains("direction=DESC"),
                                             "ordinamento per nome al contrario");
-                                    assertThat(page.searchResults().cardTitles()).isSortedAccordingTo(italianCollator().reversed());
+                                    assertThat(page.searchResultsSection().cardTitles()).isSortedAccordingTo(italianCollator().reversed());
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "La vista parte a 3 colonne e passa a 2, anche dopo una ricarica",
                                 (page, gateway) -> {
-                                    assertThat(page.resultsToolbar().threeColumnsButton().isPressed()).as("3 colonne all'apertura").isTrue();
-                                    page.resultsToolbar().twoColumnsButton().click();
+                                    assertThat(page.searchResultsSection().threeColumnsSwitch().isChecked()).as("3 colonne all'apertura").isTrue();
+                                    page.searchResultsSection().twoColumnsSwitch().click();
                                     waitForUrl(gateway, u -> u.contains("columns=2"), "vista a 2 colonne nell'indirizzo");
                                     gateway.refresh();
                                     page.assertLoaded();
                                 },
                                 (page, gateway) -> {
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(page.resultsToolbar().twoColumnsButton().isPressed()).isTrue();
-                                    softly.assertThat(page.resultsToolbar().threeColumnsButton().isPressed()).isFalse();
+                                    softly.assertThat(page.searchResultsSection().twoColumnsSwitch().isChecked()).isTrue();
+                                    softly.assertThat(page.searchResultsSection().threeColumnsSwitch().isChecked()).isFalse();
                                     softly.assertAll();
                                 }
                         )
@@ -342,64 +343,64 @@ public class WebCatalogPageContractTest {
                 .asVisitor()
                 .on(CatalogPage.class)
                 .tests(Stream.of(
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Si caricano 12 risultati alla volta con un link ?offset=N",
                                 (page, gateway) -> {
-                                    assertThat(page.searchResults().cards()).hasSize(PAGE_SIZE);
-                                    assertThat(page.searchResults().showMoreButton().getHref()).as("link di «Mostra più risultati»")
+                                    assertThat(page.searchResultsSection().cards()).hasSize(PAGE_SIZE);
+                                    assertThat(page.searchResultsSection().showMoreLink().getHref()).as("link di «Mostra più risultati»")
                                             .contains("offset=" + PAGE_SIZE);
-                                    page.searchResults().showMoreButton().click();
+                                    page.searchResultsSection().showMoreLink().click();
                                 },
                                 (page, gateway) -> {
-                                    waitFor(() -> page.searchResults().cards().size(), size -> size == 2 * PAGE_SIZE,
+                                    waitFor(() -> page.searchResultsSection().cards().size(), size -> size == 2 * PAGE_SIZE,
                                             "24 risultati dopo «Mostra più risultati»");
                                     SoftAssertions softly = new SoftAssertions();
                                     softly.assertThat(decodedUrl(gateway)).contains("offset=" + PAGE_SIZE);
-                                    softly.assertThat(page.searchResults().showMoreButton().getHref()).contains("offset=" + 2 * PAGE_SIZE);
+                                    softly.assertThat(page.searchResultsSection().showMoreLink().getHref()).contains("offset=" + 2 * PAGE_SIZE);
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Ricaricando dopo «Mostra più risultati» si rivedono gli stessi risultati",
                                 (page, gateway) -> openWithQuery(page, gateway, "offset=" + PAGE_SIZE),
                                 (page, gateway) -> {
-                                    List<String> loaded = page.searchResults().cardTitles();
+                                    List<String> loaded = page.searchResultsSection().cardTitles();
                                     assertThat(loaded).hasSize(2 * PAGE_SIZE);
                                     gateway.refresh();
                                     page.assertLoaded();
-                                    assertThat(page.searchResults().cardTitles()).containsExactlyElementsOf(loaded);
+                                    assertThat(page.searchResultsSection().cardTitles()).containsExactlyElementsOf(loaded);
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Un offset oltre i 600 risultati mostra la prima pagina",
                                 (page, gateway) -> openWithQuery(page, gateway, "offset=600"),
-                                (page, gateway) -> assertThat(page.searchResults().cards()).hasSize(PAGE_SIZE)
+                                (page, gateway) -> assertThat(page.searchResultsSection().cards()).hasSize(PAGE_SIZE)
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "Nessun risultato",
                                 (page, gateway) -> openWithQuery(page, gateway, "q=" + NO_RESULT_KEYWORD),
                                 (page, gateway) -> {
-                                    var results = page.searchResults();
+                                    var results = page.searchResultsSection();
                                     SoftAssertions softly = new SoftAssertions();
                                     softly.assertThat(results.noResultsTitle().read()).isEqualTo("Nessun risultato trovato");
                                     softly.assertThat(results.noResultsMessage().read()).contains(NO_RESULT_KEYWORD);
                                     softly.assertThat(results.cards()).isEmpty();
-                                    softly.assertThat(results.showMoreButton().exists(PRESENT)).as("«Mostra più risultati»").isFalse();
+                                    softly.assertThat(results.showMoreLink().exists(PRESENT)).as("«Mostra più risultati»").isFalse();
                                     softly.assertAll();
                                 }
                         ),
-                        new WebScenario<CatalogPage>(
+                        new WebScenario<>(
                                 "I link del Portale NDC As-Is restano validi",
                                 (page, gateway) -> openWithQuery(page, gateway, "q=" + KEYWORD
                                         + "&type[]=ONTOLOGY&type[]=CONTROLLED_VOCABULARY&theme[]=ENVI"
                                         + "&columns=2&offset=0&limit=12&sortBy=MODIFIED_ON&direction=DESC"),
                                 (page, gateway) -> {
                                     SoftAssertions softly = new SoftAssertions();
-                                    softly.assertThat(page.searchForm().keywordInput().read()).isEqualTo(KEYWORD);
-                                    softly.assertThat(page.searchForm().typeFilter().selectionSummary()).isEqualTo("2 Strumenti selezionati");
-                                    softly.assertThat(page.searchForm().categoryFilter().selectionSummary()).isEqualTo("1 Categoria selezionata");
-                                    softly.assertThat(page.appliedFilters().chips()).hasSize(4);
-                                    softly.assertThat(page.resultsToolbar().twoColumnsButton().isPressed()).isTrue();
+                                    softly.assertThat(page.searchResultsSection().keywordInput().read()).isEqualTo(KEYWORD);
+                                    softly.assertThat(page.searchResultsSection().typeFilter().getToggleText()).isEqualTo("2 Strumenti selezionati");
+                                    softly.assertThat(page.searchResultsSection().categoryFilter().getToggleText()).isEqualTo("1 Categoria selezionata");
+                                    softly.assertThat(page.searchResultsSection().appliedFilterChips()).hasSize(4);
+                                    softly.assertThat(page.searchResultsSection().twoColumnsSwitch().isChecked()).isTrue();
                                     softly.assertAll();
                                 }
                         )
@@ -423,7 +424,7 @@ public class WebCatalogPageContractTest {
                                 },
                                 page -> {
                                     SoftAssertions softly = new SoftAssertions();
-                                    for (SemanticAssetCard card : page.searchResults().cards()) {
+                                    for (SemanticAssetCard card : page.searchResultsSection().cards()) {
                                         String title = card.title().read();
                                         softly.assertThat(title).as("titolo").isNotBlank();
                                         // The badge reads "Vocabolario controllato", the filter option "Vocabolario Controllato".
@@ -444,7 +445,7 @@ public class WebCatalogPageContractTest {
                                 },
                                 page -> {
                                     SoftAssertions softly = new SoftAssertions();
-                                    for (SemanticAssetCard card : page.searchResults().cards()) {
+                                    for (SemanticAssetCard card : page.searchResultsSection().cards()) {
                                         String title = card.title().read();
                                         softly.assertThat(card.dateLabel().read()).as("nome della data di '%s'", title).isEqualTo("Data di pubblicazione");
                                         softly.assertThat(card.date().read()).as("data di '%s'", title).matches("\\d{2}/\\d{2}/\\d{4}");
@@ -454,7 +455,7 @@ public class WebCatalogPageContractTest {
                         ),
                         new WebScenario<>(
                                 "«+N» è un pulsante che apre le altre categorie in un tooltip",
-                                page -> page.searchResults().cards().stream()
+                                page -> page.searchResultsSection().cards().stream()
                                         .filter(card -> card.moreCategoriesButton().exists(PRESENT))
                                         .findFirst()
                                         .orElseThrow(() -> new AssertionError(

@@ -1,16 +1,17 @@
-package it.pagopa.ndc.web.catalog.component;
+package it.pagopa.ndc.web.catalog.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.bootstrap.Card;
+import it.pagopa.infrastructure.suit.component.bootstrap.Chip;
+import it.pagopa.infrastructure.suit.component.bootstrap.Button;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
 
 /**
  * Result card of the catalogue: the smallest block that holds exactly one "Esplora" link.
  */
 @XPath(".//*[count(.//a[normalize-space()='Esplora'])=1][not(parent::*[count(.//a[normalize-space()='Esplora'])=1])]")
-public interface SemanticAssetCard extends Component {
+public interface SemanticAssetCard extends Card {
 
     /**
      * The card heading. No parentheses here: the framework appends child selectors to the card selector with "/",
@@ -18,10 +19,10 @@ public interface SemanticAssetCard extends Component {
      */
     String TITLE = ".//*[self::h2 or self::h3 or self::h4 or self::h5][1]";
 
-    /** Type badge: Ontologia, Vocabolario controllato or Schema. */
+    /** Type chip: Ontologia, Vocabolario controllato or Schema. */
     @XPath(".//*[not(*)][normalize-space()='Ontologia' or normalize-space()='Vocabolario controllato'"
             + " or normalize-space()='Vocabolario Controllato' or normalize-space()='Schema' or normalize-space()='Schema dati']")
-    Label typeBadge();
+    Chip typeBadge();
 
     @XPath(TITLE)
     Label title();
@@ -35,7 +36,7 @@ public interface SemanticAssetCard extends Component {
 
     /** First category; the others are behind {@link #moreCategoriesButton()}. */
     @XPath(TITLE + "/following::*[text()[normalize-space()]][3]")
-    Label firstCategory();
+    Chip firstCategory();
 
     /**
      * "+N" with the other categories in a tooltip, also from the keyboard (WI-2, Confluence row 2).

@@ -1,12 +1,12 @@
-package it.pagopa.ndc.web.catalog;
+package it.pagopa.ndc.web.catalog.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.base.Label;
-import it.pagopa.ndc.web.catalog.section.AssetStatistics;
-import it.pagopa.ndc.web.catalog.section.SearchResultsSection;
-import it.pagopa.ndc.web.catalog.section.SemanticResourceHeader;
+import it.pagopa.ndc.web.catalog.infrastructure.page.component.AssetStatistics;
+import it.pagopa.ndc.web.catalog.infrastructure.page.component.SearchResultsSection;
+import it.pagopa.ndc.web.catalog.infrastructure.page.component.SemanticResourceHeader;
 import it.pagopa.ndc.web.infrastructure.suit.component.Header;
 import it.pagopa.utils.async.PollingUtils;
 
