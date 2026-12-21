@@ -46,7 +46,7 @@ public class PopulatedDashboardMock implements ApiMockScenario {
     public void configure(ApiMockBuilder mock) {
         mock.baseUrl("${interop.web.mock.bff-base-url:${interop.api.base-url.bff}}");
         mockDashboardMetrics(mock);
-        mockDashboardConsumers(mock);
+        forbidDashboardConsumersPreview(mock);
         mockDashboardSaturation(mock);
         mockDashboardArchiving(mock);
     }
@@ -61,7 +61,7 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                         .archivingSuspended(2))
                 .pendingAgreements(7)
                 .waitingForApprovalPurposes(12)
-                .activeAgreements(40)
+                .consumersWithActiveOrSuspendedAgreements(consumerRows().size())
                 .alignment(new ProducerDashboardAlignment()
                         .aligned(30)
                         .agreementWithoutPurposes(10)
@@ -102,13 +102,13 @@ public class PopulatedDashboardMock implements ApiMockScenario {
                 .pagination(new Pagination().offset(offset).limit(limit).totalCount(rows.size()));
     }
 
-    protected void mockDashboardConsumers(ApiMockBuilder mock) {
+    /** PIN-11827: P4 reads the count from the metrics response, not a list preview. */
+    protected void forbidDashboardConsumersPreview(ApiMockBuilder mock) {
         mock.on(GET_PRODUCER_DASHBOARD_CONSUMERS)
-                .id("dashboard-consumers-preview")
+                .id("dashboard-consumers-preview-removed")
                 .query("offset", 0)
                 .query("limit", 1)
-                .respondWith(consumersResponse(0, 1))
-                .mustBeCalled();
+                .mustNotBeCalled();
     }
 
     protected List<ProducerDashboardSaturationItem> saturationRows() {
