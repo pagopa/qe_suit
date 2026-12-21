@@ -45,7 +45,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
         properties = {
                 "channel.web.browser=chrome",
-                "channel.web.headless=false"
+                "channel.web.headless=true"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
