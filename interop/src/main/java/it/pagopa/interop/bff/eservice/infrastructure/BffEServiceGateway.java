@@ -295,11 +295,15 @@ public class BffEServiceGateway implements EServiceGateway {
     @Override
     public void assertEServiceNotAmongProducerEServices(String eserviceName) {
         final int limit = 50;
+        // Personal-data samples may contain characters such as '@' that the search might not match;
+        // query by the unique alphanumeric suffix and compare the full name.
+        String[] tokens = eserviceName.trim().split("\\s+");
+        String query = tokens[tokens.length - 1];
         List<String> foundNames = new ArrayList<>();
         int offset = 0;
         int total;
         do {
-            ProducerEServices page = restClient.getProducerEServices(eserviceName, offset, limit)
+            ProducerEServices page = restClient.getProducerEServices(query, offset, limit)
                     .withPolling(PollingStrategy.UNTIL_SUCCESS)
                     .get();
             page.getResults().forEach(eService -> foundNames.add(eService.getName()));
