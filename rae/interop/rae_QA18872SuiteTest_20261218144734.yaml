@@ -206,10 +206,7 @@ ko:
       	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
       	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
     procedure: 'Per individuare la causa dell errore il componente PageSize è stato analizzato ed è stata verificata la bontà dell XPATH definito con quello in HTML.'
-    result: 'La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. A valle dell
-       aggiornamento del componente l errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento
-       dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella:
-       java.lang.AssertionError: [ Purpose cell value at row 1 ] Expecting not blank but was: '
+    result: 'La causa dell errore è un mancato adeguamento del componente PageSize alla nuova struttura. A valle dell aggiornamento del componente l errore non si verifica. Si segnala però il verificarsi di un nuovo fallimento dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was: '
     link_prod_bug: ''
     link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
     matching:
@@ -220,17 +217,16 @@ ko:
       proposed_digest: 5d0c83496b1481414fb14f4c00ddd0d74caa45ee7cfbcfdc9558a259aff3e1c1
       review_evidence:
         - code: INSUFFICIENT_QA_CONFIRMATIONS
-      historical_value: 'rae_QA18872SuiteTest_20261215141137.yaml|webproducerpurposeslistpagecontracttest::producerpurposeslistpagecontract::producer
-        purposes list page shows the expected content and filters: 1 occorrenza QA'
-      current_value: |-
-        java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
-        	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
-        	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
-        	at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
-        	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$4(WebProducerPurposesListPageContractTest.java:102)
-        	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
-        	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
-        	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
+          historical_value: 'rae_QA18872SuiteTest_20261215141137.yaml|webproducer purposeslistpagecontracttest::producerpurposeslistpagecontract::producer purposes list page shows the expected content and filters: 1 occorrenza QA'
+          current_value:
+            java.util.NoSuchElementException: Elemento all'indice 0 non risolto con policy PRESENT
+              at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:53)
+              at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:38)
+              at it.frontend.e2e.framework.core.model.collection.PresentationElementList.get(PresentationElementList.java:20)
+              at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$4(WebProducerPurposesListPageContractTest.java:102)
+              at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+              at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+              at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
   - id_test: WebProducerPurposeDetailsPageContractTest::purposeProducerDetailsPageContract::Producer purpose details
       page shows the expected content
     error_log: |
