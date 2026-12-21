@@ -192,10 +192,15 @@ public class BffProducerDashboardContractTest {
                 .queryParams(PurposesQuery::new);
         var fuzz = search(pagination(query, PurposesQuery::getOffset, PurposesQuery::getLimit),
                 PurposesQuery::getQ, PurposesQuery::getSortBy)
-                .targets(List.of(REMOVED, REPLACED_WITH_NULL), OK,
+                // Optional does not mean nullable: omitted filters use their defaults,
+                // while explicit null query values are invalid for an enum array or a boolean.
+                .targets(REMOVED, OK, List.of(PurposesQuery::getStates, PurposesQuery::getIncludeArchived))
+                .targets(REPLACED_WITH_NULL, BAD_REQUEST,
                         List.of(PurposesQuery::getStates, PurposesQuery::getIncludeArchived))
-                // Removing one item leaves a valid non-empty array; root removal still fails.
+                // Removing one item leaves a valid non-empty array; null is not a valid enum item.
                 .targets(REMOVED, OK, List.of(p -> p.getStates().get(0), p -> p.getStates().get(1)))
+                .targets(REPLACED_WITH_NULL, BAD_REQUEST,
+                        List.of(p -> p.getStates().get(0), p -> p.getStates().get(1)))
                 .tests();
         return withBaseline(() -> apiClient.producersDashboard().getProducerEServiceMonitoringConsumerPurposes()
                 .eserviceIdPath(fixture.eserviceId()).descriptorIdPath(fixture.descriptorId())
@@ -237,7 +242,11 @@ public class BffProducerDashboardContractTest {
 
     private <T> QueryParamsStage<T> search(QueryParamsStage<T> stage,
             TargetExpression<T> q, TargetExpression<T> sortBy) {
-        return stage.targets(List.of(REMOVED, REPLACED_WITH_NULL), OK, List.of(q, sortBy))
+        // Both query parameters are optional, but sortBy is a non-nullable enum.
+        // On the wire q=null is the literal search string "null", not a JSON null.
+        return stage.targets(REMOVED, OK, List.of(q, sortBy))
+                .targets(REPLACED_WITH_NULL, OK, List.of(q))
+                .targets(REPLACED_WITH_NULL, BAD_REQUEST, List.of(sortBy))
                 .targets(List.of(REPLACED_WITH_EMPTY_STRING, REPLACED_WITH_BLANK_STRING,
                         REPLACED_WITH_WRONG_TYPE_NUMBER, REPLACED_WITH_URL_INJECTION), OK, List.of(q))
                 // Follow the existing BFF catalog query expectation for oversized search strings.
