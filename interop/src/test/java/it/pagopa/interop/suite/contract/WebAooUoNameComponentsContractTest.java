@@ -708,10 +708,11 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina finalità inviate")
     Stream<DynamicTest> aooUoNamesInConsumerPurposeListContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant consumer = Tenant.COMUNE_DI_MILANO;
-        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
@@ -726,15 +727,21 @@ public class WebAooUoNameComponentsContractTest {
         interopJourney
                 .withProducer(uoProducer1, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE);
+                .withConsumer(consumer, UserRole.ADMIN);
+
+        purposeCommand = purposeCommandFactory.defaultCreateCommand()
+                .title("aoo-uo-purpose-" + System.currentTimeMillis());
+        interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
         EService uo1EService = entityStore.getLastOrThrow(EService.class);
 
         interopJourney
                 .withProducer(uoProducer2, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE);
+                .withConsumer(consumer, UserRole.ADMIN);
+
+        purposeCommand = purposeCommandFactory.defaultCreateCommand()
+                .title("aoo-uo-purpose-" + System.currentTimeMillis());
+        interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
         EService uo2EService = entityStore.getLastOrThrow(EService.class);
 
         return webContractValidator
@@ -743,9 +750,9 @@ public class WebAooUoNameComponentsContractTest {
                 .tests(Stream.of(
                         new WebScenario<>("Verifica colonna tabella Erogatore con nome AOO e UO",
                                 page -> {
-                                    page.eServiceFilterInput().fill("nomi-aoo-uo-2");
-                                    //page.searchButton().click();
-                                    //page.searchByProvider().openButton().click();
+                                    page.eServiceFilterInput().fill("aoo-uo-purpose");
+                                    page.purposeNameFilterSearchButton().click();
+                                    page.providerFilterInput().openButton().click();
                                 },
                                 page -> {
                                     // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
@@ -758,10 +765,11 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica nomi AOO e UO in pagina visualizza template finalità")
     Stream<DynamicTest> aooUoNamesInConsumerPurposeTemplateDetailsContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
         Tenant consumer = Tenant.COMUNE_DI_MILANO;
-        Tenant aooProducer = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO
-        Tenant uoProducer1 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto ente
-        Tenant uoProducer2 = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con UO sotto AOO
+        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
+        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
 
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
