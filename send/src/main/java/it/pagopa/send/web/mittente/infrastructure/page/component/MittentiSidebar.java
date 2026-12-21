@@ -1,9 +1,8 @@
 package it.pagopa.send.web.mittente.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 
 public interface MittentiSidebar extends Component {
     @XPath("//*[@id=\"side-item-Notifica con SEND\"]")

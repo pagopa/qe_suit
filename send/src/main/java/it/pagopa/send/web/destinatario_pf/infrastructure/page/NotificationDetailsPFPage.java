@@ -9,8 +9,8 @@ import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PfNotifi
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PfPaymentSection;
 import it.pagopa.send.web.login.infrastructure.page.DowntimeItem;
 import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Chip;
 import it.pagopa.send.web.notification_details.infrastructure.suit.NotificationDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.suit.section.AttachmentSection;
 import org.assertj.core.api.Assertions;

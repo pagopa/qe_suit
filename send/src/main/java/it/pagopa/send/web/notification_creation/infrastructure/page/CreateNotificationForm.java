@@ -3,9 +3,9 @@ package it.pagopa.send.web.notification_creation.infrastructure.page;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.AbstractPage;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.RadioButton;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.RadioButton;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 /**
  * Selettori del form della pagina "Invia una nuova notifica" ({@link CreateNotificationPage}): i testi del passo

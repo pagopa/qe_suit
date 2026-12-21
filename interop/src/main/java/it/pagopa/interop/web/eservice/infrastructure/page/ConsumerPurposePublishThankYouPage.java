@@ -5,10 +5,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
-import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeDetailsPage;
 import it.pagopa.utils.async.PollingUtils;
 
 @Url("${interop.web.base-url}/fruizione/finalita/${purposeId}/feedback")

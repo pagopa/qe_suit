@@ -2,7 +2,7 @@ package it.pagopa.send.web.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 
 /**
  * Messaggio d'errore del portale, in basso a destra ({@code snackBarContainer} di pn-commons): compare quando una

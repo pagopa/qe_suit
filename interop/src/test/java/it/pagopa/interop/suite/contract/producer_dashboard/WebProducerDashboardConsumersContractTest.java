@@ -2,8 +2,8 @@ package it.pagopa.interop.suite.contract.producer_dashboard;
 
 import it.pagopa.infrastructure.contract.Description;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Table;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.infrastructure.suit.mocking.ApiMock;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -27,7 +27,6 @@ import org.springframework.test.context.TestConstructor;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;

@@ -3,7 +3,7 @@ package it.pagopa.interop.suite.contract;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.infrastructure.contract.browser.WebContractStages;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.eservice.application.EServiceDescriptorUseCase;
 import it.pagopa.interop.common.eservice.domain.EService;

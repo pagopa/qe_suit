@@ -1,6 +1,9 @@
 package it.pagopa.interop.web.riskanalysis.infrastructure.suit.page;
 
-import it.pagopa.infrastructure.suit.component.*;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.Alert;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Dialog;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
 import it.frontend.e2e.framework.web.domain.Page;
 

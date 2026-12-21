@@ -1,8 +1,8 @@
 package it.pagopa.send.suite.contract.partner_tecnologico;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.TableCell;
-import it.pagopa.infrastructure.suit.component.TableRow;
+import it.pagopa.infrastructure.suit.component.mui.TableCell;
+import it.pagopa.infrastructure.suit.component.mui.TableRow;
 import it.pagopa.send.TestBootApp;
 import it.pagopa.send.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;

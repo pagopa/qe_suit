@@ -3,36 +3,31 @@ package it.pagopa.ndc.web.catalog;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.ndc.web.catalog.section.AppliedFiltersSummary;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.ndc.web.catalog.section.AssetStatistics;
-import it.pagopa.ndc.web.catalog.section.CatalogSearchForm;
-import it.pagopa.ndc.web.catalog.section.ResultsToolbar;
-import it.pagopa.ndc.web.catalog.section.SearchResults;
+import it.pagopa.ndc.web.catalog.section.SearchResultsSection;
 import it.pagopa.ndc.web.catalog.section.SemanticResourceHeader;
+import it.pagopa.ndc.web.infrastructure.suit.component.Header;
 import it.pagopa.utils.async.PollingUtils;
 
 /**
- * Catalogue page (/catalogo/, WI-2 / NDC-105), split into its sections.
+ * Catalogue page (/catalogo/, WI-2 / NDC-105): the common header and three sections, the page header with the total,
+ * the search with its results, and the statistics by type.
  *
  * <p>Reference: the NDC AS-IS copy of 10 November 2026 plus WI-2 of the WP_NDCCatalog implementation plan, not the
- * Figma. The new portal uses Bootstrap Italia, so every section is anchored on a heading or an ARIA attribute and the
- * selectors rely on roles, ARIA attributes and visible texts, not on CSS classes.</p>
+ * Figma. Each section is anchored on a heading or an ARIA attribute, so it does not depend on the page markup.</p>
  */
 @Url("${ndc.web.base-url}/catalogo/")
 public interface CatalogPage extends Page {
 
     String EXPECTED_TITLE = "Catalogo delle risorse semantiche";
 
+    @XPath("//header")
+    Header header();
+
     SemanticResourceHeader semanticResourceHeader();
 
-    CatalogSearchForm searchForm();
-
-    AppliedFiltersSummary appliedFilters();
-
-    ResultsToolbar resultsToolbar();
-
-    SearchResults searchResults();
+    SearchResultsSection searchResultsSection();
 
     AssetStatistics assetStatistics();
 

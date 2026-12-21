@@ -3,7 +3,7 @@ package it.pagopa.send.web.notification_creation.infrastructure.page.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Uploadable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 import it.pagopa.send.common.legal_notification.domain.ResolvedPagoPaPayment;
 
 /** Un avviso pagoPA di un destinatario nel passo "Dettaglio posizione debitoria". */

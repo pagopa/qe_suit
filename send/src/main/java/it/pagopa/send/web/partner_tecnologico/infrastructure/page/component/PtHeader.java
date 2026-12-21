@@ -3,7 +3,7 @@ package it.pagopa.send.web.partner_tecnologico.infrastructure.page.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 
 /**
  * Header del BackOffice dei Partner Tecnologici. "Assistenza" è un pulsante, non un link: al click il portale apre il

@@ -1,0 +1,35 @@
+package it.pagopa.infrastructure.suit.component.mui;
+
+import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.web.domain.Component;
+
+import java.util.List;
+
+public interface DropdownMenu extends Component {
+
+    @XPath(".//li[contains(@class, 'MuiListItem-root')]")
+    List<MenuListItem> items();
+
+    interface MenuListItem extends Checkbox {
+
+        @XPath(".//span[contains(@class, 'MuiCheckbox-root')]")
+        Checkbox checkbox();
+
+        @Override
+        default boolean isChecked() {
+            return checkbox().isChecked();
+        }
+
+        default String getMenuText() {
+            return this.description().read();
+        }
+    }
+
+    default void checkItem(String value) {
+        for (MenuListItem item : items()) {
+            if (item.getMenuText().equals(value)) {
+                item.check();
+            }
+        }
+    }
+}

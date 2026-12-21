@@ -5631,10 +5631,10 @@ Per individuare la causa dell'errore il componente PageSize è stato analizzato 
 
 ````text
 java.util.NoSuchElementException: No optional found for PageSize element
-	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
-	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.isNotExpanded(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.getSizeValues(PageSize.java:43)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -5666,10 +5666,10 @@ Per individuare la causa dell'errore il componente PageSize è stato analizzato 
 
 ````text
 java.util.NoSuchElementException: No optional found for PageSize element
-	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
-	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.isNotExpanded(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.getSizeValues(PageSize.java:43)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -5831,10 +5831,10 @@ Per individuare la causa dell'errore il componente PageSize è stato analizzato 
 
 ````text
 java.util.NoSuchElementException: No optional found for PageSize element
-	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
-	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.isNotExpanded(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.getSizeValues(PageSize.java:43)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -5946,10 +5946,10 @@ Per individuare la causa dell'errore il componente PageSize è stato analizzato 
 
 ````text
 java.util.NoSuchElementException: No optional found for PageSize element
-	at it.pagopa.infrastructure.suit.component.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.lambda$isNotExpanded$3(PageSize.java:54)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.PageSize.isNotExpanded(PageSize.java:54)
-	at it.pagopa.infrastructure.suit.component.PageSize.getSizeValues(PageSize.java:43)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.isNotExpanded(PageSize.java:54)
+	at it.pagopa.infrastructure.suit.component.mui.PageSize.getSizeValues(PageSize.java:43)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -6251,9 +6251,9 @@ Accedere come REVIEWER al dettaglio di una finalità con analisi del rischio app
 
 ````text
 java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
-	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.lambda$isDisabled$1(Button.java:17)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.isDisabled(Button.java:17)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -6281,9 +6281,9 @@ Accedere come REVIEWER al dettaglio di una finalità con analisi del rischio app
 
 ````text
 java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
-	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.lambda$isDisabled$1(Button.java:17)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.isDisabled(Button.java:17)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -6311,9 +6311,9 @@ Accedere come REVIEWER alla pagina di approvazione di un'analisi del rischio in 
 
 ````text
 java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
-	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.lambda$isDisabled$1(Button.java:17)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.isDisabled(Button.java:17)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -6374,9 +6374,9 @@ Accedere come REVIEWER alla pagina informativa di una finalità con analisi del 
 
 ````text
 java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
-	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.lambda$isDisabled$1(Button.java:17)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.isDisabled(Button.java:17)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)

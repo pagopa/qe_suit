@@ -1,7 +1,7 @@
 package it.pagopa.send.web.legal_notification.infrastructure;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.CheckRecipientNotificationAvailabilityGateway;
 import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAvailability;

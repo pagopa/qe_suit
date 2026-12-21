@@ -2,8 +2,8 @@ package it.pagopa.interop.web.purpose_template.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Card;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Card;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 public interface PurposeTemplateThresholdSection extends Component {
 

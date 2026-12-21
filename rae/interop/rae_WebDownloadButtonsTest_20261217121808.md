@@ -62,7 +62,7 @@ Recupero dai log del link visitato, e successiva verifica della presenza ed effe
 java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
 Button is still disabled after 5 minutes
 	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
-	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+	at it.pagopa.infrastructure.suit.component.mui.DownloadButton.testDownload(DownloadButton.java:13)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -102,7 +102,7 @@ Recupero dai log del link visitato, e successiva verifica della presenza ed effe
 java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
 Button is still disabled after 5 minutes
 	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
-	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+	at it.pagopa.infrastructure.suit.component.mui.DownloadButton.testDownload(DownloadButton.java:13)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -142,7 +142,7 @@ Recupero dai log del link visitato, e successiva verifica della presenza ed effe
 java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
 Button is still disabled after 5 minutes
 	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
-	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+	at it.pagopa.infrastructure.suit.component.mui.DownloadButton.testDownload(DownloadButton.java:13)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -182,7 +182,7 @@ Recupero dai log del link visitato, e successiva verifica della presenza ed effe
 java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
 Button is still disabled after 5 minutes
 	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
-	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+	at it.pagopa.infrastructure.suit.component.mui.DownloadButton.testDownload(DownloadButton.java:13)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -222,7 +222,7 @@ Recupero dai log del link visitato, e successiva verifica della presenza ed effe
 java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
 Button is still disabled after 5 minutes
 	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
-	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+	at it.pagopa.infrastructure.suit.component.mui.DownloadButton.testDownload(DownloadButton.java:13)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
