@@ -33,7 +33,9 @@ public interface DropdownMenu extends Component {
 
     default void checkItem(String value) {
         for (MenuListItem item : items()) {
-            if (item.getMenuText().equals(value)) {
+            String actualValue = item.get().get().getText();
+            if (actualValue.equalsIgnoreCase(value) ||
+                    actualValue.split("\n")[0].equalsIgnoreCase(value)) {
                 item.check();
             }
         }
