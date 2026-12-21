@@ -173,6 +173,17 @@ national-registries:
     base-url: http://localhost:8886
 
 # ============================================================================
+# Pn IO Connector - webhook pubblico eventi IO (PN-22516, QA-20157)
+# ============================================================================
+# Il segreto whsec_ non va qui: secrets/application-secrets-dev.yaml in locale, IO_CONNECTOR_WEBHOOK_SECRET in pipeline.
+io-connector:
+  webhook:
+    # TODO-DEV: ApiDnsName del webhook pubblico in dev (solo host, es. https://<ApiDnsName>); verificare i CIDR del WAF
+    base-url: ""
+    # TODO-DEV: serviceId di test con webhookEnabled=true e segreto in Pn-Io-Connector-Webhook-Secrets
+    service-id: ""
+
+# ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration for Dev
 # ============================================================================
 combo:
