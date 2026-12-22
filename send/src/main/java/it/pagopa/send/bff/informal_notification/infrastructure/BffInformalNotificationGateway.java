@@ -30,6 +30,10 @@ import java.util.Map;
 @Slf4j
 public class BffInformalNotificationGateway implements InformalNotificationGateway {
 
+    // in collaudo, sotto carico, la timeline di una comunicazione appena creata può tardare minuti
+    private static final Duration TIMELINE_TIMEOUT = Duration.ofMinutes(5);
+    private static final Duration TIMELINE_INTERVAL = Duration.ofSeconds(3);
+
     private final InformalNotificationRestClient informalNotificationRestClient;
     private final InformalNotificationRequestFactory requestFactory;
     private final InformalNotificationCreationRequest request;
@@ -153,7 +157,7 @@ public class BffInformalNotificationGateway implements InformalNotificationGatew
     public InformalNotificationTimeline getSenderTimeline() {
         String iun = entityStore.getLastOrThrow(InformalNotificationDomain.class).getIun();
         InformalNotificationTimeline timeline = timelineMapper.toDomain(bffComboRestClient.getComboTimeline(null, iun)
-                .withPolling(PollingStrategy.UNTIL_SUCCESS, Duration.ofSeconds(90), Duration.ofSeconds(3))
+                .withPolling(PollingStrategy.UNTIL_SUCCESS, TIMELINE_TIMEOUT, TIMELINE_INTERVAL)
                 .get());
         // gli step dei canali arrivano dopo l'invio: si attendono per al massimo 60 secondi
         long deadline = System.currentTimeMillis() + Duration.ofSeconds(60).toMillis();

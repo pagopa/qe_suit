@@ -38,7 +38,13 @@ public class LoginSteps {
         loginUseCase.forceTenantSession(tenant);
     }
 
-    @Given("{recipientType} {user} forza l'accesso a SelfCare tramite sessionStorage")
+    // entra con il session token direttamente nel BackOffice PT, senza passare dal login SPID
+    @Given("il partner tecnologico: {user} è loggato a SEND")
+    public void forcePartnerSession(User partner) {
+        loginUseCase.forceTenantSession(partner);
+    }
+
+    @Given("{recipientType}: {user} è loggato/loggata a SEND")
     public void forceRecipientSession(String recipientType, User recipient) {
         loginUseCase.forceRecipientSession(recipientType, recipient);
     }

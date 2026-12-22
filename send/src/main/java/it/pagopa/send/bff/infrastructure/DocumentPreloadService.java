@@ -7,6 +7,7 @@ import it.pagopa.send.generated.openapi.clients.bff.model.PreLoadRequest;
 import it.pagopa.send.generated.openapi.clients.bff.model.PreLoadResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.Problem;
 import it.pagopa.send.common.legal_notification.domain.PreloadedDocument;
+import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
@@ -20,8 +21,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Duration;
 import java.util.Base64;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 
 @Slf4j
@@ -34,6 +37,10 @@ public class DocumentPreloadService {
     // metadati di un F24 semplificato: il BFF li vuole come JSON, non come PDF
     private static final String F24_METADATA_CLASSPATH = "documents/f24-metadata.json";
     private static final String JSON_CONTENT_TYPE = "application/json";
+    // il preload si ripete se il BFF risponde con un errore del server: si assorbe un disservizio breve,
+    // con pochi tentativi distanziati per non caricare un BFF già in difficoltà
+    private static final Duration PRELOAD_TIMEOUT = Duration.ofMinutes(1);
+    private static final Duration PRELOAD_INTERVAL = Duration.ofSeconds(30);
 
     private final NotificationSentApi notificationSentApi;
 
@@ -60,7 +67,15 @@ public class DocumentPreloadService {
                 .contentType(contentType)
                 .sha256(sha256Base64);
 
-        List<PreLoadResponse> responses = executePreload(preLoadRequest);
+        // il primo tentativo parte subito: il polling, che attende un intervallo prima di ogni tentativo, solo se fallisce
+        List<PreLoadResponse> responses = tryPreload(preLoadRequest)
+                .or(() -> PollingUtils.pollUntil(
+                        () -> tryPreload(preLoadRequest),
+                        Optional::isPresent,
+                        PRELOAD_TIMEOUT,
+                        PRELOAD_INTERVAL,
+                            "Preload documento non riuscito: il BFF risponde con un errore del server"))
+                    .orElseThrow();
 
         PreLoadResponse response = responses.stream()
                 .filter(r -> preloadIdx.equals(r.getPreloadIdx()))
@@ -78,11 +93,17 @@ public class DocumentPreloadService {
      * prima controllare lo status code, produce un MismatchedInputException che nasconde l'errore
      * reale restituito dal BFF.
      */
-    private List<PreLoadResponse> executePreload(PreLoadRequest preLoadRequest) {
+    private Optional<List<PreLoadResponse>> tryPreload(PreLoadRequest preLoadRequest) {
         Response rawResponse = notificationSentApi.preSignedUploadV1()
                 .body(List.of(preLoadRequest))
                 .execute(Function.identity());
 
+        // errore del server (es. 502 del gateway, con una pagina HTML al posto del JSON): si riprova
+        if (rawResponse.getStatusCode() >= 500) {
+            log.warn("Preload documento fallito con status {}, si riprova", rawResponse.getStatusCode());
+            return Optional.empty();
+        }
+        // errore della richiesta: riprovare non serve
         if (rawResponse.getStatusCode() < 200 || rawResponse.getStatusCode() >= 300) {
             Problem problem = rawResponse.as(Problem.class);
             throw new IllegalStateException(String.format(
@@ -92,11 +113,11 @@ public class DocumentPreloadService {
                     problem != null ? problem.getDetail() : rawResponse.asString()));
         }
 
-        return rawResponse.as(new TypeRef<List<PreLoadResponse>>() {});
+        return Optional.of(rawResponse.as(new TypeRef<List<PreLoadResponse>>() {}));
     }
 
     /**
-     * Il preload (executePreload) non trasporta i byte del file: restituisce solo un URL
+     * Il preload (tryPreload) non trasporta i byte del file: restituisce solo un URL
      * pre-firmato su SafeStorage/S3 a cui va fatto un upload diretto (bypassando il BFF), più i
      * metadati necessari a costruire quella richiesta:
      * - httpMethod/url: dove e con che verbo inviare i byte

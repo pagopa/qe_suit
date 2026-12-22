@@ -239,7 +239,9 @@ public class WebNewApiKeyPaContractTest {
                 .tests(Stream.of(
                         new WebScenario<>(
                                 "genera una api key aperta da api key con genera api key",
-                                apiKeys -> apiKeys.generateApiKeyButton().click(),
+                                apiKeys -> {
+                                    apiKeys.generateApiKeyButton().click();
+                                },
                                 apiKeys -> apiKeys.newApiKey().assertLoaded()
                         )
                 ));

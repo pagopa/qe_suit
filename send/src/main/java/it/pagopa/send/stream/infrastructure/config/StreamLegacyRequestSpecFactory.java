@@ -26,7 +26,7 @@ public class StreamLegacyRequestSpecFactory {
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
 
-    @Value("${stream.api.base-url:${delivery.api.base-url}}")
+    @Value("${stream.api.base-url:${api.base-url}}")
     private String baseUrl;
 
     public StreamLegacyRequestSpecFactory(

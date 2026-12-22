@@ -7,10 +7,8 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/assistenza}
@@ -23,8 +21,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.assistenza}")
 public interface SupportPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> title();
@@ -77,7 +73,6 @@ public interface SupportPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Come possiamo aiutarti?"));
         Assertions.assertThat(mailInput().get(FindPolicy.PRESENT)).isPresent();
         Assertions.assertThat(confirmMailInput().get(FindPolicy.PRESENT)).isPresent();
