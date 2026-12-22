@@ -805,49 +805,50 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
-    @DisplayName("Verifica nomi AOO e UO in pagina visualizza template finalità")
-    Stream<DynamicTest> aooUoNamesInConsumerPurposeTemplateDetailsContractTests() {
-        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
-        Tenant consumer = Tenant.COMUNE_DI_MILANO;
-        Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
-        Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
-        Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+    @DisplayName("Verifica campo Realizzato da con nome AOO")
+    Stream<DynamicTest> aooNameInConsumerPurposeTemplateDetailsContractTests() {
+        return purposeTemplateDetailsWithCreator(
+                Tenant.COMANDO_VVF_DI_RIETI,
+                Tenant.MINISTERO_DELL_INTERNO
+        );
+    }
 
+    @TestFactory
+    @DisplayName("Verifica campo Realizzato da con nome UO sotto AOO")
+    Stream<DynamicTest> uoUnderAooNameInConsumerPurposeTemplateDetailsContractTests() {
+        return purposeTemplateDetailsWithCreator(
+                Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI,
+                Tenant.COMANDO_VVF_DI_RIETI,
+                Tenant.MINISTERO_DELL_INTERNO
+        );
+    }
+
+    @TestFactory
+    @DisplayName("Verifica campo Realizzato da con nome UO sotto ente principale")
+    Stream<DynamicTest> uoUnderMainTenantNameInConsumerPurposeTemplateDetailsContractTests() {
+        return purposeTemplateDetailsWithCreator(
+                Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI,
+                Tenant.MINISTERO_DELL_INTERNO
+        );
+    }
+
+    private Stream<DynamicTest> purposeTemplateDetailsWithCreator(Tenant consumer, Tenant... parentTenants) {
+        String expectedCreatorName = tenantNameWithHierarchy(consumer, parentTenants);
         interopJourney
-                .withProducer(aooProducer, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN);
-
-        PurposeCreateCommand purposeCommand = purposeCommandFactory.defaultCreateCommand()
-                .title("aoo-uo-purpose-" + System.currentTimeMillis());
-        interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
-        EService aooEService = entityStore.getLastOrThrow(EService.class);
-
-        interopJourney
-                .withProducer(uoProducer1, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
                 .withConsumer(consumer, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE);
-        EService uo1EService = entityStore.getLastOrThrow(EService.class);
-
-        interopJourney
-                .withProducer(uoProducer2, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN)
-                .createPurpose(PurposeVersionState.ACTIVE);
-        EService uo2EService = entityStore.getLastOrThrow(EService.class);
+                .createPurposeTemplate(consumer, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate purposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
 
         return webContractValidator
                 .as(User.getTenantAdmin(consumer), consumer)
-                .on(ConsumerPurposeTemplateDetailsPage.class)
+                .on(ConsumerPurposeTemplateDetailsPage.class, purposeTemplate.getId().toString())
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica colonna tabella Erogatore con nome AOO e UO",
+                        new WebScenario<>("Verifica campo Realizzato da: " + consumer.getName(),
                                 page -> {
                                 },
-                                page -> {
-                                    // Verifica Campi con nomi AOO/UO: nome su 1 riga
-                                    org.junit.jupiter.api.Assertions.fail("Verifica campi non ancora implementata");
-                                }
+                                page -> Assertions.assertThat(page.createdByTenantName().read())
+                                        .as("Campo Realizzato da")
+                                        .isEqualToIgnoringCase(expectedCreatorName)
                         )
                 ));
     }
@@ -887,9 +888,7 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     private Stream<DynamicTest> archivingRequestModalWithDelegator(Tenant delegate, Tenant producer, Tenant... parentTenants) {
-        String expectedProducerName = Stream.concat(Stream.of(producer), Stream.of(parentTenants))
-                .map(Tenant::getName)
-                .collect(Collectors.joining(" - "));
+        String expectedProducerName = tenantNameWithHierarchy(producer, parentTenants);
 
         interopJourney
                 .withProducer(producer, UserRole.ADMIN)
@@ -971,6 +970,12 @@ public class WebAooUoNameComponentsContractTest {
                                 }
                         )
                 ));
+    }
+
+    private static String tenantNameWithHierarchy(Tenant tenant, Tenant... parentTenants) {
+        return Stream.concat(Stream.of(tenant), Stream.of(parentTenants))
+                .map(Tenant::getName)
+                .collect(Collectors.joining(" - "));
     }
 
     private static void assertAooUoNamesInColumnBrowsingResultsTable(

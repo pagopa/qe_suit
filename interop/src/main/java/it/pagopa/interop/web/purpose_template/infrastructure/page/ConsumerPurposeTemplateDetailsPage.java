@@ -15,6 +15,9 @@ public interface ConsumerPurposeTemplateDetailsPage extends Page {
     @XPath(".//h1")
     Label title();
 
+    @XPath("//p[.='Realizzato da']/parent::div/following-sibling::div//p")
+    Label createdByTenantName();
+
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
