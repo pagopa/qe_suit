@@ -34,7 +34,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webProducerAgreementDetailsPage"}
+        properties = {"channel.web.browser=chrome", "channel.web.headless=false", "channel.web.downloadDirectory=target/downloads/webProducerAgreementDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor

@@ -43,9 +43,6 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 public class WebAgreementProducerPageContractTest {
 
     private static final Tenant PRODUCER = Tenant.PAGO_PA;
-    private static final Tenant CONSUMER = Tenant.COMUNE_DI_MILANO;
-    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Richieste ricevute");
-
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
@@ -59,8 +56,8 @@ public class WebAgreementProducerPageContractTest {
         EService eservice = interopJourney
                 .withProducer(PRODUCER, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.DRAFT)
-                .updateDescriptor(config->config
-                        .agreementApprovalPolicy(AgreementApprovalPolicy.MANUAL),
+                .updateDescriptor(config -> config
+                                .agreementApprovalPolicy(AgreementApprovalPolicy.MANUAL),
                         EServiceDescriptorState.PUBLISHED)
                 .get(EService.class);
 
@@ -68,13 +65,13 @@ public class WebAgreementProducerPageContractTest {
         UUID descriptorId = eservice.getActiveDescriptor().getId();
 
         Agreement agreement = interopJourney
-                .withConsumer(CONSUMER, UserRole.ADMIN)
+                .withConsumer(Tenant.COMUNE_DI_MILANO, UserRole.ADMIN)
                 .linkAgreement(eservice, AgreementState.PENDING)
                 .get(Agreement.class);
 
         return webContractValidator
                 .as(User.getTenantAdmin(PRODUCER), PRODUCER)
-                .on(AgreementProducerPage.class)
+                .on(AgreementProducerPage.class, "")
                 .tests(contractScenario(eservice, eserviceId, descriptorId, agreement));
     }
 
@@ -93,8 +90,8 @@ public class WebAgreementProducerPageContractTest {
                         page -> assertSoftly(softly -> {
                             page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
                             softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
-                                    .as("E-service creation breadcrumb labels in order")
-                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                                    .as("Breadcrumbs should be present and in the correct order")
+                                    .containsExactly("Erogazione", "Richieste ricevute");
                             softly.assertThat(page.pageDescription().read())
                                     .as("Page description")
                                     .isEqualTo("Visualizza e gestisci le richieste che gli enti ti hanno inviato per scambiare dati con i tuoi e-service.");
@@ -202,6 +199,36 @@ public class WebAgreementProducerPageContractTest {
                             softly.assertThat(agreementRow.inspectLink().getHref())
                                     .as("Agreement row inspect link href")
                                     .contains("/erogazione/richieste/" + agreement.getId());
+                        })
+                )
+        );
+    }
+
+    @Tag("work-item:QA-17502")
+    @TestFactory
+    Stream<DynamicTest> noResultOnConsumerAgreementPageContract() {
+        return webContractValidator
+                .as(
+                        User.getTenantAdmin(Tenant.COMUNE_DI_MILANO),
+                        Tenant.COMUNE_DI_MILANO
+                )
+                .on(
+                        AgreementProducerPage.class,
+                        "?eservicesIds=11111111-1111-1111-1111-111111111111"
+                )
+                .tests(noResultContractScenarios());
+    }
+
+    private Stream<WebScenario<AgreementProducerPage>> noResultContractScenarios() {
+        return Stream.of(
+                new WebScenario<>(
+                        "Consumer agreements list page hides the rows per page selector",
+                        page -> {
+                        },
+                        page -> assertSoftly(softly -> {
+                            softly.assertThat(page.noResultMessage().read()).isEqualTo("Questa ricerca non ha prodotto risultati");
+                            softly.assertThat(page.rowsPerPageSelector().exists()).isFalse();
+                            softly.assertThat(page.pagination().exists()).isFalse();
                         })
                 )
         );
