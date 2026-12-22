@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.util.Optional;
 
 /** Attende lo stato dell'ultima notifica creata, letto dal BFF. */
 @Slf4j
@@ -36,14 +37,23 @@ public class BffWaitForNotificationStatusGateway implements WaitForNotificationS
         String iun = entityStore.getLastOrThrow(LegalNotificationDomain.class).getIun();
         BffNotificationStatus bffTargetStatus = mapper.toBffStatus(targetStatus);
         PollingUtils.pollUntil(
-                // un errore di lettura conta come stato non ancora raggiunto
-                () -> readNotificationGateway.tryReadNotification(iun).map(LegalNotificationDomain::getStatus),
+                () -> readStatus(iun),
                 status -> status.map(mapper::toBffStatus).filter(bffTargetStatus::equals).isPresent(),
                 timeout,
                 interval,
                 String.format("Default status timeout exceeded while waiting for notification with IUN %s to reach target status %s", iun, targetStatus)
         );
         log.info("Notification with IUN {} reached target status {}", iun, targetStatus);
+    }
+
+    // un errore di lettura conta come stato non ancora raggiunto: l'attesa continua oltre un disservizio di qualche secondo
+    private Optional<NotificationStatus> readStatus(String iun) {
+        try {
+            return Optional.of(readNotificationGateway.readNotification(iun).getStatus());
+        } catch (RuntimeException e) {
+            log.warn("Lettura della notifica {} non riuscita, si riprova: {}", iun, e.getMessage());
+            return Optional.empty();
+        }
     }
 
     @Override
