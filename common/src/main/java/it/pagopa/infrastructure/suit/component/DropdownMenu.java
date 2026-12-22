@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface DropdownMenu extends Component {
 
-    @XPath(".//li[contains(@class, 'MuiListItem-root') or contains(@class, 'MuiMenuItem-root')]")
+    @XPath(".//li[contains(@class, 'MuiListItem-root') or (contains(@class, 'MuiButtonBase-root') and not(@value))]")
     List<MenuListItem> items();
 
     interface MenuListItem extends Checkbox {
