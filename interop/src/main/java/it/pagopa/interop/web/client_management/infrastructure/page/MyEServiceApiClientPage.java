@@ -69,8 +69,8 @@ public interface MyEServiceApiClientPage extends Page {
     default Optional<ClientRow> findVisibleClientRowByName(String clientName) {
         Objects.requireNonNull(clientName, "clientName must not be null");
         return clientRows().stream()
-                .filter(row -> !row.cells().isEmpty()
-                        && clientName.equals(row.cells().get(0).read().trim()))
+                .filter(row -> !row.cellComponents().isEmpty()
+                        && clientName.equals(row.cellComponents().get(0).read().trim()))
                 .findFirst();
     }
 

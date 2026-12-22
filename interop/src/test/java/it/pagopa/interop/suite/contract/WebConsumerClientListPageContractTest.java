@@ -7,6 +7,7 @@ import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.TestBootApp;
+import it.pagopa.interop.common.client.application.ClientUseCase;
 import it.pagopa.interop.common.client.domain.Client;
 import it.pagopa.interop.common.client.domain.ClientKind;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -15,6 +16,7 @@ import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.Channel;
+import it.pagopa.interop.common.kernel.domain.ClientRef;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRef;
@@ -27,6 +29,7 @@ import it.pagopa.utils.RandomUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.SoftAssertions;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
@@ -35,8 +38,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -86,7 +92,31 @@ public class WebConsumerClientListPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final ClientUseCase clientUseCase;
     private final AuthSession authSession;
+
+    private final Queue<ClientRef> createdClients = new ConcurrentLinkedQueue<>();
+
+    @AfterEach
+    void cleanUpCreatedClients() {
+        List<Throwable> cleanupFailures = new ArrayList<>();
+        ClientRef ref;
+        while ((ref = createdClients.poll()) != null) {
+            try (AuthSession.Snapshot ignored = authSession.snapshot()) {
+                interopJourney
+                        .switchChannel(Channel.BFF)
+                        .withConsumer(TENANT, UserRole.ADMIN);
+                clientUseCase.deleteClient(ref);
+            } catch (Throwable throwable) {
+                cleanupFailures.add(throwable);
+            }
+        }
+        if (!cleanupFailures.isEmpty()) {
+            RuntimeException aggregated = new RuntimeException("Failed to clean up created consumer client(s)");
+            cleanupFailures.forEach(aggregated::addSuppressed);
+            throw aggregated;
+        }
+    }
 
     @Tag("work-item:QA-18872")
     @TestFactory
@@ -102,7 +132,7 @@ public class WebConsumerClientListPageContractTest {
 
     private Client createPreconditionConsumerClient(User admin) {
         try (AuthSession.Snapshot ignored = authSession.snapshot()) {
-            return interopJourney
+            Client createdClient = interopJourney
                     .switchChannel(Channel.BFF)
                     .withConsumer(TENANT, UserRole.ADMIN)
                     .createClient(clientConfig -> clientConfig
@@ -112,6 +142,8 @@ public class WebConsumerClientListPageContractTest {
                             .users(UserRef.of(admin, TENANT))
                     )
                     .get(Client.class);
+            createdClients.add(ClientRef.of(createdClient.getId()));
+            return createdClient;
         }
     }
 
@@ -188,15 +220,15 @@ public class WebConsumerClientListPageContractTest {
                 .isTrue();
 
         TableRow header = page.clientsTable().tHead().rows().get(0);
-        softly.assertThat(header.cells())
+        softly.assertThat(header.cellComponents())
                 .as("Clients table header should have 2 columns for CONSUMER clients")
                 .hasSize(2);
-        softly.assertThat(header.cells().get(0).read())
+        softly.assertThat(header.cellComponents().get(0).read())
                 .as("Client column header")
                 .isEqualTo(EXPECTED_CLIENT_COLUMN_HEADER);
-        if (header.cells().size() > 1) {
+        if (header.cellComponents().size() > 1) {
             softly.assertThat(
-                            header.cells().get(1).get(FindPolicy.PRESENT)
+                            header.cellComponents().get(1).get(FindPolicy.PRESENT)
                                     .map(WebPresentationElement::getText)
                                     .orElse("")
                     )
