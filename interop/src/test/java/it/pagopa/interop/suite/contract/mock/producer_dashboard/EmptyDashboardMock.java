@@ -14,13 +14,11 @@ public class EmptyDashboardMock extends PopulatedDashboardMock {
                 .respondWith(new ProducerDashboardMock()
                         .eservices(new ProducerDashboardEservices().total(0).published(0).suspended(0)
                                 .archiving(0).archivingSuspended(0))
-                        .pendingAgreements(0).waitingForApprovalPurposes(0).activeAgreements(0)
+                        .pendingAgreements(0).waitingForApprovalPurposes(0).consumersWithActiveOrSuspendedAgreements(0)
                         .alignment(new ProducerDashboardAlignment().aligned(0)
                                 .agreementWithoutPurposes(0).purposesWithoutAgreement(0))
                         .averageActivePurposesPerEService(0.0)).mustBeCalled();
-        mock.on(GET_PRODUCER_DASHBOARD_CONSUMERS).query("offset", 0).query("limit", 1)
-                .respondWith(new ProducerDashboardConsumersMock().totalConsumers(0).results(List.of())
-                        .pagination(new Pagination().offset(0).limit(1).totalCount(0))).mustBeCalled();
+        forbidDashboardConsumersPreview(mock);
         mock.on(GET_PRODUCER_DASHBOARD_SATURATION).query("offset", 0).query("limit", 5)
                 .query("sortBy", "PERCENTAGE_DESC")
                 .respondWith(new ProducerDashboardSaturationMock()

@@ -10,9 +10,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_PURPOSES_CURRENT_1] Stima corrente e richiesta di cambio stima in attesa
 
-    Come ente erogatore
-    Voglio mostrare la versione corrente approvata di una finalità senza sostituirla con il cambio stima in attesa
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio mostrare la versione corrente approvata di una finalità senza sostituirla con il cambio stima in attesa
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                        | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
@@ -29,9 +29,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
     And la richiesta di cambio stima della finalità "F-1" a 700 chiamate giornaliere in attesa di approvazione
     When Comune di Milano consulta il dettaglio del fruitore PagoPA sulla versione 1 dell'e-service "ES-1"
     Then le finalità in elenco sono esattamente le seguenti:
-      | finalità | stato                     | chiamate giornaliere | cambio stima in attesa | data creazione versione          |
+      | finalità | stato                     | chiamate giornaliere | cambio stima in attesa | data creazione versione           |
       | F-1      | attiva                    | 100                  | sì                     | creazione della versione iniziale |
-      | F-2      | in attesa di approvazione | 600                  | no                     | creazione della versione iniziale |
+      | F-2      | in attesa di approvazione | 0                    | no                     | creazione della versione iniziale |
     And gli indicatori del dettaglio del fruitore sull'e-service assumono i seguenti valori:
       | indicatore             | valore  |
       | chiamate approvate     | 100     |
@@ -43,9 +43,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_PURPOSES_QUOTA_1] Soglia personalizzata determinante del singolo fruitore
 
-    Come ente erogatore
-    Voglio mostrare il limite massimo e l'attributo certificato che lo determina
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio mostrare il limite massimo e l'attributo certificato che lo determina
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti attributi certificati predisposti:
       | alias  | nome                        |
@@ -80,9 +80,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_PURPOSES_FILTER_1] Avviso delle finalità in attesa indipendente dai filtri
 
-    Come ente erogatore
-    Voglio mantenere l'avviso delle finalità da approvare quando la ricerca o il filtro le esclude
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio mantenere l'avviso delle finalità da approvare quando la ricerca o il filtro le esclude
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                      | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
@@ -117,9 +117,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_PURPOSES_UNRELATED_1] Dettaglio di un fruitore senza relazione con l'e-service
 
-    Come ente erogatore
-    Voglio non esporre informazioni del fruitore che non ha relazioni con l'e-service selezionato
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio non esporre informazioni del fruitore che non ha relazioni con l'e-service selezionato
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                         | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
@@ -142,9 +142,9 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_PURPOSES_ARCHIVED_1] Inclusione esplicita delle finalità archiviate
 
-    Come ente erogatore
-    Voglio escludere le finalità archiviate per impostazione predefinita e includerle solo su richiesta
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio escludere le finalità archiviate per impostazione predefinita e includerle solo su richiesta
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                          | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |
@@ -166,14 +166,14 @@ Feature: Consultazione delle finalità di un fruitore sulla versione
     Then le finalità in elenco sono esattamente le seguenti:
       | finalità | stato      | chiamate giornaliere | cambio stima in attesa |
       | F-1      | attiva     | 100                  | no                     |
-      | F-2      | archiviata | 30                   | no                     |
+      | F-2      | archiviata | 0                    | no                     |
 
   @work-item:QA-19755
   Scenario: [PRODUCER_DASHBOARD_CONSUMER_PURPOSES_VERSION_1] Dettaglio del fruitore sulla sola versione selezionata
 
-    Come ente erogatore
-    Voglio non mostrare dati di un fruitore che fruisce di una versione diversa da quella selezionata
-    Per consultare informazioni coerenti con il mio perimetro di erogazione.
+  Come ente erogatore
+  Voglio non mostrare dati di un fruitore che fruisce di una versione diversa da quella selezionata
+  Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
     Given i seguenti e-service pubblicati:
       | alias | erogatore        | nome                              | chiamate giornaliere totali | chiamate giornaliere per fruitore | approvazione richieste di fruizione |

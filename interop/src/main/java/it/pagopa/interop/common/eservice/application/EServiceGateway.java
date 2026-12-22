@@ -94,4 +94,6 @@ public interface EServiceGateway extends Plugin<Channel> {
                                             EServicePersonalDataCategory category);
 
     void assertEServiceHasNoInterface(String eserviceName);
+
+    void assertEServiceNotAmongProducerEServices(String eserviceName);
 }
