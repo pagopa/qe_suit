@@ -18,8 +18,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static it.frontend.e2e.framework.web.mocking.MockConfiguration.*;
@@ -70,6 +72,8 @@ class BiDiApiMockBrowserTest {
     private ExecutorService executor;
     private String baseUrl;
     private final Map<String, AtomicInteger> requests = new ConcurrentHashMap<>();
+    private final CountDownLatch slowAssetRequested = new CountDownLatch(1);
+    private final CountDownLatch releaseSlowAsset = new CountDownLatch(1);
     private final List<SeleniumApiAdapter> browsers = new ArrayList<>();
     private static final BrowserSettings SETTINGS = BrowserSettings.of("chrome", true, List.of());
 
@@ -80,8 +84,27 @@ class BiDiApiMockBrowserTest {
         server.createContext("/", exchange -> {
             String path = exchange.getRequestURI().getPath();
             requests.computeIfAbsent(path, ignored -> new AtomicInteger()).incrementAndGet();
-            byte[] body = (path.equals("/") || path.equals("/destination") ? HTML : "real").getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", path.equals("/") || path.equals("/destination") ? "text/html; charset=utf-8" : "text/plain");
+            if (path.equals("/ui/slow-asset")) {
+                slowAssetRequested.countDown();
+                try {
+                    if (!releaseSlowAsset.await(15, TimeUnit.SECONDS)) {
+                        exchange.sendResponseHeaders(504, -1);
+                        exchange.close();
+                        return;
+                    }
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    exchange.close();
+                    return;
+                }
+            }
+            boolean bootstrap = path.equals("/bootstrap");
+            boolean page = path.equals("/") || path.equals("/destination");
+            String payload = bootstrap
+                    ? "<!doctype html><script>fetch('/ui/slow-asset').catch(() => {});</script>"
+                    : page ? HTML : "real";
+            byte[] body = payload.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", page || bootstrap ? "text/html; charset=utf-8" : "text/plain");
             exchange.getResponseHeaders().set("Cache-Control", "no-store");
             exchange.sendResponseHeaders(200, body.length);
             try (var output = exchange.getResponseBody()) { output.write(body); }
@@ -101,6 +124,7 @@ class BiDiApiMockBrowserTest {
                 }
             }
         } finally {
+            releaseSlowAsset.countDown();
             if (server != null) server.stop(0);
             if (executor != null) executor.shutdownNow();
         }
@@ -168,6 +192,25 @@ class BiDiApiMockBrowserTest {
         assertEquals(0, hits("/api/items"));
         assertEquals(1, hits("/api/session"));
         assertTrue(hits("/") >= 2);
+    }
+
+    @Test void navigatesAwayFromPendingSameOriginAssetWithoutLeakingRequiredMock() throws Exception {
+        var browser = new SeleniumApiAdapter(SETTINGS, configuration("page1"));
+        browsers.add(browser);
+        try {
+            // The first document issues an unrelated, still-pending fetch. Navigating
+            // away mirrors the authentication bootstrap -> catalogue transition.
+            browser.navigateTo(Url.of(baseUrl + "/bootstrap"));
+            assertTrue(slowAssetRequested.await(5, TimeUnit.SECONDS), "asset request did not reach local server");
+            browser.navigateTo(Url.of(baseUrl + "/destination"));
+            awaitText(browser, "200:page1");
+            assertEquals(0, hits("/api/items"), "guarded request must not reach the backend");
+            assertEquals(1, hits("/ui/slow-asset"));
+        } finally {
+            releaseSlowAsset.countDown();
+        }
+        browser.close();
+        browsers.remove(browser);
     }
 
     @Test void deliversJsonPaginationAndRefreshFromJavaConfiguration() throws Exception {
