@@ -21,8 +21,9 @@ Scenario: [TOS_DATAPRIVACY_02] Verifica raggiungibilità pagina Data Privacy pos
 @manual @work-item:QA-20155
 Scenario: [TOS_DATAPRIVACY_03] Verifica visualizzazione banner cookie post login su portale SEND PA
     Given l'accesso al portale SEND PA da parte dell'ente mittente 
-    When l'utente visualizza il banner relativo ai cookie
-    And Il banner contiene il link "informativa sul trattamento dei dati personali"
+    And il banner relativo ai cookie visualizzato dall'utente
+    And Il banner contenente il link "informativa sul trattamento dei dati personali"
+    When si clicca sul link "informativa sul trattamento dei dati personali" presente nel banner
     Then la pagina "informativa sul trattamento dei dati personali" si visualizza correttamente
     And si viene reindirizzati al link "https://selfcare.notifichedigitali.it/informativa-privacy"
     And la pagina risulta correttamente navigabile
@@ -69,8 +70,9 @@ Scenario: [TOS_DATAPRIVACY_08] Verifica raggiungibilità pagina Data Privacy pos
 @manual @work-item:QA-20155
 Scenario: [TOS_DATAPRIVACY_09] Verifica visualizzazione banner cookie post login su portale SEND PF
     Given l'accesso al portale SEND PF da parte dell'utente con TOS e Data Privacy accettati
-    When l'utente visualizza il banner relativo ai cookie
-    And Il banner contiene il link "informativa sul trattamento dei dati personali"
+    And il banner relativo ai cookie visualizzato dall'utente
+    And Il banner contenente il link "informativa sul trattamento dei dati personali"
+    When si clicca sul link "informativa sul trattamento dei dati personali" presente nel banner
     Then la pagina "informativa sul trattamento dei dati personali" si visualizza correttamente
     And si viene reindirizzati al link "https://cittadini.notifichedigitali.it/informativa-privacy"
     And la pagina risulta correttamente navigabile
@@ -117,8 +119,9 @@ Scenario: [TOS_DATAPRIVACY_14] Verifica raggiungibilità pagina Data Privacy pos
 @manual @work-item:QA-20155
 Scenario: [TOS_DATAPRIVACY_15] Verifica visualizzazione banner cookie post login su portale SEND PG
     Given l'accesso al portale SEND PG da parte dell'utente con TOS e Data Privacy accettati
-    When l'utente visualizza il banner relativo ai cookie
-    And Il banner contiene il link "informativa sul trattamento dei dati personali"
+    And il banner relativo ai cookie visualizzato dall'utente
+    And Il banner contenente il link "informativa sul trattamento dei dati personali"
+    When si clicca sul link "informativa sul trattamento dei dati personali" presente nel banner
     Then la pagina "informativa sul trattamento dei dati personali" si visualizza correttamente
     And si viene reindirizzati al link "https://imprese.notifichedigitali.it/informativa-privacy"
     And la pagina risulta correttamente navigabile
