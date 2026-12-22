@@ -27,6 +27,7 @@ import org.springframework.test.context.TestConstructor;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy.PRESENT;
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_CATALOG_USE_CASES;
 import static it.pagopa.interop.generated.openapi.clients.bff.api.BffOperation.GET_FEATURED_ESERVICES_CATALOG;
 
@@ -74,9 +75,14 @@ public class WebEServiceCatalogMockContractTest {
                                         .startsWith(FeaturedEServicesPanel.NO_SUGGESTIONS_FRAGMENT)),
                         new WebScenario<>("Verifica assenza di card di e-service in evidenza",
                                 EServiceCatalogPage::openFeaturedTab,
-                                page -> Assertions.assertThat(page.featuredPanel().goToEServiceLinks())
-                                        .as("Card degli e-service in evidenza")
-                                        .isEmpty()),
+                                page -> {
+                                    var panel = page.featuredPanel();
+                                    // Prima attendiamo lo stato vuoto, poi verifichiamo il DOM senza attesa di presenza.
+                                    panel.noSuggestionsTitle().readAndAssert(FeaturedEServicesPanel.NO_SUGGESTIONS_TITLE);
+                                    Assertions.assertThat(panel.goToEServiceLink().exists(PRESENT))
+                                            .as("Presenza di card degli e-service in evidenza")
+                                            .isFalse();
+                                }),
                         new WebScenario<>("Verifica presenza della sezione casi d’uso",
                                 EServiceCatalogPage::openFeaturedTab,
                                 page -> page.featuredPanel().useCasesSection().title()

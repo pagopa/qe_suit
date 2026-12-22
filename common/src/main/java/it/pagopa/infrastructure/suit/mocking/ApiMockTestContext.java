@@ -25,8 +25,15 @@ public final class ApiMockTestContext implements AutoCloseable {
     private ApiMockTestContext(Class<? extends ApiMockScenario> scenario, boolean factoryGuard, boolean dynamicChild) {
         java.util.Objects.requireNonNull(scenario, "Mock scenario is required");
         previous = CURRENT.get();
-        if (previous != null && !(dynamicChild && previous.factoryGuard && previous.scenario.equals(scenario))) {
-            throw new IllegalStateException("An API mock test context is already active");
+        // Jupiter may execute a child of another factory on this worker while its own
+        // factory waits for dynamic tests (ForkJoinPool work stealing). The guard owns no
+        // browser or configuration; the child's scenario comes from its ExtensionContext.
+        // Suspend only a factory guard and restore it on close, never an active leaf scope.
+        if (previous != null && !(dynamicChild && previous.factoryGuard)) {
+            throw new IllegalStateException("An API mock test context is already active"
+                    + " (active scenario: " + previous.scenario.getName()
+                    + ", factory guard: " + previous.factoryGuard
+                    + ", requested scenario: " + scenario.getName() + ")");
         }
         this.scenario = scenario;
         this.factoryGuard = factoryGuard;

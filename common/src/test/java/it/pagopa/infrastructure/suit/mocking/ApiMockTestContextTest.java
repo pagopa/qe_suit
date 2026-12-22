@@ -99,6 +99,51 @@ public class ApiMockTestContextTest {
         assertNull(seen.get());
     }
 
+    @Test void dynamicChildCanRunOverAnotherFactoryGuardWithoutSharingItsScenario() {
+        var seen = new AtomicReference<MockConfiguration>();
+        var adapter = mock(IWebPresentationApiAdapter.class);
+        // Model a ForkJoin worker waiting for factory A and executing a child of factory B.
+        try (var guard = ApiMockTestContext.factory(FIXTURE)) {
+            try (var child = ApiMockTestContext.dynamicChild(ForbiddenOnlyMock.class)) {
+                assertSame(adapter, create("https://test.example.test", seen, adapter));
+                assertTrue(seen.get().mocks().isEmpty());
+                assertEquals("no-delete", seen.get().forbidden().get(0).id());
+                assertThrows(IllegalStateException.class, () -> ApiMockTestContext.dynamicChild(FIXTURE));
+                assertThrows(IllegalStateException.class, () -> ApiMockTestContext.open(FIXTURE));
+            }
+            verify(adapter).close();
+            assertTrue(ApiMockTestContext.isActive());
+            // The original guard is restored, not silently discarded or replaced by the child.
+            assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+
+            // A subsequent child of the original factory still receives its own configuration.
+            var originalAdapter = mock(IWebPresentationApiAdapter.class);
+            try (var child = ApiMockTestContext.dynamicChild(FIXTURE)) {
+                assertSame(originalAdapter, create("https://uat.example.test", seen, originalAdapter));
+                assertEquals("fixture", seen.get().mocks().get(0).id());
+                assertEquals("uat.example.test", seen.get().scope().get(0).origin().host());
+            }
+            verify(originalAdapter).close();
+        }
+        assertFalse(ApiMockTestContext.isActive());
+    }
+
+    @Test void dynamicChildRestoresUnrelatedFactoryGuardEvenWhenBrowserCleanupFails() {
+        var seen = new AtomicReference<MockConfiguration>();
+        var adapter = mock(IWebPresentationApiAdapter.class);
+        doThrow(new AssertionError("unexpected request")).when(adapter).close();
+
+        try (var guard = ApiMockTestContext.factory(FIXTURE)) {
+            var child = ApiMockTestContext.dynamicChild(ForbiddenOnlyMock.class);
+            create("https://test.example.test", seen, adapter);
+            assertEquals("unexpected request", assertThrows(AssertionError.class, child::close).getMessage());
+            verify(adapter).close();
+            assertTrue(ApiMockTestContext.isActive());
+            assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+        }
+        assertFalse(ApiMockTestContext.isActive());
+    }
+
     @Test void parallelRunnerThreadsResolveTheirOwnEnvironmentAndDoNotShareState() throws Exception {
         var executor = Executors.newFixedThreadPool(2);
         try {
