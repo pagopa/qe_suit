@@ -42,7 +42,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
         },
         properties = {
                 "channel.web.browser=chrome",
-"channel.web.headless=true"
+                "channel.web.headless=true"
         }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
@@ -376,7 +376,7 @@ public class WebConsumerClientCreatePageContractTest {
         softly.assertThat(membersSection.usersTable().tBody().rows())
                 .as("USR-07: Users table has 1 member row")
                 .hasSize(1);
-        softly.assertThat(membersSection.usersTable().tBody().rows().get(0).cells().get(0).read())
+        softly.assertThat(membersSection.usersTable().tBody().rows().get(0).cellComponents().get(0).read())
                 .as("USR-07: Added member full name in table row")
                 .isEqualTo(selectedUserFullName);
         softly.assertThat(membersSection.removeMemberButtons())
