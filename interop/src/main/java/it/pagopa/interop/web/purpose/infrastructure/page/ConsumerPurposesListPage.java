@@ -38,8 +38,8 @@ public interface ConsumerPurposesListPage extends Page {
     @XPath(".//input[@name='q']")
     TextField purposeNameFilterInput();
 
-    @XPath(".//button[.//*[local-name()='svg' and @data-testid='SearchIcon' and @aria-label='Filtra']]")
-    Button purposeNameFilterSearchButton();
+    @XPath(".//button[.='Cerca']")
+    Button searchButton();
 
     @XPath(".//label[normalize-space()='Cerca per e-service']")
     Label eServiceFilterLabel();
@@ -85,13 +85,13 @@ public interface ConsumerPurposesListPage extends Page {
     default PurposeRow findPurposeRow(String title, UUID purposeId) {
         purposeNameFilterInput().fill(title);
         PollingUtils.pollUntil(
-                () -> purposeNameFilterSearchButton().exists(FindPolicy.CLICKABLE),
+                () -> searchButton().exists(FindPolicy.CLICKABLE),
                 clickable -> clickable,
                 Duration.ofSeconds(30),
                 Duration.ofSeconds(1),
                 "Purpose search button did not become clickable"
         );
-        purposeNameFilterSearchButton().click();
+        searchButton().click();
 
         List<PurposeRow> rows = PollingUtils.pollUntil(
                 () -> !purposeRowElements().exists(FindPolicy.PRESENT) ? List.of() : purposeRows().stream()
