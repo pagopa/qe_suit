@@ -50,11 +50,16 @@ public interface StatisticsPage extends Page {
     @XPath("//ul[@role='listbox']/li")
     List<Readable<String>> graphTypeOptions();
 
+    // grafici oppure, se l'ente non ha dati, lo stato vuoto del portale
+    @XPath("//*[@data-testid='emptyStatistics'] | //main//*[@data-testid='graph-type-select']")
+    Readable<String> statisticsContent();
+
     @Override
     default void assertLoaded() {
        header().readAndAssert((h) -> {
            Assertions.assertThat(h).isNotNull();
            Assertions.assertThat(h).isIn("Statistiche", "Statistics");;
        });
+       statisticsContent().read();
     }
 }
