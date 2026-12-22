@@ -50,7 +50,7 @@ public class WebHeaderContractTest {
                             Assertions.assertThat(header.headerNavSection().rightNavBarMenu().get())
                                     .as("navigazione secondaria")
                                     .isPresent();
-                            //TODO: Add assertions for TopBar, Menu voices and other header elements
+
                         }
                 )));
     }
