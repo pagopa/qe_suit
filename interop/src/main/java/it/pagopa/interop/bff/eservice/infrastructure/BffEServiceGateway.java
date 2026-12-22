@@ -57,6 +57,8 @@ import static org.instancio.Select.field;
 public class BffEServiceGateway implements EServiceGateway {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final Duration ABSENCE_WINDOW = Duration.ofSeconds(5);
+    private static final Duration ABSENCE_POLL_INTERVAL = Duration.ofSeconds(1);
 
     private final BffEServiceRestClient restClient;
     private final BffEServiceDescriptorGateway descriptorGateway;
@@ -289,6 +291,55 @@ public class BffEServiceGateway implements EServiceGateway {
                                         eserviceName, descriptorId)
                                 .isNull();
                     });
+        }
+    }
+
+    @Override
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        assertEServiceNotAmongProducerEServices(eserviceName, ABSENCE_WINDOW, ABSENCE_POLL_INTERVAL);
+    }
+
+    // The producer list is served by an asynchronously updated read model: an e-service wrongly persisted
+    // may become searchable only after a delay, so absence must hold on fresh scans across the whole window.
+    void assertEServiceNotAmongProducerEServices(String eserviceName, Duration window, Duration interval) {
+        long observations = window.toMillis() / interval.toMillis();
+        for (long i = 0; i <= observations; i++) {
+            if (i > 0) {
+                sleep(interval);
+            }
+            assertThat(scanProducerEServiceNames(eserviceName))
+                    .as("L'e-service '%s' non deve essere presente tra gli e-service dell'erogatore (osservazione %s di %s)",
+                            eserviceName, i + 1, observations + 1)
+                    .doesNotContain(eserviceName);
+        }
+    }
+
+    private List<String> scanProducerEServiceNames(String eserviceName) {
+        final int limit = 50;
+        // Personal-data samples may contain characters such as '@' that the search might not match;
+        // query by the unique alphanumeric suffix and compare the full name.
+        String[] tokens = eserviceName.trim().split("\\s+");
+        String query = tokens[tokens.length - 1];
+        List<String> foundNames = new ArrayList<>();
+        int offset = 0;
+        int total;
+        do {
+            ProducerEServices page = restClient.getProducerEServices(query, offset, limit)
+                    .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                    .get();
+            page.getResults().forEach(eService -> foundNames.add(eService.getName()));
+            total = page.getPagination().getTotalCount();
+            offset += limit;
+        } while (offset < total);
+        return foundNames;
+    }
+
+    private static void sleep(Duration duration) {
+        try {
+            Thread.sleep(duration.toMillis());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted while observing the producer e-services", e);
         }
     }
 

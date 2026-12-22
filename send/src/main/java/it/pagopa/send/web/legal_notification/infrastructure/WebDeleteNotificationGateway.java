@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.DeleteNotificationGateway;
 import it.pagopa.send.common.legal_notification.domain.NotificationStatus;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.notification_details.infrastructure.page.MittenteNotificationDetailsPage;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
@@ -30,8 +29,6 @@ public class WebDeleteNotificationGateway implements DeleteNotificationGateway {
     public boolean deleteNotification(String iun) {
         notificationDetailsPage.navigateTo(iun);
         notificationDetailsPage.assertLoaded();
-        // il banner dei cookie può comparire dopo il caricamento e coprire "Annulla notifica"
-        notificationDetailsPage.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         if (!isCancellationOffered()) {
             return false;
         }

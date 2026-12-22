@@ -173,6 +173,11 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
         throw unsupportedOperation();
     }
