@@ -47,6 +47,16 @@ class PurposeJourneyImplTest {
             .build();
 
     @Test
+    void delegatesSigningTheStoredPurposeToTheUseCase() {
+        when(entityStore.getLastOrThrow(Purpose.class)).thenReturn(draftPurpose);
+
+        assertThat(journey.signRiskAnalysis()).isSameAs(journey);
+
+        verify(purposeUseCase).signRiskAnalysis(draftPurpose);
+        verifyNoMoreInteractions(purposeUseCase);
+    }
+
+    @Test
     void activatesThenArchivesThePurposeWhenArchivedStateIsRequested() {
         PurposeVersion activeVersion = draftVersion.toBuilder()
                 .purposeVersionState(PurposeVersionState.ACTIVE)

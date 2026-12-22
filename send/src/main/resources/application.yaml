@@ -74,6 +74,14 @@ delivery:
     base-url: ${delivery.tunnel.url:http://localhost:8886}
 
 # ============================================================================
+# Payment info e checkout (pn-payment-info-external-v1.yaml): non esposti su API Gateway dal 2024-12,
+# si raggiungono sull'ALB interno con il tunnel SSM (porta 8886)
+# ============================================================================
+external-registries:
+  payment:
+    base-url: ${pn.external-registries.payment.base-url:http://localhost:8886}
+
+# ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults
 # ============================================================================
 combo:
@@ -117,6 +125,10 @@ contract-report:
     web:
       label: WEB
       class-prefix: Web
+      target-type: TEST_FACTORY
+    payment:
+      label: PAYMENT
+      class-prefix: Payment
       target-type: TEST_FACTORY
     stream:
       label: STREAM

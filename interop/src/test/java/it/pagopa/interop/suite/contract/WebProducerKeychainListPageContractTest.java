@@ -26,6 +26,7 @@ import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -51,9 +52,6 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 public class WebProducerKeychainListPageContractTest {
 
     private static final Tenant TENANT = Tenant.COMUNE_DI_MILANO;
-    private static final String EXPECTED_TITLE = "I miei portachiavi erogatore";
-    private static final String EXPECTED_DESCRIPTION =
-            "In quest’area puoi visualizzare e gestire i portachiavi associati ai tuoi e-service, caricando le chiavi pubbliche necessarie per la verifica delle risposte da parte dei fruitori.";
     private static final String EXPECTED_CREATE_BUTTON = "Crea nuovo";
     private static final String EXPECTED_NAME_FILTER_LABEL = "Cerca per nome";
     private static final String EXPECTED_KEYCHAIN_COLUMN_HEADER = "Portachiavi";
@@ -67,6 +65,7 @@ public class WebProducerKeychainListPageContractTest {
     private final AuthSession authSession;
 
     private final Queue<ProducerKeychainRef> createdKeychains = new ConcurrentLinkedQueue<>();
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Portachiavi erogatore");
 
     @AfterEach
     void cleanUpCreatedKeychains() {
@@ -94,6 +93,7 @@ public class WebProducerKeychainListPageContractTest {
      * description, primary action, filter, table header, pagination controls and the producer
      * keychain created as precondition for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerKeychainListPageContract() {
         User user = User.getTenantAdmin(TENANT);
@@ -127,21 +127,16 @@ public class WebProducerKeychainListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                            List<String> breadcrumbItems = page.breadcrumbs().items().stream()
-                                    .map(Readable::read)
-                                    .toList();
-                            softly.assertThat(breadcrumbItems)
-                                    .as("Breadcrumbs items")
-                                    .isNotEmpty()
-                                    .allSatisfy(item -> softly.assertThat(item).isNotBlank());
-
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                             softly.assertThat(page.pageTitle().read())
                                     .as("Page title")
-                                    .isEqualTo(EXPECTED_TITLE);
-
+                                    .isEqualTo("Portachiavi erogatore");
                             softly.assertThat(page.pageDescription().read())
                                     .as("Page description")
-                                    .isEqualTo(EXPECTED_DESCRIPTION);
+                                    .isEqualTo("Visualizza e gestisci i portachiavi associati ai tuoi e-service, e carica le chiavi pubbliche per la verifica delle risposte da parte dei fruitori.");
 
                             softly.assertThat(page.createNewButton().exists(Gettable.FindPolicy.PRESENT))
                                     .as("Create new button should be present")
@@ -167,12 +162,12 @@ public class WebProducerKeychainListPageContractTest {
                                     .as("Producer keychains table should be present")
                                     .isTrue();
                             TableRow header = page.keychainsTable().tHead().rows().get(0);
-                            softly.assertThat(header.cells().get(0).read())
+                            softly.assertThat(header.cellComponents().get(0).read())
                                     .as("Keychain column header")
                                     .isEqualTo(EXPECTED_KEYCHAIN_COLUMN_HEADER);
-                            if (header.cells().size() > 1) {
+                            if (header.cellComponents().size() > 1) {
                                 softly.assertThat(
-                                                header.cells().get(1).get(Gettable.FindPolicy.PRESENT)
+                                                header.cellComponents().get(1).get(Gettable.FindPolicy.PRESENT)
                                                         .map(WebPresentationElement::getText)
                                                         .orElse("")
                                         )

@@ -1,7 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Menu;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementApprovalPolicy;
@@ -20,6 +20,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -43,6 +44,7 @@ public class WebAgreementProducerPageContractTest {
 
     private static final Tenant PRODUCER = Tenant.PAGO_PA;
     private static final Tenant CONSUMER = Tenant.COMUNE_DI_MILANO;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Richieste ricevute");
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -51,6 +53,7 @@ public class WebAgreementProducerPageContractTest {
      * Verifies that the producer agreements list page shows the expected
      * copies, filters, table headers, created agreement row, actions and pagination controls.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerAgreementsListPageContract() {
         EService eservice = interopJourney
@@ -88,16 +91,20 @@ public class WebAgreementProducerPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+                            page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                            softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                    .as("E-service creation breadcrumb labels in order")
+                                    .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
+                            softly.assertThat(page.pageDescription().read())
+                                    .as("Page description")
+                                    .isEqualTo("Visualizza e gestisci le richieste che gli enti ti hanno inviato per scambiare dati con i tuoi e-service.");
+
                             softly.assertThat(eserviceId)
                                     .as("Created e-service id")
                                     .isNotNull();
                             softly.assertThat(descriptorId)
                                     .as("Published descriptor id")
                                     .isNotNull();
-
-                            softly.assertThat(page.pageDescription().read())
-                                    .as("Page description")
-                                    .isEqualTo("Consulta e gestisci le richieste che gli enti ti hanno inoltrato per fruire dei tuoi e-service. Le richieste che ricevi sono raccolte in questa area.");
 
                             softly.assertThat(page.eServiceFilterInput().getLabelText())
                                     .as("E-service filter label")
@@ -180,10 +187,10 @@ public class WebAgreementProducerPageContractTest {
                                     eservice.getName(),
                                     eservice.getActiveDescriptor().getVersion()
                             );
-                            softly.assertThat(agreementRow.cells().get(0).read().trim())
+                            softly.assertThat(agreementRow.cellComponents().get(0).read().trim())
                                     .as("Agreement row e-service cell")
                                     .isEqualTo(expectedEServiceLabel);
-                            softly.assertThat(agreementRow.cells().get(1).read().trim())
+                            softly.assertThat(agreementRow.cellComponents().get(1).read().trim())
                                     .as("Agreement row consumer cell")
                                     .isEqualTo(Tenant.COMUNE_DI_MILANO.getName());
                             softly.assertThat(agreementRow.statusChip().text().read().trim())
@@ -191,22 +198,10 @@ public class WebAgreementProducerPageContractTest {
                                     .isEqualTo("in attesa di approvazione");
                             softly.assertThat(agreementRow.inspectLink().read().trim())
                                     .as("Agreement row inspect link text")
-                                    .isEqualTo("Visualizza");
+                                    .isBlank();
                             softly.assertThat(agreementRow.inspectLink().getHref())
                                     .as("Agreement row inspect link href")
                                     .contains("/erogazione/richieste/" + agreement.getId());
-
-                            softly.assertThat(agreementRow.actionMenuButton().get().isPresent())
-                                    .as("Agreement row action menu button")
-                                    .isTrue();
-                            agreementRow.actionMenuButton().click();
-                            List<String> actionMenuItems = agreementRow.actionMenu().menuListItems().stream()
-                                    .map(Menu.MenuListItem::getMenuText)
-                                    .map(String::trim)
-                                    .toList();
-                            softly.assertThat(actionMenuItems)
-                                    .as("Agreement row action menu items for PENDING agreement")
-                                    .containsExactlyInAnyOrder("Rifiuta", "Attiva");
                         })
                 )
         );

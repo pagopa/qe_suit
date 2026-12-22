@@ -1,5 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
+import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
@@ -12,11 +14,14 @@ import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.m2m.eservice_template.infrastructure.FileDownloadMultipartUtils;
 import it.pagopa.interop.web.eservice.infrastructure.page.ConsumerAgreementDetailsPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
@@ -28,7 +33,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome"}
+        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webConsumerAgreementDetailsPage"}
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -36,11 +41,17 @@ public class WebConsumerAgreementDetailsPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
+    private final String EXPECTED_BREADCRUMBS_PATH = "Fruizione/Richieste inviate/Gestisci richiesta";
+
+    @Value("${channel.web.downloadDirectory}")
+    private String downloadFolder;
 
     /**
      * Verifies that the consumer agreement details page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
+    @Tag("downloadButton")
     @TestFactory
     Stream<DynamicTest> consumerAgreementDetailsPageContract() {
         Agreement agreement = interopJourney
@@ -65,9 +76,13 @@ public class WebConsumerAgreementDetailsPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
-                                    softly.assertThat(page.backToRequestsButton().read())
-                                            .as("Back to request button")
-                                            .isEqualTo("Torna alle richieste");
+                                    FileDownloadMultipartUtils.createAndEmptyDownloadFolder(downloadFolder);
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    WebNavigationAssertions.isActionLinkAbsent("Torna alle richieste", softly);
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("Breadcrumbs should be present and in the correct order")
+                                            .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
+
                                     softly.assertThat(page.statusChip().text().read())
                                             .as("Status chip")
                                             .isEqualTo("attivo");
@@ -105,6 +120,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
                                             .as("Download agreement button")
                                             .isEqualTo("Scarica richiesta di fruizione");
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 5);
                                     softly.assertThat(page.generalInfoSection().certifiedAttributesButton().read())
                                             .as("View certified attributes button")
                                             .isEqualTo("Visualizza attributi certificati");
@@ -153,4 +169,5 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                 }
                         )));
     }
+
 }

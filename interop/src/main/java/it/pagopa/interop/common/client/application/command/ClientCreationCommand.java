@@ -10,6 +10,8 @@ import java.util.function.Consumer;
 public interface ClientCreationCommand {
     ClientCreationCommand name(String name);
 
+    ClientCreationCommand description(String description);
+
     ClientCreationCommand alias(@Nullable String alias);
 
     String getAlias();

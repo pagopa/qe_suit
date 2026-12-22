@@ -37,6 +37,13 @@ public class BffClientRestClient extends RestClient {
         );
     }
 
+    public TestChain<PublicKey> getClientKey(UUID clientId, String keyId) {
+        return execute(
+                () -> clientsApi.getClientKeyById().clientIdPath(clientId).keyIdPath(keyId).execute(Function.identity()),
+                PublicKey.class
+        );
+    }
+
     public TestChain<CompactUser> getClientUsers(UUID clientId) {
         return execute(
                 () -> clientsApi.getClientUsers().clientIdPath(clientId).execute(Function.identity()),
@@ -65,10 +72,10 @@ public class BffClientRestClient extends RestClient {
         );
     }
 
-    public TestChain<CreatedResource> addUsers(UUID clientId, AddUsersToClientRequest addUsersToClientRequest) {
+    public TestChain<Void> addUsers(UUID clientId, AddUsersToClientRequest addUsersToClientRequest) {
         return execute(
                 () -> clientsApi.addUsersToClient().clientIdPath(clientId).body(addUsersToClientRequest).execute(Function.identity()),
-                CreatedResource.class
+                Void.class
         );
     }
 
@@ -108,6 +115,14 @@ public class BffClientRestClient extends RestClient {
                             .reqSpec(builder -> builder.setBody(payload))
                             .execute(Function.identity());
                 },
+                Void.class
+        );
+    }
+
+    public TestChain<Void> deleteKey(UUID clientId, String keyId) {
+        return execute(
+                () -> clientsApi.deleteClientKeyById().clientIdPath(clientId).keyIdPath(keyId)
+                        .execute(Function.identity()),
                 Void.class
         );
     }

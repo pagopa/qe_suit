@@ -15,6 +15,7 @@ import org.openqa.selenium.safari.SafariOptions;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,9 @@ public final class WebDriverFactory {
         BrowserSettings safeSettings = settings == null ? BrowserSettings.defaults() : settings;
         Browser resolvedBrowser = browser != null ? browser : safeSettings.browser();
 
+        if (safeSettings.bidiEnabled() && resolvedBrowser == Browser.SAFARI) {
+            throw new IllegalArgumentException("API mocking with BiDi is not supported on Safari by this framework");
+        }
         return switch (resolvedBrowser) {
             case CHROME -> createChromeDriver(safeSettings);
             case FIREFOX -> createFirefoxDriver(safeSettings);
@@ -41,11 +45,16 @@ public final class WebDriverFactory {
 
     private static WebDriver createChromeDriver(BrowserSettings settings) {
         ChromeOptions options = new ChromeOptions();
+        if (settings.bidiEnabled()) options.setCapability("webSocketUrl", true);
 
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
         prefs.put("profile.password_manager_leak_detection", false);
+        prefs.put("download.default_directory", Paths.get(settings.downloadDirectory()).toAbsolutePath().toString());
+        prefs.put("download.prompt_for_download", false);
+        prefs.put("download.directory_upgrade", true);
+        prefs.put("safebrowsing.enabled", true);
         options.setExperimentalOption("prefs", prefs);
 
         options.addArguments("--disable-notifications");
@@ -76,6 +85,7 @@ public final class WebDriverFactory {
 
     private static WebDriver createFirefoxDriver(BrowserSettings settings) {
         FirefoxOptions options = new FirefoxOptions();
+        if (settings.bidiEnabled()) options.setCapability("webSocketUrl", true);
         if (settings.headless()) {
             options.addArguments("-headless");
         }
@@ -85,6 +95,7 @@ public final class WebDriverFactory {
 
     private static WebDriver createEdgeDriver(BrowserSettings settings) {
         EdgeOptions options = new EdgeOptions();
+        if (settings.bidiEnabled()) options.setCapability("webSocketUrl", true);
         if (settings.headless()) {
             options.addArguments(CHROME_HEADLESS_ARG);
         }

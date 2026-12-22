@@ -3,8 +3,11 @@ package it.pagopa.interop.common.purpose.application;
 import it.pagopa.application.context.EntityStore;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.kernel.domain.DelegationRef;
+import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
+import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.purpose.domain.Purpose;
+import it.pagopa.interop.common.purpose.domain.PurposeCreationFailureReason;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
@@ -110,6 +113,10 @@ public class PurposeUseCase {
         return purposeGateway.updatePurposeDailyCalls(purpose.getRef(), threshold + dailyCallsDelta);
     }
 
+    public Purpose updatePurposeDailyCalls(Purpose purpose, int dailyCalls) {
+        return purposeGateway.updatePurposeDailyCalls(purpose.getRef(), dailyCalls);
+    }
+
     public Purpose createPurpose(EService eService, Consumer<PurposeCreateCommand> commandConfig) {
         PurposeCreateCommand defaultCommand = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
         commandConfig.accept(defaultCommand);
@@ -120,6 +127,13 @@ public class PurposeUseCase {
     public Purpose createPurpose(EService eService) {
         PurposeCreateCommand command = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
         return purposeGateway.createPurpose(command);
+    }
+
+    public void shouldFailToCreatePurposeWithSameTitle(Purpose existingPurpose) {
+        PurposeCreateCommand command = purposeCommandFactory.validFullPopulatedCreateCommand(
+                EServiceRef.of(existingPurpose.getEserviceId()));
+        command.title(existingPurpose.getTitle());
+        purposeGateway.shouldFailToCreatePurpose(command, PurposeCreationFailureReason.DUPLICATE_TITLE);
     }
 
     public Purpose createReversePurpose(EService eService, EServiceRiskAnalysis riskAnalysis) {
@@ -137,8 +151,45 @@ public class PurposeUseCase {
         return purposeGateway.createPurposeFromTemplate(purposeTemplate.getRef(), eService.getRef());
     }
 
+    public Purpose clonePurpose(Purpose purpose, EService eService) {
+        PurposeCloneCommand command = purposeCommandFactory.cloneCommand(eService.getRef());
+        return purposeGateway.clonePurpose(purpose.getRef(), command);
+    }
+
+    public Purpose assignRiskAnalysisReviewer(Purpose purpose, RiskAnalysisReviewMode reviewMode, User reviewer) {
+        AssignRiskAnalysisReviewerCommand command = purposeCommandFactory
+                .assignRiskAnalysisReviewerCommand(reviewMode, List.of(reviewer.getUserId()));
+        return purposeGateway.assignRiskAnalysisReviewer(purpose.getRef(), command);
+    }
+
+    public Purpose submitRiskAnalysisWithDefaultAnswers(Purpose purpose) {
+        SubmitRiskAnalysisCommand command = purposeCommandFactory.submitRiskAnalysisCommand();
+        return purposeGateway.submitRiskAnalysis(purpose.getRef(), command);
+    }
+
+    /** Uses the metadata version already read for this purpose, fetching it only if absent. */
+    public Purpose signRiskAnalysisAndGetPurpose(Purpose purpose) {
+        return signRiskAnalysisAndGetPurpose(purpose, resolveMetadataVersion(purpose));
+    }
+
+    public Purpose signRiskAnalysisAndGetPurpose(Purpose purpose, int metadataVersionToSign) {
+        SignRiskAnalysisCommand command = purposeCommandFactory
+                .signRiskAnalysisCommand(metadataVersionToSign);
+        return purposeGateway.signRiskAnalysis(purpose.getRef(), command);
+    }
+
+    public Purpose rejectRiskAnalysisAndGetPurpose(Purpose purpose, String rejectionReason) {
+        RejectRiskAnalysisCommand command = purposeCommandFactory
+                .rejectRiskAnalysisCommand(rejectionReason);
+        return purposeGateway.rejectRiskAnalysis(purpose.getRef(), command);
+    }
+
     public Purpose activatePurpose(Purpose purpose, PurposeVersion purposeVersion, @Nullable DelegationRef delegationRef) {
         return purposeGateway.activatePurpose(purpose.getRef(), purposeVersion.getRef(), delegationRef);
+    }
+
+    public Purpose activateOrAwaitApproval(Purpose purpose, PurposeVersion version) {
+        return purposeGateway.activateOrAwaitApproval(purpose.getRef(), version.getRef());
     }
 
     public Purpose rejectPurpose(Purpose purpose, PurposeVersion purposeVersion, String rejectionReason) {
@@ -193,6 +244,79 @@ public class PurposeUseCase {
         purposeGateway.saveRiskAnalysisForm(purpose.getRef(), form);
     }
 
+    public void attemptNameUpdate(Purpose purpose, String name) {
+        purposeGateway.attemptNameUpdate(purpose.getRef(), name);
+    }
+
+    public void attemptPurposeCloning(Purpose purpose) {
+        PurposeCloneCommand command = purposeCommandFactory.cloneCommand(EServiceRef.of(purpose.getEserviceId()));
+        purposeGateway.attemptPurposeCloning(purpose.getRef(), command);
+    }
+
+    public void attemptRiskAnalysisSigning(Purpose purpose) {
+        attemptRiskAnalysisSigning(purpose, resolveMetadataVersion(purpose));
+    }
+
+    public void attemptRiskAnalysisSigning(Purpose purpose, int metadataVersionToSign) {
+        SignRiskAnalysisCommand command = purposeCommandFactory.signRiskAnalysisCommand(metadataVersionToSign);
+        purposeGateway.attemptRiskAnalysisSigning(purpose.getRef(), command);
+    }
+
+    public void attemptRiskAnalysisRejection(Purpose purpose, String rejectionReason) {
+        RejectRiskAnalysisCommand command = purposeCommandFactory.rejectRiskAnalysisCommand(rejectionReason);
+        purposeGateway.attemptRiskAnalysisRejection(purpose.getRef(), command);
+    }
+
+    public void attemptCreatePurposeWithTitle(EService eService, String title) {
+        PurposeCreateCommand command = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
+        command.title(title);
+        purposeGateway.attemptCreatePurpose(command);
+    }
+
+    public void attemptCreateReversePurposeWithTitle(
+        EService eService,
+        EServiceRiskAnalysis riskAnalysis,
+        String title
+    ) {
+        purposeGateway.attemptCreateReversePurpose(eService.getRef(), riskAnalysis.getRef(), title);
+    }
+
+    public void attemptCreatePurposeFromTemplateWithTitle(
+        PurposeTemplate purposeTemplate,
+        EService eService,
+        String title
+    ) {
+        PurposeCreateCommand command = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
+        command.title(title);
+        purposeGateway.attemptCreatePurposeFromTemplate(purposeTemplate.getRef(), command);
+    }
+
+    public void attemptNameUpdateFromTemplate(
+        PurposeTemplate purposeTemplate,
+        Purpose purpose,
+        String name
+    ) {
+        purposeGateway.attemptNameUpdateFromTemplate(purposeTemplate.getRef(), purpose.getRef(), name);
+    }
+
+    public void attemptRiskAnalysisFormUpdate(Purpose purpose) {
+        purposeGateway.attemptRiskAnalysisFormUpdate(purpose.getRef());
+    }
+
+    private int resolveMetadataVersion(Purpose purpose) {
+        Integer metadataVersion = purpose.getMetadataVersion();
+        if (metadataVersion == null) {
+            Purpose refreshed = purposeGateway.getPurpose(purpose.getRef());
+            metadataVersion = refreshed.getMetadataVersion();
+        }
+        if (metadataVersion == null) {
+            throw new IllegalStateException(
+                "Missing metadataVersion (x-metadata-version header) for purpose " + purpose.getId()
+            );
+        }
+        return metadataVersion;
+    }
+
     // Proposta di refactor: https://pagopa.atlassian.net/browse/QA-19158
     public Purpose tryCreatePurpose(EService eService) {
         PurposeCreateCommand command = purposeCommandFactory.validFullPopulatedCreateCommand(eService.getRef());
@@ -202,5 +326,9 @@ public class PurposeUseCase {
     // Proposta di refactor: https://pagopa.atlassian.net/browse/QA-19158
     public Purpose tryCreatePurposeFromTemplate(PurposeTemplate purposeTemplate, EService eService) {
         return purposeGateway.tryCreatePurposeFromTemplate(purposeTemplate.getRef(), eService.getRef());
+    }
+
+    public void attemptUpdateWithRiskAnalysisFreeTextAnswer(Purpose purpose, String answerText) {
+        purposeGateway.attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose.getRef(), answerText);
     }
 }

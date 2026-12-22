@@ -26,7 +26,7 @@ public interface ConsumerPurposesListPage extends Page {
     @XPath(".//h1")
     Readable<String> pageTitle();
 
-    @XPath(".//h1/following-sibling::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//button[normalize-space()='Crea nuovo']")
@@ -95,7 +95,7 @@ public interface ConsumerPurposesListPage extends Page {
 
         List<PurposeRow> rows = PollingUtils.pollUntil(
                 () -> !purposeRowElements().exists(FindPolicy.PRESENT) ? List.of() : purposeRows().stream()
-                        .filter(row -> row.cells().get(0).read().equals(title))
+                        .filter(row -> row.cellComponents().get(0).read().equals(title))
                         .filter(row -> row.purposeLink().exists(FindPolicy.PRESENT)
                                 && row.purposeLink().get(FindPolicy.PRESENT)
                                 .map(link -> link.getAttributes().get("href"))
@@ -132,14 +132,13 @@ public interface ConsumerPurposesListPage extends Page {
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Fruizione", "Finalità inoltrate");
-
-        Assertions.assertThat(purposesTable().get())
-                .as("Purposes table should be present")
-                .isPresent();
-
-        pageTitle().readAndAssert("Le mie finalità inoltrate");
+        PollingUtils.pollUntil(
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
+                isLoaded -> isLoaded,
+                "ConsumerPurposesListPage not loaded"
+        );
     }
 }

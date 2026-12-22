@@ -427,6 +427,12 @@ Stream<DynamicTest>
 
 The QA Engineer should not manually duplicate one JUnit test for every structural variation when the validator can derive those cases from the declared rules.
 
+## Selecting scenarios for a suite
+
+To run only some fuzz scenarios (for example URL injection and empty string)
+across all API contract classes, without changing their factories, declare a
+scenario-filtered suite. See [Scenario-Filtered Contract Suites](scenario-filtered-suites.md).
+
 ## Design principle
 
 Prefer declarative contract definitions over imperative test duplication.
