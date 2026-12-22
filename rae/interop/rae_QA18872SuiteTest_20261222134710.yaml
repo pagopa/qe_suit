@@ -93,12 +93,10 @@ ko:
     	... 11 more
   procedure: |
     Il test è stato rieseguito in locale ed è stato verificato che la pagina contiene degli elementi che sono stati modificati come ad esempio un nuovo bottone "Cerca". 
-    Il bottone considerato dai test, invece, non è più presente. Un confronto con prodotto ha confermato che la modifica è corretta ed è dovuta a un'altra feature.
-    |
+    Il bottone considerato dai test, invece, non è più presente. Un confronto con prodotto ha confermato che la modifica è corretta ed è dovuta a un'altra feature.cs
   result: | 
     Il test fallisce a causa di un mancato aggiornamento della pagina e dei relativi test di contratto. 
-    Da verifiche lato frontend non risultano problemi su Breadcrumbs, titolo e altri elementi relativi alla feature da testare. 
-    |
+    Da verifiche lato frontend non risultano problemi su Breadcrumbs, titolo e altri elementi relativi alla feature da testare.
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20377'
 - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
