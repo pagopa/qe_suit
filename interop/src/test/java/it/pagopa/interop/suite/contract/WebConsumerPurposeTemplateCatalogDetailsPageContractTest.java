@@ -17,7 +17,7 @@ import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import it.pagopa.interop.common.purpose_template.domain.PurposeTemplateState;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
-import it.pagopa.interop.web.purpose.infrastructure.page.ConsumerPurposeTemplateCatalogDetailsPage;
+import it.pagopa.interop.web.purpose_template.infrastructure.page.ConsumerPurposeTemplateDetailsPage;
 import it.pagopa.interop.web.purpose.infrastructure.page.component.PurposeTemplateCatalogDetailsTab;
 import it.pagopa.interop.web.purpose.infrastructure.page.component.PurposeTemplateCatalogLinkedResourcesTab;
 import it.pagopa.interop.web.purpose.infrastructure.page.component.PurposeTemplateCatalogRiskAnalysisTab;
@@ -76,11 +76,11 @@ public class WebConsumerPurposeTemplateCatalogDetailsPageContractTest {
 
         return webContractValidator
                 .as(User.getTenantAdmin(Tenant.COMUNE_DI_MILANO), Tenant.COMUNE_DI_MILANO)
-                .on(ConsumerPurposeTemplateCatalogDetailsPage.class, purposeTemplateId.toString())
+                .on(ConsumerPurposeTemplateDetailsPage.class, purposeTemplateId.toString())
                 .tests(Stream.of(scenario(purposeTemplate, eservice)));
     }
 
-    private WebScenario<ConsumerPurposeTemplateCatalogDetailsPage> scenario(
+    private WebScenario<ConsumerPurposeTemplateDetailsPage> scenario(
             PurposeTemplate purposeTemplate,
             EService eservice
     ) {
