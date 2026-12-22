@@ -92,7 +92,9 @@ public interface ProducerEServiceMonitoringSaturationPage extends Page {
 
     PageSize pageSize();
 
-    @XPath(".//*[normalize-space(text())='Non ci sono risultati per questa ricerca']")
+    // D9 reuses the loaded, successful EmptyTableState for both empty datasets and empty searches.
+    @XPath(".//*[@role='status' and @aria-live='polite'][.//*[normalize-space(.)='Non ci sono risultati per questa ricerca'"
+            + " or normalize-space(.)='Non ci sono fruitori con finalità attive per questo e-service']]")
     Label emptyState();
 
     @XPath(".//button[starts-with(@aria-label, 'Vedi consumi previsti e finalità del fruitore ')]")

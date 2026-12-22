@@ -17,7 +17,7 @@ import org.assertj.core.api.Assertions;
 @Url("${url.notifiche.persona-giuridica.notifiche-dettaglio-timeline}")
 public interface NotificationTimelinePGPage extends Page {
 
-    String TITLE = "Stato della notifica";
+    String TITLE = "Stato della notifica SEND";
 
     // breadcrumb: "In arrivo per <impresa>" > oggetto della notifica > "Stato della notifica"
 

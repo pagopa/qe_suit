@@ -11,11 +11,9 @@ import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.EmailToA
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PecContact;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.SmsContact;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.SpecialContacts;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.infrastructure.page.AddressPage;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/recapiti}
@@ -31,8 +29,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.recapiti}")
 public interface AddressPFPage extends AddressPage, Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> title();
@@ -103,7 +99,6 @@ public interface AddressPFPage extends AddressPage, Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("I tuoi recapiti"));
         legalContactsTitle().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
         ioContactTitle().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());

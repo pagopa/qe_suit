@@ -5,9 +5,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.mui.Button;
-import it.pagopa.infrastructure.suit.component.mui.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.TextField;
 import org.assertj.core.api.Assertions;
 
 /**
@@ -152,7 +151,6 @@ public interface OnboardingDigitalDomicilePFPage extends OnboardingWizardPFPage,
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         wizardTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Il meglio di SEND"));
         exitButton().assertLoaded();
         // i passi già superati mostrano un'icona al posto del numero, quindi il nome si confronta senza il numero

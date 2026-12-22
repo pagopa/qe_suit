@@ -1,8 +1,10 @@
-package it.pagopa.infrastructure.suit.component.mui;
+package it.pagopa.infrastructure.suit.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.utils.async.PollingUtils;
+
+import java.time.Duration;
 
 @XPath(".//label[.//input[@type='radio']]")
 public interface RadioButton extends Component {
@@ -29,7 +31,18 @@ public interface RadioButton extends Component {
 
     default void select() {
         radio().click();
-        if (!isSelected()) throw new IllegalStateException("Radio button is not selected");
+        // un click che arriva prima che la pagina sia pronta va perso: finché il radio non è selezionato si riclicca
+        PollingUtils.pollUntil(
+                () -> {
+                    if (!isSelected()) {
+                        radio().click();
+                    }
+                    return isSelected();
+                },
+                selected -> selected,
+                Duration.ofSeconds(10),
+                Duration.ofMillis(500),
+                "Radio button " + getLabel() + " is not selected");
     }
 
     default String getLabel() {

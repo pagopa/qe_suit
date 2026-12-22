@@ -5,12 +5,10 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.mui.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.infrastructure.suit.component.Button;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/api-keys}
@@ -20,8 +18,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.mittente.api-keys}")
 public interface APIKeyPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> header();
@@ -82,7 +78,6 @@ public interface APIKeyPage extends Page {
 
     @Override
     default void assertLoaded() {
-       oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
        header().readAndAssert((h) -> {
            Assertions.assertThat(h).isNotNull();
            Assertions.assertThat(h).isIn("API Key", "API Key");

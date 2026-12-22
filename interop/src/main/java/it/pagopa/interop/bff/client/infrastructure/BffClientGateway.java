@@ -102,6 +102,13 @@ public class BffClientGateway implements ClientGateway {
     }
 
     @Override
+    public void deleteClient(ClientRef ref) {
+        restClient.deleteClient(ref.id())
+                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .get();
+    }
+
+    @Override
     public Client addKey(Client client, ClientKeyCreationCommand keyCreationCommand) {
         if (!(keyCreationCommand instanceof BffClientKeyCreationCommand bffCommand))
             throw new IllegalArgumentException("Command must be an instance of BffClientKeyCreationCommand");

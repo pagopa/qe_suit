@@ -9,6 +9,8 @@ import it.pagopa.infrastructure.suit.component.mui.Button;
 public interface OneTrustBanner extends Component {
 
     String ACCEPT_BUTTON_ID = "onetrust-accept-btn-handler";
+    // cookie che OneTrust scrive, per dominio, quando il banner viene chiuso: se c'è, il banner non compare
+    String CONSENT_COOKIE = "OptanonAlertBoxClosed";
     long BANNER_WAIT_MILLIS = 5000;
     long BANNER_POLL_MILLIS = 250;
 

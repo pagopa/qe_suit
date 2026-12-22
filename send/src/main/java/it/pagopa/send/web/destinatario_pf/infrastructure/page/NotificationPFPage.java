@@ -5,9 +5,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.capability.core.Writable;
 import it.pagopa.send.web.infrastructure.page.component.Footer;
-import it.pagopa.infrastructure.suit.component.mui.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.web.notification_search.infrastructure.suit.NotificationSearchPage;
 import it.pagopa.send.web.notification_search.infrastructure.suit.RecipientNotificationsPage;
 import org.assertj.core.api.Assertions;
@@ -85,7 +85,6 @@ public interface NotificationPFPage extends NotificationSearchPage, RecipientNot
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         // il titolo è "In arrivo" o, per chi ha deleghe a suo carico, "In arrivo per te": si controlla la parte comune
         title().readAndAssert(h -> Assertions.assertThat(h).startsWith("In arrivo"));
         Assertions.assertThat(communicationTypeSelect().get(FindPolicy.PRESENT)).isPresent();

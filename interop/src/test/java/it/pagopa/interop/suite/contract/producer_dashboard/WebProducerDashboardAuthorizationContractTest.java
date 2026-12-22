@@ -2,8 +2,8 @@ package it.pagopa.interop.suite.contract.producer_dashboard;
 
 import it.pagopa.infrastructure.contract.Description;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.mui.Table;
-import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.Table;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.mocking.ApiMock;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
@@ -16,6 +16,7 @@ import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.*;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -23,13 +24,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestConstructor;
 
+import java.net.URI;
 import java.util.List;
 import java.util.stream.Stream;
 
 import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardMonitoringMock.*;
+import static it.pagopa.interop.suite.contract.mock.producer_dashboard.DashboardListsMock.NO_MATCH;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceListPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.component.DashboardMenuLink;
 import it.pagopa.interop.web.producer_dashboard.infrastructure.page.DashboardReviewerCatalogPage;
 import it.pagopa.interop.web.infrastructure.suit.component.UnauthorizedComponent;
@@ -511,11 +516,12 @@ public class WebProducerDashboardAuthorizationContractTest {
     }
 
     @TestFactory
-    @ApiMock(DashboardFlowMock.ForbiddenDashboardMock.class)
+    @ApiMock(DashboardFlowMock.SecurityMonitoringTabMock.class)
     @DisplayName("SECURITY - Accesso diretto negato: monitoraggio")
     @Description("""
-            Il security non è autorizzato ad accedere alla pagina di monitoraggio tramite URL.
-            Il frontend deve impedire l'accesso e non inviare richieste ai servizi della dashboard.
+            Il security può consultare il dettaglio dell'e-service, ma non il monitoraggio.
+            L'URL diretto deve ripristinare la tab Dettagli e-service senza mostrare Monitoraggio
+            e senza inviare richieste ai servizi della dashboard.
             """)
     Stream<DynamicTest> securityCannotAccessMonitoring() {
         return webContractValidator
@@ -527,7 +533,20 @@ public class WebProducerDashboardAuthorizationContractTest {
                             browser.bind(ProducerEServiceMonitoringPage.class).navigateTo(ESERVICE_ID, DESCRIPTOR_ID);
                         },
                         (page, browser) -> {
-                            browser.bind(UnauthorizedComponent.class).assertLoaded();
+                            var detail = browser.bind(ProducerEServiceDetailPage.class);
+                            PollingUtils.pollUntil(() -> {
+                                var location = URI.create(browser.getLocation().getUrl());
+                                String query = location.getRawQuery();
+                                return location.getPath().endsWith("/erogazione/e-service/" + ESERVICE_ID + "/" + DESCRIPTOR_ID)
+                                        && query != null
+                                        && List.of(query.split("&")).contains("tab=eserviceDetails")
+                                        && SERVICE.equals(detail.pageTitle().read())
+                                        && detail.tabs().stream().anyMatch(tab ->
+                                                "Dettagli e-service".equals(tab.getLabel()) && tab.isActive());
+                            }, Boolean.TRUE::equals, "Il security deve tornare al dettaglio della stessa versione");
+                            var monitoring = browser.bind(ProducerEServiceMonitoringPage.class);
+                            assertThat(monitoring.monitoringTab().exists())
+                                    .as("La tab Monitoraggio non è disponibile al SECURITY").isFalse();
                         })));
     }
 

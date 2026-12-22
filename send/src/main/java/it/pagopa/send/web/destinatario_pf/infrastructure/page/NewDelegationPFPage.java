@@ -5,13 +5,11 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.mui.Button;
-import it.pagopa.infrastructure.suit.component.mui.RadioButton;
-import it.pagopa.infrastructure.suit.component.mui.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.RadioButton;
+import it.pagopa.infrastructure.suit.component.TextField;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/deleghe/nuova}
@@ -23,8 +21,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.add-deleghe}")
 public interface NewDelegationPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> breadcrumbs();
@@ -164,7 +160,6 @@ public interface NewDelegationPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         breadcrumbs().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Aggiungi una delega"));
         Assertions.assertThat(naturalPersonRadio().radio().get(FindPolicy.PRESENT)).isPresent();
         Assertions.assertThat(legalPersonRadio().radio().get(FindPolicy.PRESENT)).isPresent();

@@ -40,8 +40,8 @@ public interface ProducerAgreementDetailsPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().getPath().equals("Erogazione/Richieste ricevute/Gestisci richiesta")
-                        && pageTitle().read().equals("Gestisci richiesta di fruizione"),
+                () -> "Erogazione/Richieste ricevute/Gestisci richiesta".equals(breadcrumbs().getPath())
+                        && "Gestisci richiesta di fruizione".equals(pageTitle().read()),
                 isLoaded -> isLoaded,
                 "ProducerAgreementDetailsPage not loaded"
         );

@@ -2,10 +2,20 @@ package it.pagopa.interop.web.purpose_template.infrastructure.suite.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
+import it.frontend.e2e.framework.core.capability.core.Clickable;
+import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.Alert;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.PageSize;
+import it.pagopa.infrastructure.suit.component.Pagination;
+import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
-import it.pagopa.interop.web.purpose_template.infrastructure.suite.component.PurposeTemplateCatalogFilter;
+import it.pagopa.interop.web.purpose_template.infrastructure.suite.component.PurposeTemplateCatalogCard;
+import it.pagopa.utils.async.PollingUtils;
+
+import java.util.List;
 
 @Url("${interop.web.base-url}/fruizione/catalogo-template-finalita")
 public interface ConsumerPurposeTemplateCatalogPage extends Page {
@@ -15,38 +25,69 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
     @XPath(".//h1")
     Label title();
 
-    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
+    @XPath(".//h1/following-sibling::p[contains(@class, 'MuiTypography-body1')] | .//h1/ancestor::div[1]/following-sibling::p[contains(@class, 'MuiTypography-body1')]")
     Label description();
 
-    @XPath(".//input[@name='q']/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
-    PurposeTemplateCatalogFilter nameFilter();
+    @XPath(".//input[@name='q']")
+    TextField nameFilter();
 
-    @XPath("(.//input[@role='combobox'])[1]/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
-    PurposeTemplateCatalogFilter creatorFilter();
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//label[normalize-space()='Ente realizzatore']]//input[@role='combobox']")
+    TextField creatorFilter();
 
-    @XPath("(.//input[@role='combobox'])[2]/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
-    PurposeTemplateCatalogFilter eServiceFilter();
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//label[normalize-space()='Cerca per e-service']]//input[@role='combobox']")
+    TextField eServiceFilter();
 
-    @XPath("(.//input[@role='combobox'])[3]/ancestor::div[contains(@class, 'MuiFormControl-root')][1]")
-    PurposeTemplateCatalogFilter targetTenantKindFilter();
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//label[normalize-space()='Ente destinatario']]//input[@role='combobox']")
+    TextField targetTenantKindFilter();
+
+    interface ClickableElement extends Component, Clickable {
+    }
+
+    @XPath(".//div[contains(@class, 'MuiFormControl-root') and .//label[normalize-space()='Ente destinatario']]//input[@role='combobox']")
+    ClickableElement targetTenantKindTrigger();
+
+    @XPath(".//h1")
+    ClickableElement pageHeaderArea();
+
+    @XPath("//ul[@role='listbox' and (@id = //div[contains(@class, 'MuiFormControl-root') and .//label[normalize-space()='Ente destinatario']]//input[@role='combobox']/@aria-controls or @id = //div[contains(@class, 'MuiFormControl-root') and .//label[normalize-space()='Ente destinatario']]//input[@role='combobox']/@aria-owns)]//*[@role='option']")
+    List<Label> targetTenantKindOptions();
+
+    @XPath(".//form//button[@type='submit' and normalize-space()='Cerca']")
+    Button searchButton();
+
+    @XPath(".//p[contains(@class, 'MuiTypography-body2') and contains(normalize-space(), 'risultati')]")
+    Label resultsCountLabel();
+
+    @XPath(".//button[normalize-space()='Cancella tutto']")
+    Button resetFiltersButton();
+
+    @XPath(".//div[contains(@class, 'MuiCard-root')]")
+    List<PurposeTemplateCatalogCard> catalogCards();
+
+    @XPath(".//div[contains(@class, 'MuiAlert-root') and .//div[contains(@class, 'MuiAlert-message') and normalize-space()='Questa ricerca non ha prodotto risultati']]")
+    Alert noResultsAlert();
+
+    PageSize rowsPerPageSelector();
+
+    Pagination pagination();
 
     default ConsumerPurposeTemplateCatalogPage setNameFilter(String name) {
-        nameFilter().input().fill(name);
+        nameFilter().fill(name);
         return this;
     }
 
     default ConsumerPurposeTemplateCatalogPage setCreatorFilter(String creator) {
-        creatorFilter().input().fill(creator);
+        creatorFilter().fill(creator);
         return this;
     }
 
     default ConsumerPurposeTemplateCatalogPage setEServiceFilter(String eService) {
-        eServiceFilter().input().fill(eService);
+        eServiceFilter().fill(eService);
         return this;
     }
 
     default ConsumerPurposeTemplateCatalogPage setTargetTenantKindFilter(String targetTenantKind) {
-        targetTenantKindFilter().input().fill(targetTenantKind);
+        targetTenantKindFilter().fill(targetTenantKind);
         return this;
     }
 
@@ -60,6 +101,10 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
 
     @Override
     default void assertLoaded() {
-        title().readAndAssert("Tutti i template di finalità");
+        PollingUtils.pollUntil(
+                () -> "Tutti i template di finalità".equals(title().read()) && searchButton().exists(),
+                loaded -> loaded,
+                "Consumer Purpose Template Catalog page did not load within the expected time"
+        );
     }
 }

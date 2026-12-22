@@ -9,7 +9,7 @@ public enum DashboardField {
     ESERVICES_ARCHIVING_SUSPENDED("e-service sospesi in archiviazione"),
     PENDING_AGREEMENTS("richieste di fruizione in attesa"),
     PENDING_PURPOSES("finalità in attesa di approvazione"),
-    ACTIVE_AGREEMENTS("fruizioni attive"),
+    CONSUMERS_WITH_ACTIVE_OR_SUSPENDED_AGREEMENTS("fruitori con fruizioni attive o sospese"),
     ALIGNED("allineati"),
     AGREEMENT_WITHOUT_PURPOSES("fruizioni senza finalità attive"),
     PURPOSES_WITHOUT_AGREEMENT("finalità senza fruizione"),

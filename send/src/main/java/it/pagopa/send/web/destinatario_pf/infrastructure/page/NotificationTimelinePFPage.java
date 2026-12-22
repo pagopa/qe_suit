@@ -12,9 +12,9 @@ import java.util.List;
 
 /**
  * {@code {baseUrl}/notifiche/<IUN>/dettaglio/timeline}
- * Pagina "Stato della notifica" del cittadino, con la timeline degli eventi di una notifica a valore legale.
+ * Pagina "Stato della notifica SEND" del cittadino, con la timeline degli eventi di una notifica a valore legale.
  * Si apre dal pulsante "Vai al dettaglio" della sezione
- * "Stato della notifica" nel dettaglio della notifica ({@link NotificationDetailsPFPage}) oppure direttamente dall'URL,
+ * "Stato della notifica SEND" nel dettaglio della notifica ({@link NotificationDetailsPFPage}) oppure direttamente dall'URL,
  * con lo IUN della notifica come parametro.
  * L'assertLoaded verifica che la pagina sia caricata, cioè il titolo e il breadcrumb. Breadcrumb ed eventi sono
  * verificati da {@code WebNotificationTimelinePFContractTest}.
@@ -74,7 +74,7 @@ public interface NotificationTimelinePFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della notifica"));
+        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della notifica SEND"));
         notificationsBreadcrumb().assertLoaded();
     }
 }

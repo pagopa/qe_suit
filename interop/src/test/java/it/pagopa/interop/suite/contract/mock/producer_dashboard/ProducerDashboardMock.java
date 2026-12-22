@@ -15,7 +15,7 @@ public class ProducerDashboardMock extends ProducerDashboard {
                 .archivingSuspended(0));
         pendingAgreements(0);
         waitingForApprovalPurposes(0);
-        activeAgreements(0);
+        consumersWithActiveOrSuspendedAgreements(0);
         alignment(new ProducerDashboardAlignment()
                 .aligned(0)
                 .agreementWithoutPurposes(0)

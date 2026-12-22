@@ -3,13 +3,13 @@ package it.pagopa.send.web.mittente.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
+import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.mui.Button;
-import it.pagopa.infrastructure.suit.component.mui.TextField;
+import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.send.web.infrastructure.page.component.Footer;
-import it.pagopa.infrastructure.suit.component.mui.Table;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
+import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.send.web.mittente.infrastructure.page.component.MittentiSidebar;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.send.web.notification_search.infrastructure.suit.NotificationSearchPage;
@@ -19,7 +19,6 @@ import org.assertj.core.api.Assertions;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/dashboard}
@@ -95,8 +94,6 @@ public interface DashboardPage extends NotificationSearchPage {
     @XPath("//*[@data-testid=\"emptyState\"]")
     Component emptyState();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @XPath("//footer[contains(@class, 'MuiBox-root')]")
     Footer footer();
 
@@ -109,7 +106,6 @@ public interface DashboardPage extends NotificationSearchPage {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         header().readAndAssert((h) -> {
            Assertions.assertThat(h).isNotNull();
            Assertions.assertThat(h).isIn("Notifiche", "Notifications");
@@ -129,6 +125,20 @@ public interface DashboardPage extends NotificationSearchPage {
     @Override
     default void searchNotification(Map<String, String> searchParams) {
         searchParams.forEach(this::applySearchParam);
+        // "Filtra" si abilita solo se i valori del modulo non sono più quelli iniziali: subito dopo il caricamento il
+        // portale può azzerare il modulo e perdere i filtri scritti, quindi finché non si abilita si riscrivono
+        PollingUtils.pollUntil(
+                () -> {
+                    if (filterButton().exists(FindPolicy.CLICKABLE)) {
+                        return true;
+                    }
+                    searchParams.forEach(this::applySearchParam);
+                    return false;
+                },
+                enabled -> enabled,
+                Duration.ofSeconds(30),
+                Duration.ofSeconds(2),
+                "\"Filtra\" non si è abilitato dopo aver scritto i filtri " + searchParams);
         filterButton().click();
     }
 
