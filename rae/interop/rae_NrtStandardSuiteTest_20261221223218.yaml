@@ -5369,9 +5369,20 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:103)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_URL_INJECTION di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /descriptor/description con una stringa contenente
+    l'URL iniettato, mantenendo validi gli altri campi del payload.
+    Confrontare lo status atteso con la risposta e verificare se la
+    richiesta viene rifiutata.
+  result: |
+    La suite attende HTTP 400, ma l'API M2M v3 restituisce HTTP 201 e
+    crea l'e-service. Il valore URL iniettato in
+    /descriptor/description viene accettato, senza validazione che lo
+    rifiuti. Il comportamento non rispetta l'aspettativa del test ed è
+    tracciato nel ticket PIN-11910.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11910
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_EMPTY_STRING @ /descriptor/audience/0
   error_log: |
@@ -5411,9 +5422,18 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:103)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_EMPTY_STRING di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /descriptor/audience/0 con una stringa vuota, mantenendo
+    validi gli altri campi del payload. Confrontare lo status atteso con
+    la risposta e verificare se la richiesta viene rifiutata.
+  result: |
+    La suite attende HTTP 400, ma l'API M2M v3 restituisce HTTP 201 e
+    crea l'e-service. La stringa vuota in /descriptor/audience/0 viene
+    accettata. Il comportamento non rispetta l'aspettativa del test ed è
+    tracciato nel ticket PIN-11912.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11912
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_BLANK_STRING @ /descriptor/audience/0
   error_log: |
@@ -5453,9 +5473,18 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:103)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_BLANK_STRING di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /descriptor/audience/0 con una stringa di soli spazi,
+    mantenendo validi gli altri campi del payload. Confrontare lo status
+    atteso con la risposta e verificare se la richiesta viene rifiutata.
+  result: |
+    La suite attende HTTP 400, ma l'API M2M v3 restituisce HTTP 201 e
+    crea l'e-service. La stringa composta da spazi in
+    /descriptor/audience/0 viene accettata. Il comportamento non rispetta
+    l'aspettativa del test ed è tracciato nel ticket PIN-11912.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11912
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_URL_INJECTION @ /descriptor/audience/0
   error_log: |
@@ -5495,9 +5524,20 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:103)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_URL_INJECTION di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /descriptor/audience/0 con una stringa contenente
+    l'URL iniettato, mantenendo validi gli altri campi del payload.
+    Confrontare lo status atteso con la risposta e verificare se la
+    richiesta viene rifiutata.
+  result: |
+    La suite attende HTTP 400, ma l'API M2M v3 restituisce HTTP 201 e
+    crea l'e-service. Il valore URL iniettato in /descriptor/audience/0
+    viene accettato, senza validazione che lo rifiuti. Il comportamento
+    non rispetta l'aspettativa del test ed è tracciato nel ticket
+    PIN-11911.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11911
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /technology
   error_log: |
