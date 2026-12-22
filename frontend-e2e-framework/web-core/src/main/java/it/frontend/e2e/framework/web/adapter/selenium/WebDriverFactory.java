@@ -55,6 +55,8 @@ public final class WebDriverFactory {
         prefs.put("download.prompt_for_download", false);
         prefs.put("download.directory_upgrade", true);
         prefs.put("safebrowsing.enabled", true);
+        prefs.put("plugins.always_open_pdf_externally", true);
+
         options.setExperimentalOption("prefs", prefs);
 
         options.addArguments("--disable-notifications");
