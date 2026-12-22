@@ -126,4 +126,12 @@ public class BffClientRestClient extends RestClient {
                 Void.class
         );
     }
+
+    public TestChain<Void> deleteClient(UUID clientId) {
+        return execute(
+                () -> clientsApi.deleteClient().clientIdPath(clientId)
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
 }

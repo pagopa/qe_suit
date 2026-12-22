@@ -48,6 +48,11 @@ public class M2MClientGateway implements ClientGateway {
     }
 
     @Override
+    public void deleteClient(ClientRef ref) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public Client addKey(Client client, ClientKeyCreationCommand keyCreationCommand) {
         throw unsupportedOperation();
     }

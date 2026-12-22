@@ -5,11 +5,9 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.AbstractPage;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Elementi comuni ai wizard di onboarding del cittadino ({@link OnboardingDigitalDomicilePFPage} e {@link OnboardingAlertsPFPage}):
@@ -19,8 +17,6 @@ import java.util.Optional;
 public interface OnboardingWizardPFPage extends AbstractPage {
 
     String CONFIRM_LABEL = "Conferma";
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"exit-button\"]")
     Button exitButton();

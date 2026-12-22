@@ -18,7 +18,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class WebFindNotificationGateway implements FindNotificationGateway {
 
-    private static final Duration FIND_TIMEOUT = Duration.ofMinutes(3);
+    private static final Duration FIND_TIMEOUT = Duration.ofMinutes(10);
     private static final Duration FIND_INTERVAL = Duration.ofSeconds(5);
 
     private final WebSearchNotificationGateway searchNotificationGateway;
