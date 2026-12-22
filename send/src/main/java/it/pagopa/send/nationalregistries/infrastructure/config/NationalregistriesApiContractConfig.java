@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
 @Configuration(proxyBeanMethods = false)
-public class NationalRegistriesApiContractConfig {
+public class NationalregistriesApiContractConfig {
 
     @Bean("nationalRegistriesApiContract")
     HttpContractValidator nationalRegistriesApiContract(
