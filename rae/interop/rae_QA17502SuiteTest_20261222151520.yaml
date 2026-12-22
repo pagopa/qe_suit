@@ -1,7 +1,7 @@
 rae:
   release: '2.26.0'
   scope: PROMO
-  issue_jira: 'https://pagopa.atlassian.net/jira/browse/PIN-6779'
+  issue_jira: 'https://pagopa.atlassian.net/browse/PIN-6779'
   data_ora: '2026-12-22T15:13:45Z'
   durata: 00:01:05
   numero_ko: 0
