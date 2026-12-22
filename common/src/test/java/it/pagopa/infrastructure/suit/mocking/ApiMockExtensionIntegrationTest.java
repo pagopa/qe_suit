@@ -2,14 +2,19 @@ package it.pagopa.infrastructure.suit.mocking;
 
 import it.frontend.e2e.framework.web.adapter.IWebPresentationApiAdapter;
 import it.frontend.e2e.framework.web.adapter.model.BrowserSettings;
+import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
 import org.junit.platform.launcher.core.LauncherFactory;
 import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,13 +22,19 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 import static org.mockito.Mockito.*;
 
 /** Run Jupiter itself, so @TestFactory is not accidentally treated as a leaf test. */
+@Execution(ExecutionMode.SAME_THREAD) // The outer regression methods share counters; the inner launcher runs in parallel.
 class ApiMockExtensionIntegrationTest {
     private static final AtomicInteger CREATED = new AtomicInteger();
     private static final AtomicInteger CLOSED = new AtomicInteger();
 
     private static void fakeBrowser(boolean failOnClose) {
+        fakeBrowser(failOnClose, config -> {});
+    }
+
+    private static void fakeBrowser(boolean failOnClose, Consumer<MockConfiguration> assertConfig) {
         ApiMockTestContext.createAdapter(BrowserSettings.defaults(), s -> s.replace("${fixture.origin}", "https://test.example.test"), (settings, config) -> {
             assertNotNull(config, "The annotation must be active in the actual test execution thread");
+            assertConfig.accept(config);
             CREATED.incrementAndGet();
             var adapter = mock(IWebPresentationApiAdapter.class);
             doAnswer(invocation -> {
@@ -45,6 +56,44 @@ class ApiMockExtensionIntegrationTest {
         @Test void violation() { fakeBrowser(true); }
         @Test void unused() { }
         @Test void failsFunctionally() { fakeBrowser(false); throw new AssertionError("functional failure"); }
+    }
+
+    static class ParallelFactories {
+        @ApiMock(ApiMockTestContextTest.FixtureMock.class)
+        @TestFactory Stream<DynamicTest> responses() {
+            return IntStream.range(0, 8).mapToObj(i -> DynamicTest.dynamicTest("response " + i,
+                    () -> fakeBrowser(false, config -> {
+                        assertEquals("fixture", config.mocks().get(0).id());
+                        assertTrue(config.forbidden().isEmpty());
+                    })));
+        }
+
+        @ApiMock(ApiMockTestContextTest.ForbiddenOnlyMock.class)
+        @TestFactory Stream<DynamicTest> forbiddenRequests() {
+            return IntStream.range(0, 8).mapToObj(i -> DynamicTest.dynamicTest("forbidden " + i,
+                    () -> fakeBrowser(false, config -> {
+                        assertTrue(config.mocks().isEmpty());
+                        assertEquals("no-delete", config.forbidden().get(0).id());
+                    })));
+        }
+    }
+
+    @Test void concurrentFactoriesKeepEachChildScenarioAndCloseEveryBrowser() {
+        CREATED.set(0); CLOSED.set(0);
+        var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(ParallelFactories.class))
+                .configurationParameter("junit.jupiter.execution.parallel.enabled", "true")
+                .configurationParameter("junit.jupiter.execution.parallel.mode.default", "concurrent")
+                .configurationParameter("junit.jupiter.execution.parallel.config.strategy", "fixed")
+                .configurationParameter("junit.jupiter.execution.parallel.config.fixed.parallelism", "2")
+                .build();
+        var listener = new SummaryGeneratingListener();
+        LauncherFactory.create().execute(request, listener);
+        var summary = listener.getSummary();
+        assertEquals(16, summary.getTestsFoundCount());
+        assertEquals(16, summary.getTestsSucceededCount(), summary.getFailures().toString());
+        assertEquals(0, summary.getTotalFailureCount(), summary.getFailures().toString());
+        assertEquals(16, CREATED.get());
+        assertEquals(16, CLOSED.get());
     }
 
     @Test void annotationScopesRegularAndDynamicTestsAndFailsOnCleanupOrUnusedMock() {

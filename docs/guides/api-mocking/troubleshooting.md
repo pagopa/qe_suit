@@ -8,7 +8,8 @@
 | --- | --- |
 | `missing required mocks=[...]` | A `mustBeCalled()` rule was not delivered. Check browser-facing base URL, path/query selectors, caching, UI actions and whether the rule is genuinely mandatory. The internal report still uses the term required. |
 | `violations=...` / `UNEXPECTED` | A controlled request had no matching rule. Check expected operation, path values and exact query. Add a disjoint mock or an intentional pass-through; do not disable the quality gate. |
-| `TRANSPORT_ERROR` | A BiDi command failed or did not complete. Check browser/driver/Selenium versions and protocol timeouts. This is not an intentional `simulateNetworkError()` outcome. |
+| `TRANSPORT_ERROR` | A BiDi command failed or did not complete. Check the logged action, rule, allowlisted protocol error code, browser/driver/Selenium versions and timeouts. This is not an intentional `simulateNetworkError()` outcome. |
+| `OUT_OF_SCOPE_GONE` | Diagnostic only: a structured BiDi `no such request` response confirmed that a request outside all rules was no longer blocked when the worker tried to continue it. No mock is counted as delivered. All controlled requests and other protocol failures retain the normal quality gate. |
 | `Duplicate or ambiguous mock/pass-through request` | Two configured matchers can answer the same request. Refine path sets or query values; do not rely on declaration order. |
 | `FORBIDDEN` | The frontend attempted a request declared with `mustNotBeCalled()`. The request is blocked and its rule ID is reported. Investigate the unexpected interaction; do not convert it to a simulated network failure. |
 | `Duplicate or ambiguous forbidden/mock/pass-through request` | A prohibition overlaps another rule. Use disjoint path/query selectors. Without query selectors a prohibition matches every query. |
