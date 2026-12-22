@@ -56,6 +56,7 @@ import org.springframework.test.context.TestConstructor;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
@@ -66,6 +67,9 @@ import java.util.stream.Stream;
 @Tag("aoo-uo-attributes")
 @DisplayName("Web Contract Test - AOO and UO names on web components for all kind of API calls")
 public class WebAooUoNameComponentsContractTest {
+
+    private static final String PRODUCER_DELEGATION_LOCK =
+            "producer-delegation-availability:COMUNE_DI_MILANO";
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -849,11 +853,44 @@ public class WebAooUoNameComponentsContractTest {
     }
 
     @TestFactory
-    @DisplayName("Modale richiesta di archiviazione con nome AOO e UO")
-    @ResourceLock("producer-delegation-availability:COMUNE_DI_POZZALLO")
+    @DisplayName("Modale richiesta di archiviazione con delegante AOO")
+    @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> archivingRequestModalWithAooUoNamesContractTests() {
-        Tenant producer = Tenant.COMUNE_DI_MILANO; // TODO Data preparation con AOO e UO
-        Tenant delegate = Tenant.COMUNE_DI_POZZALLO;
+        return archivingRequestModalWithDelegator(
+                Tenant.COMUNE_DI_MILANO,
+                Tenant.COMANDO_VVF_DI_RIETI,
+                Tenant.MINISTERO_DELL_INTERNO
+        );
+    }
+
+    @TestFactory
+    @DisplayName("Modale richiesta di archiviazione con delegante UO sotto AOO")
+    @ResourceLock(PRODUCER_DELEGATION_LOCK)
+    Stream<DynamicTest> archivingRequestModalWithUoUnderAooNameContractTests() {
+        return archivingRequestModalWithDelegator(
+                Tenant.COMUNE_DI_MILANO,
+                Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI,
+                Tenant.COMANDO_VVF_DI_RIETI,
+                Tenant.MINISTERO_DELL_INTERNO
+        );
+    }
+
+    @TestFactory
+    @DisplayName("Modale richiesta di archiviazione con delegante UO sotto ente principale")
+    @ResourceLock(PRODUCER_DELEGATION_LOCK)
+    Stream<DynamicTest> archivingRequestModalWithUoUnderMainTenantNameContractTests() {
+        return archivingRequestModalWithDelegator(
+                Tenant.COMUNE_DI_MILANO,
+                Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI,
+                Tenant.MINISTERO_DELL_INTERNO
+        );
+    }
+
+    private Stream<DynamicTest> archivingRequestModalWithDelegator(Tenant delegate, Tenant producer, Tenant... parentTenants) {
+        String expectedProducerName = Stream.concat(Stream.of(producer), Stream.of(parentTenants))
+                .map(Tenant::getName)
+                .collect(Collectors.joining(" - "));
+
         interopJourney
                 .withProducer(producer, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED);
@@ -872,7 +909,15 @@ public class WebAooUoNameComponentsContractTest {
                         eService.getActiveDescriptor().getId().toString()
                 )
                 .tests(Stream.of(
-                        new WebScenario<>("Modale richiesta di archiviazione con nome AOO e UO",
+                        new WebScenario<>("Nome del delegante: " + producer.getName(),
+                                EServiceViewPage::openArchivingConfirmationDialog,
+                                page -> Assertions.assertThat(
+                                                page.archivingConfirmationDialog().messageContent().read())
+                                        .as("Nome sub unità nella conferma di richiesta di archiviazione")
+                                        .containsIgnoringCase(expectedProducerName)
+                        )
+                ));
+    }
                                 page -> {
                                     page.openArchivingConfirmationDialog();
                                 },
