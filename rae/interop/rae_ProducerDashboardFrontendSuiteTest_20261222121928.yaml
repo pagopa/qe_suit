@@ -1,6 +1,6 @@
 rae:
-  release: '[INTEROP]-2.26-0 RC-2'
-  scope: NIGHTLY
+  release: '[INTEROP]-2.26-0 RC-3'
+  scope: PROMO
   issue_jira: 'https://pagopa.atlassian.net/browse/QA-19755'
   data_ora: '2026-12-22T12:11:05Z'
   durata: 00:07:43
@@ -10,9 +10,6 @@ rae:
   environment: qa
   executor: giuseppe-veldorale
   source_branch: develop
-# Retest PIN-11906: PASS per entrambi i percorsi della lista dei consumi previsti
-# per fruitore (accesso diretto e da anteprima). Verificate la seconda pagina e
-# la modifica del numero di risultati da 10 a 24; nessun KO residuo per il ticket.
 ko_know:
 - id_test: WebProducerDashboardDetailNavigationContractTest::changeMonitoringVersion::Aggiornamento del monitoraggio
     al cambio versione
@@ -22,9 +19,9 @@ ko_know:
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$56(WebProducerDashboardDetailNavigationContractTest.java:480)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$57(WebProducerDashboardDetailNavigationContractTest.java:473)
   procedure: |
-    Dal dettaglio di un e-service nella tab Monitoraggio, selezionare una versione diversa da
-    quella corrente e confermare la scelta. Verificare che la pagina resti nel contesto di
-    monitoraggio della versione selezionata e aggiorni le informazioni associate.
+    È stato confront    È stato confrontato il KO del cambio versione con la run DEV dell’11/12 e con il retest QA. Sono stati
+    verificati il punto di arresto nello stack trace, le richieste del descrittore 2 e la condizione sulla
+    tab selezionata, separando il caricamento dei dati dal mantenimento del contesto.
   result: |
     Il cambio di versione non mantiene attiva la tab Monitoraggio, nonostante la selezione
     della nuova versione. Il difetto PIN-11847 permane. La verifica successiva del contatore
@@ -62,9 +59,10 @@ ko_know:
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
   procedure: |
-    Dal monitoraggio dell’e-service, aprire la lista completa dei consumi previsti per fruitore
-    attraverso l’anteprima. Verificare i dati della lista e utilizzare il breadcrumb «Gestisci
-    e-service» per tornare al monitoraggio.
+    È stato analizzato il punto di interruzione del flusso di navigazione e confrontato con la
+    run precedente e con PIN-11842. Le evidenze sono state esaminate distinguendo l’accesso
+    alla lista completa dei consumi dal successivo ritorno tramite breadcrumb, per
+    circoscrivere il KO alla conservazione del contesto di monitoraggio.
   result: |
     La lista completa viene raggiunta, ma al ritorno tramite breadcrumb il monitoraggio atteso
     non viene ripristinato entro 20 secondi. Il flusso di navigazione non preserva il contesto
@@ -102,9 +100,10 @@ ko_know:
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
   procedure: |
-    Dal monitoraggio dell’e-service, accedere alle finalità di un fruitore tramite l’anteprima.
-    Dopo aver verificato il dettaglio, tornare al monitoraggio mediante il breadcrumb «Gestisci
-    e-service».
+    È stato confrontato il KO del 22 dicembre con il precedente RAE e con le evidenze di
+    PIN-11842. L’analisi ha separato la consultazione delle finalità dal ritorno al
+    monitoraggio, escludendo che il fallimento osservato sia riconducibile alla
+    rappresentazione dei dati delle finalità.
   result: |
     Il dettaglio delle finalità viene raggiunto, ma al ritorno non viene ripristinata la pagina
     di monitoraggio attesa entro 20 secondi. Il comportamento è coerente con PIN-11842 e
@@ -182,9 +181,10 @@ ko:
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
   procedure: |
-    Dal monitoraggio di una versione di e-service, accedere alla lista dei fruitori di una
-    versione in fase di archiviazione e verificarne la visualizzazione. Utilizzare il
-    breadcrumb «Gestisci e-service» per tornare al monitoraggio della versione di provenienza.
+    È stato analizzato il fallimento nel percorso di consultazione dei fruitori della versione
+    in archiviazione (D10), confrontandolo con i due KO di navigazione riconducibili a
+    PIN-11842. Le evidenze sono state distinte da quelle relative alla presentazione e alla
+    paginazione della lista, per individuare la fase del flusso interessata dal difetto.
   result: |
     La lista dei fruitori della versione in archiviazione viene raggiunta, ma il ritorno non
     ripristina il monitoraggio della versione di provenienza entro 20 secondi. Il comportamento
@@ -235,9 +235,10 @@ ko:
     at WebProducerDashboardContractTest.assertArchivingEServices(WebProducerDashboardContractTest.java:349)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardContractTest.lambda$contractScenarios$5(WebProducerDashboardContractTest.java:104)
   procedure: |
-    Nella Panoramica erogatore, verificare la rappresentazione delle righe della sezione «In
-    fase di archiviazione», distinguendo l’archiviazione di singole versioni da quella
-    dell’intero e-service e confrontando le diciture con il design Figma.
+    Sono state confrontate le diciture effettive riportate nell’esito del test con quelle
+    attese dal design Figma e con la conferma del team riportata in PIN-11909. L’analisi ha
+    distinto la rappresentazione delle singole versioni da quella dell’intero e-service,
+    valutando separatamente gli elementi già corretti in PIN-11849.
   result: |
     Le singole versioni sono indicate come «Versione 1» e «Versione 2» invece del solo numero
     previsto dal design. La difformità di presentazione PIN-11909 permane. La descrizione della
@@ -274,9 +275,10 @@ ko:
      but was: "1 risultati"
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderSingleArchivingConsumerResultCount$1(WebProducerMonitoringArchivingContractTest.java:82)
   procedure: |
-    Accedere alla lista dei fruitori di una versione in fase di archiviazione con un solo
-    risultato e verificare la concordanza grammaticale del contatore, separatamente dalle
-    verifiche di presentazione e paginazione della lista.
+    È stato confrontato il valore effettivo del contatore rilevato nella run del 22 dicembre
+    con il valore atteso e con l’evidenza del RAE precedente. L’analisi ha ricondotto la
+    difformità di concordanza grammaticale a PIN-11908, distinguendola dalle verifiche
+    indipendenti di intestazione e paginazione associate a PIN-11859.
   result: |
     Il contatore mostra «1 risultati» anziché «1 risultato». La difformità testuale PIN-11908
     permane; la correzione è stata pianificata per una release successiva alla 2.26. Il difetto
@@ -309,9 +311,10 @@ ko:
     at WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$1(WebProducerEServiceMonitoringContractTest.java:83)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$2(WebProducerEServiceMonitoringContractTest.java:77)
   procedure: |
-    Nel monitoraggio dell’e-service, verificare la concordanza al singolare delle due card di
-    richieste in sospeso, predisponendo una richiesta di cambio stima e una richiesta di
-    fruizione. Confrontare i testi visualizzati con le diciture attese.
+    È stato analizzato l’unico scostamento rilevato nello scenario con una sola richiesta,
+    confrontando le evidenze delle due card con il precedente RAE e con PIN-11855. Il confronto
+    ha consentito di distinguere la concordanza corretta nella card di cambio stima da quella
+    ancora difforme nella card di richiesta di fruizione.
   result: |
     La card di cambio stima (D3) utilizza correttamente il singolare; nella card di richiesta
     di fruizione (D7) compare ancora «richieste» anziché «richiesta». La correzione di
