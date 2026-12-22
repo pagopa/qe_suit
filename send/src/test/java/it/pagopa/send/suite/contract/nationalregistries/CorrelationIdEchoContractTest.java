@@ -8,8 +8,8 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.generated.openapi.clients.nationalregistries.ApiClient;
 import it.pagopa.send.generated.openapi.clients.nationalregistries.model.*;
-import it.pagopa.send.nationalregistries.infrastructure.NationalRegistriesRequestFactory;
-import it.pagopa.send.nationalregistries.infrastructure.config.NationalRegistriesApiContractConfig;
+import it.pagopa.send.nationalregistries.infrastructure.NationalregistriesRequestFactory;
+import it.pagopa.send.nationalregistries.infrastructure.config.NationalregistriesApiContractConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -26,20 +26,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * invece di passare dalla DSL di {@code HttpContractValidator}.
  */
 @SpringBootTest(
-        classes = {TestBootApp.class, JunitContextConfig.class, NationalRegistriesApiContractConfig.class},
+        classes = {TestBootApp.class, JunitContextConfig.class, NationalregistriesApiContractConfig.class},
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 public class CorrelationIdEchoContractTest {
 
     private final ApiClient apiClient;
-    private final NationalRegistriesRequestFactory requestFactory;
+    private final NationalregistriesRequestFactory requestFactory;
     private final CurrentUserSession currentUserSession;
     private final UserProvider userProvider;
 
     public CorrelationIdEchoContractTest(
             @Qualifier("nationalRegistriesApiClient") ApiClient apiClient,
-            NationalRegistriesRequestFactory requestFactory,
+            NationalregistriesRequestFactory requestFactory,
             CurrentUserSession currentUserSession,
             UserProvider userProvider
     ) {

@@ -9,16 +9,23 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
+import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
+import it.pagopa.interop.common.eservice.infrastructure.PersonalDataUserMessage;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.web.eservice.application.WebEServiceCreationCommand;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
+import it.pagopa.interop.web.infrastructure.SnackbarErrorText;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Service
 @RequiredArgsConstructor
-public class  WebEServiceGateway implements EServiceGateway {
+public class WebEServiceGateway implements EServiceGateway {
 
     private static final String DEFAULT_ARCHIVING_REASON = "Archiviazione per sostituzione dell'e-service.";
 
@@ -34,8 +41,8 @@ public class  WebEServiceGateway implements EServiceGateway {
     private final EntityStore entityStore;
     private final WebEServiceGeneralDataGateway generalDataGateway;
     private final ProducerEServiceDetailPage producerEServiceDetailPage;
-    private final Snackbar snackbar;
     private final EServiceEditPage eServiceEditPage;
+    private final Snackbar snackbar;
 
 
     @Override
@@ -55,6 +62,14 @@ public class  WebEServiceGateway implements EServiceGateway {
     @Override
     public void tryUpdateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        eServiceEditPage.navigateTo(eServiceRef.id().toString(), descriptorRef.id().toString());
+        eServiceEditPage.assertLoaded();
+        eServiceEditPage.generalDataForm().setEServiceDescription(description);
+        eServiceEditPage.saveDraftAndProceed();
     }
 
     @Override
@@ -83,6 +98,16 @@ public class  WebEServiceGateway implements EServiceGateway {
         EServiceArchivingDialog dialog = producerEServiceDetailPage.getArchivingDialog();
         fillArchivingDialog(dialog, gracePeriodDays);
         dialog.getArchiveButton().click();
+    }
+
+    @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw new UnsupportedOperationException("Delegated EService archiving setup is not supported on the WEB channel");
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
+        throw new UnsupportedOperationException("Delegated EService archiving setup is not supported on the WEB channel");
     }
 
     @Override
@@ -124,7 +149,12 @@ public class  WebEServiceGateway implements EServiceGateway {
     }
 
     @Override
-    public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
+    public void assertEServiceHasNoInterface(String eserviceName) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
@@ -162,6 +192,20 @@ public class  WebEServiceGateway implements EServiceGateway {
         assertThat(snackbar.getErrorMessage())
                 .as("EService creation rejection: %s", reason)
                 .isNotBlank();
+    }
+
+    @Override
+    public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
+        String message = SnackbarErrorText.mainMessage(snackbar.getErrorMessage());
+        assertThat(PersonalDataUserMessage.matches(message, field, category))
+                .as("Expected an error snackbar reporting personal data in %s for %s", field.property(), category)
+                .isTrue();
+    }
+
+    @Override
+    public String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                                   EServicePersonalDataCategory category) {
+        throw new UnsupportedOperationException("Personal-data import is not supported on the WEB channel");
     }
 
     private void openEServiceArchivingDialog(EServiceRef eServiceRef) {

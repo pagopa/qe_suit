@@ -7,10 +7,8 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/recapiti/domicilio-digitale/gestione}
@@ -26,8 +24,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.recapiti-domicilio-digitale-gestione}")
 public interface DigitalDomicileManagementPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     // titolo della pagina; dopo "Trasferisci su SEND" è il titolo del wizard di trasferimento
     @XPath("//*[@data-testid=\"wizard-title\"]")
@@ -138,7 +134,6 @@ public interface DigitalDomicileManagementPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Gestisci il tuo domicilio digitale"));
         customizeBySenderButton().assertLoaded();
         backButton().assertLoaded();

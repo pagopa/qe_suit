@@ -79,6 +79,10 @@ public class AgreementUseCase {
         shouldFailToCreateAgreement(eService, descriptor, null, reason);
     }
 
+    public Agreement upgradeAgreement(Agreement agreement) {
+        return agreementGateway.upgradeAgreement(agreement);
+    }
+
     public Agreement getAgreement(Agreement agreement) {
         return getAgreement(agreement.getRef());
     }
@@ -121,10 +125,6 @@ public class AgreementUseCase {
 
     public Agreement awaitState(Agreement agreement, Set<AgreementState> expectedStates) {
         return agreementGateway.awaitState(agreement, expectedStates);
-    }
-
-    public Agreement awaitContractAvailable(Agreement agreement) {
-        return agreementGateway.awaitContractAvailable(agreement);
     }
 
     public void verifySignedContractNotYetAvailable(Agreement agreement) {

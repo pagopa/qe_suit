@@ -33,6 +33,9 @@ public interface AgreementProducerPage extends Page {
     @XPath(".//label[normalize-space()='Stato della richiesta']/following::input[@role='combobox'][1]")
     TextField statusFilterInput();
 
+    @XPath(".//form//button[@type='submit' and normalize-space(.)='Cerca']")
+    Button search();
+
     @XPath(".//table[contains(@class, 'MuiTable-root')]")
     Table agreementsTable();
 
@@ -50,12 +53,14 @@ public interface AgreementProducerPage extends Page {
     default AgreementRow findAgreementRow(String eserviceName, String version) {
         String expectedLabel = eserviceName + ", v. " + version;
         eServiceFilterInput().write(eserviceName);
-        DelayUtils.waitFor(Duration.ofSeconds(5));
+        DelayUtils.waitFor(Duration.ofSeconds(3));
         eServiceFilterInput().write("" + Keys.ARROW_DOWN + Keys.ENTER);
+        search().click();
+        DelayUtils.waitFor(Duration.ofSeconds(3));
         return PollingUtils.pollUntil(
                 () -> agreementRows().stream()
-                        .filter(row -> !row.cells().isEmpty()
-                                && row.cells().get(0).read().trim().equals(expectedLabel))
+                        .filter(row -> !row.cellComponents().isEmpty()
+                                && row.cellComponents().get(0).read().trim().equals(expectedLabel))
                         .findFirst(),
                 Optional::isPresent,
                 Duration.ofSeconds(15),
@@ -80,14 +85,8 @@ public interface AgreementProducerPage extends Page {
 
         Chip statusChip();
 
-        @XPath(".//a[normalize-space()='Visualizza']")
+        @XPath(".//a[@aria-label='Visualizza']")
         Link inspectLink();
-
-        @XPath(".//button[@aria-haspopup='true' or @aria-label]")
-        Button actionMenuButton();
-
-        @XPath("//ul[@role='menu']")
-        Menu actionMenu();
     }
 }
 

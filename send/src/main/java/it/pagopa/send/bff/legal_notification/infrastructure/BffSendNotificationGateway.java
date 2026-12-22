@@ -32,9 +32,13 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class BffSendNotificationGateway implements SendNotificationGateway {
 
-    private static final Duration REQUEST_STATUS_TIMEOUT = Duration.ofMinutes(10);
+    // in collaudo la validazione può restare in WAITING oltre 10 minuti
+    private static final Duration REQUEST_STATUS_TIMEOUT = Duration.ofMinutes(20);
     private static final Duration REQUEST_STATUS_INTERVAL = Duration.ofSeconds(10);
     private static final String REQUEST_WAITING = "WAITING";
+    // la creazione si ripete se il backend risponde con un errore: si assorbe un disservizio di qualche minuto
+    private static final Duration CREATE_TIMEOUT = Duration.ofMinutes(2);
+    private static final Duration CREATE_INTERVAL = Duration.ofSeconds(5);
     // dopo l'accettazione lo stato della notifica si legge subito: attesa breve
     private static final Duration NOTIFICATION_STATUS_TIMEOUT = Duration.ofSeconds(20);
     private static final Duration NOTIFICATION_STATUS_INTERVAL = Duration.ofSeconds(1);
@@ -54,14 +58,16 @@ public class BffSendNotificationGateway implements SendNotificationGateway {
         requestFactory.applyPaymentAttachments(request);
 
         NewNotificationResponse response = restClient.create(mapper.toBffRequest(request))
-                .withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .withPolling(PollingStrategy.UNTIL_SUCCESS, CREATE_TIMEOUT, CREATE_INTERVAL)
                 .get();
         String iun = IUNHelper.extractFromBffNewNotificationResponse(response);
         // la validazione della richiesta finisce con ACCEPTED o REFUSED: una richiesta rifiutata non diventa notifica
+        // una risposta di errore del backend arriva senza stato: si continua ad attendere come per WAITING
         LegalNotificationRequestOutcome outcome = toRequestOutcome(PollingUtils.pollUntil(
                 () -> deliveryRestClient.retrieveNotificationRequestStatusV26(response.getNotificationRequestId())
                         .withoutPolling().get(),
-                statusResponse -> !REQUEST_WAITING.equals(statusResponse.getNotificationRequestStatus()),
+                statusResponse -> statusResponse.getNotificationRequestStatus() != null
+                        && !REQUEST_WAITING.equals(statusResponse.getNotificationRequestStatus()),
                 REQUEST_STATUS_TIMEOUT,
                 REQUEST_STATUS_INTERVAL
         ));

@@ -24,7 +24,7 @@ public interface AgreementRequestPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> pageTitle().read().equals("Richieste di fruizione inoltrate"),
+                () -> pageTitle().read().equals("Richieste di fruizione inviate"),
                 isLoaded -> isLoaded,
                 "AgreementRequestPage not loaded"
         );

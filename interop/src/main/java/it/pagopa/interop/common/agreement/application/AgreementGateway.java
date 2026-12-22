@@ -18,6 +18,10 @@ import org.springframework.plugin.core.Plugin;
 import java.util.Set;
 
 public interface AgreementGateway extends Plugin<Channel> {
+    default Agreement upgradeAgreement(Agreement agreement) {
+        throw new UnsupportedOperationException("Agreement upgrade is not supported by this channel");
+    }
+
 
     void viewConsumerAgreementDetails(Agreement agreement);
 
@@ -58,8 +62,6 @@ public interface AgreementGateway extends Plugin<Channel> {
     Agreement archiveAgreement(Agreement agreement);
 
     Agreement awaitState(Agreement agreement, Set<AgreementState> expectedStates);
-
-    Agreement awaitContractAvailable(Agreement agreement);
 
     Agreement addConsumerDocument(Agreement agreement, @Nullable String fileName);
 

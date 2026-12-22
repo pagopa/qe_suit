@@ -51,15 +51,15 @@ public class WebNotificationDetailPGContractTest {
 
     private static final String LEGAL_VALUE = "Notifica a valore legale";
     // "Notifica depositata il giorno " seguito dalla data
-    private static final String DEPOSIT_DATE_PATTERN = "Notifica depositata il giorno \\d{2}/\\d{2}/\\d{4}";
+    private static final String DEPOSIT_DATE_PATTERN = "Notifica SEND depositata il giorno \\d{2}/\\d{2}/\\d{4}";
     // es. XYDV-UNLJ-TVND-202305-M-1
     private static final String IUN_PATTERN = "[A-Z]{4}-[A-Z]{4}-[A-Z]{4}-\\d{6}-[A-Z]-\\d";
     private static final String IUN_LABEL = "Codice IUN";
-    private static final String LEGAL_DISCLAIMER = "Notifica inviata tramite SEND, la piattaforma disciplinata dall’art. 26 del D.L. 76/2020";
+    private static final String LEGAL_DISCLAIMER = "Notifica a valore legale inviata tramite SEND, la piattaforma disciplinata dall’art. 26 del D.L. 76/2020";
     private static final String DOCUMENTS_TITLE = "Documenti allegati";
-    private static final String STATUS_TITLE = "Stato della notifica";
+    private static final String STATUS_TITLE = "Stato della notifica SEND";
     private static final String TIMELINE_DETAILS = "Vai al dettaglio";
-    private static final String NOTIFICATION_DETAILS_TITLE = "Dettaglio della notifica";
+    private static final String AAR = "Avviso di avvenuta ricezione";
 
     private final WebBrowserContractValidator webContractValidator;
     private final SendJourney sendJourney;
@@ -73,7 +73,7 @@ public class WebNotificationDetailPGContractTest {
      *     <li>riepilogo: etichetta "Notifica a valore legale", logo del mittente, mittente non vuoto, "Notifica
      *     depositata il giorno gg/mm/aaaa", "Codice IUN" con lo IUN nel suo formato e l'informativa su SEND;</li>
      *     <li>sezioni: "Documenti allegati", "Stato della notifica" con lo stato corrente non vuoto e "Vai al
-     *     dettaglio" abilitato, "Dettaglio della notifica".</li>
+     *     dettaglio" abilitato, "Avviso di avvenuta ricezione".</li>
      * </ul>
      */
     @TestFactory
@@ -112,7 +112,7 @@ public class WebNotificationDetailPGContractTest {
                         ),
 
                         new WebScenario<>(
-                                "sezioni documenti, stato della notifica con stato corrente e vai al dettaglio, dettaglio della notifica",
+                                "sezioni documenti, stato della notifica con stato corrente e vai al dettaglio, avviso di avvenuta ricezione",
                                 detail -> {},
                                 detail -> {
                                     detail.documentsTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(DOCUMENTS_TITLE));
@@ -121,7 +121,7 @@ public class WebNotificationDetailPGContractTest {
                                     detail.timelineDetailsButton().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TIMELINE_DETAILS));
                                     // stato iniziale: "Vai al dettaglio" è abilitato
                                     Assertions.assertThat(detail.timelineDetailsButton().isDisabled()).isFalse();
-                                    detail.notificationDetailsTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(NOTIFICATION_DETAILS_TITLE));
+                                    detail.aarLabel().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(AAR));
                                 }
                         )
                 ));
@@ -147,6 +147,8 @@ public class WebNotificationDetailPGContractTest {
                         .feePolicy(FeePolicy.FLAT_RATE)
                         .recipient(recipient))
                 .sendNotification(sender, NotificationStatus.ACCEPTED)
+                // l'avviso di avvenuta ricezione compare dall'avvio dell'invio
+                .waitForNotificationStatus(NotificationStatus.DELIVERING)
                 .get(LegalNotificationDomain.class);
     }
 }

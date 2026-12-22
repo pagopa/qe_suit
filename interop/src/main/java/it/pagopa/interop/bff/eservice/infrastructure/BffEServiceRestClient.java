@@ -116,6 +116,21 @@ public class BffEServiceRestClient extends RestClient {
         return execute(() -> eservicesApi.scheduleArchiveEservice().eServiceIdPath(eserviceId).body(payload).execute(Function.identity()), Void.class);
     }
 
+    public TestChain<Void> submitDelegatedEServiceArchiving(@Nonnull UUID eserviceId, @Nonnull EServiceArchivingSeed payload) {
+        return execute(() -> eservicesApi.submitDelegatedEServiceArchiving().eServiceIdPath(eserviceId).body(payload).execute(Function.identity()), Void.class);
+    }
+
+    public TestChain<Void> approveDelegatedEServiceArchiving(
+            @Nonnull UUID eserviceId) {
+        return execute(
+                () -> eservicesApi.approveDelegatedEServiceArchiving()
+                        .eServiceIdPath(eserviceId)
+                        .reqSpec(reqSpec -> reqSpec.setContentType("application/json"))
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
+
     public TestChain<Void> suspendDescriptor(@Nonnull UUID eserviceId, @Nonnull UUID descriptorId) {
         return execute(
                 () -> eservicesApi.suspendDescriptor()
@@ -205,8 +220,12 @@ public class BffEServiceRestClient extends RestClient {
     }
 
     public TestChain<ProducerEServices> getProducerEServices(@Nonnull String queryName) {
+        return getProducerEServices(queryName, 0, 10);
+    }
+
+    public TestChain<ProducerEServices> getProducerEServices(@Nonnull String queryName, int offset, int limit) {
         return execute(
-                () -> eservicesApi.getProducerEServices().qQuery(queryName).offsetQuery(0).limitQuery(10).execute(Function.identity()),
+                () -> eservicesApi.getProducerEServices().qQuery(queryName).offsetQuery(offset).limitQuery(limit).execute(Function.identity()),
                 ProducerEServices.class
         );
     }
@@ -246,11 +265,6 @@ public class BffEServiceRestClient extends RestClient {
 
     public TestChain<Void> updateName(@Nonnull UUID eserviceId, @Nonnull EServiceNameUpdateSeed payload) {
         return execute(() -> eservicesApi.updateEServiceName().eServiceIdPath(eserviceId)
-                .body(payload).execute(Function.identity()), Void.class);
-    }
-
-    public TestChain<Void> submitDelegatedEServiceArchiving(@Nonnull UUID eserviceId, @Nonnull EServiceArchivingSeed payload) {
-        return execute(() -> eservicesApi.submitDelegatedEServiceArchiving().eServiceIdPath(eserviceId)
                 .body(payload).execute(Function.identity()), Void.class);
     }
 

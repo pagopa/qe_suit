@@ -5,11 +5,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.notification_details.infrastructure.page.RecipientNotificationDetailsPage;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/notifiche/<IUN>/dettaglio}
@@ -83,19 +81,16 @@ public interface NotificationDetailPGPage extends RecipientNotificationDetailsPa
     @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//h2/following::span[1]")
     Readable<String> currentStatus();
 
-    @XPath("//*[@data-testid=\"aarDownload\"]//h2")
-    Readable<String> notificationDetailsTitle();
+    // etichetta dell'avviso di avvenuta ricezione, presente dall'avvio dell'invio
+    @XPath("//*[@data-testid=\"aarDownload\"]//*[@data-testid=\"aarBox\"]//p")
+    Readable<String> aarLabel();
 
     // pagina "Stato della notifica" aperta con "Vai al dettaglio"
     @XPath("//main")
     NotificationTimelinePGPage notificationTimeline();
 
-    // il banner dei cookie copre "Vai al dettaglio": va accettato prima di cliccarlo
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
         notificationsBreadcrumb().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
         iun().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
