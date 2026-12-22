@@ -6449,8 +6449,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/aderente/deleghe/f91fe413-9f4f-4d89-ac67-37e6540050f2'
+  result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAgreementsViewRequestDialog::Verifica etichetta
@@ -6463,9 +6463,11 @@ ko:
       "Ente fruitore"
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAgreementsViewRequestDialog$66(WebEServiceDetailAgreementRequestDialogContractTest.java:364)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Nel dialog l'etichetta del campo di selezione dell'ente è Seleziona ente *, mentre il test si aspetta che inizi con Ente fruitore.
+  result: |
+    Il portale etichetta il campo di selezione dell'ente come Seleziona ente. Il prodotto deve usare l'etichetta Ente fruitore per il campo di selezione dell'ente nel dialog.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11831'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::activeAndDraftRequestsActionsMenu::Verifica apertura
     del dialog di richiesta da Richiedi fruizione nel menu
@@ -6513,9 +6515,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingDeprecatedVersionNotConsumer$49(WebEServiceDetailLifecycleContractTest.java:253)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingDeprecatedVersionUpgradeDialog::Verifica
     etichetta in archiviazione della versione per il fruitore
@@ -6529,9 +6533,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingDeprecatedVersionUpgradeDialog$105(WebEServiceDetailAgreementRequestDialogContractTest.java:483)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
     avviso sulla versione obsoleta di e-service in archiviazione per il fruitore con più richieste
@@ -6541,9 +6547,11 @@ ko:
       ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 21/01/2027."]
     to match given predicate but none did.
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$155(WebEServiceDetailAgreementRequestDialogContractTest.java:626)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata impossibilità di ricerca della chip data assenza
+  result: |
+    Il test fallisce poichè non trova la chip su cui verificare il tooltip. Attualmente in luogo della chip testuale è presente un'icona.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceDeprecatedVersionViewRequestDialog::Verifica
     etichetta in archiviazione sulla versione obsoleta di e-service in archiviazione
@@ -6557,9 +6565,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceDeprecatedVersionViewRequestDialog$152(WebEServiceDetailAgreementRequestDialogContractTest.java:621)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione (attiva o obsoleta) quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::archivingEServiceViewRequestDialog::Verifica etichetta
     in archiviazione sull’e-service in archiviazione
@@ -6573,9 +6583,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$archivingEServiceViewRequestDialog$135(WebEServiceDetailAgreementRequestDialogContractTest.java:571)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithAgreement::Verifica etichetta in archiviazione
     della versione attiva per il fruitore
@@ -6589,9 +6601,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithAgreement$27(WebEServiceDetailLifecycleContractTest.java:168)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingEServiceWithoutAgreement::Verifica etichetta in archiviazione
     della versione attiva per un non fruitore
@@ -6605,9 +6619,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$archivingEServiceWithoutAgreement$17(WebEServiceDetailLifecycleContractTest.java:134)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceCreatePageContractTest::attributesSectionMustShowCorrectLinksAndCopy::The description of the
     certified attribute and the link 'Scopri di più su quali attributi usare.' must be corrected.
@@ -6661,9 +6677,16 @@ ko:
     Expecting value to be true but was false
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$56(WebProducerDashboardDetailNavigationContractTest.java:480)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$57(WebProducerDashboardDetailNavigationContractTest.java:473)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato confrontato il KO del cambio versione con la run DEV dell’11/12 e con il retest QA. Sono stati
+    verificati il punto di arresto nello stack trace, le richieste del descrittore 2 e la condizione sulla
+    tab selezionata, separando il caricamento dei dati dal mantenimento del contesto.
+  result: |
+    Il precedente blocco sul selettore del cambio versione è superato. Nella run QA il controllo «Il cambio
+    versione deve preservare la tab Monitoraggio» restituisce false (riga 480); le richieste del descrittore
+    2 sono osservate. Il comportamento non conserva la tab come richiesto. PIN-11847 permane; la verifica
+    successiva del contatore D7 non è raggiunta e non può essere dichiarata fallita.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11847
   link_suite_bug: ''
 - id_test: WebProducerMonitoringSaturationContractTest::changePageAndSize::Paginazione della lista dei consumi per
     fruitore
@@ -6721,9 +6744,15 @@ ko:
     		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
     		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
     		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontati lo stack trace e i mock attesi con il caso di riproduzione manuale QA di PIN-11906:
+    lista D9 con oltre dieci fruitori e tentativo di avanzamento pagina. Verificata la causa primaria
+    prima delle asserzioni di chiusura del mocking.
+  result: |
+    La lista iniziale viene caricata, ma Pagination.goNext non trova i controlli previsti. Le richieste
+    con offset=10 e limit=24 non vengono eseguite; le assenze dei mock sono conseguenze del blocco.
+    Difetto di prodotto PIN-11906, già riprodotto manualmente; non è una violazione OpenAPI.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11906
   link_suite_bug: ''
 - id_test: WebConsumerAgreementDetailsPageContractTest::consumerAgreementDetailsPageContract::Consumer agreement
     details page shows the expected content and filters
@@ -6749,8 +6778,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/richieste/3b738a05-33da-4a00-9484-0cfe877f42a2'
+  result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposeDetailsPageContractTest::consumerPurposeDetailsPageContract::Consumer purpose details
@@ -6777,8 +6806,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/fruizione/finalita/322d61aa-e01a-4d92-9dbb-b312810e003c'
+  result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
@@ -6827,10 +6856,10 @@ ko:
     Expecting not blank but was: ""
     at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
-  procedure: ''
-  result: ''
+  procedure: 'Come da precedente analisi il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
+  result: 'Il task di correzione suite è stato aperto in precedenza.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20144'
 - id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica etichetta
     in archiviazione sulla versione obsoleta per il fruitore
   error_log: |
@@ -6843,9 +6872,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$47(WebEServiceDetailLifecycleContractTest.java:231)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithAgreement::Verifica testo
     completo dell’avviso sulla versione obsoleta di e-service in archiviazione per il fruitore
@@ -6855,9 +6886,11 @@ ko:
       ["Questo e-service è in fase di archiviazione e sarà archiviato il giorno 21/01/2027."]
     to match given predicate but none did.
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithAgreement$45(WebEServiceDetailLifecycleContractTest.java:227)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento e costatata impossibilità di ricerca della chip data assenza
+  result: |
+    Il test fallisce poichè non trova la chip su cui verificare il tooltip. Attualmente in luogo della chip testuale è presente un'icona.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::deprecatedVersionOfArchivingEServiceWithoutAgreement::Verifica
     etichetta in archiviazione sulla versione obsoleta per un non fruitore
@@ -6871,9 +6904,11 @@ ko:
       ["in archiviazione"]
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailLifecycleContractTest.lambda$deprecatedVersionOfArchivingEServiceWithoutAgreement$36(WebEServiceDetailLifecycleContractTest.java:198)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con Figma di riferimento. Sull'e-service in fase di archiviazione la versione mostra solo l'etichetta di stato: l'etichetta in archiviazione attesa non è presente, al suo posto è presente un'icona di archiviazione.
+  result: |
+    Il portale, per una versione di un e-service in fase di archiviazione, mostra solo l'etichetta di stato e non aggiunge l'etichetta in archiviazione che è stata sostituita da un'icona. Il prodotto deve visualizzare l'etichetta testuale in archiviazione accanto allo stato della versione quando l'e-service o la versione è in fase di archiviazione.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11889'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::deprecatedVersionUpgradeDialogWithoutAttributes::Verifica
     etichetta del campo ente fruitore nel dialog Aggiorna richiesta
@@ -6885,9 +6920,11 @@ ko:
       "Ente fruitore"
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$deprecatedVersionUpgradeDialogWithoutAttributes$84(WebEServiceDetailAgreementRequestDialogContractTest.java:418)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento. Nel dialog l'etichetta del campo di selezione dell'ente è Seleziona ente *, mentre il test si aspetta che inizi con Ente fruitore.
+  result: |
+    Il portale etichetta il campo di selezione dell'ente come Seleziona ente. Il prodotto deve usare l'etichetta Ente fruitore per il campo di selezione dell'ente nel dialog.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11831'
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::draftRequestDialogDelegateWithDrafts::Verifica etichetta
     del campo ente fruitore nel dialog Completa richiesta
@@ -6899,9 +6936,11 @@ ko:
       "Ente fruitore"
 
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$draftRequestDialogDelegateWithDrafts$189(WebEServiceDetailAgreementRequestDialogContractTest.java:763)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con FIGMA di riferimento. Nel dialog l'etichetta del campo di selezione dell'ente è Seleziona ente *, mentre il test si aspetta che inizi con Ente fruitore.
+  result: |
+    Il portale etichetta il campo di selezione dell'ente come Seleziona ente. Il prodotto deve usare l'etichetta Ente fruitore per il campo di selezione dell'ente nel dialog.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11831'
   link_suite_bug: ''
 - id_test: WebEServiceCatalogFeaturedContractTest::featuredTabContractTests::Verifica contratto drawer "Caso d'uso"
     catalogo E-Service
@@ -7032,9 +7071,16 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Ricostruito il flusso D10 nel codice del test: apertura della lista, verifica del path e delle
+    righe, click sul breadcrumb Gestisci e-service diretto al descriptor precedente e verifica del
+    monitoraggio. Confrontato con PIN-11842 e i mock del descriptor 2.
+  result: |
+    La lista dei fruitori viene raggiunta; il timeout avviene al ritorno (assertLoaded, riga 343). Le
+    richieste monitoring-metrics-2 e monitoring-saturation-2 non risultano eseguite. Evidenza coerente
+    con PIN-11842, esteso al percorso D10; il log non attesta direttamente la tab selezionata e il
+    percorso specifico resta da confermare manualmente. Non è attribuito a PIN-11839 o PIN-11859.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
   link_suite_bug: ''
 - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToFullConsumerSaturation::Accesso a tutti i
     consumi previsti per fruitore
@@ -7061,9 +7107,17 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato ricostruito il percorso dal monitoraggio alla lista completa e il punto di arresto dopo il click
+    sul breadcrumb Gestisci e-service. Sono stati confrontati il retest successivo alla correzione degli
+    XPath e la riproduzione manuale DEV dell’11/12 documentata in PIN-11842, distinguendo la navigazione di
+    andata dal ritorno.
+  result: |
+    Le verifiche della lista sono raggiunte. Il KO avviene al ritorno:
+    ProducerEServiceMonitoringPage.assertLoaded va in timeout dopo 20 secondi (riga 219), coerentemente con
+    la perdita della tab Monitoraggio riprodotta manualmente in DEV. Il log QA non mostra direttamente quale
+    tab sia selezionata; l’evidenza manuale supporta PIN-11842. Non alterare l’asserzione di ritorno.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
   link_suite_bug: ''
 - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToPurposesFromPreview::Accesso alle finalità
     del fruitore dalla anteprima
@@ -7090,9 +7144,18 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 11 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    È stato ricostruito il percorso dall’anteprima al dettaglio delle finalità e il ritorno con breadcrumb,
+    confrontando il nuovo stack trace con il precedente errore di rendering PIN-11838. È stata confrontata
+    la perdita del contesto con il percorso della lista completa riprodotto manualmente in DEV per
+    PIN-11842.
+  result: |
+    Il dettaglio viene raggiunto; il timeout di 20 secondi riguarda
+    ProducerEServiceMonitoringPage.assertLoaded dopo il breadcrumb (riga 254), non la data delle finalità.
+    Il KO è coerente con PIN-11842, già riprodotto manualmente sulla lista completa; la tab effettiva di
+    questo specifico percorso non è direttamente attestata dal log né da una riproduzione manuale separata.
+    Il precedente PIN-11838 non è la causa di questo KO.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
   link_suite_bug: ''
 - id_test: WebProducerEServiceMonitoringContractTest::paginateCompleteConsumerListFromPreview::Paginazione nella
     lista completa raggiunta dall'anteprima
@@ -7146,9 +7209,15 @@ ko:
     		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
     		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
     		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato il KO del percorso dall’anteprima D4 alla lista completa D9 con il test diretto
+    changePageAndSize e la riproduzione manuale riportata in PIN-11906. Verificato il punto di arresto
+    su Pagination.goNext.
+  result: |
+    Dopo l’accesso alla lista completa non sono disponibili i controlli di paginazione attesi. Non si
+    raggiungono le richieste della seconda pagina e del cambio dimensione; stesso difetto di prodotto
+    PIN-11906, non un secondo bug né una violazione contrattuale.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11906
   link_suite_bug: ''
 - id_test: WebProducerMonitoringPollingContractTest::pauseAndResumeMonitoring::Sospensione e ripresa del polling
     del monitoraggio
@@ -7243,8 +7312,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/richieste/c833c889-bbb8-42a4-86db-5464dc7fb46e'
+  result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerDashboardContractTest::producerDashboardContract::La panoramica rappresenta le sezioni e le
@@ -7276,9 +7345,17 @@ ko:
         ["Archivio", "Versione 2", "4", "21/02/2027 tra 62 giorni"]]
     at WebProducerDashboardContractTest.assertArchivingEServices(WebProducerDashboardContractTest.java:349)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardContractTest.lambda$contractScenarios$5(WebProducerDashboardContractTest.java:104)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Verifica della rappresentazione delle versioni nella sezione In fase
+    di archiviazione della Panoramica erogatore, confrontando le informazioni
+    visualizzate con il design Figma.
+  result: |
+    Le singole versioni sono rappresentate con le diciture «Versione 1»
+    e «Versione 2» invece del solo numero, come previsto dal design Figma
+    e confermato dal team. La difformità cosmetica è tracciata in PIN-11909.
+    La descrizione della sezione e la dicitura «Tutte le versioni» risultano
+    invece corrette. PIN-11849 rimane validato.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11909
   link_suite_bug: ''
 - id_test: WebProducerEServiceTemplatesCatalogPageContractTest::producerEServiceTemplatesCatalogPageContract::Producer
     e-service templates catalog page shows expected copy, filters and published template card
@@ -7309,10 +7386,11 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:196)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:826)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test fallisce a causa di un elemento della pagina non trovato o non cliccabile. Da una analisi risulta che la pagina ha elementi diversi da quelli rappresentati
+  in test.'
+  result: 'Apertura task di debito di qe_suit.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20377'
 - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
     shows the expected content and filters
   error_log: |
@@ -7359,10 +7437,10 @@ ko:
     Expecting not blank but was: ""
     at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
     	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-  procedure: ''
-  result: ''
+  procedure: 'Come da analisi precedente il fallimento è dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was:'
+  result: 'Nessuna azione necessaria, il task di correzione suite è già aperto.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
 - id_test: WebProducerPurposeDetailsPageContractTest::purposeProducerDetailsPageContract::Producer purpose details
     page shows the expected content
   error_log: |
@@ -7387,8 +7465,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Recupero dai log del link visitato, e successiva verifica della presenza ed effettiva abilitazione del pulsante, visitando da portale la pagina https://selfcare.qa.interop.pagopa.it/ui/it/erogazione/finalita/44e4678c-cd20-490b-aa00-f21905647f64'
+  result: 'Il test è fallito per ragioni di polling, che ha tempistiche abbastanza aleatorie. Solitamente, come dimostrano alcune run concluse con successo in ambiente locale, 5 minuti sono un tempo sufficiente alla produzione del file di cui il button dovrebbe andare a verificare il download. Verificando in un secondo momento dal portale, il pulsante risultava regolarmente abilitato'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerMonitoringArchivingContractTest::renderSingleArchivingConsumerResultCount::D10 - Contatore
@@ -7398,9 +7476,15 @@ ko:
     expected: "1 risultato"
      but was: "1 risultati"
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderSingleArchivingConsumerResultCount$1(WebProducerMonitoringArchivingContractTest.java:82)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Eseguito il test dedicato D10 su una lista con un solo fruitore, separato dalle verifiche di
+    intestazione e paginazione PIN-11859. Confrontato l’esito dell’asserzione del contatore con
+    PIN-11908 e la decisione Jira di rinviare la correzione a dopo la 2.26.
+  result: |
+    Il contatore visualizza «1 risultati» invece di «1 risultato». Difetto di prodotto PIN-11908 noto e
+    rinviato a dopo la 2.26; il test rimane attivo e mantiene l’aspettativa corretta. PIN-11859 è
+    indipendente e i test di presentazione sono PASS.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11908
   link_suite_bug: ''
 - id_test: WebProducerEServiceMonitoringContractTest::renderSinglePendingRequests::D3/D7 - Concordanza richiesta
   error_log: |
@@ -7412,9 +7496,15 @@ ko:
      but was: "richieste"
     at WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$1(WebProducerEServiceMonitoringContractTest.java:83)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$2(WebProducerEServiceMonitoringContractTest.java:77)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Analizzato il test di concordanza D3/D7 con una sola richiesta e confrontato l’unico errore AssertJ
+    con il retest manuale del 21 dicembre documentato in PIN-11855. Distinte le due card e confrontato
+    lo scenario al plurale, superato.
+  result: |
+    La card D3 di cambio stima usa il singolare corretto, ma la card D7 di richiesta di fruizione
+    riporta «richieste» anziché «richiesta». Fix parziale: PIN-11855 non validato, in review. Il test
+    non va modificato né escluso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11855
   link_suite_bug: ''
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateWithoutAttributes::Verifica
     avviso delegante privo degli attributi certificati
