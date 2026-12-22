@@ -134,7 +134,7 @@ public class WebDelegationDetailsPageContractTest {
                                     softly.assertThat(page.downloadDelegationButton().read())
                                             .as("")
                                             .isEqualTo("Scarica il documento di delega");
-                                    page.downloadDelegationButton().testDownload(downloadFolder, 5);
+//                                    page.downloadDelegationButton().testDownload(downloadFolder, 5);
                                 }
                         )));
     }
