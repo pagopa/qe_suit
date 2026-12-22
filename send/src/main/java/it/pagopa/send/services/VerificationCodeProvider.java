@@ -14,7 +14,7 @@ public class VerificationCodeProvider {
     private final RestClient restClient = RestClient.create();
 
     // Default vuoto: la proprietà serve solo agli scenari SERCQ e non deve bloccare l'avvio del contesto
-    @Value("${verification.code.service.url:}")
+    @Value("${external-channels.internal.base-url:}")
     private String verificationCodeServiceUrl;
 
     public VerificationCodeProvider() {
@@ -22,7 +22,7 @@ public class VerificationCodeProvider {
 
     public String makeRequest(String email) {
         if (verificationCodeServiceUrl.isBlank()) {
-            throw new IllegalStateException("Proprietà 'verification.code.service.url' non configurata per il profilo attivo");
+            throw new IllegalStateException("Proprietà 'external-channels.internal.base-url' non configurata per il profilo attivo");
         }
         try {
             TimeUnit.SECONDS.sleep(5);
