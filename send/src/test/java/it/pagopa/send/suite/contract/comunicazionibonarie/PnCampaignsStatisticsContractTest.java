@@ -38,6 +38,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 )
 public class PnCampaignsStatisticsContractTest {
 
+    private static final String SENDER_ID_HEADER = "senderId";
+
     private static final Consumer<Response> EXPECT_NOT_FOUND =
             response -> assertThat(response.statusCode()).isIn(400, 404);
 
@@ -67,7 +69,8 @@ public class PnCampaignsStatisticsContractTest {
 
         return validator.as(sender)
                 .apiCall(() -> apiClient.campaignStatistics().getCampaignStatistics()
-                        .xPagopaPnCxIdHeader(sender.getOrganizationId()))
+                        .xPagopaPnCxIdHeader(sender.getOrganizationId())
+                        .reqSpec(request -> request.addHeader(SENDER_ID_HEADER, sender.getOrganizationId())))
                 .pathParams(() -> Map.of("campaignId", campaignId))
                 .targets(FuzzScenario.REMOVED, EXPECT_NOT_FOUND, List.of(target))
                 .targets(FuzzScenario.REPLACED_WITH_NULL, EXPECT_NOT_FOUND, List.of(target))
