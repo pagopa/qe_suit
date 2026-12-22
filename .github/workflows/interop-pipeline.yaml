@@ -67,7 +67,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '27'
           cache: maven
           cache-dependency-path: |
             qe_suit/frontend-e2e-framework/**/pom.xml

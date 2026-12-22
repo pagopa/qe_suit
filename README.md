@@ -2,13 +2,19 @@
 
 ## Maven structure
 
+Use JDK 27 to compile and run the test suites. `mvn -version` should report Java 27.
+Run a clean build after switching JDKs so Maven does not reuse Java 17 class files.
+
 The repository is organized with a root aggregator POM (`pom.xml`) that collects the main modules of the suite:
 
 - `frontend-e2e-framework` (separate project with its own aggregator POM)
 - `common`
 - `interop`
 - `send`
-- `pst-maven-plugin` (Maven plugin for PST generator orchestration via `pst:generate`)
+- `ndc`
+
+`pst-maven-plugin` is built separately. The plugin itself still targets Java 17, but running it
+against the suite (including its PST integration fixture) requires JDK 27.
 
 The `common`, `interop`, and `send` modules can also be compiled selectively, allowing Maven to automatically resolve the dependencies required by the reactor.
 
