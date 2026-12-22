@@ -111,6 +111,7 @@ public class M2Mv3EServiceContractTest {
         return stage
                 .targets(FuzzScenario.REMOVED, expectStatus(200), DRAFT_UPDATE_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, expectStatus(400), DRAFT_NOT_NULLABLE_FIELDS)
+                .targets(FuzzScenario.REPLACED_WITH_NULL, expectStatus(200), DRAFT_NULLABLE_FIELDS)
                 .tests();
     }
 
@@ -158,6 +159,9 @@ public class M2Mv3EServiceContractTest {
                     EServiceDraftUpdateSeed::getIsSignalHubEnabled, EServiceDraftUpdateSeed::getIsConsumerDelegable,
                     EServiceDraftUpdateSeed::getIsClientAccessDelegable
             );
+
+    private static final List<TargetExpression<EServiceDraftUpdateSeed>> DRAFT_NULLABLE_FIELDS =
+            List.of(EServiceDraftUpdateSeed::getPersonalData, EServiceDraftUpdateSeed::getAsyncExchange);
 
     private static Consumer<Response> expectStatus(int status) {
         return response -> response.then().statusCode(is(status));
