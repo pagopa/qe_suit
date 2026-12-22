@@ -6481,9 +6481,11 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy283.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAndDraftRequestsActionsMenu$173(WebEServiceDetailAgreementRequestDialogContractTest.java:699)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Verificata la precedente RUN con esito positivo
+  result: |
+    Risulta introdotta un regressione legata al messaggio visualizzato che adesso risulta diverso
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11915'
   link_suite_bug: ''
 - id_test: WebConsumerAgreementContractTest::agreementOnArchivingDescriptorOfArchivingEServiceMustShowObsoleteBanner::Should
     see obsolete version banner when descriptor and e-service are archiving
@@ -6499,8 +6501,10 @@ ko:
 
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementContractTest.assertBannerIsVisible(WebConsumerAgreementContractTest.java:189)
     	at it.pagopa.interop.suite.contract.WebConsumerAgreementContractTest.lambda$agreementOnArchivingDescriptorOfArchivingEServiceMustShowObsoleteBanner$12(WebConsumerAgreementContractTest.java:179)
-  procedure: ''
-  result: ''
+  procedure: |
+    Attraverso l'ispezione dei log è emerso che un elemento della pagina non è stato trovato.
+  result: |
+    Il test è stato rieseguito in locale e il messaggio di errore restituito è ugguale a quello atteso.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Verifica etichetta in
@@ -6948,9 +6952,11 @@ ko:
     org.opentest4j.AssertionFailedError: [Drawer caso d'uso presente nel DOM] 
     Expecting value to be true but was false
     	at it.pagopa.interop.suite.contract.WebEServiceCatalogFeaturedContractTest.lambda$featuredTabContractTests$1(WebEServiceCatalogFeaturedContractTest.java:60)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Verificato lato FE andando sul drawer per uno dei casi d'uso
+  result: |
+    Nella sezione in evidenza del catalogo e-service, il drawer dei Caso d'uso non viene trovato nella pagina quando dovrebbe essere aperto
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11916'
   link_suite_bug: ''
 - id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica messaggio senza suggerimenti
   error_log: |
@@ -6977,10 +6983,12 @@ ko:
     		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
     		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
     		... 6 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificato in locale con successo
+  result: |
+    L'errore sembra legato a delle race condition della suite di test
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20379'
 - id_test: WebProducerMonitoringPurposesContractTest::includeArchivedAndReset::Inclusione delle finalità archiviate
     e reset filtri
   error_log: |
@@ -7514,9 +7522,11 @@ ko:
      but was: "L’ente selezionato non possiede gli attributi certificati richiesti dal tuo e-service, seleziona un altro ente."
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertAlert(WebEServiceDetailAgreementRequestDialogContractTest.java:803)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegateWithoutAttributes$19(WebEServiceDetailAgreementRequestDialogContractTest.java:159)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con precedente RUN in cui il test è passato con esito positivo
+  result: |
+    Il messaggio risulta cambiato e il test termina con un KO
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11914'
   link_suite_bug: ''
 - id_test: WebAgreementRequestPaginationContractTest::shouldShowPaginationNavbarRegardlessOfOffset::offset elevato
     mantiene la navbar visibile a fine pagina
