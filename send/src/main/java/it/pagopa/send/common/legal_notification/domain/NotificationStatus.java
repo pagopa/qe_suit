@@ -11,16 +11,19 @@ import java.util.Optional;
  * <p>
  * Ogni stato visibile all'utente ha la sua descrizione, con cui lo mostra il portale ("Label Stato UI" della
  * documentazione SEND) e con cui lo nominano le feature al posto del valore tecnico; gli stati senza descrizione (in
- * validazione, rifiutata, ...) non sono mostrati all'utente.
+ * validazione, rifiutata, ...) non sono mostrati all'utente. La cronologia del portale del cittadino usa testi propri,
+ * diversi da quelli della PA e delle imprese: ci sono quelli degli stati di una notifica recapitata via PEC.
  */
 public enum NotificationStatus {
     IN_VALIDATION,
-    ACCEPTED("Depositata"),
-    DELIVERING("Invio in corso"),
+    // senza "SEND" negli ambienti che hanno ancora i testi precedenti del portale del cittadino
+    ACCEPTED("Depositata", "Notifica SEND pronta per l’invio", "Notifica pronta per l’invio"),
+    DELIVERING("Invio in corso", "Invio della notifica SEND in corso"),
     // nel portale cambia con i destinatari e la giacenza della raccomandata
-    DELIVERED("Consegnata", "Consegnata o in giacenza", "In giacenza", "Giacenza scaduta", "Ritirata"),
-    VIEWED("Avvenuto accesso"),
-    EFFECTIVE_DATE("Perfezionata per decorrenza termini"),
+    DELIVERED("Consegnata", "Consegnata o in giacenza", "In giacenza", "Giacenza scaduta", "Ritirata",
+            "Nuova notifica SEND ricevuta"),
+    VIEWED("Avvenuto accesso", "Notifica letta"),
+    EFFECTIVE_DATE("Perfezionata per decorrenza termini", "La notifica ha assunto valore di legge"),
     PAID,
     // "Destinatari irreperibili" con più destinatari
     UNREACHABLE("Destinatario irreperibile", "Destinatari irreperibili"),
