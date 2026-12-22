@@ -1,7 +1,7 @@
 rae:
-  release: ''
+  release: '[RELEASE-2.26.0-RC2]'
   scope: NIGHTLY
-  issue_jira: ''
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-20372'
   data_ora: '2026-12-21T21:08:24Z'
   durata: 01:22:59
   numero_ko: 155
@@ -3349,8 +3349,18 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 28 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzato il log di esecuzione e verificata la fase in cui avviene il
+    timeout. Rieseguito lo scenario per controllare se la creazione della
+    versione dell'e-service diventa visibile entro il polling previsto.
+  result: |
+    Il fallimento è avvenuto durante la data preparation, in fase di creazione
+    dell'e-service, in getEServiceDescriptor, quando il polling non rileva la
+    versione entro 20 secondi. Lo scenario relativo al download dell'allegato
+    non raggiunge quindi né l'azione né l'asserzione attesa, e il log non fornisce
+    evidenza di un difetto sul comportamento di autorizzazione atteso.
+    La riesecuzione in locale si è conclusa correttamente; il problema è
+    riconducibile all'elevato carico di lavoro del server.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[AGREEMENT_SECURITY_1] - Accesso negato alla sezione Erogazione per un ente Fruitore [Given=BFF,When=WEB,Then=WEB]'
@@ -3395,8 +3405,16 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 29 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzato il log di esecuzione e verificata la fase in cui avviene il
+    timeout. Rieseguito lo scenario per controllare se la creazione della
+    versione dell'e-service diventa visibile entro il polling previsto.
+  result: |
+    Il polling di getEServiceDescriptor non rileva il descriptor entro 20
+    secondi e interrompe la creazione dell'e-service. Lo scenario non raggiunge 
+    l'accesso alla sezione Erogazione nell'esecuzione analizzata. La riesecuzione 
+    locale dello scenario si è conclusa con successo; il timeout è quindi 
+    probabilmente riconducibile all'elevato carico di lavoro del server.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[ERROR_197] - Rifiuto di un allegato con contenuto non valido [Given=BFF:en,When=BFF:en,Then=BFF:en]'
@@ -3440,8 +3458,18 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 28 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Analizzare lo stack trace e verificare la fase di data preparation in cui
+    avviene il timeout. Rieseguire lo scenario in locale per accertare se
+    l'e-service e il relativo descriptor diventano disponibili entro il tempo
+    previsto.
+  result: |
+    Il polling di getEServiceDescriptor non rileva il descriptor entro 20
+    secondi e interrompe la preparazione dell'e-service. L'esecuzione analizzata
+    non raggiunge il tentativo di caricamento dell'allegato né la verifica
+    dell'errore atteso. La riesecuzione locale dello scenario si è conclusa con
+    successo; il timeout è probabilmente riconducibile all'elevato carico di
+    lavoro del server.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: '[AGREEMENT_DEPRECATED_DESCRIPTOR_1] - Impossibilità di richiedere la fruizione di una versione obsoleta
@@ -3471,10 +3499,14 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.shouldFailToCreateAgreement(AgreementUseCase.java:79)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.createAgreement(AgreementSteps.java:127)
     	at ✽.il sistema impedisce al Comune di Pozzallo di inoltrare una richiesta di fruizione per la versione deprecata dell'EService(classpath:feature-expanded/agreement/create-agreement.feature:16)
-  procedure: ''
-  result: ''
+  procedure: |
+    Controllato che il pulsante necessario al download sia presente e che sia disabilitato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è visibile:
+    al suo posto viene mostrato un alert.
+    Il problema è tracciato in QA-20149.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
 - id_test: '[AGREEMENT_DEPRECATED_DESCRIPTOR_2] - Impossibilità di richiedere la fruizione di una versione obsoleta
     di un EService in fase di archiviazione [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -3502,10 +3534,14 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.shouldFailToCreateAgreement(AgreementUseCase.java:79)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.createAgreement(AgreementSteps.java:127)
     	at ✽.il sistema impedisce al Comune di Pozzallo di inoltrare una richiesta di fruizione per la versione deprecata dell'EService(classpath:feature-expanded/agreement/create-agreement.feature:25)
-  procedure: ''
-  result: ''
+  procedure: |
+    Controllare che il pulsante necessario al download sia presente e che sia disabilitato.
+  result: |
+    Il pulsante richiesto per scaricare il documento firmato non è visibile:
+    al suo posto viene mostrato un alert. 
+    Il problema è tracciato in QA-20149.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-20149
 - id_test: '[CONSUMER_AGREEMENT_DOWNLOAD_1] Il link per scaricare il documento della richiesta di fruizione si abilita
     quando pronto per il fruitore [Given=BFF,When=WEB,Then=WEB]'
   error_log: |
@@ -3525,9 +3561,22 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.verifyConsumerAgreementDownloadAvailability(AgreementUseCase.java:37)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.verifyAgreementDownloadAvailabilityForConsumer(AgreementSteps.java:86)
     	at ✽.il fruitore può scaricare il documento della richiesta di fruizione solo quanto è pronto(classpath:feature-expanded/agreement/download-agreement.feature:10)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Ricostruita la sequenza fino al fallimento, verificando le azioni di approvazione dell’erogatore e
+    la successiva navigazione al dettaglio della richiesta come fruitore. Esaminato quindi il selettore cercato,
+    i tentativi effettuati e lo stack trace, per stabilire se il KO avviene sulla presenza del pulsante o sulla
+    sua abilitazione dopo l'attesa.
+  result: |
+    Il test CONSUMER_AGREEMENT_DOWNLOAD_1 è fallito durante la verifica
+    iniziale del pulsante "Scarica richiesta di fruizione" nella pagina di
+    dettaglio del fruitore.
+    Dopo le azioni "Attiva" e "Conferma" eseguite dall’erogatore, il selettore
+    non ha individuato il pulsante nella sezione "Informazioni generali",
+    neanche dopo circa 20 secondi di tentativi.
+    Il test non ha raggiunto la successiva verifica di abilitazione del pulsante.
+    I log non confermano però lo stato ACTIVE né lo stato del documento al
+    momento del KO.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11528
   link_suite_bug: ''
 - id_test: '[PRODUCER_AGREEMENT_DOWNLOAD_1] Il link per scaricare il documento della richiesta di fruizione si abilita
     quando pronto per l''erogatore [Given=BFF,When=WEB,Then=WEB]'
@@ -3548,9 +3597,22 @@ ko:
     	at it.pagopa.interop.common.agreement.application.AgreementUseCase.verifyProducerAgreementDownloadAvailability(AgreementUseCase.java:41)
     	at it.pagopa.interop.common.agreement.infrastructure.cucumber.AgreementSteps.verifyAgreementDownloadAvailabilityForProducer(AgreementSteps.java:70)
     	at ✽.l'erogatore può scaricare il documento della richiesta di fruizione solo quanto è pronto(classpath:feature-expanded/agreement/download-agreement.feature:17)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Ricostruita la sequenza fino al fallimento, verificando le azioni di approvazione dell’erogatore e
+    la successiva navigazione al dettaglio della richiesta come fruitore. Esaminato quindi il selettore cercato,
+    i tentativi effettuati e lo stack trace, per stabilire se il KO avviene sulla presenza del pulsante o sulla
+    sua abilitazione dopo l'attesa.
+  result: |
+    Il test CONSUMER_AGREEMENT_DOWNLOAD_1 è fallito durante la verifica
+    iniziale del pulsante "Scarica richiesta di fruizione" nella pagina di
+    dettaglio del fruitore.
+    Dopo le azioni "Attiva" e "Conferma" eseguite dall’erogatore, il selettore
+    non ha individuato il pulsante nella sezione "Informazioni generali",
+    neanche dopo circa 20 secondi di tentativi.
+    Il test non ha raggiunto la successiva verifica di abilitazione del pulsante.
+    I log non confermano però lo stato ACTIVE né lo stato del documento al
+    momento del KO.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11528
   link_suite_bug: ''
 - id_test: '[PRIVATE_CATALOG_ORDERING_PAGINATION_2] Ordinamenti richiesti esplicitamente [Given=BFF,When=BFF,Then=BFF]
     [Examples: (senza nome) | Example #2 | line: 52]'
