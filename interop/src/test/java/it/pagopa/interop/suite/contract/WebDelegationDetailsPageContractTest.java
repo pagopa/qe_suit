@@ -37,7 +37,11 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webProducerDelegationsDetailsPage"}
+        properties = {
+                "channel.web.browser=chrome",
+                "channel.web.downloadDirectory=target/downloads/webProducerDelegationsDetailsPage",
+                "channel.web.arguments[0]=--window-size=1920,1080"
+        }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -134,7 +138,7 @@ public class WebDelegationDetailsPageContractTest {
                                     softly.assertThat(page.downloadDelegationButton().read())
                                             .as("")
                                             .isEqualTo("Scarica il documento di delega");
-                                    page.downloadDelegationButton().testDownload(downloadFolder, 5);
+                                    page.downloadDelegationButton().testDownload(downloadFolder, 5, page::reloadAndAssertLoaded);
                                 }
                         )));
     }
