@@ -105,6 +105,15 @@ public class DashboardBaselineSteps {
         consultation.verify(actual -> validator.fields(actual.indicators(), Map.of(CONSUMERS_TOTAL, distinct.size())));
     }
 
+    @Then("il contatore dei fruitori della panoramica è pari al numero di enti distinti tra i fruitori iniziali e {tenant} e {tenant}")
+    public void overviewConsumers(Tenant first, Tenant second) {
+        consultation.requireSection(OVERVIEW);
+        Set<UUID> distinct = new HashSet<>(Objects.requireNonNull(consumers, "Missing initial consumers").keySet());
+        distinct.add(first.getOrganizationId()); distinct.add(second.getOrganizationId());
+        consultation.verify(actual -> validator.fields(actual.indicators(),
+                Map.of(CONSUMERS_WITH_ACTIVE_OR_SUSPENDED_AGREEMENTS, distinct.size())));
+    }
+
     @Then("il totale degli e-service fruiti aumenta di {int} rispetto al valore iniziale")
     public void consumedDelta(int delta) {
         consultation.requireSection(CONSUMER_DETAIL);
