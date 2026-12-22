@@ -7,7 +7,6 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
 /**
@@ -136,7 +135,6 @@ public interface OnboardingAlertsPFPage extends OnboardingWizardPFPage, Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         wizardTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Attivazione avvisi"));
         exitButton().assertLoaded();
         progressItems().readAllAndAssert(h -> Assertions.assertThat(h).hasSize(2));

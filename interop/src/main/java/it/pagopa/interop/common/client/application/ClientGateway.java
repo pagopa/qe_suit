@@ -19,6 +19,8 @@ public interface ClientGateway extends Plugin<Channel> {
 
     Client createClient(ClientCreationCommand creationCommand);
 
+    void deleteClient(ClientRef ref);
+
     Client addKey(Client client, ClientKeyCreationCommand keyCreationCommand);
 
     Client addKeys(Client client, List<ClientKeyCreationCommand> keyCreationCommands);

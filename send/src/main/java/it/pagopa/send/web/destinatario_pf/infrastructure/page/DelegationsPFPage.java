@@ -6,10 +6,8 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/deleghe}
@@ -23,8 +21,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.deleghe}")
 public interface DelegationsPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> title();
@@ -98,7 +94,6 @@ public interface DelegationsPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Deleghe"));
         addDelegationButton().assertLoaded();
         delegatesSection().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
