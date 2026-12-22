@@ -30,6 +30,7 @@ import lombok.RequiredArgsConstructor;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -109,6 +110,7 @@ public class WebConsumerPurposeTemplateEditPageContractTest {
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
 
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> consumerPurposeTemplateEditPageContract() {
         EService eservice = interopJourney
@@ -194,6 +196,9 @@ public class WebConsumerPurposeTemplateEditPageContractTest {
                 .as("Name field helper text")
                 .isEqualTo(NAME_HELPER_TEXT);
         softly.assertThat(initialTitle)
+                .as("Purpose template name is not blank")
+                .isNotBlank();
+        softly.assertThat(initialTitle)
                 .as("Name field initial value")
                 .isEqualTo(purposeTemplate.getTitle());
 
@@ -203,6 +208,9 @@ public class WebConsumerPurposeTemplateEditPageContractTest {
         softly.assertThat(page.descriptionField().getHelperText("purposeDescription-infoLabel"))
                 .as("Description field helper text")
                 .isEqualTo(DESCRIPTION_HELPER_TEXT);
+        softly.assertThat(initialDescription)
+                .as("Purpose template description is readable")
+                .isNotNull();
 
         softly.assertThat(page.targetDescriptionField().getLabelText())
                 .as("Target description field label")
@@ -215,11 +223,17 @@ public class WebConsumerPurposeTemplateEditPageContractTest {
                 .as("Daily calls field label")
                 .isEqualTo(DAILY_CALLS_LABEL);
 
+        softly.assertThat(page.freeOfChargeSwitch().get())
+                .as("Free-of-charge switch is present")
+                .isPresent();
         softly.assertThat(page.freeOfChargeSwitchLabel().read())
                 .as("Free-of-charge switch label")
                 .isEqualTo(FREE_OF_CHARGE_SWITCH_LABEL);
 
         page.freeOfChargeSwitch().setChecked(true);
+        softly.assertThat(page.freeOfChargeSwitch().isChecked())
+                .as("Free-of-charge switch is checked")
+                .isTrue();
         softly.assertThat(page.freeOfChargeExplanationField().exists())
                 .as("Free-of-charge explanation field visible when switch is ON")
                 .isTrue();
@@ -231,6 +245,9 @@ public class WebConsumerPurposeTemplateEditPageContractTest {
                 .isEqualTo(FREE_OF_CHARGE_REASON_HELPER_TEXT);
 
         page.freeOfChargeSwitch().setChecked(false);
+        softly.assertThat(page.freeOfChargeSwitch().isChecked())
+                .as("Free-of-charge switch is not checked")
+                .isFalse();
         softly.assertThat(page.freeOfChargeExplanationField().exists())
                 .as("Free-of-charge explanation field hidden when switch is OFF")
                 .isFalse();
