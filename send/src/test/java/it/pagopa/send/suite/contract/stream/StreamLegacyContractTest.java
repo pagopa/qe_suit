@@ -49,7 +49,7 @@ public class StreamLegacyContractTest {
     private static final UserAlias OWNER = UserAlias.COMUNE_1;
     private static final Consumer<Response> OK = status(200);
     private static final Consumer<Response> VALIDATION_ERROR = status(400);
-    private static final TargetExpression<Map<String, Object>> LAST_EVENT_ID = query -> query.get("lastEventId");
+    private static final TargetExpression<ConsumeQuery> LAST_EVENT_ID = ConsumeQuery::getLastEventId;
     /**
      * Lo spec ammette qualunque titolo ({@code ^.*$}).
      */
@@ -121,7 +121,7 @@ public class StreamLegacyContractTest {
     @TestFactory
     Stream<DynamicTest> consumeEventStream() {
         return forEachVersion(version -> onNewStream(version, version.consume())
-                .queryParams(() -> Map.<String, Object>of("lastEventId", StreamLegacyRequestFactory.LAST_EVENT_ID))
+                .queryParams(ConsumeQuery::new)
                 .scenario(List.of(FuzzScenario.REPLACED_WITH_NULL, FuzzScenario.REMOVED), OK)
                 .targets(FuzzScenario.REPLACED_WITH_NULL, VALIDATION_ERROR, List.of(LAST_EVENT_ID))
                 .targets(FuzzScenario.REPLACED_WITH_EMPTY_STRING, VALIDATION_ERROR, List.of(LAST_EVENT_ID))
@@ -188,5 +188,15 @@ public class StreamLegacyContractTest {
 
     private static Consumer<Response> status(int status) {
         return response -> response.then().statusCode(status);
+    }
+
+    /**
+     * Parametri di query della lettura dello stream: il framework individua il bersaglio del fuzzing solo tramite getter,
+     * non per chiave di una mappa.
+     */
+    public static class ConsumeQuery {
+        public String getLastEventId() {
+            return StreamLegacyRequestFactory.LAST_EVENT_ID;
+        }
     }
 }
