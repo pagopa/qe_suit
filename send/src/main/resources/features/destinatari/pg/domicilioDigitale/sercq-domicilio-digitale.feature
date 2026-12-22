@@ -9,7 +9,7 @@ Feature: Abilitazione Domicilio Digitale (SERCQ) per persone giuridiche
   # Da riattivare quando la PEC è tolta o lo scenario ha un'impresa dedicata
   @ignore @sercqDomicilioDigitale @removeCourtesyAddress
   Scenario: [SERCQ_PG_DOMICILIO_DIGITALE_1] Abilitazione Domicilio Digitale per SERCQ
-    Given la PG Impresa_2 forza l'accesso a SelfCare tramite sessionStorage
+    Given la PG: Impresa_2 è loggata a SEND
     And se presente, viene saltata la configurazione del prodotto SEND
     Then la pagina Notifications è caricata con successo
     When naviga alla pagina Address

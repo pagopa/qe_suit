@@ -16,6 +16,6 @@ Feature: Accesso al BackOffice dei Partner Tecnologici
 
   @backofficePt
   Scenario: [BACKOFFICE_PT_ACCESSO_3] Un'impresa accede a SEND e atterra sul portale imprese
-    Given la PG Impresa_1 forza l'accesso a SelfCare tramite sessionStorage
+    Given la PG: Impresa_1 è loggata a SEND
     And se presente, viene saltata la configurazione del prodotto SEND
     Then ha accesso alle funzionalità del portale imprese

@@ -44,7 +44,7 @@ public class LoginSteps {
         loginUseCase.forceTenantSession(partner);
     }
 
-    @Given("{recipientType} {user} forza l'accesso a SelfCare tramite sessionStorage")
+    @Given("{recipientType}: {user} è loggato/loggata a SEND")
     public void forceRecipientSession(String recipientType, User recipient) {
         loginUseCase.forceRecipientSession(recipientType, recipient);
     }
