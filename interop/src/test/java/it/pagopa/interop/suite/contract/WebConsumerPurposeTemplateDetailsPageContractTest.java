@@ -67,7 +67,7 @@ public class WebConsumerPurposeTemplateDetailsPageContractTest {
                                     Assertions.assertThat(page.breadcrumbs().items().stream().map(it.frontend.e2e.framework.core.capability.core.Readable::read).toList())
                                             .as("Breadcrumbs should be present and in the correct order")
                                             .containsExactly(EXPECTED_BREADCRUMBS_PATH.split("/"));
-                                    String pageTitle = page.title().read();
+                                    String pageTitle = page.pageTitle().read();
                                     Assertions.assertThat(pageTitle).as("The page title must be correct").isEqualTo(purposeTemplate.getTitle());
                                 }
                         )
