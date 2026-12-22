@@ -121,7 +121,11 @@ public class BffEServiceDescriptorInterfaceGateway {
         EServiceDescriptor eServiceDescriptor = Objects.requireNonNull(eService).findDescriptor(descriptorRef.id());
         Tenant producer = Tenant.fromOrganizationId(UUID.fromString(Objects.requireNonNull(eService).getProducerId()));
         String separator = "_";
-        fileName = "Specifica API" + separator + Objects.requireNonNull(eService).getName() + separator + producer.getName() + separator + "v" + Objects.requireNonNull(eServiceDescriptor).getVersion();
+        fileName = kind == DocumentKind.DOCUMENT
+                ? Objects.requireNonNullElseGet(name,
+                        () -> it.pagopa.utils.RandomUtils.randomAlphanumericName("interface") + ".yaml")
+                : "Specifica API" + separator + eService.getName() + separator + producer.getName()
+                        + separator + "v" + Objects.requireNonNull(eServiceDescriptor).getVersion();
         DelayUtils.waitForSeconds(1);
         return restClient.addDocument(serviceRef.id(), descriptorRef.id(), kind.name(), fileName, document)
                 .withPolling(PollingStrategy.UNTIL_SUCCESS)
