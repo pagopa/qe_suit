@@ -6417,9 +6417,13 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$scenarioStatus$2(DefaultHttpContractPolicy.java:103)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 13 more
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    L'analisi dei log non lascia spazio ai dubbi, rilevando chiaramente il problema, confermato
+    poi da un'esecuzione locale.
+  result: |
+    Il sistema viola la specifica OpenApi M2M v3: non specificare un body per la richiesta dovrebbe
+    comportare un errore, essendo questo obbligatorio.
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11917'
   link_suite_bug: ''
 - id_test: WebDelegationDetailsPageContractTest::ProducerDelegationDetailsPageContract::Delegation details page
     shows the expected content and filters
