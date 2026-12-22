@@ -58,8 +58,8 @@ ko:
     Expecting not blank but was: ""
     at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
-  procedure: 'Come da precedente analisi il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
-  result: 'Il task di correzione suite è stato aperto in precedenza.'
+  procedure: 'Sono stati verificati i log prodotti dal test ed è emerso che il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella. java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
+  result: 'Il test fallisce a causa di errori nella suite e negli xpath (componenti tabella e celle) ma da verifiche lato frontend non risultano problemi su Breadcrumbs, titolo e altri elementi relativi alla feature da testare.'
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20144'
 - id_test: WebProducerEServiceTemplatesCatalogPageContractTest::producerEServiceTemplatesCatalogPageContract::Producer
@@ -91,9 +91,14 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:196)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:860)
     	... 11 more
-  procedure: 'Il test fallisce a causa di un elemento della pagina non trovato o non cliccabile. Da una analisi risulta che la pagina ha elementi diversi da quelli rappresentati
-  in test.'
-  result: 'Apertura task di debito di qe_suit.'
+  procedure: |
+    Il test è stato rieseguito in locale ed è stato verificato che la pagina contiene degli elementi che sono stati modificati come ad esempio un nuovo bottone "Cerca". 
+    Il bottone considerato dai test, invece, non è più presente. Un confronto con prodotto ha confermato che la modifica è corretta ed è dovuta a un'altra feature.
+    |
+  result: | 
+    Il test fallisce a causa di un mancato aggiornamento della pagina e dei relativi test di contratto. 
+    Da verifiche lato frontend non risultano problemi su Breadcrumbs, titolo e altri elementi relativi alla feature da testare. 
+    |
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20377'
 - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
@@ -142,7 +147,7 @@ ko:
     Expecting not blank but was: ""
     at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
     	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-  procedure: 'Come da analisi precedente il fallimento è dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was:'
-  result: 'Nessuna azione necessaria, il task di correzione suite è già aperto.'
+  procedure: 'Sono stati verificati i log prodotti dal test ed è emerso che il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella. java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
+  result: 'Il test fallisce a causa di errori nella suite e negli xpath (componenti tabella e celle) ma da verifiche lato frontend non risultano problemi su Breadcrumbs, titolo e altri elementi relativi alla feature da testare.'
   link_prod_bug: ''
   link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
