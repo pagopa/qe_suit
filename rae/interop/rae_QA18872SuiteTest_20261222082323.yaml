@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP-2.26.0-RC-2]'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/jira/browse/PIN-10713'
   data_ora: '2026-12-22T08:13:26Z'
   durata: 00:09:28
   numero_ko: 9
@@ -36,8 +36,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerAgreementDetailsPageContractTest::consumerAgreementDetailsPageContract::Consumer agreement
@@ -64,8 +64,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposeDetailsPageContractTest::consumerPurposeDetailsPageContract::Consumer purpose details
@@ -92,8 +92,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
@@ -142,10 +142,10 @@ ko:
     Expecting not blank but was: ""
     at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
-  procedure: ''
-  result: ''
+  procedure: 'Come da precedente analisi il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
+  result: 'Il task di correzione suite è stato aperto in precedenza.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20144'
 - id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
     details page shows the expected content
   error_log: |
@@ -170,8 +170,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerEServiceTemplatesCatalogPageContractTest::producerEServiceTemplatesCatalogPageContract::Producer
@@ -203,10 +203,11 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:196)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:826)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test fallisce a causa di un elemento della pagina non trovato o non cliccabile. Da una analisi risulta che la pagina ha elementi diversi da quelli rappresentati
+  in test.'
+  result: 'Apertura task di debito di qe_suit.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20377'
 - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
     shows the expected content and filters
   error_log: |
@@ -253,10 +254,10 @@ ko:
     Expecting not blank but was: ""
     at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
     	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-  procedure: ''
-  result: ''
+  procedure: 'Come da analisi precedente il fallimento è dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was:'
+  result: 'Nessuna azione necessaria, il task di correzione suite è già aperto.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
 - id_test: WebProducerPurposeDetailsPageContractTest::purposeProducerDetailsPageContract::Producer purpose details
     page shows the expected content
   error_log: |
@@ -281,8 +282,8 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 10 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
@@ -313,7 +314,7 @@ ko:
     		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
     		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
     		... 8 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test è stato rieseguito in locale ma senza riscontrare nessun problema.'
+  result: 'Test passed'
   link_prod_bug: ''
   link_suite_bug: ''
