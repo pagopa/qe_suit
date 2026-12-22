@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP]-2.26.0'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19657'
   data_ora: '2026-12-22T09:23:33Z'
   durata: 00:10:15
   numero_ko: 18
@@ -58,9 +58,11 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
     	at jdk.proxy2/jdk.proxy2.$Proxy284.readAndAssert(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$activeAndDraftRequestsActionsMenu$173(WebEServiceDetailAgreementRequestDialogContractTest.java:699)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Verificata la precedente RUN con esito positivo
+  result: |
+    Risulta introdotta un regressione legata al messaggio visualizzato che adesso risulta diverso
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11915'
   link_suite_bug: ''
 - id_test: WebEServiceDetailLifecycleContractTest::archivingDeprecatedVersionNotConsumer::Verifica etichetta in
     archiviazione della versione
@@ -494,9 +496,11 @@ ko:
     org.opentest4j.AssertionFailedError: [Drawer caso d'uso presente nel DOM] 
     Expecting value to be true but was false
     	at it.pagopa.interop.suite.contract.WebEServiceCatalogFeaturedContractTest.lambda$featuredTabContractTests$1(WebEServiceCatalogFeaturedContractTest.java:60)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Verificato lato FE andando sul drawer per uno dei casi d'uso
+  result: |
+    Nella sezione in evidenza del catalogo e-service, il drawer dei Caso d'uso non viene trovato nella pagina quando dovrebbe essere aperto
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11916'
   link_suite_bug: ''
 - id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica titolo della card senza suggerimenti
   error_log: |
@@ -523,10 +527,12 @@ ko:
     		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
     		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
     		... 6 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificato in locale con successo
+  result: |
+    L'errore sembra legato a delle race condition della suite di test
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20379'
 - id_test: WebEServiceCatalogMockContractTest::featuredTabWithoutSuggestions::Verifica assenza di card di e-service
     in evidenza
   error_log: |
@@ -553,10 +559,12 @@ ko:
     		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
     		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
     		... 6 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Verificato in locale con successo
+  result: |
+    L'errore sembra legato a delle race condition della suite di test
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20379'
 - id_test: WebEServiceDetailAgreementRequestDialogContractTest::requestDialogDelegateWithoutAttributes::Verifica
     avviso delegante privo degli attributi certificati
   error_log: |
@@ -565,7 +573,9 @@ ko:
      but was: "L’ente selezionato non possiede gli attributi certificati richiesti dal tuo e-service, seleziona un altro ente."
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.assertAlert(WebEServiceDetailAgreementRequestDialogContractTest.java:803)
     	at it.pagopa.interop.suite.contract.WebEServiceDetailAgreementRequestDialogContractTest.lambda$requestDialogDelegateWithoutAttributes$19(WebEServiceDetailAgreementRequestDialogContractTest.java:159)
-  procedure: ''
-  result: ''
-  link_prod_bug: ''
+  procedure: |
+    Confrontato con precedente RUN in cui il test è passato con esito positivo
+  result: |
+    Il messaggio risulta cambiato e il test termina con un KO
+  link_prod_bug: 'https://pagopa.atlassian.net/browse/PIN-11914'
   link_suite_bug: ''
