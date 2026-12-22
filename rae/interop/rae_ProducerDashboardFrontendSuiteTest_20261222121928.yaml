@@ -1,0 +1,343 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-22T12:11:05Z'
+  durata: 00:07:43
+  numero_ko: 7
+  run: https://github.com/pagopa/qe_suit/actions/runs/51053849117/attempts/1
+  suite: ProducerDashboardFrontendSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: develop
+ko_know:
+- id_test: WebProducerDashboardDetailNavigationContractTest::changeMonitoringVersion::Aggiornamento del monitoraggio
+    al cambio versione
+  error_log: |
+    org.opentest4j.AssertionFailedError: [Il cambio versione deve preservare la tab Monitoraggio] 
+    Expecting value to be true but was false
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$56(WebProducerDashboardDetailNavigationContractTest.java:480)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$changeMonitoringVersion$57(WebProducerDashboardDetailNavigationContractTest.java:473)
+  procedure: |
+    È stato confrontato il KO del cambio versione con la run DEV dell’11/12 e con il retest QA. Sono stati
+    verificati il punto di arresto nello stack trace, le richieste del descrittore 2 e la condizione sulla
+    tab selezionata, separando il caricamento dei dati dal mantenimento del contesto.
+  result: |
+    Il precedente blocco sul selettore del cambio versione è superato. Nella run QA il controllo «Il cambio
+    versione deve preservare la tab Monitoraggio» restituisce false (riga 480); le richieste del descrittore
+    2 sono osservate. Il comportamento non conserva la tab come richiesto. PIN-11847 permane; la verifica
+    successiva del contatore D7 non è raggiunta e non può essere dichiarata fallita.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11847
+  link_suite_bug: ''
+  matching:
+    status: auto_matched
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerDashboardDetailNavigationContractTest::changeMonitoringVersion::Aggiornamento del
+      monitoraggio al cambio versione
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToFullConsumerSaturation::Accesso a tutti i
+    consumi previsti per fruitore
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    ProducerEServiceMonitoringPage not loaded
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerEServiceMonitoringPage.assertLoaded(ProducerEServiceMonitoringPage.java:126)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy221.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToFullConsumerSaturation$17(WebProducerDashboardDetailNavigationContractTest.java:219)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToFullConsumerSaturation$18(WebProducerDashboardDetailNavigationContractTest.java:208)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <false> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 11 more
+  procedure: |
+    È stato ricostruito il percorso dal monitoraggio alla lista completa e il punto di arresto dopo il click
+    sul breadcrumb Gestisci e-service. Sono stati confrontati il retest successivo alla correzione degli
+    XPath e la riproduzione manuale DEV dell’11/12 documentata in PIN-11842, distinguendo la navigazione di
+    andata dal ritorno.
+  result: |
+    Le verifiche della lista sono raggiunte. Il KO avviene al ritorno:
+    ProducerEServiceMonitoringPage.assertLoaded va in timeout dopo 20 secondi (riga 219), coerentemente con
+    la perdita della tab Monitoraggio riprodotta manualmente in DEV. Il log QA non mostra direttamente quale
+    tab sia selezionata; l’evidenza manuale supporta PIN-11842. Non alterare l’asserzione di ritorno.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
+  link_suite_bug: ''
+  matching:
+    status: auto_matched
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerDashboardDetailNavigationContractTest::navigateToFullConsumerSaturation::Accesso
+      a tutti i consumi previsti per fruitore
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToPurposesFromPreview::Accesso alle finalità
+    del fruitore dalla anteprima
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    ProducerEServiceMonitoringPage not loaded
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerEServiceMonitoringPage.assertLoaded(ProducerEServiceMonitoringPage.java:126)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy221.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToPurposesFromPreview$22(WebProducerDashboardDetailNavigationContractTest.java:254)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToPurposesFromPreview$23(WebProducerDashboardDetailNavigationContractTest.java:241)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <false> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 11 more
+  procedure: |
+    È stato ricostruito il percorso dall’anteprima al dettaglio delle finalità e il ritorno con breadcrumb,
+    confrontando il nuovo stack trace con il precedente errore di rendering PIN-11838. È stata confrontata
+    la perdita del contesto con il percorso della lista completa riprodotto manualmente in DEV per
+    PIN-11842.
+  result: |
+    Il dettaglio viene raggiunto; il timeout di 20 secondi riguarda
+    ProducerEServiceMonitoringPage.assertLoaded dopo il breadcrumb (riga 254), non la data delle finalità.
+    Il KO è coerente con PIN-11842, già riprodotto manualmente sulla lista completa; la tab effettiva di
+    questo specifico percorso non è direttamente attestata dal log né da una riproduzione manuale separata.
+    Il precedente PIN-11838 non è la causa di questo KO.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
+  link_suite_bug: ''
+  matching:
+    status: auto_matched
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerDashboardDetailNavigationContractTest::navigateToPurposesFromPreview::Accesso alle
+      finalità del fruitore dalla anteprima
+ko:
+- id_test: WebProducerDashboardDetailNavigationContractTest::navigateToArchivingConsumers::Accesso ai fruitori della
+    versione in archiviazione
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 20 secondi.
+    ProducerEServiceMonitoringPage not loaded
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:107)
+    	at it.pagopa.interop.web.producer_dashboard.infrastructure.page.ProducerEServiceMonitoringPage.assertLoaded(ProducerEServiceMonitoringPage.java:126)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy221.assertLoaded(Unknown Source)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToArchivingConsumers$32(WebProducerDashboardDetailNavigationContractTest.java:343)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardDetailNavigationContractTest.lambda$navigateToArchivingConsumers$33(WebProducerDashboardDetailNavigationContractTest.java:331)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=8}; omitted entries=0; violations=0; missing required mocks=[monitoring-metrics-2, monitoring-saturation-2-0-5-PERCENTAGE_DESC]; first violations=[]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:731)
+    		at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    		at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:65)
+    		at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=8}; omitted entries=0; violations=0; missing required mocks=[monitoring-metrics-2, monitoring-saturation-2-0-5-PERCENTAGE_DESC]; first violations=[]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:731)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    		at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:670)
+    		at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    		at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <false> within 20 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 11 more
+  procedure: |
+    Ricostruito il flusso D10 nel codice del test: apertura della lista, verifica del path e delle
+    righe, click sul breadcrumb Gestisci e-service diretto al descriptor precedente e verifica del
+    monitoraggio. Confrontato con PIN-11842 e i mock del descriptor 2.
+  result: |
+    La lista dei fruitori viene raggiunta; il timeout avviene al ritorno (assertLoaded, riga 343). Le
+    richieste monitoring-metrics-2 e monitoring-saturation-2 non risultano eseguite. Evidenza coerente
+    con PIN-11842, esteso al percorso D10; il log non attesta direttamente la tab selezionata e il
+    percorso specifico resta da confermare manualmente. Non è attribuito a PIN-11839 o PIN-11859.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11842
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerDashboardDetailNavigationContractTest::navigateToArchivingConsumers::Accesso ai fruitori
+      della versione in archiviazione
+    proposed_digest: 8b7346a7f7cc6ce5aba95e021e0a59ce32b2cc6301e7baa7184958568e5b447e
+    review_evidence:
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '697'
+      current_value: '731'
+    - code: LINE_NUMBER_UNSEEN
+      historical_value: '55'
+      current_value: '65'
+- id_test: WebProducerDashboardContractTest::producerDashboardContract::La panoramica rappresenta le sezioni e le
+    metriche restituite dal BFF
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (1 failure)
+    -- failure 1 --
+    [Archiving rows distinguish whole e-services and versions, with dates and countdowns] 
+    Expecting actual:
+      [["Catasto", "Tutte le versioni", "6", "31/12/2026 tra 9 giorni"],
+        ["Tributi", "Versione 2", "5", "06/01/2027 tra 15 giorni"],
+        ["Toponomastica", "Versione 1", "2", "21/01/2027 tra 30 giorni"],
+        ["Edilizia", "Tutte le versioni", "3", "05/02/2027 tra 45 giorni"],
+        ["Archivio", "Versione 2", "4", "22/02/2027 tra 62 giorni"]]
+    to contain exactly (and in same order):
+      [["Catasto", "Tutte le versioni", "6", "31/12/2026 tra 9 giorni"],
+        ["Tributi", "2", "5", "06/01/2027 tra 15 giorni"],
+        ["Toponomastica", "1", "2", "21/01/2027 tra 30 giorni"],
+        ["Edilizia", "Tutte le versioni", "3", "05/02/2027 tra 45 giorni"],
+        ["Archivio", "2", "4", "22/02/2027 tra 62 giorni"]]
+    but some elements were not found:
+      [["Tributi", "2", "5", "06/01/2027 tra 15 giorni"],
+        ["Toponomastica", "1", "2", "21/01/2027 tra 30 giorni"],
+        ["Archivio", "2", "4", "22/02/2027 tra 62 giorni"]]
+    and others were not expected:
+      [["Tributi", "Versione 2", "5", "06/01/2027 tra 15 giorni"],
+        ["Toponomastica", "Versione 1", "2", "21/01/2027 tra 30 giorni"],
+        ["Archivio", "Versione 2", "4", "22/02/2027 tra 62 giorni"]]
+    at WebProducerDashboardContractTest.assertArchivingEServices(WebProducerDashboardContractTest.java:349)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardContractTest.lambda$contractScenarios$5(WebProducerDashboardContractTest.java:104)
+  procedure: |
+    Verifica della rappresentazione delle versioni nella sezione In fase
+    di archiviazione della Panoramica erogatore, confrontando le informazioni
+    visualizzate con il design Figma.
+  result: |
+    Le singole versioni sono rappresentate con le diciture «Versione 1»
+    e «Versione 2» invece del solo numero, come previsto dal design Figma
+    e confermato dal team. La difformità cosmetica è tracciata in PIN-11909.
+    La descrizione della sezione e la dicitura «Tutte le versioni» risultano
+    invece corrette. PIN-11849 rimane validato.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11909
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerDashboardContractTest::producerDashboardContract::La panoramica rappresenta le sezioni
+      e le metriche restituite dal BFF
+    proposed_digest: d2e9280f4d9a65bdc16d92b810e142c546bf7cec2aae4cfcb1e5cc6c265eb52a
+    review_evidence:
+    - code: MESSAGE_CHANGED
+      historical_value: '"30/12/2026'
+      current_value: '"31/12/2026'
+    - code: MESSAGE_CHANGED
+      historical_value: '"05/01/2027'
+      current_value: '"06/01/2027'
+    - code: MESSAGE_CHANGED
+      historical_value: '"20/01/2027'
+      current_value: '"21/01/2027'
+    - code: MESSAGE_CHANGED
+      historical_value: '"04/02/2027'
+      current_value: '"05/02/2027'
+    - code: MESSAGE_CHANGED
+      historical_value: '"21/02/2027'
+      current_value: '"22/02/2027'
+- id_test: WebProducerMonitoringArchivingContractTest::renderSingleArchivingConsumerResultCount::D10 - Contatore
+    con un solo risultato (PIN-11908)
+  error_log: |
+    org.opentest4j.AssertionFailedError: [PIN-11908 - singular count] 
+    expected: "1 risultato"
+     but was: "1 risultati"
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderSingleArchivingConsumerResultCount$1(WebProducerMonitoringArchivingContractTest.java:82)
+  procedure: |
+    Eseguito il test dedicato D10 su una lista con un solo fruitore, separato dalle verifiche di
+    intestazione e paginazione PIN-11859. Confrontato l’esito dell’asserzione del contatore con
+    PIN-11908 e la decisione Jira di rinviare la correzione a dopo la 2.26.
+  result: |
+    Il contatore visualizza «1 risultati» invece di «1 risultato». Difetto di prodotto PIN-11908 noto e
+    rinviato a dopo la 2.26; il test rimane attivo e mantiene l’aspettativa corretta. PIN-11859 è
+    indipendente e i test di presentazione sono PASS.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11908
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerMonitoringArchivingContractTest::renderSingleArchivingConsumerResultCount::D10 -
+      Contatore con un solo risultato (PIN-11908)
+    proposed_digest: ce0d8e591b57792041bf39283546f0af8aabf5b407a9f5627e2c34bdd1eb6642
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml|webproducermonitoringarchivingcontracttest::rendersinglearchivingconsumerresultcount::d10
+        - contatore con un solo risultato (pin-11908): 1 occorrenza QA'
+      current_value: |-
+        org.opentest4j.AssertionFailedError: [PIN-11908 - singular count] 
+        expected: "1 risultato"
+         but was: "1 risultati"
+        	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerMonitoringArchivingContractTest.lambda$renderSingleArchivingConsumerResultCount$1(WebProducerMonitoringArchivingContractTest.java:82)
+- id_test: WebProducerEServiceMonitoringContractTest::renderSinglePendingRequests::D3/D7 - Concordanza richiesta
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (1 failure)
+    -- failure 1 --
+    [D7 request unit] 
+    expected: "richiesta"
+     but was: "richieste"
+    at WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$1(WebProducerEServiceMonitoringContractTest.java:83)
+    	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$2(WebProducerEServiceMonitoringContractTest.java:77)
+  procedure: |
+    Analizzato il test di concordanza D3/D7 con una sola richiesta e confrontato l’unico errore AssertJ
+    con il retest manuale del 21 dicembre documentato in PIN-11855. Distinte le due card e confrontato
+    lo scenario al plurale, superato.
+  result: |
+    La card D3 di cambio stima usa il singolare corretto, ma la card D7 di richiesta di fruizione
+    riporta «richieste» anziché «richiesta». Fix parziale: PIN-11855 non validato, in review. Il test
+    non va modificato né escluso.
+  link_prod_bug: https://pagopa.atlassian.net/browse/PIN-11855
+  link_suite_bug: ''
+  matching:
+    status: pending_confirmation
+    source_rae: rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml
+    source_id_test: WebProducerEServiceMonitoringContractTest::renderSinglePendingRequests::D3/D7 - Concordanza
+      richiesta
+    proposed_digest: c860566b0e67e789b7e80f09e4df8eaadf836f0fd97cf73a0d3d2437935e4f16
+    review_evidence:
+    - code: INSUFFICIENT_QA_CONFIRMATIONS
+      historical_value: 'rae_ProducerDashboardFrontendSuiteTest_20261221165306.yaml|webproducereservicemonitoringcontracttest::rendersinglependingrequests::d3/d7
+        - concordanza richiesta: 1 occorrenza QA'
+      current_value: |-
+        org.assertj.core.error.AssertJMultipleFailuresError: 
+        Multiple Failures (1 failure)
+        -- failure 1 --
+        [D7 request unit] 
+        expected: "richiesta"
+         but was: "richieste"
+        at WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$1(WebProducerEServiceMonitoringContractTest.java:83)
+        	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerEServiceMonitoringContractTest.lambda$pendingRequestScenario$2(WebProducerEServiceMonitoringContractTest.java:77)
