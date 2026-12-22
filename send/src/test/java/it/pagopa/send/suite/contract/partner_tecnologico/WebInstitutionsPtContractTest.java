@@ -1,6 +1,7 @@
 package it.pagopa.send.suite.contract.partner_tecnologico;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
+import org.junit.jupiter.api.parallel.ResourceLock;
 import it.pagopa.infrastructure.suit.component.TableCell;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.send.TestBootApp;
@@ -46,6 +47,8 @@ import java.util.stream.Stream;
 }, properties = "spring.profiles.include=junit")
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
+// stessa delega di WebInstitutionsSearchPtContractTest: se la creassero insieme, una delle due creazioni fallirebbe
+@ResourceLock("delegation:Comune_1-PT_1")
 public class WebInstitutionsPtContractTest {
 
     // testi attesi

@@ -568,6 +568,40 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
     }
 
     @Override
+    public void setCookie(String domain, String name, String value) {
+        if (domain == null || domain.isBlank() || name == null || name.isBlank()) {
+            throw new IllegalArgumentException("domain and name cannot be null or blank");
+        }
+
+        // via CDP: WebDriver's addCookie only writes cookies for the domain of the page currently open
+        if (!(driver instanceof org.openqa.selenium.chromium.HasCdp cdp)) {
+            throw new IllegalStateException("Driver does not support the Chrome DevTools Protocol");
+        }
+
+        try {
+            cdp.executeCdpCommand("Network.setCookie", Map.of(
+                    "name", name,
+                    "value", value,
+                    // the leading dot makes it a domain cookie: a plain host would give a host-only cookie
+                    "domain", domain.startsWith(".") ? domain : "." + domain,
+                    "path", "/",
+                    "secure", true
+            ));
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to set cookie: " + name + " for domain: " + domain, e);
+        }
+    }
+
+    @Override
+    public byte[] takeScreenshot() {
+        try {
+            return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to take screenshot", e);
+        }
+    }
+
+    @Override
     public Optional<String> getLocalStorageItem(String key) {
         if (key == null || key.isBlank()) {
             return Optional.empty();
@@ -824,7 +858,7 @@ public final class SeleniumApiAdapter implements IWebPresentationApiAdapter {
 
             try {
                 return action.get();
-            } catch (StaleElementReferenceException | ElementClickInterceptedException | TimeoutException e) {
+            } catch (StaleElementReferenceException | ElementNotInteractableException | TimeoutException e) {
                 lastException = e;
                 try {
                     Thread.sleep(500);

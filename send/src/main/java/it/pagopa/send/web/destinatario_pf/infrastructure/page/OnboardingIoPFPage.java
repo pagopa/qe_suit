@@ -6,10 +6,8 @@ import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.web.infrastructure.page.ConfigureAddressSendPage;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/onboarding/io}
@@ -23,8 +21,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.onboarding-domicilio-io}")
 public interface OnboardingIoPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"exit-button\"]")
     Button exitButton();
@@ -52,7 +48,6 @@ public interface OnboardingIoPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         wizardTitle().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Tutto, sull'app IO"));
         exitButton().assertLoaded();
         downloadIoAppButton().assertLoaded();
