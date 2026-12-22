@@ -809,33 +809,7 @@ public class WebAooUoNameComponentsContractTest {
     @TestFactory
     @DisplayName("Verifica campo Realizzato da con nome AOO")
     Stream<DynamicTest> aooNameInConsumerPurposeTemplateDetailsContractTests() {
-        return purposeTemplateDetailsWithCreator(
-                Tenant.COMANDO_VVF_DI_RIETI,
-                Tenant.MINISTERO_DELL_INTERNO
-        );
-    }
-
-    @TestFactory
-    @DisplayName("Verifica campo Realizzato da con nome UO sotto AOO")
-    Stream<DynamicTest> uoUnderAooNameInConsumerPurposeTemplateDetailsContractTests() {
-        return purposeTemplateDetailsWithCreator(
-                Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI,
-                Tenant.COMANDO_VVF_DI_RIETI,
-                Tenant.MINISTERO_DELL_INTERNO
-        );
-    }
-
-    @TestFactory
-    @DisplayName("Verifica campo Realizzato da con nome UO sotto ente principale")
-    Stream<DynamicTest> uoUnderMainTenantNameInConsumerPurposeTemplateDetailsContractTests() {
-        return purposeTemplateDetailsWithCreator(
-                Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI,
-                Tenant.MINISTERO_DELL_INTERNO
-        );
-    }
-
-    private Stream<DynamicTest> purposeTemplateDetailsWithCreator(Tenant consumer, Tenant... parentTenants) {
-        String expectedCreatorName = tenantNameWithHierarchy(consumer, parentTenants);
+        Tenant consumer = Tenant.COMANDO_VVF_DI_RIETI;
         interopJourney
                 .withConsumer(consumer, UserRole.ADMIN)
                 .createPurposeTemplate(consumer, PurposeTemplateState.PUBLISHED);
@@ -850,7 +824,54 @@ public class WebAooUoNameComponentsContractTest {
                                 },
                                 page -> Assertions.assertThat(page.createdByTenantName().read())
                                         .as("Campo Realizzato da")
-                                        .isEqualToIgnoringCase(expectedCreatorName)
+                                        .isEqualToIgnoringCase(tenantNameWithHierarchy(consumer, Tenant.MINISTERO_DELL_INTERNO))
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica campo Realizzato da con nome UO sotto AOO")
+    Stream<DynamicTest> uoUnderAooNameInConsumerPurposeTemplateDetailsContractTests() {
+        Tenant consumer = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurposeTemplate(consumer, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate purposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerPurposeTemplateDetailsPage.class, purposeTemplate.getId().toString())
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica campo Realizzato da: " + consumer.getName(),
+                                page -> {
+                                },
+                                page -> Assertions.assertThat(page.createdByTenantName().read())
+                                        .as("Campo Realizzato da")
+                                        .isEqualToIgnoringCase(tenantNameWithHierarchy(
+                                                consumer, Tenant.COMANDO_VVF_DI_RIETI, Tenant.MINISTERO_DELL_INTERNO))
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Verifica campo Realizzato da con nome UO sotto ente principale")
+    Stream<DynamicTest> uoUnderMainTenantNameInConsumerPurposeTemplateDetailsContractTests() {
+        Tenant consumer = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .createPurposeTemplate(consumer, PurposeTemplateState.PUBLISHED);
+        PurposeTemplate purposeTemplate = entityStore.getLastOrThrow(PurposeTemplate.class);
+
+        return webContractValidator
+                .as(User.getTenantAdmin(consumer), consumer)
+                .on(ConsumerPurposeTemplateDetailsPage.class, purposeTemplate.getId().toString())
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica campo Realizzato da: " + consumer.getName(),
+                                page -> {
+                                },
+                                page -> Assertions.assertThat(page.createdByTenantName().read())
+                                        .as("Campo Realizzato da")
+                                        .isEqualToIgnoringCase(tenantNameWithHierarchy(consumer, Tenant.MINISTERO_DELL_INTERNO))
                         )
                 ));
     }
@@ -859,39 +880,8 @@ public class WebAooUoNameComponentsContractTest {
     @DisplayName("Modale richiesta di archiviazione con delegante AOO")
     @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> archivingRequestModalWithAooUoNamesContractTests() {
-        return archivingRequestModalWithDelegator(
-                Tenant.COMUNE_DI_MILANO,
-                Tenant.COMANDO_VVF_DI_RIETI,
-                Tenant.MINISTERO_DELL_INTERNO
-        );
-    }
-
-    @TestFactory
-    @DisplayName("Modale richiesta di archiviazione con delegante UO sotto AOO")
-    @ResourceLock(PRODUCER_DELEGATION_LOCK)
-    Stream<DynamicTest> archivingRequestModalWithUoUnderAooNameContractTests() {
-        return archivingRequestModalWithDelegator(
-                Tenant.COMUNE_DI_MILANO,
-                Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI,
-                Tenant.COMANDO_VVF_DI_RIETI,
-                Tenant.MINISTERO_DELL_INTERNO
-        );
-    }
-
-    @TestFactory
-    @DisplayName("Modale richiesta di archiviazione con delegante UO sotto ente principale")
-    @ResourceLock(PRODUCER_DELEGATION_LOCK)
-    Stream<DynamicTest> archivingRequestModalWithUoUnderMainTenantNameContractTests() {
-        return archivingRequestModalWithDelegator(
-                Tenant.COMUNE_DI_MILANO,
-                Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI,
-                Tenant.MINISTERO_DELL_INTERNO
-        );
-    }
-
-    private Stream<DynamicTest> archivingRequestModalWithDelegator(Tenant delegate, Tenant producer, Tenant... parentTenants) {
-        String expectedProducerName = tenantNameWithHierarchy(producer, parentTenants);
-
+        Tenant delegate = Tenant.COMUNE_DI_MILANO;
+        Tenant producer = Tenant.COMANDO_VVF_DI_RIETI;
         interopJourney
                 .withProducer(producer, UserRole.ADMIN)
                 .createEService(EServiceDescriptorState.PUBLISHED);
@@ -915,7 +905,76 @@ public class WebAooUoNameComponentsContractTest {
                                 page -> Assertions.assertThat(
                                                 page.archivingConfirmationDialog().messageContent().read())
                                         .as("Nome sub unità nella conferma di richiesta di archiviazione")
-                                        .containsIgnoringCase(expectedProducerName)
+                                        .containsIgnoringCase(tenantNameWithHierarchy(producer, Tenant.MINISTERO_DELL_INTERNO))
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Modale richiesta di archiviazione con delegante UO sotto AOO")
+    @ResourceLock(PRODUCER_DELEGATION_LOCK)
+    Stream<DynamicTest> archivingRequestModalWithUoUnderAooNameContractTests() {
+        Tenant delegate = Tenant.COMUNE_DI_MILANO;
+        Tenant producer = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        interopJourney.createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                .delegator(producer)
+                .delegate(delegate)
+                .eServiceRef(eService.getRef())
+                .targetState(DelegationState.ACTIVE)
+                .build());
+
+        return webContractValidator
+                .as(User.getTenantAdmin(delegate), delegate)
+                .on(EServiceViewPage.class,
+                        eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString()
+                )
+                .tests(Stream.of(
+                        new WebScenario<>("Nome del delegante: " + producer.getName(),
+                                EServiceViewPage::openArchivingConfirmationDialog,
+                                page -> Assertions.assertThat(
+                                                page.archivingConfirmationDialog().messageContent().read())
+                                        .as("Nome sub unità nella conferma di richiesta di archiviazione")
+                                        .containsIgnoringCase(tenantNameWithHierarchy(
+                                                producer, Tenant.COMANDO_VVF_DI_RIETI, Tenant.MINISTERO_DELL_INTERNO))
+                        )
+                ));
+    }
+
+    @TestFactory
+    @DisplayName("Modale richiesta di archiviazione con delegante UO sotto ente principale")
+    @ResourceLock(PRODUCER_DELEGATION_LOCK)
+    Stream<DynamicTest> archivingRequestModalWithUoUnderMainTenantNameContractTests() {
+        Tenant delegate = Tenant.COMUNE_DI_MILANO;
+        Tenant producer = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
+        interopJourney
+                .withProducer(producer, UserRole.ADMIN)
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService eService = entityStore.getLastOrThrow(EService.class);
+        interopJourney.createProducerDelegation(ProducerDelegationCreationCommand.builder()
+                .delegator(producer)
+                .delegate(delegate)
+                .eServiceRef(eService.getRef())
+                .targetState(DelegationState.ACTIVE)
+                .build());
+
+        return webContractValidator
+                .as(User.getTenantAdmin(delegate), delegate)
+                .on(EServiceViewPage.class,
+                        eService.getId().toString(),
+                        eService.getActiveDescriptor().getId().toString()
+                )
+                .tests(Stream.of(
+                        new WebScenario<>("Nome del delegante: " + producer.getName(),
+                                EServiceViewPage::openArchivingConfirmationDialog,
+                                page -> Assertions.assertThat(
+                                                page.archivingConfirmationDialog().messageContent().read())
+                                        .as("Nome sub unità nella conferma di richiesta di archiviazione")
+                                        .containsIgnoringCase(tenantNameWithHierarchy(producer, Tenant.MINISTERO_DELL_INTERNO))
                         )
                 ));
     }
