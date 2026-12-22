@@ -30,7 +30,7 @@ class SeleniumAccessibleNameBrowserTest {
                     <span id="label">Etichetta esterna</span>
                     <button id="labelled" aria-labelledby="label" aria-label="Ignorata">Guida</button>
                     """;
-            driver.get("data:text/html;charset=utf-8," + URLEncoder.encode(html, StandardCharsets.UTF_8));
+            driver.get("data:text/html;charset=utf-8," + URLEncoder.encode(html, StandardCharsets.UTF_8).replace("+", "%20"));
             var adapter = new SeleniumApiAdapter(driver, 1);
             assertEquals("Guida, scarica l'allegato", name(adapter, "correct"));
             assertNotEquals(name(adapter, "correct"), name(adapter, "old"));
