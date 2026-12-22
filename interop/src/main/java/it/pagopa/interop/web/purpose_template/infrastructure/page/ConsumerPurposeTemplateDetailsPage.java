@@ -59,12 +59,11 @@ public interface ConsumerPurposeTemplateDetailsPage extends Page {
                 () -> {
                     String title = pageTitle().read();
                     List<String> breadcrumbs = breadcrumbs().items().stream().map(Readable::read).toList();
-                    List<String> expectedBreadcrumbs = List.of("Fruizione", "Tutti i template finalità", "Visualizza template");
-                    for(int i = 0; i < expectedBreadcrumbs.size(); i++) {
-                        if(!breadcrumbs.get(i).equals(expectedBreadcrumbs.get(i)))
-                            return false;
-                    }
-                    return title != null && !title.isBlank();
+
+                    return title != null
+                            && !title.isBlank()
+                            && !breadcrumbs.isEmpty()
+                            && List.of("Fruizione", "Tutti i template finalità", "Visualizza template").equals(breadcrumbs().getPath().split("/"));
                 },
                 isLoaded -> isLoaded,
                 "Purpose Template details page did not load within the expected time"
