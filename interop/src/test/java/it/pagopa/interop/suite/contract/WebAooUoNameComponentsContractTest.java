@@ -602,7 +602,7 @@ public class WebAooUoNameComponentsContractTest {
                                     page.attributeTabs().tabs().get(1).click();
                                     page.resultsPerPageSelector().selectOption("36");
                                 },
-                                page -> assertAooUoNamesInColumn(
+                                page -> assertAooUoNamesInColumnBrowsingResultsTable(
                                         page.assignedAttributesTable(), page.pagination(), 0, "Ente assegnatario",
                                         mainTenant, aooConsumer, uoConsumer1, uoConsumer2)
                         )
@@ -654,7 +654,7 @@ public class WebAooUoNameComponentsContractTest {
                                     page.delegationTabs().tabs().get(0).click();
                                     page.resultsPerPageSelector().selectOption("36");
                                 },
-                                page -> assertAooUoNamesInColumn(
+                                page -> assertAooUoNamesInColumnBrowsingResultsTable(
                                         page.grantedDelegationsTable(), page.pagination(),
                                         2, "Delega conferita a",
                                         mainTenant, aooProducer, uoProducer1, uoProducer2
@@ -708,7 +708,7 @@ public class WebAooUoNameComponentsContractTest {
                                     page.delegationTabs().tabs().get(1).click();
                                     page.resultsPerPageSelector().selectOption("36");
                                 },
-                                page -> assertAooUoNamesInColumn(
+                                page -> assertAooUoNamesInColumnBrowsingResultsTable(
                                         page.receivedDelegationsTable(), page.pagination(),
                                         2, "Delega richiesta da",
                                         mainTenant, aooProducer, uoProducer1, uoProducer2
@@ -728,33 +728,36 @@ public class WebAooUoNameComponentsContractTest {
 
         interopJourney
                 .withProducer(aooProducer, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN);
-
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService aooEService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(aooEService, AgreementState.ACTIVE);
         PurposeCreateCommand purposeCommand = purposeCommandFactory.defaultCreateCommand()
                 .title("aoo-uo-purpose-" + System.currentTimeMillis());
         interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
-        EService aooEService = entityStore.getLastOrThrow(EService.class);
 
         interopJourney
                 .withProducer(uoProducer1, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN);
-
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService uo1EService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(uo1EService, AgreementState.ACTIVE);
         purposeCommand = purposeCommandFactory.defaultCreateCommand()
                 .title("aoo-uo-purpose-" + System.currentTimeMillis());
         interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
-        EService uo1EService = entityStore.getLastOrThrow(EService.class);
 
         interopJourney
                 .withProducer(uoProducer2, UserRole.ADMIN)
-                .createEService(EServiceDescriptorState.PUBLISHED)
-                .withConsumer(consumer, UserRole.ADMIN);
-
+                .createEService(EServiceDescriptorState.PUBLISHED);
+        EService uo2EService = entityStore.getLastOrThrow(EService.class);
+        interopJourney
+                .withConsumer(consumer, UserRole.ADMIN)
+                .linkAgreement(uo2EService, AgreementState.ACTIVE);
         purposeCommand = purposeCommandFactory.defaultCreateCommand()
                 .title("aoo-uo-purpose-" + System.currentTimeMillis());
         interopJourney.createPurpose(purposeCommand, PurposeVersionState.ACTIVE);
-        EService uo2EService = entityStore.getLastOrThrow(EService.class);
 
         return webContractValidator
                 .as(User.getTenantAdmin(consumer), consumer)
@@ -762,13 +765,36 @@ public class WebAooUoNameComponentsContractTest {
                 .tests(Stream.of(
                         new WebScenario<>("Verifica colonna tabella Erogatore con nome AOO e UO",
                                 page -> {
-                                    page.eServiceFilterInput().fill("aoo-uo-purpose");
-                                    page.purposeNameFilterSearchButton().click();
+                                    page.purposeNameFilterInput().fill("aoo-uo-purpose");
+                                    page.searchButton().click();
                                     page.providerFilterInput().openButton().click();
                                 },
                                 page -> {
-                                    // Verifica Delega ricevuta da AOO/UO: nome su 2 righe
-                                    org.junit.jupiter.api.Assertions.fail("Verifica colonna tabella non ancora implementata");
+                                    // Nomi erogatori su dropdown presenti su 2 righe
+                                    page.providerFilterInput().assertItemExists(2,
+                                            aooProducer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.providerFilterInput().assertItemExists(2,
+                                            uoProducer1.getName() + " - " + aooProducer.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    page.providerFilterInput().assertItemExists(2,
+                                            uoProducer2.getName(),
+                                            mainTenant.getName()
+                                    );
+                                    // Nomi erogatori su colonna tabella presenti su 2 righe
+                                    Assertions.assertThat(page.purposesTable().readCurrentRows().stream()
+                                                    .map(row -> row.get(2))
+                                                    .distinct()
+                                                    .toList())
+                                            .as("Colonna Erogatore su tabella")
+                                            .usingElementComparator(String.CASE_INSENSITIVE_ORDER)
+                                            .containsExactlyInAnyOrder(
+                                                    aooProducer.getName() + "\n" + mainTenant.getName(),
+                                                    uoProducer1.getName() + " - " + aooProducer.getName() + "\n" + mainTenant.getName(),
+                                                    uoProducer2.getName() + "\n" + mainTenant.getName()
+                                            );
                                 }
                         )
                 ));
@@ -889,7 +915,7 @@ public class WebAooUoNameComponentsContractTest {
                 ));
     }
 
-    private static void assertAooUoNamesInColumn(
+    private static void assertAooUoNamesInColumnBrowsingResultsTable(
             Table table, Pagination pagination, int columnIndex, String columnName,
             Tenant mainTenant, Tenant aooTenant, Tenant uoTenant1, Tenant uoTenant2) {
 
