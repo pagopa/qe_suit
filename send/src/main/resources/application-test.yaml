@@ -220,8 +220,9 @@ national-registries:
     base-url: http://localhost:8886
 
 pn.campaign:
+  senderId: ${PN_CAMPAIGN_SENDER_ID:17ff3e25-9d77-4f82-ad13-dc67c6b5f7f2}
   contract:
-    workflow-id: ${PN_CAMPAIGN_CONTRACT_WORKFLOW_ID:workflow-contract-test}
-    taxonomy-code: ${PN_CAMPAIGN_CONTRACT_TAXONOMY_CODE:taxonomy-contract-test}
+    workflow-id: ${PN_CAMPAIGN_CONTRACT_WORKFLOW_ID:1}
+    taxonomy-code: ${PN_CAMPAIGN_CONTRACT_TAXONOMY_CODE:010202N}
   api:
     base-url: http://localhost:8886

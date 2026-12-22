@@ -15,4 +15,5 @@ public interface InformalNotificationJourney<SELF extends InformalNotificationJo
     FullSentInformalNotificationV1 getInformalNotification(String iun);
     FullSentInformalNotificationV1 getInformalNotification(String iun,int interval);
     FullSentInformalNotificationV1 getLastInformalNotification();
+    SELF assertLastNotificationAcceptedForProcessing();
 }

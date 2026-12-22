@@ -62,4 +62,10 @@ public class InformalNotificationJourneyImpl implements InformalNotificationJour
     public FullSentInformalNotificationV1 getLastInformalNotification(){
         return informalNotificationUseCase.getLastInformalNotification();
     }
+
+    @Override
+    public InformalNotificationJourneyImpl assertLastNotificationAcceptedForProcessing() {
+        informalNotificationUseCase.assertLastNotificationAcceptedForProcessing();
+        return this;
+    }
 }
