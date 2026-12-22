@@ -79,7 +79,7 @@ delivery:
 # ============================================================================
 external-registries:
   payment:
-    base-url: ${pn.external-registries.payment.base-url:http://localhost:8886}
+    base-url: ${delivery.tunnel.url:http://localhost:8886}
 
 # ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults

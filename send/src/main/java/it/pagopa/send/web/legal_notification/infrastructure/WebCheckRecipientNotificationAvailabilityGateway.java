@@ -5,9 +5,9 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.CheckRecipientNotificationAvailabilityGateway;
 import it.pagopa.send.common.legal_notification.domain.RecipientNotificationAvailability;
-import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationDetailsPFPage;
-import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationTimelinePFPage;
 import it.pagopa.send.web.infrastructure.WebBrowserLocation;
+import it.pagopa.send.web.notification_details.infrastructure.page.RecipientNotificationDetailsPage;
+import it.pagopa.send.web.notification_details.infrastructure.page.timeline.RecipientNotificationTimelinePage;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,12 +15,14 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 
 /**
- * Verifica dal portale del cittadino se il destinatario può scaricare gli atti della notifica e pagarla.
- * Nel dettaglio della notifica: un pulsante per ogni documento scaricabile e il pulsante "Paga"; prima di leggerli
+ * Verifica dal portale del destinatario, cittadino o impresa, se può scaricare gli atti della notifica e pagarla.
+ * Nel dettaglio della notifica: un pulsante per ogni documento scaricabile, "Paga", "Scarica l'avviso pagoPA" e
+ * "Scarica F24"; prima di leggerli
  * attende che la pagina mostri l'avviso di notifica annullata o un documento scaricabile, così l'assenza di un pulsante
  * non dipende da un caricamento ancora in corso.
- * Nella pagina "Stato della notifica": prova a scaricare le attestazioni degli eventi, che per una notifica annullata il
- * portale rifiuta con l'avviso "Documento non disponibile"; resta esclusa la dichiarazione di annullamento.
+ * Nella pagina "Stato della notifica": prova a scaricare le attestazioni degli eventi. Per una notifica annullata il
+ * portale del cittadino le rifiuta con l'avviso "Documento non disponibile", quello dell'impresa ne disabilita il
+ * pulsante; resta esclusa la dichiarazione di annullamento.
  */
 @Service
 @RequiredArgsConstructor
@@ -30,21 +32,23 @@ public class WebCheckRecipientNotificationAvailabilityGateway implements CheckRe
     private static final Duration DOWNLOAD_TIMEOUT = Duration.ofSeconds(15);
     private static final Duration INTERVAL = Duration.ofSeconds(1);
 
-    private final NotificationDetailsPFPage notificationDetailsPage;
+    private final ReceivedNotificationNavigator navigator;
     private final WebBrowserLocation browserLocation;
 
     @Override
     public RecipientNotificationAvailability checkRecipientNotificationAvailability(String iun) {
-        notificationDetailsPage.navigateTo(iun);
-        notificationDetailsPage.assertLoaded();
+        navigator.openDetail(iun);
+        RecipientNotificationDetailsPage detail = navigator.detail();
         PollingUtils.pollUntil(
-                this::isPageFullyLoaded,
+                () -> isPageFullyLoaded(detail),
                 Boolean::booleanValue,
                 PAGE_TIMEOUT,
                 INTERVAL,
                 "Il dettaglio della notifica " + iun + " non mostra né l'annullamento né documenti scaricabili");
-        boolean payable = notificationDetailsPage.payButton().exists(FindPolicy.PRESENT);
-        boolean documentsDownloadable = documentsDownloadable() || legalFactsDownloadable(iun);
+        boolean payable = detail.payButton().exists(FindPolicy.PRESENT)
+                || detail.downloadPagoPaNoticeButton().exists(FindPolicy.PRESENT)
+                || detail.downloadF24Buttons().exists(FindPolicy.PRESENT);
+        boolean documentsDownloadable = documentsDownloadable(detail) || legalFactsDownloadable(detail, iun);
         return new RecipientNotificationAvailability(documentsDownloadable, payable);
     }
 
@@ -54,30 +58,32 @@ public class WebCheckRecipientNotificationAvailabilityGateway implements CheckRe
     }
 
     // la pagina ha finito di caricare quando mostra l'avviso di notifica annullata o un documento scaricabile
-    private boolean isPageFullyLoaded() {
-        return notificationDetailsPage.notificationCancelledMessage().exists(FindPolicy.PRESENT) || documentsDownloadable();
+    private static boolean isPageFullyLoaded(RecipientNotificationDetailsPage detail) {
+        return detail.notificationCancelledMessage().exists(FindPolicy.PRESENT) || documentsDownloadable(detail);
     }
 
-    private boolean documentsDownloadable() {
-        return notificationDetailsPage.documentButtons().exists(FindPolicy.PRESENT);
+    private static boolean documentsDownloadable(RecipientNotificationDetailsPage detail) {
+        return detail.documentButtons().exists(FindPolicy.PRESENT);
     }
 
-    /** Vero se almeno un'attestazione si scarica invece di mostrare l'avviso "Documento non disponibile". */
-    private boolean legalFactsDownloadable(String iun) {
-        NotificationTimelinePFPage timeline = openTimeline(iun);
-        for (Button legalFact : timeline.legalFactDownloadButtons()) {
-            if (isDownloaded(timeline, legalFact, iun)) {
-                return true;
-            }
-            timeline.documentUnavailableAlertCloseButton().click();
-        }
-        return false;
+    /** Vero se almeno un'attestazione si scarica: non è disabilitata e non mostra l'avviso "Documento non disponibile". */
+    private boolean legalFactsDownloadable(RecipientNotificationDetailsPage detail, String iun) {
+        RecipientNotificationTimelinePage timeline = openTimeline(detail, iun);
+        return timeline.legalFactDownloadButtons().stream()
+                .filter(legalFact -> !legalFact.isDisabled())
+                .anyMatch(legalFact -> {
+                    boolean downloaded = isDownloaded(timeline, legalFact, iun);
+                    if (!downloaded) {
+                        timeline.documentUnavailableAlertCloseButton().click();
+                    }
+                    return downloaded;
+                });
     }
 
     // dal dettaglio della notifica, con "Vai al dettaglio", fino alle attestazioni della cronologia
-    private NotificationTimelinePFPage openTimeline(String iun) {
-        notificationDetailsPage.timelineDetailsButton().click();
-        NotificationTimelinePFPage timeline = notificationDetailsPage.notificationTimeline();
+    private RecipientNotificationTimelinePage openTimeline(RecipientNotificationDetailsPage detail, String iun) {
+        detail.timelineDetailsButton().click();
+        RecipientNotificationTimelinePage timeline = navigator.timelinePage();
         PollingUtils.pollUntil(
                 () -> timeline.anyLegalFactDownloadButton().exists(FindPolicy.PRESENT),
                 Boolean::booleanValue,
@@ -88,7 +94,7 @@ public class WebCheckRecipientNotificationAvailabilityGateway implements CheckRe
     }
 
     // dopo il click il portale apre il documento (cambia l'indirizzo) oppure mostra l'avviso
-    private boolean isDownloaded(NotificationTimelinePFPage timeline, Button legalFact, String iun) {
+    private boolean isDownloaded(RecipientNotificationTimelinePage timeline, Button legalFact, String iun) {
         String timelineUrl = browserLocation.currentUrl();
         legalFact.click();
         PollingUtils.pollUntil(

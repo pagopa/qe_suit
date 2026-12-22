@@ -4,8 +4,8 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.send.web.notification_details.infrastructure.page.RecipientNotificationDetailsPage;
 import org.assertj.core.api.Assertions;
 
 
@@ -18,7 +18,7 @@ import org.assertj.core.api.Assertions;
  * Testi e sezioni presenti in ogni notifica sono verificati da {@code WebNotificationDetailPGContractTest}.
  */
 @Url("${url.notifiche.persona-giuridica.notifiche-dettaglio}")
-public interface NotificationDetailPGPage extends Page {
+public interface NotificationDetailPGPage extends RecipientNotificationDetailsPage {
 
     // breadcrumb: "In arrivo per <impresa>" > oggetto della notifica
 
@@ -72,7 +72,7 @@ public interface NotificationDetailPGPage extends Page {
 
     // nome del primo documento allegato: il titolo o, se manca, il nome del file
     @XPath("(//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"])[1]")
-    Readable<String> firstDocument();
+    Button firstDocument();
 
     @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//h2")
     Readable<String> statusTitle();
@@ -80,10 +80,6 @@ public interface NotificationDetailPGPage extends Page {
     // stato più recente della notifica, es. "Avvenuto accesso"
     @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//h2/following::span[1]")
     Readable<String> currentStatus();
-
-    // apre la pagina "Stato della notifica"
-    @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//button")
-    Button timelineDetailsButton();
 
     // etichetta dell'avviso di avvenuta ricezione, presente dall'avvio dell'invio
     @XPath("//*[@data-testid=\"aarDownload\"]//*[@data-testid=\"aarBox\"]//p")
