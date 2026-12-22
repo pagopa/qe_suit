@@ -2,8 +2,8 @@
 
 | Campo | Valore |
 | --- | --- |
-| Release | [INTEROP]-2.26-0 RC-2 |
-| Scope | NIGHTLY |
+| Release | [INTEROP]-2.26-0 RC-3 |
+| Scope | PROMO |
 | Issue Jira | https://pagopa.atlassian.net/browse/QA-19755 |
 | Data e ora | 2026-12-22T12:11:05Z |
 | Durata | 00:07:43 |
@@ -36,7 +36,7 @@ Il cambio di versione non mantiene attiva la tab Monitoraggio, nonostante la sel
 
 **PROCEDURE**
 
-Dal dettaglio di un e-service nella tab Monitoraggio, selezionare una versione diversa da quella corrente e confermare la scelta. Verificare che la pagina resti nel contesto di monitoraggio della versione selezionata e aggiorni le informazioni associate.
+È stato confront    È stato confrontato il KO del cambio versione con la run DEV dell’11/12 e con il retest QA. Sono stati verificati il punto di arresto nello stack trace, le richieste del descrittore 2 e la condizione sulla tab selezionata, separando il caricamento dei dati dal mantenimento del contesto.
 
 **MATCH AUTOMATICO CON PRECEDENTE CONFERMATO**
 
@@ -63,7 +63,7 @@ La lista completa viene raggiunta, ma al ritorno tramite breadcrumb il monitorag
 
 **PROCEDURE**
 
-Dal monitoraggio dell’e-service, aprire la lista completa dei consumi previsti per fruitore attraverso l’anteprima. Verificare i dati della lista e utilizzare il breadcrumb «Gestisci e-service» per tornare al monitoraggio.
+È stato analizzato il punto di interruzione del flusso di navigazione e confrontato con la run precedente e con PIN-11842. Le evidenze sono state esaminate distinguendo l’accesso alla lista completa dei consumi dal successivo ritorno tramite breadcrumb, per circoscrivere il KO alla conservazione del contesto di monitoraggio.
 
 **MATCH AUTOMATICO CON PRECEDENTE CONFERMATO**
 
@@ -108,7 +108,7 @@ Il dettaglio delle finalità viene raggiunto, ma al ritorno non viene ripristina
 
 **PROCEDURE**
 
-Dal monitoraggio dell’e-service, accedere alle finalità di un fruitore tramite l’anteprima. Dopo aver verificato il dettaglio, tornare al monitoraggio mediante il breadcrumb «Gestisci e-service».
+È stato confrontato il KO del 22 dicembre con il precedente RAE e con le evidenze di PIN-11842. L’analisi ha separato la consultazione delle finalità dal ritorno al monitoraggio, escludendo che il fallimento osservato sia riconducibile alla rappresentazione dei dati delle finalità.
 
 **MATCH AUTOMATICO CON PRECEDENTE CONFERMATO**
 
@@ -179,7 +179,7 @@ La lista dei fruitori della versione in archiviazione viene raggiunta, ma il rit
 
 **PROCEDURE**
 
-Dal monitoraggio di una versione di e-service, accedere alla lista dei fruitori di una versione in fase di archiviazione e verificarne la visualizzazione. Utilizzare il breadcrumb «Gestisci e-service» per tornare al monitoraggio della versione di provenienza.
+È stato analizzato il fallimento nel percorso di consultazione dei fruitori della versione in archiviazione (D10), confrontandolo con i due KO di navigazione riconducibili a PIN-11842. Le evidenze sono state distinte da quelle relative alla presentazione e alla paginazione della lista, per individuare la fase del flusso interessata dal difetto.
 
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11842
 
@@ -279,7 +279,7 @@ Le singole versioni sono indicate come «Versione 1» e «Versione 2» invece de
 
 **PROCEDURE**
 
-Nella Panoramica erogatore, verificare la rappresentazione delle righe della sezione «In fase di archiviazione», distinguendo l’archiviazione di singole versioni da quella dell’intero e-service e confrontando le diciture con il design Figma.
+Sono state confrontate le diciture effettive riportate nell’esito del test con quelle attese dal design Figma e con la conferma del team riportata in PIN-11909. L’analisi ha distinto la rappresentazione delle singole versioni da quella dell’intero e-service, valutando separatamente gli elementi già corretti in PIN-11849.
 
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11909
 
@@ -336,7 +336,7 @@ Il contatore mostra «1 risultati» anziché «1 risultato». La difformità tes
 
 **PROCEDURE**
 
-Accedere alla lista dei fruitori di una versione in fase di archiviazione con un solo risultato e verificare la concordanza grammaticale del contatore, separatamente dalle verifiche di presentazione e paginazione della lista.
+È stato confrontato il valore effettivo del contatore rilevato nella run del 22 dicembre con il valore atteso e con l’evidenza del RAE precedente. L’analisi ha ricondotto la difformità di concordanza grammaticale a PIN-11908, distinguendola dalle verifiche indipendenti di intestazione e paginazione associate a PIN-11859.
 
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11908
 
@@ -371,7 +371,7 @@ La card di cambio stima (D3) utilizza correttamente il singolare; nella card di 
 
 **PROCEDURE**
 
-Nel monitoraggio dell’e-service, verificare la concordanza al singolare delle due card di richieste in sospeso, predisponendo una richiesta di cambio stima e una richiesta di fruizione. Confrontare i testi visualizzati con le diciture attese.
+È stato analizzato l’unico scostamento rilevato nello scenario con una sola richiesta, confrontando le evidenze delle due card con il precedente RAE e con PIN-11855. Il confronto ha consentito di distinguere la concordanza corretta nella card di cambio stima da quella ancora difforme nella card di richiesta di fruizione.
 
 **LINK PROD BUG:** https://pagopa.atlassian.net/browse/PIN-11855
 
