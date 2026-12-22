@@ -20,7 +20,6 @@ public class BffRestClientConfig {
     @Value("${bff.api.bearer-token}")
     private String bearerToken;
 
-    // la spec delle API Key ha già "/bff" nei percorsi: la base è quella della webapi, come per deleghe e campagne
     @Value("${webapi.base-url}")
     private String webapiBaseUrl;
 

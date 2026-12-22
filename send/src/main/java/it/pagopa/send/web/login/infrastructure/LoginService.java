@@ -46,7 +46,6 @@ public class LoginService {
     private final Environment environment;
 
     public void loginAsTenant(User tenant) {
-        // dopo la scelta dell'ente si arriva sul portale mittente o, per un PT, sul BackOffice PT
         acceptCookiesInAdvance(MITTENTE_BASE_URL, PARTNER_BASE_URL);
         OneIdPage loginPage = uiGateway.bind(OneIdPage.class);
         loginPage.navigateTo();
