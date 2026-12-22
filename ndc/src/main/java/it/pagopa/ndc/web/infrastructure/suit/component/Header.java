@@ -8,7 +8,8 @@ import it.pagopa.ndc.web.infrastructure.suit.component.utilitybar.UtilityBar;
 
 public interface Header extends Component {
 
-    @XPath(".//div[contains(@class, 'it-header-slim-wrapper-content')]")
+    // Bootstrap markup: (.//div[(contains(concat(' ', normalize-space(@class), ' '), ' container ') or contains(concat(' ', normalize-space(@class), ' '), ' container-fluid '))][.//a[contains(@href, 'innovazione.gov.it')]])[1]
+    @XPath(".//div[contains(concat(' ', normalize-space(@class), ' '), ' it-header-slim-wrapper-content ')]")
     UtilityBar topBar();
 
     @XPath(".//*[normalize-space()='Schema' and not(./*)]")
