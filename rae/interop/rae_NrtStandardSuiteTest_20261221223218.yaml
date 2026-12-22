@@ -4696,8 +4696,26 @@ ko:
     	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
     	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
     	... 23 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_WRONG_TYPE_NUMBER di
+    BffPurposeContractTest::updateReversePurpose su POST
+    /reverse/purposes/{purposeId}. Verificare prima che la fixture
+    reverse purpose in stato DRAFT sia creata correttamente e visibile
+    entro il polling previsto. Sostituire quindi /title con un numero JSON,
+    mantenendo validi gli altri dati, e confrontare lo status e il corpo
+    della risposta. Ripetere la verifica in caso di nuovo timeout nella
+    creazione dell'e-service, isolando la fase di setup dalla chiamata
+    POST sotto test.
+  result: |
+    Il fallimento si verifica prima dell'esecuzione della mutazione
+    REPLACED_WITH_WRONG_TYPE_NUMBER su /title: durante il setup
+    createDraftReversePurposeId() la creazione dell'e-service non diventa
+    visibile entro 20 secondi e BffEServiceGateway.createEService() termina
+    con Polling in timeout. Non sono disponibili evidenze sull'esito atteso
+    del tipo number in /title, quindi il caso non può essere classificato
+    come difetto di prodotto o di contratto sulla base di questa esecuzione.
+    La riesecuzione in locale si è conclusa correttamente; il problema è
+    riconducibile all'elevato carico di lavoro del server.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3AgreementContractTest::createAgreement::[payload] REPLACED_WITH_NULL @ /delegationId
@@ -4966,10 +4984,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST. Sostituire
+    /descriptor/description con un null JSON esplicito, mantenendo presenti
+    e validi tutti gli altri campi del payload. Confrontare lo status
+    atteso con la risposta dell'API M2M v3 e verificare il codice e il
+    dettaglio dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'endpoint restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /descriptor/description perché il campo atteso è una stringa. La
+    proprietà può essere omessa, ma lo schema non ammette il tipo null.
+    La suite deduce invece INFERRED_VALID dall'opzionalità del modello,
+    quindi il difetto riguarda l'inferenza dell'aspettativa e non la
+    validazione HTTP. Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_NULL @ /descriptor/asyncExchangeProperties
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5008,10 +5039,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST. Sostituire
+    /descriptor/asyncExchangeProperties con un null JSON esplicito,
+    mantenendo presenti e validi tutti gli altri campi del payload.
+    Confrontare lo status atteso con la risposta dell'API M2M v3 e
+    verificare il codice e il dettaglio dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'endpoint restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /descriptor/asyncExchangeProperties perché il campo atteso è un
+    oggetto. La proprietà può essere omessa, ma lo schema non ammette il
+    tipo null. La suite deduce invece INFERRED_VALID dall'opzionalità del
+    modello, quindi il difetto riguarda l'inferenza dell'aspettativa e non
+    la validazione HTTP. Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_NULL @ /isSignalHubEnabled
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5050,10 +5094,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST. Sostituire
+    /isSignalHubEnabled con un null JSON esplicito, mantenendo presenti e
+    validi tutti gli altri campi del payload. Confrontare lo status atteso
+    con la risposta dell'API M2M v3 e verificare il codice e il dettaglio
+    dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'endpoint restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /isSignalHubEnabled perché il campo atteso è un booleano. La proprietà
+    può essere omessa, ma lo schema non ammette il tipo null. La suite
+    deduce invece INFERRED_VALID dall'opzionalità del modello, quindi il
+    difetto riguarda l'inferenza dell'aspettativa e non la validazione
+    HTTP. Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_NULL @ /isConsumerDelegable
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5092,10 +5149,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /isConsumerDelegable con un null JSON esplicito,
+    mantenendo presenti e validi tutti gli altri campi del payload.
+    Confrontare lo status atteso con la risposta dell'API M2M v3 e
+    verificare il codice e il dettaglio dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'API M2M v3 restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /isConsumerDelegable perché il campo atteso è un booleano. La proprietà
+    può essere omessa, ma lo schema non ammette il tipo null. La suite
+    deduce invece INFERRED_VALID dall'opzionalità del modello, quindi il
+    difetto riguarda l'inferenza dell'aspettativa e non la validazione
+    HTTP. Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_NULL @ /isClientAccessDelegable
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5134,10 +5204,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /isClientAccessDelegable con un null JSON esplicito,
+    mantenendo presenti e validi tutti gli altri campi del payload.
+    Confrontare lo status atteso con la risposta dell'API M2M v3 e
+    verificare il codice e il dettaglio dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'API M2M v3 restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /isClientAccessDelegable perché il campo atteso è un booleano. La
+    proprietà può essere omessa, ma lo schema non ammette il tipo null. La
+    suite deduce invece INFERRED_VALID dall'opzionalità del modello,
+    quindi il difetto riguarda l'inferenza dell'aspettativa e non la
+    validazione HTTP. Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_NULL @ /personalData
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5176,10 +5259,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /personalData con un null JSON esplicito, mantenendo
+    presenti e validi tutti gli altri campi del payload. Confrontare lo
+    status atteso con la risposta dell'API M2M v3 e verificare il codice
+    e il dettaglio dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'API M2M v3 restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /personalData perché il campo atteso è un booleano. La proprietà può
+    essere omessa, ma lo schema non ammette il tipo null. La suite deduce
+    invece INFERRED_VALID dall'opzionalità del modello, quindi il difetto
+    riguarda l'inferenza dell'aspettativa e non la validazione HTTP.
+    Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_NULL @ /asyncExchange
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
@@ -5218,10 +5314,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::createEService su POST /eservices.
+    Sostituire /asyncExchange con un null JSON esplicito, mantenendo
+    presenti e validi tutti gli altri campi del payload. Confrontare lo
+    status atteso con la risposta dell'API M2M v3 e verificare il codice
+    e il dettaglio dell'errore restituito.
+  result: |
+    La suite attende HTTP 201; l'API M2M v3 restituisce HTTP 400 con
+    Validation error 017-9999. La risposta rifiuta il null esplicito in
+    /asyncExchange perché il campo atteso è un booleano. La proprietà può
+    essere omessa, ma lo schema non ammette il tipo null. La suite deduce
+    invece INFERRED_VALID dall'opzionalità del modello, quindi il difetto
+    riguarda l'inferenza dell'aspettativa e non la validazione HTTP.
+    Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::createEService::[payload] REPLACED_WITH_URL_INJECTION @ /descriptor/description
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
