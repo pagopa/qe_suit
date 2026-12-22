@@ -24,7 +24,7 @@ public class WebDownloadNotificationDocumentGateway implements DownloadNotificat
 
     private final CurrentUserSession currentUserSession;
     private final MittenteNotificationDetailsPage notificationDetailsPage;
-    private final WebReceivedNotificationNavigator receivedNotificationNavigator;
+    private final ReceivedNotificationNavigator receivedNotificationNavigator;
     private final WebPdfDownloader pdfDownloader;
 
     @Override

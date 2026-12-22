@@ -21,7 +21,7 @@ public class WebDownloadRecipientAccessLegalFactGateway implements DownloadRecip
     private static final Duration LEGAL_FACT_TIMEOUT = Duration.ofSeconds(60);
     private static final Duration LEGAL_FACT_INTERVAL = Duration.ofSeconds(5);
 
-    private final WebReceivedNotificationNavigator navigator;
+    private final ReceivedNotificationNavigator navigator;
     private final WebPdfDownloader pdfDownloader;
 
     @Override
