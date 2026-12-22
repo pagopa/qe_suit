@@ -63,7 +63,7 @@ public class WebEServiceAPISpecsDownloadContractTest {
                         .tests(Stream.of(new WebScenario<>(
                                 "nome specifica API dell'e-service pubblicato visibile all'utente " + role.name() + " del Comune di Milano",
                                 ProducerEServiceDetailPage::assertLoaded,
-                                page -> page.apiSpecsDownloadButton().readAndAssert(expectedApiSpecName)
+                                page -> page.technicalSpecsPanel().apiSpecsDownloadButton().readAndAssert(expectedApiSpecName)
                         ))));
     }
 
@@ -81,10 +81,10 @@ public class WebEServiceAPISpecsDownloadContractTest {
                             "Accessibilità - documentazione e-service " + (async ? "asincrono" : "sincrono"),
                             page -> {},
                             page -> {
-                                assertDownloadNames(page.documentationDownloadButtons(),
+                                assertDownloadNames(page.technicalSpecsPanel().documentationDownloadButtons(),
                                         fixture.documentationNames(), "Documentazione e-service");
                                 if (async) {
-                                    assertDownloadNames(List.of(page.callbackDownloadButton()),
+                                    assertDownloadNames(List.of(page.technicalSpecsPanel().callbackDownloadButton()),
                                             List.of(fixture.callbackName()), "Interfaccia di callback");
                                 }
                             }
