@@ -507,9 +507,11 @@ public class WebAooUoNameComponentsContractTest {
                                                 .as("Card template e-service con intestazione erogatore: '%s' e '%s'",
                                                         expectedProducerName, mainTenant.getName())
                                                 .anySatisfy(card -> {
-                                                    Assertions.assertThat(card.producerName().read())
+                                                    Assertions.assertThat(card.producerName().size())
+                                                            .isEqualTo(2);
+                                                    Assertions.assertThat(card.producerName().get(0).read())
                                                             .isEqualToIgnoringCase(expectedProducerName);
-                                                    Assertions.assertThat(card.mainTenantName().read())
+                                                    Assertions.assertThat(card.producerName().get(1).read())
                                                             .isEqualToIgnoringCase(mainTenant.getName());
                                                 });
                                     }
