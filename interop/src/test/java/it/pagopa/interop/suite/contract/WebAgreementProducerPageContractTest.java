@@ -206,7 +206,7 @@ public class WebAgreementProducerPageContractTest {
 
     @Tag("work-item:QA-17502")
     @TestFactory
-    Stream<DynamicTest> noResultOnConsumerAgreementPageContract() {
+    Stream<DynamicTest> noResultOnProducerAgreementPageContract() {
         return webContractValidator
                 .as(
                         User.getTenantAdmin(Tenant.COMUNE_DI_MILANO),
@@ -222,7 +222,7 @@ public class WebAgreementProducerPageContractTest {
     private Stream<WebScenario<AgreementProducerPage>> noResultContractScenarios() {
         return Stream.of(
                 new WebScenario<>(
-                        "Consumer agreements list page hides the rows per page selector",
+                        "Producer agreements list page hides the rows per page selector",
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
