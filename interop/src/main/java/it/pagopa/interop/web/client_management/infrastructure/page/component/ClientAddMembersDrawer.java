@@ -7,6 +7,8 @@ import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.infrastructure.suit.component.mui.TextField;
 
+import java.util.List;
+
 @XPath("//div[contains(@class, 'MuiDrawer-root') and @role='presentation' and not(@aria-hidden='true')]")
 public interface ClientAddMembersDrawer extends Component {
 
@@ -18,6 +20,12 @@ public interface ClientAddMembersDrawer extends Component {
 
     @XPath(".//div[contains(@class, 'MuiAutocomplete-root')]//input[@role='combobox']")
     TextField selectedUsersInput();
+
+    @XPath(".//div[contains(@class, 'MuiAutocomplete-root')]//button[contains(@class, 'MuiAutocomplete-popupIndicator')]")
+    Button popupButton();
+
+    @XPath("//ul[@role='listbox']/li[@role='option']")
+    List<Button> userOptions();
 
     @XPath(".//div[contains(@class, 'MuiAlert-root') and @role='alert']")
     Alert adminInfoAlert();
