@@ -1,0 +1,14 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-22T08:12:02Z'
+  durata: 00:04:26
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/51004242607/attempts/2
+  suite: PersonalDataSuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: develop
+ko_know: []
+ko: []
