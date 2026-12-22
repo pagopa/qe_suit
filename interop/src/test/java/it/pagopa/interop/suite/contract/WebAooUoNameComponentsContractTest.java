@@ -913,6 +913,9 @@ public class WebAooUoNameComponentsContractTest {
                     return;
                 }
             }
+            // TODO: In questo tipo di tabella non ci sono filtri e va scorsa tutta, ma un'ottimizzazione
+            // consiste nel cercare in prima pagina e poi ultima, poi seconda, poi penultima, ecc.
+            // Attualmente si parte dalla prima pagina fino all'ultima, ma impiega un tempo troppo grande.
             if (!pagination.exists(FindPolicy.PRESENT) || !pagination.hasNext()) {
                 break;
             }
