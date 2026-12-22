@@ -6670,8 +6670,11 @@ ko:
      but was: "9"
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardPollingContractTest.assertInitialMetrics(WebProducerDashboardPollingContractTest.java:131)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardPollingContractTest.lambda$automaticallyUpdateMetrics$1(WebProducerDashboardPollingContractTest.java:70)
-  procedure: ''
-  result: ''
+  procedure: |
+    Check del test stesso e confronto con il collega che se ne è occupato.
+  result: |
+    Il test non risulta marcato @wait_for_fix, ma avrebbe dovuto essere taggato in quel modo; è stato
+    quindi incluso nella run di NRT. La correzione è stata apportata in questo stesso branch.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerDashboardDetailNavigationContractTest::changeMonitoringVersion::Aggiornamento del monitoraggio
@@ -7018,10 +7021,12 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:196)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:826)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: "L'analisi dello stacktrace evidenzia un timeout exception, suggerendo che il sistema
+    sia stato sottoposto a carico eccessivo."
+  result: 'Il test è stato ri-eseguito in locale con successo. Si ritiene che il fallimento sia dovuto
+    al numero di istanze Chrome aperte contemporaneamente che hanno pesato sul test.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20382'
 - id_test: WebProducerDashboardDetailNavigationContractTest::navigateToArchivingConsumers::Accesso ai fruitori della
     versione in archiviazione
   error_log: |
@@ -7280,8 +7285,11 @@ ko:
     		at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
     		at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
     		at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
-  procedure: ''
-  result: ''
+  procedure: |
+    Check del test stesso e confronto con il collega che se ne è occupato.
+  result: |
+    Il test è in realtà marcato @wait_for_fix; è stato incluso nella run di NRT per errore. La
+    correzione è stata apportata in questo stesso branch.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerDashboardPollingContractTest::pauseAndResumePolling::Le richieste periodiche si fermano in
@@ -7292,8 +7300,11 @@ ko:
      but was: "9"
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardPollingContractTest.assertInitialMetrics(WebProducerDashboardPollingContractTest.java:131)
     	at it.pagopa.interop.suite.contract.producer_dashboard.WebProducerDashboardPollingContractTest.lambda$pauseAndResumePolling$7(WebProducerDashboardPollingContractTest.java:99)
-  procedure: ''
-  result: ''
+  procedure: |
+    Check del test stesso e confronto con il collega che se ne è occupato.
+  result: |
+    Il test è in realtà marcato @wait_for_fix; è stato incluso nella run di NRT per errore. La
+    correzione è stata apportata in questo stesso branch.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
