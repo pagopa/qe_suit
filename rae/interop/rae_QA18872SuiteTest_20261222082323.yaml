@@ -1,0 +1,320 @@
+rae:
+  release: '[INTEROP-2.26.0-RC-2]'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/jira/browse/PIN-10713'
+  data_ora: '2026-12-22T08:13:26Z'
+  durata: 00:09:28
+  numero_ko: 9
+  run: https://github.com/pagopa/qe_suit/actions/runs/51007851433/attempts/1
+  suite: QA18872SuiteTest
+  environment: qa
+  executor: carmencoviello
+  source_branch: develop
+ko_know: []
+ko:
+- id_test: WebDelegationDetailsPageContractTest::ProducerDelegationDetailsPageContract::Delegation details page
+    shows the expected content and filters
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
+    Button is still disabled after 5 minutes
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy328.testDownload(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebDelegationDetailsPageContractTest.lambda$contractScenarios$1(WebDelegationDetailsPageContractTest.java:137)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebDelegationDetailsPageContractTest.lambda$contractScenarios$2(WebDelegationDetailsPageContractTest.java:85)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <true> within 5 minutes.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 10 more
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerAgreementDetailsPageContractTest::consumerAgreementDetailsPageContract::Consumer agreement
+    details page shows the expected content and filters
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
+    Button is still disabled after 5 minutes
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy328.testDownload(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerAgreementDetailsPageContractTest.lambda$contractScenarios$1(WebConsumerAgreementDetailsPageContractTest.java:123)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebConsumerAgreementDetailsPageContractTest.lambda$contractScenarios$2(WebConsumerAgreementDetailsPageContractTest.java:78)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <true> within 5 minutes.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 10 more
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposeDetailsPageContractTest::consumerPurposeDetailsPageContract::Consumer purpose details
+    page shows the expected content and filters
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
+    Button is still disabled after 5 minutes
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy328.testDownload(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposeDetailsPageContractTest.lambda$contractScenarios$1(WebConsumerPurposeDetailsPageContractTest.java:148)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposeDetailsPageContractTest.lambda$contractScenarios$2(WebConsumerPurposeDetailsPageContractTest.java:79)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <true> within 5 minutes.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 10 more
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebConsumerPurposesListPageContractTest::consumerPurposesListPageContract::Consumer purposes list page
+    shows the expected content and filters
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (10 failures)
+    -- failure 1 --
+    [Cell with detail button at row 1] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 2 --
+    [Cell with detail button at row 2] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 3 --
+    [Cell with detail button at row 3] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 4 --
+    [Cell with detail button at row 4] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 5 --
+    [Cell with detail button at row 5] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 6 --
+    [Cell with detail button at row 6] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 7 --
+    [Cell with detail button at row 7] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 8 --
+    [Cell with detail button at row 8] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 9 --
+    [Cell with detail button at row 9] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    -- failure 10 --
+    [Cell with detail button at row 10] 
+    Expecting not blank but was: ""
+    at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
+    	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
+  procedure: 'Come da precedente analisi il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
+  result: 'Il task di correzione suite è stato aperto in precedenza.'
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20144'
+- id_test: WebProducerAgreementDetailsPageContractTest::producerAgreementDetailsPageContract::Producer agreement
+    details page shows the expected content
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
+    Button is still disabled after 5 minutes
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy328.testDownload(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerAgreementDetailsPageContractTest.lambda$contractScenarios$1(WebProducerAgreementDetailsPageContractTest.java:113)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebProducerAgreementDetailsPageContractTest.lambda$contractScenarios$2(WebProducerAgreementDetailsPageContractTest.java:79)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <true> within 5 minutes.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 10 more
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebProducerEServiceTemplatesCatalogPageContractTest::producerEServiceTemplatesCatalogPageContract::Producer
+    e-service templates catalog page shows expected copy, filters and published template card
+  error_log: |
+    java.lang.RuntimeException: Action failed after retries
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:838)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:195)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.click(SeleniumApiAdapter.java:31)
+    	at it.frontend.e2e.framework.core.adapter.decorator.AbstractAdapterLoggingDecorator.click(AbstractAdapterLoggingDecorator.java:48)
+    	at it.frontend.e2e.framework.web.capability.impl.ClickableImpl.click(ClickableImpl.java:16)
+    	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732)
+    	at it.frontend.e2e.framework.core.capability.handler.AbstractCapabilityHandler.handle(AbstractCapabilityHandler.java:73)
+    	at it.frontend.e2e.framework.core.capability.dispatcher.DefaultCapabilityDispatcher.dispatch(DefaultCapabilityDispatcher.java:33)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.resolveCapabilityMethod(DefaultBinderInvocationHandler.java:82)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:62)
+    	at jdk.proxy2/jdk.proxy2.$Proxy269.click(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerEServiceTemplatesCatalogPageContractTest.lambda$producerEServiceTemplatesCatalogPageContract$2(WebProducerEServiceTemplatesCatalogPageContractTest.java:75)
+    Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: .//div[normalize-space(.)='Cerca per nome']/button to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":".//div[normalize-space(.)='Cerca per nome']/button"}.
+    (tried for 3 seconds with 500 milliseconds interval)
+    Build info: version: '4.44.0', revision: 'da2039b'
+    System info: os.name: 'Linux', os.arch: 'amd64', os.version: '6.8.0-1077-azure', java.version: '17.0.21.1'
+    Driver info: org.openqa.selenium.chrome.ChromeDriver
+    Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/chrome-profile-5630027...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39955}, goog:processID: 15151, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39955/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+    Session ID: 5451291948bf7096b22c7c326e993cd3
+    	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+    	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.findWebElement(SeleniumApiAdapter.java:717)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:196)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:826)
+    	... 11 more
+  procedure: 'Il test fallisce a causa di un elemento della pagina non trovato o non cliccabile. Da una analisi risulta che la pagina ha elementi diversi da quelli rappresentati
+  in test.'
+  result: 'Apertura task di debito di qe_suit.'
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20377'
+- id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
+    shows the expected content and filters
+  error_log: |
+    org.assertj.core.error.AssertJMultipleFailuresError: 
+    Multiple Failures (10 failures)
+    -- failure 1 --
+    [Cell with detail button at row 1] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 2 --
+    [Cell with detail button at row 2] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 3 --
+    [Cell with detail button at row 3] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 4 --
+    [Cell with detail button at row 4] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 5 --
+    [Cell with detail button at row 5] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 6 --
+    [Cell with detail button at row 6] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 7 --
+    [Cell with detail button at row 7] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 8 --
+    [Cell with detail button at row 8] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 9 --
+    [Cell with detail button at row 9] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    -- failure 10 --
+    [Cell with detail button at row 10] 
+    Expecting not blank but was: ""
+    at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
+  procedure: 'Come da analisi precedente il fallimento è dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was:'
+  result: 'Nessuna azione necessaria, il task di correzione suite è già aperto.'
+  link_prod_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
+- id_test: WebProducerPurposeDetailsPageContractTest::purposeProducerDetailsPageContract::Producer purpose details
+    page shows the expected content
+  error_log: |
+    java.lang.IllegalStateException: Polling in timeout dopo 300 secondi.
+    Button is still disabled after 5 minutes
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:68)
+    	at it.pagopa.infrastructure.suit.component.DownloadButton.testDownload(DownloadButton.java:13)
+    	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
+    	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
+    	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
+    	at jdk.proxy2/jdk.proxy2.$Proxy328.testDownload(Unknown Source)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposeDetailsPageContractTest.lambda$contractScenarios$1(WebProducerPurposeDetailsPageContractTest.java:143)
+    	at org.assertj.core.api.SoftAssertionsProvider.assertSoftly(SoftAssertionsProvider.java:122)
+    	at org.assertj.core.api.SoftAssertions.assertSoftly(SoftAssertions.java:165)
+    	at it.pagopa.interop.suite.contract.WebProducerPurposeDetailsPageContractTest.lambda$contractScenarios$2(WebProducerPurposeDetailsPageContractTest.java:89)
+    Caused by: org.awaitility.core.ConditionTimeoutException: Lambda expression in it.pagopa.utils.async.PollingUtils expected the predicate to return <true> but it returned <false> for input of <true> within 5 minutes.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AbstractHamcrestCondition.await(AbstractHamcrestCondition.java:86)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:712)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:729)
+    	at it.pagopa.utils.async.PollingUtils.pollUntil(PollingUtils.java:48)
+    	... 10 more
+  procedure: 'Il test è stato rieseguito in locale ed è emerso che il pulsante di download effettivamente rimane disabilitato anche dopo 5 minuti. N.B. le asserzioni riguardanti il download sono successive.'
+  result: 'è stato verificato che il bug è stato già segnalato. Nessuna azione necessaria.'
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: WebSideNavContractTest::sideNavMustShowExpectedEntriesForAdmin::Side navigation for ADMIN shows the expected
+    sections, entries and hierarchy
+  error_log: |
+    java.lang.AssertionError: Mocking results {MOCKED=2, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    	at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    	at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.closeSession(BiDiNetworkMocking.java:263)
+    	at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:104)
+    	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:697)
+    	at it.frontend.e2e.framework.web.WebPresentationGateway.close(WebPresentationGateway.java:14)
+    	at it.pagopa.infrastructure.contract.browser.WebContractRuntimeCaseExecutor.execute(WebContractRuntimeCaseExecutor.java:55)
+    	at it.pagopa.infrastructure.contract.browser.WebContractInvocationBuilder$PageStageImpl.lambda$tests$0(WebContractInvocationBuilder.java:62)
+    	at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:51)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:436)
+    	at java.base/java.util.concurrent.ForkJoinTask.get(ForkJoinTask.java:979)
+    	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+    	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+    	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+    	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+    	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+    	Suppressed: java.lang.AssertionError: Mocking results {MOCKED=2, TRANSPORT_ERROR=1}; omitted entries=0; violations=1; missing required mocks=[]; first violations=[Entry[outcome=TRANSPORT_ERROR, method=GET, ruleId=null, detail=BiDi command failed or did not complete]]
+    		at it.frontend.e2e.framework.web.mocking.MockingEngine.verify(MockingEngine.java:188)
+    		at it.frontend.e2e.framework.web.mocking.transport.BiDiNetworkMocking.verifyClosed(BiDiNetworkMocking.java:93)
+    		at it.frontend.e2e.framework.web.adapter.selenium.operations.BiDiBrowserOperations.close(BiDiBrowserOperations.java:100)
+    		at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.close(SeleniumApiAdapter.java:697)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockTestContext.close(ApiMockTestContext.java:118)
+    		at it.pagopa.infrastructure.suit.mocking.ApiMockExtension.interceptDynamicTest(ApiMockExtension.java:54)
+    		... 8 more
+  procedure: 'Il test è stato rieseguito in locale ma senza riscontrare nessun problema.'
+  result: 'Test passed'
+  link_prod_bug: ''
+  link_suite_bug: ''
