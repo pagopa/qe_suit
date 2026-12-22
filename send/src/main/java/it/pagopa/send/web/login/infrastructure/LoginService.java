@@ -19,6 +19,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
+import java.net.URI;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
 
 /**
  * Azioni di login sul browser: nessun servizio esterno coinvolto, solo interazione con le pagine.
@@ -95,8 +99,8 @@ public class LoginService {
     // Il cookie vale per un solo portale: va scritto per ciascuno di quelli in cui il login atterra.
     private void acceptCookiesInAdvance(String... baseUrlProperties) {
         for (String baseUrlProperty : baseUrlProperties) {
-            String domain = OneTrustBanner.consentCookieDomain(environment.getRequiredProperty(baseUrlProperty));
-            uiGateway.setCookie(domain, OneTrustBanner.CONSENT_COOKIE, OneTrustBanner.consentCookieValue());
+            String domain = URI.create(environment.getRequiredProperty(baseUrlProperty)).getHost();
+            uiGateway.setCookie(domain, OneTrustBanner.CONSENT_COOKIE, Instant.now().truncatedTo(ChronoUnit.MILLIS).toString());
         }
     }
 

@@ -13,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Slf4j
 @Component
@@ -59,8 +61,8 @@ public class AuthenticatedLocatableCapabilityImpl extends LocatableCapabilityImp
         String sessionPayload = buildSessionPayload(currentUser, sessionToken);
 
         // consenso ai cookie già dato, prima che la pagina si apra: il banner OneTrust non compare e non ne copre i comandi
-        adapter.setCookie(OneTrustBanner.consentCookieDomain(targetUrl.getUrl()), OneTrustBanner.CONSENT_COOKIE,
-                OneTrustBanner.consentCookieValue());
+        adapter.setCookie(URI.create(targetUrl.getUrl()).getHost(), OneTrustBanner.CONSENT_COOKIE,
+                Instant.now().truncatedTo(ChronoUnit.MILLIS).toString());
 
         // Il sessionStorage è legato all'origin corrente. Se il browser non è sul portale,
         // il payload verrebbe scritto sull'origin sbagliato.
