@@ -22,14 +22,14 @@ public final class ApiMockTestContext implements AutoCloseable {
     private MockConfiguration configuration;
     private boolean closed;
 
-    private ApiMockTestContext(Class<? extends ApiMockScenario> scenario, boolean factoryGuard, boolean dynamicChild) {
+    private ApiMockTestContext(Class<? extends ApiMockScenario> scenario, boolean factoryGuard, boolean jupiterScope) {
         java.util.Objects.requireNonNull(scenario, "Mock scenario is required");
         previous = CURRENT.get();
-        // Jupiter may execute a child of another factory on this worker while its own
-        // factory waits for dynamic tests (ForkJoinPool work stealing). The guard owns no
-        // browser or configuration; the child's scenario comes from its ExtensionContext.
-        // Suspend only a factory guard and restore it on close, never an active leaf scope.
-        if (previous != null && !(dynamicChild && previous.factoryGuard)) {
+        // A ForkJoin worker waiting for dynamic children can run another Jupiter task.
+        // A factory guard owns no browser or configuration. Only extension-managed
+        // Jupiter scopes may suspend it; the new scenario comes from their ExtensionContext.
+        // Keep manual/Cucumber opens and nesting over active leaf scopes fail-closed.
+        if (previous != null && !(jupiterScope && previous.factoryGuard)) {
             throw new IllegalStateException("An API mock test context is already active"
                     + " (active scenario: " + previous.scenario.getName()
                     + ", factory guard: " + previous.factoryGuard
@@ -47,7 +47,12 @@ public final class ApiMockTestContext implements AutoCloseable {
     }
 
     static ApiMockTestContext factory(Class<? extends ApiMockScenario> scenario) {
-        return new ApiMockTestContext(scenario, true, false);
+        return new ApiMockTestContext(scenario, true, true);
+    }
+
+    /** Only the Jupiter extension may open a regular test over a suspended factory guard. */
+    static ApiMockTestContext junitTest(Class<? extends ApiMockScenario> scenario) {
+        return new ApiMockTestContext(scenario, false, true);
     }
 
     static ApiMockTestContext dynamicChild(Class<? extends ApiMockScenario> scenario) {

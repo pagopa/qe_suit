@@ -76,9 +76,66 @@ class ApiMockExtensionIntegrationTest {
                         assertEquals("no-delete", config.forbidden().get(0).id());
                     })));
         }
+
+        @ApiMock(ApiMockTestContextTest.FixtureMock.class)
+        @Test void regularResponse() {
+            fakeBrowser(false, config -> assertEquals("fixture", config.mocks().get(0).id()));
+        }
     }
 
-    @Test void concurrentFactoriesKeepEachChildScenarioAndCloseEveryBrowser() {
+    static class FactoryOnSuspendedGuard {
+        @ApiMock(ApiMockTestContextTest.ForbiddenOnlyMock.class)
+        @TestFactory Stream<DynamicTest> factory() {
+            assertThrows(IllegalStateException.class, () -> fakeBrowser(false));
+            return Stream.of(DynamicTest.dynamicTest("foreign factory child", () ->
+                    fakeBrowser(false, config -> {
+                        assertTrue(config.mocks().isEmpty());
+                        assertEquals("no-delete", config.forbidden().get(0).id());
+                    })));
+        }
+    }
+
+    static class RegularTestOnSuspendedGuard {
+        @ApiMock(ApiMockTestContextTest.ForbiddenOnlyMock.class)
+        @Test void regular() {
+            fakeBrowser(false, config -> {
+                assertTrue(config.mocks().isEmpty());
+                assertEquals("no-delete", config.forbidden().get(0).id());
+            });
+        }
+    }
+
+    private static void runJupiterWithSuspendedFactoryGuard(Class<?> fixture) {
+        CREATED.set(0); CLOSED.set(0);
+        // Force the re-entry precondition deterministically: a JUnit runner thread already
+        // owns an unrelated factory guard. Use the real Launcher/extension callbacks, but
+        // no parallel scheduling here: relying on work stealing would make this regression flaky.
+        try (var guard = ApiMockTestContext.factory(ApiMockTestContextTest.FixtureMock.class)) {
+            var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(fixture))
+                    .configurationParameter("junit.jupiter.execution.parallel.enabled", "false")
+                    .build();
+            var listener = new SummaryGeneratingListener();
+            LauncherFactory.create().execute(request, listener);
+            var summary = listener.getSummary();
+            assertEquals(0, summary.getTotalFailureCount(), summary.getFailures().toString());
+            assertEquals(1, summary.getTestsSucceededCount(), summary.getFailures().toString());
+            assertEquals(1, CREATED.get());
+            assertEquals(1, CLOSED.get());
+            assertTrue(ApiMockTestContext.isActive());
+            assertThrows(IllegalStateException.class, () -> fakeBrowser(false));
+        }
+        assertFalse(ApiMockTestContext.isActive());
+    }
+
+    @Test void factoryLifecycleCanRunOverAnUnrelatedFactoryGuard() {
+        runJupiterWithSuspendedFactoryGuard(FactoryOnSuspendedGuard.class);
+    }
+
+    @Test void regularTestLifecycleCanRunOverAnUnrelatedFactoryGuard() {
+        runJupiterWithSuspendedFactoryGuard(RegularTestOnSuspendedGuard.class);
+    }
+
+    @Test void concurrentFactoriesAndRegularTestsKeepEachScenarioAndCloseEveryBrowser() {
         CREATED.set(0); CLOSED.set(0);
         var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(ParallelFactories.class))
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "true")
@@ -89,11 +146,11 @@ class ApiMockExtensionIntegrationTest {
         var listener = new SummaryGeneratingListener();
         LauncherFactory.create().execute(request, listener);
         var summary = listener.getSummary();
-        assertEquals(16, summary.getTestsFoundCount());
-        assertEquals(16, summary.getTestsSucceededCount(), summary.getFailures().toString());
+        assertEquals(17, summary.getTestsFoundCount());
+        assertEquals(17, summary.getTestsSucceededCount(), summary.getFailures().toString());
         assertEquals(0, summary.getTotalFailureCount(), summary.getFailures().toString());
-        assertEquals(16, CREATED.get());
-        assertEquals(16, CLOSED.get());
+        assertEquals(17, CREATED.get());
+        assertEquals(17, CLOSED.get());
     }
 
     @Test void annotationScopesRegularAndDynamicTestsAndFailsOnCleanupOrUnusedMock() {
