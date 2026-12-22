@@ -35,10 +35,14 @@ public class DashboardMonitoringMock extends DashboardNavigationMock {
     }
 
     protected void descriptorSupport(ApiMockBuilder mock) {
+        descriptorSupport(mock, Tenant.PAGO_PA, TenantKind.GSP);
+    }
+
+    protected void descriptorSupport(ApiMockBuilder mock, Tenant owner, TenantKind ownerKind) {
         var service = eservice(SERVICE);
         var descriptors = monitoringDescriptors();
         var producer = new ProducerDescriptorEServiceProducer()
-                .id(Tenant.PAGO_PA.getOrganizationId()).tenantKind(TenantKind.GSP);
+                .id(owner.getOrganizationId()).tenantKind(ownerKind);
         var eservice = new ProducerDescriptorEService()
                 .id(service.getId()).name(service.getName()).description("Anagrafe QA")
                 .producer(producer).technology(EServiceTechnology.REST).mode(EServiceMode.DELIVER)
