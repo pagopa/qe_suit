@@ -7552,7 +7552,14 @@ ko:
     	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.invoke(DefaultBinderInvocationHandler.java:55)
     	at jdk.proxy2/jdk.proxy2.$Proxy322.assertLoaded(Unknown Source)
     	at it.pagopa.interop.suite.contract.WebAgreementRequestPaginationContractTest.lambda$highOffsetScenario$2(WebAgreementRequestPaginationContractTest.java:99)
-  procedure: ''
-  result: ''
+  procedure: |
+    Ispezionato lo stack trace del test WebAgreementRequestPaginationContractTest::shouldShowPaginationNavbarRegardlessOfOffset
+    e verificata la videata mostrata dal portale nella pagina "Richieste di fruizione inviate" navigando con limit=10 e offset=1000.
+  result: |
+    Il test fallisce perché AgreementRequestPage.assertLoaded() invoca AgreementRequestTable.assertLoaded() aspettandosi
+    le intestazioni della tabella anche con offset elevato (limit=10, offset=1000). In questa condizione il frontend mostra
+    lo stato vuoto ("0 risultati" e "Questa ricerca non ha prodotto risultati") senza tabella. Il test va adeguato per
+    differenziare l'attesa di caricamento tra offset con risultati e offset elevato (verificando titolo, messaggio di stato
+    vuoto e navbar di paginazione senza richiedere la tabella).
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20381'
