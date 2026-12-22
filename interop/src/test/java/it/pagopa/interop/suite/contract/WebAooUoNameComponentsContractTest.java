@@ -918,40 +918,53 @@ public class WebAooUoNameComponentsContractTest {
                         )
                 ));
     }
+
+    @TestFactory
+    @DisplayName("Verifica icona info per attributo esteso da ente principale")
+    Stream<DynamicTest> extendedAttributeInfoIconForAooUoContractTests() {
+        Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
+        String ipaAttributeName = "Ministero dell'Interno";
+
+        return webContractValidator
+                .as(User.getTenantAdmin(mainTenant), mainTenant)
+                .on(TenantDataAndAttributesPage.class)
+                .tests(Stream.of(
+                        new WebScenario<>("Verifica icona info per attributo esteso da ente principale",
                                 page -> {
-                                    page.openArchivingConfirmationDialog();
                                 },
                                 page -> {
-                                    // Verifica creatore nel footer nome composto su 2 righe
-                                    org.junit.jupiter.api.Assertions.fail("Verifica modale non ancora implementata");
-                                    String subunitName = "Nome della AOO / UO";
-                                    Assertions.assertThat(
-                                            page.archivingConfirmationDialog().messageContent().read()
-                                    ).as("Messaggio della conferma di richiesta di archiviazione")
-                                            .contains(subunitName);
+                                    TenantDataAndAttributesPage.CertifiedAttributeItem attribute =
+                                            page.certifiedAttributeItems().stream()
+                                            .filter(item -> ipaAttributeName.equals(item.name().read()))
+                                            .findFirst()
+                                            .orElseThrow(() -> new AssertionError("Attributo certificato " + ipaAttributeName + " non trovato"));
+                                    Assertions.assertThat(attribute.extendedAttributeInfoIcon().exists(FindPolicy.PRESENT))
+                                            .as("Icona info attributo esteso per " + ipaAttributeName)
+                                            .isTrue();
                                 }
                         )
                 ));
     }
 
     @TestFactory
-    @DisplayName("Verifica badge attributo esteso IPA per AOO e UO")
+    @DisplayName("Verifica badge per attributo esteso a sub unità")
     Stream<DynamicTest> extendedAttributeBadgeForAooUoContractTests() {
-        Tenant tenant = Tenant.COMUNE_DI_POZZALLO; // TODO Data preparation con AOO e UO
-        String ipaAttributeName = "IPA-1"; // TODO Data preparation scoprire quale sarà il nome esatto
+        Tenant subTenant = Tenant.COMANDO_VVF_DI_RIETI;
+        String ipaAttributeName = "Ministero dell'Interno";
+
         return webContractValidator
-                .as(User.getTenantAdmin(tenant), tenant)
+                .as(User.getTenantAdmin(subTenant), subTenant)
                 .on(TenantDataAndAttributesPage.class)
                 .tests(Stream.of(
-                        new WebScenario<>("Verifica badge attributo esteso IPA per AOO e UO",
+                        new WebScenario<>("Verifica badge per attributo esteso a sub unità",
                                 page -> {
                                 },
                                 page -> {
-                                    org.junit.jupiter.api.Assertions.fail("Verifica badge non ancora implementata");
-                                    var attribute = page.certifiedAttributeItems().stream()
-                                            .filter(item -> ipaAttributeName.equals(item.name().read()))
-                                            .findFirst()
-                                            .orElseThrow(() -> new AssertionError("Attributo certificato " + ipaAttributeName + " non trovato"));
+                                    TenantDataAndAttributesPage.CertifiedAttributeItem attribute =
+                                            page.certifiedAttributeItems().stream()
+                                                    .filter(item -> ipaAttributeName.equals(item.name().read()))
+                                                    .findFirst()
+                                                    .orElseThrow(() -> new AssertionError("Attributo certificato " + ipaAttributeName + " non trovato"));
                                     Assertions.assertThat(attribute.extendedAttributeBadge().exists(FindPolicy.PRESENT))
                                             .as("Badge Attributo esteso per " + ipaAttributeName)
                                             .isTrue();
