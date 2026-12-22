@@ -689,6 +689,34 @@
                         </configuration>
                     </execution>
 
+                    <!-- pn-io-connector webhook API External -->
+                    <execution>
+                        <id>generate-io-connector-webhook-client</id>
+                        <goals><goal>generate</goal></goals>
+                        <phase>process-resources</phase>
+                        <configuration>
+                            <inputSpec>https://raw.githubusercontent.com/pagopa/pn-io-connector/904416fc2ee0040b7e7a6d930ebab6ffea49216e/docs/openapi/pn-io-connector-webhook-external.yaml</inputSpec>
+                            <generatorName>java</generatorName>
+                            <library>rest-assured</library>
+                            <generateApiTests>false</generateApiTests>
+                            <generateModelTests>false</generateModelTests>
+                            <skipValidateSpec>true</skipValidateSpec>
+                            <configOptions>
+                                <apiPackage>it.pagopa.send.generated.openapi.clients.ioconnectorwebhook.api</apiPackage>
+                                <modelPackage>it.pagopa.send.generated.openapi.clients.ioconnectorwebhook.model</modelPackage>
+                                <dateLibrary>java8</dateLibrary>
+                                <useJakartaEe>true</useJakartaEe>
+                                <annotationLibrary>none</annotationLibrary>
+                                <documentationProvider>source</documentationProvider>
+                                <openApiNullable>false</openApiNullable>
+                                <useAbstractionForFiles>true</useAbstractionForFiles>
+                                <useBeanValidation>false</useBeanValidation>
+                                <serializableModel>true</serializableModel>
+                                <serializationLibrary>jackson</serializationLibrary>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+
                     <!-- pn-stream API legacy (B2B avanzamento notifiche v1.0, v2.3-v2.9): package dedicato,
                          ApiClient, StreamsApi ed EventsApi hanno gli stessi nomi del client v3.0 -->
                     <execution>

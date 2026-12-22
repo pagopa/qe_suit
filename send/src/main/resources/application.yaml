@@ -66,6 +66,21 @@ national-registries:
     base-url: ${delivery.tunnel.url}
 
 # ============================================================================
+# Pn IO Connector - webhook pubblico eventi IO (PN-22516, QA-20157)
+# ============================================================================
+# Default vuoti: IoConnectorWebhookRequestSpecFactory e' un @Component e senza questi valori il contesto Spring
+# di ogni test non partirebbe. Le variabili d'ambiente hanno la precedenza sui valori dei file yaml.
+#  - base-url: solo https://<ApiDnsName>, il path /io-connector/webhook/{serviceId} e' gia' nel client generato
+#  - service-id: serviceId di test con webhookEnabled=true in IoConnectorServiceConfiguration (SSM)
+#  - secret: whsec_ del serviceId, MAI in chiaro qui. In locale: secrets/application-secrets-<env>.yaml.
+#    In pipeline: variabile d'ambiente IO_CONNECTOR_WEBHOOK_SECRET (da secret GitHub).
+io-connector:
+  webhook:
+    base-url: ${IO_CONNECTOR_WEBHOOK_BASE_URL:}
+    service-id: ${IO_CONNECTOR_WEBHOOK_SERVICE_ID:}
+    secret: ${IO_CONNECTOR_WEBHOOK_SECRET:}
+
+# ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults
 # ============================================================================
 combo:
