@@ -72,7 +72,7 @@ public interface NotificationDetailPGPage extends Page {
 
     // nome del primo documento allegato: il titolo o, se manca, il nome del file
     @XPath("(//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"])[1]")
-    Readable<String> firstDocument();
+    Button firstDocument();
 
     @XPath("//*[@data-testid=\"NotificationDetailTimeline\"]//h2")
     Readable<String> statusTitle();

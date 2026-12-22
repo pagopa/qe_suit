@@ -72,6 +72,11 @@ public interface NotificationTimelinePFPage extends Page {
     @XPath("//*[@role=\"alert\"][starts-with(@aria-label,\"Documento non disponibile\")]//button")
     Button documentUnavailableAlertCloseButton();
 
+    // attestazione di avvenuto accesso del destinatario: il testo che contiene il link cita l'avvenuto accesso
+    // ("...download dell'attestazione di avvenuto accesso." nel portale SEND, nell'etichetta del link altrimenti)
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][contains(normalize-space(..),\"avvenuto accesso\")]")
+    Button recipientAccessLegalFact();
+
     @Override
     default void assertLoaded() {
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della notifica SEND"));
