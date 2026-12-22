@@ -1,12 +1,15 @@
 package it.pagopa.send.common.infrastructure.contract;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import it.pagopa.infrastructure.fuzzing.*;
 
 import java.util.List;
 
 public final class SendFuzzingProfile implements FuzzingProfile {
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper()
+            .findAndRegisterModules()
+            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     private final NullAndMissingRule nullAndMissingRule = new NullAndMissingRule();
     private final ScalarRule scalarRule = new ScalarRule();
 

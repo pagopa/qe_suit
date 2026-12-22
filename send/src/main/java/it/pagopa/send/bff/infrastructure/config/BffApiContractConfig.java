@@ -40,7 +40,7 @@ public class BffApiContractConfig {
     }
 
     @Bean
-    SendHttpContractValidator sendHttpContractValidator(
+    SendHttpContractValidator bffHttpContractValidator(
             @Qualifier("bffApiContract") HttpContractValidator bffApiContract,
             CurrentUserSession currentUserSession,
             UserProvider userProvider

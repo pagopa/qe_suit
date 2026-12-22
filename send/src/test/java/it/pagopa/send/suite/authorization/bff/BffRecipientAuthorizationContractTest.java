@@ -6,9 +6,9 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
@@ -33,11 +33,10 @@ import java.util.stream.Stream;
         classes = {TestBootApp.class, JunitContextConfig.class, BffApiContractConfig.class},
         // `include` e non `spring.profiles.active`: il profilo `junit` attiva JunitContextConfig
         // aggiungendosi a quello d'ambiente (`test`), che porta le property come
-        // `delivery.api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
+        // `api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffRecipientAuthorizationContractTest {
 
     /** Utenze fuori dalla platea destinatario. */
@@ -55,6 +54,14 @@ public class BffRecipientAuthorizationContractTest {
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator validator;
+
+    public BffRecipientAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator validator
+    ) {
+        this.apiClient = apiClient;
+        this.validator = validator;
+    }
 
     /** {@code NotificationReceived}: 8 endpoint, di cui 6 condivisi tra PF e PG. */
     @TestFactory

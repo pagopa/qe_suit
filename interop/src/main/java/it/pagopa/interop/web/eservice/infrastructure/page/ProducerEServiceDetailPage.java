@@ -3,15 +3,15 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Dialog;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceEntryRequirementsPanel;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceGeneralInfoPanel;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.producer_detail.ProducerEServiceTechnicalSpecsPanel;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
@@ -20,7 +20,7 @@ import java.util.List;
 public interface ProducerEServiceDetailPage extends Page {
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
     Breadcrumbs breadcrumbs();
 
@@ -52,7 +52,7 @@ public interface ProducerEServiceDetailPage extends Page {
     @XPath("//div[@role='dialog' and .//*[normalize-space(.)='Conferma clonazione e-service']]")
     Dialog duplicationConfirmationDialog();
 
-    EServiceDraftEditPage duplicatedEServicePage();
+    EServiceEditPage duplicatedEServicePage();
 
     default void duplicateEService() {
         actionsMenuButton().click();
@@ -78,22 +78,66 @@ public interface ProducerEServiceDetailPage extends Page {
     @XPath("//main[not(//div[contains(@class, 'MuiSnackbar-root')]//div[contains(@class, 'MuiAlert-standardError') or contains(@class, 'MuiAlert-outlinedError')])]")
     Snackbar noErrorSnackbar();
 
-    @XPath(".//p[normalize-space()='Elenco documenti']/parent::div/following-sibling::div//button")
-    Button apiSpecsDownloadButton();
+    //----------REDESIGN DETTAGLIO EROGATORE---------
+    String TAB_GENERAL_INFO = "Informazioni generali";
+    String TAB_TECHNICAL_SPECS = "Specifiche tecniche";
+    String TAB_ENTRY_REQUIREMENTS = "Requisiti di accesso";
+    String BTN_SUSPEND_VERSION = "Sospendi versione";
+    String BTN_CREATE_NEW_VERSION = "Crea nuova versione";
+    String BTN_CANCEL_ARCHIVING = "Annulla archiviazione e-service";
 
-    @XPath(".//p[normalize-space()='Elenco documenti']/parent::div/following-sibling::div//button")
-    List<Button> documentationDownloadButtons();
+    // Stato della versione nell'header (es. "attiva", "sospeso")
+    @XPath("(.//*[contains(@class, 'MuiChip-root')])[1]")
+    Chip versionStateChip();
 
-    @XPath(".//p[normalize-space()='Interfaccia di callback']/parent::div/following-sibling::div//button")
-    Button callbackDownloadButton();
+    @XPath(".//button[normalize-space()='" + BTN_SUSPEND_VERSION + "']")
+    Button suspendVersionButton();
+
+    @XPath(".//button[normalize-space()='" + BTN_CREATE_NEW_VERSION + "']")
+    Button createNewVersionButton();
+
+    @XPath(".//button[normalize-space()='" + BTN_CANCEL_ARCHIVING + "']")
+    Button cancelArchivingButton();
+
+    @XPath(".//button[@role='tab']")
+    List<Tabs.Tab> tabs();
+
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_GENERAL_INFO + "']")
+    Tabs.Tab generalInfoTab();
+
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_TECHNICAL_SPECS + "']")
+    Tabs.Tab technicalSpecsTab();
+
+    @XPath(".//button[@role='tab'][normalize-space()='" + TAB_ENTRY_REQUIREMENTS + "']")
+    Tabs.Tab entryRequirementsTab();
+
+    // Pannello della tab attiva (i pannelli nascosti hanno l'attributo hidden)
+    @XPath(".//div[@role='tabpanel'][not(@hidden)]")
+    ProducerEServiceGeneralInfoPanel generalInfoPanel();
+
+    @XPath(".//div[@role='tabpanel'][not(@hidden)]")
+    ProducerEServiceTechnicalSpecsPanel technicalSpecsPanel();
+
+    @XPath(".//div[@role='tabpanel'][not(@hidden)]")
+    ProducerEServiceEntryRequirementsPanel entryRequirementsPanel();
+
+    default void openTechnicalSpecsTab() {
+        technicalSpecsTab().click();
+    }
+
+    default void openEntryRequirementsTab() {
+        entryRequirementsTab().click();
+    }
 
     @Override
     default void assertLoaded() {
-        Assertions.assertThat(breadcrumbs().items().stream().map(Readable::read).toList())
-                .as("Breadcrumbs")
-                .containsExactly("Erogazione", "I miei e-service", "Visualizza e-service");
-        pageTitle().readAndAssert(name -> Assertions.assertThat(name)
-                .as("Page title is not blank")
-                .isNotBlank());
+        PollingUtils.pollUntil(
+                () -> {
+                    String name = pageTitle().read();
+                    return name != null && !name.isBlank();
+                },
+                Boolean::booleanValue,
+                "Producer e-service detail page title did not load within the expected time"
+        );
     }
 }

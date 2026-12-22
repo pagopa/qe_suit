@@ -4,6 +4,7 @@ import it.pagopa.infrastructure.template.RestClient;
 import it.pagopa.infrastructure.template.action.TestChain;
 import it.pagopa.infrastructure.template.action.TestChainFactory;
 import it.pagopa.send.generated.openapi.clients.bff.api.NotificationSentApi;
+import it.pagopa.send.generated.openapi.clients.bff.model.BffDocumentDownloadMetadataResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffFullNotificationV1;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffLegalNotificationsResponse;
 import it.pagopa.send.generated.openapi.clients.bff.model.BffNotificationTimelineResponse;
@@ -46,6 +47,30 @@ public class LegalNotificationRestClient extends RestClient {
         );
     }
 
+    /** Documento della notifica per indice (es. l'atto: {@code ATTACHMENT}). */
+    public TestChain<BffDocumentDownloadMetadataResponse> downloadDocument(String iun, String documentType, int documentIdx) {
+        return execute(
+                () -> notificationSentApi.getSentNotificationDocumentV1()
+                        .iunPath(iun)
+                        .documentTypePath(documentType)
+                        .documentIdxQuery(documentIdx)
+                        .execute(Function.identity()),
+                BffDocumentDownloadMetadataResponse.class
+        );
+    }
+
+    /** Documento della notifica per id (es. l'avviso di avvenuta ricezione: {@code AAR}; un'attestazione: {@code LEGAL_FACT}). */
+    public TestChain<BffDocumentDownloadMetadataResponse> downloadDocumentById(String iun, String documentType, String documentId) {
+        return execute(
+                () -> notificationSentApi.getSentNotificationDocumentV1()
+                        .iunPath(iun)
+                        .documentTypePath(documentType)
+                        .documentIdQuery(documentId)
+                        .execute(Function.identity()),
+                BffDocumentDownloadMetadataResponse.class
+        );
+    }
+
     public TestChain<BffNotificationTimelineResponse> readTimeline(String iun) {
         return execute(
                 () -> notificationSentApi.getSentNotificationTimelineV1().iunPath(iun).execute(Function.identity()),
@@ -61,6 +86,7 @@ public class LegalNotificationRestClient extends RestClient {
                         .recipientIdQuery(overrides.get("recipientId"))
                         .startDateQuery(overrides.get("startDate"))
                         .endDateQuery(overrides.get("endDate"))
+                        .sizeQuery(overrides.get("size"))
                         .execute(Function.identity()),
                 BffLegalNotificationsResponse.class
         );

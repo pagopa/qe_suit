@@ -5,7 +5,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
+import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.interop.web.eservice.infrastructure.page.EServicePublishThankYouPage;
+import it.pagopa.interop.web.eservice.infrastructure.page.component.PublishEServiceDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.EServiceSummaryCard;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.GeneralInfoCard;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary.ThresholdsAttributesCard;
@@ -18,7 +20,6 @@ import java.util.List;
 @Url("${interop.web.base-url}/erogazione/e-service/${eserviceId}/${descriptorId}/modifica/riepilogo")
 public interface ProducerEServiceSummaryPage extends Page {
 
-    String BTN_BACK_ESERVICE = "Torna agli e-service";
     String STATUS_DRAFT = "in bozza";
     String CARD_GENERAL_INFO = "Informazioni generali";
     String CARD_THRESHOLDS_ATTRIBUTES = "Soglie e attributi";
@@ -28,10 +29,8 @@ public interface ProducerEServiceSummaryPage extends Page {
     String BTN_EDIT_DRAFT = "Modifica bozza";
     String BTN_PUBLISH = "Pubblica";
 
-    @XPath("//a[contains(., '" + BTN_BACK_ESERVICE + "')]")
-    Button backToEServicesButton();
-
-    Breadcrumbs breadcrumbs();
+    @XPath(".//a[contains(@class, 'MuiButton') and normalize-space()='Esci']")
+    Link exitLink();
 
     @XPath("//h1")
     Label pageTitle();
@@ -70,6 +69,11 @@ public interface ProducerEServiceSummaryPage extends Page {
 
     @XPath("//button[contains(., '" + BTN_PUBLISH + "')]")
     Button publishButton();
+
+    @XPath("//div[@role='dialog']")
+    PublishEServiceDialog publishConfirmationDialog();
+
+    EServicePublishThankYouPage publishThankYouPage();
 
     @Override
     default void assertLoaded() {

@@ -8,6 +8,7 @@ import it.frontend.e2e.framework.web.model.location.Url;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.*;
+import org.openqa.selenium.chromium.HasCdp;
 import org.openqa.selenium.interactions.Interactive;
 
 import java.util.List;
@@ -177,5 +178,20 @@ class SeleniumApiAdapterTest {
 
         verify(driver).navigate();
         verify(navigation).refresh();
+    }
+
+    @Test
+    @DisplayName("setCookie scrive via CDP un cookie di dominio")
+    void shouldSetDomainCookieThroughCdp() {
+        WebDriver driver = mock(WebDriver.class, withSettings().extraInterfaces(HasCdp.class));
+
+        new SeleniumApiAdapter(driver).setCookie("portal.example.test", "consent", "2026-12-11T08:00:00.000Z");
+
+        verify((HasCdp) driver).executeCdpCommand("Network.setCookie", Map.of(
+                "name", "consent",
+                "value", "2026-12-11T08:00:00.000Z",
+                "domain", ".portal.example.test",
+                "path", "/",
+                "secure", true));
     }
 }

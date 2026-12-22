@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati degli e-service
   Come erogatore proprietario
   Voglio modificare nome e descrizione di un e-service indipendentemente dallo stato dei descrittori
@@ -54,6 +55,7 @@ Feature: Modifica dei metadati degli e-service
       # | archiviata | nome        | Servizio anagrafico aggiornato      |
 
   @work-item:QA-19036
+  @producer-delegation-settings
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [ESERVICE_METADATA_1b] Modifica di un singolo metadato con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato in attesa di approvazione,
@@ -74,6 +76,7 @@ Feature: Modifica dei metadati degli e-service
     Then l'e-service "ES-1" presenta i metadati richiesti e conserva quelli non modificati, le versioni, gli stati e le configurazioni dei descrittori
 
   @work-item:QA-19036 @m2m
+  @producer-delegation-settings
   @channel:Given=BFF,When=M2M,Then=BFF
   Scenario: [ESERVICE_METADATA_1b_M2M] Modifica di un singolo metadato con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato in attesa di approvazione,
@@ -216,6 +219,7 @@ Feature: Modifica dei metadati degli e-service
       # | archiviata |
 
   @work-item:QA-19036
+  @producer-delegation-settings
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario: [ESERVICE_METADATA_2b] - Modifica congiunta dei metadati con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato previsto,
@@ -237,6 +241,7 @@ Feature: Modifica dei metadati degli e-service
     Then l'e-service "ES-1" presenta i metadati richiesti e conserva quelli non modificati, le versioni, gli stati e le configurazioni dei descrittori
 
   @work-item:QA-19036 @m2m
+  @producer-delegation-settings
   @channel:Given=BFF,When=M2M,Then=BFF
   Scenario: [ESERVICE_METADATA_2b_M2M] - Modifica congiunta dei metadati con lo stato del descrittore in attesa di approvazione.
   Dato un e-service non derivato da template con un descrittore nello stato previsto,
@@ -349,16 +354,16 @@ Feature: Modifica dei metadati degli e-service
     Then la modifica dei metadati dell'e-service "ES-1" viene rifiutata per <errore>
 
     Examples:
-      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore                       |
-      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA                 |
-      | nome   | Servizio anagrafico aggiornato | technology            | REST               | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | OUT_OF_DRAFT_OPERATION_FIELD |
+      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore       |
+      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | REST               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | INVALID_DATA |
 
   @work-item:QA-19036 @m2m
   @channel:Given=BFF,When=M2M,Then=BFF
@@ -378,16 +383,16 @@ Feature: Modifica dei metadati degli e-service
     Then la modifica dei metadati dell'e-service "ES-1" viene rifiutata per <errore>
 
     Examples:
-      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore                       |
-      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA                 |
-      | nome   | Servizio anagrafico aggiornato | technology            | REST               | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | OUT_OF_DRAFT_OPERATION_FIELD |
-      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | OUT_OF_DRAFT_OPERATION_FIELD |
+      | campo1 | valore_ammesso                 | campo2                | valore_non_ammesso | errore       |
+      | nome   | Servizio anagrafico aggiornato | descrizione           | desc               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | REST               | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | technology            | %last-used         | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | mode                  | DELIVER            | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | signalHubEnabled      | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | consumerDelegable     | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | clientAccessDelegable | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | handlePersonalData    | false              | INVALID_DATA |
+      | nome   | Servizio anagrafico aggiornato | asyncExchange         | false              | INVALID_DATA |
 
   @work-item:QA-19036
   @channel:Given=BFF,When=BFF,Then=BFF
@@ -474,6 +479,7 @@ Feature: Modifica dei metadati degli e-service
       | Comune di Milano   | M2M       |
 
   @work-item:QA-19036
+  @producer-delegation-settings
   @channel:Given=BFF,When=BFF,Then=BFF
   Scenario Outline: [ESERVICE_METADATA_AUTHORIZATION_2] - Rispetto della titolarità e delle deleghe sulle risorse delegabili
   Dato una risorsa delegabile con delega nello stato previsto,
@@ -498,6 +504,7 @@ Feature: Modifica dei metadati degli e-service
       | revocata                  |
 
   @work-item:QA-19036 @m2m
+  @producer-delegation-settings
   @channel:Given=BFF,When=M2M,Then=BFF
   Scenario Outline: [ESERVICE_METADATA_AUTHORIZATION_2_M2M] - Rispetto della titolarità e delle deleghe sulle risorse delegabili
   Dato una risorsa delegabile con delega nello stato previsto,

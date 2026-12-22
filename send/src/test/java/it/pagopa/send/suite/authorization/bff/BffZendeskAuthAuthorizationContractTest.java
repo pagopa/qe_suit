@@ -1,14 +1,14 @@
 package it.pagopa.send.suite.authorization.bff;
 
 import it.pagopa.send.TestBootApp;
-import it.pagopa.send.bff.infrastructure.config.ZendeskAuthClientConfig;
+import it.pagopa.send.bff.infrastructure.config.BffZendeskAuthClientConfig;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.zendeskauth.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
@@ -24,14 +24,13 @@ import java.util.stream.Stream;
  * elencate qui; metodo e URI effettivi sono nei log e nel messaggio di fallimento.
  */
 @SpringBootTest(
-        classes = {TestBootApp.class, JunitContextConfig.class, ZendeskAuthClientConfig.class},
+        classes = {TestBootApp.class, JunitContextConfig.class, BffZendeskAuthClientConfig.class},
         // `include` e non `spring.profiles.active`: il profilo `junit` attiva JunitContextConfig
         // aggiungendosi a quello d'ambiente (`test`), che porta le property come
         // `zendesk.api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffZendeskAuthAuthorizationContractTest {
 
     /** Utenze fuori dalla platea PF. */
@@ -42,6 +41,14 @@ public class BffZendeskAuthAuthorizationContractTest {
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator validator;
+
+    public BffZendeskAuthAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator validator
+    ) {
+        this.apiClient = apiClient;
+        this.validator = validator;
+    }
 
     /** {@code SupportRequest}: 1 endpoint, riservato alla PF. */
     @TestFactory

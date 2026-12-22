@@ -32,6 +32,18 @@ public class WebAdapterLoggingDecorator extends AbstractAdapterLoggingDecorator<
     }
 
     @Override
+    public void setCookie(String domain, String name, String value) {
+        logger.logDebug("Set cookie: " + name + " for domain: " + domain);
+        webAdapter.setCookie(domain, name, value);
+    }
+
+    @Override
+    public byte[] takeScreenshot() {
+        logger.logDebug("Take screenshot");
+        return webAdapter.takeScreenshot();
+    }
+
+    @Override
     public Optional<WebPresentationElement> findElement(XPathSelector selector, Gettable.FindPolicy findPolicy) {
         logger.logDebug("Find element by selector: " + selector + " with find policy: " + findPolicy);
         return webAdapter.findElement(selector, findPolicy);
@@ -83,5 +95,11 @@ public class WebAdapterLoggingDecorator extends AbstractAdapterLoggingDecorator<
     public void close() {
         logger.logDebug("Closing Browser");
         webAdapter.close();
+    }
+
+    @Override
+    public List<String> clickAndGetRequestUrls(XPathSelector selector) {
+        logger.logDebug("Click and collect request URLs by selector: " + selector);
+        return webAdapter.clickAndGetRequestUrls(selector);
     }
 }

@@ -1,8 +1,10 @@
 package it.pagopa.interop.common.purpose.application;
 
+import it.pagopa.infrastructure.context.InMemoryEntityStore;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
+import it.pagopa.interop.common.kernel.domain.EServiceRef;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
@@ -20,7 +22,8 @@ import static org.mockito.Mockito.*;
 
 class PurposeUseCaseTest {
     private final PurposeGateway gateway = mock(PurposeGateway.class);
-    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class));
+    private final InMemoryEntityStore entityStore = new InMemoryEntityStore();
+    private final PurposeUseCase useCase = new PurposeUseCase(gateway, mock(PurposeCommandFactory.class), entityStore);
     private final EServiceDescriptor published = EServiceDescriptor.builder().id(UUID.randomUUID())
             .version("1").state(EServiceDescriptorState.PUBLISHED).publishedAt(Instant.EPOCH)
             .dailyCallsPerConsumer(50).build();
@@ -35,14 +38,24 @@ class PurposeUseCaseTest {
             .purposeVersionState(PurposeVersionState.WAITING_FOR_APPROVAL).dailyCalls(51).build();
 
     @Test
-    void exceedsThePublishedConsumerThresholdByExactlyOneAndPreservesTheActiveVersion() {
-        Purpose expected = purpose.toBuilder().version(waiting).build();
-        when(gateway.updatePurposeDailyCalls(purpose.getRef(), 51)).thenReturn(expected);
+    void updatesDailyCallsBeyondTheLinkedEServicesPublishedThreshold() {
+        entityStore.upsert(eService);
+        when(gateway.updatePurposeDailyCalls(purpose.getRef(), 51)).thenReturn(purpose);
 
-        assertThat(useCase.updatePurposeDailyCallsEstimateBeyondThreshold(purpose, eService)).isSameAs(expected);
+        assertThat(useCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, 1))
+                .isSameAs(purpose);
 
         verify(gateway).updatePurposeDailyCalls(purpose.getRef(), 51);
         verifyNoMoreInteractions(gateway);
+    }
+
+    @Test
+    void failsBeforeUpdatingDailyCallsWhenTheLinkedEServiceIsMissing() {
+        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondConsumerThreshold(purpose, 1))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("No entity found for id: " + purpose.getEserviceId());
+
+        verifyNoInteractions(gateway);
     }
 
     @Test
@@ -113,30 +126,6 @@ class PurposeUseCaseTest {
     }
 
     @Test
-    void requiresAnActiveVersion() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose.toBuilder().clearVersions().build(), eService))
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("No active version");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
-    void rejectsAnExistingVersionWaitingForApproval() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose.toBuilder().version(waiting).build(), eService))
-                .isInstanceOf(IllegalStateException.class).hasMessageContaining("already has a version waiting");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
-    void rejectsAnUnrelatedEService() {
-        assertThatThrownBy(() -> useCase.updatePurposeDailyCallsEstimateBeyondThreshold(
-                purpose, eService.toBuilder().id(UUID.randomUUID()).build()))
-                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("does not belong");
-        verifyNoInteractions(gateway);
-    }
-
-    @Test
     void archivesTheRequestedPurposeVersion() {
         Purpose archived = purpose.toBuilder()
                 .version(active.toBuilder().purposeVersionState(PurposeVersionState.ARCHIVED).build())
@@ -146,6 +135,118 @@ class PurposeUseCaseTest {
         assertThat(useCase.archivePurpose(purpose, active)).isSameAs(archived);
 
         verify(gateway).archivePurpose(purpose.getRef(), active.getRef());
+        verifyNoMoreInteractions(gateway);
+    }
+
+    @Test
+    void attemptsCloningForTheSelectedPurposeAndItsOwnEService() {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(PurposeCloneCommand.class);
+        var eServiceRef = EServiceRef.of(purpose.getEserviceId());
+        when(commands.cloneCommand(eServiceRef)).thenReturn(command);
+
+        new PurposeUseCase(gateway, commands, entityStore).attemptPurposeCloning(purpose);
+
+        verify(commands).cloneCommand(eServiceRef);
+        verify(gateway).attemptPurposeCloning(purpose.getRef(), command);
+        verifyNoMoreInteractions(gateway, commands);
+    }
+
+    @Test
+    void attemptsSigningWithTheKnownMetadataVersionWithoutUsingThePositiveOperation() {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(SignRiskAnalysisCommand.class);
+        var current = purpose.toBuilder().metadataVersion(7).build();
+        when(commands.signRiskAnalysisCommand(7)).thenReturn(command);
+
+        new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisSigning(current);
+
+        verify(commands).signRiskAnalysisCommand(7);
+        verify(gateway).attemptRiskAnalysisSigning(current.getRef(), command);
+        verifyNoMoreInteractions(gateway, commands);
+    }
+
+    @Test
+    void refreshesMissingMetadataBeforeAttemptingSigning() {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(SignRiskAnalysisCommand.class);
+        when(gateway.getPurpose(purpose.getRef())).thenReturn(purpose.toBuilder().metadataVersion(8).build());
+        when(commands.signRiskAnalysisCommand(8)).thenReturn(command);
+
+        new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisSigning(purpose);
+
+        var order = inOrder(gateway, commands);
+        order.verify(gateway).getPurpose(purpose.getRef());
+        order.verify(commands).signRiskAnalysisCommand(8);
+        order.verify(gateway).attemptRiskAnalysisSigning(purpose.getRef(), command);
+        verifyNoMoreInteractions(gateway, commands);
+    }
+
+    @Test
+    void failsBeforeSigningIfMetadataRemainsUnavailable() {
+        var commands = mock(PurposeCommandFactory.class);
+        when(gateway.getPurpose(purpose.getRef())).thenReturn(purpose);
+
+        assertThatThrownBy(() -> new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisSigning(purpose))
+            .isInstanceOf(IllegalStateException.class).hasMessageContaining("Missing metadataVersion");
+
+        verify(gateway).getPurpose(purpose.getRef());
+        verifyNoMoreInteractions(gateway);
+        verifyNoInteractions(commands);
+    }
+
+    @Test
+    void positiveSigningUsesTheKnownMetadataVersionWithoutRefreshingIt() {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(SignRiskAnalysisCommand.class);
+        var current = purpose.toBuilder().metadataVersion(7).build();
+        when(commands.signRiskAnalysisCommand(7)).thenReturn(command);
+        when(gateway.signRiskAnalysis(current.getRef(), command)).thenReturn(current);
+
+        assertThat(new PurposeUseCase(gateway, commands, entityStore).signRiskAnalysisAndGetPurpose(current))
+                .isSameAs(current);
+
+        verify(commands).signRiskAnalysisCommand(7);
+        verify(gateway).signRiskAnalysis(current.getRef(), command);
+        verifyNoMoreInteractions(gateway);
+    }
+
+    @Test
+    void positiveSigningStillUsesThePositiveGatewayWithRefreshedMetadata() {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(SignRiskAnalysisCommand.class);
+        when(gateway.getPurpose(purpose.getRef())).thenReturn(purpose.toBuilder().metadataVersion(9).build());
+        when(commands.signRiskAnalysisCommand(9)).thenReturn(command);
+        when(gateway.signRiskAnalysis(purpose.getRef(), command)).thenReturn(purpose);
+
+        assertThat(new PurposeUseCase(gateway, commands, entityStore).signRiskAnalysisAndGetPurpose(purpose))
+                .isSameAs(purpose);
+
+        verify(gateway).getPurpose(purpose.getRef());
+        verify(gateway).signRiskAnalysis(purpose.getRef(), command);
+        verifyNoMoreInteractions(gateway);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Informazioni insufficienti", "Motivazione https://example.org"})
+    void attemptsRejectionWithTheExactReasonWithoutUsingThePositiveOperation(String reason) {
+        var commands = mock(PurposeCommandFactory.class);
+        var command = mock(RejectRiskAnalysisCommand.class);
+        when(commands.rejectRiskAnalysisCommand(reason)).thenReturn(command);
+
+        new PurposeUseCase(gateway, commands, entityStore).attemptRiskAnalysisRejection(purpose, reason);
+
+        verify(commands).rejectRiskAnalysisCommand(reason);
+        verify(gateway).attemptRiskAnalysisRejection(purpose.getRef(), command);
+        verifyNoMoreInteractions(gateway, commands);
+    }
+
+    @Test
+    void delegatesTheRiskAnalysisAnswerUpdateAttemptForTheExistingPurpose() {
+        useCase.attemptUpdateWithRiskAnalysisFreeTextAnswer(purpose, "Reason https://example.org");
+
+        verify(gateway).attemptUpdateWithRiskAnalysisFreeTextAnswer(
+                purpose.getRef(), "Reason https://example.org");
         verifyNoMoreInteractions(gateway);
     }
 }

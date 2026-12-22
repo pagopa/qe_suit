@@ -1,21 +1,24 @@
-name: Update PST for Draft PR
+name: Dispatch PST and Xray
 
 on:
   pull_request_target:
-    types: [opened, reopened, synchronize, converted_to_draft]
+    types: [opened, reopened, synchronize, converted_to_draft, closed]
+    branches: [develop]
 
 permissions: {}
 
 jobs:
   dispatch:
     if: >-
-      github.event.pull_request.draft &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'closed' || github.event.pull_request.merged == true)
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: Start Generate PST on pn-b2b-client develop
         env:
+          SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          SOURCE_SHA: ${{ github.event.action != 'closed' && github.event.pull_request.head.sha || '' }}
           GH_TOKEN: ${{ secrets.PST_DISPATCH_TOKEN }}
         run: |
           if [[ -z "$GH_TOKEN" ]]; then
@@ -24,4 +27,7 @@ jobs:
           fi
           gh api --method POST \
             repos/pagopa/pn-b2b-client/actions/workflows/generate-pst.yml/dispatches \
-            -f ref=develop
+            -f ref=develop \
+            -f "inputs[source_repo]=qe_suit" \
+            -f "inputs[source_branch]=$SOURCE_BRANCH" \
+            -f "inputs[source_sha]=$SOURCE_SHA"
