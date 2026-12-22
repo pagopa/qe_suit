@@ -32,7 +32,7 @@ public class WebCheckRecipientNotificationAvailabilityGateway implements CheckRe
     private static final Duration DOWNLOAD_TIMEOUT = Duration.ofSeconds(15);
     private static final Duration INTERVAL = Duration.ofSeconds(1);
 
-    private final WebReceivedNotificationNavigator navigator;
+    private final ReceivedNotificationNavigator navigator;
     private final WebBrowserLocation browserLocation;
 
     @Override

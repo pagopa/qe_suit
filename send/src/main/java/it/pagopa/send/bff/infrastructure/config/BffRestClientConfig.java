@@ -20,6 +20,9 @@ public class BffRestClientConfig {
     @Value("${bff.api.bearer-token}")
     private String bearerToken;
 
+    @Value("${webapi.base-url}")
+    private String webapiBaseUrl;
+
     /**
      * Client BFF con autenticazione per utenza: il {@code reqSpecSupplier} viene risolto a ogni
      * costruzione di operazione, cosi' il token segue l'utenza in sessione sul thread corrente.
@@ -50,7 +53,7 @@ public class BffRestClientConfig {
         it.pagopa.send.generated.openapi.clients.bff.apikeys.ApiClient.Config config =
                 it.pagopa.send.generated.openapi.clients.bff.apikeys.ApiClient.Config.apiConfig()
                         .reqSpecSupplier(() -> new RequestSpecBuilder()
-                                .setBaseUri(basePath)
+                                .setBaseUri(webapiBaseUrl)
                                 .setConfig(RestAssuredConfig.config()
                                         .objectMapperConfig(ObjectMapperConfig.objectMapperConfig()
                                                 .defaultObjectMapper(it.pagopa.send.generated.openapi.clients.bff.apikeys.JacksonObjectMapper.jackson())))

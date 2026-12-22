@@ -10,10 +10,8 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.OnboardingAlertsPFPage;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.OnboardingDigitalDomicilePFPage;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.OnboardingIoPFPage;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -32,8 +30,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 @Url("${url.notifiche.cittadino.base}/onboarding")
 public interface ConfigureAddressSendPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@id=\"root\"]/div[1]/div/main/div/div/div[2]/button")
     Button skipConfigButton();

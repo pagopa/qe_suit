@@ -27,7 +27,7 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class WebDownloadCaseFileDocumentsGateway implements DownloadCaseFileDocumentsGateway {
 
-    private final WebReceivedNotificationNavigator navigator;
+    private final ReceivedNotificationNavigator navigator;
     private final WebPdfDownloader pdfDownloader;
 
     @Override

@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class WebDownloadRecipientAccessLegalFactGateway implements DownloadRecipientAccessLegalFactGateway {
 
-    private final WebReceivedNotificationNavigator navigator;
+    private final ReceivedNotificationNavigator navigator;
     private final WebPdfDownloader pdfDownloader;
 
     @Override

@@ -11,19 +11,17 @@ import it.pagopa.interop.common.kernel.domain.AgreementRef;
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.Delegation;
 import it.pagopa.interop.common.kernel.domain.Document;
-import it.pagopa.utils.async.PollingUtils;
 import it.pagopa.interop.generated.openapi.clients.bff.model.AgreementPayload;
 import it.pagopa.utils.FileUtils;
+import it.pagopa.utils.async.PollingUtils;
 import jakarta.annotation.Nullable;
-
-import java.util.UUID;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -173,14 +171,6 @@ public class BffAgreementGateway implements AgreementGateway {
     }
 
     @Override
-    public Agreement awaitContractAvailable(Agreement agreement) {
-        return PollingUtils.pollUntil(
-                () -> getAgreement(agreement.getRef()),
-                current -> Boolean.TRUE.equals(current.getIsContractPresent())
-        );
-    }
-
-    @Override
     public Agreement addConsumerDocument(Agreement agreement, @Nullable String fileName) {
         String defaultFileName = "allegato-a.pdf";
         String effectiveFileName = fileName != null && !fileName.isBlank() ? fileName : defaultFileName;
@@ -233,8 +223,9 @@ public class BffAgreementGateway implements AgreementGateway {
     }
 
     @Override
-    public boolean supports(Channel delimiter) {
-        return delimiter == Channel.BFF;
+    public Agreement upgradeAgreement(Agreement agreement) {
+        return restClient.upgrade(agreement.getId()).withPolling(PollingStrategy.UNTIL_SUCCESS)
+                .map(mapper::toAgreement).updateContext().get();
     }
 
     @Override
@@ -296,5 +287,10 @@ public class BffAgreementGateway implements AgreementGateway {
     public void attemptAgreementDocumentDeletion(Agreement agreement, @Nullable UUID documentId) {
         UUID targetDocumentId = documentId != null ? documentId : agreement.getConsumerDocuments().get(0).getId();
         restClient.deleteAgreementConsumerDocument(agreement.getId(), targetDocumentId).withoutPolling();
+    }
+
+    @Override
+    public boolean supports(Channel delimiter) {
+        return delimiter == Channel.BFF;
     }
 }

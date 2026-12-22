@@ -16,10 +16,6 @@ import java.util.List;
 @Url("${interop.web.base-url}/erogazione/e-service/${eserviceId}/${descriptorId}/finalita")
 public interface EServiceRiskAnalysisAssociatedPage extends Page {
 
-    // --- Navigazione superiore (PageContainer: backToAction + breadcrumbs) ---
-    @XPath(".//a[contains(@class, 'MuiButton-root') and .//*[@data-testid='ArrowBackIcon']]")
-    Button backToEServiceButton();
-
     Breadcrumbs breadcrumbs();
 
     // --- Sezione 1: selezione dell'analisi del rischio (SectionContainer + RHFAutocompleteSingle) ---

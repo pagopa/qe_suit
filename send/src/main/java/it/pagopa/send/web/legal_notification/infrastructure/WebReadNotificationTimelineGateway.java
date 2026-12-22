@@ -29,7 +29,7 @@ public class WebReadNotificationTimelineGateway implements ReadNotificationTimel
 
     private final CurrentUserSession currentUserSession;
     private final TimelineDetailsPage timelineDetailsPage;
-    private final WebReceivedNotificationNavigator receivedNotificationNavigator;
+    private final ReceivedNotificationNavigator receivedNotificationNavigator;
     private final WebPortalDateMapper dateMapper;
 
     @Override
