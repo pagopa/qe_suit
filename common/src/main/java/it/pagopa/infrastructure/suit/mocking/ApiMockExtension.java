@@ -24,7 +24,9 @@ public final class ApiMockExtension implements BeforeEachCallback, AfterEachCall
         if (annotation == null) return;
         boolean factory = context.getRequiredTestMethod().isAnnotationPresent(TestFactory.class);
         if (factory) context.getStore(NS).put(FACTORY_SCENARIO, annotation.value());
-        ApiMockTestContext scope = factory ? ApiMockTestContext.factory(annotation.value()) : ApiMockTestContext.open(annotation.value());
+        ApiMockTestContext scope = factory
+                ? ApiMockTestContext.factory(annotation.value())
+                : ApiMockTestContext.junitTest(annotation.value());
         context.getStore(NS).put(SCOPE, scope);
     }
 
