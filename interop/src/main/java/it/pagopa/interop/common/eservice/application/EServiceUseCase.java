@@ -113,6 +113,10 @@ public class EServiceUseCase {
         eServiceGateway.assertEServiceHasNoInterface(eserviceName);
     }
 
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        eServiceGateway.assertEServiceNotAmongProducerEServices(eserviceName);
+    }
+
     public void openEServiceCreation() {
         eServiceGateway.openEServiceCreation();
     }

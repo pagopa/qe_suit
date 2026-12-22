@@ -94,7 +94,9 @@ public class WebNotificationPFContractTest {
 
                         new WebScenario<>(
                                 "tipologia propone notifiche a valore legale e comunicazioni",
-                                page -> page.communicationTypeSelect().click(),
+                                page -> {
+                                    page.communicationTypeSelect().click();
+                                },
                                 page -> page.communicationTypeOptions().readAllAndAssert(h -> Assertions.assertThat(h).containsExactlyElementsOf(COMMUNICATION_TYPES))
                         )
                 ));

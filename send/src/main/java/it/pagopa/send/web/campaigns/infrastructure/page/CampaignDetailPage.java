@@ -10,7 +10,6 @@ import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Table;
 import it.pagopa.infrastructure.suit.component.TextField;
 import it.pagopa.send.web.infrastructure.page.component.ErrorSnackbar;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
@@ -46,12 +45,10 @@ public interface CampaignDetailPage extends Page {
     List<Readable<String>> filterLabels();
     @XPath("//*[@data-testid='cancelButton']")
     Button cancelFilterButton();
-    Optional<OneTrustBanner> oneTrustBanner();
     Optional<ErrorSnackbar> errorSnackbar();
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         header().readAndAssert((h) -> {
             Assertions.assertThat(h).isNotNull();
         });
