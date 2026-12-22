@@ -1,0 +1,93 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-21T16:08:55Z'
+  durata: 00:26:36
+  numero_ko: 2
+  run: https://github.com/pagopa/qe_suit/actions/runs/50842008804/attempts/1
+  suite: ProducerDashboardBackendSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: develop
+ko_know: []
+ko:
+- id_test: '[PRODUCER_DASHBOARD_CONSUMER_PURPOSES_CURRENT_1] Stima corrente e richiesta di cambio stima in attesa
+    [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [chiamate giornaliere] 
+    expected: 600
+     but was: 0 within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.rows(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.exact(DashboardAssertionSteps.java:32)
+    	at ✽.le finalità in elenco sono esattamente le seguenti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-purposes.feature:32)
+    Caused by: org.opentest4j.AssertionFailedError: [chiamate giornaliere] 
+    expected: 600
+     but was: 0
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.lambda$fields$0(DashboardValidator.java:20)
+    	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:721)
+    	at java.base/java.util.Collections$UnmodifiableMap.forEach(Collections.java:1554)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.fields(DashboardValidator.java:13)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.rows(DashboardValidator.java:36)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.lambda$rows$1(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 10 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
+- id_test: '[PRODUCER_DASHBOARD_CONSUMER_PURPOSES_ARCHIVED_1] Inclusione esplicita delle finalità archiviate [Given=BFF,When=BFF,Then=BFF]'
+  error_log: |
+    org.awaitility.core.ConditionTimeoutException: Assertion condition defined as a Lambda expression in it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway [chiamate giornaliere] 
+    expected: 30
+     but was: 0 within 45 seconds.
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:167)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:119)
+    	at org.awaitility.core.AssertionCondition.await(AssertionCondition.java:31)
+    	at org.awaitility.core.ConditionFactory.until(ConditionFactory.java:1160)
+    	at org.awaitility.core.ConditionFactory.untilAsserted(ConditionFactory.java:790)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.verify(BffDashboardGateway.java:22)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.verify(DashboardUseCase.java:31)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardConsultationSteps.verifyRows(DashboardConsultationSteps.java:69)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.rows(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.exact(DashboardAssertionSteps.java:32)
+    	at ✽.le finalità in elenco sono esattamente le seguenti:(classpath:feature-expanded/producer-dashboard/producer-dashboard-consumer-purposes.feature:171)
+    Caused by: org.opentest4j.AssertionFailedError: [chiamate giornaliere] 
+    expected: 30
+     but was: 0
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.lambda$fields$0(DashboardValidator.java:20)
+    	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:721)
+    	at java.base/java.util.Collections$UnmodifiableMap.forEach(Collections.java:1554)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.fields(DashboardValidator.java:13)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardValidator.rows(DashboardValidator.java:36)
+    	at it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardAssertionSteps.lambda$rows$1(DashboardAssertionSteps.java:40)
+    	at it.pagopa.interop.common.producer_dashboard.application.DashboardUseCase.lambda$verify$0(DashboardUseCase.java:40)
+    	at it.pagopa.interop.bff.producer_dashboard.infrastructure.BffDashboardGateway.lambda$verify$0(BffDashboardGateway.java:22)
+    	at org.awaitility.core.AssertionCondition.lambda$new$0(AssertionCondition.java:53)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:248)
+    	at org.awaitility.core.ConditionAwaiter$ConditionPoller.call(ConditionAwaiter.java:235)
+    	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+    	at org.awaitility.core.SameThreadExecutorService.execute(SameThreadExecutorService.java:79)
+    	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+    	at org.awaitility.core.ConditionAwaiter.await(ConditionAwaiter.java:101)
+    	... 10 more
+  procedure: ''
+  result: ''
+  link_prod_bug: ''
+  link_suite_bug: ''
