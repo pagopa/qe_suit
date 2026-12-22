@@ -3,7 +3,7 @@ Feature: Redirect portale Assistenza partendo da portale BO-PT
   partendo dal portale BackOffice PT, tramite apposito link
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_1] Verifica raggiungibilità portale Assistenza con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_001] Verifica raggiungibilità portale Assistenza con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     When si clicca sul link "Assistenza" presente nell'header del portale BO sulla destra della pagina
     Then la pagina "Assistenza" si visualizza correttamente
@@ -11,7 +11,7 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_1] Verifica raggiungibilità portale As
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_2] Verifica corretta traduzione pagina Assistenza con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_02] Verifica corretta traduzione pagina Assistenza con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si seleziona una lingua straniera "Inglese" dal footer 
@@ -24,7 +24,7 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_2] Verifica corretta traduzione pagina 
     Then la pagina "Assistenza" si visualizza tradotta correttamente in lingua slovena
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_3] Verifica link Privacy Policy Assistenza raggiunigibile con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_03] Verifica link Privacy Policy Assistenza raggiunigibile con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si clicca sul link "Privacy Policy Assistenza" presente nella pagina di Assistenza
@@ -33,7 +33,7 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_3] Verifica link Privacy Policy Assiste
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_4] Verifica funzione Esci da portale Assistenza con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_04] Verifica funzione Esci da portale Assistenza con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si clicca sul pulsante "Esci" presente nell'header della pagina di Assistenza sulla destra della pagina
@@ -41,7 +41,7 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_4] Verifica funzione Esci da portale As
     And si viene reindirizzati al link "https://uat.oneid.pagopa.it/login"
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_5] Verifica funzione Indietro da portale Assistenza con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_05] Verifica funzione Indietro da portale Assistenza con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si clicca sul pulsante "Indietro" presente nella pagina di Assistenza
@@ -49,7 +49,7 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_5] Verifica funzione Indietro da portal
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_6] Verifica reindirizzamento portale Zendesk con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_06] Verifica reindirizzamento portale Zendesk con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si inserisce un indirizzo email corretto nel campo "Indirzzo Email" e "Conferma Indirizzo Email" e si clicca sul pulsante "Avanti"
@@ -58,13 +58,13 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_6] Verifica reindirizzamento portale Ze
     And la pagina risulta correttamente navigabile
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_7] Verifica apertura ticket tramite portale zendesk con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_07] Verifica apertura ticket tramite portale zendesk con utente PT con ruolo Admin
     Given la pagina "zendesk" è visualizzata correttamente dall'utente PT
     When si compilano tutti i campi obbligatori e si clicca sul pulsante "Invia"
     Then il ticket viene creato correttamente
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_8] Verifica messaggio errore su campo indirizzo email non corretto con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_08] Verifica messaggio errore su campo indirizzo email non corretto con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si inserisce un indirizzo email non corretto nel campo "Indirzzo Email"
@@ -72,7 +72,7 @@ Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_8] Verifica messaggio errore su campo i
     And Il pulsante "Avanti" risulta disabilitato
 
 @manual @work-item:QA-20169
-Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_9] Verifica messaggio errore su campo conferma indirizzo email non corretto con utente PT con ruolo Admin
+Scenario: [BACKOFFICE_PT_LINK_ASSISTENZA_09] Verifica messaggio errore su campo conferma indirizzo email non corretto con utente PT con ruolo Admin
     Given l'accesso al portale SEND BO da parte dell'utente PT con ruolo Admin
     And la pagina "Assistenza" è visualizzata correttamente dall'utente PT
     When si inserisce un indirizzo email differente nel campo "Conferma Indirizzo Email" rispetto al campo "Indirzzo Email"
