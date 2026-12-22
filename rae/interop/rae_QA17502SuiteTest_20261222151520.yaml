@@ -1,0 +1,14 @@
+rae:
+  release: ''
+  scope: NIGHTLY
+  issue_jira: ''
+  data_ora: '2026-12-22T15:13:45Z'
+  durata: 00:01:05
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/51092371693/attempts/1
+  suite: QA17502SuiteTest
+  environment: qa
+  executor: speratimatteo
+  source_branch: hotfix/QA-17502-validazione_PIN-6779
+ko_know: []
+ko: []
