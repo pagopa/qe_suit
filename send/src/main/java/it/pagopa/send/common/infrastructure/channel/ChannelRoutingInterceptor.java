@@ -1,7 +1,7 @@
 package it.pagopa.send.common.infrastructure.channel;
 
+import it.pagopa.application.ChannelKind;
 import it.pagopa.infrastructure.channel.CurrentChannel;
-import it.pagopa.send.common.kernel.domain.Channel;
 import lombok.RequiredArgsConstructor;
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
@@ -12,11 +12,11 @@ import org.springframework.plugin.core.PluginRegistry;
 import java.lang.reflect.InvocationTargetException;
 
 @RequiredArgsConstructor
-public class ChannelRoutingInterceptor<T extends Plugin<Channel>>
+public class ChannelRoutingInterceptor<T extends Plugin<K>, K extends ChannelKind>
         implements MethodInterceptor {
 
-    private final PluginRegistry<T, Channel> registry;
-    private final ObjectProvider<CurrentChannel<Channel>> currentChannelProvider;
+    private final PluginRegistry<T, K> registry;
+    private final ObjectProvider<CurrentChannel<K>> currentChannelProvider;
 
     @Override
     public Object invoke(MethodInvocation invocation) throws Throwable {
@@ -24,7 +24,7 @@ public class ChannelRoutingInterceptor<T extends Plugin<Channel>>
         if (isSupportsMethod(invocation)) return false;
         if (isObjectMethod(invocation)) return handleObjectMethod(invocation);
 
-        Channel activeChannel = currentChannelProvider
+        K activeChannel = currentChannelProvider
                 .getObject()
                 .getCurrentChannel();
 
@@ -42,7 +42,7 @@ public class ChannelRoutingInterceptor<T extends Plugin<Channel>>
         }
     }
 
-    private String buildMissingPluginMessage(MethodInvocation invocation, Channel activeChannel) {
+    private String buildMissingPluginMessage(MethodInvocation invocation, K activeChannel) {
 
         String requestedType = invocation.getMethod()
                 .getDeclaringClass()

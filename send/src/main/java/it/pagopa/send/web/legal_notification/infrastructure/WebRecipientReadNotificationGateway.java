@@ -25,7 +25,7 @@ public class WebRecipientReadNotificationGateway implements RecipientReadNotific
     private static final Duration RESULTS_TIMEOUT = Duration.ofSeconds(20);
     private static final Duration RESULTS_INTERVAL = Duration.ofSeconds(1);
 
-    private final WebReceivedNotificationNavigator navigator;
+    private final ReceivedNotificationNavigator navigator;
 
     @Override
     public void readNotificationAsRecipient(String iun) {

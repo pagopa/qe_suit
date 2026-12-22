@@ -37,6 +37,13 @@ public class BffClientRestClient extends RestClient {
         );
     }
 
+    public TestChain<PublicKey> getClientKey(UUID clientId, String keyId) {
+        return execute(
+                () -> clientsApi.getClientKeyById().clientIdPath(clientId).keyIdPath(keyId).execute(Function.identity()),
+                PublicKey.class
+        );
+    }
+
     public TestChain<CompactUser> getClientUsers(UUID clientId) {
         return execute(
                 () -> clientsApi.getClientUsers().clientIdPath(clientId).execute(Function.identity()),
@@ -115,6 +122,14 @@ public class BffClientRestClient extends RestClient {
     public TestChain<Void> deleteKey(UUID clientId, String keyId) {
         return execute(
                 () -> clientsApi.deleteClientKeyById().clientIdPath(clientId).keyIdPath(keyId)
+                        .execute(Function.identity()),
+                Void.class
+        );
+    }
+
+    public TestChain<Void> deleteClient(UUID clientId) {
+        return execute(
+                () -> clientsApi.deleteClient().clientIdPath(clientId)
                         .execute(Function.identity()),
                 Void.class
         );

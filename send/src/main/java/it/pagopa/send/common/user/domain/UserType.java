@@ -1,6 +1,8 @@
 package it.pagopa.send.common.user.domain;
 
-public enum UserType {
+import it.pagopa.application.ChannelKind;
+
+public enum UserType implements ChannelKind {
     PA,
     PF,
     PG,

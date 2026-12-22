@@ -8,14 +8,12 @@ import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.Notifica
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PfNotificationStatusSection;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PfPaymentSection;
 import it.pagopa.send.web.login.infrastructure.page.DowntimeItem;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
 import it.pagopa.send.web.notification_details.infrastructure.suit.NotificationDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.suit.section.AttachmentSection;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/notifiche/<IUN>/dettaglio}
@@ -43,9 +41,6 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
 
     @XPath("//main")
     NotificationTimelinePFPage notificationTimeline();
-
-    // il banner dei cookie copre "Vai al dettaglio": va accettato prima di cliccarlo
-    Optional<OneTrustBanner> oneTrustBanner();
 
     // labels
 

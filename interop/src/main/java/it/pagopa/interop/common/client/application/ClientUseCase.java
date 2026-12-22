@@ -34,6 +34,10 @@ public class ClientUseCase {
         return clientGateway.createClient(command);
     }
 
+    public void deleteClient(ClientRef ref) {
+        clientGateway.deleteClient(ref);
+    }
+
     public Client linkPurpose(Client client, Purpose purpose) {
         return clientGateway.addPurpose(client, purpose);
     }
