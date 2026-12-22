@@ -69,7 +69,7 @@ import java.util.stream.Stream;
 public class WebAooUoNameComponentsContractTest {
 
     private static final String PRODUCER_DELEGATION_LOCK =
-            "producer-delegation-availability:PAGO_PA";
+            "producer-delegation-availability:COMUNE_DI_MILANO";
 
     private final WebBrowserContractValidator webContractValidator;
     private final InteropJourney interopJourney;
@@ -585,7 +585,7 @@ public class WebAooUoNameComponentsContractTest {
     @DisplayName("Verifica nomi AOO-UO in pagina ente certificatore")
     Stream<DynamicTest> aooUoNamesInCertifyingTenantContractTests() {
         Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
-        Tenant producer = Tenant.PAGO_PA;
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
         Tenant aooConsumer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoConsumer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
         Tenant uoConsumer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
@@ -618,7 +618,7 @@ public class WebAooUoNameComponentsContractTest {
     @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> aooUoNamesInGrantedDelegationsContractTests() {
         Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
-        Tenant producer = Tenant.PAGO_PA;
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
         Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
         Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
@@ -673,7 +673,7 @@ public class WebAooUoNameComponentsContractTest {
     @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> aooUoNamesInReceivedDelegationsContractTests() {
         Tenant mainTenant = Tenant.MINISTERO_DELL_INTERNO;
-        Tenant producer = Tenant.PAGO_PA;
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
         Tenant aooProducer = Tenant.COMANDO_VVF_DI_RIETI;
         Tenant uoProducer1 = Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI;
         Tenant uoProducer2 = Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI;
@@ -860,7 +860,7 @@ public class WebAooUoNameComponentsContractTest {
     @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> archivingRequestModalWithAooUoNamesContractTests() {
         return archivingRequestModalWithDelegator(
-                Tenant.PAGO_PA,
+                Tenant.COMUNE_DI_MILANO,
                 Tenant.COMANDO_VVF_DI_RIETI,
                 Tenant.MINISTERO_DELL_INTERNO
         );
@@ -871,7 +871,7 @@ public class WebAooUoNameComponentsContractTest {
     @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> archivingRequestModalWithUoUnderAooNameContractTests() {
         return archivingRequestModalWithDelegator(
-                Tenant.PAGO_PA,
+                Tenant.COMUNE_DI_MILANO,
                 Tenant.COMANDO_VVF_DI_RIETI_COORDINAMENTO_AREE_AMMINISTRATIVO_CONTABILI,
                 Tenant.COMANDO_VVF_DI_RIETI,
                 Tenant.MINISTERO_DELL_INTERNO
@@ -883,7 +883,7 @@ public class WebAooUoNameComponentsContractTest {
     @ResourceLock(PRODUCER_DELEGATION_LOCK)
     Stream<DynamicTest> archivingRequestModalWithUoUnderMainTenantNameContractTests() {
         return archivingRequestModalWithDelegator(
-                Tenant.PAGO_PA,
+                Tenant.COMUNE_DI_MILANO,
                 Tenant.UFFICIO_III_STAFF_RELAZIONI_INTERNAZIONALI,
                 Tenant.MINISTERO_DELL_INTERNO
         );
