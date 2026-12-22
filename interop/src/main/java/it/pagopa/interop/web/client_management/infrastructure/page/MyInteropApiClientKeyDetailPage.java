@@ -35,10 +35,15 @@ public interface MyInteropApiClientKeyDetailPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                () -> breadcrumbs().exists(FindPolicy.VISIBLE)
-                        && EXPECTED_BREADCRUMB_PATH.equals(breadcrumbs().getPath())
-                        && title().exists(FindPolicy.VISIBLE)
-                        && !title().read().isBlank(),
+                () -> {
+                    if (!breadcrumbs().exists(FindPolicy.VISIBLE)
+                            || !EXPECTED_BREADCRUMB_PATH.equals(breadcrumbs().getPath())
+                            || !title().exists(FindPolicy.VISIBLE)) {
+                        return false;
+                    }
+                    String titleText = title().read();
+                    return titleText != null && !titleText.isBlank();
+                },
                 Boolean::booleanValue,
                 "My Interop Api Client Key detail page did not load within the expected time"
         );
