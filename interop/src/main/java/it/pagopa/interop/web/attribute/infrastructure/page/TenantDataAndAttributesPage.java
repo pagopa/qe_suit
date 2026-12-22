@@ -28,6 +28,9 @@ public interface TenantDataAndAttributesPage extends Page {
 
         @XPath(".//*[.='Attributo esteso']")
         Label extendedAttributeBadge();
+
+        @XPath(".//*[@data-testid='InfoOutlinedIcon']")
+        Chip extendedAttributeInfoIcon();
     }
 
     @Override
