@@ -1,7 +1,5 @@
 package it.pagopa.send.suite.contract;
 
-import it.pagopa.send.common.kernel.context.CurrentUserSession;
-import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.frontend.e2e.framework.core.capability.core.Readable;
@@ -12,7 +10,6 @@ import it.pagopa.send.common.informal_notification.domain.InformalRecipientSpec;
 import it.pagopa.send.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.journey.application.SendJourney;
-import it.pagopa.send.generated.openapi.clients.sender.informal.bff.model.CampaignSummary;
 import it.pagopa.send.web.campaigns.infrastructure.page.CampaignDetailPage;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import lombok.RequiredArgsConstructor;
@@ -41,7 +38,6 @@ import java.util.stream.Stream;
 @Slf4j
 public class WebCampaignDetailsContractTest {
     private final UserProvider userProvider;
-    private final CurrentUserSession currentUserSession;
     private final WebBrowserContractValidator webContractValidator;
     private final CampaignsUseCase campaignsUseCase;
     private final SendJourney sendJourney;
@@ -49,15 +45,15 @@ public class WebCampaignDetailsContractTest {
 
     @TestFactory
     Stream<DynamicTest> shouldShowCampaignDetail() {
-        User sender = actAsSender();
-        CampaignSummary summary = campaignsUseCase.getCampaigns().get(0);
+        String campaignId = "BonarieAllChannels";
         return webContractValidator
-                .as(sender)
-                .on(CampaignDetailPage.class, summary.getCampaignId())
+                .as(userProvider.resolve(UserAlias.COMUNE_1))
+                .on(CampaignDetailPage.class, campaignId)
                 .tests(Stream.of(new WebScenario<>(
                         "Verifica pagina dettaglio campagna",
                         page -> {},
                         page -> {
+                            var summary = campaignsUseCase.getCampaignByID(campaignId);
                             Assertions.assertThat(page.labels().size()).as("Non sono presenti le 8 labels previste").isEqualTo(8);
                             Assertions.assertThat(page.header().read()).as("Il titolo non corrisponde a quello recuperato").isEqualTo(summary.getTitle());
                             List<String> card = page.labels().stream().map(Readable::read).toList();
@@ -74,11 +70,9 @@ public class WebCampaignDetailsContractTest {
 
     @TestFactory
     Stream<DynamicTest> shouldShowCampaignDetailWithoutCommunications() {
-        User sender = actAsSender();
-        CampaignSummary summary = campaignsUseCase.getCampaignByID("CampCancelled");
         return webContractValidator
-                .as(sender)
-                .on(CampaignDetailPage.class, summary.getCampaignId())
+                .as(userProvider.resolve(UserAlias.COMUNE_1))
+                .on(CampaignDetailPage.class, "CampCancelled")
                 .tests(Stream.of(new WebScenario<>(
                         "Verifica pagina dettaglio campagna con nessuna comunicazione",
                         page -> {},
@@ -94,25 +88,12 @@ public class WebCampaignDetailsContractTest {
     Stream<DynamicTest> shouldShowAndSearchCommunications() {
         String campaignId="BonarieAllChannels";
         String iun = sendJourney.getInformalNotification(sendDefaultInformalNotification(campaignId),60).getIun();
-        User sender = actAsSender();
-        //questo step lo utilizzo per vedere se la campagna esiste o meno
-        campaignId = campaignsUseCase.getCampaignByID(campaignId).getCampaignId();
         String recipientTaxId = userProvider.resolve(UserAlias.USER_1).getTaxId();
         // ogni scenario riapre la pagina: il primo vede lo stato iniziale, il secondo cerca la comunicazione appena creata
         return webContractValidator
-                .as(sender)
-                .on(CampaignDetailPage.class,campaignId)
+                .as(userProvider.resolve(UserAlias.COMUNE_1))
+                .on(CampaignDetailPage.class, campaignId)
                 .tests(Stream.of(communicationsSectionInitialState(), searchByIunAndTaxId(iun, recipientTaxId)));
-    }
-
-    /**
-     * Il client BFF delle campagne usa il token dell'utente della sessione, che è legata al thread:
-     * va impostato prima di interrogare il BFF, altrimenti vale quello lasciato dal test precedente.
-     */
-    private User actAsSender() {
-        User sender = userProvider.resolve(UserAlias.COMUNE_1);
-        currentUserSession.setUser(sender);
-        return sender;
     }
 
     private WebScenario<CampaignDetailPage> communicationsSectionInitialState() {
