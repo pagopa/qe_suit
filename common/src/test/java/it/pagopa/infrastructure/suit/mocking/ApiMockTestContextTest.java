@@ -144,6 +144,66 @@ public class ApiMockTestContextTest {
         assertFalse(ApiMockTestContext.isActive());
     }
 
+    @Test void nestedJupiterFactoryRestoresOuterGuardAndDoesNotShareScenario() {
+        var seen = new AtomicReference<MockConfiguration>();
+        var adapter = mock(IWebPresentationApiAdapter.class);
+        try (var outer = ApiMockTestContext.factory(FIXTURE)) {
+            // A factory guard is suspendable, but still cannot own a browser.
+            try (var inner = ApiMockTestContext.factory(ForbiddenOnlyMock.class)) {
+                assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+                assertThrows(IllegalStateException.class, outer::close);
+                try (var child = ApiMockTestContext.dynamicChild(ForbiddenOnlyMock.class)) {
+                    assertSame(adapter, create("https://test.example.test", seen, adapter));
+                    assertEquals("no-delete", seen.get().forbidden().get(0).id());
+                    assertThrows(IllegalStateException.class, () -> ApiMockTestContext.factory(FIXTURE));
+                    assertThrows(IllegalStateException.class, () -> ApiMockTestContext.junitTest(FIXTURE));
+                }
+                verify(adapter).close();
+                assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+            }
+            assertTrue(ApiMockTestContext.isActive());
+            assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+            var original = mock(IWebPresentationApiAdapter.class);
+            try (var child = ApiMockTestContext.dynamicChild(FIXTURE)) {
+                assertSame(original, create("https://uat.example.test", seen, original));
+                assertEquals("fixture", seen.get().mocks().get(0).id());
+            }
+            verify(original).close();
+        }
+        assertFalse(ApiMockTestContext.isActive());
+    }
+
+    @Test void regularJupiterTestRestoresFactoryGuardEvenOnCleanupFailureAndManualOpensRemainStrict() {
+        var seen = new AtomicReference<MockConfiguration>();
+        var adapter = mock(IWebPresentationApiAdapter.class);
+        doThrow(new AssertionError("unexpected request")).when(adapter).close();
+        try (var outer = ApiMockTestContext.factory(FIXTURE)) {
+            // Only extension-managed scopes may suspend a factory guard.
+            assertThrows(IllegalStateException.class, () -> ApiMockTestContext.open(ForbiddenOnlyMock.class));
+            assertThrows(IllegalStateException.class, () -> ApiMockTestContext.fromTags(List.of("@Mock(" + NAME + ")")));
+            try (var test = ApiMockTestContext.junitTest(ForbiddenOnlyMock.class)) {
+                assertSame(adapter, create("https://test.example.test", seen, adapter));
+                assertEquals("no-delete", seen.get().forbidden().get(0).id());
+                assertThrows(IllegalStateException.class, () -> ApiMockTestContext.junitTest(FIXTURE));
+                assertThrows(IllegalStateException.class, () -> ApiMockTestContext.factory(FIXTURE));
+                assertThrows(IllegalStateException.class, () -> ApiMockTestContext.dynamicChild(FIXTURE));
+                assertThrows(IllegalStateException.class, () -> ApiMockTestContext.open(FIXTURE));
+                assertEquals("unexpected request", assertThrows(AssertionError.class, test::close).getMessage());
+            }
+            verify(adapter).close();
+            assertTrue(ApiMockTestContext.isActive());
+            assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+
+            // A regular mocked test that never used a browser must still fail the quality gate.
+            try (var unused = ApiMockTestContext.junitTest(ForbiddenOnlyMock.class)) {
+                assertThrows(AssertionError.class, unused::close);
+            }
+            assertTrue(ApiMockTestContext.isActive());
+            assertThrows(IllegalStateException.class, () -> create("https://test.example.test", seen, adapter));
+        }
+        assertFalse(ApiMockTestContext.isActive());
+    }
+
     @Test void parallelRunnerThreadsResolveTheirOwnEnvironmentAndDoNotShareState() throws Exception {
         var executor = Executors.newFixedThreadPool(2);
         try {
