@@ -5580,10 +5580,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService. Sostituire
+    /technology con un null JSON esplicito, mantenendo validi gli altri
+    campi e la path parameter eserviceId. Confrontare lo status atteso
+    con la risposta dell'API M2M v3 e verificare il codice e il dettaglio
+    dell'errore.
+  result: |
+    La suite attende HTTP 201, ma l'API M2M v3 restituisce HTTP 400 con
+    errore 017-9999: /technology deve essere 'REST' o 'SOAP' e non può
+    essere null. Il rifiuto è coerente con lo schema; il fallimento deriva
+    dall'aspettativa INFERRED_VALID, che confonde l'omissione del campo
+    con l'invio esplicito di null. La suite deve attendersi HTTP 400,
+    come tracciato in QA-19649.
+    Occorre distinguere omissione e null esplicito.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: https://pagopa.atlassian.net/browse/QA-19649
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /technology
   error_log: |
     java.lang.AssertionError: HTTP contract expectation failed
