@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
+import it.pagopa.infrastructure.suit.component.Button;
 
 import java.util.List;
 
@@ -24,6 +25,17 @@ public interface TimelineItemComponent extends Component {
     // data da cui lo stato è attivo, esclusa quella degli eventi dei gruppi; "Invio in corso" non la mostra
     @XPath(".//*[@data-testid='dateItem'][not(ancestor::*[@data-testid='timeline-group'])]")
     Component statusDate();
+
+    // attestazioni dello stato e dei suoi gruppi aperti, escluse le ricevute PEC ("ricevuta di consegna"); nel portale
+    // del cittadino hanno tutte lo stesso testo, a distinguerle è lo stato
+    @XPath(".//*[@data-testid='download-legalfact' or @data-testid='download-legalfact-micro']"
+            + "[contains(normalize-space(.),'ttestazione')]")
+    List<Button> legalFactButtons();
+
+    // un'attestazione qualsiasi, per sapere senza attese se lo stato ne ha
+    @XPath(".//*[@data-testid='download-legalfact' or @data-testid='download-legalfact-micro']"
+            + "[contains(normalize-space(.),'ttestazione')]")
+    Component anyLegalFactButton();
 
     // "Espandi tutti" / "Comprimi tutti": nel titolo di "Invio in corso" quando la card ha più gruppi
     @XPath(".//button[@data-testid='timeline-expand-all']")

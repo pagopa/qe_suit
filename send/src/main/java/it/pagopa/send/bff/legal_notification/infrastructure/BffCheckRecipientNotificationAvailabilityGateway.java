@@ -15,11 +15,12 @@ import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.IntStream;
 
 /**
  * Verifica dal BFF, con la sessione del destinatario, se può scaricare gli atti della notifica e pagarla: prova a
- * scaricare gli allegati, le attestazioni (esclusa la dichiarazione di annullamento) e i bollettini pagoPA. Per una
+ * scaricare gli allegati, le attestazioni (esclusa la dichiarazione di annullamento), i bollettini pagoPA e gli F24. Per una
  * notifica annullata il BFF rifiuta i download; le informazioni di pagamento non servono a distinguerla, perché negli
  * ambienti di test rispondono con un errore anche per una notifica attiva.
  */
@@ -33,6 +34,7 @@ public class BffCheckRecipientNotificationAvailabilityGateway implements CheckRe
     private static final List<String> CANCELLATION_REFUSALS =
             List.of("PN_DELIVERY_NOTIFICATIONNOTFOUND", "PN_DELIVERYPUSH_NOTIFICATION_CANCELLED");
     private static final String PAGOPA_ATTACHMENT = "PAGOPA";
+    private static final String F24_ATTACHMENT = "F24";
 
     private final ReceivedNotificationRestClient restClient;
 
@@ -41,7 +43,7 @@ public class BffCheckRecipientNotificationAvailabilityGateway implements CheckRe
         BffFullNotificationV1 notification = restClient.read(iun).withPolling(PollingStrategy.UNTIL_SUCCESS).get();
         boolean documentsDownloadable = anyAttachmentDownloadable(iun, notification)
                 || anyLegalFactDownloadable(iun, notification);
-        return new RecipientNotificationAvailability(documentsDownloadable, anyPagoPaBillDownloadable(iun, notification));
+        return new RecipientNotificationAvailability(documentsDownloadable, anyPaymentDocumentDownloadable(iun, notification));
     }
 
     @Override
@@ -66,12 +68,19 @@ public class BffCheckRecipientNotificationAvailabilityGateway implements CheckRe
                 .anyMatch(key -> succeeds(restClient.downloadLegalFact(iun, key)));
     }
 
-    // il bollettino si scarica con l'indice del pagamento tra quelli del destinatario, che nel dettaglio vede solo sé stesso
-    private boolean anyPagoPaBillDownloadable(String iun, BffFullNotificationV1 notification) {
-        List<NotificationPaymentItem> payments = notification.getRecipients().get(0).getPayments();
+    // bollettino e F24 si scaricano con l'indice del pagamento tra quelli del destinatario, che nel dettaglio vede solo sé
+    // stesso; l'F24 si genera alla richiesta, e finché non è pronto il BFF risponde comunque 200
+    private boolean anyPaymentDocumentDownloadable(String iun, BffFullNotificationV1 notification) {
+        // senza pagamenti il BFF può non restituire l'elenco
+        List<NotificationPaymentItem> payments =
+                Optional.ofNullable(notification.getRecipients().get(0).getPayments()).orElse(List.of());
         return IntStream.range(0, payments.size())
-                .filter(index -> payments.get(index).getPagoPa() != null)
-                .anyMatch(index -> succeeds(restClient.downloadPaymentAttachment(iun, PAGOPA_ATTACHMENT, index)));
+                .anyMatch(index -> payments.get(index).getPagoPa() != null && isPaymentDownloadable(iun, PAGOPA_ATTACHMENT, index)
+                        || payments.get(index).getF24() != null && isPaymentDownloadable(iun, F24_ATTACHMENT, index));
+    }
+
+    private boolean isPaymentDownloadable(String iun, String attachmentName, int paymentIndex) {
+        return succeeds(restClient.downloadPaymentAttachment(iun, attachmentName, paymentIndex));
     }
 
     /**
