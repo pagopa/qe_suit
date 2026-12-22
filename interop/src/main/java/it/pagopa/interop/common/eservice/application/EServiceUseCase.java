@@ -98,8 +98,12 @@ public class EServiceUseCase {
         eServiceGateway.shouldFailToImportSOAPEService(eserviceName, wsdlResourcePath, reason);
     }
 
-    public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
-        eServiceGateway.assertEServiceNotPresentInProducerCatalog(eserviceName);
+    public void assertEServiceHasNoInterface(String eserviceName) {
+        eServiceGateway.assertEServiceHasNoInterface(eserviceName);
+    }
+
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        eServiceGateway.assertEServiceNotAmongProducerEServices(eserviceName);
     }
 
     public void openEServiceCreation() {
