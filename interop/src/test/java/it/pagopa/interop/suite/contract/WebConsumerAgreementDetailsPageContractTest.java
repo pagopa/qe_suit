@@ -33,7 +33,11 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @ActiveProfiles(resolver = JunitEnvironmentProfiles.class)
 @SpringBootTest(
         classes = {TestBootApp.class, JunitContextConfig.class, WebJUnitSuitConfig.class},
-        properties = {"channel.web.browser=chrome", "channel.web.downloadDirectory=target/downloads/webConsumerAgreementDetailsPage"}
+        properties = {
+                "channel.web.browser=chrome",
+                "channel.web.downloadDirectory=target/downloads/webConsumerAgreementDetailsPage",
+                "channel.web.arguments[0]=--window-size=1920,1080"
+        }
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @RequiredArgsConstructor
@@ -120,7 +124,7 @@ public class WebConsumerAgreementDetailsPageContractTest {
                                     softly.assertThat(page.generalInfoSection().downloadAgreementButton().read())
                                             .as("Download agreement button")
                                             .isEqualTo("Scarica richiesta di fruizione");
-                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 5);
+                                    page.generalInfoSection().downloadAgreementButton().testDownload(downloadFolder, 5, page::reloadAndAssertLoaded);
                                     softly.assertThat(page.generalInfoSection().certifiedAttributesButton().read())
                                             .as("View certified attributes button")
                                             .isEqualTo("Visualizza attributi certificati");
