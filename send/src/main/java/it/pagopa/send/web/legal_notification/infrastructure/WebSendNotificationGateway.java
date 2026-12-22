@@ -10,6 +10,7 @@ import it.pagopa.send.web.mittente.infrastructure.page.NotificationSuccessPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -21,11 +22,13 @@ import java.util.Optional;
  * ritrova tra quelle della PA dal numero di protocollo, poi si attende lo stato richiesto.
  * REFUSED non è osservabile dal portale: una notifica rifiutata non ha IUN e non compare tra le notifiche della PA.
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class WebSendNotificationGateway implements SendNotificationGateway {
 
-    private static final Duration IUN_TIMEOUT = Duration.ofMinutes(10);
+    // in collaudo la validazione può restare in corso oltre 10 minuti
+    private static final Duration IUN_TIMEOUT = Duration.ofMinutes(20);
     private static final Duration IUN_INTERVAL = Duration.ofSeconds(15);
 
     private final CreateNotificationPage createNotificationPage;
@@ -69,11 +72,18 @@ public class WebSendNotificationGateway implements SendNotificationGateway {
      * (che si legge solo nel dettaglio); vuoto se non compare ancora tra le notifiche della PA.
      */
     private Optional<String> findSentNotificationIun() {
-        return searchNotificationGateway.searchNotification(Map.of("recipientId", request.getRecipients().get(0).taxId()))
-                .stream()
-                .filter(notification -> request.getSubject().equals(notification.getSubject()))
-                .map(LegalNotificationDomain::getIun)
-                .filter(iun -> request.getPaProtocolNumber().equals(readNotificationGateway.readFromPortal(iun).getPaProtocolNumber()))
-                .findFirst();
+        try {
+            return searchNotificationGateway.searchNotification(Map.of("recipientId", request.getRecipients().get(0).taxId()))
+                    .stream()
+                    .filter(notification -> request.getSubject().equals(notification.getSubject()))
+                    .map(LegalNotificationDomain::getIun)
+                    .filter(iun -> request.getPaProtocolNumber().equals(readNotificationGateway.readFromPortal(iun).getPaProtocolNumber()))
+                    .findFirst();
+        } catch (RuntimeException e) {
+            // un errore del portale (elenco o dettaglio non caricati) conta come notifica non ancora trovata
+            log.warn("Ricerca della notifica con numero di protocollo {} non riuscita, si riprova: {}",
+                    request.getPaProtocolNumber(), e.getMessage());
+            return Optional.empty();
+        }
     }
 }

@@ -5,10 +5,8 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/app-status}
@@ -22,8 +20,6 @@ import java.util.Optional;
  */
 @Url("${url.notifiche.cittadino.app-status}")
 public interface AppStatusPFPage extends Page {
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> title();
@@ -84,7 +80,6 @@ public interface AppStatusPFPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della piattaforma"));
         statusBar().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
         lastCheck().readAndAssert(h -> Assertions.assertThat(h).isNotBlank());
