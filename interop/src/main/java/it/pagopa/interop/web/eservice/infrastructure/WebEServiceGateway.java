@@ -154,6 +154,11 @@ public class WebEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
     public void openEServiceCreation() {
         eServiceCreatePage.navigateTo();
         eServiceCreatePage.assertLoaded();
