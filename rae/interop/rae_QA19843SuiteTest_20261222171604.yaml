@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP] 2.26.0 RC-2'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19843'
   data_ora: '2026-12-22T17:10:35Z'
   durata: 00:04:51
   numero_ko: 3
@@ -55,10 +55,15 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$sendText$11(SeleniumApiAdapter.java:289)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:860)
     	... 17 more
-  procedure: ''
-  result: ''
+  procedure: |
+    È stato controllato l'xpath e risulta presente per il browser, ma deve esserci qualche problema
+    con i criteri di visibilità e interazione di selenium. Questo problema va risolto in associazione
+    al ticket tecnico indicato su suite bug. Il test è stato eseguito manualmente e non si riscontrano
+    bug lato prodotto. I controlli finali sono funzionanti, serve capire come risolvere questo punto.
+  result: |
+    Quando selenium deve interagire con items-per-page-select non lo considera interactable e fallisce.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
 - id_test: WebAooUoNameComponentsContractTest::aooUoNamesInGrantedDelegationsContractTests::Verifica colonna tabella
     con nome AOO e UO
   error_log: |
@@ -102,10 +107,15 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$sendText$11(SeleniumApiAdapter.java:289)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:860)
     	... 17 more
-  procedure: ''
-  result: ''
+  procedure: |
+    È stato controllato l'xpath e risulta presente per il browser, ma deve esserci qualche problema
+    con i criteri di visibilità e interazione di selenium. Questo problema va risolto in associazione
+    al ticket tecnico indicato su suite bug. Il test è stato eseguito manualmente e non si riscontrano
+    bug lato prodotto. I controlli finali sono funzionanti, serve capire come risolvere questo punto.
+  result: |
+    Quando selenium deve interagire con items-per-page-select non lo considera interactable e fallisce.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
 - id_test: WebAooUoNameComponentsContractTest::aooUoNamesInReceivedDelegationsContractTests::Verifica colonna tabella
     con nome AOO e UO
   error_log: |
@@ -149,7 +159,12 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$sendText$11(SeleniumApiAdapter.java:289)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:860)
     	... 17 more
-  procedure: ''
-  result: ''
+  procedure: |
+    È stato controllato l'xpath e risulta presente per il browser, ma deve esserci qualche problema
+    con i criteri di visibilità e interazione di selenium. Questo problema va risolto in associazione
+    al ticket tecnico indicato su suite bug. Il test è stato eseguito manualmente e non si riscontrano
+    bug lato prodotto. I controlli finali sono funzionanti, serve capire come risolvere questo punto.
+  result: |
+    Quando selenium deve interagire con items-per-page-select non lo considera interactable e fallisce.
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20184'
