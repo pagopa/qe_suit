@@ -1,8 +1,8 @@
 # PST generator (`pst:generate`)
 
 The PST (Progettazione Scenari di Test) generator produces, **before** the contract tests are written, an HTML
-report with the fuzz scenarios, mutation validity and expected status that the runtime contract tests will produce
-for the same API.
+report with the baseline fuzz scenarios, mutation validity and expected status for an API. Runtime-only rules
+or test-specific overrides are not necessarily represented in the report.
 
 PST and runtime share the same pipeline:
 
@@ -42,7 +42,7 @@ The report is written to `target/pst/<openapiExecution>/pst-report.html`
 |---|---|---|
 | `pst.openapiExecution` | yes | Id of the `org.openapitools:openapi-generator-maven-plugin` execution to design. |
 | `pst.config` | yes | PST YAML configuration (relative to the project base directory). |
-| `pst.fuzzingProfile` | yes | FQCN of the `FuzzingProfile` shared with the runtime. In `interop` it is set as project property. |
+| `pst.fuzzingProfile` | yes | FQCN of the baseline `FuzzingProfile`. In `interop` it is set as project property. |
 | `pst.output` | no | Report path override. |
 | `pst.title` | no | Report title. Default: `Progettazione Scenari di Test`. |
 
@@ -62,10 +62,13 @@ is required only when `inputSpec` is a remote URL.
 
 ## FuzzingProfile
 
-`it.pagopa.infrastructure.fuzzing.FuzzingProfile` is the single source of truth for the `ObjectMapper` and the
-payload / path-params `FuzzCasePlanner`s. The runtime Spring configuration delegates to the same profile
-(in `interop`: `InteropFuzzingProfile`, used by `FuzzingConfig` and `JacksonConfig`), so changing a rule changes both
-runtime and PST. A profile must have a public no-arg constructor and must not require external services.
+`it.pagopa.infrastructure.fuzzing.FuzzingProfile` supplies the baseline `ObjectMapper` and planners shared
+with the runtime. In Interop, `InteropFuzzingProfile` is used by `FuzzingConfig` and `JacksonConfig`; the
+runtime payload planner deliberately adds `PersonalDataRule` on top of that baseline. Therefore the current
+PST does **not** contain the Interop personal-data rows, even though its YAML must provide statuses for those
+enum values. The target-aware PST allowlist and semantically complete PII rows are deferred. Other rules remain
+shared; test-specific overrides are not read from the runtime DSL. A profile must have a public no-arg
+constructor and must not require external services.
 
 ## Adding a new API
 

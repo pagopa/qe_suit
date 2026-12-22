@@ -47,15 +47,18 @@ final class ContractCasePlanner {
     }
 
     private List<GeneratedContractCase> planScope(RequestScope scope, ScopePlanState<?> state) {
+        Map<Key, Consumer<Response>> targetOverrides = resolveTargetOverrides(state);
+        rejectDeclaredTargetsWithoutCases(state, targetOverrides.keySet());
         List<FuzzCase> includedCases = state.fuzzCases().stream()
                 .filter(fuzzCase -> !policy.isSkipped(fuzzCase.mutation().scenario()))
+                .filter(fuzzCase -> !policy.isOnlyOnDeclaredTargets(fuzzCase.mutation().scenario())
+                        || targetOverrides.containsKey(new Key(fuzzCase.mutation().scenario(), fuzzCase.target())))
                 .toList();
         if (includedCases.isEmpty()) {
             return List.of();
         }
 
         MutationValidityResolver validityResolver = validityResolver(scope, state);
-        Map<Key, Consumer<Response>> targetOverrides = resolveTargetOverrides(state);
         List<GeneratedContractCase> out = new ArrayList<>();
 
         for (FuzzCase fuzzCase : includedCases) {
@@ -66,6 +69,22 @@ final class ContractCasePlanner {
             out.add(new GeneratedContractCase(scope, fuzzCase.target(), fuzzCase.mutation(), selection.expectation(), selection.origin()));
         }
         return out;
+    }
+
+    // A declared-targets-only scenario must be generated at every target that declares it: otherwise a
+    // misconfigured target (e.g. a field of the wrong type) would silently produce no case.
+    private void rejectDeclaredTargetsWithoutCases(ScopePlanState<?> state, Set<Key> declared) {
+        Set<Key> generated = new HashSet<>();
+        for (FuzzCase fuzzCase : state.fuzzCases()) {
+            generated.add(new Key(fuzzCase.mutation().scenario(), fuzzCase.target()));
+        }
+        for (Key key : declared) {
+            if (policy.isOnlyOnDeclaredTargets(key.scenario()) && !policy.isSkipped(key.scenario())
+                    && !generated.contains(key)) {
+                throw new ContractHttpException("No case generated for declared-targets-only scenario "
+                        + key.scenario() + " @ " + key.path());
+            }
+        }
     }
 
     /**

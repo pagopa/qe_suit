@@ -8,6 +8,8 @@ import it.pagopa.interop.common.eservice.application.command.EServiceCreationCom
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
+import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
 import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
@@ -15,6 +17,7 @@ import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason
 import it.pagopa.interop.common.kernel.domain.Channel;
 import it.pagopa.interop.common.kernel.domain.EServiceDescriptorRef;
 import it.pagopa.interop.common.kernel.domain.EServiceRef;
+import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.EServiceDraftUpdateSeed;
 import it.pagopa.interop.m2m.eservice.application.M2MEServiceUpdateCommand;
 import it.pagopa.utils.async.PollingUtils;
@@ -73,6 +76,11 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void tryUpdateDraftDescription(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef, String description) {
+        throw new UnsupportedOperationException("Draft description attempt is not supported on the M2M channel; use the metadata update");
+    }
+
+    @Override
     public void updateEServiceMetadata(EServiceRef eServiceRef, EServiceUpdateCommand command) {
         M2MEServiceUpdateCommand m2mCommand = requireM2MCommand(command);
         executeUpdate(eServiceRef, m2mCommand, true);
@@ -118,6 +126,16 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
+    public void submitDelegatedEServiceArchiving(EServiceRef eServiceRef, GracePeriodDays gracePeriodDays) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void approveDelegatedEServiceArchiving(EServiceRef eServiceRef) {
+        throw unsupportedOperation();
+    }
+
+    @Override
     public void cloneEService(EServiceRef eServiceRef, EServiceDescriptorRef descriptorRef) {
         throw unsupportedOperation();
     }
@@ -150,7 +168,23 @@ public class M2MEServiceGateway implements EServiceGateway {
     }
 
     @Override
-    public void assertEServiceNotPresentInProducerCatalog(String eserviceName) {
+    public void assertEServiceHasNoInterface(String eserviceName) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void assertEServiceNotAmongProducerEServices(String eserviceName) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public void shouldRejectLastOperationForPersonalData(EServicePersonalDataField field, EServicePersonalDataCategory category) {
+        throw unsupportedOperation();
+    }
+
+    @Override
+    public String tryImportEServiceWithPersonalData(TenantRef producer, EServicePersonalDataField field,
+                                                   EServicePersonalDataCategory category) {
         throw unsupportedOperation();
     }
 

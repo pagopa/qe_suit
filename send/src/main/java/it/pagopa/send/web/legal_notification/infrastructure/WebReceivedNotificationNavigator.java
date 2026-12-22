@@ -9,7 +9,6 @@ import it.pagopa.send.web.destinatario_pf.infrastructure.page.NotificationTimeli
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationDetailPGPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationPage;
 import it.pagopa.send.web.destinatario_pg.infrastructure.page.NotificationTimelinePGPage;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.send.web.notification_search.infrastructure.suit.RecipientNotificationsPage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -48,8 +47,6 @@ class WebReceivedNotificationNavigator {
             pgDetail.assertLoaded();
         } else {
             pfDetail.assertLoaded();
-            // il dettaglio PF, a differenza di quello PG, non accetta il banner dei cookie, che copre gli atti
-            pfDetail.oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         }
     }
 

@@ -5,7 +5,6 @@ import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.TableCell;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.infrastructure.suit.component.Tabs;
 import it.pagopa.interop.TestBootApp;
@@ -162,7 +161,7 @@ public class WebProducerKeychainDetailsPageContractTest {
                 page -> assertSoftly(softly -> {
                     assertHeaderAndBreadcrumbs(softly, page, createdKeychain);
                     assertOptionMenu(softly, page, createdKeychain);
-                    assertEditNameAndDescription(softly,page);
+                    assertEditNameAndDescription(softly, page);
                     assertTabsInitialState(softly, page);
                     assertMembersTabAndDrawer(softly, page, createdKeychain, adminUser);
                     assertPublicKeysTabAndDrawer(softly, page);
@@ -207,7 +206,13 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .as("HDR-05: generic menu button enabled")
                 .isFalse();
 
-        page.optionMenu().click();          // click to open menu
+        page.optionMenu().click();// click to open menu
+        PollingUtils.pollUntil(
+                () -> page.editNameAndDescriptionButton().exists(FindPolicy.VISIBLE)
+                        && page.deleteKeychainButton().exists(FindPolicy.VISIBLE),
+                opened -> opened,
+                "Option menu did not open after clicking the action button"
+        );
         softly.assertThat(page.editNameAndDescriptionButton().exists(FindPolicy.VISIBLE))
                 .as("HDR-06: Edit name and description button visible")
                 .isTrue();
@@ -234,7 +239,12 @@ public class WebProducerKeychainDetailsPageContractTest {
             ProducerKeychainDetailsPage page
     ) {
         page.editNameAndDescriptionButton().click();        // click to open drawer
-
+        PollingUtils.pollUntil(
+                () -> page.keychainEditNameAndDescriptionSection().exists(FindPolicy.VISIBLE)
+                        && page.keychainEditNameAndDescriptionSection().title().exists(FindPolicy.VISIBLE),
+                opened -> opened,
+                "Edit Name and Description Section did not open after clicking the action button"
+        );
         ProducerKeychainEditNameAndDescriptionSection editNameAndDescriptionSection = page.keychainEditNameAndDescriptionSection();
 
         softly.assertThat(editNameAndDescriptionSection.title().exists(FindPolicy.VISIBLE))
@@ -354,7 +364,7 @@ public class WebProducerKeychainDetailsPageContractTest {
                 .isPresent();
 
         currentUserRow.ifPresent(adminRow -> {
-            softly.assertThat(adminRow.cells().get(0).read())
+            softly.assertThat(adminRow.getRow().get(0))
                     .as("MEM-03: Admin member name not blank")
                     .isNotBlank();
 
@@ -385,6 +395,11 @@ public class WebProducerKeychainDetailsPageContractTest {
                     .isFalse();
 
             adminRow.actionMenuButton().click();
+            PollingUtils.pollUntil(
+                    () -> membersTab.removeFromKeychainMenuItem().exists(FindPolicy.VISIBLE),
+                    opened -> opened,
+                    "Members Tab did not open after clicking the action button"
+            );
             try {
                 softly.assertThat(membersTab.removeFromKeychainMenuItem().exists(FindPolicy.VISIBLE))
                         .as("MEM-06: 'Rimuovi dal portachiavi' menu item visible")
@@ -640,11 +655,14 @@ public class WebProducerKeychainDetailsPageContractTest {
     }
 
     private static boolean isEmptyStateRow(TableRow row) {
-        List<TableCell> cells = row.cells();
+        List<String> cells = row.getRow();
+
         if (cells.size() != 1) {
             return false;
         }
-        String cellText = cells.get(0).read();
-        return cellText != null && EMPTY_PUBLIC_KEYS_TABLE_MESSAGE.equals(cellText.trim());
+
+        String cellText = cells.get(0);
+        return cellText != null
+                && EMPTY_PUBLIC_KEYS_TABLE_MESSAGE.equals(cellText.trim());
     }
 }

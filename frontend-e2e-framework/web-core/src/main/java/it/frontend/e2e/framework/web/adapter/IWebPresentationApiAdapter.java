@@ -22,6 +22,16 @@ public interface IWebPresentationApiAdapter
 
     Optional<String> getCookieValue(String name);
 
+    /**
+     * Writes a cookie for the given domain, with path "/", without needing a page of that domain to be open: it can be
+     * written before the first navigation, so the page finds it on its first load. The cookie is a domain cookie, as
+     * a page script would write it: some scripts (e.g. cookie consent banners) drop host-only cookies with their name.
+     */
+    void setCookie(String domain, String name, String value);
+
+    /** Takes a PNG screenshot of the visible area of the current page, e.g. to see the page when a test fails. */
+    byte[] takeScreenshot();
+
     Optional<WebPresentationElement> findElement(XPathSelector selector, Gettable.FindPolicy findPolicy);
 
     boolean exists(XPathSelector selector, Gettable.FindPolicy policy);
@@ -32,4 +42,16 @@ public interface IWebPresentationApiAdapter
     void setLocalStorageItem(String key, String value);
     void setSessionStorageItem(String key, String value);
     default void refresh() {}
+
+    default String documentIdentity() {
+        throw new UnsupportedOperationException("Document identity observation is not supported by this adapter");
+    }
+
+    default long mockRequestCount(String ruleId) {
+        throw new UnsupportedOperationException("Mock request observation is not supported by this adapter");
+    }
+
+    default java.time.Duration withPageInBackground(Runnable observation) {
+        throw new UnsupportedOperationException("Background page observation is not supported by this adapter");
+    }
 }
