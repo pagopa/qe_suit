@@ -1,7 +1,7 @@
 rae:
-  release: ''
-  scope: NIGHTLY
-  issue_jira: ''
+  release: '[INTEROP-2.26.0-RC-3]'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19844'
   data_ora: '2026-12-22T13:40:43Z'
   durata: 00:05:49
   numero_ko: 3
@@ -58,10 +58,10 @@ ko:
     Expecting not blank but was: ""
     at WebConsumerPurposesListPageContractTest.lambda$contractScenarios$1(WebConsumerPurposesListPageContractTest.java:146)
     	at it.pagopa.interop.suite.contract.WebConsumerPurposesListPageContractTest.lambda$contractScenarios$5(WebConsumerPurposesListPageContractTest.java:64)
-  procedure: ''
-  result: ''
+  procedure: 'Come da precedente analisi il fallimento è dovuto alla modifica delle properties di alcuni componenti come le celle della tabella: java.lang.AssertionError: [Cell with detail button at row 1] Expecting not blank but was:'
+  result: 'Il task di correzione suite è stato aperto in precedenza.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20144'
 - id_test: WebProducerEServiceTemplatesCatalogPageContractTest::producerEServiceTemplatesCatalogPageContract::Producer
     e-service templates catalog page shows expected copy, filters and published template card
   error_log: |
@@ -91,10 +91,11 @@ ko:
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.lambda$click$7(SeleniumApiAdapter.java:196)
     	at it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter.withRetry(SeleniumApiAdapter.java:860)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: 'Il test fallisce a causa di un elemento della pagina non trovato o non cliccabile. Da una analisi risulta che la pagina ha elementi diversi da quelli rappresentati
+  in test.'
+  result: 'Apertura task di debito di qe_suit.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20377'
 - id_test: WebProducerPurposesListPageContractTest::producerPurposesListPageContract::Producer purposes list page
     shows the expected content and filters
   error_log: |
@@ -141,7 +142,7 @@ ko:
     Expecting not blank but was: ""
     at WebProducerPurposesListPageContractTest.lambda$contractScenarios$1(WebProducerPurposesListPageContractTest.java:133)
     	at it.pagopa.interop.suite.contract.WebProducerPurposesListPageContractTest.lambda$contractScenarios$5(WebProducerPurposesListPageContractTest.java:66)
-  procedure: ''
-  result: ''
+  procedure: 'Come da analisi precedente il fallimento è dovuto alla modifica delle properties di alcuni componenti della pagina come ad esempio le celle della tabella: java.lang.AssertionError: [Purpose cell value at row 1] Expecting not blank but was:'
+  result: 'Nessuna azione necessaria, il task di correzione suite è già aperto.'
   link_prod_bug: ''
-  link_suite_bug: ''
+  link_suite_bug: 'https://pagopa.atlassian.net/browse/QA-20147'
