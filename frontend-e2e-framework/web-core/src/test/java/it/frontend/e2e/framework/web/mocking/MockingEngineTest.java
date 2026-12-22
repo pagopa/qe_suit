@@ -34,6 +34,25 @@ class MockingEngineTest {
                 new Rule("second", SECOND, response("second"), false)), Map.of("first", response("updated")));
     }
 
+    @Test void unrelatedGoneRequestIsAuditedWithoutHidingOtherQualityViolations() {
+        var engine = new MockingEngine(config());
+        var required = engine.decide("GET", "https://bff.example.test/api/items?offset=0&limit=10");
+        engine.completed("GET", required);
+        assertEquals(OUT_OF_SCOPE, engine.decide("GET", "https://bff.example.test/ui/app.js").action());
+        engine.outOfScopeGone("GET");
+        assertTrue(engine.report().contains("OUT_OF_SCOPE_GONE=1"));
+        assertTrue(engine.report().contains("violations=0"));
+        assertDoesNotThrow(engine::verify);
+
+        engine.transportFailure("GET", "first");
+        assertThrows(AssertionError.class, engine::verify);
+
+        var missing = new MockingEngine(config());
+        missing.outOfScopeGone("GET");
+        assertTrue(assertThrows(AssertionError.class, missing::verify).getMessage()
+                .contains("missing required mocks=[first]"));
+    }
+
     @Test void matchesActualRequestNotCallOrder() {
         var engine = new MockingEngine(config());
         var second = engine.decide("GET", "https://bff.example.test/api/items?limit=10&offset=10");

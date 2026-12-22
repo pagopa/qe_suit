@@ -117,6 +117,11 @@ public final class MockingEngine {
         }
     }
 
+    /** Diagnostic only: a request outside all rules was already gone at continueRequest. */
+    public synchronized void outOfScopeGone(String method) {
+        record(new Entry("OUT_OF_SCOPE_GONE", safeMethod(method), null, "BiDi no such request"));
+    }
+
     public synchronized void transportFailure(String method, String ruleId) {
         violations++;
         record(new Entry("TRANSPORT_ERROR", safeMethod(method), ruleId, "BiDi command failed or did not complete"));

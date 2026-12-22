@@ -3,6 +3,8 @@ package it.frontend.e2e.framework.web.mocking.transport;
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.mocking.MockingEngine;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
+import org.openqa.selenium.bidi.BiDiException;
 import org.openqa.selenium.bidi.HasBiDi;
 import org.openqa.selenium.bidi.module.Network;
 import org.openqa.selenium.bidi.network.AddInterceptParameters;
@@ -14,17 +16,28 @@ import org.openqa.selenium.bidi.network.Header;
 import org.openqa.selenium.bidi.network.InterceptPhase;
 import org.openqa.selenium.bidi.network.ProvideResponseParameters;
 import org.openqa.selenium.bidi.network.UrlPattern;
+import org.openqa.selenium.json.Json;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Base64;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /** One network-interception owner per WebDriver session. */
 public final class BiDiNetworkMocking {
     private static final Logger LOG = LoggerFactory.getLogger(BiDiNetworkMocking.class);
+    // BiDi pathname is a literal URL component, not a path-template matcher. Restrict
+    // native filters to unambiguous ASCII paths; fall back to origin for other shapes.
+    private static final Pattern EXACT_BIDI_PATH = Pattern.compile("/[A-Za-z0-9._~/-]*");
+    private static final String NO_SUCH_REQUEST = "no such request";
+    private static final String UNCLASSIFIED_ERROR = "unclassified";
     private final MockingEngine engine;
     private final Network network;
     private final ScheduledThreadPoolExecutor delayed = new ScheduledThreadPoolExecutor(2, runnable -> {
@@ -60,8 +73,8 @@ public final class BiDiNetworkMocking {
             // Fail at initialization if the browser lacks network interception or cache control.
             network.setCacheBehavior(CacheBehavior.BYPASS);
             network.onBeforeRequestSent(this::onRequest);
-            // Intercept origins for every rule, including prohibition-only and pass-through-only scenarios.
-            // The engine, not BiDi URL filters, decides whether each request is controlled.
+            // Intercept candidate routes for every rule, including prohibition-only and
+            // pass-through-only scenarios. The engine is still authoritative for matching.
             interceptId = network.addIntercept(interceptParameters(config.interceptionScopes()));
             if (interceptId == null || interceptId.isBlank()) {
                 throw new IllegalStateException("Browser did not register the network intercept");
@@ -76,10 +89,28 @@ public final class BiDiNetworkMocking {
     static AddInterceptParameters interceptParameters(List<MockConfiguration.Scope> scopes) {
         if (scopes.isEmpty()) throw new IllegalArgumentException("An interception scope is required");
         var parameters = new AddInterceptParameters(InterceptPhase.BEFORE_REQUEST_SENT);
-        scopes.stream().map(MockConfiguration.Scope::origin).distinct().forEach(origin ->
-                parameters.urlPattern(new UrlPattern().protocol(origin.scheme())
-                        .hostname(origin.host()).port(Integer.toString(origin.port()))));
+        Map<MockConfiguration.Origin, Set<String>> pathsByOrigin = new LinkedHashMap<>();
+        for (var scope : scopes) {
+            pathsByOrigin.computeIfAbsent(scope.origin(), ignored -> new LinkedHashSet<>())
+                    .add(scope.pathPattern().template());
+        }
+        pathsByOrigin.forEach((origin, paths) -> {
+            if (paths.stream().allMatch(path -> EXACT_BIDI_PATH.matcher(path).matches())) {
+                // Do not filter by query or method: the engine must still see mismatches
+                // of a guarded operation and prevent accidental real-backend traffic.
+                paths.forEach(path -> parameters.urlPattern(originPattern(origin).pathname(path)));
+            } else {
+                // A wildcard, finite path template or a nontrivial encoded path must not
+                // become a literal BiDi filter. Keep all routes on this origin guarded.
+                parameters.urlPattern(originPattern(origin));
+            }
+        });
         return parameters;
+    }
+
+    private static UrlPattern originPattern(MockConfiguration.Origin origin) {
+        return new UrlPattern().protocol(origin.scheme())
+                .hostname(origin.host()).port(Integer.toString(origin.port()));
     }
 
     public void onRefresh() { engine.onRefresh(); }
@@ -152,8 +183,7 @@ public final class BiDiNetworkMocking {
                 // Never send a synchronous protocol command from the event listener.
                 schedule(() -> execute(requestId, method, selected), delayMs);
             } catch (RuntimeException | AssertionError failure) {
-                String ruleId = decision == null ? null : decision.ruleId();
-                recordTransportFailure(method, ruleId, failure);
+                recordTransportFailure(method, decision, failure, protocolError(failure));
                 if (!closing) {
                     try {
                         schedule(() -> abortRequest(requestId), 0);
@@ -198,16 +228,59 @@ public final class BiDiNetworkMocking {
             }
             engine.completed(method, decision);
         } catch (RuntimeException | AssertionError failure) {
-            recordTransportFailure(method, decision.ruleId(), failure);
+            String error = protocolError(failure);
+            // Navigation can cancel an unrelated intercepted request before our worker
+            // releases it. The protocol confirms it is no longer blocked. There is
+            // nothing to continue or abort, and no controlled rule to satisfy.
+            if (decision.action() == MockingEngine.Action.OUT_OF_SCOPE && NO_SUCH_REQUEST.equals(error)) {
+                engine.outOfScopeGone(method);
+                LOG.info("BiDi out-of-scope request no longer blocked (protocolError={})", error);
+                return;
+            }
+            // Never ignore an error for MOCK/BLOCK/ALLOW, a timeout, or an unknown
+            // protocol failure. A required mock still needs a successful browser ACK.
+            recordTransportFailure(method, decision, failure, error);
             abortRequest(requestId);
         }
     }
 
-    private void recordTransportFailure(String method, String ruleId, Throwable failure) {
+    private void recordTransportFailure(String method, MockingEngine.Decision decision,
+                                        Throwable failure, String protocolError) {
+        String ruleId = decision == null ? null : decision.ruleId();
         engine.transportFailure(method, ruleId);
-        // Protocol exceptions may contain credentials or request data. Log only safe metadata.
-        LOG.warn("BiDi request command failed (rule={}, exception={})", ruleId,
-                failure.getClass().getSimpleName());
+        // Protocol exceptions may contain credentials or request data. Log only allowlisted metadata.
+        LOG.warn("BiDi request command failed (action={}, rule={}, protocolError={}, exception={})",
+                decision == null ? "UNCLASSIFIED" : decision.action(), ruleId,
+                protocolError, failure.getClass().getSimpleName());
+    }
+
+    /**
+     * Selenium 4.44 wraps the JSON protocol error response in a WebDriverException
+     * cause. Read its structured error field, not arbitrary message substrings.
+     * Unknown shapes and codes fail closed; never log the raw response or message.
+     */
+    private static String protocolError(Throwable failure) {
+        if (!(failure instanceof BiDiException)) return UNCLASSIFIED_ERROR;
+        Throwable cause = failure;
+        for (int depth = 0; cause != null && depth < 8; depth++, cause = cause.getCause()) {
+            if (!(cause instanceof WebDriverException driverFailure)) continue;
+            String raw = driverFailure.getRawMessage();
+            if (raw == null || !raw.stripLeading().startsWith("{")) continue;
+            try {
+                Map<?, ?> response = new Json().toType(raw, Map.class);
+                if (!"error".equals(response.get("type")) || !(response.get("id") instanceof Number)
+                        || !(response.get("error") instanceof String code)) continue;
+                return switch (code) {
+                    case NO_SUCH_REQUEST, "invalid argument", "invalid session id", "no such frame",
+                         "no such intercept", "unknown error", "unsupported operation" -> code;
+                    default -> UNCLASSIFIED_ERROR;
+                };
+            } catch (RuntimeException malformed) {
+                // The outer Selenium exception can append system/driver diagnostics.
+                // Inspect the next cause for the original JSON instead.
+            }
+        }
+        return UNCLASSIFIED_ERROR;
     }
 
     private void abortRequest(String requestId) {
