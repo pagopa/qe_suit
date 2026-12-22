@@ -5638,8 +5638,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /technology dal payload,
+    mantenendo validi gli altri campi e verificare la risposta dell'API
+    M2M v3. Correggere la suite affinché distingua l'esito valido dell'operazione
+    PATCH dagli scenari di default a HTTP 201 e attenda HTTP 200 per i campi
+    rimossi dal payload, lasciando invariati i valori esistenti.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. Il campo /technology era stato rimosso dal
+    payload ma l'e-service esistente manteneva il valore "REST" nella risposta.
+    La suite è stata corretta per attendersi HTTP 200 nello scenario REMOVED
+    di /technology. Non è emerso alcun difetto del prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /mode
@@ -5683,8 +5697,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Sostituire /mode con un null JSON
+    esplicito, mantenendo validi gli altri campi e la path parameter
+    eserviceId. Verificare lo status e il dettaglio restituiti dall'API
+    M2M v3. Correggere la suite affinché attenda HTTP 400 per i campi
+    non nullable quando il relativo valore viene impostato a null.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'API M2M v3 restituisce HTTP 400 per un valore null esplicito
+    nel campo /mode, con errore 017-9999 e valore ammesso RECEIVE o DELIVER.
+    Il rifiuto è coerente con lo schema e non indica un difetto del prodotto.
+    La suite è stata corretta per classificare /mode tra i campi non nullable
+    dello scenario REPLACED_WITH_NULL e attendersi HTTP 400.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /mode
@@ -5728,8 +5756,22 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /mode dal payload,
+    mantenendo validi gli altri campi e verificare la risposta dell'API
+    M2M v3. Correggere la suite affinché distingua l'omissione di un campo
+    dall'invio esplicito di null e attenda HTTP 200 per i campi rimossi
+    dalle richieste PATCH dell'e-service in bozza.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. In questo caso /mode è stato rimosso dal
+    payload, ma l'e-service esistente manteneva il valore "DELIVER" nella
+    risposta. La suite è stata corretta per attendersi HTTP 200 nello
+    scenario REMOVED di /mode. Non è emerso alcun difetto del prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /isSignalHubEnabled
@@ -5773,8 +5815,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Sostituire /isSignalHubEnabled con un
+    null JSON esplicito, mantenendo validi gli altri campi e la path
+    parameter eserviceId. Verificare lo status e il dettaglio restituiti
+    dall'API M2M v3. Correggere la suite affinché attenda HTTP 400 per i
+    campi booleani non nullable impostati esplicitamente a null.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'API M2M v3 restituisce HTTP 400 per un valore null esplicito
+    nel campo /isSignalHubEnabled, con errore 017-9999 "Expected boolean,
+    received null". Il rifiuto è coerente con lo schema e non indica un
+    difetto del prodotto. La suite è stata corretta per classificare
+    /isSignalHubEnabled tra i campi non nullable dello scenario
+    REPLACED_WITH_NULL e attendersi HTTP 400.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /isSignalHubEnabled
@@ -5818,8 +5875,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /isSignalHubEnabled dal
+    payload, mantenendo validi gli altri campi e verificare la risposta
+    dell'API M2M v3. Correggere la suite affinché distingua l'omissione
+    del campo dall'invio esplicito di null e attenda HTTP 200 per i campi
+    rimossi dalle richieste PATCH dell'e-service in bozza.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. In questo caso /isSignalHubEnabled è stato
+    rimosso dal payload, ma l'e-service esistente manteneva il valore false
+    nella risposta. La suite è stata corretta per attendersi HTTP 200 nello
+    scenario REMOVED di /isSignalHubEnabled. Non è emerso alcun difetto del
+    prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /isConsumerDelegable
@@ -5863,8 +5935,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Sostituire /isConsumerDelegable con un
+    null JSON esplicito, mantenendo validi gli altri campi e la path
+    parameter eserviceId. Verificare lo status e il dettaglio restituiti
+    dall'API M2M v3. Correggere la suite affinché attenda HTTP 400 per i
+    campi booleani non nullable impostati esplicitamente a null.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'API M2M v3 restituisce HTTP 400 per un valore null esplicito
+    nel campo /isConsumerDelegable, con errore 017-9999 "Expected boolean,
+    received null". Il rifiuto è coerente con lo schema e non indica un
+    difetto del prodotto. La suite è stata corretta per classificare
+    /isConsumerDelegable tra i campi non nullable dello scenario
+    REPLACED_WITH_NULL e attendersi HTTP 400.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /isConsumerDelegable
@@ -5908,8 +5995,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /isConsumerDelegable dal
+    payload, mantenendo validi gli altri campi e verificare la risposta
+    dell'API M2M v3. Correggere la suite affinché distingua l'omissione
+    del campo dall'invio esplicito di null e attenda HTTP 200 per i campi
+    rimossi dalle richieste PATCH dell'e-service in bozza.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. In questo caso /isConsumerDelegable è stato
+    rimosso dal payload, ma l'e-service esistente manteneva il valore true
+    nella risposta. La suite è stata corretta per attendersi HTTP 200 nello
+    scenario REMOVED di /isConsumerDelegable. Non è emerso alcun difetto del
+    prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /isClientAccessDelegable
@@ -5953,8 +6055,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Sostituire /isClientAccessDelegable con
+    un null JSON esplicito, mantenendo validi gli altri campi e la path
+    parameter eserviceId. Verificare lo status e il dettaglio restituiti
+    dall'API M2M v3. Correggere la suite affinché attenda HTTP 400 per i
+    campi booleani non nullable impostati esplicitamente a null.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'API M2M v3 restituisce HTTP 400 per un valore null esplicito
+    nel campo /isClientAccessDelegable, con errore 017-9999 "Expected
+    boolean, received null". Il rifiuto è coerente con lo schema e non indica
+    un difetto del prodotto. La suite è stata corretta per classificare
+    /isClientAccessDelegable tra i campi non nullable dello scenario
+    REPLACED_WITH_NULL e attendersi HTTP 400.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /isClientAccessDelegable
@@ -5998,8 +6115,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /isClientAccessDelegable dal
+    payload, mantenendo validi gli altri campi e verificare la risposta
+    dell'API M2M v3. Correggere la suite affinché distingua l'omissione
+    del campo dall'invio esplicito di null e attenda HTTP 200 per i campi
+    rimossi dalle richieste PATCH dell'e-service in bozza.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. In questo caso /isClientAccessDelegable è
+    stato rimosso dal payload, ma l'e-service esistente manteneva il valore
+    true nella risposta. La suite è stata corretta per attendersi HTTP 200
+    nello scenario REMOVED di /isClientAccessDelegable. Non è emerso alcun
+    difetto del prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /personalData
@@ -6043,8 +6175,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Sostituire /personalData con un null JSON
+    esplicito, mantenendo validi gli altri campi e la path parameter
+    eserviceId. Verificare lo status restituito dall'API M2M v3 e il campo
+    risultante nella risposta. Correggere la suite affinché attenda HTTP 200
+    per i campi nullable impostati esplicitamente a null.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre updateDraftEService è una PATCH che risponde HTTP 200. Il campo
+    /personalData è nullable: l'API accetta il valore null esplicito e lo
+    restituisce omesso nel payload della risposta. La suite è stata corretta
+    per classificare /personalData tra i campi nullable dello scenario
+    REPLACED_WITH_NULL e attendersi HTTP 200. Non è emerso alcun difetto del
+    prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /personalData
@@ -6088,8 +6235,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /personalData dal payload,
+    mantenendo validi gli altri campi e verificare la risposta dell'API
+    M2M v3. Correggere la suite affinché distingua l'omissione del campo
+    dall'invio esplicito di null e attenda HTTP 200 per i campi rimossi
+    dalle richieste PATCH dell'e-service in bozza.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. In questo caso /personalData è stato
+    rimosso dal payload, ma l'e-service esistente manteneva il valore false
+    nella risposta. La suite è stata corretta per attendersi HTTP 200 nello
+    scenario REMOVED di /personalData. Non è emerso alcun difetto del
+    prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REPLACED_WITH_NULL @ /asyncExchange
@@ -6133,8 +6295,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REPLACED_WITH_NULL di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Sostituire /asyncExchange con un null JSON
+    esplicito, mantenendo validi gli altri campi e la path parameter
+    eserviceId. Verificare lo status restituito dall'API M2M v3 e il campo
+    risultante nella risposta. Correggere la suite affinché attenda HTTP 200
+    per i campi nullable impostati esplicitamente a null.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre updateDraftEService è una PATCH che risponde HTTP 200. Il campo
+    /asyncExchange è nullable: l'API accetta il valore null esplicito e lo
+    restituisce omesso nel payload della risposta. La suite è stata corretta
+    per classificare /asyncExchange tra i campi nullable dello scenario
+    REPLACED_WITH_NULL e attendersi HTTP 200. Non è emerso alcun difetto del
+    prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ /asyncExchange
@@ -6178,8 +6355,23 @@ ko:
     	at it.pagopa.infrastructure.contract.http.DefaultHttpContractPolicy$BuilderImpl.lambda$successStatus$0(DefaultHttpContractPolicy.java:70)
     	at it.pagopa.infrastructure.contract.http.HttpContractRuntimeCaseExecutor.execute(HttpContractRuntimeCaseExecutor.java:59)
     	... 11 more
-  procedure: ''
-  result: ''
+  procedure: |
+    Eseguire il solo scenario REMOVED di
+    M2Mv3EServiceContractTest::updateDraftEService su
+    PATCH /eservices/{eserviceId}. Rimuovere /asyncExchange dal payload,
+    mantenendo validi gli altri campi e verificare la risposta dell'API
+    M2M v3. Correggere la suite affinché distingua l'omissione del campo
+    dall'invio esplicito di null e attenda HTTP 200 per i campi rimossi
+    dalle richieste PATCH dell'e-service in bozza.
+  result: |
+    Il KO era dovuto a un problema della suite di test: l'aspettativa
+    INFERRED_VALID prevedeva HTTP 201, ereditato dalla policy M2M generale,
+    mentre l'operazione updateDraftEService è una PATCH che risponde HTTP 200
+    quando un campo viene omesso. In questo caso /asyncExchange è stato
+    rimosso dal payload, ma l'e-service esistente manteneva il valore false
+    nella risposta. La suite è stata corretta per attendersi HTTP 200 nello
+    scenario REMOVED di /asyncExchange. Non è emerso alcun difetto del
+    prodotto.
   link_prod_bug: ''
   link_suite_bug: ''
 - id_test: M2Mv3EServiceContractTest::updateDraftEService::[payload] REMOVED @ <root>
