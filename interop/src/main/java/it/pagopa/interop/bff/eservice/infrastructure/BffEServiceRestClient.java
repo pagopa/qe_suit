@@ -220,8 +220,12 @@ public class BffEServiceRestClient extends RestClient {
     }
 
     public TestChain<ProducerEServices> getProducerEServices(@Nonnull String queryName) {
+        return getProducerEServices(queryName, 0, 10);
+    }
+
+    public TestChain<ProducerEServices> getProducerEServices(@Nonnull String queryName, int offset, int limit) {
         return execute(
-                () -> eservicesApi.getProducerEServices().qQuery(queryName).offsetQuery(0).limitQuery(10).execute(Function.identity()),
+                () -> eservicesApi.getProducerEServices().qQuery(queryName).offsetQuery(offset).limitQuery(limit).execute(Function.identity()),
                 ProducerEServices.class
         );
     }
