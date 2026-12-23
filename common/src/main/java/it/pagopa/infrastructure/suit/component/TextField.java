@@ -14,10 +14,10 @@ public interface TextField extends Component, Writable<String>, Readable<String>
     /**
      * In caso di errore di un TextField l'helper text sono due, uno per l'errore (con classe Mui-error) e l'altro per la descrizione.
      */
-    @XPath(".//following::span[contains(@class, 'MuiFormHelperText-root')]")
+    @XPath(".//following::*[self::span or self::p][contains(@class, 'MuiFormHelperText-root')]")
     FormHelperText helperText();
 
-    @XPath("./ancestor::div[contains(@class,'MuiTextField-root')]//label")
+    @XPath("./ancestor-or-self::div[contains(@class,'MuiTextField-root') or contains(@class,'MuiFormControl-root')][1]//label")
     Label label();
 
     default String getErrorMessage(String labelId) {

@@ -78,7 +78,9 @@ public class LegalNotificationJourneyImpl implements LegalNotificationJourney<Le
     @Override
     public LegalNotificationJourneyImpl deleteNotification() {
         String iun = entityStore.getLastOrThrow(LegalNotificationDomain.class).getIun();
-        legalNotificationUseCase.deleteNotification(iun);
+        if (!legalNotificationUseCase.deleteNotification(iun)) {
+            throw new IllegalStateException("L'annullamento della notifica " + iun + " è stato respinto");
+        }
         log.info("Notifica legale con IUN {} eliminata", iun);
         return this;
     }

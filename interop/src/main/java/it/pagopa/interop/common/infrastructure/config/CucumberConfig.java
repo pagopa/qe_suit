@@ -82,4 +82,10 @@ public class CucumberConfig {
     ) {
         return gherkinChannelEngineConfig.newRuntime(currentChannel);
     }
+
+    @Bean
+    @ScenarioScope
+    public it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardFixtureEvidence dashboardFixtureEvidence() {
+        return new it.pagopa.interop.common.producer_dashboard.infrastructure.cucumber.DashboardFixtureEvidence();
+    }
 }
