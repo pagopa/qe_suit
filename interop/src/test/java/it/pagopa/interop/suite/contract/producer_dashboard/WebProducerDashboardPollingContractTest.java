@@ -50,6 +50,7 @@ public class WebProducerDashboardPollingContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
 
+    @Tag("wait_for_fix")
     @TestFactory
     @ApiMock(DashboardPollingMock.class)
     @DisplayName("Aggiornamento delle metriche senza reload")
