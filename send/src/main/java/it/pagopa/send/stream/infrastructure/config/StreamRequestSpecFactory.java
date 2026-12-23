@@ -18,7 +18,7 @@ import static io.restassured.config.RestAssuredConfig.config;
  * (vedi {@link it.pagopa.send.bff.delivery.infrastructure.config.BffDeliveryRequestSpecFactory}).
  * <p>
  * La base URL e' {@code stream.api.base-url} se definita, altrimenti ricade su
- * {@code delivery.api.base-url}.
+ * {@code api.base-url}.
  */
 @Component
 public class StreamRequestSpecFactory {
@@ -26,7 +26,7 @@ public class StreamRequestSpecFactory {
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
 
-    @Value("${stream.api.base-url:${delivery.api.base-url}}")
+    @Value("${stream.api.base-url:${api.base-url}}")
     private String baseUrl;
 
     public StreamRequestSpecFactory(

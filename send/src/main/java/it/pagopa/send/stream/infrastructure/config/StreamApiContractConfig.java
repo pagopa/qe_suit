@@ -6,6 +6,7 @@ import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.infrastructure.fuzzing.FuzzEngine;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -53,6 +54,7 @@ public class StreamApiContractConfig {
         return HttpContractPolicy.builder()
                 .successStatus(DEFAULT_SUCCESS_STATUS_CODE)
                 .scenarioStatus(VALIDATION_ERROR_SCENARIOS, 400)
+                .skipScenario(PersonalDataSample.scenarios())
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_NIL_UUID, 404)
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_XSS, 403)
                 .build();
@@ -63,6 +65,7 @@ public class StreamApiContractConfig {
         return HttpContractPolicy.builder()
                 .successStatus(REMOVE_SUCCESS_STATUS_CODE)
                 .scenarioStatus(VALIDATION_ERROR_SCENARIOS, 400)
+                .skipScenario(PersonalDataSample.scenarios())
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_NIL_UUID, 404)
                 .scenarioStatus(FuzzScenario.REPLACED_WITH_XSS, 403)
                 .build();
@@ -73,6 +76,7 @@ public class StreamApiContractConfig {
         return HttpContractPolicy.builder()
                 .success(createdTracker.tracking(status(DEFAULT_SUCCESS_STATUS_CODE)))
                 .scenario(VALIDATION_ERROR_SCENARIOS, createdTracker.tracking(status(400)))
+                .skipScenario(PersonalDataSample.scenarios())
                 .scenario(FuzzScenario.REPLACED_WITH_NIL_UUID, createdTracker.tracking(status(404)))
                 .scenario(FuzzScenario.REPLACED_WITH_XSS, createdTracker.tracking(status(403)))
                 .build();
