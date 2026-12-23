@@ -141,6 +141,7 @@ public class DeliveryExternalPaContractTest {
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.paymentEvents().paymentEventsRequestPagoPa())
                 .payload(() -> requestFactory.paymentEventsRequestPagoPa(notification.noticeCode()))
+                .targets(FuzzScenario.REPLACED_WITH_ZERO, r -> r.then().statusCode(204), List.of(body -> body.getEvents().get(0).getAmount()))
                 .tests();
     }
 
