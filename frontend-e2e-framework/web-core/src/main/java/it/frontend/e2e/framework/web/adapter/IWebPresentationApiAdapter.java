@@ -12,6 +12,9 @@ import java.util.Optional;
 public interface IWebPresentationApiAdapter
         extends IPresentationApiAdapter<XPathSelector, Url, WebPresentationElement> {
 
+    /** Returns the computed name; lookup/driver failures are propagated, not treated as absence. */
+    String getAccessibleName(XPathSelector selector);
+
     /**
      * Clicks once and observes newly completed HTTP API resource URLs.
      * Existing adapters need not support this optional operation.
