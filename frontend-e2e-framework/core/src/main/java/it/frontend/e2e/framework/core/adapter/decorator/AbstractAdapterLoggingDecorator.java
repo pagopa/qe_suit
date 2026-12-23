@@ -9,6 +9,7 @@ import it.frontend.e2e.framework.core.model.location.Location;
 import it.frontend.e2e.framework.core.model.selector.Selector;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 public abstract class AbstractAdapterLoggingDecorator<
@@ -22,6 +23,19 @@ public abstract class AbstractAdapterLoggingDecorator<
 
     protected AbstractAdapterLoggingDecorator(IPresentationApiAdapter<S, L, E> wrappedAdapter) {
         this.wrappedAdapter = wrappedAdapter;
+    }
+
+    static final String MASKED_TEXT = "********";
+
+    /**
+     * Testo da scrivere nel log: mascherato quando il selettore indica un campo password, per non riportare le
+     * credenziali nei log e negli artifact di CI.
+     */
+    static String textForLog(String selector, String text) {
+        if (text == null || selector == null) {
+            return text;
+        }
+        return selector.toLowerCase(Locale.ROOT).contains("password") ? MASKED_TEXT : text;
     }
 
     @Override
@@ -134,13 +148,13 @@ public abstract class AbstractAdapterLoggingDecorator<
 
     @Override
     public void sendText(S selector, String text) {
-        logger.logAction(selector.toString(), "SEND_TEXT", "Text: " + text);
+        logger.logAction(selector.toString(), "SEND_TEXT", "Text: " + textForLog(selector.toString(), text));
         wrappedAdapter.sendText(selector, text);
     }
 
     @Override
     public void sendTextAndAssert(S selector, String text) {
-        logger.logAction(selector.toString(), "SEND_TEXT_AND_ASSERT", "Text: " + text);
+        logger.logAction(selector.toString(), "SEND_TEXT_AND_ASSERT", "Text: " + textForLog(selector.toString(), text));
         IPresentationApiAdapter.super.sendTextAndAssert(selector, text);
     }
 
@@ -152,7 +166,7 @@ public abstract class AbstractAdapterLoggingDecorator<
 
     @Override
     public void sendTextAndAssert(S selector, String text, AssertionAction<E> assertion) {
-        logger.logAction(selector.toString(), "SEND_TEXT_AND_ASSERT", "Text: " + text);
+        logger.logAction(selector.toString(), "SEND_TEXT_AND_ASSERT", "Text: " + textForLog(selector.toString(), text));
         wrappedAdapter.sendTextAndAssert(selector, text, assertion);
     }
 

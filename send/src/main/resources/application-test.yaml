@@ -75,6 +75,15 @@ url:
     accessibilita: https://form.agid.gov.it/view/94c974e0-9858-11f0-932b-b1f629ca861e
     supporto:
       base: https://uat.selfcare.pagopa.it
+    helpdesk:
+      base: https://helpdesk.test.notifichedigitali.it
+      login: ${url.notifiche.helpdesk.base}/login
+      aggregates: ${url.notifiche.helpdesk.base}/aggregates
+
+# Helpdesk (BackOffice di assistenza): abilita i test del portale in questo ambiente; la login è in
+# users/application-users-<ambiente>.yaml
+helpdesk:
+  enabled: true
 
 # BackOffice dei Partner Tecnologici: abilita i test del portale PT in questo ambiente
 partner-tecnologico:
