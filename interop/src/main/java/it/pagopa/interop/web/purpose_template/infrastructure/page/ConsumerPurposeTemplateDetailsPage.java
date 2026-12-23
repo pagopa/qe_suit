@@ -63,7 +63,7 @@ public interface ConsumerPurposeTemplateDetailsPage extends Page {
                     return title != null
                             && !title.isBlank()
                             && !breadcrumbs.isEmpty()
-                            && List.of("Fruizione", "Tutti i template finalità", "Visualizza template").equals(breadcrumbs().getPath().split("/"));
+                            && List.of("Fruizione", "Tutti i template finalità", "Visualizza template").equals(breadcrumbs);
                 },
                 isLoaded -> isLoaded,
                 "Purpose Template details page did not load within the expected time"
