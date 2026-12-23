@@ -43,8 +43,14 @@ public interface FeaturedEServicesPanel extends Component {
     Label noSuggestionsMessage();
 
     // Link "Vai all'e-service" delle card degli e-service in evidenza (le card dei casi d'uso non lo hanno)
-    @XPath(".//a[normalize-space()=\"" + BTN_GO_TO_ESERVICE + "\"]")
+    String GO_TO_ESERVICE_LINK_XPATH = ".//a[normalize-space()=\"" + BTN_GO_TO_ESERVICE + "\"]";
+
+    @XPath(GO_TO_ESERVICE_LINK_XPATH)
     List<Label> goToEServiceLinks();
+
+    // Binding singolo e lazy per exists(PRESENT): evita l'attesa di una collezione non vuota.
+    @XPath(GO_TO_ESERVICE_LINK_XPATH)
+    Label goToEServiceLink();
 
     // Stack con griglia come figlio diretto: le griglie interne alle card dei casi d'uso sono figlie di CardContent
     @XPath(".//div[contains(@class, 'MuiStack-root')][./div[contains(@class, 'MuiGrid-container')]]")
