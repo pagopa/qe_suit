@@ -139,3 +139,8 @@ contract-report:
       label: NATIONAL REGISTRIES
       class-prefix: NationalRegistries
       target-type: TEST_FACTORY
+    # API B2B di pn-delivery esposte alle PA (api-external-b2b-pa), chiamate con x-api-key
+    delivery-external-pa:
+      label: DELIVERY EXTERNAL PA
+      class-prefix: DeliveryExternalPa
+      target-type: TEST_FACTORY

@@ -31,12 +31,12 @@ public class BffDeliveryRequestSpecFactory {
     public RequestSpecBuilder create() {
         User sender = currentUserSessionProvider.getObject().getUser();
         String apiKey = usersProperties.findByUsername(sender.getUsername())
-                .map(UsersProperties.UserEntry::deliveryApiKey)
+                .map(UsersProperties.UserEntry::apiKey)
                 .orElse(null);
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException(
                     "Nessuna api-key delivery configurata per l'utenza " + sender.getUsername()
-                            + " (campo delivery-api-key in users/application-users-<ambiente>.yaml)");
+                            + " (campo api-key in users/application-users-<ambiente>.yaml)");
         }
 
         return new RequestSpecBuilder()
