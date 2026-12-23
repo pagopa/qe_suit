@@ -1,0 +1,14 @@
+rae:
+  release: '[INTEROP]-2.26.0 RC2'
+  scope: PROMO
+  issue_jira: https://pagopa.atlassian.net/browse/QA-20018
+  data_ora: '2026-12-22T09:42:37Z'
+  durata: 00:03:02
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/51024923203/attempts/1
+  suite: EServiceSoapInterfaceSuiteTest
+  environment: qa
+  executor: giuseppe-veldorale
+  source_branch: develop
+ko_know: []
+ko: []

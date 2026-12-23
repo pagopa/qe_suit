@@ -20,9 +20,27 @@ public class WebAdapterLoggingDecorator extends AbstractAdapterLoggingDecorator<
     }
 
     @Override
+    public String getAccessibleName(XPathSelector selector) {
+        logger.logDebug("Get computed accessible name by selector: " + selector);
+        return webAdapter.getAccessibleName(selector);
+    }
+
+    @Override
     public Optional<String> getCookieValue(String name) {
         logger.logDebug("Get cookie value by name: " + name);
         return webAdapter.getCookieValue(name);
+    }
+
+    @Override
+    public void setCookie(String domain, String name, String value) {
+        logger.logDebug("Set cookie: " + name + " for domain: " + domain);
+        webAdapter.setCookie(domain, name, value);
+    }
+
+    @Override
+    public byte[] takeScreenshot() {
+        logger.logDebug("Take screenshot");
+        return webAdapter.takeScreenshot();
     }
 
     @Override

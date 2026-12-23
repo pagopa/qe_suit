@@ -4,10 +4,8 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/dashboard/:iun/dettaglio/timeline}
@@ -45,11 +43,8 @@ public interface TimelineDetailsPage extends Page {
 
     TimelineComponent timeline();
 
-    Optional<OneTrustBanner> oneTrustBanner();
-
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TITLE));
         timeline().assertLoaded();
     }

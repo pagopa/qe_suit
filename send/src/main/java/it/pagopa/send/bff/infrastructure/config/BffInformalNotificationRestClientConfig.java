@@ -20,7 +20,7 @@ public class BffInformalNotificationRestClientConfig {
 
     @Bean
     public NewInformalNotificationApi newInformalNotificationsApi(
-            @Value("${delivery.informal.api.base-url}") String baseUrl,
+            @Value("${api.informal}") String baseUrl,
             ObjectProvider<CurrentUserSession> currentUserSessionProvider,
             UsersProperties usersProperties
     ) {
@@ -40,7 +40,7 @@ public class BffInformalNotificationRestClientConfig {
 
     @Bean
     public SenderReadInformalNotificationB2BApi senderReadInformalNotificationB2BApi(
-            @Value("${delivery.informal.api.base-url}") String baseUrl,
+            @Value("${api.informal}") String baseUrl,
             ObjectProvider<CurrentUserSession> currentUserSessionProvider,
             UsersProperties usersProperties
     ) {
