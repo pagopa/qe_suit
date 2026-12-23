@@ -57,10 +57,8 @@ public interface PageSize extends Component, Clickable {
     }
 
     private boolean isNotExpanded() {
-        return !this.get()
-                .orElseThrow(() -> new NoSuchElementException("No optional found for PageSize element"))
-                .getAttributes()
-                .get("aria-expanded")
-                .equals("true");
+        var element = this.get()
+                .orElseThrow(() -> new NoSuchElementException("No optional found for PageSize element"));
+        return !"true".equals(element.getAttributes().get("aria-expanded"));
     }
 }
