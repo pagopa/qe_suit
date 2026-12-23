@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface NavBarMenu extends Component {
 
-    @XPath("ul/li[.//a]")
+    @XPath("./ul/li[.//a]")
     List<NavBarItem> items();
 
     default NavBarItem item(String text) {

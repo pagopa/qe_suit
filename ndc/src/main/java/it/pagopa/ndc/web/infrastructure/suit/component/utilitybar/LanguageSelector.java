@@ -8,18 +8,30 @@ import it.pagopa.infrastructure.suit.component.base.Link;
 
 import java.util.List;
 
-public interface LanguageSelector extends Component, Clickable {
+public interface LanguageSelector extends Component {
 
     @XPath(".//*[self::a or self::button][normalize-space(.)='IT']")
     Label selectedLanguage();
 
     @XPath(".//*[self::a or self::button][normalize-space(.)='IT']")
-    Clickable toggle();
+    Toggle toggle();
 
-    @XPath(".//a[normalize-space(.)='IT' or normalize-space(.)='EN' or normalize-space(.)='DE' or normalize-space(.)='ES' or normalize-space(.)='PT' or normalize-space(.)='FR']")
+    @XPath(".//*[self::a or self::button][normalize-space(.)='IT' or normalize-space(.)='EN' or normalize-space(.)='DE' or normalize-space(.)='ES' or normalize-space(.)='PT' or normalize-space(.)='FR']")
+    List<Label> languageOptions();
+
+    @XPath(".//a[normalize-space(.)='EN' or normalize-space(.)='DE' or normalize-space(.)='ES' or normalize-space(.)='PT' or normalize-space(.)='FR']")
     List<Link> languages();
 
+    default void open() {
+        toggle().click();
+    }
+
     default boolean isOpen() {
-        return !languages().isEmpty();
+        return toggle().get()
+                .map(element -> "true".equalsIgnoreCase(element.getAttributes().get("aria-expanded")))
+                .orElse(false);
+    }
+
+    interface Toggle extends Component, Clickable {
     }
 }

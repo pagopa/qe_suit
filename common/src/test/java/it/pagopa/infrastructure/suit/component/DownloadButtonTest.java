@@ -9,6 +9,7 @@ import it.frontend.e2e.framework.web.config.WebSuiteBuilder;
 import it.frontend.e2e.framework.web.config.WebSuiteContext;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.frontend.e2e.framework.web.model.WebPresentationElement;
+import it.pagopa.infrastructure.suit.component.mui.DownloadButton;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;

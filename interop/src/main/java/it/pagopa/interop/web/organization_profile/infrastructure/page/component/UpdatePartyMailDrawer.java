@@ -1,12 +1,12 @@
 package it.pagopa.interop.web.organization_profile.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Alert;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Switch;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Alert;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Drawer;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 import it.pagopa.utils.async.PollingUtils;
 
 @XPath("//div[contains(@class, 'MuiDrawer-root') and @role='presentation' and not(@aria-hidden='true')]")

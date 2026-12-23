@@ -2,8 +2,8 @@ package it.pagopa.interop.web.organization_profile.infrastructure.page.component
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 @XPath(".//section[.//h2[normalize-space()='Informazioni generali']]")
 public interface OrganizationRegistryGeneralInfoSection extends Component {
