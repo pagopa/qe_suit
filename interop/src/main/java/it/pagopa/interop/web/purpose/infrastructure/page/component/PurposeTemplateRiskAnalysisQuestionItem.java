@@ -2,9 +2,9 @@ package it.pagopa.interop.web.purpose.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Chip;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 public interface PurposeTemplateRiskAnalysisQuestionItem extends Component {
 

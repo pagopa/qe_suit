@@ -1,7 +1,7 @@
 package it.pagopa.interop.web.eservice.infrastructure.suit.component.provider_eservice_summary;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 
 import java.util.List;
 
