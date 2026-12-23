@@ -117,3 +117,9 @@ users:
     roles:
       - party-role: OPERATOR
         role: operator
+
+# Helpdesk (BackOffice di assistenza): email e password di un utente Cognito con permesso di scrittura
+# sulle API Key, nei secrets (e2eHelpdeskUsername, e2eHelpdeskPassword)
+helpdesk:
+  username: ${pn.external.helpdesk.username}
+  password: ${pn.external.helpdesk.password}
