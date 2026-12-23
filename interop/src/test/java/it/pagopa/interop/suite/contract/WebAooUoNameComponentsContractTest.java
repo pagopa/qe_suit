@@ -604,7 +604,7 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.attributeTabs().tabs().get(1).click();
-                                    page.resultsPerPageSelector().selectOption("36");
+                                    page.resultsPerPageSelector().setSize(36);
                                 },
                                 page -> assertAooUoNamesInColumnBrowsingResultsTable(
                                         page.assignedAttributesTable(), page.pagination(), 0, "Ente assegnatario",
@@ -657,7 +657,8 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.delegationTabs().tabs().get(0).click();
-                                    page.resultsPerPageSelector().selectOption("36");
+                                    page.resultsPerPageSelector().setSize(36);
+
                                 },
                                 page -> assertAooUoNamesInColumnBrowsingResultsTable(
                                         page.grantedDelegationsTable(), page.pagination(),
@@ -712,7 +713,7 @@ public class WebAooUoNameComponentsContractTest {
                         new WebScenario<>("Verifica colonna tabella con nome AOO e UO",
                                 page -> {
                                     page.delegationTabs().tabs().get(1).click();
-                                    page.resultsPerPageSelector().selectOption("36");
+                                    page.resultsPerPageSelector().setSize(36);
                                 },
                                 page -> assertAooUoNamesInColumnBrowsingResultsTable(
                                         page.receivedDelegationsTable(), page.pagination(),

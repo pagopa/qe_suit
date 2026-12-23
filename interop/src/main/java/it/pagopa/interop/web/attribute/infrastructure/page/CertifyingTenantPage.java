@@ -24,7 +24,7 @@ public interface CertifyingTenantPage extends Page {
     Table assignedAttributesTable();
 
     @XPath(".//div[@data-testid='items-per-page-select']//div[contains(@class,'MuiInputBase-root')]")
-    Dropdown resultsPerPageSelector();
+    PageSize resultsPerPageSelector();
 
     @XPath(".//nav[contains(@class,'MuiPagination-root')]")
     Pagination pagination();
