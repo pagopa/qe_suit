@@ -45,11 +45,11 @@ public class InformalDocumentPreloadService {
 
         User sender = currentUserSession.getUser();
         String apiKey = usersProperties.findByUsername(sender.getUsername())
-                .map(UsersProperties.UserEntry::deliveryApiKey)
+                .map(UsersProperties.UserEntry::apiKey)
                 .filter(key -> !key.isBlank())
                 .orElseThrow(() -> new IllegalStateException(
                         "Nessuna api-key delivery configurata per l'utenza " + sender.getUsername()
-                                + " (campo delivery-api-key in users/application-users-<ambiente>.yaml)"));
+                                + " (campo api-key in users/application-users-<ambiente>.yaml)"));
 
         Response response = informalDeliveryRestClient.preloadAttachments(apiKey, List.of(preloadRequest));
         if (response.getStatusCode() < 200 || response.getStatusCode() >= 300) {
