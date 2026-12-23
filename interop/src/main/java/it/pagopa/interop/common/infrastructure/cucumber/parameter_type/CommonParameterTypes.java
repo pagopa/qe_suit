@@ -4,6 +4,7 @@ import io.cucumber.java.ParameterType;
 import it.pagopa.interop.common.client.domain.ClientKind;
 import it.pagopa.interop.common.delegation.domain.DelegationState;
 import it.pagopa.interop.common.kernel.domain.Channel;
+import it.pagopa.interop.common.kernel.domain.KeyRegistrationMaterial;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.TenantKind;
 import it.pagopa.interop.common.kernel.domain.UserRole;
@@ -25,7 +26,7 @@ public class CommonParameterTypes {
         return M2MRole.valueOf(name);
     }
 
-    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur")
+    @ParameterType("AgID|Comune di Milano|Comune di Pozzallo|Comune di Comun Nuovo|PagoPA|Kyma|Sogecap|Sogessur|Ministero dell'Interno|Comando VVF di Rieti|Comando VVF di Rieti - Coordinamento Aree Amministrativo-Contabili|Ufficio III Staff Relazioni Internazionali|Ufficio Commissario Straordinario del Governo Coordinamento iniziative antiracket e antiusura|Ufficio del Commissario Antiracket ed Usura|DLCI Ufficio Commissario Governo antiracket antiusura")
     public Tenant tenant(String tenant) {
         return Tenant.fromAlias(tenant);
     }
@@ -60,5 +61,18 @@ public class CommonParameterTypes {
         return "asincrono".equals(name);
     }
 
-
+    @ParameterType("chiave-privata-effimera-pem|certificato-x509|due-chiavi-pubbliche-pem|pem-incompleto|ec-pubblica|rsa-pubblica-1024-bit|rsa-pubblica-gi\u00e0-registrata|rsa-pubblica-valida")
+    public KeyRegistrationMaterial keyRegistrationMaterial(String name) {
+        return switch (name) {
+            case "chiave-privata-effimera-pem" -> KeyRegistrationMaterial.PRIVATE_KEY;
+            case "certificato-x509" -> KeyRegistrationMaterial.CERTIFICATE;
+            case "due-chiavi-pubbliche-pem" -> KeyRegistrationMaterial.MULTIPLE_PUBLIC_KEYS;
+            case "pem-incompleto" -> KeyRegistrationMaterial.INCOMPLETE_PEM;
+            case "ec-pubblica" -> KeyRegistrationMaterial.EC_PUBLIC_KEY;
+            case "rsa-pubblica-1024-bit" -> KeyRegistrationMaterial.RSA_1024_PUBLIC_KEY;
+            case "rsa-pubblica-gi\u00e0-registrata" -> KeyRegistrationMaterial.REGISTERED_PUBLIC_KEY;
+            case "rsa-pubblica-valida" -> KeyRegistrationMaterial.VALID_PUBLIC_KEY;
+            default -> throw new IllegalArgumentException("Unknown key registration material: " + name);
+        };
+    }
 }

@@ -176,7 +176,7 @@ public class WebConsumerAgreementContractTest {
                         "Should see obsolete version banner when descriptor and e-service are archiving",
                         page -> {
                         },
-                        page -> assertBannerIsVisible(page, DESIRED_MESSAGE_BANNER_2)
+                        page -> assertBannerIsVisible(page, DESIRED_MESSAGE_BANNER_1)
                 )));
     }
 

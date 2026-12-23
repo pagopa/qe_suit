@@ -8,14 +8,12 @@ import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.Notifica
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PfNotificationStatusSection;
 import it.pagopa.send.web.destinatario_pf.infrastructure.page.component.PfPaymentSection;
 import it.pagopa.send.web.login.infrastructure.page.DowntimeItem;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.Chip;
 import it.pagopa.send.web.notification_details.infrastructure.suit.NotificationDetailsPage;
 import it.pagopa.send.web.notification_details.infrastructure.suit.section.AttachmentSection;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/notifiche/<IUN>/dettaglio}
@@ -43,9 +41,6 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
 
     @XPath("//main")
     NotificationTimelinePFPage notificationTimeline();
-
-    // il banner dei cookie copre "Vai al dettaglio": va accettato prima di cliccarlo
-    Optional<OneTrustBanner> oneTrustBanner();
 
     // labels
 
@@ -77,7 +72,7 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     Readable<String> documentsMessage();
 
     @XPath("//*[@data-testid=\"notificationDetailDocuments\"]//*[@data-testid=\"documentButton\"]")
-    Readable<String> documentButtons();
+    Component documentButtons();
 
     // notifica a valore legale: stato, avviso di avvenuta ricezione e disservizi
 
@@ -121,8 +116,9 @@ public interface NotificationDetailsPFPage extends NotificationDetailsPage {
     @XPath("//*[@id=\"title-of-page\"]")
     Chip fullPecMessage();
 
-    @XPath("//*[@id=\"title-of-page\"]")
-    Chip notificationCancelledMessage();
+    // "Questa notifica è stata annullata dall'ente mittente per cui i documenti non sono più disponibili."
+    @XPath("//*[@data-testid=\"cancelledAlertText\"]")
+    Component notificationCancelledMessage();
 
     interface AttachmentDocumentSection extends AttachmentSection {
         @XPath("//*[@id=\"notification-detail-document-attached\"]")

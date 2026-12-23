@@ -5,9 +5,13 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
+import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.common.user.domain.User;
+import it.pagopa.utils.async.PollingUtils;
 import org.assertj.core.api.Assertions;
-import it.pagopa.send.web.login.infrastructure.page.AbstractOneIdPage;
+
+import java.time.Duration;
+import java.util.List;
 
 /**
  * Pagina di login del portale imprese.
@@ -18,23 +22,42 @@ import it.pagopa.send.web.login.infrastructure.page.AbstractOneIdPage;
 public interface PgLoginPage extends AbstractOneIdPage, Page {
 
     String TITLE = "Come vuoi accedere?";
+    // in collaudo SelfCare a tratti resta per minuti sul caricamento prima di mostrare le imprese dell'utente
+    Duration PARTIES_TIMEOUT = Duration.ofMinutes(10);
+    Duration PARTIES_INTERVAL = Duration.ofSeconds(2);
 
     @XPath("//h3[normalize-space()=\"" + TITLE + "\"]")
     Readable<String> title();
 
-    @XPath("//*[@id=\"root\"]/div/div[2]/div[2]/div/div[2]/div/div/div/div/div/div[2]/div/div")
-    Clickable pgSelector();
+    // card delle imprese dell'utente nella pagina "Le tue imprese su SEND", una per ragione sociale
+    @XPath("//*[starts-with(@data-testid,\"PartyItemContainer: \")]")
+    List<Button> partyItems();
 
-    @XPath("//*[@id=\"root\"]/div/div[2]/div[2]/div/div[3]/div/button")
+    @XPath("//button[normalize-space()=\"Accedi\"]")
     Clickable pgLoginButton();
 
+    // riquadro del prodotto SEND dell'ambiente nella Panoramica dell'impresa
     @XPath("${selettore.login.pg.area-riservata-selettore-env}")
     Clickable reservedAreaEnvSelector();
 
     @Override
     default void loginWithSpid(User user) {
         AbstractOneIdPage.super.loginWithSpid(user);
-        pgSelector().click();
+        // l'utente ha sempre almeno un'impresa: si attende che SelfCare le mostri prima di sceglierla
+        List<Button> parties = PollingUtils.pollUntil(
+                this::partyItems,
+                items -> !items.isEmpty(),
+                PARTIES_TIMEOUT,
+                PARTIES_INTERVAL,
+                "Le imprese dell'utente " + user.getUsername() + " non compaiono su SelfCare");
+        // con una sola impresa la card è già selezionata e coperta da un altro elemento: si sceglie solo tra più imprese
+        if (parties.size() > 1) {
+            parties.stream()
+                    .filter(party -> party.read().lines().anyMatch(line -> line.strip().equals(user.getOrganization())))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("Impresa " + user.getOrganization() + " non trovata tra quelle dell'utente"))
+                    .click();
+        }
         pgLoginButton().click();
         reservedAreaEnvSelector().click();
     }

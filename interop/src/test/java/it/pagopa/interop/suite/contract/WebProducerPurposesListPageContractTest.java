@@ -4,15 +4,19 @@ import it.pagopa.infrastructure.contract.browser.WebScenario;
 import it.pagopa.infrastructure.suit.component.TableRow;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
+import it.frontend.e2e.framework.core.capability.core.Readable;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
+import it.pagopa.interop.common.kernel.domain.UserRole;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerPurposesListPage;
 import it.pagopa.interop.web.infrastructure.config.WebJUnitSuitConfig;
+import it.pagopa.utils.async.DelayUtils;
 import it.pagopa.utils.async.PollingUtils;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -35,11 +39,13 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 public class WebProducerPurposesListPageContractTest {
 
     private final WebBrowserContractValidator webContractValidator;
+    private final List<String> EXPECTED_BREADCRUMB_LABELS = List.of("Erogazione", "Finalità ricevute");
 
     /**
      * Verifies that the producer purposes list page shows the expected
      * title, description, filter labels and table of elements for the tenant administrator.
      */
+    @Tag("work-item:QA-18872")
     @TestFactory
     Stream<DynamicTest> producerPurposesListPageContract() {
         return webContractValidator
@@ -58,9 +64,14 @@ public class WebProducerPurposesListPageContractTest {
                         page -> {
                         },
                         page -> assertSoftly(softly -> {
+
+                                    page.breadcrumbs().softlyAssertOnlyMiddleItemsAreLinks();
+                                    softly.assertThat(page.breadcrumbs().items().stream().map(Readable::read).toList())
+                                            .as("E-service creation breadcrumb labels in order")
+                                            .containsExactlyElementsOf(EXPECTED_BREADCRUMB_LABELS);
                                     softly.assertThat(page.pageDescription().read())
                                             .as("Page description")
-                                            .isEqualTo("Gli enti che intendono fruire dei tuoi e-service dovranno indicare come tratteranno i dati che eroghi. Le finalità che ricevi sono raccolte in questa area.");
+                                            .isEqualTo("Visualizza e gestisci le finalità che descrivono come gli enti tratteranno i dati scambiati con i tuoi e-service.");
 
                                     softly.assertThat(page.purposeNameFilterLabel().read())
                                             .as("Purpose name filter label")
@@ -90,34 +101,34 @@ public class WebProducerPurposesListPageContractTest {
                                     softly.assertThat(page.purposesTable().get().isPresent()).isTrue();
                                     TableRow header = page.purposesTable().tHead().rows().get(0);
 
-                                    softly.assertThat(header.cells().get(0).read())
+                                    softly.assertThat(header.cellComponents().get(0).read())
                                             .as("Purpose column")
                                             .isEqualTo("Finalità");
 
-                                    softly.assertThat(header.cells().get(1).read())
+                                    softly.assertThat(header.cellComponents().get(1).read())
                                             .as("Fruitore column")
                                             .isEqualTo("Fruitore");
 
-                                    softly.assertThat(header.cells().get(2).read())
+                                    softly.assertThat(header.cellComponents().get(2).read())
                                             .as("Status column")
                                             .isEqualTo("Stato finalità");
 
                                     List<TableRow> rows = page.purposesTable().tBody().rows();
                                     AtomicInteger rowCounter = new AtomicInteger(1);
                                     rows.forEach(row -> {
-                                        softly.assertThat(row.cells().get(0).read())
+                                        softly.assertThat(row.cellComponents().get(0).read())
                                                 .as("Purpose cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(1).read())
+                                        softly.assertThat(row.cellComponents().get(1).read())
                                                 .as("Consumer cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(2).read())
+                                        softly.assertThat(row.cellComponents().get(2).read())
                                                 .as("Status cell value at row %s", rowCounter)
                                                 .isNotBlank();
 
-                                        softly.assertThat(row.cells().get(3).read())
+                                        softly.assertThat(row.cellComponents().get(3).read())
                                                 .as("Cell with detail button at row %s", rowCounter)
                                                 .isNotBlank();
                                         rowCounter.getAndIncrement();
@@ -153,5 +164,25 @@ public class WebProducerPurposesListPageContractTest {
                                     }
                                 }
                         )));
+    }
+
+    @TestFactory
+    Stream<DynamicTest> shouldShowReceivedPurposeListToProducer() {
+        Tenant producer = Tenant.COMUNE_DI_MILANO;
+
+        return Stream.of(UserRole.API, UserRole.ADMIN)
+                .flatMap(role -> webContractValidator
+                        .as(User.getTenantUser(producer, role), producer)
+                        .on(ProducerPurposesListPage.class)
+                        .tests(Stream.of(new WebScenario<>(
+                                "finalità ricevute visibili all'utente " + role.name() + " del Comune di Milano",
+                                page -> DelayUtils.waitForSeconds(10),
+                                page -> {
+                                    page.assertLoaded();
+                                    page.purposesTable().getColumnHeaders().get(0).contains("Finalità");
+                                    page.purposesTable().getColumnHeaders().get(1).contains("Fruitore");
+                                    page.purposesTable().getColumnHeaders().get(2).contains("Stato finalità");
+                                }
+                        ))));
     }
 }

@@ -22,6 +22,8 @@ channel:
     arguments:
       - --window-size=1920,1080
       - --incognito
+      # in CI non c'è mouse: senza, i campi data MUI passano alla versione mobile, in cui non si può scrivere
+      - --blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2
       - --lang=it-IT
 
 # ============================================================================
@@ -53,17 +55,31 @@ zendesk:
   api:
     base-url: ${webapi.base-url}/zendesk-authorization
 
-verification:
-  code:
-    service:
-      url: http://localhost:8887
+external-channels:
+  internal:
+    base-url: ${external-channels.tunnel.url:http://localhost:8887}
+
+# ========================================================================================
+# Tunnel di delivery push utilizzato anche da altri servizi che stanno sotto la stessa VPC
+# ========================================================================================
+delivery-push:
+  internal:
+    base-url: ${delivery-push.tunnel.url:http://localhost:8889}
+
+# ===================================================================================
+# Tunnel di delivery utilizzato anche da altri servizi che stanno sotto la stessa VPC
+# ===================================================================================
+delivery:
+  internal:
+    base-url: ${delivery.tunnel.url:http://localhost:8886}
 
 # ============================================================================
-# Pn National Registries API Configuration (verifica identita' e domicili)
+# Payment info e checkout (pn-payment-info-external-v1.yaml): non esposti su API Gateway dal 2024-12,
+# si raggiungono sull'ALB interno con il tunnel SSM (porta 8886)
 # ============================================================================
-national-registries:
-  api:
-    base-url: ${delivery.tunnel.url}
+external-registries:
+  payment:
+    base-url: ${pn.external-registries.payment.base-url:http://localhost:8886}
 
 # ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults
@@ -109,4 +125,17 @@ contract-report:
     web:
       label: WEB
       class-prefix: Web
+      target-type: TEST_FACTORY
+    payment:
+      label: PAYMENT
+      class-prefix: Payment
+      target-type: TEST_FACTORY
+    stream:
+      label: STREAM
+      class-prefix: Stream
+      target-type: TEST_FACTORY
+    # API private dei registri nazionali chiamate direttamente (tunnel 8886), né BFF né portale
+    national-registries:
+      label: NATIONAL REGISTRIES
+      class-prefix: NationalRegistries
       target-type: TEST_FACTORY

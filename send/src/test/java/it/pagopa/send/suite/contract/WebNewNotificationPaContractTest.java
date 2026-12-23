@@ -17,7 +17,7 @@ import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
 import it.pagopa.send.web.infrastructure.config.WebJUnitSuitConfig;
 import it.pagopa.send.web.legal_notification.infrastructure.WebRecipientFormMapper;
-import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
+    import it.pagopa.send.web.mittente.infrastructure.page.DashboardPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.CreateNotificationPage;
 import it.pagopa.send.web.notification_creation.infrastructure.page.component.ExitDialog;
 import it.pagopa.send.web.notification_creation.infrastructure.page.component.RecipientForm;
@@ -450,7 +450,9 @@ public class WebNewNotificationPaContractTest {
                 .tests(Stream.of(
                         new WebScenario<>(
                                 "richiesta di conferma dell'uscita",
-                                page -> page.notificationsBreadcrumb().click(),
+                                page -> {
+                                    page.notificationsBreadcrumb().click();
+                                },
                                 page -> {
                                     ExitDialog dialog = page.exitDialog();
                                     dialog.title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(EXIT_TITLE));

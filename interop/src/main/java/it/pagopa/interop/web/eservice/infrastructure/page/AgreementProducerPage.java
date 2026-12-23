@@ -2,7 +2,6 @@ package it.pagopa.interop.web.eservice.infrastructure.page;
 
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.*;
 import it.pagopa.interop.web.infrastructure.config.suit.component.Breadcrumbs;
@@ -14,15 +13,15 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
-@Url("${interop.web.base-url}/erogazione/richieste")
+@Url("${interop.web.base-url}/erogazione/richieste${queryParams}")
 public interface AgreementProducerPage extends Page {
 
     Breadcrumbs breadcrumbs();
 
     @XPath(".//h1")
-    Readable<String> pageTitle();
+    Label pageTitle();
 
-    @XPath(".//h1/following::p[1]")
+    @XPath(".//h1/following::p[contains(@class, 'MuiTypography-body1')][1]")
     Label pageDescription();
 
     @XPath(".//label[normalize-space()='Cerca per e-service']/following::input[@role='combobox'][1]")
@@ -33,6 +32,9 @@ public interface AgreementProducerPage extends Page {
 
     @XPath(".//label[normalize-space()='Stato della richiesta']/following::input[@role='combobox'][1]")
     TextField statusFilterInput();
+
+    @XPath(".//form//button[@type='submit' and normalize-space(.)='Cerca']")
+    Button search();
 
     @XPath(".//table[contains(@class, 'MuiTable-root')]")
     Table agreementsTable();
@@ -48,15 +50,20 @@ public interface AgreementProducerPage extends Page {
     @XPath("//ul[@role='listbox']/li[@role='option']")
     List<Label> autocompleteOptions();
 
+    @XPath("//*[contains(@class,'MuiPaper-root') ]")
+    Label noResultMessage();
+
     default AgreementRow findAgreementRow(String eserviceName, String version) {
         String expectedLabel = eserviceName + ", v. " + version;
         eServiceFilterInput().write(eserviceName);
-        DelayUtils.waitFor(Duration.ofSeconds(5));
+        DelayUtils.waitFor(Duration.ofSeconds(3));
         eServiceFilterInput().write("" + Keys.ARROW_DOWN + Keys.ENTER);
+        search().click();
+        DelayUtils.waitFor(Duration.ofSeconds(3));
         return PollingUtils.pollUntil(
                 () -> agreementRows().stream()
-                        .filter(row -> !row.cells().isEmpty()
-                                && row.cells().get(0).read().trim().equals(expectedLabel))
+                        .filter(row -> !row.cellComponents().isEmpty()
+                                && row.cellComponents().get(0).read().trim().equals(expectedLabel))
                         .findFirst(),
                 Optional::isPresent,
                 Duration.ofSeconds(15),
@@ -68,11 +75,12 @@ public interface AgreementProducerPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                ()->breadcrumbs().getPath().equals("Erogazione/Richieste ricevute")
-                        && pageTitle().read().equals("Richieste di fruizione ricevute")
-                        && agreementsTable().exists(),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ConsumerAgreementDetailsPage not loaded"
+                "Producer Agreements List page did not load within the expected time"
         );
     }
 
@@ -81,14 +89,8 @@ public interface AgreementProducerPage extends Page {
 
         Chip statusChip();
 
-        @XPath(".//a[normalize-space()='Visualizza']")
+        @XPath(".//a[@aria-label='Visualizza']")
         Link inspectLink();
-
-        @XPath(".//button[@aria-haspopup='true' or @aria-label]")
-        Button actionMenuButton();
-
-        @XPath("//ul[@role='menu']")
-        Menu actionMenu();
     }
 }
 

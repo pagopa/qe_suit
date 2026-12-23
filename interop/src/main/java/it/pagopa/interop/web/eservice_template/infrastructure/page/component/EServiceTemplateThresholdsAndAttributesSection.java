@@ -16,7 +16,7 @@ public interface EServiceTemplateThresholdsAndAttributesSection extends Componen
     @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Soglie di chiamate API']")
     Label thresholdsHeading();
 
-    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Soglie di chiamate API']/ancestor::div[2]//button[normalize-space()='Modifica']")
+    @XPath(".//*[self::h3 or self::h4 or self::p][normalize-space()='Soglie di chiamate API']/ancestor::section[1]//button[normalize-space()='Modifica']")
     Button editThresholdsButton();
 
     @XPath(".//p[normalize-space()='Soglia giornaliera per fruitore']")

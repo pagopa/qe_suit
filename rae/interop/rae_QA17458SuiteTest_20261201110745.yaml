@@ -1,0 +1,14 @@
+rae:
+  release: '[INTEROP]-2.25.0'
+  scope: PROMO
+  issue_jira: 'https://pagopa.atlassian.net/browse/QA-19891'
+  data_ora: '2026-12-01T11:05:46Z'
+  durata: 00:01:26
+  numero_ko: 0
+  run: https://github.com/pagopa/qe_suit/actions/runs/46632046502/attempts/2
+  suite: QA17458SuiteTest
+  environment: qa
+  executor: Vincenzo-Massaro
+  source_branch: develop
+ko_know: []
+ko: []

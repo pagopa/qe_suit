@@ -6,9 +6,9 @@ import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.generated.openapi.clients.bff.ApiClient;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
@@ -30,11 +30,10 @@ import java.util.stream.Stream;
         classes = {TestBootApp.class, JunitContextConfig.class, BffApiContractConfig.class},
         // `include` e non `spring.profiles.active`: il profilo `junit` attiva JunitContextConfig
         // aggiungendosi a quello d'ambiente (`test`), che porta le property come
-        // `delivery.api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
+        // `api.base-url`. Sostituirlo lascerebbe il contesto senza quelle property.
         properties = "spring.profiles.include=junit"
 )
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-@RequiredArgsConstructor
 public class BffCommonAuthorizationContractTest {
 
     /** Una utenza per ciascuna platea: PA, PF e PG. */
@@ -44,12 +43,20 @@ public class BffCommonAuthorizationContractTest {
     private static final String UNKNOWN_ID = "00000000-0000-0000-0000-000000000000";
 
     private final ApiClient apiClient;
-    private final SendHttpContractValidator validator;
+    private final SendHttpContractValidator bffHttpContractValidator;
+
+    public BffCommonAuthorizationContractTest(
+            ApiClient apiClient,
+            @Qualifier("bffHttpContractValidator") SendHttpContractValidator bffHttpContractValidator
+    ) {
+        this.apiClient = apiClient;
+        this.bffHttpContractValidator = bffHttpContractValidator;
+    }
 
     /** {@code UserConsents} v2: 2 endpoint aperti a PA, PF e PG. */
     @TestFactory
     Stream<DynamicTest> tosPrivacyV2IsAllowedForEveryone() {
-        return validator.as(EVERY_USER_TYPE).apiCalls(tosPrivacyV2ApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(EVERY_USER_TYPE).apiCalls(tosPrivacyV2ApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] tosPrivacyV2ApiCalls() {
@@ -62,7 +69,7 @@ public class BffCommonAuthorizationContractTest {
     /** {@code Downtime}: 3 endpoint aperti a PA, PF e PG. */
     @TestFactory
     Stream<DynamicTest> downtimeIsAllowedForEveryone() {
-        return validator.as(EVERY_USER_TYPE).apiCalls(downtimeApiCalls()).expectedStatusNot(403).tests();
+        return bffHttpContractValidator.as(EVERY_USER_TYPE).apiCalls(downtimeApiCalls()).expectedStatusNot(403).tests();
     }
 
     private Supplier<?>[] downtimeApiCalls() {

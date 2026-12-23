@@ -3,15 +3,18 @@ package it.pagopa.send.web.destinatario_pf.infrastructure.page;
 import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
+import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import org.assertj.core.api.Assertions;
 
+import java.util.List;
+
 /**
  * {@code {baseUrl}/notifiche/<IUN>/dettaglio/timeline}
- * Pagina "Stato della notifica" del cittadino, con la timeline degli eventi di una notifica a valore legale.
+ * Pagina "Stato della notifica SEND" del cittadino, con la timeline degli eventi di una notifica a valore legale.
  * Si apre dal pulsante "Vai al dettaglio" della sezione
- * "Stato della notifica" nel dettaglio della notifica ({@link NotificationDetailsPFPage}) oppure direttamente dall'URL,
+ * "Stato della notifica SEND" nel dettaglio della notifica ({@link NotificationDetailsPFPage}) oppure direttamente dall'URL,
  * con lo IUN della notifica come parametro.
  * L'assertLoaded verifica che la pagina sia caricata, cioè il titolo e il breadcrumb. Breadcrumb ed eventi sono
  * verificati da {@code WebNotificationTimelinePFContractTest}.
@@ -55,9 +58,23 @@ public interface NotificationTimelinePFPage extends Page {
     @XPath("((//*[@data-testid=\"NotificationEventsTimeline\"]/ul/li)[last()]//*[starts-with(@data-testid,\"download-legalfact\")])[1]")
     Readable<String> firstEventLegalFact();
 
+    // "download dell'attestazione" di tutti gli eventi; la dichiarazione di annullamento ha lo stesso data-testid
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][not(contains(normalize-space(),\"dichiarazione di annullamento\"))]")
+    List<Button> legalFactDownloadButtons();
+
+    @XPath("//*[@data-testid=\"NotificationEventsTimeline\"]//*[@data-testid=\"download-legalfact\"][not(contains(normalize-space(),\"dichiarazione di annullamento\"))]")
+    Component anyLegalFactDownloadButton();
+
+    // "Documento non disponibile perché la notifica SEND è stata annullata.", mostrato al posto del download
+    @XPath("//*[@role=\"alert\"][starts-with(@aria-label,\"Documento non disponibile\")]")
+    Component documentUnavailableAlert();
+
+    @XPath("//*[@role=\"alert\"][starts-with(@aria-label,\"Documento non disponibile\")]//button")
+    Button documentUnavailableAlertCloseButton();
+
     @Override
     default void assertLoaded() {
-        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della notifica"));
+        title().readAndAssert(h -> Assertions.assertThat(h).isEqualTo("Stato della notifica SEND"));
         notificationsBreadcrumb().assertLoaded();
     }
 }

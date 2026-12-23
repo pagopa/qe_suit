@@ -7,9 +7,7 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.send.web.campaigns.infrastructure.page.component.CampagneBox;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
-import java.util.Optional;
 
 @Url("${url.notifiche.mittente.campaigns}")
 public interface CampaignsPage extends Page {
@@ -22,11 +20,9 @@ public interface CampaignsPage extends Page {
     Component emptyState();
     @XPath("//*[@id='rows-per-page']")
     Button rowsXPageButton();
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         header().readAndAssert((h) -> {
             Assertions.assertThat(h).isNotNull();
             Assertions.assertThat(h).isIn("Campaigns", "Campagne");

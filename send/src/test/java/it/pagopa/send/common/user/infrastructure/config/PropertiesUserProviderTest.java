@@ -1,6 +1,7 @@
 package it.pagopa.send.common.user.infrastructure.config;
 
 import it.pagopa.send.common.user.domain.OrganizationRole;
+import org.junit.jupiter.api.parallel.Isolated;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserType;
@@ -18,6 +19,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * con un ambiente inesistente o con proprietà costruite a mano (chiave assente, segnaposto, configurazione vuota), così
  * non dipendono dai dati reali delle utenze.
  */
+// caricano la configurazione di ogni ambiente, segreti compresi: per prudenza nessun altro test gira insieme a loro
+@Isolated
 class PropertiesUserProviderTest {
 
     // ambiente inesistente: i casi di errore non dipendono dai dati reali delle utenze
@@ -26,13 +29,14 @@ class PropertiesUserProviderTest {
     private static ApplicationContextRunner runnerFor(String profile) {
         return new ApplicationContextRunner()
                 .withInitializer(new ConfigDataApplicationContextInitializer())
-                .withSystemProperties("spring.profiles.active=" + profile)
+                .withPropertyValues("spring.profiles.active=" + profile)
                 .withUserConfiguration(PropertiesUserProvider.class);
     }
 
     @Test
     void shouldResolveConfiguredUserForDev() {
         runnerFor("dev").run(context -> {
+            assertThat(context.getEnvironment().getActiveProfiles()).containsExactly("dev");
             User user = context.getBean(PropertiesUserProvider.class).resolve(UserAlias.USER_1);
 
             assertThat(user.getType()).isEqualTo(UserType.PF);
@@ -46,6 +50,7 @@ class PropertiesUserProviderTest {
     @Test
     void shouldResolveOrganizationAndRolesForDev() {
         runnerFor("dev").run(context -> {
+            assertThat(context.getEnvironment().getActiveProfiles()).containsExactly("dev");
             User user = context.getBean(PropertiesUserProvider.class).resolve(UserAlias.IMPRESA_1);
 
             assertThat(user.getType()).isEqualTo(UserType.PG);

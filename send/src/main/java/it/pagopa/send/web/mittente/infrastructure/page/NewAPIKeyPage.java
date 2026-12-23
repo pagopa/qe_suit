@@ -8,10 +8,8 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
 import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.infrastructure.suit.component.TextField;
-import it.pagopa.send.web.login.infrastructure.page.component.OneTrustBanner;
 import org.assertj.core.api.Assertions;
 
-import java.util.Optional;
 
 /**
  * {@code {baseUrl}/api-keys/nuova-api-key}
@@ -26,8 +24,6 @@ import java.util.Optional;
 public interface NewAPIKeyPage extends Page {
 
     String TITLE = "Genera una API Key";
-
-    Optional<OneTrustBanner> oneTrustBanner();
 
     @XPath("//*[@data-testid=\"titleBox\"]")
     Readable<String> header();
@@ -87,7 +83,6 @@ public interface NewAPIKeyPage extends Page {
 
     @Override
     default void assertLoaded() {
-        oneTrustBanner().ifPresent(OneTrustBanner::acceptIfShown);
         header().readAndAssert(h -> Assertions.assertThat(h).isEqualTo(TITLE));
         Assertions.assertThat(nameInput().get(FindPolicy.PRESENT)).isPresent();
         continueButton().assertLoaded();

@@ -10,7 +10,7 @@ import static io.cucumber.junit.platform.engine.Constants.*;
 @IncludeEngines({"cucumber", "junit-jupiter"})
 @SelectClasspathResource("feature-expanded")
 @SelectPackages("it.pagopa.interop.suite.contract")
-@ExcludeTags({"wait_for_qa", "ignore"})
+@ExcludeTags({"wait_for_qa", "wait_for_fix", "ignore"})
 @ConfigurationParameters({
         @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty"),
         @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "json:target/cucumber-reports/report.json," + "html:target/cucumber-reports/report.html"),
@@ -55,7 +55,8 @@ import static io.cucumber.junit.platform.engine.Constants.*;
                          or @debug-client-assertion-page-ui-behavior
                          or @dev-tools-page-ui-behavior
                          or @purpose-template
-                         or @purpose)
+                         or @purpose
+                         or @error-copy)
                         and not @wait_for_fix
                         and not @awaiting_for_qa
                         and not @ignore

@@ -5,11 +5,11 @@ import it.frontend.e2e.framework.web.domain.Component;
 
 public interface ProducerEServiceTemplateDetailsTab extends Component {
 
-    @XPath(".//section[.//h2[normalize-space()='Informazioni template']]")
-    EServiceTemplateGeneralInfoSection generalInfoSection();
+    @XPath(".//section[.//h2[normalize-space()='Informazioni generali']]")
+    ProducerEServiceTemplateGeneralInfoSection generalInfoSection();
 
     @XPath(".//section[.//h2[normalize-space()='Specifiche tecniche e-service']]")
-    EServiceTemplateTechnicalInfoSection technicalInfoSection();
+    ProducerEServiceTemplateTechnicalInfoSection technicalInfoSection();
 
     @XPath(".//section[.//h2[normalize-space()='Soglie e attributi']]")
     EServiceTemplateThresholdsAndAttributesSection thresholdsAndAttributesSection();

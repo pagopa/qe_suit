@@ -62,12 +62,22 @@ public class BffProducerKeychainRestClient extends RestClient {
     }
 
     public TestChain<PublicKey> getProducerKey(UUID keychainId, UUID keyId) {
+        return getProducerKey(keychainId, keyId.toString());
+    }
+
+    public TestChain<PublicKey> getProducerKey(UUID keychainId, String keyId) {
         return execute(() -> api.getProducerKeyById().producerKeychainIdPath(keychainId)
-                .keyIdPath(keyId.toString()).execute(Function.identity()), PublicKey.class);
+                .keyIdPath(keyId).execute(Function.identity()), PublicKey.class);
     }
 
     public TestChain<PublicKeys> getProducerKeys(UUID keychainId, int offset, int limit) {
         return execute(() -> api.getProducerKeys().producerKeychainIdPath(keychainId)
                 .offsetQuery(offset).limitQuery(limit).execute(Function.identity()), PublicKeys.class);
+    }
+
+    public TestChain<Void> addEService(UUID keychainId, UUID eServiceId) {
+        return execute(() -> api.addProducerKeychainEService().producerKeychainIdPath(keychainId)
+                .body(new EServiceAdditionDetailsSeed().eserviceId(eServiceId))
+                .execute(Function.identity()), Void.class);
     }
 }
