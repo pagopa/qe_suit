@@ -9,6 +9,8 @@ import it.pagopa.interop.common.risk_analysis.application.RiskAnalysisGateway;
 import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisForm;
 import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisFormConfig;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
 import java.util.List;
@@ -76,5 +78,22 @@ class EServiceRiskAnalysisUseCaseTest {
         verify(analyses).getRiskAnalysis(service.getRef());
         verifyNoMoreInteractions(analyses);
         verifyNoInteractions(configs, data);
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void buildsNamedRiskAnalysisWithoutCreatingAnEserviceAnalysis(boolean completed) {
+        var config = mock(RiskAnalysisFormConfig.class);
+        when(config.getVersion()).thenReturn("3.0");
+        when(configs.getLatestRiskAnalysisConfig(Tenant.COMUNE_DI_MILANO)).thenReturn(config);
+        Map<String, List<String>> answers = Map.of("purpose", List.of("test"));
+        when(data.getTemplateForTenant(Tenant.COMUNE_DI_MILANO, completed)).thenReturn(answers);
+
+        EServiceRiskAnalysis analysis = useCase.buildRiskAnalysis(Tenant.COMUNE_DI_MILANO, completed);
+
+        assertThat(analysis.getName()).startsWith("ra-").isNotBlank();
+        assertThat(analysis.getRiskAnalysisForm().getVersion()).isEqualTo("3.0");
+        assertThat(analysis.getRiskAnalysisForm().getAnswers()).isEqualTo(answers);
+        verifyNoInteractions(analyses);
     }
 }

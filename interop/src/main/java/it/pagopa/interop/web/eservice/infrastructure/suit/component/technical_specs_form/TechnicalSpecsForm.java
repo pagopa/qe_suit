@@ -5,6 +5,7 @@ import it.frontend.e2e.framework.core.capability.core.Uploadable;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
 
 public interface TechnicalSpecsForm extends Component {
@@ -13,7 +14,7 @@ public interface TechnicalSpecsForm extends Component {
     Uploadable interfaceDocumentInput();
 
     @XPath(".//*[contains(text(), 'Puoi caricare solo file con estensione')]")
-    Readable<String> formatsHint();
+    Label formatsHint();
 
     @XPath(".//button[@name='uploadInterfaceDocBtn']")
     Button uploadInterfaceDocumentButton();

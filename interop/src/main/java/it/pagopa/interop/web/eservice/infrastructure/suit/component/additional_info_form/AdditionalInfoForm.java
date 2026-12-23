@@ -4,6 +4,7 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.TextField;
 
 @XPath(".//form[.//button[contains(., 'Vai al riepilogo')]]")
@@ -13,7 +14,7 @@ public interface AdditionalInfoForm extends Component {
     TextField descriptionInput();
 
     @XPath(".//*[contains(text(), 'Puoi caricare solo file con estensione')]")
-    Readable<String> documentFormatsHint();
+    Label documentFormatsHint();
 
     @XPath(".//button[contains(., 'Vai al riepilogo')]")
     Button goToSummaryButton();

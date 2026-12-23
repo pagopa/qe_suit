@@ -1,4 +1,4 @@
-@PIN-11319
+@PIN-11319 @metadata-update
 Feature: Propagazione dei metadati del template e-service alle istanze
   Come creatore di un template e-service
   Voglio aggiornare i metadati ereditati dalle istanze

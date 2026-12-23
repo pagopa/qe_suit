@@ -9,6 +9,7 @@ import it.pagopa.interop.common.eservice.application.EServiceRequestFactory;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptorState;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
+import it.pagopa.interop.common.eservice.domain.EServiceTechnology;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.EServicePreparationConfiguration;
 import it.pagopa.interop.common.eservice.infrastructure.cucumber.dto.mapper.EServicePreparationConfigurationMapper;
@@ -28,6 +29,11 @@ public class EServiceCreationJourneySteps {
     private final EServiceRequestFactory eServiceRequestFactory;
     private final EServicePreparationConfigurationMapper eServicePreparationConfigurationMapper;
 
+    @Given("un e-service pubblicato da/dal {tenant} con approvazione manuale delle richieste di fruizione")
+    public void createPublishedEServiceWithManualAgreementApproval(Tenant producer) {
+        interopJourney.createPublishedEServiceWithManualAgreementApproval(producer);
+    }
+
     @Given("i seguenti e-service in bozza:")
     public void prepareEServicesForPublication(List<EServicePreparationConfiguration> configurations) {
         for (EServicePreparationConfiguration configuration : configurations) {
@@ -37,6 +43,7 @@ public class EServiceCreationJourneySteps {
             interopJourney
                     .withProducer(configuration.getProducer(), UserRole.ADMIN)
                     .createEService(command);
+            configureDescriptor(configuration, EServiceDescriptorState.DRAFT);
         }
     }
 
@@ -48,10 +55,26 @@ public class EServiceCreationJourneySteps {
 
             interopJourney
                     .withProducer(configuration.getProducer(), UserRole.ADMIN)
-                    .createEService(command)
-                    .prepareEServiceDescriptorForPublication(1)
-                    .publishDescriptor(1);
+                    .createEService(command);
+            if (!configureDescriptor(configuration, EServiceDescriptorState.PUBLISHED)) {
+                interopJourney.prepareEServiceDescriptorForPublication(1).publishDescriptor(1);
+            }
         }
+    }
+
+    private boolean configureDescriptor(EServicePreparationConfiguration configuration, EServiceDescriptorState state) {
+        if (configuration.getDailyCallsTotal() == null && configuration.getDailyCallsPerConsumer() == null
+                && configuration.getApprovalPolicy() == null) return false;
+        interopJourney.updateDescriptor(update -> {
+            if (configuration.getDailyCallsTotal() != null) update.dailyCallsTotal(configuration.getDailyCallsTotal());
+            if (configuration.getDailyCallsPerConsumer() != null) update.dailyCallsPerConsumer(configuration.getDailyCallsPerConsumer());
+            if (configuration.getApprovalPolicy() != null) update.agreementApprovalPolicy(switch (configuration.getApprovalPolicy()) {
+                case "automatica" -> AgreementApprovalPolicy.AUTOMATIC;
+                case "manuale" -> AgreementApprovalPolicy.MANUAL;
+                default -> throw new IllegalArgumentException("Unknown approval policy: " + configuration.getApprovalPolicy());
+            });
+        }, state);
+        return true;
     }
 
     @Given("un EService/eservice creato da/dal {tenant} con una richiesta di fruizione e una finalità associate da/dal {tenant}")

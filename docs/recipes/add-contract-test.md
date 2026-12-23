@@ -18,6 +18,9 @@ Follow the corresponding guide:
 - [API Contract Tests](../guides/contract/api-contract-tests.md)
 - [WEB Contract Tests](../guides/contract/web-contract-tests.md)
 
+To run only selected fuzz scenarios across existing API contract classes, see
+[Scenario-Filtered Contract Suites](../guides/contract/scenario-filtered-suites.md).
+
 ## 2. Create the JUnit contract test class
 
 Contract tests are implemented through JUnit classes.

@@ -1,3 +1,4 @@
+@metadata-update
 Feature: Modifica dei metadati dei portachiavi erogatore
   Come amministratore dell'ente e creatore di un portachiavi erogatore
   Voglio aggiornare il nome e la descrizione dei portachiavi
