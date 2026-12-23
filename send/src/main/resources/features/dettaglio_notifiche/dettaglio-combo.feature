@@ -1,6 +1,6 @@
 Feature: Verifica dettaglio comunicazioni bonarie
 
-@manual @work-item:/QA-20244
+@manual @work-item:QA-20244
 Scenario: [DETTAGLIO_COMBO_1] Verifica dimensioni dot su dettaglio comunicazione bonaria
     Given l'invio di una comunicazione bonaria da parte di un ente mittente
     When il destinatario accede al dettaglio della comunicazione bonaria quando questa si trova in stato "Depositata"
