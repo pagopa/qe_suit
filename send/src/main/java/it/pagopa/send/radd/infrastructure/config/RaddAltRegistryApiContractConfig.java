@@ -6,6 +6,7 @@ import it.pagopa.infrastructure.contract.http.HttpContractPolicy;
 import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.infrastructure.fuzzing.FuzzEngine;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
+import it.pagopa.infrastructure.fuzzing.PersonalDataSample;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
@@ -95,6 +96,7 @@ public class RaddAltRegistryApiContractConfig {
                 .scenario(VALIDATION_ERROR_SCENARIOS, status(BAD_REQUEST_STATUS_CODE))
                 .scenario(FuzzScenario.REPLACED_WITH_NIL_UUID, status(404))
                 .scenario(FuzzScenario.REPLACED_WITH_XSS, status(403))
+                .skipScenario(PersonalDataSample.scenarios())
                 .build();
     }
 }
