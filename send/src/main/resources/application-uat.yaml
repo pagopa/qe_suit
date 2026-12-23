@@ -144,6 +144,36 @@ gpd:
 # ============================================================================
 # API
 # ============================================================================
+external-registries:
+  api:
+    base-url: https://api.uat.notifichedigitali.it
+
+# ============================================================================
+# Pn Delivery B2B API Configuration (lettura notifiche via SenderReadB2BApi)
+# ============================================================================
+delivery:
+  push:
+    base-url: ${pn.delivery.push.base-url:} # es. http://localhost:8889 con il tunnel
+  api:
+    base-url: https://api.uat.notifichedigitali.it
+  informal:
+    api:
+      base-url: https://api.uat.notifichedigitali.it/informal
+
+radd:
+  api:
+    base-url: https://api.radd.uat.notifichedigitali.it
+  jwt:
+    raddista-1: ${pn.external.bearer-token-radd-1.pagopa}
+# ============================================================================
+# Pn National Registries API Configuration (verifica identita' e domicili)
+# ============================================================================
+# Stesso host/tunnel di "delivery" (vedi sopra): i path national-registries-private
+# sono esposti dallo stesso gateway.
+national-registries:
+  api:
+    base-url: http://localhost:8886
+
 api:
   base-url: https://api.uat.notifichedigitali.it
   informal: ${api.base-url}/informal
