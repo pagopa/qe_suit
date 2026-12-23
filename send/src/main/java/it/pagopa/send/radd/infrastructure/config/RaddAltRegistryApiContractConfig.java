@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 
 /**
  * Validator e policy dei contract test del registry RADD ({@code pn-radd-alt-registry-v2-external}). Il JWT e'
- * statico (vedi {@link RaddAltRegistryClientConfig}), quindi non c'e' un'utenza in sessione: si usa direttamente
+ * statico (vedi {@link RaddAltRegistryRequestSpecFactory}), quindi non c'e' un'utenza in sessione: si usa direttamente
  * {@link HttpContractValidator#apiCall(java.util.function.Supplier)}.
  * <p>
  * Aspettative derivate dallo spec, da confermare al primo run: scenari di validazione 400 (incluso il {@code null}
