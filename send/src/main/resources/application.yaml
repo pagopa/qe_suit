@@ -65,6 +65,17 @@ national-registries:
   api:
     base-url: ${delivery.tunnel.url}
 
+
+# ============================================================================
+# API private di pn-campaign (/campaign-private e /workflow-private)
+# ============================================================================
+campaign:
+  private:
+        # TODO: confermare host/tunnel
+    base-url: ${delivery.internal.base-url}
+        # TODO: campagna esistente di Comune_1, da sovrascrivere in application-<ambiente>.yaml
+    campaign-id: ${CAMPAIGN_PRIVATE_CAMPAIGN_ID:REPLACE_ME}
+
 # ============================================================================
 # Comunicazioni Bonarie (Combo) IUN Configuration Defaults
 # ============================================================================
@@ -117,4 +128,8 @@ contract-report:
     stream:
       label: STREAM
       class-prefix: Stream
+      target-type: TEST_FACTORY
+    campaign:
+      label: CAMPAIGN
+      class-prefix: Campaign
       target-type: TEST_FACTORY
