@@ -19,7 +19,7 @@ public class DeliveryExternalPaRequestSpecFactory {
     private final ObjectProvider<CurrentUserSession> currentUserSessionProvider;
     private final UsersProperties usersProperties;
 
-    @Value("${delivery.api.base-url}")
+    @Value("${api.base-url}")
     private String baseUrl;
 
     public DeliveryExternalPaRequestSpecFactory(
