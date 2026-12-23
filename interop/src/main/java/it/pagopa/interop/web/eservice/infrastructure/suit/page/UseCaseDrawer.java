@@ -2,9 +2,9 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.page;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Drawer;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog.EServiceCatalogCard;
 
 import java.util.List;

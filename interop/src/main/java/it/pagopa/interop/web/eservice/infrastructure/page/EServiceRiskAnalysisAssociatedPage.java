@@ -4,7 +4,6 @@ import it.frontend.e2e.framework.annotation.location.web.Url;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Button;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.RiskAnalysisOption;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.RiskAnalysisSelectionSection;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.RiskAnalysisSummarySection;

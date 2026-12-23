@@ -2,7 +2,7 @@ package it.pagopa.interop.web.infrastructure.config.suit.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.base.Link;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;

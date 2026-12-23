@@ -3,7 +3,7 @@ package it.pagopa.interop.suite.contract;
 import it.pagopa.interop.web.infrastructure.suit.utils.WebNavigationAssertions;
 import it.frontend.e2e.framework.core.capability.core.Gettable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.config.JunitEnvironmentProfiles;
 import it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDownloadFixtureFactory;

@@ -52,9 +52,9 @@ Ricostruire la sequenza fino al fallimento, verificando le azioni di approvazion
 
 ````text
 java.util.NoSuchElementException: Impossibile verificare lo stato del button: l'elemento UI non è presente nella pagina.
-	at it.pagopa.infrastructure.suit.component.Button.lambda$isDisabled$1(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.lambda$isDisabled$1(Button.java:17)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.Button.isDisabled(Button.java:17)
+	at it.pagopa.infrastructure.suit.component.mui.Button.isDisabled(Button.java:17)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)
@@ -4156,9 +4156,9 @@ Log analizzato. Test ripetuto con run in locale e il problema si riscontra anche
 
 ````text
 java.util.NoSuchElementException: Impossibile ottenere l'attributo href del link
-	at it.pagopa.infrastructure.suit.component.Link.lambda$getHref$1(Link.java:14)
+	at it.pagopa.infrastructure.suit.component.base.Link.lambda$getHref$1(Link.java:14)
 	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
-	at it.pagopa.infrastructure.suit.component.Link.getHref(Link.java:14)
+	at it.pagopa.infrastructure.suit.component.base.Link.getHref(Link.java:14)
 	at java.base/java.lang.reflect.Proxy.invokeDefault(Proxy.java:1348)
 	at java.base/java.lang.reflect.InvocationHandler.invokeDefault(InvocationHandler.java:264)
 	at it.frontend.e2e.framework.core.binder.DefaultBinderInvocationHandler.handleDefaultMethod(DefaultBinderInvocationHandler.java:73)

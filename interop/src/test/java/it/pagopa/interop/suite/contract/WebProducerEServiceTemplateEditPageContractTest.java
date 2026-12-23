@@ -1,7 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
-import it.pagopa.infrastructure.suit.component.RadioButton;
-import it.pagopa.infrastructure.suit.component.RadioGroup;
+import it.pagopa.infrastructure.suit.component.mui.RadioButton;
+import it.pagopa.infrastructure.suit.component.mui.RadioGroup;
 import it.pagopa.interop.common.eservice.domain.EServiceMode;
 import it.pagopa.interop.common.eservice.domain.EServiceTechnology;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.template_eservice_form.AboutEServiceTemplateSection;

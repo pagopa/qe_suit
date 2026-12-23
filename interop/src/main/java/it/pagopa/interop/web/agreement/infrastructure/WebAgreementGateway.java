@@ -1,6 +1,6 @@
 package it.pagopa.interop.web.agreement.infrastructure;
 
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.interop.common.agreement.application.AgreementGateway;
 import it.pagopa.interop.common.agreement.domain.Agreement;
 import it.pagopa.interop.common.agreement.domain.AgreementCreationFailureReason;

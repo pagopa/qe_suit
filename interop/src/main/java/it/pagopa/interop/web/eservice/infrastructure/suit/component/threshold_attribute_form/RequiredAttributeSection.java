@@ -1,11 +1,10 @@
 package it.pagopa.interop.web.eservice.infrastructure.suit.component.threshold_attribute_form;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.Tabs;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
+import it.pagopa.infrastructure.suit.component.mui.Tabs;
 import it.pagopa.interop.web.attribute.infrastructure.component.CertifiedAttributeTabPanel;
 import it.pagopa.interop.web.attribute.infrastructure.component.DeclaredAttributeTabPanel;
 import it.pagopa.interop.web.attribute.infrastructure.component.VerifiedAttributeTabPanel;

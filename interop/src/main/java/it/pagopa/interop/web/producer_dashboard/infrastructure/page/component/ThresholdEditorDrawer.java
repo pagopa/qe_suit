@@ -1,9 +1,9 @@
 package it.pagopa.interop.web.producer_dashboard.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Drawer;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Drawer;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 /** D9: edit the per-consumer and total daily-call thresholds. */
 @XPath("//*[contains(@class, 'MuiDrawer-root') and .//*[normalize-space(text())='Modifica soglie di chiamate API']]")

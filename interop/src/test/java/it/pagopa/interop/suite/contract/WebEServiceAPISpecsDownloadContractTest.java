@@ -1,7 +1,7 @@
 package it.pagopa.interop.suite.contract;
 
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.bff.eservice.infrastructure.BffEServiceDownloadFixtureFactory;
 import it.pagopa.interop.common.eservice.domain.EService;

@@ -5,8 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import it.frontend.e2e.framework.web.capability.core.Gettable;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Pagination;
-import it.pagopa.infrastructure.suit.component.Table;
+import it.pagopa.infrastructure.suit.component.mui.Pagination;
+import it.pagopa.infrastructure.suit.component.mui.Table;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;
 import it.pagopa.interop.common.infrastructure.config.JunitContextConfig;

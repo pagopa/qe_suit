@@ -2,10 +2,10 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.general_dat
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Checkbox;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.Switch;
+import it.pagopa.infrastructure.suit.component.mui.Checkbox;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
 
 @XPath(".//*[contains(@class, 'MuiPaper-root') and .//h2[normalize-space(.)='Deleghe']]")
 public interface DelegationsSection extends Component {

@@ -1,7 +1,7 @@
 package it.pagopa.interop.web.eservice.infrastructure;
 
 import it.pagopa.application.context.EntityStore;
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.mui.Snackbar;
 import it.pagopa.interop.common.eservice.application.EServiceGateway;
 import it.pagopa.interop.common.eservice.application.command.EServiceCreationCommand;
 import it.pagopa.interop.common.eservice.application.command.EServiceUpdateCommand;
@@ -11,7 +11,6 @@ import it.pagopa.interop.common.eservice.domain.EServiceCreationFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServiceArchivingFailureReason;
 import it.pagopa.interop.common.eservice.domain.EServicePersonalDataCategory;
 import it.pagopa.interop.common.eservice.domain.EServicePersonalDataField;
-import it.pagopa.interop.common.eservice.domain.EServiceUpdateFailureReason;
 import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.eservice.domain.SoapInterfaceUploadFailureReason;
 import it.pagopa.interop.common.eservice.infrastructure.PersonalDataUserMessage;
@@ -22,7 +21,6 @@ import it.pagopa.interop.common.kernel.domain.TenantRef;
 import it.pagopa.interop.web.eservice.application.WebEServiceCreationCommand;
 import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.ProducerEServiceDetailPage;
-import it.pagopa.interop.web.eservice.infrastructure.page.EServiceEditPage;
 import it.pagopa.interop.web.eservice.infrastructure.page.component.EServiceArchivingDialog;
 import it.pagopa.interop.web.eservice.infrastructure.suit.page.EServiceCreatePage;
 import it.pagopa.interop.web.infrastructure.SnackbarErrorText;

@@ -3,8 +3,8 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 /** Search controls scoped to the page main landmark; no HTML form or generated input IDs are assumed. */
 public interface EServiceProviderListFilters extends Component {

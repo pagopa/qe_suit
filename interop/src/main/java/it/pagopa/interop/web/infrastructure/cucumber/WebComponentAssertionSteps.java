@@ -2,7 +2,7 @@ package it.pagopa.interop.web.infrastructure.cucumber;
 
 import io.cucumber.java.en.Then;
 import it.frontend.e2e.framework.web.capability.core.Gettable;
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.mui.Snackbar;
 import it.pagopa.interop.common.infrastructure.copy.ExpectedErrorMessages;
 import lombok.RequiredArgsConstructor;
 

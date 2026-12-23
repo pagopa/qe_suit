@@ -2,7 +2,7 @@ package it.pagopa.send.web.destinatario_pf.infrastructure.page.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.pagopa.infrastructure.suit.component.Chip;
+import it.pagopa.infrastructure.suit.component.mui.Chip;
 import it.pagopa.send.web.notification_details.infrastructure.suit.section.NotificationSummarySection;
 
 import static org.assertj.core.api.Assertions.assertThat;

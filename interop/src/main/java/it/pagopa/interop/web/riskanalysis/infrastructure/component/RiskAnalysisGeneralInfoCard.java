@@ -2,9 +2,9 @@ package it.pagopa.interop.web.riskanalysis.infrastructure.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
 
 public interface RiskAnalysisGeneralInfoCard extends Component{
     @XPath(".//div[contains(@class, 'MuiAccordionSummary-root') and @role='button']")

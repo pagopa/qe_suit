@@ -2,7 +2,7 @@ package it.pagopa.interop.web.attribute.infrastructure.component;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
-import it.pagopa.infrastructure.suit.component.Link;
+import it.pagopa.infrastructure.suit.component.base.Link;
 
 import java.util.List;
 

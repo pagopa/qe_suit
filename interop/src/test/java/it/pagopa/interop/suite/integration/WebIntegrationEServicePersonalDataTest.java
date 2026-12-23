@@ -6,7 +6,7 @@ import it.frontend.e2e.framework.web.adapter.selenium.SeleniumApiAdapter;
 import it.frontend.e2e.framework.web.config.WebSuiteBuilder;
 import it.frontend.e2e.framework.web.model.location.Url;
 import it.pagopa.infrastructure.channel.CurrentChannel;
-import it.pagopa.infrastructure.suit.component.Snackbar;
+import it.pagopa.infrastructure.suit.component.mui.Snackbar;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.bff.infrastructure.security.bearer.BearerAuthProvider;
 import it.pagopa.interop.common.eservice.application.EServiceUseCase;

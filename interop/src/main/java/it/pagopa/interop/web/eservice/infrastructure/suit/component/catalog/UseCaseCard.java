@@ -1,10 +1,10 @@
 package it.pagopa.interop.web.eservice.infrastructure.suit.component.catalog;
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
-import it.pagopa.infrastructure.suit.component.Button;
-import it.pagopa.infrastructure.suit.component.Card;
-import it.pagopa.infrastructure.suit.component.Chip;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Button;
+import it.pagopa.infrastructure.suit.component.mui.Card;
+import it.pagopa.infrastructure.suit.component.mui.Chip;
+import it.pagopa.infrastructure.suit.component.base.Label;
 
 /**
  * Card di un caso d'uso nella sezione "Esempi pratici" della tab "In evidenza".

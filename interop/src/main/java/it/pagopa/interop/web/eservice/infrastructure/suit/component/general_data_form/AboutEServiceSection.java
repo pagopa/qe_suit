@@ -2,9 +2,9 @@ package it.pagopa.interop.web.eservice.infrastructure.suit.component.general_dat
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Link;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.base.Link;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 @XPath(".//*[@id='name']/ancestor::*[contains(@class, 'MuiPaper-root')][1]")
 public interface AboutEServiceSection extends Component {

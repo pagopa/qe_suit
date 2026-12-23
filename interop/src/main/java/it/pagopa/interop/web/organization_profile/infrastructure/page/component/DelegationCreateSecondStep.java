@@ -2,9 +2,9 @@ package it.pagopa.interop.web.organization_profile.infrastructure.page.component
 
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.domain.Component;
-import it.pagopa.infrastructure.suit.component.Label;
-import it.pagopa.infrastructure.suit.component.Switch;
-import it.pagopa.infrastructure.suit.component.TextField;
+import it.pagopa.infrastructure.suit.component.base.Label;
+import it.pagopa.infrastructure.suit.component.mui.Switch;
+import it.pagopa.infrastructure.suit.component.mui.TextField;
 
 /** Secondo step "Delega all'erogazione". */
 public interface DelegationCreateSecondStep extends Component {

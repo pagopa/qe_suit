@@ -2,8 +2,8 @@ package it.pagopa.interop.suite.contract.producer_dashboard;
 
 import it.pagopa.infrastructure.contract.Description;
 import it.pagopa.infrastructure.contract.browser.WebScenario;
-import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.infrastructure.suit.component.Label;
+import it.pagopa.infrastructure.suit.component.mui.Table;
+import it.pagopa.infrastructure.suit.component.base.Label;
 import it.pagopa.infrastructure.suit.mocking.ApiMock;
 import it.pagopa.interop.TestBootApp;
 import it.pagopa.interop.common.infrastructure.WebBrowserContractValidator;

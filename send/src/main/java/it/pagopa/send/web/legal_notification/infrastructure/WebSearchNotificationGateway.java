@@ -1,9 +1,9 @@
 package it.pagopa.send.web.legal_notification.infrastructure;
 
 import it.frontend.e2e.framework.core.capability.core.Gettable.FindPolicy;
-import it.pagopa.infrastructure.suit.component.Table;
-import it.pagopa.infrastructure.suit.component.TableCell;
-import it.pagopa.infrastructure.suit.component.TableRow;
+import it.pagopa.infrastructure.suit.component.mui.Table;
+import it.pagopa.infrastructure.suit.component.mui.TableCell;
+import it.pagopa.infrastructure.suit.component.mui.TableRow;
 import it.pagopa.send.common.kernel.domain.Channel;
 import it.pagopa.send.common.legal_notification.application.SearchNotificationGateway;
 import it.pagopa.send.common.legal_notification.domain.LegalNotificationDomain;
