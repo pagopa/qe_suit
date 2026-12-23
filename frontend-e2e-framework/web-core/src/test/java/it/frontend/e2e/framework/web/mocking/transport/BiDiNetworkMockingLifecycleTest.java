@@ -3,6 +3,8 @@ package it.frontend.e2e.framework.web.mocking.transport;
 import it.frontend.e2e.framework.web.mocking.MockConfiguration;
 import it.frontend.e2e.framework.web.mocking.PathPattern;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebDriverException;
+import org.openqa.selenium.bidi.BiDiException;
 import org.openqa.selenium.bidi.module.Network;
 import org.openqa.selenium.bidi.network.BeforeRequestSent;
 import org.openqa.selenium.bidi.network.RequestData;
@@ -117,6 +119,136 @@ class BiDiNetworkMockingLifecycleTest {
         }
     }
 
+    @Test void canceledOutOfScopeRequestDoesNotInvalidateAnAcknowledgedRequiredNetworkError() throws Exception {
+        var network = network();
+        var continued = new CountDownLatch(1);
+        var mocked = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            continued.countDown();
+            throw protocolFailure("no such request", "Request was canceled during navigation");
+        }).when(network).continueRequest(any());
+        doAnswer(invocation -> {
+            mocked.countDown();
+            return null;
+        }).when(network).failRequest("request-GET/items/known");
+        var scope = new Scope(ORIGIN, "GET", PathPattern.template("/items/{id}", Map.of()));
+        var response = new Response(200, Map.of(), new byte[0], 0, true);
+        var rule = new Rule("known-item", new Request("GET", ORIGIN, "/items/known", Map.of()), response, true);
+        var transport = new BiDiNetworkMocking(new MockConfiguration(List.of(scope), List.of(),
+                List.of(rule), Map.of()), network);
+        try {
+            var listener = listener(network);
+            listener.accept(event("GET", "/ui/asset.js", INTERCEPT));
+            listener.accept(event("GET", "/items/known", INTERCEPT));
+            assertTrue(continued.await(5, TimeUnit.SECONDS));
+            assertTrue(mocked.await(5, TimeUnit.SECONDS));
+            assertDoesNotThrow(() -> transport.closeSession(() -> {}));
+            assertDoesNotThrow(transport::verifyClosed);
+            verify(network).continueRequest(any());
+            verify(network).failRequest("request-GET/items/known");
+            verify(network, never()).failRequest("request-GET/ui/asset.js");
+            verify(network, never()).provideResponse(any());
+        } finally {
+            closeIfNeeded(transport);
+        }
+    }
+
+    @Test void sameProtocolErrorOnRequiredMockRemainsFatalEvenWithAnotherSuccessfulDelivery() throws Exception {
+        var network = network();
+        var first = new CountDownLatch(1);
+        var second = new CountDownLatch(1);
+        var calls = new java.util.concurrent.atomic.AtomicInteger();
+        doAnswer(invocation -> {
+            if (calls.incrementAndGet() == 1) {
+                first.countDown();
+                return null;
+            }
+            second.countDown();
+            throw protocolFailure("no such request", "Controlled request no longer blocked");
+        }).when(network).provideResponse(any());
+        var transport = new BiDiNetworkMocking(configuration(true), network);
+        try {
+            var listener = listener(network);
+            listener.accept(event("GET", "/items/known", INTERCEPT, "first-controlled-request"));
+            assertTrue(first.await(5, TimeUnit.SECONDS));
+            listener.accept(event("GET", "/items/known", INTERCEPT, "second-controlled-request"));
+            assertTrue(second.await(5, TimeUnit.SECONDS));
+            var failure = assertThrows(AssertionError.class, () -> transport.closeSession(() -> {}));
+            assertTrue(failure.getMessage().contains("TRANSPORT_ERROR"));
+            assertTrue(failure.getMessage().contains("ruleId=known-item"));
+            assertTrue(failure.getMessage().contains("missing required mocks=[]"));
+            verify(network, never()).continueRequest(any());
+            verify(network).failRequest("second-controlled-request");
+        } finally {
+            closeIfNeeded(transport);
+        }
+    }
+
+    @Test void missingRequiredMockIsNotSatisfiedByNoSuchRequest() throws Exception {
+        var network = network();
+        var failed = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            failed.countDown();
+            throw protocolFailure("no such request", "Controlled request no longer blocked");
+        }).when(network).provideResponse(any());
+        var transport = new BiDiNetworkMocking(configuration(true), network);
+        try {
+            listener(network).accept(event("GET", "/items/known", INTERCEPT));
+            assertTrue(failed.await(5, TimeUnit.SECONDS));
+            var failure = assertThrows(AssertionError.class, () -> transport.closeSession(() -> {}));
+            assertTrue(failure.getMessage().contains("TRANSPORT_ERROR"));
+            assertTrue(failure.getMessage().contains("missing required mocks=[known-item]"));
+            verify(network, never()).continueRequest(any());
+        } finally {
+            closeIfNeeded(transport);
+        }
+    }
+
+    @Test void explicitPassThroughStillFailsOnNoSuchRequest() throws Exception {
+        var base = configuration(false);
+        var config = new MockConfiguration(base.scope(),
+                List.of(new Request("GET", ORIGIN, "/real", Map.of())), base.mocks(), base.onRefresh(), base.forbidden());
+        assertFatalContinue(config, protocolFailure("no such request", "Request was canceled"));
+    }
+
+    @Test void unrelatedTransportErrorsAreNotIgnoredEvenIfMessageContainsNoSuchRequest() throws Exception {
+        assertFatalContinue(configuration(false), protocolFailure("unknown error", "Diagnostic says no such request"));
+        assertFatalContinue(configuration(false), new BiDiException("no such request"));
+        assertFatalContinue(configuration(false), new org.openqa.selenium.TimeoutException("Command timeout"));
+    }
+
+    private static void assertFatalContinue(MockConfiguration config, RuntimeException error) throws Exception {
+        var network = network();
+        var failed = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            failed.countDown();
+            throw error;
+        }).when(network).continueRequest(any());
+        var transport = new BiDiNetworkMocking(config, network);
+        try {
+            listener(network).accept(event("GET", "/real", INTERCEPT));
+            assertTrue(failed.await(5, TimeUnit.SECONDS));
+            var failure = assertThrows(AssertionError.class, () -> transport.closeSession(() -> {}));
+            assertTrue(failure.getMessage().contains("TRANSPORT_ERROR"));
+            verify(network).failRequest("request-GET/real");
+        } finally {
+            closeIfNeeded(transport);
+        }
+    }
+
+    private static BiDiException protocolFailure(String code, String message) {
+        // Match Selenium 4.44 Connection.handleResponse / sendAndWait wrapping.
+        return new BiDiException(new WebDriverException(
+                "{\"type\":\"error\",\"id\":1,\"error\":\"" + code + "\",\"message\":\"" + message + "\"}"));
+    }
+
+    private static void closeIfNeeded(BiDiNetworkMocking transport) {
+        if (!transport.isClosing()) {
+            try { transport.closeSession(() -> {}); }
+            catch (AssertionError ignored) { /* preserve the test's original failure */ }
+        }
+    }
+
     private static Network network() {
         var network = mock(Network.class);
         when(network.addIntercept(any())).thenReturn(INTERCEPT);
@@ -139,8 +271,12 @@ class BiDiNetworkMockingLifecycleTest {
     }
 
     private static BeforeRequestSent event(String method, String path, String intercept) {
+        return event(method, path, intercept, "request-" + method + path);
+    }
+
+    private static BeforeRequestSent event(String method, String path, String intercept, String requestId) {
         var request = mock(RequestData.class);
-        when(request.getRequestId()).thenReturn("request-" + method + path);
+        when(request.getRequestId()).thenReturn(requestId);
         when(request.getMethod()).thenReturn(method);
         when(request.getUrl()).thenReturn(BASE + path);
         var event = mock(BeforeRequestSent.class);

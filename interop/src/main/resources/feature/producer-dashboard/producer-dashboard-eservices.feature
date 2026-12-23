@@ -159,28 +159,26 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
 
   @work-item:QA-19755
   @producer-dashboard-tenant
-  Scenario: [PRODUCER_DASHBOARD_ACTIVE_AGREEMENTS_1] Conteggio per fruizione attiva e non per ente distinto
+  Scenario: [PRODUCER_DASHBOARD_ACTIVE_AGREEMENTS_1] Conteggio dei fruitori distinti con fruizioni attive o sospese
 
   Come ente erogatore
-  Voglio conteggiare una fruizione attiva per ogni coppia fruitore ed e-service
+  Voglio conteggiare una sola volta ogni ente fruitore con almeno una fruizione attiva o sospesa
   Per consultare informazioni coerenti con il mio perimetro di erogazione.
 
-    Given gli indicatori iniziali della panoramica di erogazione di Ministero dell'Interno rilevati
+    Given i fruitori iniziali di Ministero dell'Interno rilevati
     And i seguenti e-service pubblicati:
       | alias | erogatore              | nome                         |
       | ES-1  | Ministero dell'Interno | Dashboard Fruizioni Uno      |
       | ES-2  | Ministero dell'Interno | Dashboard Fruizioni Due      |
       | ES-3  | Comune di Milano       | Dashboard Fruizioni Estranee |
     And le seguenti richieste di fruizione predisposte:
-      | alias | e-service | versione | fruitore | stato   |
-      | AGR-1 | ES-1      | 1        | PagoPA   | attiva  |
-      | AGR-2 | ES-2      | 1        | PagoPA   | attiva  |
-      | AGR-3 | ES-1      | 1        | AgID     | sospesa |
-      | AGR-4 | ES-3      | 1        | PagoPA   | attiva  |
+      | alias | e-service | versione | fruitore           | stato   |
+      | AGR-1 | ES-1      | 1        | PagoPA             | attiva  |
+      | AGR-2 | ES-2      | 1        | PagoPA             | attiva  |
+      | AGR-3 | ES-1      | 1        | AgID               | sospesa |
+      | AGR-4 | ES-3      | 1        | Comune di Pozzallo | attiva  |
     When Ministero dell'Interno consulta la panoramica di erogazione
-    Then gli indicatori della panoramica di erogazione presentano le seguenti variazioni:
-      | indicatore       | variazione |
-      | fruizioni attive | 2          |
+    Then il contatore dei fruitori della panoramica è pari al numero di enti distinti tra i fruitori iniziali e PagoPA e AgID
 
   @work-item:QA-19755
   @producer-dashboard-tenant
@@ -265,7 +263,7 @@ Feature: Consultazione degli indicatori della panoramica di erogazione
       | e-service sospesi in archiviazione  | 0      |
       | richieste di fruizione in attesa    | 0      |
       | finalità in attesa di approvazione  | 0      |
-      | fruizioni attive                    | 0      |
+      | fruitori con fruizioni attive o sospese | 0      |
       | allineati                           | 0      |
       | fruizioni senza finalità attive     | 0      |
       | finalità senza fruizione            | 0      |
