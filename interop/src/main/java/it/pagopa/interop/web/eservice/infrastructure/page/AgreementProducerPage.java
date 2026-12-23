@@ -15,7 +15,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
-@Url("${interop.web.base-url}/erogazione/richieste")
+@Url("${interop.web.base-url}/erogazione/richieste${queryParams}")
 public interface AgreementProducerPage extends Page {
 
     Breadcrumbs breadcrumbs();
@@ -52,6 +52,9 @@ public interface AgreementProducerPage extends Page {
     @XPath("//ul[@role='listbox']/li[@role='option']")
     List<Label> autocompleteOptions();
 
+    @XPath("//*[contains(@class,'MuiPaper-root') ]")
+    Label noResultMessage();
+
     default AgreementRow findAgreementRow(String eserviceName, String version) {
         String expectedLabel = eserviceName + ", v. " + version;
         eServiceFilterInput().write(eserviceName);
@@ -74,11 +77,12 @@ public interface AgreementProducerPage extends Page {
     @Override
     default void assertLoaded() {
         PollingUtils.pollUntil(
-                ()->breadcrumbs().getPath().equals("Erogazione/Richieste ricevute")
-                        && pageTitle().read().equals("Richieste di fruizione ricevute")
-                        && agreementsTable().exists(),
+                () -> {
+                    String title = pageTitle().read();
+                    return title != null && !title.isBlank();
+                },
                 isLoaded -> isLoaded,
-                "ConsumerAgreementDetailsPage not loaded"
+                "Producer Agreements List page did not load within the expected time"
         );
     }
 

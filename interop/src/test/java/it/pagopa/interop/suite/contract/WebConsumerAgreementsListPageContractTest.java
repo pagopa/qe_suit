@@ -67,6 +67,8 @@ public class WebConsumerAgreementsListPageContractTest {
                 .tests(contractScenarios());
     }
 
+
+    @Tag("work-item:QA-17502")
     @TestFactory
     Stream<DynamicTest> noResultOnConsumerAgreementPageContract() {
         return webContractValidator

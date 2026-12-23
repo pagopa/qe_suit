@@ -5,6 +5,8 @@ import it.frontend.e2e.framework.web.domain.Component;
 import it.pagopa.infrastructure.suit.component.mui.Button;
 import it.pagopa.infrastructure.suit.component.base.Label;
 
+import java.util.List;
+
 /**
  * Tab "Specifiche tecniche" del dettaglio e-service lato erogatore.
  * Rispetto al fruitore aggiunge Identificativi e Portachiavi associati.
@@ -45,6 +47,17 @@ public interface ProducerEServiceTechnicalSpecsPanel extends Component {
 
     @XPath(".//p[normalize-space()='" + LABEL_PRODUCER_ID + "']/parent::div/following-sibling::div")
     Label producerId();
+
+    //---------- DOCUMENTAZIONE ----------
+    @XPath("(//p[normalize-space()='Elenco documenti']/parent::div/following-sibling::div//button)")
+    List<Button> documentationDownloadButtons();
+
+    @XPath("//p[normalize-space()='Interfaccia di callback']/parent::div/following-sibling::div//button")
+    Button callbackDownloadButton();
+
+    default Button apiSpecsDownloadButton(){
+        return documentationDownloadButtons().get(0);
+    }
 
     //----------SIGNAL HUB---------
     @XPath(".//p[normalize-space()='" + LABEL_SIGNAL_HUB_ACTIVATION + "']")
