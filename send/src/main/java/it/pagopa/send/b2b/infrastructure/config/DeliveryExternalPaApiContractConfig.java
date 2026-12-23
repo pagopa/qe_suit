@@ -1,4 +1,4 @@
-package it.pagopa.send.deliverypa.infrastructure.config;
+package it.pagopa.send.b2b.infrastructure.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.pagopa.infrastructure.contract.http.HttpContractPolicy;

@@ -1,6 +1,6 @@
-package it.pagopa.send.deliverypa.infrastructure.config;
+package it.pagopa.send.b2b.infrastructure.config;
 
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.ApiClient;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.ApiClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

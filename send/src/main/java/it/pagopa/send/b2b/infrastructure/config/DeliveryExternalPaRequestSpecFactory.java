@@ -1,11 +1,11 @@
-package it.pagopa.send.deliverypa.infrastructure.config;
+package it.pagopa.send.b2b.infrastructure.config;
 
 import io.restassured.builder.RequestSpecBuilder;
 import it.pagopa.infrastructure.http.restassured.HttpLoggingFilter;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.infrastructure.config.UsersProperties;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.JacksonObjectMapper;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.JacksonObjectMapper;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;

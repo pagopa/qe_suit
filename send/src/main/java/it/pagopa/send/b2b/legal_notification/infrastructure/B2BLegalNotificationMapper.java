@@ -1,4 +1,4 @@
-package it.pagopa.send.deliverypa.infrastructure;
+package it.pagopa.send.b2b.legal_notification.infrastructure;
 
 import it.pagopa.send.common.infrastructure.config.SendMapperConfig;
 import it.pagopa.send.common.legal_notification.domain.DocumentRef;
@@ -12,19 +12,19 @@ import it.pagopa.send.common.legal_notification.domain.ResolvedPagoPaPayment;
 import it.pagopa.send.common.legal_notification.domain.ResolvedPayment;
 import it.pagopa.send.common.legal_notification.domain.ResolvedRecipient;
 import it.pagopa.send.common.user.domain.UserType;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.F24Payment;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NewNotificationRequestV26;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationAttachmentBodyRef;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationAttachmentDigests;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationDigitalAddress;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationDocument;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationFeePolicy;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationMetadataAttachment;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationPaymentAttachment;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationPaymentItem;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationPhysicalAddress;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NotificationRecipientV24;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PagoPaPayment;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.F24Payment;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NewNotificationRequestV26;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationAttachmentBodyRef;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationAttachmentDigests;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationDigitalAddress;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationDocument;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationFeePolicy;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationMetadataAttachment;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationPaymentAttachment;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationPaymentItem;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationPhysicalAddress;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NotificationRecipientV24;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.PagoPaPayment;
 import org.mapstruct.Mapper;
 
 import java.util.List;
@@ -32,13 +32,13 @@ import java.util.List;
 /**
  * Unico punto del canale B2B (API dirette, usate dalle PA, senza passare dal portale/BFF) che
  * conosce sia il dominio interno ({@link LegalNotificationCreationRequest}) sia il DTO OpenAPI del
- * client {@code deliveryexternalpa} — equivalente di {@code BffLegalNotificationMapper} per
+ * client {@code delivery.external.b2b.pa} — equivalente di {@code BffLegalNotificationMapper} per
  * quel canale. Oggi è usato solo dai contract test di questa API, ma la conversione resta qui
- * (non in {@code DeliveryExternalB2BPaRequestFactory}) perché è la stessa che servirà a un futuro
+ * (non in {@code B2BLegalNotificationRequestFactory}) perché è la stessa che servirà a un futuro
  * gateway di produzione per il canale B2B, quando verrà introdotto.
  */
 @Mapper(config = SendMapperConfig.class)
-public interface DeliveryExternalPaLegalNotificationMapper {
+public interface B2BLegalNotificationMapper {
 
     default NewNotificationRequestV26 toB2BRequest(LegalNotificationCreationRequest source) {
         NewNotificationRequestV26 request = new NewNotificationRequestV26()

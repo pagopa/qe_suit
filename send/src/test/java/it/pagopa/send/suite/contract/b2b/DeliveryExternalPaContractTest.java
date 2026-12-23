@@ -1,8 +1,10 @@
-package it.pagopa.send.suite.contract;
+package it.pagopa.send.suite.contract.b2b;
 
 import io.restassured.response.Response;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.send.TestBootApp;
+import it.pagopa.send.b2b.infrastructure.config.DeliveryExternalPaApiContractConfig;
+import it.pagopa.send.b2b.legal_notification.infrastructure.B2BLegalNotificationRequestFactory;
 import it.pagopa.send.common.infrastructure.config.JunitContextConfig;
 import it.pagopa.send.common.infrastructure.contract.SendHttpContractValidator;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -10,11 +12,9 @@ import it.pagopa.send.common.legal_notification.domain.*;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
-import it.pagopa.send.deliverypa.infrastructure.DeliveryExternalB2BPaRequestFactory;
-import it.pagopa.send.deliverypa.infrastructure.config.DeliveryExternalPaApiContractConfig;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.ApiClient;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NewNotificationRequestStatusResponseV26;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NewNotificationResponse;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.ApiClient;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NewNotificationRequestStatusResponseV26;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.NewNotificationResponse;
 import it.pagopa.utils.async.PollingUtils;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -36,7 +36,7 @@ import java.util.stream.Stream;
         properties = "spring.profiles.include=junit")
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class BffDeliveryExternalPaContractTest {
+public class DeliveryExternalPaContractTest {
 
     /** Notifica inviata e accettata: dati che i test di lettura della classe usano per interrogarla. */
     private record AcceptedNotification(String iun, String requestId, String recipientTaxId, String noticeCode) {}
@@ -47,14 +47,14 @@ public class BffDeliveryExternalPaContractTest {
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator validator;
-    private final DeliveryExternalB2BPaRequestFactory requestFactory;
+    private final B2BLegalNotificationRequestFactory requestFactory;
     private final UserProvider userProvider;
     private final CurrentUserSession currentUserSession;
 
-    BffDeliveryExternalPaContractTest(
+    DeliveryExternalPaContractTest(
             @Qualifier("deliveryExternalPaApiClient") ApiClient apiClient,
             @Qualifier("deliveryExternalPaHttpContractValidator") SendHttpContractValidator validator,
-            DeliveryExternalB2BPaRequestFactory requestFactory,
+            B2BLegalNotificationRequestFactory requestFactory,
             UserProvider userProvider,
             CurrentUserSession currentUserSession
     ) {

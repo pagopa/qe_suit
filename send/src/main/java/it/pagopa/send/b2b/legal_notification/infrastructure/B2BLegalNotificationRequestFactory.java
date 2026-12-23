@@ -1,4 +1,4 @@
-package it.pagopa.send.deliverypa.infrastructure;
+package it.pagopa.send.b2b.legal_notification.infrastructure;
 
 import it.pagopa.send.common.infrastructure.RandomNumericGenerator;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
@@ -6,9 +6,9 @@ import it.pagopa.send.common.legal_notification.domain.*;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.LegalNotificationCreationCommandFactory;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.LegalNotificationRequestFactory;
 import it.pagopa.send.common.user.domain.User;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.api.NotificationPriceV23Api;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.api.SenderReadB2BApi;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.*;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.api.NotificationPriceV23Api;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.api.SenderReadB2BApi;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.*;
 import lombok.RequiredArgsConstructor;
 import org.instancio.Instancio;
 import org.springframework.stereotype.Component;
@@ -21,15 +21,15 @@ import static org.instancio.Select.field;
 
 @Component
 @RequiredArgsConstructor
-public class DeliveryExternalB2BPaRequestFactory {
+public class B2BLegalNotificationRequestFactory {
 
     private static final String SHA256 = "jezIVxlG1M1woCSUngM6KipUN3/p8cG5RMIPnuEanlE=";
     private static final String CREDITOR_TAX_ID = "77777777777";
 
     private final LegalNotificationRequestFactory legalRequestFactory;
     private final LegalNotificationCreationCommandFactory commandFactory;
-    private final DeliveryExternalPaLegalNotificationMapper b2bMapper;
-    private final DeliveryExternalB2BPADocumentPreloader documentPreloader;
+    private final B2BLegalNotificationMapper b2bMapper;
+    private final B2BDocumentPreloader documentPreloader;
     private final CurrentUserSession currentUserSession;
 
     // 18 cifre: ausiliaria "3" + IUV di 17 cifre, come i notice code pagoPA reali

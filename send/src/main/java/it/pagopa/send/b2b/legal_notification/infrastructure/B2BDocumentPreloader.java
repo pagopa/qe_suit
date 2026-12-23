@@ -1,11 +1,11 @@
-package it.pagopa.send.deliverypa.infrastructure;
+package it.pagopa.send.b2b.legal_notification.infrastructure;
 
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.response.Response;
 import it.pagopa.send.common.legal_notification.domain.PreloadedDocument;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.ApiClient;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PreLoadRequest;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.PreLoadResponse;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.ApiClient;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.PreLoadRequest;
+import it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model.PreLoadResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
@@ -31,7 +31,7 @@ import java.util.function.Function;
  * corrente).
  */
 @Component
-public class DeliveryExternalB2BPADocumentPreloader {
+public class B2BDocumentPreloader {
 
     private static final String TEST_PDF_CLASSPATH = "documents/test-attachment.pdf";
     private static final String PDF_CONTENT_TYPE = "application/pdf";
@@ -40,7 +40,7 @@ public class DeliveryExternalB2BPADocumentPreloader {
 
     private final ApiClient apiClient;
 
-    public DeliveryExternalB2BPADocumentPreloader(@Qualifier("deliveryExternalPaApiClient") ApiClient apiClient) {
+    public B2BDocumentPreloader(@Qualifier("deliveryExternalPaApiClient") ApiClient apiClient) {
         this.apiClient = apiClient;
     }
 

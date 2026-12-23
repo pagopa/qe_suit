@@ -538,8 +538,8 @@
                             <generateModelTests>false</generateModelTests>
                             <skipValidateSpec>true</skipValidateSpec>
                             <configOptions>
-                                <apiPackage>it.pagopa.send.generated.openapi.clients.deliveryexternalpa.api</apiPackage>
-                                <modelPackage>it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model</modelPackage>
+                                <apiPackage>it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.api</apiPackage>
+                                <modelPackage>it.pagopa.send.generated.openapi.clients.delivery.external.b2b.pa.model</modelPackage>
                                 <dateLibrary>java8</dateLibrary>
                                 <useJakartaEe>true</useJakartaEe>
                                 <annotationLibrary>none</annotationLibrary>
