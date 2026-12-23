@@ -42,6 +42,10 @@ mvn -pl :interop-suite -am clean install -DskipTests
 
 To work from a single module directory instead, without going through the root reactor, you can run Maven directly in that directory. In this case, however, the dependencies must already be resolved in the local or remote repository.
 
+### Interop session authentication
+
+The BFF session signing key uses the environment declared in `spring.config.activate.on-profile` (`dev` or `qa`). On a session-token cache miss, the suite resolves `alias/interop-bff-rsa2048-<env>` and signs and verifies the JWT with AWS KMS. The suite's AWS identity needs `kms:DescribeKey`, `kms:Sign`, and `kms:Verify` on that key. The BFF and WEB session flows use the same provider; M2M uses it for BFF bootstrap only, not for signing OAuth vouchers.
+
 ## Git hooks setup
 
 The `./.github/scripts/setup-hooks.sh` script configures the repository's local Git hooks.
