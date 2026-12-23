@@ -28,9 +28,9 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
     TextField nameFilterInput();
 
     @XPath(".//input[@role='combobox']")
-    TextField creatorFilterInput();
+    Dropdown creatorFilterInput();
 
-    @XPath(".//div[normalize-space(.)='Cerca per nome']/button")
+    @XPath(".//button[.='Cerca']")
     Button searchButton();
 
     @XPath(".//div[contains(@class, 'MuiAlert-root')]")
@@ -55,4 +55,3 @@ public interface ProducerEServiceTemplatesCatalogPage extends Page {
         );
     }
 }
-

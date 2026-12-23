@@ -97,7 +97,7 @@ class WebIntegrationReviewerRiskAnalysisTest {
             try (AuthSession.Snapshot ignored = authSession.snapshot()) {
                 cleanUpOwned(ownedPurposes, consumer, purpose -> purposeGateway.deletePurpose(purpose.getRef()), failure);
                 cleanUpOwned(ownedAgreements, consumer, agreementGateway::archiveAgreement, failure);
-                cleanUpOwned(ownedEServices, producer, eService -> eServiceGateway.archiveEService(eService.getRef(), GracePeriodDays.NUMBER_60), failure);
+                cleanUpOwned(ownedEServices, producer, eService -> eServiceGateway.tryToArchiveEService(eService.getRef(), GracePeriodDays.NUMBER_60), failure);
             }
         } catch (RuntimeException | AssertionError error) {
             failure.addSuppressed(new IllegalStateException("Fixture cleanup session failed", error));

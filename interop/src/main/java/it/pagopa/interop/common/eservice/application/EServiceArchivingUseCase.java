@@ -55,6 +55,10 @@ public class EServiceArchivingUseCase {
         }
     }
 
+    public void requestEntireEServiceArchiving(EService eService) {
+        services.requestEServiceArchiving(eService, GracePeriodDays.NUMBER_60);
+    }
+
     private void archiveDelegatedEService(EService eService, Delegation delegation) {
         Tenant delegate = Tenant.fromOrganizationId(delegation.getDelegate().getId());
         Tenant delegator = Tenant.fromOrganizationId(delegation.getDelegator().getId());

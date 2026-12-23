@@ -3,13 +3,16 @@ package it.pagopa.interop.web.eservice.infrastructure.page.component;
 import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.web.capability.core.Readable;
 import it.frontend.e2e.framework.web.domain.Component;
+import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.Link;
+
+import java.util.List;
 
 @XPath(".//div[contains(@class, 'MuiCard-root')]")
 public interface EServiceTemplateCatalogCard extends Component {
 
     @XPath(".//span[contains(@class, 'MuiTypography-caption')]")
-    Readable<String> producerName();
+    List<Label> producerName(); // Il nome può essere su 1 o 2 righe
 
     @XPath(".//h6")
     Readable<String> title();
@@ -30,4 +33,3 @@ public interface EServiceTemplateCatalogCard extends Component {
                 ));
     }
 }
-

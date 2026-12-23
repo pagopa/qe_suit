@@ -5,8 +5,9 @@ import it.frontend.e2e.framework.annotation.selector.XPath;
 import it.frontend.e2e.framework.core.capability.core.Clickable;
 import it.frontend.e2e.framework.web.domain.Component;
 import it.frontend.e2e.framework.web.domain.Page;
-import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Button;
+import it.pagopa.infrastructure.suit.component.Card;
+import it.pagopa.infrastructure.suit.component.Alert;
 import it.pagopa.infrastructure.suit.component.Label;
 import it.pagopa.infrastructure.suit.component.PageSize;
 import it.pagopa.infrastructure.suit.component.Pagination;
@@ -70,6 +71,32 @@ public interface ConsumerPurposeTemplateCatalogPage extends Page {
     PageSize rowsPerPageSelector();
 
     Pagination pagination();
+
+    @XPath(".//*[contains(@class, 'MuiCard-root')]")
+    PurposeTemplateCard purposeTemplateCard();
+
+    interface PurposeTemplateCard extends Card {
+        @XPath(".//h6")
+        Label title();
+
+        @XPath(".//*[contains(@class, 'MuiCardHeader-content')]")
+        Label header();
+
+        @XPath(".//*[contains(@class, 'MuiCardActions-root')]")
+        PurposeTemplateCardFooter footer();
+    }
+
+    interface PurposeTemplateCardFooter extends Card {
+
+        @XPath(".//*[contains(@class, 'MuiTypography-root')][1]")
+        Label nameFirstRow();
+
+        @XPath(".//*[contains(@class, 'MuiTypography-root')][2]")
+        Label nameSecondRow();
+
+        @XPath(".//*[contains(@class, 'MuiButton-containedPrimary')]")
+        Button viewButton();
+    }
 
     default ConsumerPurposeTemplateCatalogPage setNameFilter(String name) {
         nameFilter().fill(name);

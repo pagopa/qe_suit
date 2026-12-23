@@ -56,7 +56,8 @@ import static io.cucumber.junit.platform.engine.Constants.*;
                          or @dev-tools-page-ui-behavior
                          or @purpose-template
                          or @purpose
-                         or @error-copy)
+                         or @error-copy
+                         or @aoo-uo-attributes)
                         and not @wait_for_fix
                         and not @awaiting_for_qa
                         and not @ignore

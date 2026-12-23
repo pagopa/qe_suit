@@ -12,6 +12,22 @@ import static org.mockito.Mockito.*;
 
 class AttributeUseCaseTest {
     @Test
+    void resolvesCertifiedAttributeByNameAndRejectsBlankNames() {
+        var gateway = mock(AttributeGateway.class);
+        var attribute = Attribute.builder().name("IPA").kind(AttributeKind.CERTIFIED).build();
+        when(gateway.getCertifiedAttributeByName("IPA")).thenReturn(attribute);
+        var useCase = new AttributeUseCase(gateway);
+
+        assertThat(useCase.getCertifiedAttributeByName("IPA")).isSameAs(attribute);
+        assertThatThrownBy(() -> useCase.getCertifiedAttributeByName(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> useCase.getCertifiedAttributeByName(" "))
+                .isInstanceOf(IllegalArgumentException.class);
+        verify(gateway).getCertifiedAttributeByName("IPA");
+        verifyNoMoreInteractions(gateway);
+    }
+
+    @Test
     void generatesUniqueCertifiedAttributeNamesAndAcceptsExplicitNames() {
         var gateway = mock(AttributeGateway.class);
         when(gateway.createAttribute(any())).thenAnswer(invocation -> invocation.getArgument(0));

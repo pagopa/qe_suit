@@ -71,6 +71,11 @@ public class M2MAgreementGateway implements AgreementGateway {
     }
 
     @Override
+    public void tryToCreateAgreement(EService eService, EServiceDescriptor descriptor) {
+        throw unsupportedOperation("tryToCreateAgreement");
+    }
+
+    @Override
     public void shouldFailToCreateAgreement(
             EService eService,
             EServiceDescriptor descriptor,
@@ -109,6 +114,11 @@ public class M2MAgreementGateway implements AgreementGateway {
     @Override
     public Agreement activateAgreement(Agreement agreement, @Nullable Delegation delegation) {
         throw unsupportedOperation("activateAgreement");
+    }
+
+    @Override
+    public void shouldFailToCreateAgreementAsMalformed() {
+        throw unsupportedOperation("shouldFailToCreateAgreementAsMalformed");
     }
 
     @Override
