@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
 import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import it.pagopa.infrastructure.fuzzing.FuzzMutation;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
@@ -44,7 +45,7 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
         }
         if (mutation.scenario() == FuzzScenario.REMOVED) {
             if (meta.presenceForbiddenToRemove()) return ContractValidity.INVALID;
-            if (meta.optionalByJsonProperty()) return ContractValidity.VALID;
+            if (meta.optionalProperty()) return ContractValidity.VALID;
             return ContractValidity.UNKNOWN;
         }
 
@@ -127,6 +128,10 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
     }
 
     private static final class PropertyMeta {
+        private final boolean hasSchema;
+        private final boolean requiredBySchema;
+        private final boolean optionalBySchema;
+        private final boolean nullableBySchema;
         private final boolean requiredByJsonProperty;
         private final boolean optionalByJsonProperty;
         private final boolean notNull;
@@ -136,7 +141,24 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
         private final Integer minSize;
         private final Integer maxSize;
 
-        private PropertyMeta(boolean requiredByJsonProperty, boolean optionalByJsonProperty, boolean notNull, boolean nullable, boolean notBlank, boolean notEmpty, Integer minSize, Integer maxSize) {
+        private PropertyMeta(
+                boolean hasSchema,
+                boolean requiredBySchema,
+                boolean optionalBySchema,
+                boolean nullableBySchema,
+                boolean requiredByJsonProperty,
+                boolean optionalByJsonProperty,
+                boolean notNull,
+                boolean nullable,
+                boolean notBlank,
+                boolean notEmpty,
+                Integer minSize,
+                Integer maxSize
+        ) {
+            this.hasSchema = hasSchema;
+            this.requiredBySchema = requiredBySchema;
+            this.optionalBySchema = optionalBySchema;
+            this.nullableBySchema = nullableBySchema;
             this.requiredByJsonProperty = requiredByJsonProperty;
             this.optionalByJsonProperty = optionalByJsonProperty;
             this.notNull = notNull;
@@ -147,18 +169,31 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
             this.maxSize = maxSize;
         }
 
+        @SuppressWarnings("deprecation")
         static PropertyMeta from(BeanPropertyDefinition property) {
             List<AnnotatedMember> members = Stream.of(property.getAccessor(), property.getField(), property.getGetter())
                     .filter(Objects::nonNull)
                     .distinct()
                     .toList();
+            Schema schema = firstAnnotation(members, Schema.class);
             JsonProperty jsonProperty = firstAnnotation(members, JsonProperty.class);
             jakarta.validation.constraints.Size size = firstAnnotation(members, jakarta.validation.constraints.Size.class);
+            boolean hasSchema = schema != null;
+            boolean requiredBySchema = hasSchema && (
+                    schema.requiredMode() == Schema.RequiredMode.REQUIRED
+                            || (schema.requiredMode() == Schema.RequiredMode.AUTO && schema.required())
+            );
+            boolean optionalBySchema = hasSchema && schema.requiredMode() == Schema.RequiredMode.NOT_REQUIRED;
+            boolean nullableBySchema = hasSchema && schema.nullable();
             boolean notNull = hasAny(members, Nonnull.class, NotNull.class);
             boolean nullable = hasAny(members, Nullable.class);
             boolean notBlank = hasAny(members, NotBlank.class);
             boolean notEmpty = hasAny(members, NotEmpty.class);
             return new PropertyMeta(
+                    hasSchema,
+                    requiredBySchema,
+                    optionalBySchema,
+                    nullableBySchema,
                     jsonProperty != null && jsonProperty.required(),
                     jsonProperty != null && !jsonProperty.required(),
                     notNull,
@@ -171,24 +206,36 @@ public final class JacksonMutationValidityResolver implements MutationValidityRe
         }
 
         void validate() {
-            if (notNull && nullable) {
+            if (!hasSchema && notNull && nullable) {
                 throw new ContractHttpException("Contradictory nullability metadata detected");
             }
         }
 
         boolean nullForbidden() {
+            if (hasSchema) {
+                return !nullableBySchema || notBlank || notEmpty;
+            }
             return notNull || notBlank || notEmpty;
         }
 
         boolean nullAllowedExplicitly() {
+            if (hasSchema) {
+                return nullableBySchema && !notBlank && !notEmpty;
+            }
             return nullable && !nullForbidden();
         }
 
         boolean presenceForbiddenToRemove() {
+            if (requiredBySchema || optionalBySchema) {
+                return requiredBySchema || notBlank || notEmpty;
+            }
             return requiredByJsonProperty || notBlank || notEmpty;
         }
 
-        boolean optionalByJsonProperty() {
+        boolean optionalProperty() {
+            if (requiredBySchema || optionalBySchema) {
+                return optionalBySchema && !presenceForbiddenToRemove();
+            }
             return optionalByJsonProperty && !presenceForbiddenToRemove();
         }
 
