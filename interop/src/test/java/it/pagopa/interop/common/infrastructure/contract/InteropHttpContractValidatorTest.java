@@ -17,6 +17,10 @@ import it.pagopa.interop.common.infrastructure.context.CucumberUserSession;
 import it.pagopa.interop.common.infrastructure.context.InMemoryUserSession;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.*;
+import it.pagopa.interop.generated.openapi.clients.bff.model.PatchUpdateEServiceTemplateSeed;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.EServiceDraftUpdateSeed;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.EServiceSeed;
+import it.pagopa.interop.generated.openapi.clients.m2m.v3.model.EServiceTemplateVersionDraftUpdateSeed;
 import it.pagopa.interop.m2m.kernel.domain.M2MRole;
 import it.pagopa.interop.m2m.v3.infrastructure.auth.InMemoryM2Mv3Session;
 import it.pagopa.interop.m2m.v3.infrastructure.auth.M2Mv3ApiClientProvider;
@@ -333,6 +337,62 @@ class InteropHttpContractValidatorTest {
         var captor = ArgumentCaptor.forClass(HttpContractAuthentication.class);
         verify(delegate).apiCall(captor.capture(), any());
         return captor.getValue();
+    }
+
+    @Test
+    void generatedInteropDtosSeparateOptionalityFromNullability() {
+        var objectMapper = new ObjectMapper();
+
+        var m2mDraftResolver = new JacksonMutationValidityResolver(objectMapper, EServiceDraftUpdateSeed.class);
+        assertThat(resolveValidity(m2mDraftResolver, "/isSignalHubEnabled", FuzzScenario.REMOVED))
+                .isEqualTo(ContractValidity.VALID);
+        assertThat(resolveValidity(m2mDraftResolver, "/isSignalHubEnabled", FuzzScenario.REPLACED_WITH_NULL))
+                .isEqualTo(ContractValidity.INVALID);
+        assertThat(resolveValidity(m2mDraftResolver, "/personalData", FuzzScenario.REMOVED))
+                .isEqualTo(ContractValidity.VALID);
+        assertThat(resolveValidity(m2mDraftResolver, "/personalData", FuzzScenario.REPLACED_WITH_NULL))
+                .isEqualTo(ContractValidity.VALID);
+
+        var m2mTemplateVersionResolver =
+                new JacksonMutationValidityResolver(objectMapper, EServiceTemplateVersionDraftUpdateSeed.class);
+        assertThat(resolveValidity(m2mTemplateVersionResolver, "/agreementApprovalPolicy", FuzzScenario.REMOVED))
+                .isEqualTo(ContractValidity.VALID);
+        assertThat(resolveValidity(m2mTemplateVersionResolver, "/agreementApprovalPolicy", FuzzScenario.REPLACED_WITH_NULL))
+                .isEqualTo(ContractValidity.VALID);
+
+        var m2mSeedResolver = new JacksonMutationValidityResolver(objectMapper, EServiceSeed.class);
+        assertThat(resolveValidity(m2mSeedResolver, "/name", FuzzScenario.REMOVED))
+                .isEqualTo(ContractValidity.INVALID);
+        assertThat(resolveValidity(m2mSeedResolver, "/name", FuzzScenario.REPLACED_WITH_NULL))
+                .isEqualTo(ContractValidity.INVALID);
+
+        var bffTemplatePatchResolver =
+                new JacksonMutationValidityResolver(objectMapper, PatchUpdateEServiceTemplateSeed.class);
+        assertThat(resolveValidity(bffTemplatePatchResolver, "/isSignalHubEnabled", FuzzScenario.REMOVED))
+                .isEqualTo(ContractValidity.VALID);
+        assertThat(resolveValidity(bffTemplatePatchResolver, "/isSignalHubEnabled", FuzzScenario.REPLACED_WITH_NULL))
+                .isEqualTo(ContractValidity.INVALID);
+        assertThat(resolveValidity(bffTemplatePatchResolver, "/personalData", FuzzScenario.REMOVED))
+                .isEqualTo(ContractValidity.VALID);
+        assertThat(resolveValidity(bffTemplatePatchResolver, "/personalData", FuzzScenario.REPLACED_WITH_NULL))
+                .isEqualTo(ContractValidity.VALID);
+    }
+
+    private static ContractValidity resolveValidity(
+            JacksonMutationValidityResolver resolver,
+            String pointer,
+            FuzzScenario scenario
+    ) {
+        var kind = scenario == FuzzScenario.REMOVED ? FuzzMutationKind.REMOVE : FuzzMutationKind.REPLACE;
+        return resolver.resolve(
+                new it.pagopa.infrastructure.objectgraph.Node(
+                        it.pagopa.infrastructure.objectgraph.NodeKind.SCALAR,
+                        NodePath.fromPointer(pointer),
+                        "seed",
+                        Object.class
+                ),
+                new FuzzMutation(scenario, kind, null)
+        );
     }
 
     private static void assertValidatorQualifier(Class<?> testClass, String expected) {

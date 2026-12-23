@@ -397,7 +397,7 @@
             <plugin>
                 <groupId>org.openapitools</groupId>
                 <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>7.24.0</version>
+                <version>7.27.0</version>
                 <executions>
                     <!-- Bff API -->
                     <execution>
@@ -420,7 +420,7 @@
                                 <apiPackage>it.pagopa.interop.generated.openapi.clients.bff.api</apiPackage>
                                 <modelPackage>it.pagopa.interop.generated.openapi.clients.bff.model</modelPackage>
                                 <dateLibrary>java8</dateLibrary>
-                                <annotationLibrary>none</annotationLibrary>
+                                <annotationLibrary>swagger2</annotationLibrary>
                                 <documentationProvider>source</documentationProvider>
                                 <openApiNullable>false</openApiNullable>
                                 <useJakartaEe>true</useJakartaEe>
@@ -458,7 +458,7 @@
                                 <apiPackage>it.pagopa.interop.generated.openapi.clients.auth.api</apiPackage>
                                 <modelPackage>it.pagopa.interop.generated.openapi.clients.auth.model</modelPackage>
                                 <dateLibrary>java8</dateLibrary>
-                                <annotationLibrary>none</annotationLibrary>
+                                <annotationLibrary>swagger2</annotationLibrary>
                                 <documentationProvider>source</documentationProvider>
                                 <openApiNullable>false</openApiNullable>
                                 <useJakartaEe>true</useJakartaEe>
@@ -496,7 +496,7 @@
                                 <apiPackage>it.pagopa.interop.generated.openapi.clients.m2m.v3.api</apiPackage>
                                 <modelPackage>it.pagopa.interop.generated.openapi.clients.m2m.v3.model</modelPackage>
                                 <dateLibrary>java8</dateLibrary>
-                                <annotationLibrary>none</annotationLibrary>
+                                <annotationLibrary>swagger2</annotationLibrary>
                                 <documentationProvider>source</documentationProvider>
                                 <useJakartaEe>true</useJakartaEe>
                                 <openApiNullable>false</openApiNullable>
