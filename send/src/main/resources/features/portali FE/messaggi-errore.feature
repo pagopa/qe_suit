@@ -1,6 +1,6 @@
 Feature: Verifica messaggi di errore
 
-@manual @work-item:/QA-20238
+@manual @work-item:QA-20238
 Scenario: [TOAST_1] Visualizzazione toast di errore su specifiche risoluzioni schermo
         Given l'accesso al portale PA come ente mittente
         And la risoluzione dello schermo è 1024x786
