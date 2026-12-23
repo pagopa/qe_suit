@@ -11,6 +11,8 @@ import it.pagopa.send.radd.infrastructure.RaddDocumentUploader.RaddUpload;
 import it.pagopa.send.radd.infrastructure.RaddDocumentsZipFactory;
 import it.pagopa.send.radd.infrastructure.RaddDocumentsZipFactory.RaddDocumentsZip;
 import it.pagopa.send.radd.infrastructure.RaddRequestFactory;
+import it.pagopa.send.radd.infrastructure.RaddTransactionStarter.RaddTransaction;
+import it.pagopa.utils.async.PollingUtils;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.parallel.ResourceLock;
@@ -19,6 +21,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
@@ -36,13 +39,16 @@ import static org.junit.jupiter.api.DynamicTest.dynamicTest;
  * (che pretende un caso baseline di successo). Lo spec non dichiara limiti di dimensione: si verificano solo formato
  * e coerenza.
  * <p>
- * Esito atteso: rifiuto, cioe' HTTP 400 oppure HTTP 200 con {@code status.code} diverso da 0 (RADD restituisce gli
- * errori di input anche come code 10). Da confermare al primo run.
+ * Esito atteso: HTTP 400 oppure HTTP 200 con {@code status.code} 10 (input non valido); il NotReady transitorio
+ * (code 2) viene ripetuto, ogni altro codice fa fallire il test. Da confermare al primo run.
  */
 @SpringBootTest(classes = {TestBootApp.class, JunitContextConfig.class}, properties = "spring.profiles.include=junit")
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 @ResourceLock(RaddAltContractTest.RADD_RECIPIENT_LOCK)
 public class RaddAltDocumentContentContractTest {
+
+    private static final Duration NOT_READY_TIMEOUT = Duration.ofMinutes(5);
+    private static final Duration NOT_READY_INTERVAL = Duration.ofSeconds(10);
 
     private final ApiClient apiClient;
     private final RaddRequestFactory requestFactory;
@@ -82,9 +88,20 @@ public class RaddAltDocumentContentContractTest {
 
     /**
      * Upload del file prodotto da {@code zip} con un {@code operationId} nuovo, poi start ACT sulla notifica condivisa
-     * con la richiesta alterata da {@code tamper}.
+     * con la richiesta alterata da {@code tamper}. Se i documenti non sono ancora disponibili (NotReady) si ripete con
+     * una nuova transazione, cosi' l'esito valutato non e' quello transitorio.
      */
     private Response startAct(Function<String, RaddDocumentsZip> zip, UnaryOperator<ActStartTransactionRequest> tamper) {
+        return PollingUtils.pollUntil(
+                () -> startActOnce(zip, tamper),
+                response -> !notReady(response),
+                NOT_READY_TIMEOUT,
+                NOT_READY_INTERVAL,
+                "Documenti RADD ancora non disponibili (status.code 2) dopo " + NOT_READY_TIMEOUT
+        );
+    }
+
+    private Response startActOnce(Function<String, RaddDocumentsZip> zip, UnaryOperator<ActStartTransactionRequest> tamper) {
         String operationId = UUID.randomUUID().toString();
         RaddUpload upload = uploader.upload(operationId, zip.apply(operationId));
         ActStartTransactionRequest request = requestFactory.actStartRequest(
@@ -94,11 +111,16 @@ public class RaddAltDocumentContentContractTest {
                 .execute(Function.identity());
     }
 
+    private static boolean notReady(Response response) {
+        return response.statusCode() == 200
+                && response.jsonPath().getInt("status.code") == RaddTransaction.NOT_READY;
+    }
+
     private static void assertRejected(Response response) {
         if (response.statusCode() == 200) {
             assertThat(response.jsonPath().getInt("status.code"))
                     .as("status.code di un file non valido: %s", response.asString())
-                    .isNotZero();
+                    .isEqualTo(RaddTransaction.INVALID_INPUT);
         } else {
             assertThat(response.statusCode())
                     .as("HTTP status di un file non valido: %s", response.asString())

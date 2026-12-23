@@ -11,6 +11,7 @@ import it.pagopa.send.generated.openapi.clients.radd.model.AbortTransactionReque
 import it.pagopa.send.generated.openapi.clients.radd.model.ActStartTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.AorStartTransactionRequest;
 import it.pagopa.send.generated.openapi.clients.radd.model.CompleteTransactionRequest;
+import it.pagopa.send.generated.openapi.clients.radd.model.DocumentUploadRequest;
 import it.pagopa.send.radd.infrastructure.RaddActNotificationPool;
 import it.pagopa.send.radd.infrastructure.RaddDocumentUploader;
 import it.pagopa.send.radd.infrastructure.RaddDocumentsZipFactory;
@@ -31,8 +32,8 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import static it.pagopa.send.radd.infrastructure.config.RaddAltApiContractConfig.SUCCESS_STATUS_CODE;
-import static it.pagopa.send.radd.infrastructure.config.RaddAltApiContractConfig.businessError;
 import static it.pagopa.send.radd.infrastructure.config.RaddAltApiContractConfig.status;
+import static it.pagopa.send.radd.infrastructure.config.RaddAltApiContractConfig.unknownTransaction;
 
 /**
  * Contract test (fuzzing) delle API B2B RADD ({@code pn-radd-alt-external.yaml}), con il JWT statico dell'operatore
@@ -85,17 +86,11 @@ public class RaddAltContractTest {
      */
     private static final FuzzScenario UNKNOWN_TRANSACTION = FuzzScenario.REPLACED_WITH_URL_INJECTION;
 
-    /** Opzionali da spec: il file zip e' facoltativo e {@code operationDate} non e' required. */
+    /** Solo operationDate e' opzionale nelle baseline con upload. */
     private static final List<TargetExpression<ActStartTransactionRequest>> ACT_START_OPTIONAL_FIELDS = List.of(
-            ActStartTransactionRequest::getVersionToken,
-            ActStartTransactionRequest::getFileKey,
-            ActStartTransactionRequest::getChecksum,
             ActStartTransactionRequest::getOperationDate
     );
     private static final List<TargetExpression<AorStartTransactionRequest>> AOR_START_OPTIONAL_FIELDS = List.of(
-            AorStartTransactionRequest::getVersionToken,
-            AorStartTransactionRequest::getFileKey,
-            AorStartTransactionRequest::getChecksum,
             AorStartTransactionRequest::getOperationDate
     );
 
@@ -136,6 +131,8 @@ public class RaddAltContractTest {
                     String operationId = UUID.randomUUID().toString();
                     return requestFactory.documentUploadRequest(operationId, zipFactory.validZip(operationId).checksum());
                 })
+                .targets(FuzzScenario.REPLACED_WITH_URL_INJECTION, expectSuccess(),
+                        List.of(DocumentUploadRequest::getOperationId))
                 .tests();
     }
 
@@ -173,7 +170,7 @@ public class RaddAltContractTest {
         return httpContractValidator
                 .apiCall(() -> apiClient.actOperations().completeActTransaction())
                 .payload(() -> requestFactory.completeRequest(actNotification.startedActTransaction().operationId()))
-                .targets(UNKNOWN_TRANSACTION, businessError(), List.of(CompleteTransactionRequest::getOperationId))
+                .targets(UNKNOWN_TRANSACTION, unknownTransaction(), List.of(CompleteTransactionRequest::getOperationId))
                 .tests();
     }
 
@@ -183,7 +180,7 @@ public class RaddAltContractTest {
                 .apiCall(() -> apiClient.actOperations().abortActTransaction())
                 .payload(() -> requestFactory.abortRequest(actNotification.startedActTransaction().operationId()))
                 .targets(NULL_OR_REMOVED, expectSuccess(), List.of(AbortTransactionRequest::getReason))
-                .targets(UNKNOWN_TRANSACTION, businessError(), List.of(AbortTransactionRequest::getOperationId))
+                .targets(UNKNOWN_TRANSACTION, unknownTransaction(), List.of(AbortTransactionRequest::getOperationId))
                 .tests();
     }
 
@@ -201,7 +198,7 @@ public class RaddAltContractTest {
         return httpContractValidator
                 .apiCall(() -> apiClient.aorOperations().completeAorTransaction())
                 .payload(() -> requestFactory.completeRequest(aorOperationId()))
-                .targets(UNKNOWN_TRANSACTION, businessError(), List.of(CompleteTransactionRequest::getOperationId))
+                .targets(UNKNOWN_TRANSACTION, unknownTransaction(), List.of(CompleteTransactionRequest::getOperationId))
                 .tests();
     }
 
@@ -211,7 +208,7 @@ public class RaddAltContractTest {
                 .apiCall(() -> apiClient.aorOperations().abortAorTransaction())
                 .payload(() -> requestFactory.abortRequest(aorOperationId()))
                 .targets(NULL_OR_REMOVED, expectSuccess(), List.of(AbortTransactionRequest::getReason))
-                .targets(UNKNOWN_TRANSACTION, businessError(), List.of(AbortTransactionRequest::getOperationId))
+                .targets(UNKNOWN_TRANSACTION, unknownTransaction(), List.of(AbortTransactionRequest::getOperationId))
                 .tests();
     }
 

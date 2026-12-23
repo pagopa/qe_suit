@@ -93,8 +93,10 @@ public class RaddTransactionStarter {
     public record RaddTransaction(String operationId, int code) {
 
         public static final int OK = 0;
+        public static final int UNKNOWN_TRANSACTION = 1;
         public static final int NOT_READY = 2;
         public static final int ALREADY_PRINTED = 3;
+        public static final int INVALID_INPUT = 10;
 
         public boolean started() {
             return code == OK;

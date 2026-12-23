@@ -7,6 +7,7 @@ import it.pagopa.infrastructure.contract.http.HttpContractValidator;
 import it.pagopa.infrastructure.fuzzing.FuzzEngine;
 import it.pagopa.infrastructure.fuzzing.FuzzScenario;
 import it.pagopa.infrastructure.objectgraph.ObjectGraphDecomposer;
+import it.pagopa.send.radd.infrastructure.RaddTransactionStarter.RaddTransaction;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.startsWith;
 
 /**
@@ -24,7 +25,7 @@ import static org.hamcrest.Matchers.startsWith;
  * Aspettative derivate dallo spec, da confermare al primo run: scenari di validazione 400, NIL uuid 404 (risorsa
  * inesistente), XSS 403 (WAF del gateway). RADD restituisce molti esiti di business come HTTP 200 con
  * {@code status.code} (es. 10 "input non valido"): se al primo run e' cosi', si sostituisce {@code status(400)} con
- * {@link #businessError()}.
+ * l'asserzione sul codice di business atteso (vedi {@link #unknownTransaction()}).
  */
 @Configuration(proxyBeanMethods = false)
 public class RaddAltApiContractConfig {
@@ -92,12 +93,12 @@ public class RaddAltApiContractConfig {
     }
 
     /**
-     * Esito KO di business: HTTP 200 con {@code status.code} diverso da 0.
+     * Transazione inesistente: HTTP 200 con {@code status.code} 1.
      */
-    public static Consumer<Response> businessError() {
+    public static Consumer<Response> unknownTransaction() {
         return response -> response.then()
                 .statusCode(SUCCESS_STATUS_CODE)
-                .body("status.code", not(0));
+                .body("status.code", equalTo(RaddTransaction.UNKNOWN_TRANSACTION));
     }
 
     public static Consumer<Response> status(int status) {

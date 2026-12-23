@@ -1,7 +1,6 @@
 package it.pagopa.send.radd.infrastructure.config;
 
 import io.restassured.builder.RequestSpecBuilder;
-import it.pagopa.infrastructure.http.restassured.HttpLoggingFilter;
 import it.pagopa.send.generated.openapi.clients.radd.JacksonObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -24,13 +23,14 @@ public class RaddRequestSpecFactory {
     static final String DEFAULT_UID = "1234556";
 
     /**
-     * Base URL e JWT hanno default vuoto: il bean esiste in ogni contesto (anche Cucumber) e la mancanza si scopre
-     * solo alla prima chiamata RADD.
+     * Base URL e JWT hanno un default, cosi' il bean esiste in ogni contesto (anche Cucumber). Senza base URL la
+     * mancanza si scopre alla prima chiamata RADD; senza secret il JWT vale {@code FALLBACK_VALUE} (anche nel
+     * placeholder annidato dei profili) e le chiamate RADD vengono rifiutate dal servizio.
      */
     @Value("${radd.api.base-url:}")
     private String baseUrl;
 
-    @Value("${radd.jwt.raddista-1:}")
+    @Value("${radd.jwt.raddista-1:FALLBACK_VALUE}")
     private String jwt;
 
     @Value("${radd.api.uid:" + DEFAULT_UID + "}")
@@ -43,8 +43,7 @@ public class RaddRequestSpecFactory {
                         objectMapperConfig().defaultObjectMapper(JacksonObjectMapper.jackson())
                 ))
                 .addHeader("Authorization", "Bearer " + required(jwt, "radd.jwt.raddista-1"))
-                .addHeader(UID_HEADER, required(uid, "radd.api.uid"))
-                .addFilter(new HttpLoggingFilter());
+                .addHeader(UID_HEADER, required(uid, "radd.api.uid"));
     }
 
     private static String required(String value, String property) {

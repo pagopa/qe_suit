@@ -4,7 +4,6 @@ import io.restassured.RestAssured;
 import io.restassured.config.EncoderConfig;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.response.Response;
-import it.pagopa.infrastructure.http.restassured.HttpLoggingFilter;
 import it.pagopa.send.generated.openapi.clients.radd.ApiClient;
 import it.pagopa.send.radd.infrastructure.RaddDocumentsZipFactory.RaddDocumentsZip;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -71,7 +70,6 @@ public class RaddDocumentUploader {
                 .config(RestAssuredConfig.config().encoderConfig(
                         EncoderConfig.encoderConfig().appendDefaultContentCharsetToContentTypeIfUndefined(false)))
                 .urlEncodingEnabled(false)
-                .filter(new HttpLoggingFilter())
                 .contentType(ZIP_CONTENT_TYPE)
                 .header("x-amz-meta-secret", secret)
                 .header("x-amz-checksum-sha256", zip.checksum())
