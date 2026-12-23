@@ -1,7 +1,6 @@
 package it.pagopa.send.stream.infrastructure.config;
 
 import io.restassured.builder.RequestSpecBuilder;
-import it.pagopa.infrastructure.http.restassured.HttpLoggingFilter;
 import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.infrastructure.config.UsersProperties;
@@ -57,7 +56,6 @@ public class StreamRequestSpecFactory {
                 .setConfig(config().objectMapperConfig(
                         objectMapperConfig().defaultObjectMapper(JacksonObjectMapper.jackson())
                 ))
-                .addHeader("x-api-key", apiKey)
-                .addFilter(new HttpLoggingFilter());
+                .addHeader("x-api-key", apiKey);
     }
 }

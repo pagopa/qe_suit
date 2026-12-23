@@ -22,11 +22,13 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -53,12 +55,19 @@ import static org.hamcrest.Matchers.is;
  * </ol>
  * Fuori scope: {@code GET /status} (healthcheck) e il fuzz della query {@code lastEventId}.
  * <p>
+ * Ogni factory apre con un caso {@code [baseline]} che invoca l'operazione con una richiesta valida e
+ * ne verifica lo status di successo documentato: il planner di contratto genera solo mutazioni, quindi
+ * senza baseline il successo non sarebbe coperto (e {@code listEventStreamsV30}, senza scope da
+ * mutare, non invierebbe alcuna richiesta).
+ * <p>
  * Ogni caso che richiede uno {@code streamId} usa uno stream nuovo creato direttamente via
  * {@link ApiClient}. Lo spec ammette al massimo 10 stream attivi per PA: prima di ogni creazione si
- * rimuovono gli stream di test (prefisso {@link StreamRequestFactory#TEST_STREAM_PREFIX} o tracciati
- * da {@link StreamCreatedTracker}), la classe e' serializzata con {@link ResourceLock}
- * ({@code @Execution} e' vietata sui ContractTest da {@code ArchitectureRulesTest}) e a inizio/fine
- * classe si rimuovono i residui.
+ * rimuovono gli stream di test di questa esecuzione (token di run nel titolo, vedi
+ * {@link StreamRequestFactory}, o tracciati da {@link StreamCreatedTracker}) e i residui scaduti di
+ * run interrotte; gli stream di run concorrenti sulla stessa PA non vengono toccati.
+ * {@link ResourceLock} serializza la classe solo nella JVM corrente ({@code @Execution} e' vietata sui
+ * ContractTest da {@code ArchitectureRulesTest}); a inizio/fine classe si rimuovono i residui. Il purge
+ * tenta tutte le rimozioni e segnala solo alla fine quelle fallite.
  * <p>
  * I supplier di payload/pathParams girano prima dell'autenticazione del caso: gli helper di fixture
  * impostano quindi da se' l'utenza in sessione.
@@ -128,7 +137,17 @@ public class StreamContractTest {
 
     @TestFactory
     Stream<DynamicTest> createEventStream() {
-        return createHttpContractValidator
+        DynamicTest baseline = baselineCase(DEFAULT_SUCCESS_STATUS_CODE, () -> {
+            purgeTestStreams();
+            Consumer<Response> expectation = createdTracker.tracking(expectSuccess());
+            apiClient.streams().createEventStreamV30()
+                    .body(requestFactory.creationRequest())
+                    .execute(response -> {
+                        expectation.accept(response);
+                        return response;
+                    });
+        });
+        return Stream.concat(Stream.of(baseline), createHttpContractValidator
                 .as(OWNER)
                 .apiCall(() -> apiClient.streams().createEventStreamV30())
                 .payload(() -> {
@@ -138,20 +157,27 @@ public class StreamContractTest {
                 .targets(FuzzScenario.REPLACED_WITH_NULL, createdTracker.tracking(expectSuccess()), CREATION_NULLABLE_FIELDS)
                 .targets(FuzzScenario.REPLACED_WITH_URL_INJECTION, createdTracker.tracking(expectSuccess()),
                         List.of(StreamCreationRequestV30::getTitle))
-                .tests();
+                .tests());
     }
 
     @TestFactory
     Stream<DynamicTest> listEventStreams() {
-        return httpContractValidator
-                .as(OWNER)
-                .apiCall(() -> apiClient.streams().listEventStreamsV30())
-                .tests();
+        return Stream.of(baselineCase(DEFAULT_SUCCESS_STATUS_CODE, () -> {
+            currentUserSession.setUser(userProvider.resolve(OWNER));
+            apiClient.streams().listEventStreamsV30()
+                    .execute(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE));
+        }));
     }
 
     @TestFactory
     Stream<DynamicTest> retrieveEventStream() {
-        return withStreamIdExpectations(httpContractValidator
+        DynamicTest baseline = baselineCase(DEFAULT_SUCCESS_STATUS_CODE, () -> {
+            UUID streamId = freshStreamId();
+            apiClient.streams().retrieveEventStreamV30()
+                    .streamIdPath(streamId)
+                    .execute(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE));
+        });
+        return withStreamIdExpectations(baseline, httpContractValidator
                 .as(OWNER)
                 .apiCall(() -> apiClient.streams().retrieveEventStreamV30())
                 .pathParams(this::freshStreamPathParams));
@@ -159,7 +185,14 @@ public class StreamContractTest {
 
     @TestFactory
     Stream<DynamicTest> updateEventStream() {
-        return withStreamIdExpectations(httpContractValidator
+        DynamicTest baseline = baselineCase(DEFAULT_SUCCESS_STATUS_CODE, () -> {
+            UUID streamId = freshStreamId();
+            apiClient.streams().updateEventStreamV30()
+                    .streamIdPath(streamId)
+                    .body(requestFactory.updateRequest())
+                    .execute(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE));
+        });
+        return withStreamIdExpectations(baseline, httpContractValidator
                 .as(OWNER)
                 .apiCall(() -> apiClient.streams().updateEventStreamV30())
                 .payload(requestFactory::updateRequest)
@@ -170,7 +203,13 @@ public class StreamContractTest {
 
     @TestFactory
     Stream<DynamicTest> removeEventStream() {
-        return withStreamIdExpectations(removeHttpContractValidator
+        DynamicTest baseline = baselineCase(REMOVE_SUCCESS_STATUS_CODE, () -> {
+            UUID streamId = freshStreamId();
+            apiClient.streams().removeEventStreamV30()
+                    .streamIdPath(streamId)
+                    .execute(r -> r.then().statusCode(REMOVE_SUCCESS_STATUS_CODE));
+        });
+        return withStreamIdExpectations(baseline, removeHttpContractValidator
                 .as(OWNER)
                 .apiCall(() -> apiClient.streams().removeEventStreamV30())
                 .pathParams(this::freshStreamPathParams));
@@ -178,7 +217,13 @@ public class StreamContractTest {
 
     @TestFactory
     Stream<DynamicTest> disableEventStream() {
-        return withStreamIdExpectations(httpContractValidator
+        DynamicTest baseline = baselineCase(DEFAULT_SUCCESS_STATUS_CODE, () -> {
+            UUID streamId = freshStreamId();
+            apiClient.streams().disableEventStreamV30()
+                    .streamIdPath(streamId)
+                    .execute(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE));
+        });
+        return withStreamIdExpectations(baseline, httpContractValidator
                 .as(OWNER)
                 .apiCall(() -> apiClient.streams().disableEventStreamV30())
                 .pathParams(this::freshStreamPathParams));
@@ -186,35 +231,65 @@ public class StreamContractTest {
 
     @TestFactory
     Stream<DynamicTest> consumeEventStream() {
-        return withStreamIdExpectations(httpContractValidator
+        DynamicTest baseline = baselineCase(DEFAULT_SUCCESS_STATUS_CODE, () -> {
+            UUID streamId = freshStreamId();
+            apiClient.events().consumeEventStreamV30()
+                    .streamIdPath(streamId)
+                    .execute(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE));
+        });
+        return withStreamIdExpectations(baseline, httpContractValidator
                 .as(OWNER)
                 .apiCall(() -> apiClient.events().consumeEventStreamV30())
                 .pathParams(this::freshStreamPathParams));
     }
 
-    /**
-     * Rimuove gli stream di test e ne crea uno nuovo, restituendone lo {@code streamId} come path param.
-     */
     private Map<String, Object> freshStreamPathParams() {
+        return Map.of("streamId", freshStreamId());
+    }
+
+    /**
+     * Rimuove gli stream di test e ne crea uno nuovo per l'ente, restituendone lo {@code streamId}.
+     */
+    private UUID freshStreamId() {
         purgeTestStreams();
         StreamMetadataResponseV30 created = apiClient.streams().createEventStreamV30()
                 .body(requestFactory.creationRequest())
                 .executeAs(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE).extract().response());
-        return Map.of("streamId", created.getStreamId());
+        return created.getStreamId();
     }
 
     /**
-     * Rimuove gli stream di test dell'ente: titolo con prefisso di test o tracciati alla creazione
-     * (casi di fuzzing accettati con {@code title} mutato). Uno stream gia' assente non e' un errore.
+     * Rimuove gli stream di test dell'ente appartenenti a questa esecuzione (token di run nel titolo o
+     * tracciati alla creazione, es. casi di fuzzing accettati con {@code title} mutato) e i residui
+     * scaduti di run interrotte. Uno stream gia' assente non e' un errore. Ogni rimozione e' tentata
+     * anche se una precedente fallisce; i fallimenti sono segnalati insieme alla fine.
      */
     private void purgeTestStreams() {
         currentUserSession.setUser(userProvider.resolve(OWNER));
-        apiClient.streams().listEventStreamsV30()
+        Instant now = Instant.now();
+        List<UUID> toRemove = apiClient.streams().listEventStreamsV30()
                 .executeAs(r -> r.then().statusCode(DEFAULT_SUCCESS_STATUS_CODE).extract().response())
                 .stream()
                 .filter(stream -> createdTracker.isTracked(stream.getStreamId())
-                        || (stream.getTitle() != null && stream.getTitle().startsWith(StreamRequestFactory.TEST_STREAM_PREFIX)))
-                .forEach(stream -> removeStream(stream.getStreamId()));
+                        || requestFactory.isOwnedByThisRun(stream.getTitle())
+                        || requestFactory.isStaleTestStream(stream.getTitle(), now))
+                .map(stream -> stream.getStreamId())
+                .toList();
+
+        AssertionError failure = null;
+        for (UUID streamId : toRemove) {
+            try {
+                removeStream(streamId);
+            } catch (RuntimeException | AssertionError error) {
+                if (failure == null) {
+                    failure = new AssertionError("Purge degli stream di test incompleto");
+                }
+                failure.addSuppressed(new AssertionError("Stream " + streamId + " non rimosso", error));
+            }
+        }
+        if (failure != null) {
+            throw failure;
+        }
     }
 
     private void removeStream(UUID streamId) {
@@ -226,14 +301,21 @@ public class StreamContractTest {
 
     /**
      * Aspettative dedicate sullo {@code streamId} (format uuid) delle operazioni che lo referenziano:
-     * UUID malformato rifiutato in validazione, UUID nil valido ma inesistente.
+     * UUID malformato rifiutato in validazione, UUID nil valido ma inesistente. Il caso baseline apre
+     * lo stream dei casi.
      */
-    private static Stream<DynamicTest> withStreamIdExpectations(PathParamsStage<Map<String, Object>> stage) {
+    private static Stream<DynamicTest> withStreamIdExpectations(
+            DynamicTest baseline, PathParamsStage<Map<String, Object>> stage) {
         List<TargetExpression<Map<String, Object>>> streamId = List.of(params -> params.get("streamId"));
-        return stage
+        return Stream.concat(Stream.of(baseline), stage
                 .targets(FuzzScenario.REPLACED_WITH_MALFORMED_UUID, expectValidationError(), streamId)
                 .targets(FuzzScenario.REPLACED_WITH_NIL_UUID, expectNotFound(), streamId)
-                .tests();
+                .tests());
+    }
+
+    /** Caso di successo con richiesta valida: il planner di contratto genera solo casi di mutazione. */
+    private static DynamicTest baselineCase(int expectedStatus, Executable body) {
+        return DynamicTest.dynamicTest("[baseline] " + expectedStatus, body);
     }
 
     private static Consumer<Response> expectSuccess() {

@@ -19,8 +19,9 @@ public class StreamCreatedTracker {
     private final Set<UUID> trackedStreamIds = ConcurrentHashMap.newKeySet();
 
     /**
-     * Avvolge un'aspettativa: se la risposta contiene uno {@code streamId} (stream effettivamente
-     * creato, atteso o no) lo traccia, poi applica l'aspettativa.
+     * Avvolge un'aspettativa: una risposta 2xx (stream effettivamente creato, atteso o no) deve
+     * contenere uno {@code streamId} valido, che viene tracciato prima di applicare l'aspettativa.
+     * Una 2xx senza {@code streamId} fa fallire il caso: lo stream non sarebbe rimovibile.
      */
     public Consumer<Response> tracking(Consumer<Response> expectation) {
         return response -> {
@@ -41,13 +42,14 @@ public class StreamCreatedTracker {
         if (response.statusCode() / 100 != 2) {
             return;
         }
+        UUID streamId;
         try {
-            String streamId = response.jsonPath().getString("streamId");
-            if (streamId != null) {
-                trackedStreamIds.add(UUID.fromString(streamId));
-            }
-        } catch (RuntimeException ignored) {
-            // body non conforme: nessuno stream da tracciare, l'aspettativa decidera' l'esito
+            streamId = UUID.fromString(response.jsonPath().getString("streamId"));
+        } catch (RuntimeException malformed) {
+            throw new AssertionError(
+                    "Risposta " + response.statusCode() + " di creazione stream senza streamId valido: "
+                            + response.asString(), malformed);
         }
+        trackedStreamIds.add(streamId);
     }
 }
