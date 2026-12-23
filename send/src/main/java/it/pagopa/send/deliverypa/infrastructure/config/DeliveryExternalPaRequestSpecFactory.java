@@ -35,11 +35,13 @@ public class DeliveryExternalPaRequestSpecFactory {
         User sender = currentUserSessionProvider.getObject().getUser();
 
         String apiKey = usersProperties.findByUsername(sender.getUsername())
-                .map(UsersProperties.UserEntry::deliveryApiKey)
+                .map(UsersProperties.UserEntry::apiKey)
                 .filter(key -> !key.isBlank())
                 .orElseThrow(() -> new IllegalStateException(
-                        "Nessuna api-key delivery configurata per l'utenza " + sender.getUsername()
-                                + " (campo delivery-api-key in users/application-users-<ambiente>.yaml)"));
+                        "Nessuna api-key configurata per l'utenza " + sender.getUsername()
+                                + " (campo api-key in users/application-users-<ambiente>.yaml,"
+                                + " valore in secrets/application-secrets-<ambiente>.yaml sotto"
+                                + " pn.external.api-key.<username>)"));
 
         return new RequestSpecBuilder()
                 .setBaseUri(baseUrl)
@@ -48,6 +50,6 @@ public class DeliveryExternalPaRequestSpecFactory {
                                 .defaultObjectMapper(JacksonObjectMapper.jackson())
                 ))
                 .addHeader("x-api-key", apiKey)
-                .addFilter(new RedactedHttpLoggingFilter());
+                .addFilter(new HttpLoggingFilter());
     }
 }

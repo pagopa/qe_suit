@@ -58,15 +58,15 @@ public class BffInformalNotificationRestClientConfig {
                 );
     }
 
-    // api-key delivery della PA con cui si sta agendo (campo delivery-api-key in users/application-users-<ambiente>.yaml)
+    // api-key delivery della PA con cui si sta agendo (campo api-key in users/application-users-<ambiente>.yaml)
     private String resolveApiKey(ObjectProvider<CurrentUserSession> sessionProvider, UsersProperties usersProperties) {
         User sender = sessionProvider.getObject().getUser();
         return usersProperties.findByUsername(sender.getUsername())
-                .map(UsersProperties.UserEntry::deliveryApiKey)
+                .map(UsersProperties.UserEntry::apiKey)
                 .filter(key -> !key.isBlank())
                 .orElseThrow(() -> new IllegalStateException(
                         "Nessuna api-key delivery configurata per l'utenza " + sender.getUsername()
-                                + " (campo delivery-api-key in users/application-users-<ambiente>.yaml)"));
+                                + " (campo api-key in users/application-users-<ambiente>.yaml)"));
     }
 }
 

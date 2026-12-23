@@ -61,7 +61,7 @@ users:
     has-groups: false
     # api-key delle chiamate B2B (header x-api-key): gruppi della PA e notifiche
     groups-api-key: ${pn.external.groups-api-key.grossini:}
-    delivery-api-key: ${pn.external.delivery-api-key.grossini:}
+    api-key: ${pn.external.api-key.grossini:}
     roles:
       - party-role: SUB_DELEGATE
         role: admin
@@ -80,7 +80,7 @@ users:
     has-groups: true
     # api-key delle chiamate B2B (header x-api-key): gruppi della PA e notifiche
     groups-api-key: ${pn.external.groups-api-key.albino63:}
-    delivery-api-key: ${pn.external.delivery-api-key.albino63:}
+    api-key: ${pn.external.api-key.albino63:}
     roles:
       - party-role: DELEGATE
         role: admin

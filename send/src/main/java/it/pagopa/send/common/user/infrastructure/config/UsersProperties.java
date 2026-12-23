@@ -29,13 +29,15 @@ public record UsersProperties(Map<UserAlias, UserEntry> users) {
 
     /**
      * Dati di un'utenza: {@code taxId} è il codice fiscale dell'ente o dell'impresa (della persona per una PF),
-     * {@code personalTaxId} quello della persona che accede. Per gli enti, {@code groupsApiKey} e
-     * {@code deliveryApiKey} sono le api-key (header {@code x-api-key}) delle chiamate B2B sui gruppi e sulle notifiche.
+     * {@code personalTaxId} quello della persona che accede. Per gli enti, {@code groupsApiKey} è l'api-key
+     * (header {@code x-api-key}) delle chiamate B2B sui gruppi; {@code apiKey} è l'unica api-key delle chiamate
+     * B2B sulle notifiche, condivisa da tutti i client che le espongono (delivery, delivery-external-pa,
+     * national-registries, stream-legacy, informal notification): stesso usage plan, non una per client.
      */
     public record UserEntry(String username, String password, String taxId, String organization,
                             String organizationId, String uid, String denomination, String familyName,
                             String personalTaxId, List<RoleEntry> roles, String ipaCode, boolean hasGroups,
-                            String email, String groupsApiKey, String deliveryApiKey) {
+                            String email, String groupsApiKey, String apiKey) {
     }
 
     public record RoleEntry(String partyRole, String role) {

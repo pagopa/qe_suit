@@ -16,7 +16,7 @@ import static io.restassured.config.RestAssuredConfig.config;
 /**
  * national-registries-private e' esposto dallo stesso gateway/tunnel di "delivery" (vedi
  * {@code national-registries.api.base-url} nei file di ambiente): sperimentalmente il gateway
- * risponde 403 senza x-api-key, quindi qui si riusa la stessa deliveryApiKey dell'utenza corrente
+ * risponde 403 senza x-api-key, quindi qui si riusa la stessa apiKey dell'utenza corrente
  * (vedi {@link it.pagopa.send.bff.delivery.infrastructure.config.DeliveryRequestSpecFactory}).
  */
 @Component
@@ -39,7 +39,7 @@ public class NationalRegistriesRequestSpecFactory {
     public RequestSpecBuilder create() {
         User sender = currentUserSessionProvider.getObject().getUser();
         String apiKey = usersProperties.findByUsername(sender.getUsername())
-                .map(UsersProperties.UserEntry::deliveryApiKey)
+                .map(UsersProperties.UserEntry::apiKey)
                 .orElse(null);
 
         return new RequestSpecBuilder()

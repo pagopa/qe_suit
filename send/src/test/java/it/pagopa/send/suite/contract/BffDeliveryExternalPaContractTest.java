@@ -10,7 +10,7 @@ import it.pagopa.send.common.legal_notification.domain.*;
 import it.pagopa.send.common.user.domain.User;
 import it.pagopa.send.common.user.domain.UserAlias;
 import it.pagopa.send.common.user.domain.UserProvider;
-import it.pagopa.send.deliverypa.infrastructure.DeliveryExternalPaRequestFactory;
+import it.pagopa.send.deliverypa.infrastructure.DeliveryExternalB2BPaRequestFactory;
 import it.pagopa.send.deliverypa.infrastructure.config.DeliveryExternalPaApiContractConfig;
 import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.ApiClient;
 import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NewNotificationRequestStatusResponseV26;
@@ -18,6 +18,7 @@ import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.NewNoti
 import it.pagopa.utils.async.PollingUtils;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestConstructor;
@@ -26,6 +27,7 @@ import java.time.Duration;
 import java.util.Base64;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 
@@ -33,24 +35,26 @@ import java.util.stream.Stream;
         classes = {TestBootApp.class, JunitContextConfig.class, DeliveryExternalPaApiContractConfig.class},
         properties = "spring.profiles.include=junit")
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class BffDeliveryExternalPaContractTest {
 
-    private record Fixture(String iun, String requestId, String recipientTaxId, String noticeCode) {}
+    /** Notifica inviata e accettata: dati che i test di lettura della classe usano per interrogarla. */
+    private record AcceptedNotification(String iun, String requestId, String recipientTaxId, String noticeCode) {}
 
-    // una sola notifica per classe: "created" dopo il POST, "accepted" a validazione conclusa
-    private static Fixture created;
-    private static Fixture accepted;
+    // una sola notifica per classe, condivisa da tutti i test di lettura. @TestInstance(PER_CLASS):
+    // un'unica istanza per tutti i @TestFactory
+    private final Supplier<AcceptedNotification> acceptedNotification = new LazyReference<>(this::sendAndWaitForAccepted);
 
     private final ApiClient apiClient;
     private final SendHttpContractValidator validator;
-    private final DeliveryExternalPaRequestFactory requestFactory;
+    private final DeliveryExternalB2BPaRequestFactory requestFactory;
     private final UserProvider userProvider;
     private final CurrentUserSession currentUserSession;
 
     BffDeliveryExternalPaContractTest(
             @Qualifier("deliveryExternalPaApiClient") ApiClient apiClient,
             @Qualifier("deliveryExternalPaHttpContractValidator") SendHttpContractValidator validator,
-            DeliveryExternalPaRequestFactory requestFactory,
+            DeliveryExternalB2BPaRequestFactory requestFactory,
             UserProvider userProvider,
             CurrentUserSession currentUserSession
     ) {
@@ -97,10 +101,10 @@ public class BffDeliveryExternalPaContractTest {
 
     @TestFactory
     Stream<DynamicTest> retrieveNotificationPrice() {
-        Fixture f = acceptedFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.notificationPriceV23().retrieveNotificationPriceV23())
-                .pathParams(() -> requestFactory.notificationPricePath(f.noticeCode()))
+                .pathParams(() -> requestFactory.notificationPricePath(notification.noticeCode()))
                 .tests();
     }
 
@@ -113,10 +117,10 @@ public class BffDeliveryExternalPaContractTest {
      */
     @TestFactory
     Stream<DynamicTest> retrieveNotificationRequestStatus() {
-        Fixture f = createdFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveNotificationRequestStatusV26())
-                .queryParams(() -> requestFactory.notificationRequestStatusQuery(f.requestId()))
+                .queryParams(() -> requestFactory.notificationRequestStatusQuery(notification.requestId()))
                 .scenario(List.of(FuzzScenario.REMOVED, FuzzScenario.REPLACED_WITH_NULL),
                         r -> r.then().statusCode(400))
                 .tests();
@@ -124,19 +128,19 @@ public class BffDeliveryExternalPaContractTest {
 
     @TestFactory
     Stream<DynamicTest> paymentEventsRequestF24() {
-        Fixture f = createdFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.paymentEvents().paymentEventsRequestF24())
-                .payload(() -> requestFactory.paymentEventsRequestF24(f.iun(), f.recipientTaxId()))
+                .payload(() -> requestFactory.paymentEventsRequestF24(notification.iun(), notification.recipientTaxId()))
                 .tests();
     }
 
     @TestFactory
     Stream<DynamicTest> paymentEventsRequestPagoPa() {
-        Fixture f = acceptedFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.paymentEvents().paymentEventsRequestPagoPa())
-                .payload(() -> requestFactory.paymentEventsRequestPagoPa(f.noticeCode()))
+                .payload(() -> requestFactory.paymentEventsRequestPagoPa(notification.noticeCode()))
                 .tests();
     }
 
@@ -144,10 +148,10 @@ public class BffDeliveryExternalPaContractTest {
 
     @TestFactory
     Stream<DynamicTest> retrieveSentNotification() {
-        Fixture f = acceptedFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveSentNotificationV29())
-                .pathParams(() -> requestFactory.sentNotificationPath(f.iun()))
+                .pathParams(() -> requestFactory.sentNotificationPath(notification.iun()))
                 .tests();
     }
 
@@ -156,10 +160,10 @@ public class BffDeliveryExternalPaContractTest {
      */
     @TestFactory
     Stream<DynamicTest> retrieveSentNotificationDocument() {
-        Fixture f = acceptedFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveSentNotificationDocument())
-                .pathParams(() -> requestFactory.sentNotificationDocumentPath(f.iun()))
+                .pathParams(() -> requestFactory.sentNotificationDocumentPath(notification.iun()))
                 .targets(FuzzScenario.REPLACED_WITH_ZERO,
                         r -> r.then().statusCode(200),
                         List.of(params -> params.get("docIdx")))
@@ -173,10 +177,10 @@ public class BffDeliveryExternalPaContractTest {
      */
     @TestFactory
     Stream<DynamicTest> retrieveSentNotificationAttachment() {
-        Fixture f = acceptedFixture();
+        AcceptedNotification notification = acceptedNotification.get();
         return validator.as(UserAlias.COMUNE_1)
                 .apiCall(() -> apiClient.senderReadB2B().retrieveSentNotificationAttachment())
-                .pathParams(() -> requestFactory.sentNotificationAttachmentPath(f.iun()))
+                .pathParams(() -> requestFactory.sentNotificationAttachmentPath(notification.iun()))
                 .targets(FuzzScenario.REPLACED_WITH_ZERO,
                         r -> r.then().statusCode(200),
                         List.of(params -> params.get("recipientIdx")))
@@ -192,11 +196,8 @@ public class BffDeliveryExternalPaContractTest {
 
     // ---------- fixture ----------
 
-    /** Solo POST, con un avviso pagoPA: basta per il test sullo stato della richiesta. */
-    private synchronized Fixture createdFixture() {
-        if (created != null) {
-            return created;
-        }
+    /** POST con un avviso pagoPA, poi attesa dell'accettazione: basta a tutti i test di lettura della classe. */
+    private AcceptedNotification sendAndWaitForAccepted() {
         User sender = userProvider.resolve(UserAlias.COMUNE_1);
         User recipient = userProvider.resolve(UserAlias.USER_1);
         currentUserSession.setUser(sender);   // l'api-key si risolve da qui
@@ -211,32 +212,43 @@ public class BffDeliveryExternalPaContractTest {
         }
         String requestId = response.as(NewNotificationResponse.class).getNotificationRequestId();
         String iun = new String(Base64.getDecoder().decode(requestId), StandardCharsets.UTF_8);
-        created = new Fixture(iun, requestId, recipient.getTaxId(), noticeCode);
-        return created;
-    }
-
-    /** POST + attesa dell'accettazione: serve ai GET che leggono la notifica per IUN. */
-    private synchronized Fixture acceptedFixture() {
-        if (accepted != null) {
-            return accepted;
-        }
-        Fixture f = createdFixture();
-        currentUserSession.setUser(userProvider.resolve(UserAlias.COMUNE_1));
 
         NewNotificationRequestStatusResponseV26 status = PollingUtils.pollUntil(
                 () -> apiClient.senderReadB2B().retrieveNotificationRequestStatusV26()
-                        .notificationRequestIdQuery(f.requestId())
+                        .notificationRequestIdQuery(requestId)
                         .executeAs(Function.identity()),
                 s -> !"WAITING".equals(s.getNotificationRequestStatus()),
                 Duration.ofMinutes(10),
                 Duration.ofSeconds(10),
-                "La richiesta " + f.requestId() + " è ancora in validazione");
+                "La richiesta " + requestId + " è ancora in validazione");
 
         if (!"ACCEPTED".equals(status.getNotificationRequestStatus())) {
-            throw new IllegalStateException("Richiesta " + f.requestId() + " in stato "
+            throw new IllegalStateException("Richiesta " + requestId + " in stato "
                     + status.getNotificationRequestStatus() + ", errori: " + status.getErrors());
         }
-        accepted = f;
-        return accepted;
+        return new AcceptedNotification(iun, requestId, recipient.getTaxId(), noticeCode);
+    }
+
+    /**
+     * Cache lazy e thread-safe di una singola risorsa, calcolata al più una volta. {@code synchronized}
+     * poichè la classe supporta l'esecuzione parallela dei {@code DynamicTest} (vedi
+     * junit-platform.properties), quindi più {@code @TestFactory} possono chiamare {@code get()} in
+     * concorrenza.
+     */
+    private static final class LazyReference<T> implements Supplier<T> {
+        private final Supplier<T> factory;
+        private T value;
+
+        private LazyReference(Supplier<T> factory) {
+            this.factory = factory;
+        }
+
+        @Override
+        public synchronized T get() {
+            if (value == null) {
+                value = factory.get();
+            }
+            return value;
+        }
     }
 }

@@ -1,8 +1,7 @@
 package it.pagopa.send.deliverypa.infrastructure;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import it.pagopa.send.bff.legal_notification.infrastructure.BffLegalNotificationMapper;
 import it.pagopa.send.common.infrastructure.RandomNumericGenerator;
+import it.pagopa.send.common.kernel.context.CurrentUserSession;
 import it.pagopa.send.common.legal_notification.domain.*;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.LegalNotificationCreationCommandFactory;
 import it.pagopa.send.common.legal_notification.infrastructure.factory.LegalNotificationRequestFactory;
@@ -11,27 +10,27 @@ import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.api.Notificat
 import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.api.SenderReadB2BApi;
 import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.*;
 import lombok.RequiredArgsConstructor;
+import org.instancio.Instancio;
 import org.springframework.stereotype.Component;
-import java.time.LocalDate;
 import java.time.OffsetDateTime;
-import java.util.*;
-import it.pagopa.send.generated.openapi.clients.deliveryexternalpa.model.*;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.instancio.Select.field;
+
 @Component
 @RequiredArgsConstructor
-public class DeliveryExternalPaRequestFactory {
+public class DeliveryExternalB2BPaRequestFactory {
 
     private static final String SHA256 = "jezIVxlG1M1woCSUngM6KipUN3/p8cG5RMIPnuEanlE=";
     private static final String CREDITOR_TAX_ID = "77777777777";
 
     private final LegalNotificationRequestFactory legalRequestFactory;
     private final LegalNotificationCreationCommandFactory commandFactory;
-    private final BffLegalNotificationMapper bffMapper;
-    private final ObjectMapper objectMapper;
-    private final DeliveryExternalPaDocumentPreloader documentPreloader;
+    private final DeliveryExternalPaLegalNotificationMapper b2bMapper;
+    private final DeliveryExternalB2BPADocumentPreloader documentPreloader;
+    private final CurrentUserSession currentUserSession;
 
     // 18 cifre: ausiliaria "3" + IUV di 17 cifre, come i notice code pagoPA reali
     public String noticeCode() {
@@ -40,11 +39,16 @@ public class DeliveryExternalPaRequestFactory {
 
     // ---------- payload ----------
 
+    /**
+     * preloadIdx è solo una chiave di correlazione tra richiesta e risposta per quella singola
+     * chiamata: nessun formato specifico richiesto, quindi lo genera Instancio invece di un
+     * letterale fisso, evitando che due chiamate nello stesso run condividano lo stesso idx.
+     */
     public List<PreLoadRequest> preLoadRequest() {
-        return new PreLoadRequestList(List.of(new PreLoadRequest()
-                .preloadIdx("contract-test")
-                .contentType("application/pdf")
-                .sha256(SHA256)));
+        return new PreLoadRequestList(List.of(Instancio.of(PreLoadRequest.class)
+                .set(field(PreLoadRequest::getContentType), "application/pdf")
+                .set(field(PreLoadRequest::getSha256), SHA256)
+                .create()));
     }
 
     // il tipo degli elementi sopravvive all'erasure solo se sta nella firma di una classe concreta
@@ -81,6 +85,7 @@ public class DeliveryExternalPaRequestFactory {
     }
 
     private NewNotificationRequestV26 build(User sender, User recipient, String noticeCode) {
+        currentUserSession.setUser(sender);   // l'api-key del preload si risolve da qui
         LegalNotificationCreationRequest request = new LegalNotificationCreationRequest();
 
         LegalNotificationCreationCommand command = commandFactory
@@ -96,27 +101,27 @@ public class DeliveryExternalPaRequestFactory {
         legalRequestFactory.applyPreliminaryData(request, command);
         command.getRecipients().forEach(spec -> {
             ResolvedRecipient resolved = legalRequestFactory.resolveRecipient(spec);
-            request.addRecipient(noticeCode == null ? resolved : withPagoPa(resolved, sender, noticeCode));
+            request.addRecipient(noticeCode == null ? resolved : withPagoPa(resolved, noticeCode));
         });
         if (noticeCode != null) {
             request.pagoPaIntMode(PagoPaIntMode.ASYNC);   // come nella request di esempio
         }
 
-        request.document(preloadedRef(sender))
+        request.document(preloadedRef())
                 .senderDenomination(sender.getOrganization())
                 .senderTaxId(sender.getTaxId());
 
-        return objectMapper.convertValue(bffMapper.toBffRequest(request), NewNotificationRequestV26.class);
+        return b2bMapper.toB2BRequest(request);
     }
 
-    private ResolvedRecipient withPagoPa(ResolvedRecipient r, User sender, String noticeCode) {
-        ResolvedPagoPaPayment payment = new ResolvedPagoPaPayment(noticeCode, CREDITOR_TAX_ID, preloadedRef(sender));
+    private ResolvedRecipient withPagoPa(ResolvedRecipient r, String noticeCode) {
+        ResolvedPagoPaPayment payment = new ResolvedPagoPaPayment(noticeCode, CREDITOR_TAX_ID, preloadedRef());
         return new ResolvedRecipient(r.type(), r.taxId(), r.denomination(),
                 r.physicalAddress(), r.digitalDomicile(), List.of(payment));
     }
 
-    private DocumentRef preloadedRef(User sender) {
-        PreloadedDocument doc = documentPreloader.preload(sender, "doc-" + UUID.randomUUID());
+    private DocumentRef preloadedRef() {
+        PreloadedDocument doc = documentPreloader.preloadTestPdf("doc-" + UUID.randomUUID());
         return new DocumentRef(doc.key(), doc.versionToken(), doc.sha256(), "application/pdf");
     }
 
