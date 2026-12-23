@@ -73,8 +73,12 @@ BiDi is enabled only when the mock configuration is selected (or explicitly requ
 in `BrowserSettings`). The listener is registered during construction of
 `SeleniumApiAdapter`, before functional navigation. The transport registers
 `beforeRequestSent` patterns for each configured origin (scheme, hostname and
-effective port). It does not attempt to express operation patterns in BiDi URL
-filters. The engine is authoritative for method, complete path shape and query.
+effective port), narrowed to individual literal pathnames when all scopes on that
+origin have unambiguous ASCII paths. This avoids pausing unrelated frontend
+assets and API calls on a shared origin. For dynamic/finite path templates or
+nontrivial encoded paths it keeps the origin-wide intercept: these must not be
+translated into literal BiDi filters, which could miss guarded requests. The
+engine remains authoritative for method, complete path shape and query.
 Uncontrolled requests continue; matching responses are provided before the backend
 is contacted; unconfigured requests of a mocked operation are blocked. Explicit
 pass-through rules continue to the backend. A matching prohibition is blocked and
@@ -93,8 +97,14 @@ to real traffic on mocking failure.
 
 Network callbacks select their decision immediately; protocol commands run on
 session-owned workers even for zero-delay responses. Transport errors are recorded
-as violations. Explicit framework `refresh()` replaces all configured refresh
-responses atomically; already selected in-flight responses remain unchanged.
+as violations. One narrowly defined exception is a structured BiDi `no such request`
+error while continuing an `OUT_OF_SCOPE` request: navigating away can discard the
+request before the worker releases it. This is audited as `OUT_OF_SCOPE_GONE`
+without retrying or aborting a request that no longer exists. It does not satisfy
+any required mock. The same error for mock, forbidden/blocked and explicit
+pass-through decisions, as well as timeouts or unknown errors, remains fatal.
+Explicit framework `refresh()` replaces all configured refresh responses
+atomically; already selected in-flight responses remain unchanged.
 
 Cleanup keeps the intercept installed until `WebDriver.quit()` terminates the
 session. Removing it early could release background traffic to the backend. Queued
