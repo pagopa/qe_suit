@@ -1,6 +1,6 @@
 Feature: Verifica recapiti di piattaforma
 
-@manual @work-item:/QA-2250
+@manual @work-item:/QA-20250
 Scenario: [VERIFICA_RECAPITI_1] Verifica recapiti di piattaforma
     Given l'accesso al portale cittadini
     And l'accesso alla sezione "Recapiti di piattaforma"
