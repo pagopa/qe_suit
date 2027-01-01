@@ -3,6 +3,7 @@ package it.pagopa.interop.common.journey.application;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
 import it.pagopa.interop.common.kernel.domain.Tenant;
+import it.pagopa.interop.common.purpose.application.PurposeCreateCommand;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersionState;
 import it.pagopa.interop.common.purpose.domain.RiskAnalysisSigningState;
@@ -14,6 +15,8 @@ import java.util.UUID;
 
 public interface PurposeJourney<SELF extends PurposeJourney<SELF>> extends JourneyModule {
     SELF createPurpose(PurposeVersionState state);
+
+    SELF createPurpose(PurposeCreateCommand command, PurposeVersionState state);
 
     SELF createPurposeAndLinkToEService(EService eService, PurposeVersionState state);
 

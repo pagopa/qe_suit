@@ -8,11 +8,11 @@ import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.journey.application.PurposeJourney;
 import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.*;
-import it.pagopa.interop.common.kernel.context.AuthSession;
 import it.pagopa.interop.common.kernel.domain.EServiceRiskAnalysis;
 import it.pagopa.interop.common.kernel.domain.Tenant;
 import it.pagopa.interop.common.kernel.domain.User;
 import it.pagopa.interop.common.kernel.domain.UserRole;
+import it.pagopa.interop.common.purpose.application.PurposeCreateCommand;
 import it.pagopa.interop.common.purpose.application.PurposeUseCase;
 import it.pagopa.interop.common.purpose.domain.Purpose;
 import it.pagopa.interop.common.purpose.domain.PurposeVersion;
@@ -22,7 +22,6 @@ import it.pagopa.interop.common.purpose_template.domain.PurposeTemplate;
 import jakarta.annotation.Nullable;
 import it.pagopa.interop.common.risk_analysis.domain.RiskAnalysisReviewMode;
 import lombok.RequiredArgsConstructor;
-import org.instancio.internal.util.StringUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -59,6 +58,22 @@ public class PurposeJourneyImpl implements PurposeJourney<PurposeJourneyImpl> {
         }
 
         return processLifecycle(lastEService, draftPurpose, state);
+    }
+
+    @Override
+    public PurposeJourneyImpl createPurpose(PurposeCreateCommand command, PurposeVersionState state) {
+        // Se il command non specifica l'e-service, viene usato l'ultimo e-service creato
+        EService eService = command.eserviceId() != null
+                ? entityStore.getByIdOrThrow(command.eserviceId(), EService.class)
+                : entityStore.getLastOrThrow(EService.class);
+        command.eserviceId(eService.getId());
+
+        if (state.equals(PurposeVersionState.WAITING_FOR_APPROVAL) || state.equals(PurposeVersionState.REJECTED)) {
+            command.dailyCalls(eService.getActiveDescriptor().getDailyCallsPerConsumer() + 1);
+        }
+
+        Purpose draftPurpose = purposeUseCase.createPurpose(command);
+        return processLifecycle(eService, draftPurpose, state);
     }
 
     @Override

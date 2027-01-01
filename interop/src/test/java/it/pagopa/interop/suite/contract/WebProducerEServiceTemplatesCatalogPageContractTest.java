@@ -119,7 +119,7 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
                                         softly.assertThat(card.description().read())
                                                 .as("Template card description")
                                                 .isEqualTo(template.getDescription());
-                                        softly.assertThat(card.producerName().read())
+                                        softly.assertThat(card.producerName().get(0).read())
                                                 .as("Template card producer name")
                                                 .isNotBlank();
                                         softly.assertThat(card.inspectLink().read())
@@ -137,4 +137,3 @@ public class WebProducerEServiceTemplatesCatalogPageContractTest {
                 ));
     }
 }
-

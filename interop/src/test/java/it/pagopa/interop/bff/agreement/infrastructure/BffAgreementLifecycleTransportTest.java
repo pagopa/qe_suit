@@ -78,7 +78,7 @@ class BffAgreementLifecycleTransportTest {
         var gateway = new BffAgreementGateway(
                 new BffAgreementRestClient(new TestChainFactory(responses, mock(EntityStore.class)), apiClient),
                 mock(BffAgreementMapper.class), new BffAgreementRequestFactory(),
-                mock(BffAgreementPrerequisiteGateway.class));
+                mock(BffAgreementPrerequisiteGateway.class), responses);
 
         gateway.attemptAgreementReactivation(Agreement.builder().id(agreementId).build());
 
@@ -148,7 +148,7 @@ class BffAgreementLifecycleTransportTest {
                 new BffAgreementRestClient(
                         new TestChainFactory(mock(LastApiResponseStore.class), entities), apiClient),
                 Mappers.getMapper(BffAgreementMapper.class), new BffAgreementRequestFactory(),
-                mock(BffAgreementPrerequisiteGateway.class));
+                mock(BffAgreementPrerequisiteGateway.class), mock(LastApiResponseStore.class));
 
         Agreement result = gateway.archiveAgreement(
                 Agreement.builder().id(id).state(AgreementState.ACTIVE).build());
@@ -173,7 +173,7 @@ class BffAgreementLifecycleTransportTest {
                 response(invocation.getArgument(0), 403, ""));
         var gateway = new BffAgreementGateway(restClient(apiClient),
                 Mappers.getMapper(BffAgreementMapper.class), new BffAgreementRequestFactory(),
-                mock(BffAgreementPrerequisiteGateway.class));
+                mock(BffAgreementPrerequisiteGateway.class), mock(LastApiResponseStore.class));
 
         assertThatThrownBy(() -> gateway.archiveAgreement(
                 Agreement.builder().id(id).state(AgreementState.ACTIVE).build()))
@@ -216,7 +216,7 @@ class BffAgreementLifecycleTransportTest {
                 client,
                 Mappers.getMapper(BffAgreementMapper.class),
                 new BffAgreementRequestFactory(),
-                mock(BffAgreementPrerequisiteGateway.class)
+                mock(BffAgreementPrerequisiteGateway.class), mock(LastApiResponseStore.class)
         );
         Agreement submitted = Agreement.builder().id(agreementId).state(AgreementState.PENDING).build();
 
@@ -253,7 +253,7 @@ class BffAgreementLifecycleTransportTest {
                 client,
                 Mappers.getMapper(BffAgreementMapper.class),
                 new BffAgreementRequestFactory(),
-                mock(BffAgreementPrerequisiteGateway.class)
+                mock(BffAgreementPrerequisiteGateway.class), mock(LastApiResponseStore.class)
         );
 
         assertThatThrownBy(() -> gateway.awaitState(

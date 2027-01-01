@@ -10,6 +10,10 @@ import java.util.UUID;
 
 public interface PurposeCommandFactory extends Plugin<Channel> {
     PurposeCreateCommand emptyCreateCommand();
+
+    /** Populates the defaults for the current consumer, leaving the e-service ID unset. */
+    PurposeCreateCommand defaultCreateCommand();
+
     PurposeCreateCommand validFullPopulatedCreateCommand(EServiceRef eServiceRef);
 
     PurposeCloneCommand cloneCommand(EServiceRef eServiceRef);

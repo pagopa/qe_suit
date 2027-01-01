@@ -9,6 +9,7 @@ import it.pagopa.interop.common.eservice.application.EServiceUseCase;
 import it.pagopa.interop.common.eservice.application.command.UpdateEServiceDescriptorCommand;
 import it.pagopa.interop.common.eservice.domain.EService;
 import it.pagopa.interop.common.eservice.domain.EServiceDescriptor;
+import it.pagopa.interop.common.eservice.domain.GracePeriodDays;
 import it.pagopa.interop.common.journey.application.InteropJourney;
 import it.pagopa.interop.common.journey.infrastructure.EServiceDescriptorJourneyImpl;
 import it.pagopa.interop.common.journey.infrastructure.EServiceJourneyImpl;
@@ -23,6 +24,7 @@ import java.util.UUID;
 import static it.pagopa.interop.common.eservice.domain.EServiceDescriptorState.DRAFT;
 import static it.pagopa.interop.common.eservice.domain.EServiceDescriptorState.PUBLISHED;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 class JourneyProxyConfigTest {
@@ -78,6 +80,43 @@ class JourneyProxyConfigTest {
         order.verify(command).description("Updated descriptor");
         order.verify(lifecycle).bringToState(eService, draft, DRAFT, command);
         verify(store).upsert(eService);
+    }
+
+    @Test
+    void dispatchesDelegatedArchivingRequestAndKeepsFluentChain() {
+        InteropJourney journey = journey();
+        when(store.getLastOrThrow(EService.class)).thenReturn(eService);
+
+        assertThat(journey.requestEServiceArchiving(GracePeriodDays.NUMBER_90)
+                .archiveEService(GracePeriodDays.NUMBER_60)).isSameAs(journey);
+
+        var order = inOrder(store, services);
+        order.verify(store).getLastOrThrow(EService.class);
+        order.verify(services).requestEServiceArchiving(eService, GracePeriodDays.NUMBER_90);
+        order.verify(store).getLastOrThrow(EService.class);
+        order.verify(services).archiveEService(eService, GracePeriodDays.NUMBER_60);
+    }
+
+    @Test
+    void propagatesDelegatedArchivingRequestFailure() {
+        InteropJourney journey = journey();
+        when(store.getLastOrThrow(EService.class)).thenReturn(eService);
+        var failure = new UnsupportedOperationException("Request unsupported");
+        doThrow(failure).when(services).requestEServiceArchiving(eService, GracePeriodDays.NUMBER_60);
+
+        assertThatThrownBy(() -> journey.requestEServiceArchiving(GracePeriodDays.NUMBER_60))
+                .isSameAs(failure);
+        verify(services, never()).archiveEService(any(), any());
+    }
+
+    @Test
+    void dispatchesDelegatedArchivingForExplicitServiceWithoutLookingUpTheLastService() {
+        InteropJourney journey = journey();
+
+        assertThat(journey.requestEServiceArchiving(eService, GracePeriodDays.NUMBER_30)).isSameAs(journey);
+
+        verify(services).requestEServiceArchiving(eService, GracePeriodDays.NUMBER_30);
+        verifyNoInteractions(store);
     }
 
     private InteropJourney journey() {

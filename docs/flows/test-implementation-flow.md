@@ -98,6 +98,9 @@ Contract JUnit classes verify channel-specific protocol or UI contracts directly
 Separate fixture setup from the operation whose request, status, payload or UI contract is being asserted.
 Keep generated-operation naming and reporting conventions consistent with the architecture checks.
 
+In web contract tests, keep `webContractValidator.as(...).on(...).tests(...)` explicit in each
+`@TestFactory`.
+
 Unit tests and local transport/integration tests are distinct from live contract/business tests.
 A mocked generated client or a local HTTP stub must not fall through to a configured remote environment.
 
